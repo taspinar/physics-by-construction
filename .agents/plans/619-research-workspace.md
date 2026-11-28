@@ -62,6 +62,13 @@ markers and no module of the outcome code changed), and wrote the verdicts
 and the revised claim (`products/research-workspace/examples/coil-loss/followup-2026-11-28.toml`);
 see "Discoveries", part 2b. Parts 3 and 4 are not approved.
 
+**Part 3 (2026-11-28).** Part 2b merged as 94740e8 (#637) and the owner
+started part 3 the same day. The part-3 session wrote the capstone page RR8,
+its experiment, the learner material (`WORKFLOW.md`, `RUBRIC.md`,
+`ROUTES.md`, `materials-track.md`), and the starter with a `pending` pin,
+without a byte of the registration or a module of the pinned outcome code
+changed (see "Discoveries", part 3). Part 4 is not approved.
+
 **The registration below is no longer a draft. It is frozen when this
 text is on `main` after the owner's approving review** of the exact head
 of part 0's pull request, as "Freezing the registration" defines; until
@@ -1561,3 +1568,55 @@ dependency group.
     session of `ad3-rlc-coil-followup` is evaluated. The report cannot
     change without changing the pin; the page of part 3 credits the
     dataset from its card.
+
+- (2026-11-28, part 3 session 1) The page RR8 and the learner material:
+  - **Place.** `site/lessons/agents-llm/26-scientific-research-workspace/`,
+    id `scientific-research-workspace`, order 26 of `agents-llm` (checked:
+    25 was the last, SA9), slot RR8, the 125th lesson page; course
+    `electromagnetism` (its prerequisite EM8 and the coil; the reproduction
+    is astrophysics, but a lesson names one course), methods measured data
+    and simulation (no agent session is replayed on the page). The
+    experiment is `pbc.electromagnetism.experiments.scientific_research_workspace`;
+    it runs both tracks from the committed samples in about 9 s, and the
+    cold single-page render took 27 s.
+  - **The products boundary (Level 3 by assessment).** The page is the
+    second that imports a product; `tests/unit/test_products_boundary.py`
+    admits it and its experiment with the named modules of
+    `RR8_PRODUCT_MODULES` and follows their imports to show that none
+    reaches the workspace's command line, its agent reviewer, a provider,
+    or an instrument. As in F145 part 2 this is a possible weakening of a
+    test's strength, so `.agents/approvals/619.md` asks for the owner's
+    approval of the exact head. The plan's risk table expected Level 2.
+  - **The starter has no skip.** The physics lab's starter skips its
+    provided tests while the learner's function is a skeleton; an added
+    skip is a Level 3 trigger, so this starter ships a worked example
+    question (a chemical-potential distortion in the FIRAS monopole: on the
+    sample `no distortion`) that the learner replaces, and its ten tests
+    hold any registration and rule to the workspace's rules. Only the
+    at-pin check is skipped while the pin is `pending` (ADR 022 decision 5).
+  - **Teaching (pbc-physics-teaching).** Archetype: engineering design or
+    capstone, with the two measured-data investigations inside
+    "Experiment". The prediction is the plan's (which outcome of G1 a coil
+    of thin wire would give), placed after the controls and before the
+    session's records; the self-check is the interpretation moment on the
+    counterintuitive point (would a fitted T0 equal to the paper's be a
+    reproduction? the type and its check), so the T0 point is met twice:
+    stated with branch b4 as its evidence, then asked. Planck's law and the
+    linear model of the residual are stated with every symbol before the
+    fit is used (no lesson teaches Planck's law). Every excerpt of a pinned
+    module is by object or by line range (`firas.fit` lines 14 to 24, which
+    holds the definition of `keep` the selection uses); the drawing
+    functions are Source links, and the one transformation inside
+    `draw_spectrum` (the residual minus the fitted templates) is stated
+    where the figure is read.
+  - **The register entry** `fixsen-1996-firas-spectrum` is now used by RR8
+    (a Go deeper block); its `reserved` field, which said that RR8 would
+    name it, is removed.
+  - **The page's rows of the follow-up** are the workspace's records,
+    recomputed by the build; a unit test compares them with
+    `followup-2026-11-28.toml` and the outcome code's digest with its pin.
+  - **The fresh-clone run** of both tracks (criterion F145-1 for this
+    product) was made from a clone of the branch's head with the session's
+    uncommitted files laid over it, since the session commits nothing; its
+    commands and results are in the handoff note for the supervisor.
+

@@ -1,0 +1,44 @@
+# The registration of my question, written before the analysis runs.
+#
+# YOUR WORK: replace the example below (does the COBE FIRAS spectrum ask for
+# a chemical-potential distortion?) by your own question, with at least two
+# explanations, each predicting an outcome of the rule that no other
+# explanation predicts, a withheld (confirmatory) part, and stopping
+# conditions (SPECIFICATION.md). The workspace refuses a registration that
+# breaks one of these rules (pbc.products.research_workspace.registration).
+
+key = "firas-chemical-potential"
+kind = "original"
+question = """Does the COBE FIRAS monopole, as the LAMBDA file holds it, ask \
+for a chemical-potential distortion beyond a blackbody with a Galactic \
+term?"""
+hypotheses = [
+    "Adding mu to the fit of dT and G lowers chi-square by more than 4 and gives |mu| above two standard errors.",
+]
+outcomes = ["no distortion", "distortion", "inconclusive"]
+rule = """With dchi2 the drop of chi-square when mu is added to the fit of \
+dT and G, and mu with its standard error s: 'no distortion' when \
+dchi2 <= 4 and |mu| <= 2 s; 'distortion' when dchi2 > 4 and |mu| > 2 s; \
+'inconclusive' otherwise."""
+withheld = """The fit with mu is run once, after this file is committed; \
+its result is not looked at before."""
+stopping = [
+    "The sample's header names another reference temperature than the card's: the analysis does not run.",
+    "A fit raises: it is recorded as a failed attempt and not repeated with other choices.",
+]
+
+[[explanation]]
+name = "BLACKBODY"
+statement = "The monopole is a blackbody with a temperature shift and a Galactic term; mu is zero."
+predicts = ["no distortion"]
+
+[[explanation]]
+name = "DISTORTED"
+statement = "Energy was released early enough to leave a chemical potential mu in the spectrum."
+predicts = ["distortion"]
+
+[[criterion]]
+quantity = "dchi2 and |mu| / s"
+source = "the fit of this analysis"
+rule = "the rule above"
+otherwise = "inconclusive, a result"
