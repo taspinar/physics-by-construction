@@ -67,7 +67,12 @@ started part 3 the same day. The part-3 session wrote the capstone page RR8,
 its experiment, the learner material (`WORKFLOW.md`, `RUBRIC.md`,
 `ROUTES.md`, `materials-track.md`), and the starter with a `pending` pin,
 without a byte of the registration or a module of the pinned outcome code
-changed (see "Discoveries", part 3). Part 4 is not approved.
+changed (see "Discoveries", part 3).
+
+**Part 4 (2026-11-29).** Part 3 merged as 0e293d6 (#640) and the owner
+started part 4 the same day. The starter's pin moved from `pending` to
+0e293d65f4d1399fd5f1977f992ac5c37103ade2, which ends the skip of the at-pin check; the documents that said
+`pending` say the pin. The supervisor made the change by hand.
 
 **The registration below is no longer a draft. It is frozen when this
 text is on `main` after the owner's approving review** of the exact head

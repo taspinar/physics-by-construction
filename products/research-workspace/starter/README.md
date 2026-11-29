@@ -32,12 +32,11 @@ just past it. That one is yours to check.
 ## The pin
 
 `pyproject.toml` installs `pbc` from the repository by its Git address, at
-the `rev` it names. Until the starter's first pin bump (a small change after
-its feature merged into `main`) the `rev` is `pending`, which uv cannot
-install: in a copy, set it to the commit of `main` you want to build on, or
-work inside the repository (below). The repository's `starters` check runs
-these tests against its current tree and names the skip of the check at the
-pin (`docs/products.md`, "The starter and its pin").
+the `rev` it names: a commit of `main` whose verification passed, so a copy
+installs what was verified. The repository's `starters` check runs these
+tests against its current tree and at the pin (`docs/products.md`, "The
+starter and its pin"). To build on a later commit of `main`, set the `rev`
+to it in your copy.
 
 ## Copy it
 
@@ -48,7 +47,6 @@ cp -R products/research-workspace/starter my-workspace
 mkdir my-workspace/data
 cp data/samples/cobe-firas-monopole/firas_monopole_spec_v1.txt my-workspace/data/
 cd my-workspace
-# set rev in pyproject.toml to a commit of main first (see "The pin")
 uv sync
 uv run pytest
 ```

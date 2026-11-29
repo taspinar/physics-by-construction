@@ -292,7 +292,7 @@ A decision is not evidence: G1 and G2 stay `inconclusive` in the log.
 - `materials-track.md`: the optional materials track, a design only, never
   a dependency of the capstone's criteria.
 - `starter/`: the project you copy, with a worked example question and its
-  tests; its pin is `pending` until its first pin bump.
+  tests, pinned to a verified commit of `main`.
 
 Data: NASA COBE FIRAS / LAMBDA; Fixsen et al. 1996, ApJ 473, 576. We
 acknowledge the use of the Legacy Archive for Microwave Background Data
