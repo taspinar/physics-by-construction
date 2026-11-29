@@ -21,6 +21,8 @@ assessed further.
 | **Reproducible.** Another person gets the same records | The same inputs give the same report from a fresh clone, without a model account or a bench; the inputs are declared samples with their digests | Reproducible with a step not written down | Results that cannot be produced again | `WORKFLOW.md`; two runs compared; `verify` |
 
 A question built from the starter is assessed by its ten tests, which must
-pass unchanged, and by the rows "Registration before the result" (the
+pass unchanged (they do not check that every threshold has a boundary
+case at its value and just past it; the assessor reads that in
+`BOUNDARY_CASES`), and by the rows "Registration before the result" (the
 commit of `registration.toml` before the analysis), "Typed discrepancies",
 and "Scope of the conclusion".

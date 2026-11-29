@@ -1604,7 +1604,7 @@ dependency group.
     stated with branch b4 as its evidence, then asked. Planck's law and the
     linear model of the residual are stated with every symbol before the
     fit is used (no lesson teaches Planck's law). Every excerpt of a pinned
-    module is by object or by line range (`firas.fit` lines 14 to 24, which
+    module is by object or by line range (`firas.fit` lines 15 to 24, which
     holds the definition of `keep` the selection uses); the drawing
     functions are Source links, and the one transformation inside
     `draw_spectrum` (the residual minus the fitted templates) is stated

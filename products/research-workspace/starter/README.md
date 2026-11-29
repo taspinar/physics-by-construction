@@ -24,7 +24,10 @@ marked `YOUR WORK`:
 
 What both must satisfy is `SPECIFICATION.md`; the tests in
 `tests/test_starter.py` hold any question to it, yours as well as the
-example. Change your files, not the tests.
+example. Change your files, not the tests. One requirement of the
+specification the tests cannot check, because they do not know your
+thresholds: that each appears in a boundary case exactly at its value and
+just past it. That one is yours to check.
 
 ## The pin
 

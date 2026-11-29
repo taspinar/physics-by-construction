@@ -1301,7 +1301,9 @@ materials track as a design only, criterion 5), and `starter/`. The
 starter carries a worked example question (does the FIRAS monopole ask for a
 chemical-potential distortion?) that the learner replaces by their own; its
 ten tests hold any registration and rule to the workspace's rules, so they
-pass from the start and need no skip. Its pin is `pending` until part 4,
+pass from the start and need no skip (the coverage of each threshold by a
+boundary case is the specification's requirement and the learner's to
+check; the tests do not know the thresholds). Its pin is `pending` until part 4,
 and the `starters` check names the skip of the check at the pin.
 
 **The boundary of the products.** The RR8 page is the second page that runs

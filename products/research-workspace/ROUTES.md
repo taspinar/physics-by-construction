@@ -13,7 +13,9 @@ before the analysis runs, and its rule and analysis in
 `starter/my_workspace/analysis.py`, as `starter/SPECIFICATION.md`
 describes them. The ten tests of `starter/tests/test_starter.py` hold any
 question to the workspace's rules; they pass on the worked example and
-must pass, unchanged, on yours. Commit the registration before you run
+must pass, unchanged, on yours. They do not know your thresholds: that
+each appears in a boundary case exactly at its value and just past it
+(step 3 below) is yours to check. Commit the registration before you run
 `evaluate` on the data: the order of the commits is what shows that the
 rule came first.
 

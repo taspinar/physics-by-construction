@@ -285,7 +285,7 @@ residual spectrum, each frequency weighted by its uncertainty:
 
 ```{python}
 #| echo: false
-excerpt(firas.fit, lines=(14, 24))
+excerpt(firas.fit, lines=(15, 24))
 ```
 
 The covariance of the scaled design matrix gives the statistical standard
@@ -755,10 +755,13 @@ excerpt(registration.problems)
 ```
 
 A question of your own passes the tests when no outcome is predicted by
-two explanations, each threshold appears in a boundary case at its value
-and just past it, and the analysis reaches a registered outcome on the
-data. The tests cannot tell whether the rule was written before the data
-were seen; the order of your commits can.
+two explanations, each boundary case gives the outcome you stated for it,
+the cases reach every outcome, and the analysis reaches a registered
+outcome on the data. Two things the tests cannot tell. Whether each
+threshold appears in a boundary case at its value and just past it is
+yours to check, because the tests do not know your thresholds. Whether
+the rule was written before the data were seen, the order of your commits
+shows.
 :::
 :::
 
