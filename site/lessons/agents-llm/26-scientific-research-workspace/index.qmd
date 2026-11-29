@@ -413,8 +413,8 @@ source_link(experiment.draw_spectrum, figure=True)
 [After its fit of a temperature shift and a Galactic term the file leaves a
 weighted rms deviation of `{python} result["rms"]` parts per million of the
 peak brightness, against the paper's `{python} result["rms-published"]`,
-and a temperature shift of `{python} result["dt"]` ± `{python}
-result["sigma-dt"]` microkelvin from the file's
+and a temperature shift of `{python} result["dt"]` ±
+`{python} result["sigma-dt"]` microkelvin from the file's
 reference.]{.claim type="experimentally-supported" scope="the LAMBDA file,
 diagonal weights, statistical uncertainties only; the file's residuals are
 the paper's own fit, so the agreement is by construction"
@@ -439,8 +439,8 @@ those with a type and the check that supports it; the rule of
 and is marked so.]{.claim type="experimentally-supported" scope="the
 registered criteria of the reproduction track on the LAMBDA file"
 evidence="firas-rows fixsen-1996-firas-spectrum"} The temperature is the
-instructive row. The fit returns $T_\mathrm{fit} =$ `{python}
-result["t-fit"]` K, and the paper reports `{python} result["t-published"]`
+instructive row. The fit returns $T_\mathrm{fit} =$
+`{python} result["t-fit"]` K, and the paper reports `{python} result["t-published"]`
 ± `{python} result["t-published-error"]` K. The branch `b4` takes the
 residuals against a blackbody at `{python} result["b4-reference"]` K
 instead, and the fit returns `{python} result["t-fit-b4"]` K: the fitted
@@ -508,8 +508,8 @@ result.table("coil-controls")
 ```
 
 [Every simulated control gives the outcome its explanation predicts, a loss
-too steep for `G1` gives its undecidable case, and `{python}
-result["boundary-passed"]` of `{python} result["boundary-cases"]` constructed
+too steep for `G1` gives its undecidable case, and
+`{python} result["boundary-passed"]` of `{python} result["boundary-cases"]` constructed
 cases at the thresholds give the outcome the registration's words
 give.]{.claim type="numerically-verified" scope="simulated sessions at the
 pilot's noise level and constructed inputs; no measurement"

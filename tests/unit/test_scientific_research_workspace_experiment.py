@@ -145,6 +145,15 @@ def test_the_revised_claim_introduces_no_cause(results):
     claim = numbers(results)["revised-claim"]
     assert "the cause is not established" in claim
     assert "does not decide" in claim
+    # Shown as the page prints it, with typographic apostrophes; the words
+    # are those recorded in followup-2026-11-28.toml.
+    recorded = next(
+        v["reason"]
+        for v in rr8.recorded_verdicts()["decision"]
+        if v["decision"] == "revised"
+    )
+    assert "'" in recorded and "'" not in claim
+    assert claim == recorded.replace("'", "\u2019")
 
 
 @pytest.mark.parametrize("label", sorted(dataset_figures(PAGE)))

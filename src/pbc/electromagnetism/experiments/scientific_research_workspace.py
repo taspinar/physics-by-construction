@@ -544,10 +544,12 @@ def original_track(experiment: Experiment, summary: dict) -> None:
         "The verdicts and the revised claim of the follow-up, as recorded in"
         " followup-2026-11-28.toml and entered into the project's log.",
     )
-    experiment.number(
-        "revised-claim",
-        next(v["reason"] for v in verdicts["decision"] if v["decision"] == "revised"),
+    claim = next(
+        v["reason"] for v in verdicts["decision"] if v["decision"] == "revised"
     )
+    # As the page prints it: Pandoc's smart punctuation turns the recorded
+    # apostrophes into typographic ones, and the page is compared by its text.
+    experiment.number("revised-claim", claim.replace("'", "\u2019"))
     status = summary["status"]
     experiment.number("coil-claims", len(status), "d")
     experiment.number("coil-problems", len(summary["problems"]), "d")
