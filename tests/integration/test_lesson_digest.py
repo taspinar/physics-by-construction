@@ -630,3 +630,196 @@ def test_the_tools_of_the_data_package_are_those_of_the_data_use_analysis():
     from pbc.authoring.digest import _DATA_TOOLS
 
     assert _DATA_TOOLS == TOOLS
+
+
+# -- declared inputs (ADR 014 decision 1, addendum of F155) ---------------------
+
+UNDECIDED = (
+    "from pbc.data.pipeline import EXPECTED_DIR\n\n"
+    "NAMES = tuple(f'r{i}.txt' for i in ('',))\n"
+    "PILOT_FILES = tuple(f'data/samples/ds2/{n}' for n in ('s.csv',))\n\n"
+    "def check(root):\n"
+    "    return [root / p for p in PILOT_FILES], EXPECTED_DIR / NAMES[0]\n"
+)
+WHOLE = (
+    "from pathlib import Path\n\nROOT = Path(__file__).parents[3]\n\n"
+    "def read(name):\n    return (ROOT / name).read_text()\n"
+)
+DECLARATION = "src/pbc/mech/digest-inputs.toml"
+
+
+def _declare(root: Path, reads: dict[str, list[str]]) -> None:
+    text = "".join(
+        f'[modules."{name}"]\nreads = {paths!r}\n'.replace("'", '"')
+        for name, paths in reads.items()
+    )
+    _write(root, DECLARATION, text)
+
+
+@pytest.mark.parametrize(
+    ("use", "reads", "fragment"),
+    [
+        (UNDECIDED, ["data/samples/ds2"], "cannot be followed"),
+        (WHOLE, ["reports/expected/r.txt"], "whole repository"),
+    ],
+)
+def test_a_declaration_stands_for_the_reads_it_names(repository, use, reads, fragment):
+    # Without a declaration the lesson has no digest, as before.
+    _expectations(repository, use)
+    assert fragment in reason(repository)
+    _declare(repository, {"report.py": reads})
+    before = digest(repository)
+    assert before is not None
+    files = Digester(repository).lesson_files(repository / LESSON)
+    assert DECLARATION in files
+    # A declared file, and the declaration itself, are inputs.
+    declared = "data/samples/ds2/s.csv" if "ds2" in reads[0] else reads[0]
+    assert declared in files
+    _write(repository, declared, "changed\n")
+    after = digest(repository)
+    assert after not in {None, before}
+    _write(repository, DECLARATION, (repository / DECLARATION).read_text() + "# x\n")
+    assert digest(repository) not in {None, after}
+    # A lesson that does not reach the module keeps its digest.
+    other = Digester(repository).digest(repository / "site/lessons/s/02-two")
+    assert other.value is not None
+
+
+def test_the_uses_a_declaration_stands_for_are_listed(repository):
+    _expectations(repository, UNDECIDED)
+    _declare(repository, {"report.py": ["data/samples/ds2"]})
+    module = repository / "src/pbc/mech/report.py"
+    assert Digester(repository).declared_uses(module) == ["PILOT_FILES"]
+    # A followable use of the module stays an input of its own: a computed
+    # name below EXPECTED_DIR is the whole directory.
+    files = Digester(repository).lesson_files(repository / LESSON)
+    assert {"reports/expected/r.txt", "reports/expected/other.txt"} <= set(files)
+
+
+def test_a_declaration_covers_only_the_modules_it_names(repository):
+    _expectations(repository, UNDECIDED)
+    _declare(repository, {"top.py": ["data/samples/ds2"]})
+    assert "PILOT_FILES may be a path" in reason(repository)
+
+
+@pytest.mark.parametrize(
+    ("reads", "fragment"),
+    [
+        ({"report.py": ["reports/missing.txt"]}, "missing"),
+        ({"report.py": ["../outside"]}, "leaves the repository"),
+        ({"report.py": ["."]}, "whole repository"),
+        ({"report.py": []}, "no list of paths"),
+        ({"gone.py": ["data/samples/ds2"]}, "not a module beside it"),
+    ],
+)
+def test_a_declaration_that_cannot_be_trusted_gives_no_digest(
+    repository, reads, fragment
+):
+    _expectations(repository, UNDECIDED)
+    _declare(repository, reads)
+    assert fragment in reason(repository)
+
+
+def test_a_declaration_that_cannot_be_read_gives_no_digest(repository):
+    _expectations(repository, UNDECIDED)
+    _write(repository, DECLARATION, "modules = [\n")
+    assert "cannot be read" in reason(repository)
+
+
+def test_a_declared_dataset_is_followed_by_name(repository):
+    _expectations(repository, UNDECIDED.replace("ds2", "ds9"))
+    _write(repository, "data/samples/ds9/s.csv", "9\n")
+    _write(repository, "data/registry/ds9.yaml", "id: ds9\n")
+    # The module names the dataset only in a computed string: the
+    # declaration names it.
+    _declare(repository, {"report.py": ["data/samples/ds9/s.csv"]})
+    files = Digester(repository).lesson_files(repository / LESSON)
+    assert {"data/samples/ds9/s.csv", "data/registry/ds9.yaml"} <= set(files)
+    assert "data/samples/ds2/s.csv" not in files
+
+
+WORKSPACE = REPO_ROOT / "src/pbc/products/research_workspace"
+RR8 = REPO_ROOT / "site/lessons/agents-llm/26-scientific-research-workspace"
+# Every use in the pinned modules of the research workspace that its
+# declaration stands for: a new one fails here until the declaration and this
+# list are brought up to date.
+DECLARED_USES = {
+    "graph.py": ["REPO_ROOT / configuration['sample']"] * 2,
+    "original.py": ["PILOT_FILES", "REPO_ROOT / path", "REPO_ROOT / path"],
+    "project.py": ["REPO_ROOT / path"],
+}
+
+
+def _under(path: str, declared: list[tuple[str, ...]]) -> bool:
+    parts = tuple(Path(path).parts)
+    return any(parts[: len(d)] == d for d in declared)
+
+
+def test_the_declaration_of_the_research_workspace_is_current():
+    from pbc.products.research_workspace import graph, original
+
+    digester = Digester(REPO_ROOT)
+    uses = {
+        p.name: digester.declared_uses(p)
+        for p in sorted(WORKSPACE.glob("*.py"))
+        if digester.declared_uses(p)
+    }
+    assert uses == DECLARED_USES
+    declared = {name: digester.declaration(WORKSPACE / name) for name in uses}
+    # The values those uses take: the pilot's files (original's run record
+    # holds them), and the sample of every branch (project's run record
+    # holds graph.SAMPLE).
+    assert all(_under(p, declared["original.py"]) for p in original.PILOT_FILES)
+    samples = {c["sample"] for c in graph.branch_configurations().values()}
+    assert samples == {graph.SAMPLE}
+    assert _under(graph.SAMPLE, declared["graph.py"])
+    assert _under(graph.SAMPLE, declared["project.py"])
+    assert digester.digest(RR8).value is not None
+
+
+AUDIT = """\
+import json, sys
+
+opened = set()
+
+
+def hook(event, args):
+    if event == "open" and isinstance(args[0], str):
+        opened.add(args[0])
+
+
+sys.addaudithook(hook)
+from pbc.electromagnetism.experiments import scientific_research_workspace as e
+
+e.run()
+json.dump(sorted(opened), sys.stdout)
+"""
+
+
+def test_every_file_the_page_of_the_research_workspace_reads_is_an_input():
+    # The page runs the experiment, which runs the product's tracks on its
+    # examples; every file of the repository it opens is in the digest.
+    import json
+    import subprocess
+    import sys
+
+    run = subprocess.run(
+        [sys.executable, "-c", AUDIT],
+        cwd=REPO_ROOT,
+        capture_output=True,
+        text=True,
+        check=True,
+    )
+    root = REPO_ROOT.resolve()
+    opened = set()
+    for name in json.loads(run.stdout):
+        path = Path(name).resolve()
+        if not path.is_relative_to(root) or not path.is_file():
+            continue
+        relative = path.relative_to(root)
+        if relative.parts[0] == ".venv" or "__pycache__" in relative.parts:
+            continue
+        opened.add(relative.as_posix())
+    assert any(p.startswith("data/samples/ad3-rlc-pilot/") for p in opened)
+    files = {k.removeprefix("shared:") for k in Digester(REPO_ROOT).lesson_files(RR8)}
+    assert sorted(opened - files) == []

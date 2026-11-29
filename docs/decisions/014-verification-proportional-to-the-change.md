@@ -666,3 +666,49 @@ job timeout at 45 minutes until that record exists.
   the one `build` job of ADR 012, which fits the budget of decision 7 up
   to the shard size, 32 lessons; no lesson feature takes the count past
   it before F113 is delivered.
+
+### Addendum to decision 1 (Issue #619, 2026-11-29): declared inputs of modules the digest cannot follow
+
+The capstone page RR8 (`site/lessons/agents-llm/26-scientific-research-workspace`)
+runs the research workspace of `src/pbc/products/research_workspace`. Three
+of its modules (`original.py`, `project.py`, `graph.py`) build repository
+paths that decision 1 does not follow: a computed tuple of sample files
+(`PILOT_FILES`, a constant that may be a path) and `REPO_ROOT / path` with a
+computed part (a path that names the whole repository). By decision 1 the
+page had no digest, so every pull request would be a full run. The modules
+are pinned outcome code (`graph.OUTCOME_MODULES`, the frozen registration of
+F155): no byte of them may change. On 2026-11-29 the owner chose to extend
+the digest with a declaration, recorded on Issue #619 ("option B").
+
+- **The declaration.** A file `digest-inputs.toml` beside the modules of a
+  package names, for a module of that directory, the repository paths it
+  reads (`[modules."original.py"] reads = ["data/samples/ad3-rlc-pilot"]`).
+  It lives beside the modules, not in them, so that pinned code stays
+  unchanged; the digest finds it by the module's directory.
+- **What it changes.** For a module the declaration names, the uses that
+  decision 1 would fail on (a constant that may be a path and cannot be
+  followed; a path that names the whole repository) are replaced by the
+  declared paths. Every other use of that module is followed as before, and
+  every other unfollowable case (a dynamic import, `__file__` that is not a
+  path, a path that leaves the repository) still gives no digest. A
+  declared path into a data directory is followed by the dataset's name,
+  as decision 1 follows every dataset; a data directory without a name is
+  every dataset. The declaration file is itself an input of the lessons
+  that reach a declared module, so that changing it changes their digest.
+- **What it does not change.** A module that is unfollowable and has no
+  declaration, or that the declaration does not name, gives no digest, as
+  before. A declaration that cannot be read, names a module that is not
+  beside it, or names a path that is missing, leaves the repository, or is
+  the whole repository, gives no digest to any lesson that reaches a module
+  of its directory.
+- **Its limit, and the check that bounds it.** The digest cannot see
+  whether a declaration is complete: it trusts the paths a declaration
+  names for the uses it stands for. Two tests of
+  `tests/integration/test_lesson_digest.py` bound that trust for the
+  research workspace: one lists every use the declaration stands for,
+  as source text, so that a new one fails until the declaration and the
+  list are reviewed, and checks that the values those uses take
+  (`PILOT_FILES`, the sample of every branch) lie under the declared
+  paths; the other runs the page's experiment under an audit hook and
+  checks that every repository file it opens is an input of RR8's digest.
+  A new declaration for another package needs the same two tests.
