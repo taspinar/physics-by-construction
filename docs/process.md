@@ -38,7 +38,9 @@ run the commands is in `docs/development.md`, the invariants in
   `src/pbc/authoring/digest.py`, `src/pbc/authoring/selection.py`): a lesson
   is unchanged when the digest of its inputs equals the base's; a shared
   input, a missing digest, a differing check identity, or a missing or
-  rejected base gives a full run. The base is the result of the latest `push`
+  rejected base gives a full run. A module whose reads the digest cannot
+  follow may name them in a `digest-inputs.toml` beside it (ADR 014,
+  addendum to decision 1 of 2026-11-29). The base is the result of the latest `push`
   run on `main` whose `verify` succeeded, accepted only by that run's record
   (`scripts/fetch-base.sh`, `scripts/collect-base.sh`; ADR 020 decision 7). A
   run on `main` takes no base (ADR 014 decision 4).

@@ -566,11 +566,7 @@ references:
       temperature, not here. Mather et al. 1994 (the earlier FIRAS limits)
       was not opened. The 1996 paper is the one whose Table 4 the dataset
       holds, and the only one whose fit the reproduction track regenerates.
-    lessons: []
-    reserved: >-
-      The reproduction track of the Scientific Research Workspace (F155 part
-      1, Issue #619) quotes these statements as its source evidence; the
-      capstone page RR8 (F155 part 3) will name the key.
+    lessons: [scientific-research-workspace]
     last-checked: 2026-11-25
     licence: >-
       arXiv non-exclusive distribution licence; the paper is the publisher's

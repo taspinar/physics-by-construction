@@ -32,8 +32,13 @@ the known locations, a module or file that is missing, a use of ``__file__``
 that is not a path, a path constant that names the whole repository or leaves
 it, the use of a constant that may be a path and whose value cannot be
 followed, such as ``EXPECTED_DIR = make_expected_dir()``), the lesson has no
-digest and the run is a full run. ``python -m
-pbc.authoring.digest`` writes the digests of every lesson.
+digest and the run is a full run. A module may declare, in a
+``digest-inputs.toml`` beside it (``DECLARATION``), the repository paths it
+reads through a path that names the whole repository or a constant that may
+be a path: those uses are then replaced by the declared paths, which are
+inputs with the declaration itself (ADR 014, addendum to decision 1 of
+2026-11-29). ``python -m pbc.authoring.digest`` writes the digests of every
+lesson.
 """
 
 import argparse
@@ -42,6 +47,7 @@ import hashlib
 import json
 import re
 import sys
+import tomllib
 from dataclasses import dataclass
 from pathlib import Path
 
@@ -52,6 +58,10 @@ from pbc.authoring.repository import REPOSITORY_ROOT
 FORMAT = 1
 LESSONS = "site/lessons"
 PAGE = "index.qmd"
+# The file beside the modules of a package that declares, for a module whose
+# reads this analysis cannot follow, the repository paths it reads (ADR 014
+# decision 1, addendum of F155).
+DECLARATION = "digest-inputs.toml"
 
 _PACKAGE_ROOT = "src"
 _PINS = ("pyproject.toml", "uv.lock", ".python-version")
@@ -238,6 +248,8 @@ class Digester:
         self._constants: dict[Path, dict[str, _Value]] = {}
         self._used: dict[Path, list[tuple[str, ...]] | str] = {}
         self._broken: dict[Path, str] = {}
+        self._declarations: dict[Path, dict[str, list[tuple[str, ...]]] | str] = {}
+        self._declared_uses: dict[Path, list[str]] = {}
 
     # -- files ---------------------------------------------------------------
 
@@ -562,11 +574,21 @@ class Digester:
         return None
 
     def _used_paths(
-        self, trees: list[ast.AST], scope: _Scope, definitions: set[int]
+        self,
+        trees: list[ast.AST],
+        scope: _Scope,
+        definitions: set[int],
+        declared: list[str] | None = None,
     ) -> list[tuple[str, ...]]:
         """The paths below the repository that ``trees`` use: each use of
         ``__file__`` or of a path constant, extended by the lexical steps
-        around it. The value of a constant in ``definitions`` is no use."""
+        around it. The value of a constant in ``definitions`` is no use.
+
+        For a module with a declaration (``DECLARATION``), ``declared``
+        collects, as source text, the uses that its declaration stands for
+        instead of failing on them: a constant that may be a path and cannot
+        be followed, and a path that names the whole repository (one put
+        together with a computed part, ``REPO_ROOT / path``)."""
         found = []
         for tree in trees:
             parents = {
@@ -580,6 +602,9 @@ class Digester:
                 if not isinstance(node.ctx, ast.Load):
                     continue  # a name assigned, not used
                 value = self._constant(node, scope)
+                if isinstance(value, _Undecided) and declared is not None:
+                    declared.append(ast.unparse(node))
+                    continue
                 if isinstance(value, _Undecided):
                     raise Unfollowable(
                         f"{value.name} may be a path and cannot be followed"
@@ -609,13 +634,17 @@ class Digester:
                         "a module uses __file__ in a way that cannot be followed"
                     )
                 path = self._evaluate(top, scope)
+                if path == () and declared is not None:
+                    declared.append(ast.unparse(parents.get(id(top), top)))
+                    continue
                 if path is not None:
                     found.append(path)
         return found
 
     def _module_uses(self, file: Path, tree: ast.AST) -> list[tuple[str, ...]]:
         """The paths that a module of ``pbc`` uses, outside the definitions
-        of its own path constants."""
+        of its own path constants; for a module with a declaration, without
+        the uses its declaration stands for (``declared_uses``)."""
         if file not in self._used:
             scope = self._scope([tree], self._package(file), file)
             scope.paths.update(self._module_constants(file))
@@ -626,14 +655,91 @@ class Digester:
                 and node.value
                 and self._evaluate(node.value, scope) is not None
             }
+            declared = [] if self.declaration(file) is not None else None
             try:
-                self._used[file] = self._used_paths([tree], scope, definitions)
+                self._used[file] = self._used_paths(
+                    [tree], scope, definitions, declared
+                )
+                if declared is not None:
+                    self._declared_uses[file] = declared
             except Unfollowable as error:
                 self._used[file] = f"{self._label(file)}: {error}"
         used = self._used[file]
         if isinstance(used, str):
             raise Unfollowable(used)
         return used
+
+    # -- declared inputs ----------------------------------------------------------
+
+    def declaration(self, file: Path) -> list[tuple[str, ...]] | None:
+        """The repository paths that the declaration beside a module names
+        for it (``DECLARATION``), or None when it has none.
+
+        A declaration that cannot be read, that names a module which is not
+        there, or a path which leaves the repository, names all of it, or
+        is missing, is no declaration this analysis can trust: the lessons
+        that reach a module of its package have no digest."""
+        directory = file.parent
+        if directory not in self._declarations:
+            self._declarations[directory] = self._read_declaration(directory)
+        declarations = self._declarations[directory]
+        if isinstance(declarations, str):
+            raise Unfollowable(declarations)
+        return declarations.get(file.name)
+
+    def _read_declaration(
+        self, directory: Path
+    ) -> dict[str, list[tuple[str, ...]]] | str:
+        path = directory / DECLARATION
+        if not path.is_file():
+            return {}
+        label = self._label(path)
+        try:
+            text = tomllib.loads(path.read_text(encoding="utf-8"))
+        except (OSError, UnicodeDecodeError, tomllib.TOMLDecodeError) as error:
+            return f"{label} cannot be read: {error}"
+        modules = text.get("modules")
+        if set(text) != {"modules"} or not isinstance(modules, dict) or not modules:
+            return f"{label} declares no modules"
+        found: dict[str, list[tuple[str, ...]]] = {}
+        for name, entry in modules.items():
+            reads = entry.get("reads") if isinstance(entry, dict) else None
+            if (
+                not (directory / name).is_file()
+                or not name.endswith(".py")
+                or "/" in name
+            ):
+                return f"{label} declares {name}, which is not a module beside it"
+            if (
+                set(entry) != {"reads"}
+                or not isinstance(reads, list)
+                or not reads
+                or not all(isinstance(r, str) for r in reads)
+            ):
+                return f"{label}: {name} declares no list of paths it reads"
+            paths = []
+            for read in reads:
+                try:
+                    parts = _join((), read)
+                except Unfollowable as error:
+                    return f"{label}: {name}: {error}"
+                if not parts:
+                    return f"{label}: {name} declares the whole repository"
+                if not self.root.joinpath(*parts).exists():
+                    return f"{label}: {name} declares {read}, which is missing"
+                paths.append(parts)
+            found[name] = paths
+        return found
+
+    def declared_uses(self, file: Path) -> list[str]:
+        """The uses of a module with a declaration that the declaration
+        stands for, as source text (for the test that keeps a declaration
+        current)."""
+        tree = self._tree(file)
+        if tree is None or self.declaration(file) is None:
+            return []
+        self._module_uses(file, tree)
+        return list(self._declared_uses.get(file, []))
 
     def _path_entries(self, path: tuple[str, ...]) -> dict[str, str]:
         """The files below a path that a lesson uses, with the hash of each;
@@ -739,6 +845,19 @@ class Digester:
                 if "authoring" in module_file.parts:
                     continue
                 paths += self._module_uses(module_file, module_tree)
+                for declared in self.declaration(module_file) or []:
+                    files[module_file.parent / DECLARATION] = None
+                    # A dataset is followed by name, as everywhere: a path
+                    # into its directory is the dataset, a data directory
+                    # without a name is every dataset.
+                    if declared[0] != "data" or (
+                        len(declared) > 1 and declared[1] not in _DATA_KINDS
+                    ):
+                        paths.append(declared)
+                    elif len(declared) > 2:
+                        named.add(declared[2])
+                    else:
+                        everything = True
                 strings = _strings(module_tree)
                 found = _named(ids, strings)
                 named |= found

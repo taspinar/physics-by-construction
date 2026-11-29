@@ -1,0 +1,833 @@
+---
+title: "Capstone: the Scientific Research Workspace"
+description: >-
+  A local research application that keeps the question and every question
+  considered, a plan registered before any result, the run graph with its
+  failed branches, typed discrepancies, review findings, the human's
+  decisions, and a report in which every claim has its run or source link
+  and its evidence status; run here on a published spectrum that does not
+  fully reproduce and on a registered bench experiment that did not decide
+  its question.
+lesson:
+  id: scientific-research-workspace
+  strand: agents-llm
+  order: 26
+  difficulty: 3
+  course: electromagnetism
+  slot: RR8
+  experiment: pbc.electromagnetism.experiments.scientific_research_workspace
+  methods: [measured-data, simulation]
+  outcomes:
+    - Register a question with competing explanations, each predicting an outcome no other one predicts, before any result is seen
+    - Reproduce a published fit from its documented inputs and report every difference with its type and the check that supports it
+    - Tell a result that agrees by construction from one that is independent evidence
+    - Report a registered experiment that decided nothing as a result, with every attempt and reading kept and no cause invented
+    - Read a report by the evidence status of each claim, never as a proof that the investigation succeeded
+  related: []
+  format: 2
+  preview: fig-firas-spectrum
+  prerequisites:
+    lessons: [checkable-reports-and-research-memory, discrepancies-and-follow-up-experiments, rlc-circuit-measurements]
+    outside:
+      - "Statistics: weighted least squares, chi-square, and the standard error of a fitted parameter"
+---
+
+```{python}
+#| echo: false
+from pbc.authoring import data_card, excerpt, lesson_header, reproduce_this, source_link
+from pbc.electromagnetism.experiments import scientific_research_workspace as experiment
+from pbc.products.research_workspace import (
+    coil,
+    discrepancy,
+    firas,
+    log,
+    registration,
+    report,
+)
+
+result = experiment.run()
+lesson_header()
+```
+
+The lessons of this path built an investigation in parts: a question chosen
+among others and archived with the reasons, a plan frozen before it ran, the
+literature mapped to claims, a pipeline that resumes only from a valid
+state, reviewers whose findings are decided by a recomputed check, a
+follow-up experiment that discriminates between explanations, and a report
+whose numbers resolve to records. This capstone puts them into one program
+you can run on your own machine, and asks the question the parts leave open:
+**how do you know that a research report's conclusions follow from its
+evidence, also when a published result does not reproduce or an experiment
+decides nothing?**
+
+The program is the *Scientific Research Workspace*, the package
+`pbc.products.research_workspace` with its learner material in
+`products/research-workspace/`. It runs two kinds of investigation. The
+*reproduction track* regenerates the spectrum fit of a well-known paper, the
+COBE FIRAS measurement of the cosmic microwave background, from the data
+file an archive distributes. The *original track* asks why the series RLC
+circuit of the physical pilot behaves unlike its ideal model, registers a
+follow-up experiment before any measurement, and applies its rules to the
+bench session that was then made. It is an educational research workspace,
+not a substitute for peer review: it assesses no novelty, and a limited
+search certifies nothing.
+
+**What kind of evidence this page shows.** Both tracks run in the build,
+now, on committed samples of declared datasets: nothing is measured, no
+model is called, and no account is used. The measurements are the FIRAS
+file and the owner's bench session; the positive controls are simulated
+from seeds. The workspace's agent reviewer is not run here: its committed
+fixture is a placeholder written by a scripted policy, and the page shows
+the scripted reviewer's recomputed checks instead.
+
+## Assumptions
+
+**The brief.** What the workspace must do, in words, apart from the choices
+made to meet it.
+
+1. **Registered before it runs.** The question, the competing explanations,
+   the rule that turns measured quantities into an outcome, a withheld
+   part, and the stopping conditions are recorded before any result is
+   seen, and a rule set after a result is marked as such wherever it is
+   shown.
+2. **Explanations that can lose.** No outcome of a rule is predicted by two
+   explanations, so that every outcome counts against at least one.
+3. **Discrepancies typed, never explained away.** A value that does not
+   reproduce is reported with a type (input, method, uncertainty,
+   numerical, or unexplained) and the recorded check that supports it.
+4. **Negative results kept.** A failed branch, a rejected question, a
+   failed attempt at the bench, and an inconclusive outcome are results and
+   stay in the record.
+5. **Every claim traceable.** Each claim of a report names its run or its
+   source and carries an evidence status; producing the report is never
+   shown as proof of success.
+6. **Runs without a model account.** Both tracks run end to end from a
+   clone, without a key, a bench, or a network.
+
+**The choices.** A project is a directory with append-only, digested
+chains: the question archive, the follow-up log, and the evidence ledger.
+The interface is one static HTML file the command line writes; decisions
+are commands. Each track has its own registered rules; the original
+track's registration was frozen on `main` by the owner's approving review
+before the bench session.
+
+**The assumptions of the analyses.**
+
+1. **The spectrum is linear near its reference.** Near the reference
+   temperature of the file, a small temperature shift, the Galactic
+   emission, and the two distortions add linearly to the residual
+   spectrum, as the paper's own fit assumes. A large distortion would not.
+2. **Independent frequencies.** The fit weights each frequency with its
+   own uncertainty, the diagonal only; the paper weights with the
+   covariance between frequencies. The statistical uncertainties may
+   differ for that reason, and the review keeps that open.
+3. **The file is derived data.** The residuals in the file are those left
+   by the paper's own fit, and its blackbody is at a stated reference
+   temperature. What follows from that by construction is not a
+   reproduction.
+4. **The parts are the pilot's.** The registered rules compare the bench
+   session with the pilot's record of the same circuit. If the parts cannot
+   be identified as the pilot's, the registration scopes its conclusions to
+   the circuit that was measured.
+5. **The meter reads what it is pointed at.** The rules of the original
+   track read resistances from a hand multimeter. A meter that does not
+   read a known resistor correctly takes every quantity that rests on it
+   along.
+
+## Understand: why a report is not a proof {#explanation}
+
+A finished report reads well. Its numbers match the records, its sentences
+follow from the numbers, and its figures look like the paper's. None of
+this says that its conclusions follow from evidence. A number can match
+because the input already contained it. A rule can be chosen after the
+data showed which rule would pass. An experiment can fail to decide its
+question, and a fluent summary can still make it sound as if it had.
+
+The workspace answers with records, not with prose. Every claim of its
+report is linked to a run of its ledger or to a quoted passage of a source,
+and carries one of five **evidence statuses**: *completed* (the run that
+supports it finished and its inputs are unchanged), *failed*,
+*inconclusive*, *not evaluated* (its run is missing), and *independently
+checked* (a check that the claim's author did not write recomputed it). The
+report's first lines count the claims in each status and say that the
+report is a summary of records, not a proof. Whether an investigation
+*succeeded* is not one of the statuses.
+
+### The reproduction track
+
+The cosmic microwave background is the thermal radiation left from the
+early universe. The FIRAS instrument on the COBE satellite measured its
+spectrum, and Fixsen and colleagues fitted it in a paper that the
+workspace's register entry quotes. A body in thermal equilibrium at the
+temperature $T$ radiates with the intensity of Planck's law,
+
+$$
+B_\nu(T) = \frac{2 h \nu^3}{c^2}\,\frac{1}{e^{h\nu/k_B T} - 1},
+$$
+
+where $\nu$ is the frequency, $h$ Planck's constant, $c$ the speed of
+light, and $k_B$ Boltzmann's constant; FIRAS reports the frequency as a
+wavenumber $\tilde\nu = \nu / c$ in $\mathrm{cm}^{-1}$. The radiation the
+cosmic expansion lesson describes has this spectrum, cooled by the
+expansion to a temperature near three kelvin.
+
+Near a reference temperature $T_\mathrm{ref}$, small departures from a
+blackbody add linearly to the measured intensity $I_0$:
+
+$$
+I_0(\nu) - B_\nu(T_\mathrm{ref}) = \Delta T\,\frac{\partial B_\nu}{\partial T}
++ G\,g(\nu) + y\,Y(\nu) + \mu\,M(\nu),
+$$
+
+with $\Delta T$ a temperature shift, $g$ the spectrum of the Galaxy scaled
+by $G$, and $Y$ and $M$ the shapes of two distortions that an early release
+of energy would leave: the Compton parameter $y$ and the chemical potential
+$\mu$. A weighted least-squares fit of this sum to the residual spectrum
+gives $\Delta T$, $G$, $y$, and $\mu$ with their statistical standard
+errors. The paper reports a temperature $T_0$, a weighted rms deviation
+from a blackbody, and bounds on $y$ and $\mu$. Can the file reproduce them?
+
+### The original track
+
+The physical pilot of the Autonomous Physics Lab measured a series RLC
+circuit with a programmable instrument, and the ideal model of the
+circuit's parts did not describe it: the measured resonance was lower and
+broader than the parts' labels predict. The dataset of the pilot shows a
+loss in the coil of about `{python} result["pilot-r-l0"]` ohm near the
+resonance that grows with frequency. Two questions follow. `G1`: is that
+loss the coil's resistance to direct current, or a loss that exists only in
+alternating current? `G2`: are its rise with frequency and a growing phase
+residual properties of the circuit, or of the instrument's two input
+channels? The registration answers neither in advance: it names five
+explanations, what each predicts, and the measurements that would decide
+between them, and it was frozen before any of them was made.
+
+### What each feature exercises
+
+Each feature of the workspace is a lesson of this path at work:
+
+- The question archive, with every question assessed and its decision
+  kept: *generating and selecting research ideas*, to compare candidate
+  questions by a rule declared first, with self-ratings never evidence.
+- The registered plan and its freeze: *from a question or publication to a
+  research plan*, to declare the positive control, the baselines, the
+  withheld part, and the stopping conditions before execution.
+- The source evidence, each published value resting on quoted words:
+  *literature, novelty assessment, and evidence maps*, to link a claim to
+  the passage it rests on.
+- The run graph, its branches, and its failed attempt: *reproducible and
+  resumable research pipelines*, to resume only from a valid state and keep
+  what failed.
+- The review, whose findings are accepted through a recomputed check:
+  *multi-agent investigation and scientific review*, to decide a
+  disagreement by evidence, not by agreement.
+- The typed discrepancies and the registered follow-up: *discrepancies,
+  ablations, and follow-up experiments*, to turn a finding into a test
+  that discriminates between explanations.
+- The report and its claims: *independently checkable reports and research
+  memory*, to tie every number to a record and every claim to a status.
+
+## Construct: the essential code {#code}
+
+The excerpts below are the real modules of the workspace, read when this
+page was built. The modules that decide the original track's outcomes are
+pinned by their digest for the follow-up, so they are shown as they are,
+without markers added for this page.
+
+### Explanations that can lose
+
+A registration is refused when its explanations cannot decide anything:
+fewer than two, one that predicts nothing, a prediction the rule cannot
+return, or one outcome predicted by two explanations:
+
+```{python}
+#| echo: false
+excerpt(registration.discriminates)
+```
+
+The last rule is the one that makes the experiment informative. If two
+explanations predict the same outcome, observing it cannot count against
+either of them.
+
+### Evidence only after the freeze
+
+Evidence measured before the registration was frozen, or under a draft, is
+refused:
+
+```{python}
+#| echo: false
+excerpt(registration.admit)
+```
+
+The freeze is a commit on `main`, made by the owner's approving review of
+the exact text; its time comes from that merge, not from the person who
+measures.
+
+### A discrepancy and its type
+
+A value that does not reproduce gets a type, and every type but
+*unexplained* needs a recorded check that supports it. A *method*
+discrepancy must also name what is missing, and an *uncertainty* one the
+other terms of the published budget:
+
+```{python}
+#| echo: false
+excerpt(discrepancy.problems)
+```
+
+*Unexplained* is the honest default: a type is earned by a check, not
+chosen because it sounds better.
+
+### The weighted fit
+
+The reproduction track fits the linear sum of the templates to the
+residual spectrum, each frequency weighted by its uncertainty:
+
+```{python}
+#| echo: false
+excerpt(firas.fit, lines=(15, 24))
+```
+
+The covariance of the scaled design matrix gives the statistical standard
+errors; nothing in it knows the systematic terms of the paper's budget.
+Lines left out above refuse a fit of $y$ and $\mu$ together, which the
+paper calls too similar to fit at once.
+
+### The branch decision
+
+A branch that adds a parameter continues only when it lowers chi-square by
+more than the threshold the plan declared, here
+`{python} result["delta-chi2"]`; every decision carries its reason and what
+would warrant revisiting it:
+
+```{python}
+#| echo: false
+excerpt(firas.decide)
+```
+
+### A registered rule as code
+
+The original track's rule `G1`, as the frozen registration words it, with
+each outcome evaluated apart and the undecidable case first:
+
+```{python}
+#| echo: false
+excerpt(coil.g1_predicates)
+```
+
+```{python}
+#| echo: false
+excerpt(coil.rule_g1)
+```
+
+If two outcomes ever held together, the rule would not return one of them
+quietly; it stops, because the registration says that cannot happen.
+
+### A finding's state, and the report's first lines
+
+A finding that asks for evidence is resolved only by evidence; a revision
+of the prose resolves only a finding about the wording:
+
+```{python}
+#| echo: false
+excerpt(log.state)
+```
+
+The report opens with the count of its claims by evidence status:
+
+```{python}
+#| echo: false
+excerpt(report.banner_lines)
+```
+
+## Experiment: both tracks, run now {#worked-examples}
+
+The page now runs the reference workflow of `products/research-workspace/`
+on its two prepared examples, as `products/research-workspace/WORKFLOW.md`
+gives the commands.
+
+### The reproduction track: the FIRAS spectrum fit
+
+The data are the monopole file of the LAMBDA archive, which holds the
+paper's table of residuals:
+
+```{python}
+#| echo: false
+data_card("cobe-firas-monopole")
+```
+
+The workspace first assessed the questions it could ask of this file and
+archived each with its decision, before any fit:
+
+```{python}
+#| label: firas-questions
+#| echo: false
+result.table("firas-questions")
+```
+
+The absolute temperature is rejected as a question: it rests on the
+calibrator's thermometry, which the derived columns of the file do not
+carry. The registered plan then fixed what counts as reproduced, row by
+row, before the fit ran. The run graph fits the
+`{python} result["points"]` frequencies along branches:
+
+```{python}
+#| label: firas-branches
+#| echo: false
+result.table("firas-branches")
+```
+
+No added parameter lowers chi-square by more than the declared threshold,
+so the data do not ask for a Galactic term, a $y$, or a $\mu$ beyond the
+paper's own fit. A seventh branch, `b6`, tried to fit $y$ and $\mu$
+together; the fit refused it, and the graph keeps it as a failed attempt
+with its reason. Before any row was decided, the positive control fitted
+`{python} result["control-seeds"]` simulated spectra at the file's
+frequencies and uncertainties with a known temperature shift and $y$ put
+in, and recovered the temperature shift in `{python} result["control-t"]`
+and $y$ in `{python} result["control-y"]` of them within two standard
+errors, against the declared floor of `{python} result["control-required"]`:
+the control `{python} result["control-verdict"]`.
+
+```{python}
+#| label: fig-firas-spectrum
+#| echo: false
+#| fig-cap: "The FIRAS monopole and the blackbody at the fitted temperature, and below the residuals: the paper's, with their one-sigma bars, and those the workspace's refit leaves. The two sets coincide because the file's residuals are those of the paper's own fit; a Compton distortion at the regenerated bound would hide inside the bars."
+#| fig-status: processed
+#| fig-dataset: cobe-firas-monopole
+#| fig-artifact: calibrated-observation
+#| fig-alt: "Two stacked panels against wavenumber. Top: the monopole intensity as dots rising to a peak and falling, with a dashed blackbody curve through every dot. Bottom: the residuals near zero at low wavenumbers, as dots with vertical bars and open squares on top of every dot; the bars and the scatter grow at the highest wavenumbers, where the last points fall far below zero with long bars. A dotted curve of a distortion stays close to zero across the panel."
+result.show("fig-firas-spectrum")
+```
+
+The residual after the refit is the file's residual minus the fitted
+temperature shift and Galactic term, recomputed from the committed sample;
+the distortion curve is the shape of $y$ at its regenerated bound, for
+scale.
+
+```{python}
+#| echo: false
+source_link(experiment.draw_spectrum, figure=True)
+```
+
+[After its fit of a temperature shift and a Galactic term the file leaves a
+weighted rms deviation of `{python} result["rms"]` parts per million of the
+peak brightness, against the paper's `{python} result["rms-published"]`,
+and a temperature shift of `{python} result["dt"]` ±
+`{python} result["sigma-dt"]` microkelvin from the file's
+reference.]{.claim type="experimentally-supported" scope="the LAMBDA file,
+diagonal weights, statistical uncertainties only; the file's residuals are
+the paper's own fit, so the agreement is by construction"
+evidence="firas-branches fig-firas-spectrum cobe-firas-monopole"} The
+agreement is real and says little: the file's residuals were taken after
+the paper's own fit, so a refit of the same terms must return almost
+nothing. It confirms that the file and the paper are consistent, not that
+an independent fit agrees.
+
+The rows of the reproduction, each decided by its registered criterion:
+
+```{python}
+#| label: firas-rows
+#| echo: false
+result.table("firas-rows")
+```
+
+[Of the `{python} result["rows"]` rows, `{python} result["rows-reproduced"]`
+are reproduced and `{python} result["rows-not-reproduced"]` are not, each of
+those with a type and the check that supports it; the rule of
+`{python} result["rows-post-hoc"]` rows was set after a fit had been seen
+and is marked so.]{.claim type="experimentally-supported" scope="the
+registered criteria of the reproduction track on the LAMBDA file"
+evidence="firas-rows fixsen-1996-firas-spectrum"} The temperature is the
+instructive row. The fit returns $T_\mathrm{fit} =$
+`{python} result["t-fit"]` K, and the paper reports `{python} result["t-published"]`
+± `{python} result["t-published-error"]` K. The branch `b4` takes the
+residuals against a blackbody at `{python} result["b4-reference"]` K
+instead, and the fit returns `{python} result["t-fit-b4"]` K: the fitted
+temperature follows the file's own reference of `{python} result["t-ref"]`
+K, whatever the reference of the fit. That is the supporting check of the
+type *method*: what is missing is the absolute calibration against the
+instrument's external blackbody, which the file does not carry. The rows of
+$\sigma_y$ and $\sigma_\mu$ are *not reproduced* for another reason: the
+statistical uncertainties of the diagonal fit are smaller than the
+paper's, and the candidate cause is the covariance between frequencies the
+paper weights with. The scripted reviewer recorded that as the finding
+`{python} result["open-finding"]`, which asks for a fit with that
+covariance; no revision of the report's words resolves it, so it stays
+open.
+
+The report counts its `{python} result["firas-claims"]` claims as
+`{python} result["firas-claim-counts"]`, and its first line says that it is
+not a proof. A track in which `{python} result["rows-not-reproduced"]` of
+`{python} result["rows"]` rows do not reproduce is a complete result: each difference is reported, typed, and supported, and
+none is explained away.
+
+::: {.go-deeper ref="fixsen-1996-firas-spectrum"}
+The paper whose fit this track regenerates: how the team calibrated the
+spectrum against its external blackbody, why it weights with the covariance
+between frequencies, and how its bounds on the distortions combine the
+statistical and the systematic terms that the file does not carry.
+:::
+
+### The original track: the coil-loss follow-up
+
+The original track reads the pilot's record and the bench session of the
+registered follow-up:
+
+```{python}
+#| echo: false
+data_card("ad3-rlc-pilot")
+```
+
+```{python}
+#| echo: false
+data_card("ad3-rlc-coil-followup")
+```
+
+The registration names five explanations, each with the one outcome of its
+rule that it predicts:
+
+```{python}
+#| label: coil-explanations
+#| echo: false
+result.table("coil-explanations")
+```
+
+The workspace's check of the explanations reports
+`{python} result["discriminates"]`. Its text was frozen at the merge commit
+`{python} result["freeze-commit"]` on `main`, with the digest
+`{python} result["freeze-digest"]`. Before any measurement, the workspace
+showed that its rules can return each predicted outcome: simulated bench
+sessions under each explanation, written in the owner's format and read
+by the same code, at the noise the pilot's own fits leave.
+
+```{python}
+#| label: coil-controls
+#| echo: false
+result.table("coil-controls")
+```
+
+[Every simulated control gives the outcome its explanation predicts, a loss
+too steep for `G1` gives its undecidable case, and
+`{python} result["boundary-passed"]` of `{python} result["boundary-cases"]` constructed
+cases at the thresholds give the outcome the registration's words
+give.]{.claim type="numerically-verified" scope="simulated sessions at the
+pilot's noise level and constructed inputs; no measurement"
+evidence="coil-controls"} So the rules can decide. Whether a session did is
+a separate question.
+
+**Predict** before you read on. The rule `G1` compares $D$, the loss near
+the resonance minus the coil's resistance read with a multimeter, with its
+uncertainty $u$. Suppose the coil were wound of thin wire, with a large
+resistance to direct current and nothing else. Which outcome of `G1` would
+the session give, and which explanation would it count against?
+
+The owner made the session after the freeze, on the circuit of the pilot,
+and recorded every attempt:
+
+```{python}
+#| label: coil-attempts
+#| echo: false
+result.table("coil-attempts")
+```
+
+The first conditioning sweep was started too early and is kept in full,
+reported as a deviation from the procedure: `{python} result["deviations"]`.
+The multimeter's readings follow. A first set, taken on the wrong range,
+is kept with the dataset; these are the second:
+
+```{python}
+#| label: coil-readings
+#| echo: false
+result.table("coil-readings")
+```
+
+[The meter did not read the series resistor correctly: after its zero,
+the mean of the six readings of the shorted leads (`{python} result["zero"]`
+ohm), is subtracted, the resistor reads `{python} result["r-s-bb"]` ohm, outside the
+band of `{python} result["band-low"]` to `{python} result["band-high"]` ohm
+that its label and tolerance allow.]{.claim type="observational"
+scope="the meter's readings of the session; the cause is not established"
+evidence="coil-readings ad3-rlc-coil-followup"} The registration treats this
+reading as a check of the meter, which decides no outcome; its cause is not
+established. The rules then gave:
+
+```{python}
+#| label: coil-outcomes
+#| echo: false
+result.table("coil-outcomes")
+```
+
+[By the registered rules, `G1` is `{python} result["g1"]` and `G2` is
+`{python} result["g2"]`, and the precondition that the parts are the
+pilot's is `{python} result["precondition"]`, so the pilot's discrepancy
+stays `{python} result["g1-pilot"]` for `G1`.]{.claim
+type="experimentally-supported" scope="the bench session of the
+follow-up, evaluated by the pinned outcome code; every quantity that rests
+on the meter's resistor reading rests on a reading outside its band"
+evidence="coil-outcomes ad3-rlc-coil-followup"} The answer to the
+prediction: a coil of thin wire would make $D$ small against $u$, the
+outcome *accounted*, which the explanation *DC* predicts and *AC* does not.
+The session gave neither *accounted* nor *short*: $D =$
+`{python} result["d"]` ohm is more than twice $u =$ `{python} result["u"]`
+ohm and not more than three times it, and $D$ rests on the resistor reading
+above. `G2` found a measurable mismatch of the channels,
+but neither the shrinking phase residual that *artefact* needs nor the
+rise that *mixed* needs. Each undecided case is an outcome the
+registration names; nothing was refitted, no threshold moved, and the
+session was evaluated by the pinned outcome code, so
+`{python} result["exploratory"]` of its outcomes are marked exploratory.
+
+Two observations need no meter. The phase crossing of the circuit moved by
+`{python} result["crossing-shift"]` Hz between the repeated conditioning
+sweep and the next sweep, and the two channels on one node differ:
+
+```{python}
+#| label: fig-channels
+#| echo: false
+#| fig-cap: "The two input channels on the same node: the phase and the gain of channel two over channel one at the registration's frequencies, against the registered thresholds of a measurable mismatch. Both exceed their thresholds over part of the band."
+#| fig-status: processed
+#| fig-dataset: ad3-rlc-coil-followup
+#| fig-alt: "Two stacked panels against frequency on a logarithmic axis. Top: the phase difference as dots joined by a line, negative everywhere, dipping below the lower dashed threshold line between a few and several tens of kilohertz and rising towards zero at the highest frequencies. Bottom: the gain minus one, near zero at the lowest frequency and falling steadily below the lower dashed threshold, levelling off at the highest frequencies."
+result.show("fig-channels")
+```
+
+[On one node the channels differ by up to `{python} result["max-dphi"]`
+degrees in phase and `{python} result["max-dg"]` in relative gain, above the
+registered thresholds of `{python} result["phase-threshold"]` degrees and
+`{python} result["gain-threshold"]`.]{.claim type="observational"
+scope="this session only; it says nothing of the pilot's session or of
+another day" evidence="fig-channels ad3-rlc-coil-followup"} The figure is
+drawn from the phasor fits of the sweep as the workspace reads them, and no
+multimeter reading enters it.
+
+```{python}
+#| echo: false
+source_link(experiment.draw_channels, figure=True)
+```
+
+The verdicts and the revised claim were entered into the project's log as
+decisions:
+
+```{python}
+#| label: coil-decisions
+#| echo: false
+result.table("coil-decisions")
+```
+
+The revised claim, as recorded:
+
+> `{python} result["revised-claim"]`
+
+A decision is not evidence: in the log `G1` and `G2` stay inconclusive.
+The registration allows no further measurement; a meter that reads the
+series resistor within its band would be part of a new registration, with
+its own bench session.
+
+### What the workspace shows
+
+The brief, requirement by requirement:
+
+1. *Registered before it runs*: the frozen text of the original track and
+   its digest, and the rows of the reproduction whose rule came after a fit,
+   marked post-hoc.
+2. *Explanations that can lose*: the five explanations, no outcome
+   predicted by two, and the controls that reach each predicted outcome.
+3. *Discrepancies typed*: every row that did not reproduce, with its type
+   and check; the open finding on the covariance.
+4. *Negative results kept*: the failed branch, the rejected questions, the
+   early conditioning sweep, the readings on the wrong range, and two
+   inconclusive outcomes.
+5. *Every claim traceable*: both reports count their claims by status;
+   the original track's report holds `{python} result["coil-claims"]`
+   claims, and the workspace's `verify` found
+   `{python} result["problems"]` problems in the chains and digests of the
+   reproduction and `{python} result["coil-problems"]` in those of the
+   original track.
+6. *Runs without a model account*: this page is that run.
+
+## Explore and extend {#extend}
+
+**Run it yourself.** `products/research-workspace/WORKFLOW.md` gives the
+commands of both tracks from a clone, and the static view each run writes,
+one HTML file with no server and no JavaScript. The commands `review`,
+`decide`, `accept-finding`, and `select` add the human's decisions to the
+project's chains.
+
+**Ask your own question.** The starter in
+`products/research-workspace/starter/` is a project of your own with the
+workspace's verified registration rules, its weighted fit, and the reader of
+the FIRAS file, and a worked example question in its place for your work
+(the first exercise). `products/research-workspace/ROUTES.md` has the
+manual route, the default, and the optional routes with a coding agent;
+none of them was piloted on this product.
+
+**Extend the reproduction.** The paper lists its covariance between
+frequencies; a branch that weights with it would answer the open finding,
+and would be an additional analysis, not a registered confirmatory result.
+
+**Record a reviewer.** The command `record` records the agent reviewer
+with a model of your choice through its one tool, counts the tokens of
+every call, and stops at a spend ceiling you set; its fixture then replays
+here as the placeholder does.
+
+**The materials track (optional).** A design for an investigation over the
+materials course, with physical constraints recomputed for every candidate
+and an agent's ranking set beside them, is in
+`products/research-workspace/materials-track.md`. It is optional, not built,
+and no part of this capstone depends on it.
+
+## Limits {#limits}
+
+- **Derived data.** The reproduction uses the file an archive distributes,
+  not the instrument's data: the calibration, the thermometry, and the
+  covariance between frequencies are not in it, so the absolute temperature
+  and the paper's uncertainties cannot be reproduced from it.
+- **Statistical only.** Every uncertainty the fits give is statistical,
+  from the diagonal weights; a regenerated bound below a published one is
+  not a better limit.
+- **One session that decided nothing.** The follow-up's outcomes rest on one
+  bench session with a meter that did not read a known resistor correctly;
+  why is not established, and the session cannot say what explains the
+  coil's loss.
+- **The controls are simulated.** They show that the rules can return each
+  outcome at the pilot's noise level, not that a real circuit behaves like
+  the simulated one.
+- **A placeholder reviewer.** The agent reviewer's committed fixture was
+  written by a scripted policy; nothing on this page shows what a language
+  model would find.
+- **Not peer review.** The workspace assesses no novelty, and a limited
+  search of the literature certifies nothing.
+
+::: {.exercise .self-check}
+The fit of the FIRAS file returned a temperature within a few microkelvin
+of the file's reference, and the paper reports a different value. Suppose
+instead that the fit had returned the paper's value exactly. Would that row
+then be reproduced? Name the type of the discrepancy and the check that
+supports it.
+
+::: {.solution}
+No. The fitted temperature follows the file's reference blackbody whatever
+the reference of the fit, as the branch `b4` shows: taken against another
+reference, the fit comes back to the file's. Any agreement with the paper's
+value would come from the file's construction, not from a measurement of
+the temperature. The difference is typed *method*: the missing piece is the
+absolute calibration against the instrument's external blackbody and its
+thermometry, which the derived file does not carry, and its supporting
+check is the sensitivity branch `b4`. A different type, such as
+*uncertainty*, would need a check this file cannot supply.
+:::
+:::
+
+## Exercises
+
+::: {.exercise}
+**Your construction: a registered question.** Copy the starter, replace its
+worked example by a question of your own on the FIRAS file, register it in
+`my_workspace/registration.toml` with at least two explanations, commit
+the registration, and only then write the rule and the analysis in
+`my_workspace/analysis.py` until the ten provided tests pass. The manual
+route needs no coding agent and no model account:
+
+::: {.not-verified}
+```bash
+cp -R products/research-workspace/starter my-workspace
+mkdir my-workspace/data
+cp data/samples/cobe-firas-monopole/firas_monopole_spec_v1.txt my-workspace/data/
+cd my-workspace
+uv run pytest
+```
+:::
+
+`products/research-workspace/starter/SPECIFICATION.md` says what the
+registration and the rule must satisfy; `starter/README.md` how to set the
+pin in a copy.
+
+::: {.solution}
+The worked example asks whether the spectrum needs a chemical-potential
+distortion: its two explanations predict *no distortion* and *distortion*,
+and *inconclusive* is the outcome no explanation predicts. The workspace
+holds every registration to the same rules:
+
+```{python}
+#| echo: false
+excerpt(registration.problems)
+```
+
+A question of your own passes the tests when no outcome is predicted by
+two explanations, each boundary case gives the outcome you stated for it,
+the cases reach every outcome, and the analysis reaches a registered
+outcome on the data. Two things the tests cannot tell. Whether each
+threshold appears in a boundary case at its value and just past it is
+yours to check, because the tests do not know your thresholds. Whether
+the rule was written before the data were seen, the order of your commits
+shows.
+:::
+:::
+
+::: {.exercise}
+The rule `G1` returns *inconclusive* whenever $u > 5$ ohm; otherwise
+*accounted* when $|D| \le 2u$, *short* when $D > 3u$ and $D > 5$ ohm,
+*exceeds* when $D < -3u$, and *inconclusive* if none holds. Give the
+outcome for $D = 4.5$ ohm with $u = 2.0$ ohm, for $D = 7.0$ ohm with
+$u = 2.0$ ohm, for $D = 5.5$ ohm with $u = 1.0$ ohm, and for $D = 50$ ohm
+with $u = 6.0$ ohm.
+
+::: {.solution}
+The first is *inconclusive*: $|D| = 4.5 > 2u = 4.0$, so not *accounted*,
+and $D = 4.5 \le 3u = 6.0$, so not *short*; it lies between the two
+predicted outcomes, and that is a result. The second is *short*
+($7.0 > 6.0$ and $7.0 > 5$). The third is *short* too ($5.5 > 3.0$ and
+$5.5 > 5$): with a small $u$ the floor of five ohm decides. The fourth is
+*inconclusive* by the undecidable case, however large $D$ is, because
+$u > 5$ ohm. The registration's boundary cases test
+exactly such values on both sides of each threshold, and the workspace's
+code gives the outcome its words give at every one of them.
+:::
+:::
+
+## Run this experiment {#reproduce-this}
+
+```{python}
+#| echo: false
+reproduce_this(
+    code=[
+        "src/pbc/electromagnetism/experiments/scientific_research_workspace.py",
+        "src/pbc/products/research_workspace/project.py",
+        "src/pbc/products/research_workspace/original.py",
+        "src/pbc/products/research_workspace/firas.py",
+        "src/pbc/products/research_workspace/reproduction.py",
+        "src/pbc/products/research_workspace/discrepancy.py",
+        "src/pbc/products/research_workspace/registration.py",
+        "src/pbc/products/research_workspace/graph.py",
+        "src/pbc/products/research_workspace/coil.py",
+        "src/pbc/products/research_workspace/followup.py",
+        "src/pbc/products/research_workspace/controls.py",
+        "src/pbc/products/research_workspace/log.py",
+        "src/pbc/products/research_workspace/report.py",
+        "src/pbc/data/reference/cobe_firas.py",
+        "src/pbc/data/reference/ad3_rlc_coil_followup.py",
+        "src/pbc/experiment.py",
+    ],
+    tests=[
+        "tests/unit/test_scientific_research_workspace_experiment.py",
+        "tests/unit/test_research_workspace.py",
+        "tests/unit/test_research_workspace_original.py",
+        "tests/unit/test_data_ad3_rlc_coil_followup.py",
+    ],
+    data="""
+        The FIRAS file is committed in `data/samples/cobe-firas-monopole`,
+        the pilot's record in `data/samples/ad3-rlc-pilot`, and the
+        repository's part of the follow-up's session in
+        `data/samples/ad3-rlc-coil-followup`; no download, no model, and no
+        account are needed to read them. The complete session is the
+        dataset's archive on Zenodo, which no build reads. The product runs
+        from the same clone: `uv run --locked --no-dev python -m
+        pbc.products.research_workspace run --example
+        products/research-workspace/examples/firas --project firas`, and
+        the other steps of its reference workflow are in
+        `products/research-workspace/WORKFLOW.md`; the starter is
+        `products/research-workspace/starter`, with its own `README.md`.
+    """,
+)
+```

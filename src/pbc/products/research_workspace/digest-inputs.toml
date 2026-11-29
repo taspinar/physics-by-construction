@@ -1,0 +1,18 @@
+# The repository files that modules of this package read by paths the input
+# digest of a lesson cannot follow (ADR 014 decision 1, addendum of F155).
+# The modules are pinned outcome code (graph.OUTCOME_MODULES), so the paths
+# are declared here, beside them, and not in them. The digest of a lesson
+# that reaches a module named here covers these paths and this file; the
+# test in tests/integration/test_lesson_digest.py keeps them current.
+
+# PILOT_FILES and the run record's "sample", which holds them.
+[modules."original.py"]
+reads = ["data/samples/ad3-rlc-pilot"]
+
+# The run record's "sample", which holds graph.SAMPLE.
+[modules."project.py"]
+reads = ["data/samples/cobe-firas-monopole/firas_monopole_spec_v1.txt"]
+
+# configuration["sample"] of every branch, graph.SAMPLE.
+[modules."graph.py"]
+reads = ["data/samples/cobe-firas-monopole/firas_monopole_spec_v1.txt"]

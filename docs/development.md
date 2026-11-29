@@ -461,6 +461,17 @@ without it removes an earlier selection and verifies everything. The record
 of a run with a base carries a `selection:` line that names the base, and
 `--reuse` never takes such a record for a verification of the content alone.
 
+A module of `src/pbc` whose reads the digest cannot follow (a computed
+tuple of paths, `REPO_ROOT / path` with a computed part) gives no digest
+to the lessons that reach it, unless a `digest-inputs.toml` beside it
+declares the repository paths it reads (ADR 014, addendum to decision 1
+of 2026-11-29; the research workspace's,
+`src/pbc/products/research_workspace/digest-inputs.toml`). The declared
+paths and the declaration are then inputs; every other use of the
+module is followed as before. A declaration needs a test that lists the
+uses it stands for and checks that the files they read are inputs
+(`tests/integration/test_lesson_digest.py`).
+
 The digest reads the working tree, not the Git index: a file that Git ignores
 or does not track, in a lesson directory, a dataset (`data/downloads/` after
 `scripts/fetch-data.sh`), or a directory of the checks (`tests/e2e`,

@@ -9,11 +9,14 @@ its branches and failed attempts, typed discrepancies, review findings, the
 human's decisions, and a report in which every claim has its run or source
 link and its evidence status.
 
-Parts 1 and 2 of F155 (Issue #619): the workspace, the reproduction track,
-and the original track (the coil-loss question on `ad3-rlc-pilot`, its
-follow-up registered and frozen before any measurement). The follow-up's
-bench session, the capstone page RR8, the reference workflow, the rubric,
-the manual and guided routes, and the starter come in later parts.
+F155 (Issue #619): the workspace, the reproduction track, and the original
+track (the coil-loss question on `ad3-rlc-pilot`, its follow-up registered
+and frozen before any measurement, and the owner's bench session of
+2026-11-28 evaluated by its rules). The capstone page RR8
+(`site/lessons/agents-llm/26-scientific-research-workspace/index.qmd`) runs
+both tracks; the reference workflow is `WORKFLOW.md`, the assessment rubric
+`RUBRIC.md`, the routes to your own question `ROUTES.md`, and the starter
+`starter/`.
 
 ## Product brief
 
@@ -282,6 +285,14 @@ A decision is not evidence: G1 and G2 stay `inconclusive` in the log.
   of the bench session, and `followup-2026-11-28.toml` (the verdicts and
   the revised claim of the session of 2026-11-28, part 2b).
 - `fixtures/`: the replay fixture of the agent reviewer (a placeholder).
+- `WORKFLOW.md`: the reference workflow, both tracks from a fresh clone.
+- `RUBRIC.md`: how an investigation with the workspace is assessed.
+- `ROUTES.md`: the manual route to your own question (the default) and the
+  optional routes with a coding agent.
+- `materials-track.md`: the optional materials track, a design only, never
+  a dependency of the capstone's criteria.
+- `starter/`: the project you copy, with a worked example question and its
+  tests; its pin is `pending` until its first pin bump.
 
 Data: NASA COBE FIRAS / LAMBDA; Fixsen et al. 1996, ApJ 473, 576. We
 acknowledge the use of the Legacy Archive for Microwave Background Data

@@ -15,7 +15,12 @@ starts a product, or contacts a model, an instrument, or the network.
   the product modules of
   ``CAPSTONE_PRODUCT_MODULES`` (the protocols, the campaign, the export,
   the evaluator, the agent's tools replayed from a fixture), never the
-  command line, the interface, a provider client, or the live mode.
+  command line, the interface, a provider client, or the live mode. The
+  capstone page of F155 (RR8) is the second: it and its experiment run the
+  research workspace's two tracks on committed samples, naming only the
+  modules of ``RR8_PRODUCT_MODULES`` (the tracks, the rules, the log, the
+  report), never its command line or its agent reviewer's recording, and
+  nothing of the physics lab.
 - A page may run the instrument contract on its simulated and recorded
   adapters (the lessons of slots SA3 and SA4, F142, and the campaign of
   SA6, F143): it names only the contract and those adapters, the contract
@@ -201,12 +206,136 @@ def test_no_check_script_workflow_or_page_starts_a_product():
         and STARTS.search(p.read_text(errors="replace"))
     ]
     assert found == []
-    importing = [
+    importing = {
         p.relative_to(ROOT).as_posix()
         for p in pages
         if re.search(r"\bpbc\.products\b", p.read_text())
-    ]
-    assert importing == [CAPSTONE_PAGE]
+    }
+    assert importing == {CAPSTONE_PAGE, RR8_PAGE}
+
+
+# The capstone page of F155 (RR8) and its experiment: the second page that
+# runs a product, the research workspace on its committed samples. They may
+# name these modules of it, never __main__ (the command line, with the
+# recording of a model) or agent (the agent reviewer and its recording).
+RR8_PAGE = "site/lessons/agents-llm/26-scientific-research-workspace/index.qmd"
+RR8_EXPERIMENT = "src/pbc/electromagnetism/experiments/scientific_research_workspace.py"
+RR8_FILES = {RR8_PAGE, RR8_EXPERIMENT}
+RR8_PACKAGE = "pbc.products.research_workspace"
+RR8_PRODUCT_MODULES = {
+    f"{RR8_PACKAGE}.{name}"
+    for name in (
+        "coil", "discrepancy", "firas", "log", "original", "project",
+        "registration", "report",
+    )
+}  # fmt: skip
+RR8_UNREACHABLE = {
+    f"{RR8_PACKAGE}.__main__",
+    f"{RR8_PACKAGE}.agent",
+    "pbc.products.physics_lab",
+    "pbc.agents.providers",
+    "pbc.agents.clients",
+    "pbc.instruments",
+}
+
+
+def research_modules(source: str) -> set[str]:
+    """The modules of ``pbc.products`` that ``source`` imports or names (a
+    page by its Python cells), as ``product_modules`` reads them, for the
+    research workspace's package as well; importing a whole product package
+    counts as the package, which no allowance holds."""
+    cells = re.findall(r"```\{python\}\n(.*?)```", source, re.DOTALL)
+    trees = [ast.parse(cell) for cell in cells] if cells else [ast.parse(source)]
+    # A dotted name in the text counts from a module below a product package
+    # (the package named in prose is not an import of it).
+    named = set(re.findall(r"\bpbc\.products\.\w+\.\w+", source))
+    for tree in trees:
+        for node in ast.walk(tree):
+            if isinstance(node, ast.Import):
+                named |= {
+                    a.name for a in node.names if a.name.startswith("pbc.products")
+                }
+            elif (
+                isinstance(node, ast.ImportFrom)
+                and node.level == 0
+                and (node.module or "").startswith("pbc.products")
+            ):
+                named |= {f"{node.module}.{a.name}" for a in node.names}
+    return {".".join(name.split(".")[:4]) for name in named}
+
+
+@pytest.mark.parametrize("name", sorted(RR8_FILES))
+def test_the_rr8_capstone_names_only_the_workspaces_tracks(name):
+    """The page and its experiment name the workspace's tracks and rules,
+    nothing of the physics lab, and neither its command line nor its agent
+    reviewer; the page names no other product than the workspace."""
+    source = (ROOT / name).read_text()
+    assert research_modules(source) <= RR8_PRODUCT_MODULES, name
+    assert not STARTS.search(source), name
+    assert not re.search(r"\bLIVE\b", source), name
+
+
+def rr8_reach(source_of) -> set[str]:
+    """The modules of the research workspace reached from
+    ``RR8_PRODUCT_MODULES`` by every import of each, lazy ones included;
+    fails on a module of ``RR8_UNREACHABLE`` or a forbidden import."""
+    seen, todo = set(), sorted(RR8_PRODUCT_MODULES)
+    while todo:
+        module = todo.pop()
+        if module in seen:
+            continue
+        seen.add(module)
+        for node in ast.walk(ast.parse(source_of(module))):
+            if isinstance(node, ast.ImportFrom) and node.module == RR8_PACKAGE:
+                names = [f"{node.module}.{a.name}" for a in node.names]
+            else:
+                names = list(_names(node))
+            for name in names:
+                assert not any(
+                    name == u or name.startswith(u + ".") for u in RR8_UNREACHABLE
+                ), (module, name)
+                assert not forbidden(name), (module, name)
+                if name.startswith(RR8_PACKAGE + "."):
+                    todo.append(".".join(name.split(".")[:4]))
+    return seen
+
+
+def test_the_rr8_modules_reach_no_command_line_agent_provider_or_device():
+    """Following every import of the workspace modules the page names, lazy
+    ones inside a function included, reaches no command line, no agent
+    reviewer, no provider client, no instrument, and nothing forbidden."""
+    assert rr8_reach(product_source) >= RR8_PRODUCT_MODULES
+
+
+@pytest.mark.parametrize(
+    "planted",
+    [
+        "from pbc.products.research_workspace import agent\n",
+        "import pbc.products.research_workspace.__main__\n",
+        "from pbc.agents.providers import make_client\n",
+        "import subprocess\n",
+    ],
+)
+def test_a_lazy_import_in_an_rr8_module_is_followed(planted):
+    lazy = "def run():\n    " + planted
+
+    def source_of(module):
+        source = product_source(module)
+        return source + lazy if module.endswith(".original") else source
+
+    with pytest.raises(AssertionError):
+        rr8_reach(source_of)
+
+
+def test_the_rr8_product_names_are_read():
+    planted = (
+        "from pbc.products.research_workspace import (\n    firas,\n    agent,\n)\n"
+    )
+    assert research_modules(planted) == {
+        f"{RR8_PACKAGE}.firas",
+        f"{RR8_PACKAGE}.agent",
+    }
+    assert not research_modules(planted) <= RR8_PRODUCT_MODULES
 
 
 @pytest.mark.parametrize("name", sorted(CAPSTONE_FILES))
