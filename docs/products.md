@@ -1303,8 +1303,9 @@ chemical-potential distortion?) that the learner replaces by their own; its
 ten tests hold any registration and rule to the workspace's rules, so they
 pass from the start and need no skip (the coverage of each threshold by a
 boundary case is the specification's requirement and the learner's to
-check; the tests do not know the thresholds). Its pin is `pending` until part 4,
-and the `starters` check names the skip of the check at the pin.
+check; the tests do not know the thresholds). Its pin was `pending` until part 4
+(2026-11-29), which set it to 0e293d65f4d1399fd5f1977f992ac5c37103ade2, the commit of part 3 on `main`, and
+ended the skip of the check at the pin.
 
 **The boundary of the products.** The RR8 page is the second page that runs
 a product: `tests/unit/test_products_boundary.py` admits it and its
