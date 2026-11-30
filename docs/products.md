@@ -1373,7 +1373,18 @@ digest, the code identity, the provenance, and the SHA-256 of every file;
 ADR 022 decision 8 as amended on 2026-11-30, I6), and `discover`,
 `placeholder`, and `replay` read the registered calibration there by
 default. The CI subset of registration 14 is recomputed by
-`tests/unit/test_discovery_lab_results.py` against those files. The counts are regression
+`tests/unit/test_discovery_lab_results.py` against those files: strictly
+for the runs whose registered candidates do not include F4, while the runs
+whose registered candidates include F4 (every C3 coupling, C7a, and
+comparison (b)) are recomputed with each deviation reported as a warning
+instead of a failure, under the temporary addendum to registration 14
+(`products/discovery-lab/registration-addendum-14.md`, with its own digest;
+the owner's decision of 2026-11-30) until Issue #647 restores a strict
+check. Those runs are reproducible bit for bit only on the recording
+environment, and the withheld pass rates as computed deviate from
+registration 8.2 at weakly identified directions of F4's fit; the
+product's `README.md` states both under "Limitations of the registered
+results of part 1", and `manifest.yaml` records them. The counts are regression
 and scenario-acceptance criteria for the registered scenarios, not
 estimates of a general error rate; a failed control or hypothesis is kept
 and shown.
