@@ -8,8 +8,10 @@ addendum, ADR 010, ADR 014 with its addendum (F155), ADR 020, ADR 022
 (decisions 3, 5, 6, 7, and 8), ADR 023; `docs/products.md`; the Issue's
 "Owner's notes for this Issue (2026-11-29)", "Owner's start of the plan
 only (2026-11-29)", and "Owner's decisions of 2026-11-30 and the revision of
-the plan only"; the independent plan review of 2026-11-30 (a comment on the
-Issue). Written by the plan session of 2026-11-29; **revised by the plan
+the plan only"; the independent plan review of 2026-11-30 in three rounds
+(three comments on the Issue; the second and third after the revisions
+below) and the repository's review of part 0 (round 1, on the Issue).
+Written by the plan session of 2026-11-29; **revised by the plan
 session of 2026-11-30**, which changed only this file, the handoff note, and
 the completion record, ran no verification, opened no device, and fetched
 no data. Its small calculations (algebra, ranks, tail probabilities,
@@ -23,7 +25,9 @@ one that part n creates; it does not exist yet.
 
 The owner answered the eight questions of the first version on 2026-11-30
 (1 a, 2 a, 3 a, 4 not needed, 5 a, 6 a, 7 a, 8 revised) and made choices A
-to G on the review. This revision works them in, with every class-B
+to G on the review. The revisions (two by plan sessions, then the three
+edits of review round 3 and the findings of the repository's review of
+part 0, made by the supervisor) work them in, with every class-B
 finding of the review and the owner's eight further points; the list of
 where each is settled is in the handoff note. **Nothing is built.** Part 0
 (this plan on `main`, with the registration below frozen by its digest) is
@@ -902,9 +906,19 @@ the member tested for rejection against A) of every non-nested pair and
 every nested pair except F6 within F6', per (ordered pair, port, design),
 where the design is the scenario's S1 design (registration 7) or the
 recorded development settings: draw 3 null points j = 1, 2, 3 of B
-log-uniformly in its box (numpy default_rng seed 7, three draws per
-calibration in the order in which the calibrations first appear in
-registrations 9 to 13); at null point j, simulate 1,000 data sets (noise
+uniformly in the fitted coordinates of registration 2 within its box (the
+logarithm of each positive parameter; ln I_s itself; R_L + 1 ohm and R_d +
+1 ohm in logarithm; for Th2 two draws of ln tau, the larger taken as tau_a).
+One generator, numpy default_rng(7), serves all calibrations: for each
+calibration the null points j = 1, 2, 3 in turn, and for each null point
+the parameters in the order of registration 2. The calibrations are taken
+in this order: the scenarios in the order in which they first appear in
+registrations 9 to 13; within a scenario its ports in the order written,
+then its designs (the S1 design before recorded settings), then its pairs
+in candidate-list order (the first candidate ascending, then the second),
+and of each pair the calibrated ordered pair whose null member is listed
+earlier first. A calibration with the same (ordered pair, port, design) as
+an earlier one is not repeated and draws nothing. At null point j, simulate 1,000 data sets (noise
 seeds 900001 + 1000(j - 1) to 901000 + 1000(j - 1)) at the design with the
 sigma model (recorded: the record's SEs); fit A and B to each; Delta =
 chi^2_B - chi^2_A. q_j = the empirical 0.99 quantile of Delta over the 1,000
@@ -1199,7 +1213,7 @@ results, reported as computed.
 
 Registration digest (sha256 of the bytes from the line after the begin
 marker to the line before the end marker, both included, with their final
-newline): `eb6009b4b5c1df85c405129261e70ec4e0941a1668d76c0f8a40eccc6b764286` (computed on 2026-11-30 after the third review round; any
+newline): `06c629fe52ea082442c77064ee43a1337819e5850606082fcd173ab01aa8f2a0` (computed on 2026-11-30 after round 1 of the repository's review; any
 edit between the markers before the freeze requires a new digest on this
 line). Recompute it with
 `awk '/^<!-- registration:begin -->$/{f=1;next}/^<!-- registration:end -->$/{f=0}f' .agents/plans/642-system-discovery-lab.md | shasum -a 256`.
