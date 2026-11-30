@@ -1,0 +1,256 @@
+"""The calibration of the thresholds (registration 4.2).
+
+For every ordered pair (A, B), B the null member tested for rejection
+against A, of every calibrated pair, per (ordered pair, port, design), the
+design being the S1 design of the scenario: three null points of B drawn
+uniformly in its fitted coordinates within its box, from one generator
+``numpy.random.default_rng(7)`` that serves all calibrations in the
+registered order; at each null point 1,000 data sets from the sigma model
+(noise seeds 900001 + 1000 (j - 1) onwards); A and B fitted to each;
+Delta = chi^2_B - chi^2_A; q_j its empirical 0.99 quantile (numpy's
+default, linear interpolation); q = max_j q_j.
+
+The order (registration 4.2): the scenarios in the order in which they
+first appear in registrations 9 to 13, read as the registered runs that
+carry a candidate list (U1 in registration 9; the controls of 10 in their
+order; the comparison's scenarios of 11; later the recorded and thermal
+ones of 12 and 13), since the scenarios of registration 9 that carry no
+candidate list have no pairs; within a run its pairs in candidate-list
+order, and of each pair the ordered pair whose null member is listed
+earlier first. A calibration with the same (ordered pair, port, design) as
+an earlier one is not repeated and draws nothing.
+
+``run`` writes ``calibration.json`` after every calibration, so an
+interrupted run resumes: the draws are replayed in order (they are cheap),
+and a calibration already in the file is not computed again.
+"""
+
+import json
+import time
+from collections.abc import Iterable, Sequence
+from dataclasses import dataclass
+from pathlib import Path
+from typing import Any
+
+import numpy as np
+
+from pbc.evidence.records import digest_bytes
+from pbc.products.discovery_lab import rule
+from pbc.products.discovery_lab.family import member
+from pbc.products.discovery_lab.identify import Reading, fit
+from pbc.products.discovery_lab.registration import (
+    CALIBRATION_DATASETS,
+    CALIBRATION_NOISE_SEED,
+    CALIBRATION_NULL_POINTS,
+    CALIBRATION_QUANTILE,
+    CALIBRATION_SEED,
+    DIGEST,
+    Run,
+    Scenario,
+    controls,
+    u1,
+)
+
+FILE = "calibration.json"
+KEPT_DELTAS = 200  # of null point 1, kept in the file for the CI subset
+CI_PAIR = ("F2", "F1")  # (A, B): F1 the null member, at the transfer design
+
+
+@dataclass(frozen=True)
+class Calibration:
+    """One calibration to compute: the ordered pair (A, B), the run whose
+    design it uses, and its key."""
+
+    a: str
+    b: str
+    run: str
+    scenario: Scenario
+
+    @property
+    def key(self) -> str:
+        sc = self.scenario
+        design = rule.design_key(sc.port, sc.nodes, sc.s1_design)
+        return f"{self.a}|{self.b}|{sc.port}|{design}"
+
+
+def ordered_pairs(candidates: Sequence[str]) -> Iterable[tuple[str, str]]:
+    """The calibrated ordered pairs of a candidate list: pairs in
+    candidate-list order, of each the one whose null member is listed
+    earlier first."""
+    for i, first in enumerate(candidates):
+        for second in candidates[i + 1 :]:
+            if rule.calibrated_pair(first, second):
+                yield (second, first)  # null member: first, listed earlier
+                yield (first, second)
+
+
+def part1_runs() -> tuple[Run, ...]:
+    """The runs of registrations 9 and 10 in their order. The comparison's
+    scenarios of registration 11 repeat pairs, ports, and designs of these
+    (a test holds it), so they add no calibration."""
+    return (u1(), *controls())
+
+
+def plan(runs: Sequence[Run]) -> list[Calibration]:
+    """The calibrations of ``runs`` in the registered order, repeats left
+    out."""
+    seen: set[str] = set()
+    found = []
+    for r in runs:
+        for a, b in ordered_pairs(r.scenario.candidates):
+            c = Calibration(a, b, r.key, r.scenario)
+            if c.key not in seen:
+                seen.add(c.key)
+                found.append(c)
+    return found
+
+
+def null_points(calibrations: Sequence[Calibration]) -> list[list[np.ndarray]]:
+    """The three null points of each calibration, drawn in order from
+    default_rng(7): per calibration, per null point, per parameter in the
+    order of registration 2, uniformly in the fitted coordinates."""
+    rng = np.random.default_rng(CALIBRATION_SEED)
+    found = []
+    for c in calibrations:
+        b = member(c.b)
+        low, high = b.box
+        points = []
+        for _ in range(CALIBRATION_NULL_POINTS):
+            points.append(
+                np.array(
+                    [rng.uniform(lo, hi) for lo, hi in zip(low, high, strict=True)]
+                )
+            )
+        found.append(points)
+    return found
+
+
+def dataset(c: Calibration, u: np.ndarray, seed: int) -> list[Reading]:
+    """One null data set: B's noise-free observables at the design plus
+    Gaussian noise from the sigma model, from default_rng(seed)."""
+    sc = c.scenario
+    design = list(sc.s1_design)
+    o = member(c.b).predict(u, design, sc.nodes, sc.port)
+    sigma = rule.sigma_model(sc.port, design, o)
+    noise = np.random.default_rng(seed).normal(size=o.shape) * sigma
+    values = o + noise
+    return [
+        Reading(s, (float(v[0]), float(v[1])), (float(e[0]), float(e[1])))
+        for s, v, e in zip(design, values, sigma, strict=True)
+    ]
+
+
+def delta(c: Calibration, readings: Sequence[Reading]) -> float:
+    sc = c.scenario
+    fa = fit(member(c.a), readings, sc.nodes, sc.port)
+    fb = fit(member(c.b), readings, sc.nodes, sc.port)
+    return fb.chi2 - fa.chi2
+
+
+def deltas(
+    c: Calibration, u: np.ndarray, j: int, count: int = CALIBRATION_DATASETS
+) -> list[float]:
+    """Delta over the first ``count`` data sets of null point j (1-based)."""
+    first = CALIBRATION_NOISE_SEED + 1000 * (j - 1)
+    return [delta(c, dataset(c, u, first + d)) for d in range(count)]
+
+
+def compute(c: Calibration, points: Sequence[np.ndarray]) -> dict[str, Any]:
+    started = time.perf_counter()
+    quantiles, kept = [], []
+    for j, u in enumerate(points, start=1):
+        values = deltas(c, u, j)
+        quantiles.append(float(np.quantile(values, CALIBRATION_QUANTILE)))
+        if j == 1:
+            kept = [round(v, 9) for v in values[:KEPT_DELTAS]]
+    q = max(quantiles)
+    looks = c.scenario.looks
+    b = member(c.b)
+    return {
+        "key": c.key,
+        "a": c.a,
+        "b": c.b,
+        "null_member": c.b,
+        "port": c.scenario.port,
+        "design_of": c.run,
+        "design": [list(s.key()) for s in c.scenario.s1_design],
+        "looks": looks,
+        "null_points": [dict(zip(b.names, b.natural(u), strict=True)) for u in points],
+        "null_points_fitted": [list(map(float, u)) for u in points],
+        "q_j": quantiles,
+        "q": q,
+        "t_seq": rule.t_seq(c.a, c.b, looks),
+        "t_cal": rule.t_cal(q, c.a, c.b, looks),
+        "threshold": max(rule.t_seq(c.a, c.b, looks), rule.t_cal(q, c.a, c.b, looks)),
+        "deltas_null_point_1_first_200": kept,
+        "seconds": round(time.perf_counter() - started, 1),
+    }
+
+
+def load(path: Path) -> dict[str, Any]:
+    if path.is_file():
+        return json.loads(path.read_text(encoding="utf-8"))
+    return {"registration": DIGEST, "calibrations": []}
+
+
+def write(path: Path, data: dict[str, Any]) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(json.dumps(data, indent=1) + "\n", encoding="utf-8")
+
+
+def run(path: Path, runs: Sequence[Run] | None = None, log=print) -> dict[str, Any]:
+    """Compute every calibration of ``runs`` (the part-1 runs by default)
+    not yet in ``path``, in the registered order, writing after each."""
+    from pbc.products.discovery_lab.session import _code_identity
+
+    calibrations = plan(part1_runs() if runs is None else runs)
+    points = null_points(calibrations)
+    data = load(path)
+    done = {e["key"] for e in data["calibrations"]}
+    data["code"] = _code_identity()
+    for c, p in zip(calibrations, points, strict=True):
+        if c.key in done:
+            continue
+        log(
+            f"calibrating {c.a} against null {c.b} at the {c.scenario.port}"
+            f" design of {c.run}"
+        )
+        entry = compute(c, p)
+        data["calibrations"].append(entry)
+        log(
+            f"  q_j = {entry['q_j']}, T = {entry['threshold']:.4g}"
+            f" ({entry['seconds']} s)"
+        )
+        write(path, data)
+    return data
+
+
+def thresholds(scenario: Scenario, data: dict[str, Any]) -> rule.Thresholds:
+    """T(A, B) of ``scenario`` from the calibration file: the q of every
+    calibrated ordered pair of its candidates at its port and S1 design."""
+    by_key = {e["key"]: e["q"] for e in data["calibrations"]}
+    calibrated = {}
+    for a, b in ordered_pairs(scenario.candidates):
+        key = Calibration(a, b, "", scenario).key
+        if key not in by_key:
+            raise KeyError(f"no calibration of {a} against null {b} at this design")
+        calibrated[(a, b)] = by_key[key]
+    return rule.Thresholds(scenario.looks, calibrated)
+
+
+def digest(path: Path) -> str:
+    return digest_bytes(path.read_bytes())
+
+
+def ci_subset(data: dict[str, Any]) -> tuple[list[float], list[float]]:
+    """Registration 14: the calibration of F1 against F2 at the transfer
+    design (the ordered pair with null member F1) on its first 200 data
+    sets of its first null point, recomputed, with the file's values."""
+    from pbc.products.discovery_lab.registration import transfer
+
+    a, b = CI_PAIR
+    c = Calibration(a, b, "C2a", transfer(("F1", "F2")))
+    entry = next(e for e in data["calibrations"] if e["key"] == c.key)
+    u = np.array(entry["null_points_fitted"][0])
+    recomputed = deltas(c, u, 1, KEPT_DELTAS)
+    return recomputed, entry["deltas_null_point_1_first_200"]

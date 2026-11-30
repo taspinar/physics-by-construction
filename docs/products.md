@@ -1317,3 +1317,75 @@ command line, an agent recording, a provider client, or an instrument.
 **What the page does not claim.** The agent reviewer's fixture is a
 placeholder of a scripted policy and is not run on the page; no route with
 a coding agent was piloted on this product.
+
+## The System Discovery Lab, part 1: the product on the simulator (F148, Issue #642, 2026-11-30)
+
+Part 1 of F148 delivers the product on the simulator; the recorded track
+(part 2a), the thermal transfer exercise (part 2b), the capstone page MD10
+with the learner material's remaining documents and the starter (part 3),
+and the starter's pin (part 4) follow. The package is
+`pbc.products.discovery_lab`; the learner's material is
+`products/discovery-lab/README.md`. The plan
+(`.agents/plans/642-system-discovery-lab.md`) holds the registration,
+frozen on `main` before any result by its digest; the product's copy,
+`products/discovery-lab/registration.md`, is held to it byte for byte by a
+test.
+
+**One source of truth.** `registration.py` holds every registered constant
+and scenario as data; `rule.py` is the only implementation of acceptance,
+the thresholds (analytic and calibrated), the decision after every look,
+Delta_struct and D(n), the adaptive strategy's next setting, the withheld
+score d^2, and the comparison's cost and sign test. Every route (the
+simulated sessions under S1, S2, and S3, the controls, the comparison, the
+calibration's thresholds, the placeholder's replay) calls it.
+
+**The family and the benches.** The networks are closed-form rational
+transfer functions in `pbc.electromagnetism.networks`, each checked against
+a nodal analysis of its circuit; the square wave's periodic steady state is
+computed exactly from a state-space form. `pbc.instruments.simulated`
+gains `SimulatedNetworkBench` (sine and square wave, one probe node, noise
+from a seeded generator, the largest current through R_s in its identity),
+which passes the conformance suite as it is; the LED pair runs on F145's
+`SimulatedLEDBench` unchanged. Every simulated scenario runs under
+`live_envelope(100 ohm)`, unchanged, with the square wave permitted as
+F145's `lab_envelope` permits it; no interlock is needed on a simulated
+bench, and no limit, protocol, or tolerance changed.
+
+**The split (criterion 2).** The candidate's one tool, `measure_response`,
+is bounded to the development space and has no waveform argument; the
+development bench refuses a withheld setting before the instrument; the
+frozen candidates enter the ledger of `pbc.evidence` before the evaluator's
+bench exists, and the evaluator measures each withheld setting once and
+scores every frozen candidate. The trace reports for every withheld setting
+whether an accepted call had it. The isolation statement says what is
+withheld and what is not secret.
+
+**The registered procedures and their results.** `calibrate`, `controls`,
+and `compare` (the command line `python -m pbc.products.discovery_lab`)
+compute the calibration of registration 4.2, U1 and the controls of
+registration 10, and the comparison of registration 11, in that order, and
+write `products/discovery-lab/results/`; each run's ledger records the
+calibration file's digest. The CI subset of registration 14 is recomputed
+by `tests/unit/test_discovery_lab_results.py`. The counts are regression
+and scenario-acceptance criteria for the registered scenarios, not
+estimates of a general error rate; a failed control or hypothesis is kept
+and shown.
+
+**The agent route** is the replay of a scripted placeholder only (a policy
+equal to S1 through the same tool), committed at
+`products/discovery-lab/fixtures/placeholder-u1-seed-1.json` and labelled so;
+no model's selection is compared with anything, and part 1 has no
+recording machinery (choice D).
+
+**What part 1 does not claim.** Every scenario is simulated; live support
+is claimed only for the series RLC and the LED pair, as F140 and F145
+measured them, and part 1 uses neither bench. The fits start from the
+registered start grid and are refined by least squares; where a fit misses
+its global minimum (the coupled resonators' antiresonance between the
+grid's values), the registered outcome is the one computed, and the plan's
+"Discoveries" names where it happened. Two registered results failed and are
+shown as computed: the control C3 at one coupling of its upper band
+(k = 0.0064, 32 of 40 decided where 38 are registered), and the one
+registered hypothesis of the comparison (that the adaptive strategy reaches
+the correct outcome at a lower cost than the fixed one on the coupled pair
+at 1.5 T; not supported).

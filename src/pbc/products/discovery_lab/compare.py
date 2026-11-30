@@ -1,0 +1,234 @@
+"""The comparison of strategies (registration 11): S1, S2, and S3 with the
+same opening and budget, paired by the noise seeds 1 to 40, on four
+scenarios; the one registered hypothesis and its sign test; the rest
+descriptive.
+
+The couplings of scenario (b) are found by bisection in ln k over
+[ln 0.001, ln 0.03] to a relative tolerance of 1e-3, after the calibration
+and before any comparison run, so that D_truth(N, k) = 0.5, 1.5, and 4
+times T(F4, F2).
+
+Cost of a run: the readings at the look where the correct outcome was
+reached; N + 1 when the run ends without a correct outcome and not wrong;
+N + 2 when it ends wrong. A strategy is never rewarded for stopping without
+a correct outcome. An outcome that is neither correct nor wrong is counted
+as "inconclusive" when the run stopped before its budget was spent and as
+"budget ended" when it was spent.
+"""
+
+import json
+import math
+import statistics
+import time
+from collections.abc import Sequence
+from pathlib import Path
+from typing import Any
+
+from pbc.products.discovery_lab import rule
+from pbc.products.discovery_lab.calibrate import thresholds
+from pbc.products.discovery_lab.controls import _plain, d_truth
+from pbc.products.discovery_lab.registration import (
+    BISECTION_RANGE,
+    BISECTION_TOLERANCE,
+    COMPARISON_MULTIPLES,
+    DIGEST,
+    SIGN_TEST_LEVEL,
+    STRATEGIES,
+    Private,
+    Run,
+    comparison_runs,
+    transfer,
+    truth_f4,
+)
+from pbc.products.discovery_lab.session import SessionResult, run_session
+
+FILE = "comparison.json"
+HYPOTHESIS = (
+    "On (b) at 1.5 T, S3 reaches the correct outcome with a lower cost than"
+    " S1 in more seeds than the reverse (exact one-sided sign test on the 40"
+    " paired costs, ties dropped; supported iff p <= 0.05)."
+)
+
+
+def couplings(calibration: dict[str, Any]) -> dict[float, dict[str, float]]:
+    """The coupling k of each multiple, by bisection in ln k."""
+    scenario = transfer(("F2", "F4"), "transfer-f4")
+    t = thresholds(scenario, calibration)("F4", "F2")
+    found = {}
+    for multiple in COMPARISON_MULTIPLES:
+        target = multiple * t
+        low, high = (math.log(x) for x in BISECTION_RANGE)
+
+        def excess(log_k: float, target: float = target) -> float:
+            values = dict(truth_f4(math.exp(log_k)).values)
+            return d_truth(scenario, values) - target
+
+        steps = 0
+        while math.exp(high) - math.exp(low) > BISECTION_TOLERANCE * math.exp(low):
+            middle = 0.5 * (low + high)
+            if excess(middle) < 0:
+                low = middle
+            else:
+                high = middle
+            steps += 1
+        k = math.exp(0.5 * (low + high))
+        bracketed = (
+            excess(math.log(BISECTION_RANGE[0]))
+            < 0
+            < excess(math.log(BISECTION_RANGE[1]))
+        )
+        found[multiple] = {
+            "bracketed": bracketed,
+            "k": k,
+            "target": target,
+            "D_truth": d_truth(scenario, dict(truth_f4(k).values)),
+            "T(F4,F2)": t,
+            "steps": steps,
+        }
+    return found
+
+
+def classify(run: Run, result: SessionResult) -> tuple[bool, bool]:
+    """(correct, wrong) of one run of registration 11."""
+    key, outcome, decided = run.key, result.outcome, result.decided
+    if key == "(a)":
+        correct = outcome == rule.DECIDED and decided == "F2"
+        wrong = (outcome == rule.DECIDED and decided != "F2") or outcome in (
+            rule.NOT_DISTINGUISHABLE,
+            rule.OUTSIDE,
+        )
+    elif key.startswith("(b)"):
+        multiple = dict(run.extra)["multiple"]
+        correct = (outcome == rule.DECIDED and decided == "F4") or (
+            multiple == 0.5
+            and outcome == rule.INCONCLUSIVE
+            and result.label.startswith("F2 suffices")
+        )
+        wrong = (outcome == rule.DECIDED and decided != "F4") or outcome in (
+            rule.NOT_DISTINGUISHABLE,
+            rule.OUTSIDE,
+        )
+    elif key == "(c)":
+        correct = outcome == rule.NOT_DISTINGUISHABLE
+        wrong = outcome in (rule.DECIDED, rule.OUTSIDE)
+    elif key == "(d)":
+        correct = outcome == rule.OUTSIDE
+        wrong = outcome in (rule.DECIDED, rule.NOT_DISTINGUISHABLE)
+    else:
+        raise ValueError(f"no classification for {key}")
+    return correct, wrong
+
+
+def category(run: Run, result: SessionResult) -> str:
+    correct, wrong = classify(run, result)
+    if correct:
+        return "correct"
+    if wrong:
+        return "wrong"
+    return "budget ended" if result.readings >= run.scenario.budget else "inconclusive"
+
+
+def run_cost(run: Run, result: SessionResult) -> int:
+    correct, wrong = classify(run, result)
+    return rule.cost(result.readings if correct else None, wrong, run.scenario.budget)
+
+
+def describe(run: Run, results: Sequence[SessionResult]) -> dict[str, Any]:
+    n = len(results)
+    categories = [category(run, r) for r in results]
+    rates = {}
+    for c in ("correct", "wrong", "inconclusive", "budget ended"):
+        k = categories.count(c)
+        rates[c] = {
+            "count": k,
+            "rate": k / n if n else math.nan,
+            "wilson": rule.wilson(k, n),
+        }
+    passed = sum(1 for r in results if r.withheld_passed)
+    return {
+        "rates": rates,
+        "median_readings": statistics.median(r.readings for r in results)
+        if n
+        else None,
+        "withheld_pass": {
+            "count": passed,
+            "rate": passed / n if n else math.nan,
+            "wilson": rule.wilson(passed, n),
+        },
+        "sessions": [
+            r.summary() | {"category": c, "cost": run_cost(run, r)}
+            for r, c in zip(results, categories, strict=True)
+        ],
+    }
+
+
+def hypothesis(s1: Sequence[int], s3: Sequence[int]) -> dict[str, Any]:
+    plus = sum(1 for a, b in zip(s1, s3, strict=True) if b < a)
+    minus = sum(1 for a, b in zip(s1, s3, strict=True) if b > a)
+    p = rule.sign_test(plus, minus)
+    return {
+        "statement": HYPOTHESIS,
+        "n_plus": plus,
+        "n_minus": minus,
+        "ties": len(s1) - plus - minus,
+        "p": p,
+        "supported": bool(p <= SIGN_TEST_LEVEL),
+    }
+
+
+def run(
+    path: Path,
+    calibration: dict[str, Any],
+    calibration_digest: str,
+    seeds: Sequence[int] | None = None,
+    log=print,
+) -> dict[str, Any]:
+    """The bisection, then every scenario under every strategy, writing
+    ``path`` after each; an entry already there is not run again."""
+    data = json.loads(path.read_text()) if path.is_file() else {"entries": []}
+    data |= {"registration": DIGEST, "calibration": calibration_digest}
+    if "couplings" not in data:
+        data["couplings"] = {str(m): v for m, v in couplings(calibration).items()}
+        log(f"couplings: { {m: v['k'] for m, v in data['couplings'].items()} }")
+        _write(path, data)
+    ks = {float(m): v["k"] for m, v in data["couplings"].items()}
+    done = {(e["key"], e["strategy"]) for e in data["entries"]}
+    for r in comparison_runs(ks):
+        th = thresholds(r.scenario, calibration)
+        for strategy in STRATEGIES:
+            if (r.key, strategy) in done:
+                continue
+            started = time.perf_counter()
+            results = [
+                run_session(
+                    r.scenario, Private(r.truth, s), strategy, th, calibration_digest
+                )
+                for s in (r.seeds if seeds is None else seeds)
+            ]
+            entry = {
+                "key": r.key,
+                "strategy": strategy,
+                "correct_is": r.correct,
+                **describe(r, results),
+            }
+            entry["seconds"] = round(time.perf_counter() - started, 1)
+            data["entries"].append(entry)
+            log(
+                f"{r.key} {strategy}:"
+                f" {[(c, v['count']) for c, v in entry['rates'].items()]}"
+                f" ({entry['seconds']} s)"
+            )
+            _write(path, data)
+    by = {(e["key"], e["strategy"]): e for e in data["entries"]}
+    key = "(b) 1.5 T"
+    if (key, "S1") in by and (key, "S3") in by:
+        s1 = [x["cost"] for x in by[(key, "S1")]["sessions"]]
+        s3 = [x["cost"] for x in by[(key, "S3")]["sessions"]]
+        data["hypothesis"] = hypothesis(s1, s3)
+        _write(path, data)
+    return data
+
+
+def _write(path: Path, data: dict[str, Any]) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(json.dumps(data, indent=1, default=_plain) + "\n")

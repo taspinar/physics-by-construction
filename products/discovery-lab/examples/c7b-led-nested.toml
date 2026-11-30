@@ -1,0 +1,5 @@
+# One session of the registered run C7b (registration 9 or 10).
+[session]
+run = "C7b"
+seed = 1
+strategy = "S3"

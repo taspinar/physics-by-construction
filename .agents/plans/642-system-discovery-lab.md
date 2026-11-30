@@ -1237,4 +1237,141 @@ registration already holds:
 
 ## Discoveries during the work
 
-(none yet; no part is built)
+### Part 1 (the product on the simulator, 2026-11-30)
+
+**Readings of the registration fixed by the implementation** (none changes
+a registered rule; each is the only reading that defines the step, or a
+detail the text leaves open; for the owner's confirmation):
+
+- **The order of the calibrations** (registration 4.2). "The scenarios in
+  the order in which they first appear in registrations 9 to 13" is read as
+  the registered runs that carry a candidate list, in their order: U1
+  (registration 9), then C1, C2a to C2e, C3, C4, C5 (no pair), C6a, C6b,
+  C7a, C7b (registration 10), then the comparison's (a) to (d)
+  (registration 11, all repeats), then R1 to R3 and TH-a, TH-b (parts 2a
+  and 2b). The scenarios of registration 9 other than U1 carry no
+  candidate list, so they define no pairs; this reading is the only one
+  that orders the pairs. Part 1 computed the 22 calibrations of U1 and
+  registration 10 (`calibrate.plan`); parts 2a and 2b continue the same
+  generator after replaying these draws. If the owner reads the order
+  otherwise, the calibration is recomputed (8 minutes) and every result
+  after it.
+- **The CI subset's ordered pair** (registration 14; the accepted
+  suggestion of the review of part 0): "F1 against F2 at the transfer
+  design" is the ordered pair (A, B) = (F2, F1), null member F1, at the S1
+  design of the transfer scenarios (`calibrate.CI_PAIR`).
+- **The start grid** (registration 2): 5 values per parameter evenly
+  spaced in the fitted coordinates, the box ends included.
+- **The empirical 0.99 quantile** (4.2): numpy's default (linear
+  interpolation). The null data sets add the sigma model's noise from
+  `default_rng(seed)` drawn as one standard normal array of the design's
+  shape (settings by two observables).
+- **S2's draws** (registration 7): first the N - 4 frequencies (log-uniform)
+  or indices into G_dev (the LED port), then the N - 4 nodes where there
+  are two.
+- **S1's next setting not yet measured**: the first of S1's sequence after
+  the opening without a reading; when every one has a reading, the S1
+  setting with the fewest (the first on a tie).
+- **The one-reading discrepancy** of designs (b) and 6.4 uses the sigma
+  model at the top candidate's fit; design (c)'s remainder goes to the
+  lowest settings in the order of registration 3 (node, then frequency).
+- **Acceptance (iii)** counts distinct settings; a residual
+  autocorrelation that cannot be computed (NaN) is not "within 3 standard
+  deviations", so the candidate is not accepted (not met in part 1). With
+  n residuals per observable |z| = |rho| sqrt(n) <= sqrt(n), so (iii) can
+  reject only from 10 readings on, never at 8 or 9 (informational).
+- **Ties of AICc** (5.4) go to the candidate listed first (F5a and F5b tie
+  to rounding in U1).
+- **The square wave's prediction** (8.2) is the frozen candidate's
+  periodic steady response at the capture's 513 sample times, read by the
+  same harmonic fit as the measurement; the measured SEs come from the
+  residual variance of that fit (registration 1.2), which holds the square
+  wave's harmonics above 7, so the square-wave settings are scored against
+  wide SEs.
+- **d^2** (8.2) is computed by the Woodbury identity with the fit's
+  information matrix J'J in place of forming J C J' + diag(SE^2): the same
+  number, but stable where a frozen candidate's unidentified direction
+  makes J C J' about 1e16 against SEs of 2e-3 (it occurred in C3 at
+  k = 0.001, seed 18, where forming the sum was numerically singular; the
+  first run of the controls stopped there, the code was corrected, and the
+  controls and the comparison were run again from the start; the
+  calibration uses no score and was kept).
+- **The LED observables** are computed on 512 phases of the steady
+  response with Newton's method on the pair's equation (12 steps; agree with
+  `pbc.electromagnetism.led_pair.harmonics` to 1e-12).
+- **Module layout** as the plan proposed; the tool lives in `space.py`.
+  `session.py` writes no checkpoints: a session takes seconds; the long
+  commands (`calibrate`, `controls`, `compare`) write their results file
+  after every entry and resume from it.
+- **`live_envelope` on a simulated bench** needs no interlock: interlocks
+  are an optional argument of the envelope, and a simulated bench has no
+  circuit to confirm; the square wave is permitted by
+  `dataclasses.replace(..., waveforms=(SINE, SQUARE))`, as F145's
+  `lab_envelope` does, with no limit changed; the development bench never
+  asks for a square wave.
+
+**Findings, shown as computed** (none was retuned):
+
+- **F4's registered fit misses its global minimum** when the antiresonance
+  f2 lies between the start grid's values (1, 3.76, 14.1, 53.2, 200 kHz):
+  least squares from the best grid point ends in the local minimum where
+  F4 imitates F2. In the calibration this inflates T(F2, F4) (null member
+  F4) to about 6.7e7 (null point 1, f2 = 9.6 kHz, q_1 = 3.0e7). T(F2, F4)
+  enters only 5.4's structural limit and 5.5 and 5.6 with F2 the top and
+  F4 the rival; for this declared nested pair 5.1 continues to the end of
+  the budget, so no registered outcome depends on it, but the reported
+  extrapolation of 5.6 does. In sessions the same fit failure can leave
+  the true F4 unaccepted at a look (for example "outside the family" in
+  some runs of comparison (b)); those outcomes are counted as registered.
+- **The F5 map at the corners of F5a's box** (the test
+  `test_structural_measure_is_zero_only_for_equivalent_members`): at
+  R2 = 10 kohm the image's Rb (492.09 ohm) lies just below F5b's box,
+  which the registration writes to four figures (0.4921 kohm), so the
+  misfit there is small but not zero; at (10 kohm, 470 ohm, 100 nF) and
+  (10 kohm, 10 kohm, 100 nF) the minimisation from the start grid ends in a
+  local minimum. The test uses the U1 truth and three corners where the
+  minimum is reached. U1's sessions are unaffected (their fits lie inside).
+- **h3 at low amplitudes** is a magnitude: where the true h3 is near zero
+  its measured value is Rayleigh-distributed, not Gaussian as the sigma
+  model and the chi^2 assume (informational; the registered observable).
+
+**Open for part 2a** (not reached in part 1, for the owner before 2a
+starts): with three candidates and a nested pair (R1, R2: F1, F2, F4), a
+smaller nested member rejected by 5.1 is not compared under 5.2, so 5.3 may
+not decide the remaining candidate although every other is rejected; 5.4
+then has R holding the top alone, and "every other B in R is structural"
+holds vacuously ("not distinguishable" with a tie group of one). The code
+implements the text literally and notes the case in the look's record.
+
+**Measured run times** (one Apple M1, one computation at a time): the
+calibration 480 s; the placeholder 3 s; U1 and the controls 976 s;
+the comparison with its bisection 422 s. The CI subset of
+registration 14 (`tests/unit/test_discovery_lab_results.py`) takes
+about 72 s (the package's three test files together about 97 s), above the target of 60 s for the package's tests; it stays in the
+unit tests, which the repository does not mark as slow.
+
+**The largest current** the simulated network benches reported over the
+development captures of U1 and the controls: 9.97 mA (the parallel tank
+at the driving point), within the sine's bound amplitude / R_s = 10 mA.
+The evaluator's square-wave captures are not in this maximum.
+
+**The registered results of part 1**, as computed (the files under
+`products/discovery-lab/results/`; regression and scenario-acceptance
+criteria for these scenarios, not general error rates):
+
+- U1: "not distinguishable" with F5a and F5b in the tie group in 40 of 40;
+  no decided outcome. C1, C2a to C2e, C4, C6a, C6b, C7a, C7b: correct in 40
+  of 40, wrong in 0. C5: f0 covered in 190 and Q in 189 of 200 (176 to 198
+  registered).
+- C3: the lower band (k = 0.001 to 0.0034) "not distinguishable" in 0 of 40
+  each (two runs ended "outside the family"); k = 0.0047 between the bands;
+  the upper band passes at k = 0.0087 and above (39 or 40 of 40 decided for
+  F4) and **fails at k = 0.0064** (32 of 40 decided for F4; 6 "outside the
+  family", 2 "F2 suffices"), mostly from F4's fit failure above. Kept and
+  shown.
+- The comparison: (a), (c), (d) correct in 40 of 40 under every strategy.
+  (b) at 0.5, 1.5, 4 T: correct 39/35/31, 21/7/16, 38/11/39 of 40 for
+  S1/S2/S3; every wrong outcome is "outside the family". **The registered
+  hypothesis is not supported**: on (b) at 1.5 T S3 had the lower cost in
+  10 seeds, S1 in 19, 11 ties, sign test p = 0.97.
+- No accepted call of any session probed a withheld setting.

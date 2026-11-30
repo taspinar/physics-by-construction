@@ -1,0 +1,74 @@
+{
+ "format": 1,
+ "label": "scripted placeholder: a policy equal to S1 through the same tool; not a model run, and no model's selection",
+ "registration": "06c629fe52ea082442c77064ee43a1337819e5850606082fcd173ab01aa8f2a0",
+ "run": "U1",
+ "seed": 1,
+ "calls": [
+  {
+   "id": "call-1",
+   "name": "measure_response",
+   "arguments": {
+    "frequency_hz": 1000.0,
+    "amplitude_v": 1.0
+   },
+   "ok": true,
+   "result": {
+    "valid": 1.0,
+    "ln_gain": -0.017850415833199604,
+    "phase_rad": -0.0041813403551680395,
+    "ln_gain_se": 0.00017657481504280273,
+    "phase_rad_se": 0.0001769186740454199
+   }
+  },
+  {
+   "id": "call-2",
+   "name": "measure_response",
+   "arguments": {
+    "frequency_hz": 4308.869380063769,
+    "amplitude_v": 1.0
+   },
+   "ok": true,
+   "result": {
+    "valid": 1.0,
+    "ln_gain": -0.021480331780367814,
+    "phase_rad": -0.017402502233888395,
+    "ln_gain_se": 0.0001768471262345344,
+    "phase_rad_se": 0.00017719141554221814
+   }
+  },
+  {
+   "id": "call-3",
+   "name": "measure_response",
+   "arguments": {
+    "frequency_hz": 18566.355334451135,
+    "amplitude_v": 1.0
+   },
+   "ok": true,
+   "result": {
+    "valid": 1.0,
+    "ln_gain": -0.05629100290470796,
+    "phase_rad": -0.03925500490316791,
+    "ln_gain_se": 0.0001928393073556213,
+    "phase_rad_se": 0.00019321426492440455
+   }
+  },
+  {
+   "id": "call-4",
+   "name": "measure_response",
+   "arguments": {
+    "frequency_hz": 80000.0,
+    "amplitude_v": 1.0
+   },
+   "ok": true,
+   "result": {
+    "valid": 1.0,
+    "ln_gain": -0.09154162702476867,
+    "phase_rad": -0.01749986850259022,
+    "ln_gain_se": 0.00017560424389733627,
+    "phase_rad_se": 0.00017594610209170644
+   }
+  }
+ ],
+ "outcome": "not distinguishable by the allowed measurements"
+}
