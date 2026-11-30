@@ -1,0 +1,1240 @@
+# Plan: F148, the System Discovery Lab and the capstone MD10 (Issue #642)
+
+Source: `docs/roadmap.md`, F148 (and the blocks of F145 to F147 beside it);
+the change request `docs/changes/part-b-scientific-products-and-research.md`,
+sections 3.2 (B2.C and its capstone requirements), 3.5, 4, 4.1, 4.2, and 5;
+requirements decision 42 (`docs/PROJECT_REQUIREMENTS.md`); ADR 007 with its
+addendum, ADR 010, ADR 014 with its addendum (F155), ADR 020, ADR 022
+(decisions 3, 5, 6, 7, and 8), ADR 023; `docs/products.md`; the Issue's
+"Owner's notes for this Issue (2026-11-29)", "Owner's start of the plan
+only (2026-11-29)", and "Owner's decisions of 2026-11-30 and the revision of
+the plan only"; the independent plan review of 2026-11-30 in three rounds
+(three comments on the Issue; the second and third after the revisions
+below) and the repository's review of part 0 (round 1, on the Issue).
+Written by the plan session of 2026-11-29; **revised by the plan
+session of 2026-11-30**, which changed only this file, the handoff note, and
+the completion record, ran no verification, opened no device, and fetched
+no data. Its small calculations (algebra, ranks, tail probabilities,
+noise-free misfits) were made in a scratch directory outside the
+repository; they compute no registered result and are not committed.
+
+A path in backticks exists on this branch. A path marked *(new, part n)* is
+one that part n creates; it does not exist yet.
+
+## Status of this plan
+
+The owner answered the eight questions of the first version on 2026-11-30
+(1 a, 2 a, 3 a, 4 not needed, 5 a, 6 a, 7 a, 8 revised) and made choices A
+to G on the review. The revisions (two by plan sessions, then the three
+edits of review round 3 and the findings of the repository's review of
+part 0, made by the supervisor) work them in, with every class-B
+finding of the review and the owner's eight further points; the list of
+where each is settled is in the handoff note. **Nothing is built.** Part 0
+(this plan on `main`, with the registration below frozen by its digest) is
+the next step and the owner merges it; part 1 starts only after that, on
+the owner's word.
+
+## Checked before writing
+
+On 2026-11-29 (this branch at d266cf5), kept:
+
+- **Dependencies on `main`.** F145 (`pbc.products.physics_lab`,
+  `products/physics-lab/`, Issue #614, closed), F155
+  (`pbc.products.research_workspace`, `products/research-workspace/`,
+  Issue #619, closed), F146 (8f378ac, #573), F147 (d5ee9ec, #583), F137
+  (8428563, #366), F140's go (84d1477, #607). The shared contract and its
+  adapters are `src/pbc/instruments/` (`contract.py`, `simulated.py`,
+  `recorded.py`, `analog_discovery.py`, `channels.py`, `conformance.py`).
+- **The slot.** `site/curriculum.yaml` line 142: `MD10`, "Capstone: System
+  Discovery Lab", path `law-discovery`, position 10, kind `product
+  capstone`.
+- **Capacity.** 125 lesson directories under `site/lessons/`; the limit is
+  127. MD10 is the 126th and **one page**.
+- **The samples cap.** 481,196 bytes left of `MAX_ALL`; this plan adds no
+  sample.
+
+On 2026-11-30, added:
+
+- **The skills.** `uv run --locked python -m pbc.skills --digest` printed
+  the same digests as on 2026-11-29 (under "Skills").
+- **The envelopes.** `pbc.products.physics_lab.protocol.bench_envelope`:
+  0.01 to 2 V, **100 Hz to 50 kHz**, 1 kS/s to 5 MS/s, 16 to 16,384
+  samples. `live_envelope(R_s)`: 0.01 to 2 V, **1 kHz to 200 kHz**, 1 kS/s
+  to 20 MS/s, 16 to 16,384 samples, timeout 10 s, the current bound
+  amplitude / R_s at most 30 mA with R_s at its lower tolerance (1 %), its
+  docstring "model-based: it assumes the passive series RLC circuit as
+  declared". By the owner's choice A, the simulated scenarios run under
+  `live_envelope(100 Ω)`, unchanged: 2 V / 99 Ω = 20.2 mA is inside its
+  current bound, 200 kHz at 64 samples per period is 12.8 MS/s.
+- **The simulated benches.** `pbc.instruments.simulated.NOISE_V` = 0.002 V
+  on each channel; `SimulatedRLCBench` (series RLC, sine and square,
+  response across C) and `SimulatedLEDBench` (`LED_BENCH_PAIR`: 100 Ω,
+  I_s = 1e-17 A, n = 2; sine only) unchanged.
+- **F145's χ²** (`pbc.products.physics_lab.resonance.fit_resonance`):
+  residuals (ln gain − model) / SE(ln gain) and wrapped phase / SE(phase),
+  with a free low-frequency gain k, dof 2n − 3, covariance scaled by
+  max(1, reduced χ²). The LED observables of F145
+  (`nonlinear.analyse_amplitude`) are the fundamental gain G1 and the third
+  harmonic h3 = V3 / V1, each with its capture SE; the characteristic fit
+  (`fit_characteristic`) uses raw samples above 0.5 mA.
+- **`pbc.data.inverse.residual_autocorrelation`** needs at least
+  `MIN_RESIDUALS` = 8 residuals; below it returns NaN.
+- **The repository's other design threshold.** `pbc.agents.design_lab`
+  `THRESHOLD` = 25 (MD8); `pbc.agents.design.FIT_SIGMAS` = 3.
+- **The recorded records.** `data/samples/ad3-rlc-pilot/capacitor/raw.csv`:
+  19 frequencies (13 coarse from 5 to 200 kHz, 6 refinements from 44.9 to
+  56.0 kHz placed by F140's baseline from the coarse sweep); below 60 kHz
+  there are 15, above it 4 (79.5, 108.1, 147.1, 200 kHz).
+  `data/samples/ad3-bench-2026-11/exports/2026-11-26-series-rlc` (the one
+  RLC export with `raw.csv`): records m001 to m031 frequency response
+  (13 coarse, 18 refinements near 50 kHz), m032 to m036 the ring-down
+  repeats (f0, Q and their SEs in `measurements.csv`; raw on Zenodo only).
+  The two LED exports `2026-11-26-led-pair` and `-run2`: records m001 to
+  m011 at 0.2, 0.5, 1.0, 1.2, 1.4, 1.5, 1.6, 1.7, 1.8, 1.9, 2.0 V and
+  refinements m012 (0.35 V) and m013 (1.95 V), placed by F145's baseline
+  from all amplitudes; `raw.csv` in the repository for both.
+
+## The owner's decisions of 2026-11-30 and where this plan settles them
+
+| Decision | Where |
+|---|---|
+| 1 a: parts 0, 1, then 2a and 2b, then 3, then 4 | "The parts" |
+| 2 a: a static HTML view | "The identification", `view.py`; "Skills" |
+| 3 a: no live use beyond F2 and F6 | "The bounded family", live column |
+| 5 a: the split enforced in the product | "The split" |
+| 6 a: the ring-down scored against the derived record, labelled | registration R2 |
+| 7 a: no recorded model campaigns | "Model calls" |
+| 8: thresholds revised and frozen by part 0 | the registration |
+| A: simulated scenarios under `live_envelope`, unchanged | "Checked", registration 1 |
+| B: wrong decisions in the controls at most 1 of 40, the count shown | registration 10 |
+| C: recorded primary as computed, plus a registered Birge secondary, conditional | registration 12 |
+| D: no recording machinery in F148; the allowlist and the scripted placeholder stay | "Model calls"; "Follow-up Issues" |
+| E: the linear resistor F0 is a member, one parameter | "The bounded family" |
+| F: the registered comparison of fixed, random, and adaptive selection in part 1 | registration 11 |
+| G: the live blind experiment is a separate follow-up Issue after part 0 | "Follow-up Issues" |
+| Further points 1 to 8 | "Thresholds", "Distinguishability", registration 4, 6, 10, 11, 12; "One source of truth"; "Follow-up Issues"; "The bounded family" |
+
+## The parts of the Issue
+
+As #614 and #619 did, the parts are pull requests of this one Issue, each
+started by the owner on the Issue. Each part's completion record is
+`partial` with the later parts under `remaining`, until the last. No part's
+pull request names this Issue with a closing keyword.
+
+| Part | What it delivers | Criteria it clears | Leaves open | May run beside |
+|---|---|---|---|---|
+| 0. The freeze | This plan on `main`, the registration between its markers with its digest | none (it fixes the rules before any result) | everything else | nothing |
+| 1. The product on the simulator | `pbc.electromagnetism.networks` *(new, part 1)*; new simulated bench classes in `pbc.instruments.simulated`; `pbc.products.discovery_lab` *(new, part 1)* (registration, family, split, identification, the rule, selection, session, evaluator, calibration, controls, the comparison of strategies, export, static view, command line, the tool with a scripted placeholder); `products/discovery-lab/` *(new, part 1)* (README, registration copy, examples, fixtures, results); documents | 2 met; 3 met; F145's 3 met (simulated); F145's 4 for the offline route (the starter is part 3); F145's 6 for the part | 4; the recorded track; F145's 1, 4 (starter), 5 | nothing |
+| 2a. The recorded track | R1 to R3 replayed through the product, primary and secondary | F145's 3 for the recorded mode; 2 for recorded data | 4; the page | 2b |
+| 2b. The transfer exercise | `discovery_lab.transfer` *(new, part 2b)*: the thermal scenarios | 4 met | the page | 2a |
+| 3. The page and the learner material | MD10, its experiment; `products/discovery-lab/` complete (brief, criteria, examples, workflow, rubric, routes, starter with a `pending` pin); the fresh-clone run on the Issue | F145's 1, 4 (the `pending` skip named), 5, 6 | the pin bump | nothing |
+| 4. The pin bump | The starter's pin set to the merged commit of part 3 | the end of the at-pin skip | nothing | nothing |
+
+**What this capstone takes over from F145 and F155.** The package layout
+`pbc.products.<product>` with a command line in `__main__.py`; an export
+directory (raw records, `report.md` with figures, `run.json` with the
+execution mode of every segment, `evidence.json`, the ledger of
+`pbc.evidence`); products/<product>/ with examples/, fixtures/ (the
+one replay location, ADR 022 decision 8), and starter/; `WORKFLOW.md`,
+`RUBRIC.md`, `ROUTES.md` (manual route default, the coding-agent workflow,
+Agent Codeyard optional by reference, no pilot claimed); a scripted
+placeholder labelled as such, never presented as a model run; the products
+boundary test extended for the page (Level 3 by assessment); the starter
+with a `pending` pin and its pin bump; the page as the last product part.
+From F155 it takes the registration between markers with a digest, frozen
+on `main` before any result, its copy in the product compared by a test,
+and the static view.
+
+**Where it differs.** F145 runs known protocols on a declared circuit;
+F148's system is unknown within a declared family, and the product decides
+between candidate structures, says that it cannot, or says that none fits.
+Its independent check is a prediction of experiments the candidate never
+had, scored by the evaluator after a freeze. F155 registered one bench
+question; F148 registers its rule, its constants, and every scenario,
+control, split, and comparison, all computed in the build from seeds and
+published records. F148 does not take over F145's recording command, its
+provider clients, or `MeteredClient` (choice D).
+
+## Risk
+
+| Part | Paths | Level by paths | Triggers named in advance | Level |
+|---|---|---|---|---|
+| 0 | this file | 1 | none | 1 |
+| 1 | `src/pbc/products/discovery_lab/` *(new, part 1)*, `src/pbc/electromagnetism/networks.py` *(new, part 1)*, new classes in `src/pbc/instruments/simulated.py` (existing classes unchanged), new tests, `products/discovery-lab/` *(new, part 1)*, `docs/products.md`, `docs/architecture.md` (sensitive), `docs/project-map.md`, `docs/discovery-protocol.md` (a section) | 2 | **The products boundary test** (`tests/unit/test_products_boundary.py`): the new package is added to its `PACKAGES` (a stronger test, Level 2); changing an existing assertion to admit it would be Level 3 by assessment and is stopped and put to the owner. **No envelope, driver, watchdog, or stop changes**; the new simulated benches pass the conformance suite as it is; a change of `contract.py` or `conformance.CHECKS` (I34) is Level 3 and stopped. No dependency file changes (NumPy and SciPy suffice). No existing tolerance, budget, or test of an experiment file changes; no skip. | 2 |
+| 2a | `src/pbc/products/discovery_lab/recorded.py` *(new, part 2a)*, `src/pbc/products/discovery_lab/digest-inputs.toml` *(new, part 2a)*, tests, examples, results, `docs/products.md` | 2 | **A changed published claim** if a statement contradicts SA9, RR8, EM8, or a data card: none is planned (the track restates measured disagreements and gives no cause). No byte of a published dataset, card, or dossier changes. | 2 |
+| 2b | `src/pbc/products/discovery_lab/transfer.py` *(new, part 2b)*, tests, examples, results, `docs/products.md` | 2 | none: `pbc.discovery.thermal_transfer` is imported unchanged (its `bare` and `sheathed` take any air-temperature function); MD9 is not touched | 2 |
+| 3 | `site/lessons/agents-llm/27-system-discovery-lab/index.qmd` *(new, part 3)*, `src/pbc/electromagnetism/experiments/system_discovery_lab.py` *(new, part 3)* and its test, `products/discovery-lab/` (documents, starter), `tests/unit/test_products_boundary.py`, `docs/products.md`, `docs/project-map.md` | 2 by paths | **Level 3 by assessment: the boundary test** admits a third page that imports a product (`MD10_PRODUCT_MODULES`, its unreachable modules the command line and the live adapter); approval request the file 642.md under `.agents/approvals/` *(new, part 3)*. **The named skip** of the starter's `pending` pin. **The starter's `pyproject.toml`** (a dependency manifest), written once with `pending`. | 3 |
+| 4 | `products/discovery-lab/starter/pyproject.toml` *(new, part 3)* | 2 | the pin change of a starter's dependency manifest, assessed Level 3 as F155 part 4 was | 3 |
+
+No part touches a protected path of `.agents/policies/guardrails.conf`.
+
+**Verification per part.** Sessions do not run the complete
+`./scripts/verify.sh`. Part 0: none needed beyond the docs checks of its
+pull request (Level 1). Parts 1, 2a, 2b: the changed tests, `--only`
+groups, `./scripts/verify.sh --targeted`. Part 3 adds a lesson:
+`./scripts/verify.sh --base`; a base run that selects every lesson is
+stopped and recorded `pr_ci` pending. Parts 3 and 4 are Level 3: their full
+verification is the script's after the session or CI's. One heavy
+verification at a time; a draft pull request right after each part's
+implementation.
+
+## Skills
+
+Skills: impeccable@08d5b47, frontend-design@dbd4588, pbc-scientific-visualization@a70b501
+Skills: pbc-physics-teaching@7f34987
+
+The teaching skill is for part 3, which writes the page; parts 0, 1, 2a,
+2b, and 4 change no lesson's teaching (ADR 023 decision 2: not applicable).
+`impeccable` and `frontend-design` are for the static view of part 1 (mode
+Operate) and the page of part 3 (mode Read). The digests that `uv run
+--locked python -m pbc.skills --digest .agents/skills/<name>` printed on
+2026-11-29 and again on 2026-11-30: impeccable `d6a4996d…`, frontend-design
+`180ab393…`, pbc-scientific-visualization `a70b5016…`, pbc-physics-teaching
+`7f349871…`. The implementer of each part prints them again, reads each
+SKILL.md and the files it points to by path, and names them in its
+completion evidence.
+
+| Deliverable | Class | Skills | Scientific validation | Accessible fallback |
+|---|---|---|---|---|
+| The static view of a session: the family and candidates, the development measurements and the selection's reasons, the ranking, the rule's outcome with its evidence, the freeze, the withheld scores (part 1) | Page and layout: one static HTML file, no server, no JavaScript | impeccable (Operate), frontend-design | built from the export only; a test compares every number shown with `run.json` | HTML text and tables; alt text |
+| `fig-candidates`: measured ln-gain and phase with intervals, each accepted candidate's fit, residual panel (part 1) | Scientific figure, `simulated` | pbc-scientific-visualization | drawn from the export's raw records and the evaluator's refits | alt text; the ranking table |
+| `fig-discriminability`: D_truth(N) against the coupling k for C3 (registration 6, 10), the thresholds T and λ_up, the outcome counts per k (part 1) | Scientific figure, `simulated` | pbc-scientific-visualization | computed by `rule` itself from the results file | alt text; the table per k |
+| `fig-equivalent-networks`: the two equivalent RC networks' driving-point responses over 1 to 200 kHz (the measured transition near 18 kHz), their difference in units of the noise, and the internal node that separates them (part 1) | Scientific figure, `simulated` | pbc-scientific-visualization | the map recomputed; Δ_struct printed | alt text; both parameter sets |
+| `fig-withheld`: the frozen candidate's predictions with intervals against the withheld measurements, d² per setting with its threshold (parts 1, 2a) | Scientific figure, `simulated` or `processed` | pbc-scientific-visualization | the evaluator's scores; derived records labelled | alt text; the score table |
+| `fig-thermal-transfer`: the thermal identification and its withheld scores, the hot start's failure (part 2b) | Scientific figure, `simulated` | pbc-scientific-visualization | recomputed from `pbc.discovery.thermal_transfer` | alt text; the transfer table |
+| The page MD10 (part 3) | Lesson page (capstone archetype) | pbc-physics-teaching, impeccable (Read), pbc-scientific-visualization | the lesson checks; the review of the rendered page | as every lesson |
+
+## The bounded family
+
+**What bounds it.** Every member is a passive network behind the declared
+series resistor R_s (100 Ω, 1 %), driven by W1 and measured at **one
+declared port**. A scenario's candidates are a finite list of members
+defined for that port, each with named parameters in stated ranges. The
+product never proposes a structure outside the list; when no candidate is
+accepted the outcome is **"outside the family"**, never the least-bad
+member. The question is "which of these, with what identifiable
+parameters, or none, or cannot tell", not "what is in the box".
+
+**Ports** (review B-Q4.2). A scenario declares one of three:
+
+- **transfer**: a three-terminal box (in, out, ground) fed from W1 through
+  R_s; channel 2 at out; H = V_out / V_W1;
+- **driving point**: a two-terminal box fed through R_s; channel 2 at its
+  terminal; H = Z / (R_s + Z);
+- **amplitude**: a two-terminal box at the fixed frequency 1 kHz, observed
+  through G1 and h3 against the amplitude (the LED port of F145).
+
+A scenario may allow more than one response node (C1); each setting then
+names its node. Every candidate's prediction is computed at the scenario's
+port and node.
+
+**The members**, each fitted only in its identifiable parametrisation
+(review B-Q3.1); element values are reported through stated maps, never
+fitted directly. The ranges, identifiable combinations, and nesting are
+registered (registration 2); this table states the structure and the
+reasons.
+
+| Member | Port | Structure | Identifiable (derived) | Live support |
+|---|---|---|---|---|
+| F0 `resistor` (choice E) | driving point, amplitude | one resistor R | R (1 of 1) | simulation only |
+| F1 `rc-lowpass` | transfer | R1 in→out, C out→ground | τ = (R_s + R1) C (1 of 2) | simulation only |
+| F2 `series-rlc` | transfer | R_L and L in→out, C out→ground | f0 = 1/(2π√(LC)), Q = √(L/C)/(R_s + R_L) (2 of 3) | **yes, as F140 and F145 measured it** |
+| F2dp: F2 at the driving-point port (`series-rlc-shunt`; the same circuit, not a new structure) | driving point | F2's R_L, L, C in series to ground | R_L, L, C (3 of 3) | simulation only |
+| F3 `parallel-tank` | driving point | L and C in parallel to ground, lossless | L, C (2 of 2) | simulation only |
+| F4 `coupled-resonators` | transfer | R1 and L1 in→A, C1 A→ground, Cc A→B, L2 ∥ C2 B→ground (out = A) | f1, Q1, f2, k (4 of 6; below) | simulation only |
+| F5a `rc-series-parallel` | driving point (and internal node in C1) | R1, then R2 ∥ C to ground | R1, R2, C (3 of 3) | simulation only |
+| F5b `rc-parallel-series` | as F5a | Ra ∥ (Rb + Cb) to ground | Ra, Rb, Cb (3 of 3) | simulation only |
+| F6 `led-pair` | amplitude | two LEDs in anti-parallel, v = n V_T asinh(i / 2 I_s) | n, ln I_s (2 of 2 at the registered amplitudes; below) | **yes, as F145 measured it** (red pair) |
+| F6' `led-pair-series` | amplitude | F6 with a series resistance R_d | n, ln I_s; R_d not identified at the development amplitudes, A ≤ 1.6 V (below) | simulation only |
+
+The RC–RC ladder of control C6 is **not a member**; it is the
+out-of-family truth.
+
+**F4's identifiable combinations** (owner's point 8, derived, not
+assumed). With R = R_s + R1, x = C1 + Cc, y = C2 + Cc, and Σ = C1 C2 +
+Cc (C1 + C2) = xy − Cc², nodal analysis gives
+H = (1 + s² L2 y) / (1 + s R x + s² (L2 y + L1 x) + s³ R L2 Σ + s⁴ L1 L2 Σ).
+The five coefficients obey b4 = b3 (b2 − a2) / b1, so four are
+independent: a2 = L2 y, b1 = R x, b2 − a2 = L1 x, and b3 = R L2 (xy − Cc²).
+They determine exactly f1 = 1/(2π√(L1 x)), Q1 = √(L1/x)/R, f2 =
+1/(2π√(L2 y)) (the zero of H, the antiresonance at A), and k² = Cc²/(xy) =
+1 − b3/(a2 b1). R1, L1, C1, Cc, L2, C2 are 6 elements; the unidentified
+directions are R1 against the split of x, and the second tank's impedance
+level at fixed f2 and k. A numerical Jacobian over 1 to 200 kHz at R1 =
+20 Ω, L1 = 1 mH, C1 = 10 nF, Cc = 2.2 nF, L2 = 0.9 mH, C2 = 10 nF gave
+relative singular values 1, 0.40, 0.13, 0.092, 7.6·10⁻⁷, 3.2·10⁻⁸: rank 4
+of 6, as derived. F2 at the transfer port is F4 at k = 0 (the second tank
+decouples), so F2 ⊂ F4 on the boundary of F4's range with f2 unidentified
+under F2: the nested pair is not regular (below, "Thresholds").
+
+**The F5 equivalence.** Z_a = (R1 + R2 + s R1 R2 C)/(1 + s R2 C) and Z_b =
+Ra (1 + s Rb Cb)/(1 + s (Ra + Rb) Cb) are the same rational function under
+Ra = R1 + R2, Rb = R1 (R1 + R2)/R2, Cb = C R2²/(R1 + R2)². At the
+driving point every allowed measurement is a function of Z, so they are
+equivalent at every frequency, amplitude, and waveform. F5b's fit box is
+the bounding box of the image of F5a's box (review B-Q4.5): from the
+corners, Ra 0.94 to 20 kΩ, Rb 0.4921 to 222.8 kΩ, Cb 2.015 pF to 91.22 nF.
+(The review quoted Rb up to about 425 kΩ; the map gives 222.8 kΩ at R1 =
+10 kΩ, R2 = 0.47 kΩ.) The measured transition at R1 = 1 kΩ, R2 = 4.7 kΩ,
+C = 10 nF is the pole of H at 17.9 kHz and its zero at 19.3 kHz, H going
+from 0.983 to 0.909 (review B-Q8.6; 3.4 kHz is Z's open-circuit pole, not
+the measured transition).
+
+**The LED observables** (owner's point 8; review B-Q3.9). F0, F6, and F6'
+are fitted and scored on G1 and h3 per amplitude with their capture SEs,
+as F145's `measurements.csv` holds them, not on raw (v, i) samples
+(errors in variables, serially correlated). A Fisher computation on
+`SimulatedLEDBench` (one capture per amplitude, F145's 1 kHz, 8 periods ×
+64 samples) gave the standard deviation of n as about 24,000 with
+amplitudes 0.2 to 1.0 V, 11 with 0.2 to 1.4 V, 0.13 with 0.2 to 1.6 V, and
+0.015 with all eleven amplitudes up to 2.0 V. So n and ln I_s are
+identified only when the development reaches 1.6 V, and A_dev is
+registered at 1.6 V. R_d of F6' is not identified at the development
+amplitudes (≤ 1.6 V; Fisher standard deviation about 330 Ω against a 0 to
+50 Ω box); with all eleven amplitudes up to 2.0 V its standard deviation is
+about 0.7 Ω, so the withheld amplitudes would distinguish F6' from F6 at
+R_d of a few ohms (review round 2, N6). F6' is fitted on the development
+amplitudes and reported with R_d's profile as not identified, and F6 ⊂ F6'
+is a nested pair. Below 1.4 V the pair conducts nothing measurable: G1 = 1.0000
+and h3 below 10⁻⁴, so F0 with a large R fits there, and F0 is rejected only
+by the amplitudes near 1.6 V. On the real pair, run 1's published fit
+(n = 50.9) lies outside F6's range n 1 to 4, and the low-amplitude gain
+(0.968 at 0.2 V) departs from both F6 and F0: "outside the family" is a
+possible registered outcome of R3, reported as such (review B-Q8.3).
+
+**Live support and the current statement** (choice 3 a; owner's point 8).
+Only F2 and F6 have live support, as F140 and F145 measured them; every
+other member and the ladder are **simulation-only**, and no part claims
+otherwise. For the simulated scenarios the envelope is `live_envelope`
+(choice A), whose current check is the arithmetic amplitude / R_s; for a
+sine in steady state into any passive load |R_s + Z| ≥ Re(R_s + Z) ≥ R_s,
+so the steady current amplitude is at most A / R_s. For transients (the
+square wave's edges) no bound is stated for the new members: each new
+simulated bench records the largest |i| of every capture in its
+identity, part 1 reports the maximum over the registered scenarios, and
+nothing is claimed for hardware. Live use of a new member is the follow-up
+Issue's question, not F148's.
+
+**The probe** (review B-Q8.7). The AD3's channel 2 loads a node with about
+1 MΩ in parallel with tens of picofarads. Relative to the noise this is not
+negligible: 20 pF on 1 nF is 2 %, about 1 % in f0, many standard errors at
+an f0 SE of 0.2 %. The simulator assumes no probe; in recorded data the
+probe's capacitance is absorbed in the identified C and f0, and the
+recorded report says so.
+
+## The split (criterion 2)
+
+A **setting** is (waveform, frequency or period, amplitude, node). Each
+scenario's **allowed space** lies inside its envelope (simulated:
+`live_envelope(100 Ω)`; recorded: the record's own settings; thermal: the
+thermal bench's allowlist). Each scenario's **split** is registered
+numerically (registration 9, 12, 13): the development settings, and the
+withheld signals (square waves, thermal steps) and conditions
+(frequencies or periods outside the development band, amplitudes above
+A_dev, the hot start).
+
+**How the candidate is kept from the withheld experiments.** Four layers,
+all in code, none in a prompt:
+
+1. **The tools.** The candidate's allowlist (`pbc.agents.tools.Allowlist`)
+   offers one tool, `measure_response(frequency_hz, amplitude_v[, node])`
+   (`oscillate_air(period_s)` for the thermal bench), whose `Parameter`
+   bounds are the development space; it has no waveform argument. A
+   withheld setting is a `ToolRejected` before anything runs. The scripted,
+   random, and adaptive routes call the same tool.
+2. **The development bench.** The tools hold a `DevelopmentBench` *(new,
+   part 1)* over the guarded `Instrument` (or the thermal bench), which
+   checks `Split.admits(setting)` before `Instrument.excite`. It is the
+   product's split, not a safety limit; the envelope stays the outer guard
+   unchanged (choice 5 a).
+3. **The freeze.** The candidate's result is a
+   `pbc.evidence.records.FrozenCandidate` in the ledger **before** the
+   evaluator's bench exists. The evaluator builds a separate bench (a
+   fresh simulated bench with the scenario's private part; the withheld
+   records of a recorded scenario; a fresh thermal bench) only after the
+   freeze, runs the withheld settings, and writes a `FinalEvaluation`. A
+   changed candidate is a new `records.Cycle`.
+4. **The recorded sample** (review B-Q5.1). The candidate's
+   `RecordedSample` is built from the `raw.csv` rows of the development
+   record ids and a whitelist of each development capture's frequency,
+   amplitude, sample rate, sample count, and the declared series
+   resistance. It never contains `evaluation`, `check`,
+   `candidate_answer`, `held_out`, a transient row, or any other export's
+   file. A test asserts the sample's keys and record ids and that its
+   digest covers only the declared files.
+
+**The scenario's public and private parts** (review B-Q5.2). A scenario is
+two objects: the public part (port, nodes, candidates, allowed space,
+split, budget, opening, the σ model) goes to selection and identification;
+the private part (the truth and the noise seeds) goes only to the bench
+factories and the evaluator. The private part may be "unknown" (no truth),
+which the follow-up Issue's blind session needs; the evaluator and the
+outcomes never need the truth, except in the controls' labels.
+
+**What the trace shows.** Every tool call with its arguments and the gate's
+verdict; `never_probed(trace, split)` (the rule of
+`pbc.discovery.thermal_transfer.never_probed`, written for settings)
+reports for each withheld setting whether any call had it, and the report
+prints the count (it must be 0). The ledger shows the order: development
+attempts, the frozen candidate with its digest, the final evaluation.
+
+**The tests** (part 1; the recorded ones in 2a; the thermal ones in 2b on
+the thermal bench, review B-Q6.3):
+`test_withheld_settings_are_refused_by_the_tools`,
+`test_no_route_reaches_a_withheld_setting` (scripted, random, adaptive,
+and the placeholder's replay, from their traces),
+`test_development_bench_refuses_a_withheld_setting_before_the_instrument`,
+`test_freeze_precedes_every_withheld_measurement`,
+`test_development_trace_is_unchanged_when_the_private_truth_is_replaced_after_the_bench_is_built`,
+`test_recorded_candidate_sample_holds_only_whitelisted_development_fields` (2a),
+`test_thermal_split_is_enforced_by_the_allowlist` (2b), and
+`test_a_changed_candidate_after_the_final_evaluation_is_a_new_cycle`.
+
+**The isolation statement** (`ISOLATION`, as in `pbc.evidence.sealed`):
+the split and the truth of a simulated scenario are in the repository and
+not secret; they are out of the candidate's tools, its prompt, and its
+recorded sample. The recorded track is a replay of published data with a
+split fixed in part 0 after the outcomes of SA9 and RR8 were published; it
+is not a blind test (review B-Q5.3), and its refinement points were placed
+by the original baselines from all of each sweep (review B-Q5.4: harmless
+for the scored quantities, stated).
+
+## The identification
+
+**Reused as it is** (nothing replaced or changed):
+
+| Reused | From | What the lab uses it for |
+|---|---|---|
+| `pbc.instruments` (`Instrument`, `Envelope`, the adapters, `conformance`) | F138, F140, F145 | every electrical measurement; the new simulated benches pass the conformance suite |
+| `pbc.products.physics_lab.protocol.live_envelope`, `quality` (the gate), `resonance.analyse_point` (gain, phase, their SEs per capture), `nonlinear` (`analyse_amplitude`, `fit_harmonics`), `ringdown.fit_ringdown`, `estimates.combine` | F138, F145 | the envelope; the gate on every capture; the sine and LED observables; the recorded ring-down and its prediction; the combination of the ring-down repeats |
+| `pbc.data.inverse` (`profile`, `residual_autocorrelation`) | F23, F146 | profiles of unidentified directions; the residual check of acceptance |
+| `pbc.evidence.records` (`Ledger`, `RunRecord`, `Attempt`, `Artifact`, `Evaluation`, `CandidateReport`, `Claim`, `FrozenCandidate`, `FinalEvaluation`, `Cycle`, `check`, `summary`) and the develop–freeze–final pattern of `pbc.evidence.sealed` | F137, F150 | the session's records and the withheld evaluation |
+| `pbc.agents.tools`, `pbc.agents.replay` | ADR 004 | the bounded tool and the placeholder's replay |
+| `pbc.discovery.thermal_transfer` (`bare`, `sheathed`, `radiation`, `never_probed`) | F147 (MD9) | the thermal physics and the trace rule |
+| `pbc.products.starters` | F138 | the starter's two checks |
+
+Not reused, with the reason: `inverse.verdict` and `fit_curve`'s warnings
+as an acceptance step (review B-Q3.1: they reject every structurally
+non-identifiable member and add a reduced-χ² window of 0.1 to 3 that the
+registration does not have; they are reported, not used);
+`pbc.agents.design.design_score` (its one-sided, two-scalar-model form is
+the idea of the measure in registration 6, not its code); the adaptive rule
+of `pbc.agents.strategy_lab` (named as the source of S3's idea; S3 is
+defined in registration 7); `MeteredClient`, the providers and clients
+(choice D).
+
+**One source of truth for the statistical rules** (owner's point 7).
+`pbc.products.discovery_lab.registration` *(new, part 1)* holds every
+registered constant and scenario as data; `pbc.products.discovery_lab.rule`
+*(new, part 1)* is the only implementation of acceptance, the thresholds
+(analytic and calibrated), the decision, Δ_struct and D(n), the design
+choice of S3, the withheld score d², and the comparison's cost and sign
+test. Every route (simulated sessions, the recorded track, the thermal
+transfer, the controls, the comparison, the calibration, the page's
+experiment) calls `rule`; none has its own copy. Tests:
+`test_registration_copy_matches_the_digest` (the copy
+the file registration.md under products/discovery-lab/ *(new, part 1)*, byte for byte,
+against the digest after the end marker, as F155's test does),
+`test_registration_constants_match_the_text`,
+`test_structural_measure_is_zero_only_for_equivalent_members` (F5a and F5b
+give Δ_struct < 1e-9·T at the U1 truth and at three corners of F5a's box;
+every non-equivalent pair of a registered scenario gives Δ_struct > 1e-3·T
+at the scenario's truth; the tolerances of registration 6.2; review round
+2, N8), and
+`test_every_route_decides_through_rule` (a spy on `rule.decide` and
+`rule.score` for each route). No new architecture: one module of
+constants, one of rules.
+
+**What `pbc.products.discovery_lab` adds** (module names proposed; the
+implementer may merge two small ones and record it under "Discoveries"):
+`registration.py`, `rule.py`; `family.py` (members, ports, identifiable
+parametrisations and maps, nesting, responses through
+`pbc.electromagnetism.networks`); `space.py` (settings, the split,
+`admits`, `never_probed`, `DevelopmentBench`); `identify.py` (the fits);
+`select.py` (S1, S2, S3; S3 asks `rule` for its design); `session.py` (one
+discovery: develop, freeze, evaluate; checkpoints as F145's campaign
+writes them); `evaluate.py` (observables, predictions with their
+covariance, the square wave's harmonic transfer); `calibrate.py` (the
+procedure of registration 4); `controls.py`; `compare.py`; `report.py`,
+`view.py`; `agent.py` (the tool and the placeholder's replay only);
+`__main__.py` (`discover`, `calibrate`, `controls`, `compare`, `replay`,
+`view`); `recorded.py` (2a); `transfer.py` (2b).
+
+**Results files.** The calibration, the controls, and the comparison are
+computed by their commands in the registered order (calibration first;
+its file's digest is in the ledger before any scenario runs) and written
+to `products/discovery-lab/results/` *(new, part 1)* with the code
+identity and the registration digest; a test recomputes a registered
+subset (registration 14) and compares it with the file. The page reads the
+counts from these files and does not compute them at render time (review
+B-Q9.5, decided here).
+
+## Thresholds: where the analytic values hold (owner's point 1)
+
+The analytic threshold of a likelihood-ratio statistic (Δχ² ~ χ²_Δk under
+the smaller model) holds for **nested** pairs with the true parameters
+**inside** the range, at **one look**. The plan's pairs:
+
+| Pair | Relation | Analytic value valid? | So |
+|---|---|---|---|
+| F6 ⊂ F6' (R_d = 0) | nested, the null on the boundary R_d = 0 | the χ²_1 quantile is conservative (the null distribution is ½χ²_0 + ½χ²_1) | analytic, conservative |
+| F2 ⊂ F4 (k = 0) | nested on the boundary, f2 unidentified under F2 (not regular) | no | calibrated |
+| Th1 ⊂ Th2 (τb → 0) | nested in a limit outside the range | no | calibrated |
+| F1–F2, F2dp–F3, F0–F6, F2dp or F3–F5a or F5b, Th2–Th-res, Th1–Th-res | non-nested | no | calibrated |
+| F5a–F5b, F2–F2' (C4) | equivalent | the structural check decides (Δχ² is 0 to rounding) | calibrated as the others, for uniformity; no effect |
+
+**Adaptive selection and repeated looks.** The rule looks after every
+reading. A union bound over the L looks of a session gives a valid
+analytic level for any stopping rule: T_seq(Δk) = the χ²_Δk quantile at
+1 − α/L, α = 0.0027 (χ²_1 at 1 − 0.0027/21 is 14.66; χ²_2 17.92). It holds
+asymptotically for designs chosen from the data, under regularity. Where
+regularity fails (the calibrated pairs), the calibration of registration 4
+estimates, at a fixed design and for each ordered pair (the null member
+being the one tested for rejection), the empirical 0.99 quantile of Δχ² at
+each of three null points with its own noise seeds, takes the largest of
+the three (no pooling), and scales it to 1 − α/L by the ratio of the χ²_1
+quantiles (2.210 for L = 21). That ratio is the largest in the scaled-χ²
+family, so the extrapolation is conservative for scaled-χ², max-type, and
+shifted null laws; it assumes only that the tail is no heavier than a
+scaled χ²_1 (review round 2, N3). A wrong decision needs only one of the
+c − 1 rivals of the true member to reject it, so the family-wise level per
+look is at most (c − 1)α/L for c candidates (c ≤ 4 here); it is stated,
+not corrected. The extrapolation and the adaptive design are
+approximations, and controls C3, C6, and C7 estimate the session-level
+wrong-decision counts under the adaptive route. This is proportionate: one calibration per
+pair, port, and design (shared across scenarios), about 3 × 1,000 null
+data sets, no per-session bootstrap.
+
+**Why not MD8's 25** (review B-Q3.7). `design_lab.THRESHOLD` = 25 is a
+fixed teaching threshold for two scalar models in MD8; F148's threshold
+comes from a stated error level, the number of looks, and the pair's
+calibration. The page explains the two.
+
+## Distinguishability: structural against within the budget (owner's point 2)
+
+A very large number of readings at one setting does not prove structural
+equivalence, because a candidate refitted to that one setting can match
+it. The registration separates two quantities (registration 6):
+
+- **Δ_struct**, structural: in each direction (at the current fit of A
+  against B, and at the current fit of B against A), the smallest misfit
+  any parameter of the other member reaches over a registered grid G of
+  the whole allowed space with one reading at every grid setting; Δ_struct
+  is the **larger** of the two directions, so "structural" means that each
+  member reproduces the other (review round 2, N5). A pair in which only
+  one direction is numerically 0 (one-sided containment) is not
+  structural; it is treated as a nested pair, the contained member
+  sufficing. The fits use registered tolerances (registration 6.2). For the rational transfer functions of
+  the family (numerator and denominator of degree at most 4), agreement on
+  41 frequencies implies agreement everywhere (a nonzero polynomial of
+  degree at most 8 has at most 8 roots), so Δ_struct numerically 0 means
+  "no allowed measurement separates them". F5a and F5b give 0 to rounding;
+  every distinct pair of the family gives a positive value.
+- **D(n)**, within the budget: the largest, over a registered finite
+  family of designs of n further readings on the development grid (all at
+  one setting; spread over the 2, 4, or 8 most discrepant settings; spread
+  over the whole grid), of the smaller of the two directions' noise-free
+  misfits, **with the other member refitted to the development settings
+  and the whole design together**. Because B is refitted to everything, a
+  design of repeats at one setting does not let B adapt there freely.
+
+## The underdetermined case (criterion 3)
+
+The hidden system is F5a (R1 = 1 kΩ, R2 = 4.7 kΩ, C = 10 nF) at the
+driving point, with candidates F2dp, F3, F5a, F5b (scenario U1). Every
+allowed measurement is a function of Z; F5a and F5b have the same Z; no
+sine, square wave, amplitude, or budget separates them. The rule returns
+**"not distinguishable by the allowed measurements"** with the evidence:
+both fits and their χ², Δχ², Δ_struct (0 to rounding), the map between
+the parameter sets, and the measurement extension that would decide (the
+internal node, control C1). The report never calls the networks equal.
+
+**What the controls show, and what they do not** (owner's point 5). The
+40-seed counts of the controls are **regression and scenario-acceptance
+criteria for the registered scenarios**: they show that the rule, as
+built, behaves as registered on these cases. They are not estimates of a
+general error rate: 0 of 40 wrong decisions bounds the rate on that
+scenario only to about 7 % (one-sided 95 %), 1 of 40 to about 11 %. Every
+claim on the page and in the reports is worded accordingly.
+
+## The transfer exercise (criterion 4), part 2b
+
+A thermal bench over `pbc.discovery.thermal_transfer` (the bare aluminium
+sphere, τ about 324 s; the sheathed sphere, two real poles at about 739 s
+and 71 s): the excitation is the air temperature (a slow sinusoidal
+oscillation, the analogue of a sine; a step, the analogue of the square
+wave), the response the thermometer's reading (noise 0.05 K). The bench is
+not an `Instrument` (the contract is electrical); it is an allowlisted box
+whose bounds enforce the split, and the criterion-2 tests run on it.
+
+**The thermal family** (review B-Q6.1, B-Q6.2), re-parametrised in thermal
+units: Th1, first order (τ); Th2, two real poles (τa ≥ τb), the analogue
+of the RC–RC ladder, mathematically an overdamped second-order form; Th-res,
+the circuit's resonant second-order form with ω0 and the circuit's range
+Q 0.5 to 10. F5's single pole is not the sheathed sphere's analogue.
+
+**Where it is expected to succeed** (computed, not asserted): the bare
+sphere found first order ("inconclusive within the budget, Th1 suffices;
+Th2 is not excluded", the nested label of registration 5.6), withheld
+periods and the air step predicted; the sheathed sphere as Th2.
+
+**Where it is expected to fail, and how it is reported:**
+
+- **A new regime.** The withheld hot start (the bare sphere at 600 °C in
+  air at 20 °C), where radiation is not small: the linear model's
+  prediction fails the score and the report states it; the family has no
+  nonlinear thermal member.
+- **The resonant range.** The second-order form transfers to heat; only
+  its resonant range (Q above 1/2) does not, because a passive network
+  with one kind of storage has real poles only. With Q registered at 0.5
+  to 10 the resonant candidate is rejected for the sheathed sphere (Q about
+  0.28), and the report says so as a consequence of the range, not as "the
+  structure does not transfer".
+- **The budget in time.** Each reading costs six periods of simulated time;
+  the report gives the session's simulated hours.
+
+**What this adds to MD9 and what it does not.** MD9 transfers a law found
+by a scripted fit; the capstone transfers the method (ranking, the rule,
+the frozen withheld evaluation) to a non-electrical simulated system. It
+is the exact thermal–electrical RC analogy, the same linear real-pole
+mathematics; it supports no claim of generalisation to other mathematical
+structures, to real thermal data, or to physical understanding beyond the
+analogy. Thermal hardware is out of scope. **A possible later extension,
+binding nothing:** the supervisor's desk study of 2026-11-24 ranked a
+speaker's impedance first among non-electronic bench options; it lies below
+the live envelope's 1 kHz and would need the owner's decision and a feature
+of its own.
+
+## Live and recorded data
+
+| Part | Simulator | Recorded (published, read only) | New bench session |
+|---|---|---|---|
+| 1 | every scenario, the calibration, the controls, the comparison, the placeholder replay | none | none |
+| 2a | the calibration at the recorded designs | R1 to R3 (registration 12) | none |
+| 2b | the thermal bench | none | none |
+| 3 | the page reads the results files and runs one session of each kind | as 2a | none |
+
+**The recorded track** (part 2a) is registered in registration 12: R1 the
+pilot's capacitor sweep, R2 the series RLC export with its ring-down as a
+derived record, R3 the two LED runs. In recorded mode the candidate can
+only pick recorded settings, so the track uses the whole development set,
+makes one look, and makes **no claim about selection** (review B-Q1.2).
+
+**The published values contradict the first plan's expectations** (review
+B-Q8.1). All 27 RLC exports have a frequency-response reduced χ² of 3,450
+to 5,490 in F145's fit, which has a free gain k that the family lacks. The
+primary outcome is computed as registered and may well be "outside the
+family"; what is frozen and scored then is registered (registration 8).
+
+**The comparability of the χ² definitions** (owner's point 4). F148's sine
+observable is F145's: ln gain and phase, each over its capture SE
+(registration 1). The χ² differ in two ways only: F145's model has the free
+gain k (F148's members have none) and F145 scales its covariance by
+max(1, reduced χ²). F2 at the transfer port is F145's model at k = 1, so on
+the same records F148's χ² for F2 is at least F145's on the same points; its
+reduced χ² is at least (2n − 3)/(2n − 2) times F145's (R2: at least 4,754
+against the published 4,834), not its value (review round 2, N9). The secondary analysis computes its own Birge ratio from F148's
+primary fits and never uses F145's numbers.
+
+**The secondary analysis** (choice C; owner's point 4) is registered in
+advance: σ widened by the square root of the Birge ratio of the best
+member, labelled **"secondary, conditional on the family"** (it assumes the
+best member is right up to a common error scale). Only the development
+data, the withheld data of the same protocol and record, and the
+prediction's covariance are widened; the SE of R2's ring-down, a derived
+record of another protocol, is not (review round 2, N2). When the rule
+does not decide, its outcome is "inconclusive (secondary)". It is reported
+after the primary, never replaces it, never makes a candidate "accepted", and the
+primary scientific outcome stands as computed.
+
+**Not used: `ad3-rlc-coil-followup`.** It is the evidence of F155's
+registered question; the track ranks no explanation of the coil's loss and
+states that RR8 reports its cause as not established.
+
+**The digest.** `recorded.py` reads the records through
+`pbc.data.reference.ad3_rlc_pilot` and `pbc.data.reference.ad3_bench_2026_11`
+where those suffice; a path the input digest cannot follow is declared in
+`src/pbc/products/discovery_lab/digest-inputs.toml` *(new, part 2a)*.
+
+## Model calls
+
+**Which steps could use a model.** Only the selection of development
+settings (a model proposing settings through `measure_response`); the
+identification, the rule, and the evaluation are deterministic code.
+
+**In F148** (choices 7 a and D): no recorded model campaign, and no
+recording machinery (no `record` command, no provider clients, no
+`MeteredClient`). The tool allowlist stays, because every route uses it,
+and the agent route is shown only as the replay of a scripted placeholder
+at `products/discovery-lab/fixtures/` *(new, part 1)*, labelled as such,
+re-executed against the seeded bench (ADR 022 decision 8). The product, the
+page, and every test run without a model account; no model's selection is
+compared with anything. The cost is zero against the EUR 50 ceiling.
+
+## The page MD10 (part 3)
+
+`site/lessons/agents-llm/27-system-discovery-lab/index.qmd` *(new, part 3)*,
+id `system-discovery-lab`, strand `agents-llm`, order 27, course
+`electromagnetism`, slot MD10, methods `[simulation, measured-data]`, format
+2, experiment `pbc.electromagnetism.experiments.system_discovery_lab`
+*(new, part 3)*. Prerequisites: `inverse-physics` (MD2),
+`discovery-under-noise` (MD5), `experimental-design-agent` (MD8),
+`generalisation-to-unseen-systems` (MD9), `autonomous-physics-lab` (SA9),
+with the starter's adapters as the independent entry (change request 3.5).
+
+**Teaching decisions** (pbc-physics-teaching; part 3 confirms or revises
+them after reading the skill):
+
+- **Central question.** When may a program say which of several circuits
+  is in the box, when must it say that it cannot tell, and when that none
+  of them fits?
+- **Counterintuitive points.** Two different networks can be
+  indistinguishable by every measurement the bench allows, at any budget;
+  more readings at the same port never decide it, a second node does. And
+  on the real coil, if the registered outcome is as the published values
+  indicate, even the best member of the family fails both its own
+  development data and the withheld ring-down (review B-Q8.2; review round
+  2, N10): a family is a hypothesis, and "outside the family" is a result.
+  Part 3 words this point from the computed result.
+- **Sections** of a capstone page: Understand (`#explanation`: the family,
+  its ports and bound; the split and the freeze; the four outcomes;
+  structural against budget-limited; why the threshold is not MD8's 25),
+  Construct (`#code`: excerpts by region of `space.admits` and the tool,
+  `rule.accept`, `rule.decide`, `rule.design`, `session.freeze`,
+  `rule.score`), Experiment (`#worked-examples`: a decided case; the
+  coupled pair's transition; the equivalent networks and the second node;
+  the withheld evaluation; the comparison of strategies; the recorded
+  track; the thermal transfer), Explore and extend (`#extend`), with the
+  limits ("an educational and experimental tool, not a certified
+  laboratory instrument"; live support claimed only for F2 and F6), the
+  self-check, and the exercises.
+
+| Product feature | Lesson outcome it exercises |
+|---|---|
+| The family's boundary, the ports, the candidates | MD1: state a system's boundary, accessible variables, candidate structures, and prior before probing it |
+| Fits in identifiable parametrisations; f0 and Q identified at the transfer port, R_L, L, C not; all three at the driving point | MD2: identify a circuit and say which parameters each measurement determines |
+| Profiles; "not distinguishable" with Δ_struct | MD5: recognise two explanations the readings cannot separate and name the measurement that separates them |
+| The second-node control; "outside the family" | MD6: compare distinguishable extensions on a discriminating experiment and state the ambiguity that remains |
+| Fixed, random, and adaptive selection under one budget, scored by the evaluator; the agent route only as the replay of a scripted placeholder through the same tool, no model's selection compared (review B-Q2.1) | MD8: compare strategies under one budget, scored by an independent evaluator |
+| The withheld split, `never_probed`, the thermal transfer and its failures | MD9: show from a frozen trace that no held-out setting was probed; report where transfer fails |
+| The instrument contract and its adapters | SA3 and SA9 (Path 1), through the starter's adapters |
+
+MD3, MD4, and MD7 stay assessed in their lessons (change request 3.2).
+
+**Executed cells and time.** One `experiment.run()` in the header cell runs
+one session of each kind (decided, coupled, equivalent, recorded, thermal)
+and reads the counts of the controls and the comparison from the results
+files. The render budget is 60 s cold; part 3 measures the cold
+single-page render and keeps it under budget by what the experiment runs,
+not by what the page shows.
+
+## `products/discovery-lab/` *(new, part 1)* (parts 1 and 3)
+
+- Part 1: `README.md` (the brief, the scientific acceptance criteria per
+  scenario as registered, run it, the limits), `registration.md` (the copy),
+  examples/ (one input per scenario), fixtures/ (the placeholder trace),
+  results/ (calibration, controls, comparison).
+- Part 3: `WORKFLOW.md`, `RUBRIC.md`, `ROUTES.md` (manual route default;
+  the coding-agent route of `docs/coding-agent-workflow.md`; Agent Codeyard
+  by reference to `products/physics-lab/ROUTES.md`, no pilot claimed), and
+  starter/: a learner's project that installs `pbc` at the pin, with the
+  adapters for independent entry (the simulated benches, the recorded
+  adapter, the development bench of the split) and marked places for a
+  candidate of the learner's own within the family's form, its
+  identifiable parametrisation, and a selection strategy. Its tests hold
+  any learner's candidate to the split, the freeze before evaluation, and
+  the rule's outcomes through `rule`. Its pin is `pending` in part 3 and
+  set in part 4.
+
+## Budgets
+
+- **Render.** 60 s cold per page; measured in part 3.
+- **Samples.** 481,196 bytes left; no part adds a sample.
+- **CI.** The full calibration, controls, and comparison run by their
+  commands (minutes to an hour on a laptop, measured in part 1); CI
+  recomputes the registered subset (registration 14) and the unit tests,
+  with a target under 60 s for the package's tests, the slow ones marked
+  as the repository marks them. The square-wave simulations use the
+  state-space response.
+
+## Acceptance criteria and the parts that clear them
+
+| Criterion | Part | How |
+|---|---|---|
+| 1. As F145's 1 (fresh-clone run, no hardware, no model account) | 3 | the fresh-clone run of `WORKFLOW.md`, on the Issue |
+| 1. As F145's 3 (invalid measurements detected, refinement and repetition recorded, export with raw data, report, evidence package with execution modes) | 1, 2a | the quality gate on every capture; the selection's steps in `run.json`; the export |
+| 1. As F145's 4 (CI verifies the offline route; the starter's tests at the current tree and at the pin) | 1, 3, 4 | the placeholder replay and the results subset in pytest; the starter checks; the `pending` skip named in part 3, ended in part 4 |
+| 1. As F145's 5 (the page meets the lesson rule, names the outcomes, states the limits; live support only after F140's go) | 3 | the page and its table |
+| 1. As F145's 6 (the verification run last) | every part | the tier of each part |
+| 2. Withheld experiments never available to the candidate, shown by the trace and a test; predictions scored by the evaluator | 1, 2a, 2b | the four layers and their tests; `rule.score` |
+| 3. The underdetermined case ends with "not distinguishable" and its evidence, never a forced choice | 1 | U1 and the controls |
+| 4. The transfer exercise reports where the identification succeeds and fails outside electronics | 2b | the thermal scenarios |
+
+## Out of scope
+
+Unrestricted circuit reconstruction or arbitrary law discovery; a member
+outside the family's table; thermal hardware; the speaker; a second
+device; a hosted service; the recording machinery for agents (choice D);
+any change of the RLC protocols and their settings, the live envelope's
+limits, the frozen registration of F155 and its pinned outcome code, the
+published datasets, and the pages SA9 and RR8; symbolic, equation, and
+invariant discovery inside the product. Class-C items of the review are
+not built.
+
+## Follow-up Issues (created by the owner or the supervisor, not started)
+
+- **The live blind discovery experiment** (choice G), created after part 0.
+  What F148 keeps open for it, and nothing more: the evaluator and the
+  outcomes never need the truth; the scenario's private part may be
+  "unknown"; `DevelopmentBench` accepts the live `Instrument`; the
+  registered constants live in one versioned module that a later
+  registration cites. **A published seed must not reveal the hidden
+  circuit** (owner's point 6): the seed, or the actual selection of the
+  member and its values, stays secret (a sealed note, salted with at least
+  128 random bits revealed with the note, whose SHA-256 is posted before
+  the session; the hidden member and its values form a small, enumerable
+  space) until the final evaluation is in the ledger.
+  Its registration, safety statement per member, dataset, and storage are
+  that Issue's.
+- **The recording machinery for agents** (choice D): the `record` command,
+  the provider clients, and the metered spend, only if the owner wants a
+  recorded campaign.
+
+<a id="registration"></a>
+## Part 0: the registration
+
+The text between the two markers is the registration. It is frozen when
+this plan is on `main` after the owner merges the pull request of part 0;
+its sha256 is recorded after the end marker. Part 1 copies it into
+the file registration.md under products/discovery-lab/ *(new, part 1)* byte for byte, and a
+test compares the copy's sha256 with the digest. Nothing in it changes after
+the freeze; a change is a new registration with a new freeze, and the old
+one stays in the history.
+
+<!-- registration:begin -->
+Registration: F148 (Issue #642), the System Discovery Lab. Frozen when this
+text is on `main` after the owner merges the pull request of part 0. Every
+number below is fixed before any registered result is computed. Where a
+number is the result of a registered procedure (a calibrated threshold, a
+coupling found by bisection), the procedure is registered, not the number.
+A failed control or hypothesis is kept and shown, never retuned.
+
+1. Observables and noise.
+1.1 Sine setting (transfer and driving-point ports): the observables are
+ln|H| and arg H (radians, wrapped to (-pi, pi]) of one capture, read by
+`pbc.products.physics_lab.resonance.analyse_point`, each with its capture
+SE. Capture: 8 periods, 64 samples per period, 513 samples. Simulated
+amplitude 1 V on every sine and square-wave setting of the linear scenarios.
+1.2 Square-wave setting: the complex transfer at harmonic orders 1, 3, 5
+(ln-gain and phase of each, 6 numbers), from one least-squares fit of
+cosines and sines of orders 1, 3, 5, 7 and a constant to each channel of
+one capture (8 periods, 64 samples per period), with SEs from the residual
+variance as `nonlinear.fit_harmonics` computes them. The simulated square
+wave runs from 0 to the amplitude, as `pbc.instruments.simulated.square_wave`.
+1.3 Amplitude setting (LED port): G1 and h3 of one capture at 1 kHz, read
+by `pbc.products.physics_lab.nonlinear.analyse_amplitude`, each with its
+capture SE.
+1.4 Thermal setting: the air temperature 20 + 5 sin(2 pi t / P) degC; the
+body read every 10 s over 3 periods after 3 periods of settling; the
+observables ln|H| and arg H of the body's oscillation relative to the air's,
+from a least-squares sine fit at P with a constant, with their SEs from the
+residual variance.
+1.5 sigma model, used only for settings not yet measured (the design and
+the calibration): sine, sigma_ln = sigma_phase = sigma_v sqrt(2/513)
+sqrt(1/A^2 + 1/(|H| A)^2), sigma_v = 0.002 V; LED, sigma_G1 = (sigma_v/A)
+sqrt(2/513) sqrt(1 + G1^2), sigma_h3 = sigma_v sqrt(2/513)/(G1 A); thermal,
+sigma_ln = sigma_phase = 0.05 K sqrt(2/M)/(5 K |H|), M = 3P/(10 s). The chi^2
+of a fit uses the measured SEs; the recorded track uses each record's SEs
+recomputed from raw where raw exists.
+1.6 Envelope: every simulated electrical scenario runs under
+`live_envelope(100 ohm)`, unchanged.
+
+2. The family, its ports, the fit boxes, and the nesting. Every member is
+fitted in its identifiable parameters, in logarithms of positive
+parameters, within these boxes:
+F0 resistor (driving point, amplitude): R 10 ohm to 1 Mohm.
+F1 (transfer): tau 0.796 us to 159 us.
+F2 (transfer): f0 1 kHz to 200 kHz, Q 0.5 to 10.
+F2' (transfer, C4 only): F2 with the parameters named (w0, d), w0 = 2 pi f0,
+d = 1/Q, the same box.
+F2dp, F2 at the driving-point port (the same series R_L, L, C circuit, not a
+new structure; driving point): R_L 0 to 300 ohm (fitted as R_L + 1 ohm in logarithm),
+L 0.1 mH to 1 mH, C 1 nF to 100 nF.
+F3 (driving point): L 0.1 mH to 1 mH, C 1 nF to 100 nF.
+F4 (transfer): f1 and f2 1 kHz to 200 kHz, Q1 0.5 to 10, k 0.0003 to 0.3.
+F5a (driving point, internal node in C1): R1 and R2 0.47 to 10 kohm, C 1 nF
+to 100 nF.
+F5b (as F5a): Ra 0.94 to 20 kohm, Rb 0.4921 to 222.8 kohm, Cb 2.015 pF to
+91.22 nF (the bounding box of F5a's image).
+F6 (amplitude): n 1 to 4, ln(I_s / 1 A) ln(1e-22) to ln(1e-12).
+F6' (amplitude): F6 and R_d 0 to 50 ohm (fitted as R_d + 1 ohm in logarithm).
+Th1: tau 30 s to 3000 s. Th2: tau_a and tau_b 10 s to 3000 s, tau_a >= tau_b.
+Th-res: w0 2 pi/7200 to 2 pi/60 rad/s, Q 0.5 to 10.
+Element values not identified at a port (F1's R1 and C; F2's R_L, L, C;
+F4's elements; F6''s R_d) are reported as not identified, with the profile
+of `pbc.data.inverse.profile` along the unidentified direction.
+Declared nesting: F2 within F4 (k -> 0); F6 within F6' (R_d = 0); Th1 within
+Th2 (tau_b -> 0). Every other pair is non-nested.
+The start of every fit: the best of the registered start grid of the
+member (5 log-spaced values per parameter across its box, at most 625
+combinations, the first 625 in lexicographic order for F4), refined by
+`scipy.optimize.least_squares`; the fits of registration 6 (Delta_struct and
+D) with ftol = xtol = gtol = 1e-12.
+
+3. Acceptance. After every reading, each candidate is fitted to all
+development readings. It is accepted iff (i) the optimiser converged;
+(ii) chi^2 has p >= 0.001 for dof = (number of real observables) - (number
+of identifiable parameters); and (iii) when there are at least 8 settings,
+the lag-1 residual autocorrelation of each observable's residual sequence
+(settings ordered by node, then frequency, period, or amplitude, repeats in
+measurement order), from `pbc.data.inverse.residual_autocorrelation`, is
+within 3 standard deviations; with fewer than 8 settings (iii) is not
+assessed and the report says so. `fit_curve`'s warnings and its reduced-chi^2
+window are reported, not used. The ranking of the accepted candidates is
+by AICc with n = the number of real observables and k = the number of
+identifiable parameters; it is a list, never a choice. A candidate with
+min(alpha/L, 0.001) <= p < 0.001 (registration 4) is not accepted (it cannot
+be decided or frozen as accepted) but stays in contention and blocks a
+decision (registration 5).
+
+4. Thresholds. alpha = 0.0027. L = the number of looks of the session's
+design (simulated: N - 3; recorded: 1).
+4.1 T_seq(dk) = the chi^2 quantile with dk degrees of freedom at
+1 - alpha/L, with dk = max(1, k_ident(larger) - k_ident(smaller)).
+4.2 Calibration, for every ordered pair (A, B) with null member B (B being
+the member tested for rejection against A) of every non-nested pair and
+every nested pair except F6 within F6', per (ordered pair, port, design),
+where the design is the scenario's S1 design (registration 7) or the
+recorded development settings: draw 3 null points j = 1, 2, 3 of B
+uniformly in the fitted coordinates of registration 2 within its box (the
+logarithm of each positive parameter; ln I_s itself; R_L + 1 ohm and R_d +
+1 ohm in logarithm; for Th2 two draws of ln tau, the larger taken as tau_a).
+One generator, numpy default_rng(7), serves all calibrations: for each
+calibration the null points j = 1, 2, 3 in turn, and for each null point
+the parameters in the order of registration 2. The calibrations are taken
+in this order: the scenarios in the order in which they first appear in
+registrations 9 to 13; within a scenario its ports in the order written,
+then its designs (the S1 design before recorded settings), then its pairs
+in candidate-list order (the first candidate ascending, then the second),
+and of each pair the calibrated ordered pair whose null member is listed
+earlier first. A calibration with the same (ordered pair, port, design) as
+an earlier one is not repeated and draws nothing. At null point j, simulate 1,000 data sets (noise
+seeds 900001 + 1000(j - 1) to 901000 + 1000(j - 1)) at the design with the
+sigma model (recorded: the record's SEs); fit A and B to each; Delta =
+chi^2_B - chi^2_A. q_j = the empirical 0.99 quantile of Delta over the 1,000
+data sets of null point j; q = max_j q_j. T_cal = q chi^2_1^-1(1 - alpha/L) /
+chi^2_1^-1(0.99) (= 2.210 q for L = 21) when q > 0, else T_seq(dk). The
+family-wise level per look is at most (c - 1) alpha/L for c candidates.
+4.3 T(A, B) = max(T_seq(dk), T_cal(A, B)) where calibrated, else T_seq(dk).
+Each calibration is computed by `calibrate` before any run that uses it
+(scenario, control, comparison, recorded, or thermal), and its file's
+digest is recorded in the ledger of every run that uses it.
+
+5. The decision after every look. The contention set C: the candidates
+whose chi^2 has p >= min(alpha/L, 0.001) at this look (registration 3); the
+accepted set S lies within C. When S is empty, 5.7 applies.
+5.1 Nested pairs (A within B, both in C): A is rejected iff chi^2_A -
+chi^2_B >= T(B, A); otherwise B stays in R marked "not required (contains
+A)"; 5.4 does not apply to a nested pair. While a nested pair remains in R,
+the session does not stop through 5.5 or 5.6 before n_left = 0: it continues
+with the strategy's next setting (S3: the maximising design of 6.4 with D
+from the larger member's fit, 6.3; S1's next setting not yet measured when
+that D is below 1e-6 T(B, A)).
+5.2 Non-nested pairs among the remaining candidates of C: B is rejected
+against A iff chi^2_B - chi^2_A >= T(A, B).
+5.3 Decided: a candidate A of S is decided only if every other candidate of
+the scenario is rejected against it by 5.1 or 5.2 at this look, or has a
+goodness-of-fit p-value below min(alpha/L, 0.001) at this look. A candidate
+with alpha/L <= p < 0.001 is not accepted (it cannot be decided or frozen as
+accepted) but stays in contention and blocks a decision. On a decided
+outcome the session stops.
+5.4 Otherwise let R be the candidates of C not rejected, and A the candidate
+of R within S with the smallest AICc (when R holds no accepted candidate,
+5.7 applies). For each other B in R: structural iff Delta_struct(A, B) <
+1e-6 T(A, B). A pair whose smaller direction of 6.2 is below 1e-6 T(A, B)
+but whose larger is not is treated as a nested pair under 5.1 (the member
+whose fit the other reproduces is the contained one, which suffices). If R
+holds no nested pair and every other B in R is structural: "not
+distinguishable by the allowed measurements" (the tie group R), and the
+session stops.
+5.5 Otherwise, if D(n_left) >= T(A, B) for the non-structural B of R with
+the smallest chi^2_B - chi^2_A: continue with the strategy's next setting
+(S3: the maximising design's, 6.4).
+5.6 Otherwise, or when n_left = 0: "inconclusive within the budget", with
+the smallest n in N 2^j (j = 1 to 10) for which D(n - n_used) >= T(A, B),
+or "beyond 1024 N". Where R holds a nested pair whose smaller member A was
+not rejected, the outcome carries the label "A suffices for the data; B is
+not excluded" (B the larger member). On this outcome the session stops.
+5.7 No candidate accepted: the session continues with the strategy's next
+setting (S3: S1's next setting not yet measured); at the end of the budget
+the outcome is "outside the family".
+5.8 Outcomes, four only: decided; not distinguishable by the allowed
+measurements; inconclusive within the budget (with the label of 5.6 where it
+applies, never a decided outcome); outside the family.
+
+6. Distinguishability.
+6.1 For a member M at its current fit and another member B, the misfit of
+B on a set of settings X with counts n_x is min over B's box of sum_x n_x
+|o_M(x) - o_B(x; theta_B)|^2 / sigma(x)^2 over the real observables o,
+with sigma from the sigma model at M's fit.
+6.2 Delta_struct(A, B) = the larger of the two directions (A's fit against
+B; B's fit against A) of the misfit with n_x = 1 on the structural grid G,
+without the development data. Each minimum over a box in 6.2 and 6.3 is
+found by `scipy.optimize.least_squares` with ftol = xtol = gtol = 1e-12 from
+the best point of the member's registered start grid (registration 2).
+6.3 D(n) = max over the designs xi in Xi of the min of the two directions
+of the misfit on the development settings (counts as measured) together
+with xi; the other member is refitted to both. For a nested pair only the
+direction from the larger member's fit counts. Xi, on the development grid
+G_dev: (a) all n at one setting of G_dev (each setting a design); (b) n
+spread evenly over the m settings of G_dev with the largest one-reading
+discrepancy at the current fits, m = 2, 4, 8, the remainder to the most
+discrepant; (c) n spread evenly over all of G_dev, the remainder to the
+lowest settings.
+6.4 The next setting of S3: the setting with the most readings in the
+maximising design, ties to the larger one-reading discrepancy, then the
+lower setting. When the maximising D is 0 to 1e-6 T (a nested pair with
+the larger member's fit on the smaller), S1's next setting not yet
+measured.
+
+7. Selection. Every simulated session starts with the same opening of 4
+settings, then N - 4 settings by its strategy, at most N readings.
+S1 fixed: the registered fixed sequence of the scenario (registration 9),
+fixed before any reading.
+S2 random: N - 4 settings drawn before any reading, log-uniformly over the
+development band (LED: uniformly over G_dev; nodes uniformly where there are
+two), numpy default_rng seed 500000 + the noise seed.
+S3 adaptive: registration 6.4.
+The agent's placeholder: a scripted policy equal to S1, through the same
+tool, labelled as a scripted placeholder.
+Controls and scenarios run S3 unless stated.
+
+8. The freeze and the withheld evaluation.
+8.1 Frozen: the decided candidate; or the tie group (each member); or, when
+inconclusive, the top of R and each member of R; or, when outside the
+family, the candidate with the smallest chi^2, labelled "not accepted (the
+best member, outside the family)". Each with its parameters, covariance,
+and the development data's digest.
+8.2 For each frozen candidate and each withheld setting w with d_w real
+observables: r = measured - predicted, Sigma = Sigma_pred + Sigma_meas
+(Sigma_pred by propagating the parameter covariance through the prediction
+by finite differences; Sigma_meas diagonal from the SEs). d^2 = r'
+Sigma^-1 r. The setting passes iff d^2 is at most the chi^2 quantile with
+d_w degrees of freedom at (1 - alpha)^(1/m), m the number of withheld
+settings of the scenario. The withheld evaluation passes iff every setting
+passes. Per-observable z and the sample-wise residual RMS / sigma of square
+waves and thermal steps are reported, not scored.
+8.3 The evaluator's simulated bench uses noise seed 1000000 + the session's
+noise seed. A candidate that predicts no oscillation where the scored
+observable is a ring-down's f0 and Q fails that setting with the reason.
+
+9. Simulated scenarios. Common to the transfer and driving-point scenarios:
+amplitude 1 V; development band 1 kHz to 80 kHz; G_dev 25 log-spaced
+frequencies from 1 to 80 kHz at every allowed node; G 41 log-spaced frequencies from 1 to 200 kHz
+at every allowed node; opening 1, 4.309, 18.566, 80 kHz (log-spaced, at the
+first node); N = 24, L = 21; S1 after the opening: 20 log-spaced
+frequencies from 1 to 80 kHz (at the first node; for C1, alternating nodes
+starting with the internal node); withheld: sines at 6 log-spaced
+frequencies from 90 to 200 kHz at every allowed node, and square waves at 5
+kHz and 12.5 kHz at the first node.
+transfer-f2: truth F2 with R_L = 20 ohm, L = 1 mH, C = 10 nF (f0 = 50.33 kHz,
+Q = 2.635).
+transfer-f1: truth F1 with R1 = 1 kohm, C = 10 nF.
+transfer-f4(k): truth F4 with R1 = 20 ohm, L1 = 1 mH, C1 = C2 = 10 nF, L2 =
+0.9 mH, Cc = k C1/(1 - k).
+transfer-ladder (not a member): R_s, R1 = 1 kohm, C1 = 10 nF to ground, R2 =
+1 kohm, C2 = 10 nF to ground, out at C2.
+driving-f2dp: truth F2 at the driving-point port (F2dp) with R_L = 20 ohm, L = 1 mH, C = 10 nF.
+driving-f3: truth F3 with L = 1 mH, C = 10 nF.
+driving-f5a: truth F5a with R1 = 1 kohm, R2 = 4.7 kohm, C = 10 nF.
+two-node-f5a: driving-f5a with the nodes driving point and internal (F5a:
+between R1 and R2 parallel C; F5b: between Rb and Cb).
+led-f6: truth F6 as `LED_BENCH_PAIR` (100 ohm, I_s = 1e-17 A, n = 2); the
+amplitude port at 1 kHz; G_dev the amplitudes 0.2, 0.5, 1.0, 1.2, 1.4, 1.5,
+1.6 V (A_dev = 1.6 V); G the amplitudes 0.2, 0.5, 1.0, 1.2, 1.4, 1.5, 1.6,
+1.7, 1.8, 1.9, 2.0 V; opening 0.2, 1.0, 1.4, 1.6 V; N = 14, L = 11; S1 after
+the opening: 1.6, 1.5, 1.4, 1.2, 1.0, 0.5, 0.2, 1.6, 1.5, 1.4 V; withheld:
+1.7, 1.8, 1.9, 2.0 V.
+U1, the underdetermined case: driving-f5a with candidates F2dp, F3, F5a, F5b;
+noise seeds 1 to 40. Correct: "not distinguishable by the allowed
+measurements" with a tie group holding F5a and F5b, in at least 38 of 40;
+wrong (any decided outcome) in at most 1 of 40.
+
+10. Controls, noise seeds 1 to 40 each unless stated. For each control:
+correct in at least 38 of 40 and wrong in at most 1 of 40 (choice B), both
+counts shown, unless stated. These counts are regression and
+scenario-acceptance criteria for these scenarios, not estimates of a
+general error rate.
+C1 two-node-f5a, candidates F5a, F5b. Correct: decided for F5a. Wrong:
+decided for F5b, or "not distinguishable".
+C2a transfer-f2, candidates F1, F2: correct decided for F2. C2b
+transfer-f1, candidates F1, F2: correct decided for F1. C2c driving-f2dp,
+candidates F2dp, F3: correct decided for F2dp. C2d driving-f3, candidates
+F2dp, F3: correct decided for F3. C2e led-f6, candidates F0, F6: correct
+decided for F6. In each, wrong: decided for the other member, or "not
+distinguishable".
+C3 transfer-f4(k), k at the 12 log-spaced values from 0.001 to 0.03,
+candidates F2, F4. D_truth(N, k) = the misfit of F2 against F4's truth on
+the S1 design (opening and S1, N readings), noise-free. lambda_up = the
+noncentrality at which the noncentral chi^2 with dk = 2 degrees of freedom
+exceeds T(F4, F2) with probability 0.99. Upper band, D_truth(N, k) >=
+lambda_up: correct decided for F4 in at least 38 of 40. Lower band,
+D_truth(N, k) < T(F4, F2)/2: "not distinguishable" in at most 1 of 40; the
+counts of decided for F4, of "inconclusive within the budget, F2 suffices",
+and of other inconclusive outcomes are reported. Between
+the bands: shown only.
+C4 transfer-f2, candidates F2, F2': correct "not distinguishable by the
+allowed measurements"; wrong any decided outcome.
+C5 transfer-f2, candidate F2 alone, the S1 design without stopping, noise
+seeds 1001 to 1200: the 95 % intervals (estimate plus or minus 1.96 SE,
+from the fit's unscaled covariance) of f0 and of Q each cover the truth in
+176 to 198 of all 200 trials, failed or unconverged trials counted as
+misses; R_L, L, C reported as not identified in every trial (a property of
+the port).
+C6a transfer-f4(0.2), candidates F1, F2. C6b transfer-ladder, candidates F1,
+F2. Correct: "outside the family"; wrong: any decided outcome. C6b passes
+only because F2's box stops at Q = 0.5 (the ladder's Q is 0.33); the report
+says so.
+C7a transfer-f2, candidates F2, F4. C7b led-f6, candidates F6, F6'. Correct:
+"inconclusive within the budget, the smaller member suffices" (registration
+5.6); wrong: the smaller member rejected (decided for the larger).
+Registered cases in which each outcome is the correct one: decided (C1, C2,
+C3 upper band); not distinguishable (U1, C4); inconclusive within the budget
+(C7a, C7b); outside the family (C6a, C6b).
+
+11. The comparison of strategies. Strategies S1, S2, S3 with the same
+opening and N, paired by noise seeds 1 to 40.
+Scenarios: (a) transfer-f2 with F1, F2; (b) transfer-f4(k) with F2, F4 at
+the three couplings k at which D_truth(N, k) = 0.5, 1.5, and 4 times T(F4,
+F2), each found by bisection in ln k over [ln 0.001, ln 0.03] to a relative
+tolerance of 1e-3 after the calibration and before any comparison run; (c)
+driving-f5a with F5a, F5b; (d) transfer-ladder with F1, F2.
+Correct outcome: (a) decided for F2; (b) decided for F4, and at 0.5 T also
+"inconclusive within the budget, F2 suffices"; (c) "not distinguishable";
+(d) "outside the family".
+Wrong: decided for a member that is not the truth (in (b), F4 rejected),
+"not distinguishable" for (a), (b), (d), "outside the family" for (a), (b),
+(c). Inconclusive (where it is not the correct outcome) and the end of the
+budget without a correct outcome are neither correct nor wrong and are
+counted apart.
+Cost of a run: the number of readings at the look where the correct outcome
+was reached; N + 1 when the run ends without a correct outcome and not
+wrong; N + 2 when it ends wrong. A strategy is never rewarded for
+stopping without a correct outcome.
+The one registered hypothesis: on (b) at 1.5 T, S3 reaches the correct
+outcome with a lower cost than S1 in more seeds than the reverse. Test: the
+exact one-sided sign test on the 40 paired costs, ties dropped, p =
+P(Binomial(n_plus + n_minus, 1/2) >= n_plus) with n_plus the seeds in which
+S3's cost is lower; supported iff p <= 0.05. A failed hypothesis is shown.
+Descriptive, per strategy and scenario, with Wilson 95 % intervals: the
+rates of correct, wrong, inconclusive, and budget-ended outcomes; the median
+readings to a terminal outcome; the withheld pass rate. S2 against S3, and
+every other difference, are descriptive only.
+
+12. The recorded track. Ports and candidates: R1 and R2 transfer at the
+capacitor, candidates F1, F2, F4; R3 amplitude, candidates F0, F6, F6'. One
+look on the whole development set (L = 1), no selection, no claim about
+selection. The candidate's sample: the `raw.csv` rows of the development
+record ids and each capture's frequency, amplitude, sample rate, sample
+count, and declared series resistance; nothing else.
+R1 `data/samples/ad3-rlc-pilot/capacitor`: development the 15 frequencies
+below 60 kHz; withheld the 4 above it (79.5, 108.1, 147.1, 200 kHz).
+R2 `data/samples/ad3-bench-2026-11/exports/2026-11-26-series-rlc`:
+development records m001 to m031; withheld the ring-down m032 to m036 as
+one setting: their f0 and Q from `measurements.csv`, combined by
+`pbc.products.physics_lab.estimates.combine`, scored with d_w = 2 and a
+diagonal Sigma_meas, labelled "derived record, not recomputed from raw";
+the frozen candidate's prediction is its simulated square-wave response at
+the record's square-wave setting read by `ringdown.fit_ringdown`.
+R3 `data/samples/ad3-bench-2026-11/exports/2026-11-26-led-pair` and
+`-run2`, each separately: development records m001 to m007 and m012 (0.2 to
+1.6 V, and 0.35 V); withheld m008 to m011 and m013 (1.7, 1.8, 1.9, 2.0, 1.95
+V).
+Primary: the registered rule as computed, with its outcome, whatever it is.
+Secondary, labelled "secondary, conditional on the family": B = chi^2 / dof
+of the candidate with the smallest primary chi^2; when B > 1 every SE of the
+development data and of withheld data of the same protocol and record (R1's
+withheld sweep points, R3's withheld amplitudes), and Sigma_pred through the
+scaled covariance, are multiplied by sqrt(B). The SEs of R2's ring-down
+record are not scaled. Acceptance is not applied (the best member's reduced
+chi^2 is 1 by construction; every candidate is in contention, and 5.3 does
+not require A in S); the ranking, registrations 5.1 to 5.4 with the same T, the parameter intervals, and the
+withheld scores are recomputed and reported after the primary. In the
+secondary, S is taken as C for 5.1 to 5.4 only; no candidate is called
+"accepted". When 5.1 to
+5.4 do not decide, the secondary outcome is "inconclusive (secondary)". The
+secondary never changes the primary outcome and never makes a candidate
+"accepted".
+
+13. The thermal scenarios (part 2b). The thermal bench over
+`pbc.discovery.thermal_transfer`: TH-a the bare sphere (`bare`), TH-b the
+sheathed sphere (`sheathed`), both starting at 20 degC in the air of
+registration 1.4. Candidates Th1, Th2, Th-res. Development periods 600 s
+to 3600 s; G_dev 13 log-spaced periods from 600 to 3600 s; G 25 log-spaced
+periods from 120 to 7200 s; opening 600, 1090.3, 1981.2, 3600 s; N = 16,
+L = 13; S1 after the opening: 12 log-spaced periods from 600 to 3600 s.
+Withheld: oscillations at 120, 240, and 7200 s; the air stepping from 20 to
+30 degC at t = 0 with the body at 20 degC, read every 30 s for 1800 s (one
+setting, 60 observables, sigma 0.05 K each); TH-a only, the hot start: the
+bare sphere at 600 degC in still air at 20 degC, read every 30 s for 1800 s
+(one setting, 60 observables). The linear frozen model predicts the step
+and the hot start from its step response. Noise seeds 1 to 40; the counts
+of each outcome and of each withheld setting's pass are reported; no count
+is a requirement. The report states for each scenario where the
+identification succeeds and where it fails.
+
+14. Seeds and the CI subset. Noise seeds: sessions and controls 1 to 40,
+C5 1001 to 1200; evaluator 1000000 + the noise seed; S2 500000 + the noise
+seed; calibration null points seed 7, data sets 900001 to 903000 (1,000 per
+null point, registration 4.2). CI
+recomputes, and compares with the committed results files: the calibration
+of one pair (F1 against F2 at the transfer design) on its first 200 data
+sets of its first null point, against the same subset in the file; and
+noise seeds 1 and 2 of every control, of the comparison, and of the thermal
+scenarios.
+
+15. Known before the freeze. The plan's numbers were chosen with these in
+view, and none of them is a registered result: the published values of the
+datasets (the RLC exports' reduced chi^2 of 3,450 to 5,490 in F145's fit,
+their Q from the frequency response 1.47 to 1.49 and from the ring-down 1.63
+to 1.68, the LED fits n = 50.9 and 2.32, SA9's and RR8's statements); the
+review's computations; and this plan's scratch computations: F4's rank 4 of
+6; the LED Fisher standard deviations that set A_dev = 1.6 V; and the
+noise-free D_truth(24, k) of F2 against F4 on a 24-point log grid from 1 to
+80 kHz (about 1.2 at k = 0.002, 42 at 0.005, 1,340 at 0.0124), which set the
+k range of C3. The recorded splits were fixed after the outcomes of SA9 and
+RR8 were published; the recorded track is a replay, not a blind test.
+
+16. Success. Each part succeeds when every registered quantity is computed
+by this procedure, whatever its value; a failed control, a failed
+hypothesis, a failed withheld setting, and "outside the family" are
+results, reported as computed.
+<!-- registration:end -->
+
+Registration digest (sha256 of the bytes from the line after the begin
+marker to the line before the end marker, both included, with their final
+newline): `06c629fe52ea082442c77064ee43a1337819e5850606082fcd173ab01aa8f2a0` (computed on 2026-11-30 after round 1 of the repository's review; any
+edit between the markers before the freeze requires a new digest on this
+line). Recompute it with
+`awk '/^<!-- registration:begin -->$/{f=1;next}/^<!-- registration:end -->$/{f=0}f' .agents/plans/642-system-discovery-lab.md | shasum -a 256`.
+
+## Open questions for the owner
+
+None blocks part 0. The decisions of 2026-11-30 are worked in. Two points
+are the owner's to confirm on reading part 0; each has a default that the
+registration already holds:
+
+1. **The registration's form.** The registration holds the rule, the
+   constants, and every scenario, control, split, and comparison (as
+   asked), so it is longer than F155's. Default: as written.
+2. **The calibration's tail model** (registration 4.2). It takes the
+   largest of the three null points' empirical 0.99 quantiles and scales it
+   by χ²_1's quantile ratio (2.210 for L = 21), the conservative member of
+   the scaled-χ² family (review round 2, N3), instead of estimating
+   1 − α/L directly (which would need about 80,000 null data sets per
+   pair). Default: as written, with C3, C6, and C7 as its checks; the
+   alternative is a larger M and a longer calibration run.
+
+## Discoveries during the work
+
+(none yet; no part is built)
