@@ -4,10 +4,12 @@ underdetermined case (criterion 3), the rule's outcomes, the export and its
 view, and the scripted placeholder's replay. The registered CI subset is in
 ``test_discovery_lab_results.py``."""
 
+import gc
 import hashlib
 import json
 import math
 import re
+import types
 from dataclasses import replace
 from pathlib import Path
 
@@ -317,21 +319,46 @@ def test_freeze_precedes_every_withheld_measurement(tmp_path):
     assert segments == ["development"] * result.readings + ["withheld"] * len(
         run.scenario.withheld
     )
+    recorded = report.run_data(result, run.scenario, "calibration")["segments"]
+    assert [s["configuration"]["seed"] for s in recorded] == [
+        seed for event, seed in (events[0], events[2]) if event == "bench"
+    ]
 
 
-def test_development_trace_is_unchanged_when_the_private_truth_is_replaced_after_the_bench_is_built():  # noqa: E501
-    run = run_of("C2a")
+def _reachable(*roots):
+    """Every object reachable from ``roots`` through instance state, the
+    containers, the cells and defaults of closures, and bound methods; not
+    through modules, classes, or a function's globals (the registration
+    module holds the scenarios' truths as constants)."""
+    seen: dict[int, object] = {}
+    stack = list(roots)
+    while stack:
+        obj = stack.pop()
+        if id(obj) in seen or isinstance(obj, (type, types.ModuleType)):
+            continue
+        seen[id(obj)] = obj
+        if isinstance(obj, types.FunctionType):
+            stack += [c.cell_contents for c in obj.__closure__ or ()]
+            stack += list(obj.__defaults__ or ())
+            stack += list((obj.__kwdefaults__ or {}).values())
+        elif isinstance(obj, types.MethodType):
+            stack += [obj.__self__, obj.__func__]
+        else:
+            stack += gc.get_referents(obj)
+    return seen.values()
+
+
+@pytest.mark.parametrize("key", ["C2a", "C1", "C2e"])
+def test_the_built_bench_and_the_tools_hold_no_private_part(key):
+    run = run_of(key)
     sc = run.scenario
     private = rg.Private(run.truth, 5)
     bench = space.DevelopmentBench(session.instruments(sc, private, 5), space.Split(sc))
-    first = [bench.measure(s).values for s in sc.opening]
-    private = replace(private, truth=rg.TRUTH_F1)  # replaced after the bench is built
-    del private
-    again = space.DevelopmentBench(
-        session.instruments(sc, rg.Private(run.truth, 5), 5), space.Split(sc)
-    )
-    second = [again.measure(s).values for s in sc.opening]
-    assert first == second
+    allowlist, arguments = space.development_tools(bench, sc.budget)
+    held = list(_reachable(bench, allowlist, arguments))
+    assert any(isinstance(o, space.DevelopmentBench) for o in held)  # the walk ran
+    leaked = [o for o in held if isinstance(o, (rg.Private, rg.Truth))]
+    assert leaked == []
 
 
 def test_a_changed_candidate_after_the_final_evaluation_is_a_new_cycle(tmp_path):
@@ -524,7 +551,8 @@ def test_the_random_strategy_is_drawn_before_any_reading():
 
 
 def _results(name: str) -> dict:
-    return json.loads((PRODUCT / "results" / name).read_text(encoding="utf-8"))
+    path = PRODUCT / "results" / "registered" / name
+    return json.loads(path.read_text(encoding="utf-8"))
 
 
 def _resolve(data, path: str):

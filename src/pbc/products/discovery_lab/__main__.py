@@ -10,6 +10,11 @@
 
 The registered order: ``calibrate`` first (every run that uses a threshold
 reads its file and records its digest), then ``controls`` and ``compare``.
+They write to ``products/discovery-lab/results/``, the reader's directory,
+never committed; the registered results as computed are committed in
+``results/registered/`` beside their manifest, and ``discover``,
+``placeholder``, and ``replay`` read the registered calibration there unless
+``--results`` names another directory.
 Everything runs on the simulated benches; no device, model, key, or
 network is used.
 """
@@ -27,6 +32,7 @@ from pbc.products.discovery_lab.session import run_session
 
 PRODUCT = Path("products/discovery-lab")
 RESULTS = PRODUCT / "results"
+REGISTERED = RESULTS / "registered"
 FIXTURE = PRODUCT / "fixtures" / agent.FIXTURE
 
 
@@ -80,7 +86,8 @@ def main(argv: list[str] | None = None) -> int:
     sub = parser.add_subparsers(dest="command", required=True)
     for name in ("calibrate", "controls", "compare", "discover"):
         p = sub.add_parser(name)
-        p.add_argument("--results", type=Path, default=RESULTS)
+        default = REGISTERED if name == "discover" else RESULTS
+        p.add_argument("--results", type=Path, default=default)
         if name == "controls":
             p.add_argument("--only", nargs="*", default=None)
         if name == "discover":
@@ -88,10 +95,10 @@ def main(argv: list[str] | None = None) -> int:
             p.add_argument("--out", type=Path, required=True)
     p = sub.add_parser("placeholder")
     p.add_argument("--fixture", type=Path, default=FIXTURE)
-    p.add_argument("--results", type=Path, default=RESULTS)
+    p.add_argument("--results", type=Path, default=REGISTERED)
     p = sub.add_parser("replay")
     p.add_argument("--fixture", type=Path, default=FIXTURE)
-    p.add_argument("--results", type=Path, default=RESULTS)
+    p.add_argument("--results", type=Path, default=REGISTERED)
     p.add_argument("--out", type=Path, default=None)
     p = sub.add_parser("view")
     p.add_argument("directory", type=Path)

@@ -19,7 +19,7 @@ from pbc.products.discovery_lab import calibrate, compare, controls
 from pbc.products.discovery_lab import registration as rg
 from pbc.products.discovery_lab.session import run_session
 
-RESULTS = Path(__file__).parents[2] / "products/discovery-lab/results"
+RESULTS = Path(__file__).parents[2] / "products/discovery-lab/results/registered"
 
 
 def _load(name: str) -> dict:

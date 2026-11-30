@@ -44,6 +44,7 @@ from pbc.products.discovery_lab.registration import (
     CALIBRATION_NULL_POINTS,
     CALIBRATION_QUANTILE,
     CALIBRATION_SEED,
+    CI_CALIBRATION_DATASETS,
     DIGEST,
     Run,
     Scenario,
@@ -52,7 +53,7 @@ from pbc.products.discovery_lab.registration import (
 )
 
 FILE = "calibration.json"
-KEPT_DELTAS = 200  # of null point 1, kept in the file for the CI subset
+KEPT_DELTAS = CI_CALIBRATION_DATASETS  # of null point 1, kept for the CI subset
 CI_PAIR = ("F2", "F1")  # (A, B): F1 the null member, at the transfer design
 
 

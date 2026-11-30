@@ -29,7 +29,14 @@ from pbc.authoring import FIGURE_COLOURS
 from pbc.instruments.contract import SIMULATED, InstrumentRun, utc_now
 from pbc.products.discovery_lab import rule
 from pbc.products.discovery_lab.family import f5a_to_f5b, member
-from pbc.products.discovery_lab.registration import AMPLITUDE_PORT, DIGEST, Scenario
+from pbc.products.discovery_lab.registration import (
+    AMPLITUDE_PORT,
+    AMPLITUDE_V,
+    DIGEST,
+    EVALUATOR_SEED_OFFSET,
+    LED_FREQUENCY_HZ,
+    Scenario,
+)
 from pbc.products.discovery_lab.session import ISOLATION, SessionResult
 
 RAW_FIELDS = (
@@ -102,7 +109,7 @@ def run_data(
         ).to_dict()
         for name, seed in (
             ("development", result.seed),
-            ("withheld evaluation", 1_000_000 + result.seed),
+            ("withheld evaluation", EVALUATOR_SEED_OFFSET + result.seed),
         )
     ]
     frozen = []
@@ -224,9 +231,9 @@ def draw_candidates(path: Path, data: dict[str, Any]) -> None:
         m = member(c)
         for n in sorted(set(node)):
             settings = [
-                Setting(int(n), 1000.0, float(v))
+                Setting(int(n), LED_FREQUENCY_HZ, float(v))
                 if amplitude
-                else Setting(int(n), float(v), 1.0)
+                else Setting(int(n), float(v), AMPLITUDE_V)
                 for v in grid_x
             ]
             o = m.predict(frozen_u[c], settings, tuple(sc["nodes"]), sc["port"])

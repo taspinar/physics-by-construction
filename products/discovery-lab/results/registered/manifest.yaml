@@ -1,0 +1,68 @@
+# The registered results of the System Discovery Lab (F148 part 1, Issue
+# #642): the results of a scientific experiment registered beforehand,
+# committed as computed (ADR 022 decision 8 as amended on 2026-11-30, I6).
+# Positive and negative results alike; nothing here is recomputed or edited.
+# The committed-artifact check compares every file below with its SHA-256
+# and the storage limits; the registered CI subset (registration 14,
+# tests/unit/test_discovery_lab_results.py) recomputes part of them on every
+# pull request.
+
+experiment: >-
+  F148 part 1: the calibration of the thresholds (registration 4.2), the
+  underdetermined case U1 and the controls C1 to C7 (registration 10), and
+  the comparison of the strategies with its coupling bisection
+  (registration 11), on the simulated benches.
+
+# SHA-256 of the frozen registration (the text between the markers of
+# .agents/plans/642-system-discovery-lab.md, copied in
+# products/discovery-lab/registration.md); every file records it.
+registration: 06c629fe52ea082442c77064ee43a1337819e5850606082fcd173ab01aa8f2a0
+
+code:
+  # The commit of the feature branch of Issue #642 that first holds the
+  # code which computed the files (F148 part 1, pull request 645), and the
+  # package digest that the product records
+  # (pbc.products.discovery_lab.session._code_identity) at that commit.
+  commit: 5fe935c3788f25e01d10ac235d3d8cb623f51e9f
+  package_digest: da868c803f03a550c362fcc6ff27998c72d037838ea41837bfbeaf6fb4483216
+  note: >-
+    The calibration file records the package digest of the code it ran
+    (28e136ee...), which predates the commit: d^2 was then changed to the
+    Woodbury identity, which the calibration does not use (it scores
+    nothing), so it was kept, and the controls and the comparison were
+    computed again from scratch after the change (plan, "Discoveries
+    during the work", part 1). The controls and the comparison record no
+    package digest; their regression against the code is the registered
+    CI subset. Later changes of the package that leave every registered
+    result unchanged (the review of part 1: registered constants named
+    from registration.py) do not change these files.
+
+provenance: >-
+  Computed on 2026-11-30 on the maintainer's machine in the registered
+  order by `uv run python -m pbc.products.discovery_lab calibrate`, then
+  `controls`, then `compare` (calibration 480 s, U1 and the controls
+  976 s, the comparison with its bisection 422 s), on the simulated
+  benches only: no device, model, key, or network. Written to
+  products/discovery-lab/results/ and moved here unchanged (byte-identical,
+  the checksums below) on the owner's decision of 2026-11-30 on Issue
+  #642. The controls and the comparison name the calibration's SHA-256.
+
+files:
+  calibration.json:
+    sha256: 15e6c00804b53eab39b505300fa5c5594871760c49c53628388e26b1bd180799
+    bytes: 149630
+    content: the calibrated thresholds of every scenario and ordered pair
+    code: 28e136eed6f21387b0f646f1af338c1d8143a675505a32c5089d70195107d8fd
+  controls.json:
+    sha256: 20722a172929e1a2d7a0466d54de8a75a3fb0b5f46f340465cdd1ddfe5ebdb12
+    bytes: 658177
+    content: >-
+      U1 and the controls C1 to C7, 40 seeds each, with every session; C3
+      fails at k = 0.0064 (32 of 40 decided for F4), kept and shown
+  comparison.json:
+    sha256: 1d30c6115047fc00ff8de78c12c74df89aca43c2ce62d9d6616c1c6bfc6cd04f
+    bytes: 496938
+    content: >-
+      the comparison of the strategies S1 to S3 and the bisection of the
+      couplings; the registered hypothesis is not supported (exact sign test, p = 0.97),
+      kept and shown

@@ -1364,9 +1364,16 @@ withheld and what is not secret.
 and `compare` (the command line `python -m pbc.products.discovery_lab`)
 compute the calibration of registration 4.2, U1 and the controls of
 registration 10, and the comparison of registration 11, in that order, and
-write `products/discovery-lab/results/`; each run's ledger records the
-calibration file's digest. The CI subset of registration 14 is recomputed
-by `tests/unit/test_discovery_lab_results.py`. The counts are regression
+write `products/discovery-lab/results/`, the reader's directory, never
+committed; each run's ledger records the calibration file's digest. The
+registered results as computed are committed byte-identical in
+`products/discovery-lab/results/registered/` with
+`products/discovery-lab/results/registered/manifest.yaml` (the registration
+digest, the code identity, the provenance, and the SHA-256 of every file;
+ADR 022 decision 8 as amended on 2026-11-30, I6), and `discover`,
+`placeholder`, and `replay` read the registered calibration there by
+default. The CI subset of registration 14 is recomputed by
+`tests/unit/test_discovery_lab_results.py` against those files. The counts are regression
 and scenario-acceptance criteria for the registered scenarios, not
 estimates of a general error rate; a failed control or hypothesis is kept
 and shown.

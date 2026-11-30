@@ -464,7 +464,12 @@ procedure of registration 4); `controls.py`; `compare.py`; `report.py`,
 computed by their commands in the registered order (calibration first;
 its file's digest is in the ledger before any scenario runs) and written
 to `products/discovery-lab/results/` *(new, part 1)* with the code
-identity and the registration digest; a test recomputes a registered
+identity and the registration digest, and committed as computed in
+`products/discovery-lab/results/registered/` with a manifest of the
+registration digest, the code identity, the provenance, and the SHA-256
+of every file (the owner's decision of 2026-11-30 on review-01 C1: ADR 022
+decision 8 and ADR 002 condition 2 amended, I6; `results/` outside
+`registered/` stays the reader's); a test recomputes a registered
 subset (registration 14) and compares it with the file. The page reads the
 counts from these files and does not compute them at render time (review
 B-Q9.5, decided here).
@@ -733,7 +738,8 @@ not by what the page shows.
 - Part 1: `README.md` (the brief, the scientific acceptance criteria per
   scenario as registered, run it, the limits), `registration.md` (the copy),
   examples/ (one input per scenario), fixtures/ (the placeholder trace),
-  results/ (calibration, controls, comparison).
+  results/registered/ (calibration, controls, comparison as computed, and
+  their manifest).
 - Part 3: `WORKFLOW.md`, `RUBRIC.md`, `ROUTES.md` (manual route default;
   the coding-agent route of `docs/coding-agent-workflow.md`; Agent Codeyard
   by reference to `products/physics-lab/ROUTES.md`, no pilot claimed), and
@@ -1241,7 +1247,8 @@ registration already holds:
 
 **Readings of the registration fixed by the implementation** (none changes
 a registered rule; each is the only reading that defines the step, or a
-detail the text leaves open; for the owner's confirmation):
+detail the text leaves open; the owner confirmed the order of the
+calibrations on 2026-11-30, as applied here throughout part 1):
 
 - **The order of the calibrations** (registration 4.2). "The scenarios in
   the order in which they first appear in registrations 9 to 13" is read as
@@ -1255,7 +1262,7 @@ detail the text leaves open; for the owner's confirmation):
   registration 10 (`calibrate.plan`); parts 2a and 2b continue the same
   generator after replaying these draws. If the owner reads the order
   otherwise, the calibration is recomputed (8 minutes) and every result
-  after it.
+  after it. Confirmed by the owner on 2026-11-30.
 - **The CI subset's ordered pair** (registration 14; the accepted
   suggestion of the review of part 0): "F1 against F2 at the transfer
   design" is the ordered pair (A, B) = (F2, F1), null member F1, at the S1
@@ -1335,6 +1342,22 @@ detail the text leaves open; for the owner's confirmation):
   its measured value is Rayleigh-distributed, not Gaussian as the sigma
   model and the chi^2 assume (informational; the registered observable).
 
+**What a replay established about the two negative results, and what it
+did not** (2026-11-30, the unchanged code, read only; the 120 sessions of
+C3 at k = 0.0064 and of comparison (b) at 1.5 T under S1 and S3, each
+reproducing its recorded outcome): in all 28 sessions that end "outside
+the family" (6, 6, and 16) F4, the true member, is rejected on its chi^2
+(82 to 205 on 44 degrees of freedom) and fits worse than F2, so the
+registered fit does not reach its minimum there. Not established: that the
+start grid is the mechanism; that C3 would otherwise pass (2 of its 8
+failures have F4 accepted and F2 not rejected); that the hypothesis would
+otherwise be supported (S3 misses the minimum in 16 sessions, S1 in 6,
+which may also come from the adaptive choice of settings). Until the
+separately registered follow-up (Issue 647, not started) tests it, F4's
+optimisation as the cause of both negative results is an explanation to be
+confirmed. The owner keeps the registered start grid, the original
+optimisation, and both results as computed (2026-11-30).
+
 **Open for part 2a** (not reached in part 1, for the owner before 2a
 starts): with three candidates and a nested pair (R1, R2: F1, F2, F4), a
 smaller nested member rejected by 5.1 is not compared under 5.2, so 5.3 may
@@ -1348,7 +1371,8 @@ calibration 480 s; the placeholder 3 s; U1 and the controls 976 s;
 the comparison with its bisection 422 s. The CI subset of
 registration 14 (`tests/unit/test_discovery_lab_results.py`) takes
 about 72 s (the package's three test files together about 97 s), above the target of 60 s for the package's tests; it stays in the
-unit tests, which the repository does not mark as slow.
+unit tests, which the repository does not mark as slow. The owner accepted
+the overrun on 2026-11-30 (Issue 646).
 
 **The largest current** the simulated network benches reported over the
 development captures of U1 and the controls: 9.97 mA (the parallel tank
@@ -1356,7 +1380,8 @@ at the driving point), within the sine's bound amplitude / R_s = 10 mA.
 The evaluator's square-wave captures are not in this maximum.
 
 **The registered results of part 1**, as computed (the files under
-`products/discovery-lab/results/`; regression and scenario-acceptance
+`products/discovery-lab/results/registered/`, moved there byte-identical
+on the owner's decision of 2026-11-30; regression and scenario-acceptance
 criteria for these scenarios, not general error rates):
 
 - U1: "not distinguishable" with F5a and F5b in the tie group in 40 of 40;
@@ -1367,8 +1392,8 @@ criteria for these scenarios, not general error rates):
   each (two runs ended "outside the family"); k = 0.0047 between the bands;
   the upper band passes at k = 0.0087 and above (39 or 40 of 40 decided for
   F4) and **fails at k = 0.0064** (32 of 40 decided for F4; 6 "outside the
-  family", 2 "F2 suffices"), mostly from F4's fit failure above. Kept and
-  shown.
+  family", 2 "F2 suffices"). Kept and shown. F4's fit as the cause is an
+  explanation that remains to be confirmed (see below).
 - The comparison: (a), (c), (d) correct in 40 of 40 under every strategy.
   (b) at 0.5, 1.5, 4 T: correct 39/35/31, 21/7/16, 38/11/39 of 40 for
   S1/S2/S3; every wrong outcome is "outside the family". **The registered

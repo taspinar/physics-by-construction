@@ -45,6 +45,12 @@ lean/.lake/
 # The output directory of the experiments the guides and footers name
 # (python -m <experiment> results); it is the reader's, never committed.
 results/
+# The one exception: the registered results of a product's scientific
+# experiment, beside their manifest (ADR 022 decision 8 as amended on
+# 2026-11-30, I6); the rest of a product's results/ stays the reader's.
+!/products/*/results/
+/products/*/results/*
+!/products/*/results/registered/
 
 # Credentials / keys
 *.pem

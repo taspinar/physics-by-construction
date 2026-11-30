@@ -70,7 +70,13 @@ scenario, control, and comparison are registered in advance:
 
 From a clone of the repository, with the default environment (no optional
 group, no model account, no network). The registered order is the
-calibration first; the committed results are in `results/`:
+calibration first. The commands write to `results/`, which is yours and
+never committed; the registered results as computed are committed in
+`results/registered/`, with `results/registered/manifest.yaml` naming the
+registration digest, the code identity, the provenance, and the SHA-256 of
+each file, so you can compare your run with them (`discover`, `placeholder`,
+and `replay` read the registered calibration there unless `--results`
+names another directory):
 
 ```sh
 uv run python -m pbc.products.discovery_lab calibrate   # results/calibration.json
