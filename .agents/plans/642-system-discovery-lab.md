@@ -159,7 +159,7 @@ provider clients, or `MeteredClient` (choice D).
 | 1 | `src/pbc/products/discovery_lab/` *(new, part 1)*, `src/pbc/electromagnetism/networks.py` *(new, part 1)*, new classes in `src/pbc/instruments/simulated.py` (existing classes unchanged), new tests, `products/discovery-lab/` *(new, part 1)*, `docs/products.md`, `docs/architecture.md` (sensitive), `docs/project-map.md`, `docs/discovery-protocol.md` (a section) | 2 | **The products boundary test** (`tests/unit/test_products_boundary.py`): the new package is added to its `PACKAGES` (a stronger test, Level 2); changing an existing assertion to admit it would be Level 3 by assessment and is stopped and put to the owner. **No envelope, driver, watchdog, or stop changes**; the new simulated benches pass the conformance suite as it is; a change of `contract.py` or `conformance.CHECKS` (I34) is Level 3 and stopped. No dependency file changes (NumPy and SciPy suffice). No existing tolerance, budget, or test of an experiment file changes; no skip. | 2 |
 | 2a | `src/pbc/products/discovery_lab/recorded.py` *(new, part 2a)*, `src/pbc/products/discovery_lab/digest-inputs.toml` *(new, part 2a)*, tests, examples, results, `docs/products.md` | 2 | **A changed published claim** if a statement contradicts SA9, RR8, EM8, or a data card: none is planned (the track restates measured disagreements and gives no cause). No byte of a published dataset, card, or dossier changes. | 2 |
 | 2b | `src/pbc/products/discovery_lab/transfer.py` *(new, part 2b)*, tests, examples, results, `docs/products.md` | 2 | none: `pbc.discovery.thermal_transfer` is imported unchanged (its `bare` and `sheathed` take any air-temperature function); MD9 is not touched | 2 |
-| 3 | `site/lessons/agents-llm/27-system-discovery-lab/index.qmd` *(new, part 3)*, `src/pbc/electromagnetism/experiments/system_discovery_lab.py` *(new, part 3)* and its test, `products/discovery-lab/` (documents, starter), `tests/unit/test_products_boundary.py`, `docs/products.md`, `docs/project-map.md` | 2 by paths | **Level 3 by assessment: the boundary test** admits a third page that imports a product (`MD10_PRODUCT_MODULES`, its unreachable modules the command line and the live adapter); approval request `.agents/approvals/642.md` *(new, part 3)*. **The named skip** of the starter's `pending` pin. **The starter's `pyproject.toml`** (a dependency manifest), written once with `pending`. | 3 |
+| 3 | `site/lessons/agents-llm/27-system-discovery-lab/index.qmd` *(new, part 3)*, `src/pbc/electromagnetism/experiments/system_discovery_lab.py` *(new, part 3)* and its test, `products/discovery-lab/` (documents, starter), `tests/unit/test_products_boundary.py`, `docs/products.md`, `docs/project-map.md` | 2 by paths | **Level 3 by assessment: the boundary test** admits a third page that imports a product (`MD10_PRODUCT_MODULES`, its unreachable modules the command line and the live adapter); approval request the file 642.md under `.agents/approvals/` *(new, part 3)*. **The named skip** of the starter's `pending` pin. **The starter's `pyproject.toml`** (a dependency manifest), written once with `pending`. | 3 |
 | 4 | `products/discovery-lab/starter/pyproject.toml` *(new, part 3)* | 2 | the pin change of a starter's dependency manifest, assessed Level 3 as F155 part 4 was | 3 |
 
 No part touches a protected path of `.agents/policies/guardrails.conf`.
@@ -429,7 +429,7 @@ test. Every route (simulated sessions, the recorded track, the thermal
 transfer, the controls, the comparison, the calibration, the page's
 experiment) calls `rule`; none has its own copy. Tests:
 `test_registration_copy_matches_the_digest` (the copy
-`products/discovery-lab/registration.md` *(new, part 1)*, byte for byte,
+the file registration.md under products/discovery-lab/ *(new, part 1)*, byte for byte,
 against the digest after the end marker, as F155's test does),
 `test_registration_constants_match_the_text`,
 `test_structural_measure_is_zero_only_for_equivalent_members` (F5a and F5b
@@ -802,7 +802,7 @@ not built.
 The text between the two markers is the registration. It is frozen when
 this plan is on `main` after the owner merges the pull request of part 0;
 its sha256 is recorded after the end marker. Part 1 copies it into
-`products/discovery-lab/registration.md` *(new, part 1)* byte for byte, and a
+the file registration.md under products/discovery-lab/ *(new, part 1)* byte for byte, and a
 test compares the copy's sha256 with the digest. Nothing in it changes after
 the freeze; a change is a new registration with a new freeze, and the old
 one stays in the history.
