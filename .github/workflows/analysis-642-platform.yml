@@ -1,0 +1,90 @@
+# Temporary, on the analysis branch only (Issue #642); never merged. Runs the
+# registered computations of F148 part 1 on Linux, read-only: nothing is
+# committed, the outputs are artifacts.
+name: analysis-642-platform
+
+on:
+  push:
+    branches: [analysis/642-platform]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  cli:
+    name: cli-${{ matrix.analysis }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 340
+    strategy:
+      fail-fast: false
+      matrix:
+        analysis: [a-mac-calibration, b-linux-calibration]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/prepare
+      - name: Environment
+        run: |
+          mkdir -p out
+          uv run --locked --with threadpoolctl python analysis/platform/env.py > out/env.json
+          lscpu > out/lscpu.txt
+      - name: Calibration
+        run: |
+          if [ "${{ matrix.analysis }}" = "a-mac-calibration" ]; then
+            cp products/discovery-lab/results/registered/calibration.json out/calibration.json
+          else
+            uv run --locked python -m pbc.products.discovery_lab calibrate --results out
+          fi
+      - name: Controls
+        run: uv run --locked python -m pbc.products.discovery_lab controls --results out
+      - name: Comparison
+        run: uv run --locked python -m pbc.products.discovery_lab compare --results out
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: always()
+        with:
+          name: cli-${{ matrix.analysis }}
+          path: out
+          retention-days: 30
+
+  diag:
+    name: diag-${{ matrix.name }}
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 340
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: x86-default
+            runner: ubuntu-24.04
+            threads: ""
+          - name: x86-one-thread
+            runner: ubuntu-24.04
+            threads: "1"
+          - name: arm-default
+            runner: ubuntu-24.04-arm
+            threads: ""
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/prepare
+      - name: Threads
+        if: matrix.threads != ''
+        run: |
+          echo "OMP_NUM_THREADS=${{ matrix.threads }}" >> "$GITHUB_ENV"
+          echo "OPENBLAS_NUM_THREADS=${{ matrix.threads }}" >> "$GITHUB_ENV"
+      - name: Environment
+        run: |
+          mkdir -p out
+          uv run --locked --with threadpoolctl python analysis/platform/env.py > out/env.json
+          lscpu > out/lscpu.txt
+      - name: Diagnostic
+        run: uv run --locked python analysis/platform/diag.py out/diag.jsonl.gz
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: always()
+        with:
+          name: diag-${{ matrix.name }}
+          path: out
+          retention-days: 30
