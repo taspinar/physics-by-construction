@@ -629,9 +629,20 @@ def score(
     freedom at (1 - alpha)^(1/m).
 
     d^2 is computed by the Woodbury identity, (M + J C J')^-1 = M^-1 -
-    M^-1 J (C^-1 + J' M^-1 J)^-1 J' M^-1: the same number, but stable when
-    a frozen candidate's unidentified directions make J C J' many orders
-    of magnitude above M, where forming the sum loses M to rounding."""
+    M^-1 J (C^-1 + J' M^-1 J)^-1 J' M^-1, which stays finite when a frozen
+    candidate's unidentified directions make J C J' many orders of
+    magnitude above M, where forming the sum loses M to rounding. It is the
+    registered number (registration 8.2) only where the fit's information
+    is well conditioned: in the 15,440 regular scores of part 1 it equals
+    the exact formula to 2.9e-7. Where a direction is practically
+    unidentified (relative singular value of the fit's Jacobian 1e-7 to
+    1e-13; 2,976 scores of part 1, all of candidate F4), ``lstsq`` with its
+    default cutoff drops that direction and computes another number than
+    the registered formula, and a setting can fail here that passes by the
+    formula computed exactly (265 sessions of part 1, all at 200 kHz; none
+    the other way). The registered results keep these scores as computed;
+    the exact ones are a supplementary analysis (the product's README, the
+    plan's "Discoveries", Issue #642)."""
     r = np.asarray(measured, float) - np.asarray(predicted, float)
     if wrap_odd:
         r[1::2] = np.pi - np.mod(np.pi - r[1::2], 2.0 * np.pi)

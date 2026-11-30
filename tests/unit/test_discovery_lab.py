@@ -64,6 +64,19 @@ def test_registration_copy_matches_the_digest():
         assert "".join(lines[begin + 1 : end]).encode() == copied
 
 
+def test_addendum_14_copy_matches_its_digest():
+    copied = (ROOT / rg.ADDENDUM_14_FILE).read_bytes()
+    assert hashlib.sha256(copied).hexdigest() == rg.ADDENDUM_14_DIGEST
+    assert rg.ADDENDUM_14_DIGEST != rg.DIGEST
+    if PLAN.is_file():  # the plan's text between its own markers is the copy
+        lines = PLAN.read_text(encoding="utf-8").splitlines(keepends=True)
+        begin = lines.index("<!-- addendum-14:begin -->\n")
+        end = lines.index("<!-- addendum-14:end -->\n")
+        assert "".join(lines[begin + 1 : end]).encode() == copied
+        # outside the registration's markers, which it leaves as frozen
+        assert begin > lines.index("<!-- registration:end -->\n")
+
+
 TEXT_OF_CONSTANTS = {
     "alpha = 0.0027": rg.ALPHA == 0.0027,
     "p >= 0.001": rg.P_ACCEPT == 0.001,

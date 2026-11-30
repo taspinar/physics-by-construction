@@ -5,17 +5,25 @@ the null member F1) on its first 200 data sets of its first null point, and
 the noise seeds 1 and 2 of every control (C5: its first two seeds, 1001
 and 1002) and of the comparison. The thermal scenarios are part 2b's.
 
+The temporary addendum to registration 14 (``registration-addendum-14.md``,
+its own digest): a run whose registered candidates include F4 is recomputed
+and compared in the same way, but every deviation is reported as a
+``RegisteredDeviationWarning`` (pytest's warnings summary, the CI log)
+instead of failing; its sessions must still end with a registered outcome.
+Every other run, the calibration subset, and the null points stay strict.
+
 The results files were computed by the product's commands in the
 registered order (calibration first); these tests never write them.
 """
 
 import json
+import warnings
 from pathlib import Path
 
 import numpy as np
 import pytest
 
-from pbc.products.discovery_lab import calibrate, compare, controls
+from pbc.products.discovery_lab import calibrate, compare, controls, rule
 from pbc.products.discovery_lab import registration as rg
 from pbc.products.discovery_lab.session import run_session
 
@@ -30,6 +38,44 @@ CALIBRATION = _load(calibrate.FILE)
 CONTROLS = _load(controls.FILE)
 COMPARISON = _load(compare.FILE)
 DIGEST = calibrate.digest(RESULTS / calibrate.FILE)
+
+
+class RegisteredDeviationWarning(UserWarning):
+    """A recomputed value of a run with F4 among its registered candidates
+    that differs from the committed results file (addendum 14, item 3):
+    reported, not failed."""
+
+
+def reported_only(run: rg.Run) -> bool:
+    """Addendum 14: by the registered scenario's candidates, never by an
+    observed outcome."""
+    return rg.ADDENDUM_14_CANDIDATE in run.scenario.candidates
+
+
+def compare_session(
+    run: rg.Run, strategy: str, seed: int, fields: dict[str, tuple]
+) -> list[tuple]:
+    """Compare each field's (stored, recomputed) pair: strictly (an
+    assertion) for a run without F4, as registration 14 registered; for a
+    run with F4, report every deviation (run, strategy, seed, field, stored,
+    recomputed) as a warning and return them."""
+    deviations = [
+        (run.key, strategy, seed, name, stored, again)
+        for name, (stored, again) in fields.items()
+        if stored != again
+    ]
+    if not reported_only(run):
+        assert not deviations, deviations
+        return []
+    for key, strat, sd, name, stored, again in deviations:
+        warnings.warn(
+            RegisteredDeviationWarning(
+                f"addendum 14: {key} {strat} seed {sd}: {name} stored"
+                f" {stored!r}, recomputed {again!r}"
+            ),
+            stacklevel=2,
+        )
+    return deviations
 
 
 def test_the_results_files_name_the_registration_and_the_calibration():
@@ -80,10 +126,20 @@ def test_seeds_1_and_2_of_every_control_are_recomputed(run):
             continue
         stored = next(s for s in entry["sessions"] if s["seed"] == seed)
         summary = result.summary()
-        for key in ("outcome", "decided", "tie_group", "label", "readings"):
-            assert summary[key] == stored[key], (run.key, seed, key)
-        assert summary["withheld_passed"] == stored["withheld_passed"]
-        assert controls.classify(run, result) == stored["class"]
+        fields = {
+            key: (stored[key], summary[key])
+            for key in (
+                "outcome",
+                "decided",
+                "tie_group",
+                "label",
+                "readings",
+                "withheld_passed",
+            )
+        }
+        fields["class"] = (stored["class"], controls.classify(run, result))
+        compare_session(run, "S3", seed, fields)
+        assert result.outcome in rule.OUTCOMES
 
 
 def _comparison_runs() -> list[tuple[rg.Run, str]]:
@@ -106,12 +162,14 @@ def test_seeds_1_and_2_of_the_comparison_are_recomputed(run, strategy):
             run.scenario, rg.Private(run.truth, seed), strategy, th, DIGEST
         )
         stored = next(s for s in entry["sessions"] if s["seed"] == seed)
-        assert (
-            result.outcome == stored["outcome"]
-            and result.readings == stored["readings"]
-        )
-        assert compare.category(run, result) == stored["category"]
-        assert compare.run_cost(run, result) == stored["cost"]
+        fields = {
+            "outcome": (stored["outcome"], result.outcome),
+            "readings": (stored["readings"], result.readings),
+            "category": (stored["category"], compare.category(run, result)),
+            "cost": (stored["cost"], compare.run_cost(run, result)),
+        }
+        compare_session(run, strategy, seed, fields)
+        assert result.outcome in rule.OUTCOMES
 
 
 def test_the_couplings_meet_their_targets():
@@ -128,3 +186,35 @@ def test_the_hypothesis_is_computed_from_the_paired_costs():
     again = compare.hypothesis(s1, s3)
     assert again == h
     assert h["n_plus"] + h["n_minus"] + h["ties"] == 40
+
+
+# -- addendum 14: which runs are reported, and that the others still fail --------
+
+
+def test_the_reported_runs_are_exactly_the_registered_runs_with_f4():
+    runs = [*controls.all_runs(), *(r for r, _ in _comparison_runs())]
+    reported = {r.key for r in runs if reported_only(r)}
+    with_f4 = {r.key for r in runs if "F4" in r.scenario.candidates}
+    assert reported == with_f4
+    # as registered: every C3 coupling, C7a, and the three runs of (b)
+    c3 = {r.key for r in controls.all_runs() if r.key.startswith("C3 ")}
+    assert len(c3) == 12
+    assert reported == c3 | {"C7a", "(b) 0.5 T", "(b) 1.5 T", "(b) 4 T"}
+
+
+def test_a_deviation_in_a_run_without_f4_still_fails(monkeypatch):
+    run = next(r for r in controls.all_runs() if r.key == "C2a")
+    assert not reported_only(run)
+    entry = next(e for e in CONTROLS["entries"] if e["key"] == run.key)
+    stored = next(s for s in entry["sessions"] if s["seed"] == run.seeds[0])
+    monkeypatch.setitem(stored, "readings", stored["readings"] + 1)
+    with pytest.raises(AssertionError):
+        test_seeds_1_and_2_of_every_control_are_recomputed(run)
+
+
+def test_a_deviation_in_a_run_with_f4_is_reported_not_failed():
+    run = next(r for r in controls.all_runs() if r.key == "C7a")
+    assert reported_only(run)
+    with pytest.warns(RegisteredDeviationWarning, match="C7a S3 seed 1: readings"):
+        found = compare_session(run, "S3", 1, {"readings": (10, 11)})
+    assert found == [("C7a", "S3", 1, "readings", 10, 11)]

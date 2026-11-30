@@ -1224,6 +1224,59 @@ edit between the markers before the freeze requires a new digest on this
 line). Recompute it with
 `awk '/^<!-- registration:begin -->$/{f=1;next}/^<!-- registration:end -->$/{f=0}f' .agents/plans/642-system-discovery-lab.md | shasum -a 256`.
 
+## Addendum to registration 14 (temporary, 2026-11-30)
+
+The owner's decision 1 of 2026-11-30 after the platform and score report
+(Issue #642). Its own text and digest, beside the frozen registration,
+which it does not touch; the byte copy is
+`products/discovery-lab/registration-addendum-14.md`, and
+`registration.ADDENDUM_14_DIGEST` holds its digest.
+
+<!-- addendum-14:begin -->
+Addendum to registration 14 (temporary), written on 2026-11-30 after the
+results of part 1 were seen. It amends registration 14 of the frozen
+registration with the digest
+06c629fe52ea082442c77064ee43a1337819e5850606082fcd173ab01aa8f2a0, whose text
+is not changed, and changes no rule, threshold, or result of registrations 1
+to 13.
+
+1. What registration 14 registered. CI recomputes, and compares with the
+committed results files: the calibration of one pair (F1 against F2 at the
+transfer design) on its first 200 data sets of its first null point, against
+the same subset in the file; and noise seeds 1 and 2 of every control, of
+the comparison, and of the thermal scenarios.
+
+2. The finding. Recomputed on Linux x86 (OpenBLAS), the CI subset differs
+from the committed results only in sessions of runs whose registered
+candidates include F4 (C3, C7a, comparison (b)); every other run is
+identical on every platform examined, and Linux runners with different
+processors also differ from one another in those sessions. The divergence
+starts in floating-point differences of F4's fit and of the adaptive choice
+of settings, not in a registered rule; the registered conclusions are the
+same on every platform examined (Issue #642, the platform and score report
+and the owner's decisions of 2026-11-30).
+
+3. The temporary rule. The CI subset of registration 14 is recomputed in
+full on every platform. A run whose registered candidates do not include F4
+is compared strictly, as registered. A run whose registered candidates
+include F4 is recomputed and compared in the same way, and every deviation
+is reported explicitly and does not fail the check; each of its sessions
+must still end with one of the registered outcomes. Whether a run includes
+F4 is decided by its registered scenario's candidates, never by an observed
+outcome. The calibration subset and the null points stay strict.
+
+4. The committed results of part 1 stay the registered results as computed
+on the recording environment: macOS arm64, Python 3.14.7, NumPy 2.5.5, SciPy
+1.18.1, Accelerate. No platform-specific reference file is added.
+
+5. This limitation ends by a later addendum when Issue #647 restores a
+strict check, or when the owner decides otherwise.
+<!-- addendum-14:end -->
+
+Addendum digest (sha256 of the bytes between the markers, as for the
+registration): `fd50648fd5fb7d709eb0b739c56181b77a1290e7b72416e659ce64cb99df6660`. Recompute it with
+`awk '/^<!-- addendum-14:begin -->$/{f=1;next}/^<!-- addendum-14:end -->$/{f=0}f' .agents/plans/642-system-discovery-lab.md | shasum -a 256`.
+
 ## Open questions for the owner
 
 None blocks part 0. The decisions of 2026-11-30 are worked in. Two points
@@ -1297,7 +1350,8 @@ calibrations on 2026-11-30, as applied here throughout part 1):
   wide SEs.
 - **d^2** (8.2) is computed by the Woodbury identity with the fit's
   information matrix J'J in place of forming J C J' + diag(SE^2): the same
-  number, but stable where a frozen candidate's unidentified direction
+  number only where the fit is well conditioned (corrected on 2026-11-30,
+  see "Limitations of the registered results" below), and stable where a frozen candidate's unidentified direction
   makes J C J' about 1e16 against SEs of 2e-3 (it occurred in C3 at
   k = 0.001, seed 18, where forming the sum was numerically singular; the
   first run of the controls stopped there, the code was corrected, and the
@@ -1366,6 +1420,22 @@ then has R holding the top alone, and "every other B in R is structural"
 holds vacuously ("not distinguishable" with a tie group of one). The code
 implements the text literally and notes the case in the look's record.
 
+Before part 2a starts, in this order of the owner's decisions of
+2026-11-30 (none is part of pull request 645):
+
+- the registration addendum on rule 5.3/5.4 for the case above (option B),
+  after pull request 645 merges;
+- the registration addendum that introduces "not evaluable" for a
+  withheld score at a practically unidentified direction (Issue #648),
+  with the scientific basis of the evaluability bound assessed (the
+  diagnostic bound of ten measurement SEs is not adopted without it);
+- Issue #647 (multi-start), examined before part 2a: five start points,
+  every candidate, old and new seeds, its own registration; with a
+  comparison across processor environments, the 38 sessions where the
+  adaptive choice diverges first, and whether the discriminability's
+  optimisation also needs it. It is also to restore a strict CI check
+  (the addendum to registration 14).
+
 **Measured run times** (one Apple M1, one computation at a time): the
 calibration 480 s; the placeholder 3 s; U1 and the controls 976 s;
 the comparison with its bisection 422 s. The CI subset of
@@ -1400,3 +1470,70 @@ criteria for these scenarios, not general error rates):
   hypothesis is not supported**: on (b) at 1.5 T S3 had the lower cost in
   10 seeds, S1 in 19, 11 ties, sign test p = 0.97.
 - No accepted call of any session probed a withheld setting.
+
+**Limitations of the registered results** (found after the results were
+seen: the CI run on Linux of the reviewed head 9e42a10, then a read-only
+platform and score analysis, archived on the branch `analysis/642-platform`,
+commit 91bb5ad, never merged; the owner's decisions of 2026-11-30 on
+Issue #642). The results files stay as computed; the product's README and
+the manifest state the same points.
+
+1. **Reproducibility of the F4 sessions.** The sessions of the runs whose
+   registered candidates include F4 (C3, C7a, comparison (b)) are
+   reproducible bit for bit only on the recording environment (macOS
+   arm64, Python 3.14.7, NumPy 2.5.5, SciPy 1.18.1, Accelerate). On Linux
+   x86 (OpenBLAS 0.3.34), with the same calibration and seeds, 1,776 of
+   1,880 sessions are identical; all 104 others lie in those runs (25 with
+   another terminal outcome, 35 with the same outcome and another number of
+   readings or tie group, 44 with only the withheld evaluation different),
+   and runners with different processors also differ among themselves.
+   Every other run is identical on every platform examined. The registered
+   conclusions hold on every platform examined: C3 fails at k = 0.0064,
+   every other control passes, C5 covers 190 or 189 of 200, and the
+   hypothesis is not supported (p = 0.97 here, 0.93 and 0.94 on Linux).
+   The registered CI subset reports the deviations of those runs instead
+   of failing (the addendum to registration 14,
+   `registration-addendum-14.md`, with its own digest); restoring a strict
+   check is a research goal of Issue #647.
+2. **The withheld score as computed deviates from registration 8.2 at weak
+   directions.** In 2,976 of the 18,416 scores (16 %, all of candidate F4,
+   in 372 sessions) a direction of the fit is practically unidentified
+   (relative singular value of the fit's Jacobian 1e-7 to 1e-13; in 283 of
+   the 372 fits a parameter sits at its bound, the second resonance at
+   200 kHz). There the solve drops that direction, so 265 sessions record
+   "withheld failed" where the registered formula computed exactly passes,
+   all at 200 kHz, none the other way. No terminal outcome, no control's
+   pass or fail, and not the hypothesis depend on the score; the reported
+   withheld pass rates do. The table below is a **supplementary analysis,
+   computed after the results were seen** (exact rational arithmetic from
+   the same inputs); the registered numbers stay those of the results
+   files. In 687 scores the prediction's SD exceeds ten times the
+   measurement's SE, and there neither number is informative. Over the
+   1,680 sessions with a frozen candidate, 1,177 pass as computed and
+   1,442 by the exact formula; the other 23 runs are unchanged and have no
+   weak-direction score.
+3. **"The same number"**: the earlier statement that the Woodbury form of
+   the score equals the registered formula holds only for the 15,440
+   regular scores (to 2.9e-7), not at the weak directions of point 2.
+
+| Run | Sessions | Withheld passed, registered (as computed) | Withheld passed, registered formula computed exactly | Sessions with a weak-direction score |
+|---|---|---|---|---|
+| C3 k=0.001 | 40 | 17 | 35 | 34 |
+| C3 k=0.00136233 | 40 | 8 | 35 | 36 |
+| C3 k=0.00185596 | 40 | 8 | 37 | 36 |
+| C3 k=0.00252843 | 40 | 14 | 36 | 34 |
+| C3 k=0.00344457 | 40 | 14 | 38 | 34 |
+| C3 k=0.00469266 | 40 | 33 | 40 | 15 |
+| C3 k=0.00639297 | 40 | 39 | 40 | 5 |
+| C3 k=0.00870936 | 40 | 40 | 40 | 3 |
+| C3 k=0.0118651 | 40 | 40 | 40 | 1 |
+| C3 k=0.022021 | 40 | 39 | 39 | 1 |
+| C7a | 40 | 17 | 34 | 36 |
+| (b) 0.5 T S1 | 40 | 5 | 40 | 38 |
+| (b) 0.5 T S2 | 40 | 14 | 35 | 24 |
+| (b) 0.5 T S3 | 40 | 20 | 40 | 24 |
+| (b) 1.5 T S1 | 40 | 27 | 40 | 13 |
+| (b) 1.5 T S2 | 40 | 20 | 37 | 17 |
+| (b) 1.5 T S3 | 40 | 38 | 40 | 6 |
+| (b) 4 T S2 | 40 | 25 | 37 | 13 |
+| (b) 4 T S3 | 40 | 40 | 40 | 2 |

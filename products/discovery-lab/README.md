@@ -118,3 +118,70 @@ uv run python -m pbc.products.discovery_lab replay --out /tmp/placeholder
 - The fits start from the registered start grid; where a fit misses its
   global minimum, the outcome is reported as computed (the plan,
   "Discoveries").
+
+## Limitations of the registered results of part 1
+
+Found after the results were seen (Issue #642, the platform and score
+report and the owner's decisions of 2026-11-30); the results files and
+their checksums are unchanged, and `results/registered/manifest.yaml`
+records the same three points.
+
+1. **Reproducibility of the F4 sessions.** The sessions of the runs whose
+   registered candidates include F4 (C3, C7a, comparison (b)) are
+   reproducible bit for bit only on the recording environment (macOS
+   arm64, Python 3.14.7, NumPy 2.5.5, SciPy 1.18.1, Accelerate). On Linux
+   x86 (OpenBLAS 0.3.34), with the same calibration and seeds, 1,776 of
+   1,880 sessions are identical; all 104 others lie in those runs (25 with
+   another terminal outcome, 35 with the same outcome and another number of
+   readings or tie group, 44 with only the withheld evaluation different),
+   and runners with different processors also differ among themselves.
+   Every other run is identical on every platform examined. The registered
+   conclusions hold on every platform examined: C3 fails at k = 0.0064,
+   every other control passes, C5 covers 190 or 189 of 200, and the
+   hypothesis is not supported (p = 0.97 here, 0.93 and 0.94 on Linux).
+   The registered CI subset reports the deviations of those runs instead
+   of failing (the addendum to registration 14,
+   `registration-addendum-14.md`, with its own digest); restoring a strict
+   check is a research goal of Issue #647.
+2. **The withheld score as computed deviates from registration 8.2 at weak
+   directions.** In 2,976 of the 18,416 scores (16 %, all of candidate F4,
+   in 372 sessions) a direction of the fit is practically unidentified
+   (relative singular value of the fit's Jacobian 1e-7 to 1e-13; in 283 of
+   the 372 fits a parameter sits at its bound, the second resonance at
+   200 kHz). There the solve drops that direction, so 265 sessions record
+   "withheld failed" where the registered formula computed exactly passes,
+   all at 200 kHz, none the other way. No terminal outcome, no control's
+   pass or fail, and not the hypothesis depend on the score; the reported
+   withheld pass rates do. The table below is a **supplementary analysis,
+   computed after the results were seen** (exact rational arithmetic from
+   the same inputs); the registered numbers stay those of the results
+   files. In 687 scores the prediction's SD exceeds ten times the
+   measurement's SE, and there neither number is informative. Over the
+   1,680 sessions with a frozen candidate, 1,177 pass as computed and
+   1,442 by the exact formula; the other 23 runs are unchanged and have no
+   weak-direction score.
+3. **"The same number"**: the earlier statement that the Woodbury form of
+   the score equals the registered formula holds only for the 15,440
+   regular scores (to 2.9e-7), not at the weak directions of point 2.
+
+| Run | Sessions | Withheld passed, registered (as computed) | Withheld passed, registered formula computed exactly | Sessions with a weak-direction score |
+|---|---|---|---|---|
+| C3 k=0.001 | 40 | 17 | 35 | 34 |
+| C3 k=0.00136233 | 40 | 8 | 35 | 36 |
+| C3 k=0.00185596 | 40 | 8 | 37 | 36 |
+| C3 k=0.00252843 | 40 | 14 | 36 | 34 |
+| C3 k=0.00344457 | 40 | 14 | 38 | 34 |
+| C3 k=0.00469266 | 40 | 33 | 40 | 15 |
+| C3 k=0.00639297 | 40 | 39 | 40 | 5 |
+| C3 k=0.00870936 | 40 | 40 | 40 | 3 |
+| C3 k=0.0118651 | 40 | 40 | 40 | 1 |
+| C3 k=0.022021 | 40 | 39 | 39 | 1 |
+| C7a | 40 | 17 | 34 | 36 |
+| (b) 0.5 T S1 | 40 | 5 | 40 | 38 |
+| (b) 0.5 T S2 | 40 | 14 | 35 | 24 |
+| (b) 0.5 T S3 | 40 | 20 | 40 | 24 |
+| (b) 1.5 T S1 | 40 | 27 | 40 | 13 |
+| (b) 1.5 T S2 | 40 | 20 | 37 | 17 |
+| (b) 1.5 T S3 | 40 | 38 | 40 | 6 |
+| (b) 4 T S2 | 40 | 25 | 37 | 13 |
+| (b) 4 T S3 | 40 | 40 | 40 | 2 |

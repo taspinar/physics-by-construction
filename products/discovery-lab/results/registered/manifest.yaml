@@ -35,7 +35,9 @@ code:
     package digest; their regression against the code is the registered
     CI subset. Later changes of the package that leave every registered
     result unchanged (the review of part 1: registered constants named
-    from registration.py) do not change these files.
+    from registration.py; the correction of rule.score's docstring and the
+    CI subset's reporting under the addendum to registration 14, both of
+    2026-11-30) do not change these files.
 
 provenance: >-
   Computed on 2026-11-30 on the maintainer's machine in the registered
@@ -46,6 +48,44 @@ provenance: >-
   products/discovery-lab/results/ and moved here unchanged (byte-identical,
   the checksums below) on the owner's decision of 2026-11-30 on Issue
   #642. The controls and the comparison name the calibration's SHA-256.
+
+# Where these results are limited (the owner's decisions of 2026-11-30 after
+# the platform and score report, Issue #642); the files and their checksums
+# are unchanged by them.
+limitations:
+  - >-
+    Reproducibility. The sessions of the runs whose registered candidates
+    include F4 (C3, C7a, comparison (b)) are reproducible bit for bit only
+    on the recording environment (macOS arm64, Python 3.14.7, NumPy 2.5.5,
+    SciPy 1.18.1, Accelerate). On Linux x86 (OpenBLAS), with this
+    calibration and the same seeds, 1,776 of 1,880 sessions are identical;
+    the 104 others all lie in those runs (25 with another terminal outcome,
+    35 with the same outcome and other readings or tie group, 44 with only
+    the withheld evaluation different), and runners with different
+    processors also differ among themselves. The registered conclusions
+    hold on every platform examined: C3 fails at k = 0.0064, every other
+    control passes, C5 covers 190 or 189 of 200, and the hypothesis is not
+    supported. Registered CI subset: the addendum to registration 14
+    (products/discovery-lab/registration-addendum-14.md) reports the
+    deviations of those runs instead of failing; Issue #647 is to restore a
+    strict check.
+  - >-
+    The withheld score. As computed, d^2 deviates from registration 8.2 at
+    weak directions: in 2,976 of the 18,416 scores (all of candidate F4, in
+    372 sessions) a direction of the fit is practically unidentified, and
+    the solve drops it, so 265 sessions record "withheld failed" where the
+    registered formula computed exactly passes (all at 200 kHz, none the
+    other way). Over the 1,680 sessions with a frozen candidate, 1,177 pass
+    as computed and 1,442 by the exact formula. That comparison is a
+    supplementary analysis computed after the results were seen (the
+    product's README and the plan's "Discoveries", part 1, have it per
+    run); the registered numbers are those in these files. No terminal
+    outcome, no control's pass or fail, and not the hypothesis depend on
+    the score.
+  - >-
+    The earlier statement that the Woodbury form of the score is "the same
+    number" as the registered formula holds only for the 15,440 regular
+    scores (to 2.9e-7), not at the weak directions above.
 
 files:
   calibration.json:

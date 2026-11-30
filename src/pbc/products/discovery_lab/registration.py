@@ -22,6 +22,16 @@ DIGEST = "06c629fe52ea082442c77064ee43a1337819e5850606082fcd173ab01aa8f2a0"
 REGISTRATION_FILE = "products/discovery-lab/registration.md"
 VERSION = "f148-registration-1"
 
+# The temporary addendum to registration 14 (the plan's "Addendum to
+# registration 14", written after the results of part 1 were seen): its own
+# text, a byte copy in products/discovery-lab/, and its own digest. It
+# changes no rule, threshold, or result of registrations 1 to 13.
+ADDENDUM_14_DIGEST = "fd50648fd5fb7d709eb0b739c56181b77a1290e7b72416e659ce64cb99df6660"
+ADDENDUM_14_FILE = "products/discovery-lab/registration-addendum-14.md"
+# A run whose registered candidates include this member is recomputed in the
+# CI subset with every deviation reported, not failed (addendum 14, item 3).
+ADDENDUM_14_CANDIDATE = "F4"
+
 # -- 1. Observables and noise ------------------------------------------------
 PERIODS = 8
 SAMPLES_PER_PERIOD = 64
