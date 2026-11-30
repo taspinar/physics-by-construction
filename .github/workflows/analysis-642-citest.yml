@@ -1,0 +1,42 @@
+# Temporary, on the analysis branch only (Issue #642); never merged. Runs the
+# registered CI subset alone, several times, and records the processor.
+name: analysis-642-citest
+
+on:
+  push:
+    branches: [analysis/642-platform]
+
+permissions:
+  contents: read
+
+jobs:
+  citest:
+    name: citest-${{ matrix.replica }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        replica: [1, 2, 3, 4, 5, 6]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/prepare
+      - name: Environment
+        run: |
+          mkdir -p out
+          uv run --locked --with threadpoolctl python analysis/platform/env.py > out/env.json
+          lscpu > out/lscpu.txt
+          grep -m1 "Model name" out/lscpu.txt
+      - name: The registered CI subset, alone
+        run: |
+          uv run --locked pytest tests/unit/test_discovery_lab_results.py -q -rf -p no:cacheprovider 2>&1 | tee out/pytest.txt | tail -30 || true
+      - name: The same sessions through the diagnostic
+        run: uv run --locked python analysis/platform/diag.py out/diag.jsonl.gz --only "C3 k=0.00639297" "C3 k=0.00136233" "C7a"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: always()
+        with:
+          name: citest-${{ matrix.replica }}
+          path: out
+          retention-days: 30

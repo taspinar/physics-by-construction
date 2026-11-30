@@ -4,8 +4,6 @@
 name: analysis-642-platform
 
 on:
-  push:
-    branches: [analysis/642-platform]
   workflow_dispatch:
 
 permissions:
