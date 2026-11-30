@@ -11,13 +11,16 @@ permissions:
 
 jobs:
   citest:
-    name: citest-${{ matrix.replica }}
+    name: pinned-${{ matrix.replica }}
     runs-on: ubuntu-24.04
     timeout-minutes: 60
     strategy:
       fail-fast: false
       matrix:
         replica: [1, 2, 3, 4, 5, 6]
+    env:
+      OPENBLAS_CORETYPE: Haswell
+      NPY_DISABLE_CPU_FEATURES: "AVX512F AVX512CD AVX512_SKX AVX512_CLX AVX512_CNL AVX512_ICL AVX512_SPR"
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -33,10 +36,10 @@ jobs:
         run: |
           uv run --locked pytest tests/unit/test_discovery_lab_results.py -q -rf -p no:cacheprovider 2>&1 | tee out/pytest.txt | tail -30 || true
       - name: The same sessions through the diagnostic
-        run: uv run --locked python analysis/platform/diag.py out/diag.jsonl.gz --only "C3 k=0.00639297" "C3 k=0.00136233" "C7a"
+        run: uv run --locked python analysis/platform/diag.py out/diag.jsonl.gz --only "C3 k=0.00639297" "C3 k=0.00136233" "C7a" "(b) 1.5 T S3" "C3 k=0.001 "
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         if: always()
         with:
-          name: citest-${{ matrix.replica }}
+          name: pinned-${{ matrix.replica }}
           path: out
           retention-days: 30
