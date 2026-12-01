@@ -1,0 +1,10 @@
+groups {'regular<=10': 15009, 'regular>10': 479, 'weak<=1': 1051, 'weak1-10': 602, 'weak>1e3': 1107, 'weak10-1e3': 168} problems [3133]
+problem case control C3 k=0.001 S3 31 sine 200000 Hz at out mine 1.2736789843329503e-12 c1 exact 1.2736789843329503e-12 lu -1.862645149230957e-09 chol -9.313225746154785e-10 rho 24307797539677.812
+regular<=10 {'n': 40, 'same_dw': 40, 'ex_eq': 40, 'max_rel_ex': '0', 'max_rel_lu': '2.6e-13', 'max_abs_lu': '9.1e-13', 'max_rel_ch': '3e-12', 'flips_lu': 0, 'flips_ch': 0, 'flips_reg': 0, 'max_rel_reg': '2e-12'}
+regular>10 {'n': 40, 'same_dw': 40, 'ex_eq': 40, 'max_rel_ex': '0', 'max_rel_lu': '1.7e-10', 'max_abs_lu': '1.9e-08', 'max_rel_ch': '4.9e-10', 'flips_lu': 0, 'flips_ch': 0, 'flips_reg': 0, 'max_rel_reg': '1.7e-09'}
+weak1-10 {'n': 40, 'same_dw': 40, 'ex_eq': 40, 'max_rel_ex': '0', 'max_rel_lu': '1.3e-09', 'max_abs_lu': '2.2e-09', 'max_rel_ch': '7e-09', 'flips_lu': 0, 'flips_ch': 0, 'flips_reg': 0, 'max_rel_reg': '38'}
+weak10-1e3 {'n': 40, 'same_dw': 40, 'ex_eq': 40, 'max_rel_ex': '0', 'max_rel_lu': '4.8e-11', 'max_abs_lu': '2.5e-11', 'max_rel_ch': '3.1e-11', 'flips_lu': 0, 'flips_ch': 0, 'flips_reg': 0, 'max_rel_reg': '88'}
+weak<=1 {'n': 40, 'same_dw': 40, 'ex_eq': 40, 'max_rel_ex': '0', 'max_rel_lu': '2.5e-10', 'max_abs_lu': '1.1e-10', 'max_rel_ch': '7.5e-10', 'flips_lu': 0, 'flips_ch': 0, 'flips_reg': 0, 'max_rel_reg': '0.99'}
+weak>1e3 {'n': 40, 'same_dw': 40, 'ex_eq': 40, 'max_rel_ex': '0', 'max_rel_lu': '0.0087', 'max_abs_lu': '0.0073', 'max_rel_ch': '0.013', 'flips_lu': 0, 'flips_ch': 0, 'flips_reg': 12, 'max_rel_reg': '5.8e+06'}
+problem {'n': 1, 'same_dw': 1, 'ex_eq': 1, 'max_rel_ex': '0', 'max_rel_lu': '1.5e+03', 'max_abs_lu': '1.9e-09', 'max_rel_ch': '7.3e+02', 'flips_lu': 0, 'flips_ch': 0, 'flips_reg': 0, 'max_rel_reg': '2.2e+03'}
+total sampled 241

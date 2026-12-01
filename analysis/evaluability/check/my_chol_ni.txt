@@ -1,0 +1,1 @@
+Cholesky (iv) at 1e-9: evaluable marked 29 {'passed': 1135, 'partly': 336, 'failed': 209} Cholesky pass/fail flips vs exact at evaluable: 0

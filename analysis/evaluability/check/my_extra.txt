@@ -1,0 +1,18 @@
+a(J)>1e-6: 293 {'F2dp': 21, 'F3': 25, 'F6': 3, 'F4': 90, 'F2': 154}
+a(J) median, p90: 3.3856967714004836e-07 1.3376638396888418e-06
+members, k: {('F5a', 3): 200, ('F5b', 3): 160, ('F2', 2): 888, ('F1', 1): 46, ('F2dp', 3): 40, ('F3', 2): 40, ('F6', 2): 80, ('F4', 4): 798, ("F2'", 2): 40, ("F6'", 3): 40}
+(type, C1?, d_w, m): {('sine', '', 2, 8): 13032, ('square', '', 6, 8): 4344, ('sine', 'C1', 2, 14): 480, ('square', 'C1', 6, 14): 80, ('1.7', '', 2, 4): 120, ('1.8', '', 2, 4): 120, ('1.9', '', 2, 4): 120, ('2', '', 2, 4): 120}
+max tau, NE per estimate (5): {'fit': np.int64(416), 'rich4': np.int64(415), 'rich5': np.int64(416), 'central6': np.int64(416), 'backward8': np.int64(416)} differs among five: 1
+gap>1e-6: 272 NE under proposed tau: 272 min rho_g/b: 5074321197.453552
+refine>=1e-09: marked 295, NE 278, evaluable 17, max exact gap among marked-evaluable 6.6e-09, max gap among unmarked 5.6e-09
+refine>=1e-06: marked 271, NE 271, evaluable 0, max exact gap among marked-evaluable 0, max gap among unmarked 1.8e-06
+cond bound>=1: marked 2303, NE 313, max gap among marked 1.5e+03, max gap among unmarked 6.6e-09
+cond bound>=1e+06: marked 273, NE 273, max gap among marked 1.5e+03, max gap among unmarked 3.3e-08
+LU vs chol >=1e-6: 271 NE 271
+Cholesky refine>=1e-09: marked 310, NE 281, evaluable 29, max gap marked-evaluable 6.6e-09, max gap unmarked 5.6e-09
+Cholesky refine>=1e-06: marked 271, NE 271, evaluable 0, max gap marked-evaluable 0, max gap unmarked 1.8e-06
+N-i proposed: {'passed': 1151, 'partly': 320, 'failed': 209} with (iv) at 1e-9 as not computable: {'passed': 1141, 'partly': 330, 'failed': 209}
+outcomes of the evaluable marked: Counter({'passed': 17}) runs: Counter({'control C3 k=0.0118651 S3': 5, 'control C3 k=0.00639297 S3': 3, 'control C3 k=0.00870936 S3': 2, 'control C3 k=0.0161642 S3': 2, 'control C3 k=0.022021 S3': 2, 'comparison (b) 0.5 T S3': 1, 'comparison (b) 1.5 T S3': 1, 'comparison (b) 4 T S3': 1})
+registered passed sessions (withheld_passed, of those with scores): 1177 all-d2<=limit: 1177
+info vs J'J relative max gap: [1.10551946e-22 4.90991703e-16]
+flag D as n_u>0: 2976 as rho_g>0: 2976

@@ -62,6 +62,15 @@ python analysis/evaluability/<script>`, or from this directory):
   (`python3 compare.py mac/compact.csv.gz linux/evaluability-<arch>/<mode>/compact.csv.gz`,
   the same for `sessions.py`).
 
+`check/`: the scripts and outputs of the independent check of the
+proposal's numbers (2026-12-01): its own exact rational d² for 241 scores
+(`my_exact.py`), its own bounds (`my_bounds.py`), the numbers the outputs
+above did not print (`my_extra.py`), and check (iv) by Cholesky with the
+session counts (`my_chol_ni.py`); each takes this directory as its
+argument where it needs the archive. Note: the block headed "The proposed
+rule" in `mac/study2.txt` uses tau = a(J) without the lower limit 1e-6;
+the proposed rule's counts are those of `mac/study.txt`.
+
 Scripts of step 1 and of review rounds 1 and 2 (`step1/`), brought in from
 the session scratch directories with only a header and the input paths
 changed; their outputs are in `mac/step1/`.

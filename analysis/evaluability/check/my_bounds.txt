@@ -1,0 +1,17 @@
+LED d2 m4: limit 14.600, delta 10, P 0.8: b = 1.962
+LED d2 m4: limit 14.600, delta 6, P 0.5: b = 1.284
+R2 d2 m1: limit 11.829, delta 10, P 0.8: b = 2.194
+R2 d2 m1: limit 11.829, delta 20, P 0.5: b = 5.999
+2-node square d6 m14: limit 26.332, delta 6, P 0.9: b = 0.118
+1-node square d6 m8: limit 25.025, delta 6, P 0.95: b = none
+2-node sine d2 m14: limit 17.105, delta 20, P 0.95: b = 3.378
+1-node sine d2 m8: limit 15.986, delta 15, P 0.8: b = 3.014
+2b d60 m4: limit 101.367, delta 10, P 0.8: b = 0.863
+2b d60 m5: limit 102.352, delta 10, P 0.8: b = 0.844
+2b d60 m4: limit 101.367, delta 6, P 0.5: b = none
+R3 d2 m5: limit 15.046, delta 10, P 0.8: b = 1.930
+1-node square d6 m8: limit 25.025, delta 10, P 0.8: b = 1.576
+power at rho=b(10,.8) d2 m8: {6: np.float64(0.1553), 10: np.float64(0.8), 15: np.float64(0.9993), 20: np.float64(1.0)}
+smallest delta at rho=0, d_w 2, m (1, 4, 5, 8, 14): 3.29 .. 5.68
+smallest delta at rho=0, d_w 6, m (8, 14): 4.47 .. 6.34
+smallest delta at rho=0, d_w 60, m (4, 5): 6.50 .. 8.62
