@@ -87,6 +87,14 @@ argument where it needs the archive. Note: the block headed "The proposed
 rule" in `mac/study2.txt` uses tau = a(J) without the lower limit 1e-6;
 the proposed rule's counts are those of `mac/study.txt`.
 
+`check/second/`: the script and output of the second independent check
+(2026-12-01, after the owner chose K-3): the convergence check of plan
+section 11.3 (K-3 at tau and at 2 tau: fits, settings, sessions, the
+counting N-i) and check (iv) of C-1 with the scale S = d_w, by its own
+code from the plan's text (`python mycheck.py mac/replay.jsonl.gz`). It
+found nothing that changes the rule; its two corrections of wording are in
+plan section 11.2, its note on the counts at d2 = 0 in section 11.5.
+
 Scripts of step 1 and of review rounds 1 and 2 (`step1/`), brought in from
 the session scratch directories with only a header and the input paths
 changed; their outputs are in `mac/step1/`.

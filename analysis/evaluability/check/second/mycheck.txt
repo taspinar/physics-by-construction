@@ -1,0 +1,19 @@
+scores 18416 fits 2332 sessions 1680
+scores without fit 0 ; b nan 0
+max |limit - mylimit| rel 0.0
+limits by (d_w,m): [(2, 4, 14.6), (2, 8, 15.99), (2, 14, 17.1), (6, 8, 25.02), (6, 14, 26.33)]
+ limit d_w 2 [np.float64(11.83), np.float64(14.6), np.float64(15.05), np.float64(15.99), np.float64(17.1)]
+ limit d_w 6 [np.float64(20.06), np.float64(23.39), np.float64(23.92), np.float64(25.02), np.float64(26.33)]
+ limit d_w 60 [np.float64(94.98), np.float64(101.37), np.float64(102.35), np.float64(104.4), np.float64(106.77)]
+Cholesky failures 0 ; negative d2c 1
+approved: NE 416 NC 0 flag unresolved (evaluable incl NC) 2976 flag unresolved (computable only) 2976 N-i 1151 / 320 / 0 / 209
+check (iv) S=d_w marks 265 of them NE 265
+check (iv) S=0 marks 272 of them NE 272 ; S=0 only 7 ; d_w only 0
+evaluable computable: max |d2_chol - d2_full| / max(|d2|, d_w) 9.505337965656338e-09
+verdict differences chol vs full at evaluable: 0
+K-3 fits 55 {'F4': 50, 'F3': 4, 'F2dp': 1} settings 440 sessions 55
+K-3 at 2 tau fits 5
+K-1: NE 416 N-i 1151 / 320 / 0 / 209 ; K-3 settings under K-1 {'passed': 439, 'failed': 1}
+K-3: N-i 1097 / 346 / 29 / 208
+a5 median 3.3856967714004836e-07 fraction a5 < 1e-6 0.8743567753001715
+K-3 fits with s_rel <= 10 conv 50 ; s_rel < 1e-7 23 ; both 23
