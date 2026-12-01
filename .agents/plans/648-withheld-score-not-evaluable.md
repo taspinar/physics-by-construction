@@ -500,9 +500,22 @@ advised.
   measured accuracy (`jac_fd_gap`) as τ, the same with either estimate.
   Its weakness is the evaluable side: a setting with ρ_g ≤ b < ρ_u (at
   b = 2.4, 145 scores of the replay by the fit's Jacobian) is evaluable
-  though its unresolved width may be much larger; its power is not
-  determined by the data, and its d² is the exact 8.2 number on an input
-  that is not reproducible (fact A3; in part 1 no pass/fail flip from it).
+  though its unresolved width may be much larger; its d² is the exact 8.2
+  number on an input that is not reproducible (fact A3; in part 1 no
+  pass/fail flip from it). "Not determined" holds for the size of that
+  width only, not for its side of b: the 233 scores Q-c marks with the
+  fit's Jacobian are all among the 357 it marks with the central one (the
+  124 changes of class are exactly 357 − 233), so both estimates put every
+  one of the 145 above b. Q-g thus buys its reproducibility by leaving
+  evaluable 145 of the 233 scores (62 %) that Q-c would remove at b = 2.4
+  with either estimate; under N-i they count as passed or failed by their
+  d², and the *low power* flag of Q-g+ below does not mark them. A second
+  reported flag would make them visible without counting them (Q-g++,
+  section F): *unresolved width above the floor*, set at an evaluable
+  setting whose prediction has a component along the unresolved subspace
+  (ρ_g above a stated small fraction of b), or whose box-limited influence
+  (Q-f) exceeds its threshold. Its counts and its reproducibility are not
+  computed on the replay.
 - **Q-f, box-limited influence (B(b)).** Reproducible in the replay at
   every bound; its weaknesses are those of B(b), above all that its
   evaluable settings keep a linearised Σ_pred wider than the box allows.
@@ -653,8 +666,9 @@ at part 2a's data; the addendum is to be written without it.
 | Q-b | ρ alone with b = 10 | The analysis's diagnostic | No stated basis (the owner's condition); power at ρ = 10 is near α for any δ ≤ 20 SE; same scope as Q-a |
 | Q-c | Unresolved directions (s_rel < τ, τ from the accuracy of the Jacobian classified) whose share of Σ_pred exceeds b SEs, b per setting from δ* and power (not advised: not reproducible) | Specific to the Issue; per setting; extrapolations scored as registered. In the replay: 233 scores not evaluable at b = 2.4, τ = 1e-7 (computed directly, B(e)); the part 1 counts of B(e) are a proxy (stand-in quantities), not Q-c's counts | Leaves settings with total ρ above the power-derived bound evaluable: the 378 regular scores of part 1 with ρ > 10 stay evaluable, 361 pass, 193 of them more than 6 SE off, at a power near α; b's power meaning holds for the not-evaluable side only. **The class is not reproducible:** ρ_u scales with the unresolved singular values (fact A3); in the replay at b = 2.4, 124 of the 357 scores that either Jacobian estimate calls not evaluable change class with the estimate (89 at b = 1, 71 at b = 10; 66 of 73 sessions; B(e)). Two bounds (τ, b), both to be justified in the addendum; τ is sensitive to the Jacobian's accuracy (448 regular F4 scores below their own gap); needs the fit's Jacobian in the `Fit`; linearised |
 | Q-c+ | Q-c, and a reported (not scored) flag *low power* at evaluable settings whose total ρ exceeds the setting's b | As Q-c; the reader sees which passes exclude little | As Q-c, and the flag inherits ρ_u's irreproducibility; one more reported field |
-| Q-g | Q-c at the resolution floor: the unresolved singular values replaced by τ · s_max, so ρ_g is a lower bound on the unresolved width; not evaluable iff ρ_g > b (my advice, as Q-g+) | Uses only resolved quantities and τ; reproducible in the replay (0 to 1 of 1,424 scores change class at b = 1, 2.4, 10); 88 not evaluable at b = 2.4, τ = 1e-7; all 62 flips not evaluable; extrapolations scored as registered; b's power meaning holds for the not-evaluable side | τ sets a width, not only a class (at b = 2.4: 88 at τ = 1e-7, 74 at 1e-5, 87 per fit); settings with ρ_g ≤ b < ρ_u stay evaluable with a power the data do not determine (145 in the replay at b = 2.4); the other risks of Q-c (resolved wide predictions evaluable, needs the fit's Jacobian in the `Fit`, linearised) |
-| Q-g+ | Q-g, and the flag *low power* at evaluable settings whose total ρ, with the unresolved singular values at the floor, exceeds the setting's b | As Q-g; the flag is reproducible in the replay (172 flagged at b = 2.4, none changes with the estimate) | One more reported field; the flag needs the same δ*, power, and τ |
+| Q-g | Q-c at the resolution floor: the unresolved singular values replaced by τ · s_max, so ρ_g is a lower bound on the unresolved width; not evaluable iff ρ_g > b (my advice, as Q-g+) | Uses only resolved quantities and τ; reproducible in the replay (0 to 1 of 1,424 scores change class at b = 1, 2.4, 10); 88 not evaluable at b = 2.4, τ = 1e-7; all 62 flips not evaluable; extrapolations scored as registered; b's power meaning holds for the not-evaluable side | τ sets a width, not only a class (at b = 2.4: 88 at τ = 1e-7, 74 at 1e-5, 87 per fit); settings with ρ_g ≤ b < ρ_u stay evaluable (145 in the replay at b = 2.4, 62 % of what Q-c removes there; both Jacobian estimates put all of them above b, only the size of the width is undetermined) and are counted by their d²; the other risks of Q-c (resolved wide predictions evaluable, needs the fit's Jacobian in the `Fit`, linearised) |
+| Q-g+ | Q-g, and the flag *low power* at evaluable settings whose total ρ, with the unresolved singular values at the floor, exceeds the setting's b | As Q-g; the flag is reproducible in the replay (172 flagged at b = 2.4, none changes with the estimate) | One more reported field; the flag needs the same δ*, power, and τ; it does not mark the 145 settings of the Q-g row |
+| Q-g++ | Q-g+, and a second reported flag *unresolved width above the floor* at evaluable settings with a component along the unresolved subspace (ρ_g above a stated fraction of b, or Q-f's influence above its threshold) | Makes visible the settings Q-g leaves evaluable although every Jacobian estimate puts their unresolved width above b (145 in the replay at b = 2.4); what is counted stays that of Q-g | One more reported field and one more bound to justify; its counts and reproducibility are not computed on the replay |
 | Q-d | Conditioning alone (s_rel < τ) | Simple; numerically founded | Per candidate: marks informative settings (1,334 weak scores with ρ ≤ 1 in part 1) |
 | Q-e | Any of the above with the sigma model's SE (registration 6.1) in place of the measured SE | Decided entirely before the withheld reading | The scored d² still uses the measured SE; two SEs in one rule |
 | Q-f | Box-limited influence (b) | Uses the admissible range, not the linear covariance; reproducible in the replay (0 of 1,424 scores change class with the Jacobian estimate at 1, 2.4, 10 SE) | Linear along a line, one direction at a time; the box is not data; its threshold is as open; settings it leaves evaluable are scored with a linearised Σ_pred wider than the box allows (158 of the 233 with ρ_u > 2.4 in the replay) |
@@ -673,18 +687,22 @@ addendum (not from part 1's outcomes) and b computed from them per setting
 from d_w and the registered m, and τ tied to the accuracy of the Jacobian
 it classifies (a per-fit estimate, or a stated high percentile examined
 over those fits; not the median of all fits, section B(c)). Reasons: the
-Issue concerns unresolved directions, and Q-g targets them per setting
-without reclassifying well-resolved extrapolations, as Q-c does, but
-without using the unresolved singular values, so its outcome is
-reproducible where Q-c's is not (B(e): 124 of 357 replayed scores change
+Issue concerns unresolved directions; like Q-c, Q-g targets them per
+setting and leaves well-resolved extrapolations scored as registered;
+unlike Q-c, it does not use the unresolved singular values, so its
+outcome is reproducible where Q-c's is not (B(e): 124 of 357 replayed scores change
 class under Q-c at b = 2.4, none under Q-g); C-1 removes the only cause of
 the deviation from 8.2 that part 1 shows; N-i neither invents a pass nor a
 failure and keeps every session in the denominator. What it does not do:
 Q-g keeps the passes of wide resolved predictions (on part 1, 378 regular
 scores with ρ > 10, 193 passing more than 6 SE off) as evaluable passes of
 low power, and leaves evaluable the settings whose unresolved width is
-above its floor but not determined (145 in the replay at b = 2.4); the
-flag makes the first visible without changing what is counted. Q-f is the
+above b by both Jacobian estimates but only above its floor in size (145
+in the replay at b = 2.4, 62 % of what Q-c removes there). The *low
+power* flag makes the first visible without changing what is counted; it
+does not mark the second. Q-g+ as advised accepts those as unflagged
+evaluable scores; Q-g++ adds a second flag for them, at the cost of one
+more bound, and is the owner's choice. Q-f is the
 other reproducible rule; I place it second because it measures the
 unresolved directions against the box, not against the width with which
 the evaluable setting is then scored.
