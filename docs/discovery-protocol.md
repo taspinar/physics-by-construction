@@ -378,6 +378,28 @@ settings beyond the bounds of both controls.
   agent would; a test shows that no tool, description, or public attribute
   reaches either world's law or the withheld settings (I27).
 
+### Candidate structures under a registered rule (F148)
+
+The System Discovery Lab (`pbc.products.discovery_lab`, the product of the
+capstone MD10, `docs/products.md`) applies the protocol to a box from a
+bounded family of networks. Its rule is registered before any result (the
+plan of Issue #642, frozen on `main` by its digest) and implemented once
+(`pbc.products.discovery_lab.rule`): every candidate is fitted in the
+parameters its port identifies; acceptance needs a converged fit, a
+chi-square p-value of at least 0.001, and residuals without lag-1
+structure; a candidate is rejected against another when its chi-square is
+larger by a threshold that holds the error level over the session's looks
+(analytic where the likelihood-ratio law holds, calibrated by simulation
+where it does not); and the session ends in one of four outcomes: decided,
+not distinguishable by the allowed measurements (the structural measure:
+each member reproduces the other over the whole allowed space), inconclusive
+within the budget (with the readings that would decide, D(n)), or outside
+the family. The withheld settings (other frequencies and amplitudes, and
+square waves) are kept from the candidate by its tool's bounds and by the
+development bench, and scored once, after the freeze, by the evaluator
+(I27). Its controls are regression and scenario-acceptance criteria for the
+registered scenarios, not estimates of a general error rate.
+
 ## Generalisation
 
 Lesson D12 (`pbc.discovery.generalisation_lab`, F98) challenges a claim on a

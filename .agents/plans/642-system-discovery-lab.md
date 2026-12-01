@@ -464,7 +464,12 @@ procedure of registration 4); `controls.py`; `compare.py`; `report.py`,
 computed by their commands in the registered order (calibration first;
 its file's digest is in the ledger before any scenario runs) and written
 to `products/discovery-lab/results/` *(new, part 1)* with the code
-identity and the registration digest; a test recomputes a registered
+identity and the registration digest, and committed as computed in
+`products/discovery-lab/results/registered/` with a manifest of the
+registration digest, the code identity, the provenance, and the SHA-256
+of every file (the owner's decision of 2026-11-30 on review-01 C1: ADR 022
+decision 8 and ADR 002 condition 2 amended, I6; `results/` outside
+`registered/` stays the reader's); a test recomputes a registered
 subset (registration 14) and compares it with the file. The page reads the
 counts from these files and does not compute them at render time (review
 B-Q9.5, decided here).
@@ -733,7 +738,8 @@ not by what the page shows.
 - Part 1: `README.md` (the brief, the scientific acceptance criteria per
   scenario as registered, run it, the limits), `registration.md` (the copy),
   examples/ (one input per scenario), fixtures/ (the placeholder trace),
-  results/ (calibration, controls, comparison).
+  results/registered/ (calibration, controls, comparison as computed, and
+  their manifest).
 - Part 3: `WORKFLOW.md`, `RUBRIC.md`, `ROUTES.md` (manual route default;
   the coding-agent route of `docs/coding-agent-workflow.md`; Agent Codeyard
   by reference to `products/physics-lab/ROUTES.md`, no pilot claimed), and
@@ -1218,6 +1224,59 @@ edit between the markers before the freeze requires a new digest on this
 line). Recompute it with
 `awk '/^<!-- registration:begin -->$/{f=1;next}/^<!-- registration:end -->$/{f=0}f' .agents/plans/642-system-discovery-lab.md | shasum -a 256`.
 
+## Addendum to registration 14 (temporary, 2026-11-30)
+
+The owner's decision 1 of 2026-11-30 after the platform and score report
+(Issue #642). Its own text and digest, beside the frozen registration,
+which it does not touch; the byte copy is
+`products/discovery-lab/registration-addendum-14.md`, and
+`registration.ADDENDUM_14_DIGEST` holds its digest.
+
+<!-- addendum-14:begin -->
+Addendum to registration 14 (temporary), written on 2026-11-30 after the
+results of part 1 were seen. It amends registration 14 of the frozen
+registration with the digest
+06c629fe52ea082442c77064ee43a1337819e5850606082fcd173ab01aa8f2a0, whose text
+is not changed, and changes no rule, threshold, or result of registrations 1
+to 13.
+
+1. What registration 14 registered. CI recomputes, and compares with the
+committed results files: the calibration of one pair (F1 against F2 at the
+transfer design) on its first 200 data sets of its first null point, against
+the same subset in the file; and noise seeds 1 and 2 of every control, of
+the comparison, and of the thermal scenarios.
+
+2. The finding. Recomputed on Linux x86 (OpenBLAS), the CI subset differs
+from the committed results only in sessions of runs whose registered
+candidates include F4 (C3, C7a, comparison (b)); every other run is
+identical on every platform examined, and Linux runners with different
+processors also differ from one another in those sessions. The divergence
+starts in floating-point differences of F4's fit and of the adaptive choice
+of settings, not in a registered rule; the registered conclusions are the
+same on every platform examined (Issue #642, the platform and score report
+and the owner's decisions of 2026-11-30).
+
+3. The temporary rule. The CI subset of registration 14 is recomputed in
+full on every platform. A run whose registered candidates do not include F4
+is compared strictly, as registered. A run whose registered candidates
+include F4 is recomputed and compared in the same way, and every deviation
+is reported explicitly and does not fail the check; each of its sessions
+must still end with one of the registered outcomes. Whether a run includes
+F4 is decided by its registered scenario's candidates, never by an observed
+outcome. The calibration subset and the null points stay strict.
+
+4. The committed results of part 1 stay the registered results as computed
+on the recording environment: macOS arm64, Python 3.14.7, NumPy 2.5.5, SciPy
+1.18.1, Accelerate. No platform-specific reference file is added.
+
+5. This limitation ends by a later addendum when Issue #647 restores a
+strict check, or when the owner decides otherwise.
+<!-- addendum-14:end -->
+
+Addendum digest (sha256 of the bytes between the markers, as for the
+registration): `fd50648fd5fb7d709eb0b739c56181b77a1290e7b72416e659ce64cb99df6660`. Recompute it with
+`awk '/^<!-- addendum-14:begin -->$/{f=1;next}/^<!-- addendum-14:end -->$/{f=0}f' .agents/plans/642-system-discovery-lab.md | shasum -a 256`.
+
 ## Open questions for the owner
 
 None blocks part 0. The decisions of 2026-11-30 are worked in. Two points
@@ -1237,4 +1296,244 @@ registration already holds:
 
 ## Discoveries during the work
 
-(none yet; no part is built)
+### Part 1 (the product on the simulator, 2026-11-30)
+
+**Readings of the registration fixed by the implementation** (none changes
+a registered rule; each is the only reading that defines the step, or a
+detail the text leaves open; the owner confirmed the order of the
+calibrations on 2026-11-30, as applied here throughout part 1):
+
+- **The order of the calibrations** (registration 4.2). "The scenarios in
+  the order in which they first appear in registrations 9 to 13" is read as
+  the registered runs that carry a candidate list, in their order: U1
+  (registration 9), then C1, C2a to C2e, C3, C4, C5 (no pair), C6a, C6b,
+  C7a, C7b (registration 10), then the comparison's (a) to (d)
+  (registration 11, all repeats), then R1 to R3 and TH-a, TH-b (parts 2a
+  and 2b). The scenarios of registration 9 other than U1 carry no
+  candidate list, so they define no pairs; this reading is the only one
+  that orders the pairs. Part 1 computed the 22 calibrations of U1 and
+  registration 10 (`calibrate.plan`); parts 2a and 2b continue the same
+  generator after replaying these draws. If the owner reads the order
+  otherwise, the calibration is recomputed (8 minutes) and every result
+  after it. Confirmed by the owner on 2026-11-30.
+- **The CI subset's ordered pair** (registration 14; the accepted
+  suggestion of the review of part 0): "F1 against F2 at the transfer
+  design" is the ordered pair (A, B) = (F2, F1), null member F1, at the S1
+  design of the transfer scenarios (`calibrate.CI_PAIR`).
+- **The start grid** (registration 2): 5 values per parameter evenly
+  spaced in the fitted coordinates, the box ends included.
+- **The empirical 0.99 quantile** (4.2): numpy's default (linear
+  interpolation). The null data sets add the sigma model's noise from
+  `default_rng(seed)` drawn as one standard normal array of the design's
+  shape (settings by two observables).
+- **S2's draws** (registration 7): first the N - 4 frequencies (log-uniform)
+  or indices into G_dev (the LED port), then the N - 4 nodes where there
+  are two.
+- **S1's next setting not yet measured**: the first of S1's sequence after
+  the opening without a reading; when every one has a reading, the S1
+  setting with the fewest (the first on a tie).
+- **The one-reading discrepancy** of designs (b) and 6.4 uses the sigma
+  model at the top candidate's fit; design (c)'s remainder goes to the
+  lowest settings in the order of registration 3 (node, then frequency).
+- **Acceptance (iii)** counts distinct settings; a residual
+  autocorrelation that cannot be computed (NaN) is not "within 3 standard
+  deviations", so the candidate is not accepted (not met in part 1). With
+  n residuals per observable |z| = |rho| sqrt(n) <= sqrt(n), so (iii) can
+  reject only from 10 readings on, never at 8 or 9 (informational).
+- **Ties of AICc** (5.4) go to the candidate listed first (F5a and F5b tie
+  to rounding in U1).
+- **The square wave's prediction** (8.2) is the frozen candidate's
+  periodic steady response at the capture's 513 sample times, read by the
+  same harmonic fit as the measurement; the measured SEs come from the
+  residual variance of that fit (registration 1.2), which holds the square
+  wave's harmonics above 7, so the square-wave settings are scored against
+  wide SEs.
+- **d^2** (8.2) is computed by the Woodbury identity with the fit's
+  information matrix J'J in place of forming J C J' + diag(SE^2): the same
+  number only where the fit is well conditioned (corrected on 2026-11-30,
+  see "Limitations of the registered results" below), and stable where a frozen candidate's unidentified direction
+  makes J C J' about 1e16 against SEs of 2e-3 (it occurred in C3 at
+  k = 0.001, seed 18, where forming the sum was numerically singular; the
+  first run of the controls stopped there, the code was corrected, and the
+  controls and the comparison were run again from the start; the
+  calibration uses no score and was kept).
+- **The LED observables** are computed on 512 phases of the steady
+  response with Newton's method on the pair's equation (12 steps; agree with
+  `pbc.electromagnetism.led_pair.harmonics` to 1e-12).
+- **Module layout** as the plan proposed; the tool lives in `space.py`.
+  `session.py` writes no checkpoints: a session takes seconds; the long
+  commands (`calibrate`, `controls`, `compare`) write their results file
+  after every entry and resume from it.
+- **`live_envelope` on a simulated bench** needs no interlock: interlocks
+  are an optional argument of the envelope, and a simulated bench has no
+  circuit to confirm; the square wave is permitted by
+  `dataclasses.replace(..., waveforms=(SINE, SQUARE))`, as F145's
+  `lab_envelope` does, with no limit changed; the development bench never
+  asks for a square wave.
+
+**Findings, shown as computed** (none was retuned):
+
+- **F4's registered fit misses its global minimum** when the antiresonance
+  f2 lies between the start grid's values (1, 3.76, 14.1, 53.2, 200 kHz):
+  least squares from the best grid point ends in the local minimum where
+  F4 imitates F2. In the calibration this inflates T(F2, F4) (null member
+  F4) to about 6.7e7 (null point 1, f2 = 9.6 kHz, q_1 = 3.0e7). T(F2, F4)
+  enters only 5.4's structural limit and 5.5 and 5.6 with F2 the top and
+  F4 the rival; for this declared nested pair 5.1 continues to the end of
+  the budget, so no registered outcome depends on it, but the reported
+  extrapolation of 5.6 does. In sessions the same fit failure can leave
+  the true F4 unaccepted at a look (for example "outside the family" in
+  some runs of comparison (b)); those outcomes are counted as registered.
+- **The F5 map at the corners of F5a's box** (the test
+  `test_structural_measure_is_zero_only_for_equivalent_members`): at
+  R2 = 10 kohm the image's Rb (492.09 ohm) lies just below F5b's box,
+  which the registration writes to four figures (0.4921 kohm), so the
+  misfit there is small but not zero; at (10 kohm, 470 ohm, 100 nF) and
+  (10 kohm, 10 kohm, 100 nF) the minimisation from the start grid ends in a
+  local minimum. The test uses the U1 truth and three corners where the
+  minimum is reached. U1's sessions are unaffected (their fits lie inside).
+- **h3 at low amplitudes** is a magnitude: where the true h3 is near zero
+  its measured value is Rayleigh-distributed, not Gaussian as the sigma
+  model and the chi^2 assume (informational; the registered observable).
+
+**What a replay established about the two negative results, and what it
+did not** (2026-11-30, the unchanged code, read only; the 120 sessions of
+C3 at k = 0.0064 and of comparison (b) at 1.5 T under S1 and S3, each
+reproducing its recorded outcome): in all 28 sessions that end "outside
+the family" (6, 6, and 16) F4, the true member, is rejected on its chi^2
+(82 to 205 on 44 degrees of freedom) and fits worse than F2, so the
+registered fit does not reach its minimum there. Not established: that the
+start grid is the mechanism; that C3 would otherwise pass (2 of its 8
+failures have F4 accepted and F2 not rejected); that the hypothesis would
+otherwise be supported (S3 misses the minimum in 16 sessions, S1 in 6,
+which may also come from the adaptive choice of settings). Until the
+separately registered follow-up (Issue 647, not started) tests it, F4's
+optimisation as the cause of both negative results is an explanation to be
+confirmed. The owner keeps the registered start grid, the original
+optimisation, and both results as computed (2026-11-30).
+
+**Open for part 2a** (not reached in part 1, for the owner before 2a
+starts): with three candidates and a nested pair (R1, R2: F1, F2, F4), a
+smaller nested member rejected by 5.1 is not compared under 5.2, so 5.3 may
+not decide the remaining candidate although every other is rejected; 5.4
+then has R holding the top alone, and "every other B in R is structural"
+holds vacuously ("not distinguishable" with a tie group of one). The code
+implements the text literally and notes the case in the look's record.
+
+Before part 2a starts, in this order of the owner's decisions of
+2026-11-30 (none is part of pull request 645):
+
+- the registration addendum on rule 5.3/5.4 for the case above (option B),
+  after pull request 645 merges;
+- the registration addendum that introduces "not evaluable" for a
+  withheld score at a practically unidentified direction (Issue #648),
+  with the scientific basis of the evaluability bound assessed (the
+  diagnostic bound of ten measurement SEs is not adopted without it);
+- Issue #647 (multi-start), examined before part 2a: five start points,
+  every candidate, old and new seeds, its own registration; with a
+  comparison across processor environments, the 38 sessions where the
+  adaptive choice diverges first, and whether the discriminability's
+  optimisation also needs it. It is also to restore a strict CI check
+  (the addendum to registration 14).
+
+**Measured run times** (one Apple M1, one computation at a time): the
+calibration 480 s; the placeholder 3 s; U1 and the controls 976 s;
+the comparison with its bisection 422 s. The CI subset of
+registration 14 (`tests/unit/test_discovery_lab_results.py`) takes
+about 72 s (the package's three test files together about 97 s), above the target of 60 s for the package's tests; it stays in the
+unit tests, which the repository does not mark as slow. The owner accepted
+the overrun on 2026-11-30 (Issue 646).
+
+**The largest current** the simulated network benches reported over the
+development captures of U1 and the controls: 9.97 mA (the parallel tank
+at the driving point), within the sine's bound amplitude / R_s = 10 mA.
+The evaluator's square-wave captures are not in this maximum.
+
+**The registered results of part 1**, as computed (the files under
+`products/discovery-lab/results/registered/`, moved there byte-identical
+on the owner's decision of 2026-11-30; regression and scenario-acceptance
+criteria for these scenarios, not general error rates):
+
+- U1: "not distinguishable" with F5a and F5b in the tie group in 40 of 40;
+  no decided outcome. C1, C2a to C2e, C4, C6a, C6b, C7a, C7b: correct in 40
+  of 40, wrong in 0. C5: f0 covered in 190 and Q in 189 of 200 (176 to 198
+  registered).
+- C3: the lower band (k = 0.001 to 0.0034) "not distinguishable" in 0 of 40
+  each (two runs ended "outside the family"); k = 0.0047 between the bands;
+  the upper band passes at k = 0.0087 and above (39 or 40 of 40 decided for
+  F4) and **fails at k = 0.0064** (32 of 40 decided for F4; 6 "outside the
+  family", 2 "F2 suffices"). Kept and shown. F4's fit as the cause is an
+  explanation that remains to be confirmed (see below).
+- The comparison: (a), (c), (d) correct in 40 of 40 under every strategy.
+  (b) at 0.5, 1.5, 4 T: correct 39/35/31, 21/7/16, 38/11/39 of 40 for
+  S1/S2/S3; every wrong outcome is "outside the family". **The registered
+  hypothesis is not supported**: on (b) at 1.5 T S3 had the lower cost in
+  10 seeds, S1 in 19, 11 ties, sign test p = 0.97.
+- No accepted call of any session probed a withheld setting.
+
+**Limitations of the registered results** (found after the results were
+seen: the CI run on Linux of the reviewed head 9e42a10, then a read-only
+platform and score analysis, archived on the branch `analysis/642-platform`,
+commit 91bb5ad, never merged; the owner's decisions of 2026-11-30 on
+Issue #642). The results files stay as computed; the product's README and
+the manifest state the same points.
+
+1. **Reproducibility of the F4 sessions.** The sessions of the runs whose
+   registered candidates include F4 (C3, C7a, comparison (b)) are
+   reproducible bit for bit only on the recording environment (macOS
+   arm64, Python 3.14.7, NumPy 2.5.5, SciPy 1.18.1, Accelerate). On Linux
+   x86 (OpenBLAS 0.3.34), with the same calibration and seeds, 1,776 of
+   1,880 sessions are identical; all 104 others lie in those runs (25 with
+   another terminal outcome, 35 with the same outcome and another number of
+   readings or tie group, 44 with only the withheld evaluation different),
+   and runners with different processors also differ among themselves.
+   Every other run is identical on every platform examined. The registered
+   conclusions hold on every platform examined: C3 fails at k = 0.0064,
+   every other control passes, C5 covers 190 or 189 of 200, and the
+   hypothesis is not supported (p = 0.97 here, 0.93 and 0.94 on Linux).
+   The registered CI subset reports the deviations of those runs instead
+   of failing (the addendum to registration 14,
+   `registration-addendum-14.md`, with its own digest); restoring a strict
+   check is a research goal of Issue #647.
+2. **The withheld score as computed deviates from registration 8.2 at weak
+   directions.** In 2,976 of the 18,416 scores (16 %, all of candidate F4,
+   in 372 sessions) a direction of the fit is practically unidentified
+   (relative singular value of the fit's Jacobian 1e-7 to 1e-13; in 283 of
+   the 372 fits a parameter sits at its bound, the second resonance at
+   200 kHz). There the solve drops that direction, so 265 sessions record
+   "withheld failed" where the registered formula computed exactly passes,
+   all at 200 kHz, none the other way. No terminal outcome, no control's
+   pass or fail, and not the hypothesis depend on the score; the reported
+   withheld pass rates do. The table below is a **supplementary analysis,
+   computed after the results were seen** (exact rational arithmetic from
+   the same inputs); the registered numbers stay those of the results
+   files. In 687 scores the prediction's SD exceeds ten times the
+   measurement's SE, and there neither number is informative. Over the
+   1,680 sessions with a frozen candidate, 1,177 pass as computed and
+   1,442 by the exact formula; the other 23 runs are unchanged and have no
+   weak-direction score.
+3. **"The same number"**: the earlier statement that the Woodbury form of
+   the score equals the registered formula holds only for the 15,440
+   regular scores (to 2.9e-7), not at the weak directions of point 2.
+
+| Run | Sessions | Withheld passed, registered (as computed) | Withheld passed, registered formula computed exactly | Sessions with a weak-direction score |
+|---|---|---|---|---|
+| C3 k=0.001 | 40 | 17 | 35 | 34 |
+| C3 k=0.00136233 | 40 | 8 | 35 | 36 |
+| C3 k=0.00185596 | 40 | 8 | 37 | 36 |
+| C3 k=0.00252843 | 40 | 14 | 36 | 34 |
+| C3 k=0.00344457 | 40 | 14 | 38 | 34 |
+| C3 k=0.00469266 | 40 | 33 | 40 | 15 |
+| C3 k=0.00639297 | 40 | 39 | 40 | 5 |
+| C3 k=0.00870936 | 40 | 40 | 40 | 3 |
+| C3 k=0.0118651 | 40 | 40 | 40 | 1 |
+| C3 k=0.022021 | 40 | 39 | 39 | 1 |
+| C7a | 40 | 17 | 34 | 36 |
+| (b) 0.5 T S1 | 40 | 5 | 40 | 38 |
+| (b) 0.5 T S2 | 40 | 14 | 35 | 24 |
+| (b) 0.5 T S3 | 40 | 20 | 40 | 24 |
+| (b) 1.5 T S1 | 40 | 27 | 40 | 13 |
+| (b) 1.5 T S2 | 40 | 20 | 37 | 17 |
+| (b) 1.5 T S3 | 40 | 38 | 40 | 6 |
+| (b) 4 T S2 | 40 | 25 | 37 | 13 |
+| (b) 4 T S3 | 40 | 40 | 40 | 2 |

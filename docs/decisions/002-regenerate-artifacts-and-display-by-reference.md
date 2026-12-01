@@ -45,7 +45,15 @@ it exempts a lesson's. Conditions 1, 3, and 4 apply to those traces
 unchanged (no credential or provider request data; recorded tool results
 never displayed and always recomputed, a mismatch failing; recorded model
 messages shown only as recorded); the other decisions below are
-unchanged.
+unchanged. Amended again by ADR 022 (2026-11-30, Issue #642, the
+amendment note under its decision 8) in the same condition 2: a product's
+registered results, the results of a scientific experiment registered
+beforehand at `products/<product>/results/registered/`, named with their
+SHA-256 in the manifest there and within a storage limit (8 MiB in total,
+2 MiB per file), are a fourth category of committed files a build does
+not regenerate, and the committed-artifact check admits them under those
+conditions; every other generated output stays regenerated and is never
+committed, and the other decisions below are unchanged.
 
 Amended by [ADR 020](020-risk-proportionate-verification-and-review.md) (2026-10-19, change cycle
 `risk-proportionate-workflow`, requirements decision 39) in one process

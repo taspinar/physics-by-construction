@@ -14,6 +14,11 @@ sequence of operations give the same samples. A square drive is integrated
 piece by piece between its edges, the state carried across each edge, so
 that no edge falls inside an integration step.
 
+``SimulatedNetworkBench`` (F148) drives a linear network of
+``pbc.electromagnetism.networks`` behind the series resistor, and channel
+``response`` reads one of its nodes: the benches of the System Discovery
+Lab's simulated scenarios.
+
 ``SimulatedLEDBench`` is the bench of the nonlinear protocol (F145): the
 generator drives two LEDs in anti-parallel behind a series resistor
 (``pbc.electromagnetism.led_pair``), and channel ``response`` reads the
@@ -29,6 +34,12 @@ import numpy as np
 
 from pbc.electromagnetism.circuits import SeriesRLC, simulate
 from pbc.electromagnetism.led_pair import LEDPair
+from pbc.electromagnetism.networks import (
+    Network,
+    phase_of,
+    sine_response,
+    square_response,
+)
 from pbc.instruments.contract import SIMULATED, SINE, SQUARE, Capture
 
 # The circuit of EM5 ("RLC circuits and resonance"): L = 10 mH, C = 100 nF,
@@ -228,6 +239,106 @@ class SimulatedLEDBench:
         self._captures += 1
         source = self._amplitude * np.cos(2.0 * np.pi * self._frequency * t)
         response = self.pair.pair_voltage(source)
+        return Capture(
+            sample_rate_hz=sample_rate_hz,
+            t=t,
+            channels={
+                "source": source + rng.normal(0.0, self.noise_v, samples),
+                "response": response + rng.normal(0.0, self.noise_v, samples),
+            },
+            units=UNITS,
+        )
+
+
+class SimulatedNetworkBench:
+    """A driver over a linear network behind the series resistor R_s
+    (``pbc.electromagnetism.networks``, F148): channel ``source`` reads the
+    generator, channel ``response`` the network's node ``node``, each with
+    Gaussian noise from a seeded generator. The sine and the square wave
+    are their periodic steady states, computed in closed form (the square
+    wave from a state-space form of the network, ``square_response``), so
+    there is no settling time to wait.
+
+    The bench keeps the largest current through R_s of every capture it
+    has made (``largest_current_a``, also in its identity): for a sine into
+    a passive network it is at most the amplitude over R_s; for the square
+    wave's steady state the bench reports it and nothing is claimed for
+    hardware. ``stream`` separates the noise of two benches with the same
+    seed, for example two probe positions of one session."""
+
+    mode = SIMULATED
+    waveforms = (SINE, SQUARE)
+
+    def __init__(
+        self,
+        network: Network,
+        node: str,
+        seed: int = 0,
+        noise_v: float = NOISE_V,
+        stream: int = 0,
+    ):
+        if noise_v < 0:
+            raise ValueError("need noise_v >= 0")
+        network.response(node)  # refuses a node the network does not have
+        self.network = network
+        self.node = node
+        self.seed = seed
+        self.stream = stream
+        self.noise_v = noise_v
+        self._amplitude = 0.0
+        self._frequency = 0.0
+        self._waveform = SINE
+        self._captures = 0
+        self.largest_current_a = 0.0
+
+    def identity(self) -> Mapping[str, str]:
+        values = ", ".join(f"{k} = {v:g}" for k, v in self.network.elements.items())
+        return {
+            "device": "simulated bench: function generator, series resistor and"
+            f" the network {self.network.name}, two-channel oscilloscope",
+            "model": "pbc.electromagnetism.networks (steady state)",
+            "elements": values,
+            "probe": f"response at the node {self.node}",
+            "noise_v": f"{self.noise_v:g}",
+            "seed": str(self.seed),
+            "stream": str(self.stream),
+            "largest_current_a": f"{self.largest_current_a:.6g}",
+            "calibration": "ideal channels: gain 1, no offset, no delay",
+        }
+
+    def set_output(
+        self, amplitude_v: float, frequency_hz: float, waveform: str = SINE
+    ) -> None:
+        if waveform not in self.waveforms:
+            raise ValueError(f"the simulated bench has no waveform {waveform!r}")
+        self._amplitude = float(amplitude_v)
+        self._frequency = float(frequency_hz)
+        self._waveform = waveform
+
+    def output_off(self) -> None:
+        self._amplitude = 0.0
+
+    def capture(self, sample_rate_hz: float, samples: int) -> Capture:
+        t = np.arange(samples) / sample_rate_hz
+        rng = np.random.default_rng([self.seed, self.stream, self._captures])
+        self._captures += 1
+        a, f = self._amplitude, self._frequency
+        h = self.network.response(self.node)
+        if a == 0.0:
+            source = np.zeros(samples)
+            response = np.zeros(samples)
+            current = np.zeros(samples)
+        elif self._waveform == SQUARE:
+            source = np.where(phase_of(t, f) < 0.5, a, 0.0)
+            response = square_response(h, a, f, t)
+            current = square_response(self.network.current, a, f, t)
+        else:
+            source = a * np.cos(2.0 * np.pi * f * t)
+            response = sine_response(h, a, f, t)
+            current = sine_response(self.network.current, a, f, t)
+        self.largest_current_a = max(
+            self.largest_current_a, float(np.max(np.abs(current)))
+        )
         return Capture(
             sample_rate_hz=sample_rate_hz,
             t=t,

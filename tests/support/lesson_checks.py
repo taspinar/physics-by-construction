@@ -13,6 +13,7 @@ a second Markdown parser.
 import ast
 import datetime
 import functools
+import hashlib
 import importlib.util
 import itertools
 import json
@@ -1144,6 +1145,18 @@ _SOURCE_TREES = (SITE, "src", PRODUCTS)
 # traces of the product's and its starter's agent route.
 PRODUCT_FIXTURES = "fixtures"
 _PRODUCT_TRACE = re.compile(r"[a-z0-9]+(?:-[a-z0-9]+)*\.json")
+# The registered results of a product's scientific experiments (ADR 022
+# decision 8 and ADR 002 condition 2 as amended on 2026-11-30, Issue #642;
+# I6): products/<product>/results/registered/, each file named with its
+# SHA-256 in the manifest there, under a storage limit. Every other file
+# under a product's results/ is the reader's output and never committed.
+PRODUCT_RESULTS = "results"
+REGISTERED_RESULTS = "registered"
+RESULTS_MANIFEST = "manifest.yaml"
+REGISTERED_FILE_LIMIT = 2 * 1024 * 1024
+REGISTERED_TOTAL_LIMIT = 8 * 1024 * 1024
+_MANIFEST_FIELDS = ("registration", "code", "provenance", "files")
+_SHA256 = re.compile(r"[0-9a-f]{64}")
 # The interface artwork of the site and its provenance register.
 ASSETS = f"{SITE}/assets"
 ASSET_REGISTER = f"{ASSETS}/provenance.yaml"
@@ -1187,6 +1200,123 @@ def _product_trace(path: Path) -> bool:
     )
 
 
+def _in_product_results(path: Path) -> bool:
+    """Whether ``path`` lies under a product's ``results/``."""
+    parts = path.parts
+    return len(parts) > 3 and parts[0] == PRODUCTS and parts[2] == PRODUCT_RESULTS
+
+
+def _registered_results(repository: Path, files: list[Path]) -> list[Violation]:
+    """What the committed-artifact check reports under the products'
+    ``results/``.
+
+    Admitted are the manifest ``results/registered/manifest.yaml`` of a
+    product, with its registration digest, code identity, provenance, and
+    files, and each file directly beside it that the manifest names with
+    the file's SHA-256, at most 2 MiB each and 8 MiB in all. Anything else
+    under a product's ``results/`` is reported: an unnamed or changed file,
+    a named file that is missing, an incomplete manifest, a file above a
+    limit, and every file outside ``results/registered/`` (the reader's).
+    """
+    violations: list[Violation] = []
+    by_location: dict[Path, list[Path]] = {}
+    for path in files:
+        if not _in_product_results(path):
+            continue
+        if len(path.parts) == 5 and path.parts[3] == REGISTERED_RESULTS:
+            by_location.setdefault(path.parent, []).append(path)
+        else:
+            violations.append(
+                Violation(
+                    "registered-result",
+                    path.as_posix(),
+                    f"{PRODUCTS}/<product>/{PRODUCT_RESULTS}/ is the reader's"
+                    " output and never committed; only the registered results"
+                    f" in {PRODUCT_RESULTS}/{REGISTERED_RESULTS}/, named in"
+                    f" its {RESULTS_MANIFEST}, are",
+                )
+            )
+    total = 0
+    for location, paths in sorted(by_location.items()):
+        manifest = location / RESULTS_MANIFEST
+        problems, named = _manifest_problems(repository, manifest)
+        violations += [
+            Violation("registered-result", manifest.as_posix(), p) for p in problems
+        ]
+        if problems:
+            continue
+        for name in sorted(set(named) - {p.name for p in paths}):
+            violations.append(
+                Violation(
+                    "registered-result",
+                    manifest.as_posix(),
+                    f"names {name}, which is not committed beside it",
+                )
+            )
+        for path in paths:
+            if path == manifest:
+                continue
+            content = (repository / path).read_bytes()
+            total += len(content)
+            if path.name not in named:
+                problem = f"not named in {manifest.as_posix()}"
+            elif hashlib.sha256(content).hexdigest() != named[path.name]:
+                problem = "its SHA-256 differs from the one its manifest records"
+            elif len(content) > REGISTERED_FILE_LIMIT:
+                problem = (
+                    f"{len(content)} bytes, above the limit of"
+                    f" {REGISTERED_FILE_LIMIT} bytes per registered file"
+                )
+            else:
+                continue
+            violations.append(Violation("registered-result", path.as_posix(), problem))
+    if total > REGISTERED_TOTAL_LIMIT:
+        violations.append(
+            Violation(
+                "registered-result",
+                PRODUCTS,
+                f"the registered results hold {total} bytes, above the limit of"
+                f" {REGISTERED_TOTAL_LIMIT} bytes in all",
+            )
+        )
+    return violations
+
+
+def _manifest_problems(
+    repository: Path, manifest: Path
+) -> tuple[list[str], dict[str, str]]:
+    """What is wrong with a registered-results manifest, and the SHA-256 of
+    each file it names."""
+    if not (repository / manifest).is_file():
+        return [
+            "missing: the registered results need a manifest with the"
+            " registration digest, the code identity, the provenance, and the"
+            " SHA-256 of every file"
+        ], {}
+    try:
+        data = yaml.safe_load((repository / manifest).read_text(encoding="utf-8"))
+    except yaml.YAMLError as error:
+        return [f"not valid YAML: {error}"], {}
+    if not isinstance(data, dict):
+        return ["not a mapping"], {}
+    problems = [f"no {field}" for field in _MANIFEST_FIELDS if not data.get(field)]
+    if data.get("registration") and not _SHA256.fullmatch(str(data["registration"])):
+        problems.append("the registration digest is not a SHA-256")
+    named: dict[str, str] = {}
+    files = data.get("files") or {}
+    if not isinstance(files, dict):
+        return [*problems, "files is not a mapping of file names"], {}
+    for name, entry in files.items():
+        sha = entry.get("sha256") if isinstance(entry, dict) else None
+        if not isinstance(sha, str) or not _SHA256.fullmatch(sha):
+            problems.append(f"{name} has no SHA-256")
+        elif "/" in str(name) or name == RESULTS_MANIFEST:
+            problems.append(f"{name} is not a file beside the manifest")
+        else:
+            named[str(name)] = sha
+    return problems, named
+
+
 def committed_files(repository: Path) -> list[Path]:
     """Return the files Git tracks or would add: everything it does not
     ignore, relative to the repository root."""
@@ -1225,10 +1355,18 @@ def check_committed_files(repository: Path) -> list[Violation]:
     product's and its starter's agent route, exempt by that location alone;
     the directory holds nothing else, and a trace anywhere else under
     ``products/`` is reported like any other stored output.
+
+    And one location of committed results (ADR 022 decision 8 as amended
+    on 2026-11-30, Issue #642): ``products/<product>/results/registered/``,
+    the results of a scientific experiment registered beforehand, each file
+    named with its SHA-256 in the manifest beside it, within the storage
+    limits (``_registered_results``); the rest of a product's ``results/``
+    is the reader's and reported.
     """
-    violations = []
+    files = committed_files(repository)
+    violations = _registered_results(repository, files)
     artwork = _admitted_artwork(repository)
-    for path in committed_files(repository):
+    for path in files:
         if path.parts[0] not in _SOURCE_TREES:
             # Outside the source trees nothing is checked but the one rule
             # that holds for the whole repository: no image anywhere else
@@ -1248,6 +1386,8 @@ def check_committed_files(repository: Path) -> list[Violation]:
             continue
         if _product_trace(path):
             continue
+        if _in_product_results(path):
+            continue  # admitted or reported by _registered_results
         if (
             path.parts[0] == PRODUCTS
             and len(path.parts) > 3

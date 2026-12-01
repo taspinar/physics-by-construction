@@ -1,0 +1,187 @@
+# System Discovery Lab
+
+A local application that characterises an unknown system from a bounded
+family of candidate structures: it chooses measurements, fits and ranks the
+candidates, says which one is in the box, that the allowed measurements
+cannot tell, or that none of them fits, and then scores the frozen answer
+on experiments it never had.
+
+F148 (Issue #642), part 1: the product on the simulator. The recorded track
+(the published bench datasets) and the thermal transfer exercise follow in
+parts 2a and 2b; the capstone page MD10, the reference workflow, the
+rubric, the routes, and the starter in part 3. The rules, every constant,
+scenario, control, and comparison are registered in advance:
+`registration.md` is a byte copy of the plan's registration, frozen on
+`main` by its digest, and a test holds the copy to it.
+
+## Product brief
+
+- **Who:** a learner who has finished the law-discovery path (MD1 to MD9)
+  and wants to see when a program may name a structure, when it must say
+  that it cannot tell, and when it must say that none of its candidates
+  fits.
+- **The family:** passive networks behind the declared series resistor
+  R_s = 100 ohm, each measured at one declared port (transfer, driving
+  point, or the amplitude port of an LED pair): a resistor (F0), an RC
+  low-pass (F1), the series RLC (F2, and F2 at the driving point, F2dp), a
+  lossless parallel tank (F3), two coupled resonators (F4), two RC networks
+  that are equivalent at their terminals (F5a, F5b), and the LED pair with
+  and without a series resistance (F6, F6'). Each is fitted only in the
+  parameters its port identifies; the element values the port cannot fix
+  are reported as not identified.
+- **What it is not:** a reconstruction of arbitrary circuits, a discovery of
+  laws, or a certified laboratory instrument. It is an educational and
+  experimental tool.
+
+## The four outcomes
+
+1. **Decided:** one accepted candidate, every other rejected against it.
+2. **Not distinguishable by the allowed measurements:** the remaining
+   candidates reproduce one another over the whole allowed space (the
+   structural measure Delta_struct), with both fits and the evidence; never
+   a forced choice.
+3. **Inconclusive within the budget:** the rule cannot decide with the
+   readings left, with the number of readings that would (D(n)); with a
+   nested pair, "the smaller member suffices; the larger is not excluded".
+4. **Outside the family:** no candidate is accepted; the best member is
+   frozen and scored, labelled "not accepted".
+
+## Scientific acceptance criteria (as registered)
+
+1. The withheld experiments (sines outside the development band, square
+   waves; amplitudes above 1.6 V at the LED port) are never available to
+   the candidate: its only tool is bounded to the development space and
+   has no waveform argument, the development bench refuses a withheld
+   setting before the instrument, and the evaluator's bench exists only
+   after the frozen candidates are in the ledger. The trace shows that no
+   withheld setting was probed.
+2. Every prediction is scored by the evaluator with d^2 against the chi^2
+   quantile at (1 - alpha)^(1/m), alpha = 0.0027, m the number of withheld
+   settings.
+3. The underdetermined case U1 (F5a at the driving point, candidates F2dp,
+   F3, F5a, F5b) ends "not distinguishable" with a tie group holding F5a
+   and F5b; the control C1 decides it with the internal node.
+4. The controls' counts (at least 38 of 40 correct, at most 1 of 40 wrong;
+   registration 10) are regression and scenario-acceptance criteria for
+   these registered scenarios, not estimates of a general error rate. A
+   failed control is kept and shown.
+
+## Run it
+
+From a clone of the repository, with the default environment (no optional
+group, no model account, no network). The registered order is the
+calibration first. The commands write to `results/`, which is yours and
+never committed; the registered results as computed are committed in
+`results/registered/`, with `results/registered/manifest.yaml` naming the
+registration digest, the code identity, the provenance, and the SHA-256 of
+each file, so you can compare your run with them (`discover`, `placeholder`,
+and `replay` read the registered calibration there unless `--results`
+names another directory):
+
+```sh
+uv run python -m pbc.products.discovery_lab calibrate   # results/calibration.json
+uv run python -m pbc.products.discovery_lab controls    # results/controls.json
+uv run python -m pbc.products.discovery_lab compare     # results/comparison.json
+```
+
+One session from an example, with its export (raw samples, `run.json`,
+the evidence ledger, `report.md` with its figures, and the static view
+`view.html`):
+
+```sh
+uv run python -m pbc.products.discovery_lab discover \
+  products/discovery-lab/examples/u1.toml --out /tmp/u1
+```
+
+The agent route is shown only as the replay of a scripted placeholder (a
+policy equal to the fixed strategy S1, through the same tool), never as a
+model run:
+
+```sh
+uv run python -m pbc.products.discovery_lab replay --out /tmp/placeholder
+```
+
+## Limits
+
+- Every scenario of part 1 is **simulated**: a simulated experiment on a
+  deterministic model, not a measurement. Live support exists only for the
+  series RLC (F2) and the LED pair (F6), as F140 and F145 measured them;
+  every other member is simulation-only.
+- The simulated benches run under the live envelope `live_envelope(100
+  ohm)`, unchanged. For a sine into a passive network the current is at
+  most the amplitude over R_s; for the square wave's steady state each
+  bench reports the largest current it computed, and nothing is claimed
+  for hardware.
+- The split and the truth of a simulated scenario are in this repository:
+  withheld from the candidate's tool, not secret from a reader of the
+  source.
+- The fits start from the registered start grid; where a fit misses its
+  global minimum, the outcome is reported as computed (the plan,
+  "Discoveries").
+
+## Limitations of the registered results of part 1
+
+Found after the results were seen (Issue #642, the platform and score
+report and the owner's decisions of 2026-11-30); the results files and
+their checksums are unchanged, and `results/registered/manifest.yaml`
+records the same three points.
+
+1. **Reproducibility of the F4 sessions.** The sessions of the runs whose
+   registered candidates include F4 (C3, C7a, comparison (b)) are
+   reproducible bit for bit only on the recording environment (macOS
+   arm64, Python 3.14.7, NumPy 2.5.5, SciPy 1.18.1, Accelerate). On Linux
+   x86 (OpenBLAS 0.3.34), with the same calibration and seeds, 1,776 of
+   1,880 sessions are identical; all 104 others lie in those runs (25 with
+   another terminal outcome, 35 with the same outcome and another number of
+   readings or tie group, 44 with only the withheld evaluation different),
+   and runners with different processors also differ among themselves.
+   Every other run is identical on every platform examined. The registered
+   conclusions hold on every platform examined: C3 fails at k = 0.0064,
+   every other control passes, C5 covers 190 or 189 of 200, and the
+   hypothesis is not supported (p = 0.97 here, 0.93 and 0.94 on Linux).
+   The registered CI subset reports the deviations of those runs instead
+   of failing (the addendum to registration 14,
+   `registration-addendum-14.md`, with its own digest); restoring a strict
+   check is a research goal of Issue #647.
+2. **The withheld score as computed deviates from registration 8.2 at weak
+   directions.** In 2,976 of the 18,416 scores (16 %, all of candidate F4,
+   in 372 sessions) a direction of the fit is practically unidentified
+   (relative singular value of the fit's Jacobian 1e-7 to 1e-13; in 283 of
+   the 372 fits a parameter sits at its bound, the second resonance at
+   200 kHz). There the solve drops that direction, so 265 sessions record
+   "withheld failed" where the registered formula computed exactly passes,
+   all at 200 kHz, none the other way. No terminal outcome, no control's
+   pass or fail, and not the hypothesis depend on the score; the reported
+   withheld pass rates do. The table below is a **supplementary analysis,
+   computed after the results were seen** (exact rational arithmetic from
+   the same inputs); the registered numbers stay those of the results
+   files. In 687 scores the prediction's SD exceeds ten times the
+   measurement's SE, and there neither number is informative. Over the
+   1,680 sessions with a frozen candidate, 1,177 pass as computed and
+   1,442 by the exact formula; the other 23 runs are unchanged and have no
+   weak-direction score.
+3. **"The same number"**: the earlier statement that the Woodbury form of
+   the score equals the registered formula holds only for the 15,440
+   regular scores (to 2.9e-7), not at the weak directions of point 2.
+
+| Run | Sessions | Withheld passed, registered (as computed) | Withheld passed, registered formula computed exactly | Sessions with a weak-direction score |
+|---|---|---|---|---|
+| C3 k=0.001 | 40 | 17 | 35 | 34 |
+| C3 k=0.00136233 | 40 | 8 | 35 | 36 |
+| C3 k=0.00185596 | 40 | 8 | 37 | 36 |
+| C3 k=0.00252843 | 40 | 14 | 36 | 34 |
+| C3 k=0.00344457 | 40 | 14 | 38 | 34 |
+| C3 k=0.00469266 | 40 | 33 | 40 | 15 |
+| C3 k=0.00639297 | 40 | 39 | 40 | 5 |
+| C3 k=0.00870936 | 40 | 40 | 40 | 3 |
+| C3 k=0.0118651 | 40 | 40 | 40 | 1 |
+| C3 k=0.022021 | 40 | 39 | 39 | 1 |
+| C7a | 40 | 17 | 34 | 36 |
+| (b) 0.5 T S1 | 40 | 5 | 40 | 38 |
+| (b) 0.5 T S2 | 40 | 14 | 35 | 24 |
+| (b) 0.5 T S3 | 40 | 20 | 40 | 24 |
+| (b) 1.5 T S1 | 40 | 27 | 40 | 13 |
+| (b) 1.5 T S2 | 40 | 20 | 37 | 17 |
+| (b) 1.5 T S3 | 40 | 38 | 40 | 6 |
+| (b) 4 T S2 | 40 | 25 | 37 | 13 |
+| (b) 4 T S3 | 40 | 40 | 40 | 2 |

@@ -53,7 +53,13 @@ import pytest
 from support import verify_conf
 
 ROOT = Path(__file__).parents[2]
-PACKAGES = (ROOT / "src/pbc/instruments", ROOT / "src/pbc/products/physics_lab")
+# The System Discovery Lab (F148) is held to the same rule as the physics
+# lab: no network, process, provider, or device import.
+PACKAGES = (
+    ROOT / "src/pbc/instruments",
+    ROOT / "src/pbc/products/physics_lab",
+    ROOT / "src/pbc/products/discovery_lab",
+)
 SOURCES = sorted(p for d in PACKAGES for p in d.rglob("*.py"))
 STARTER = ROOT / "products/physics-lab/starter"
 

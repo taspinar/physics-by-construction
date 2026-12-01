@@ -64,6 +64,15 @@ Agentic Coding Template is a coding-agent workflow on the learner's
 machine, decision 7). A product capstone is a capstone of the atlas of
 ADR 021 decision 3 (decision 3 below), with the amendment above.
 
+Amended on 2026-11-30 (Issue #642, F148, the owner's decision of
+2026-11-30 on finding C1 of the review of part 1) in decision 8, and
+with it once more ADR 002's replay-fixture condition 2, whose status
+names this amendment: a fourth category of committed files a build does
+not regenerate, the registered results of a product's scientific
+experiments at `products/<product>/results/registered/` (the amendment
+note under decision 8). The other decisions of this record, ADR 007, and
+the dataset budget are unchanged.
+
 Date: 2026-11-01
 
 ## Context
@@ -324,6 +333,32 @@ evidence record contains.
    `data/samples/` with its card (ADR 007). The committed-artifact check
    exempts each product's fixture location as it exempts a lesson's, and
    nothing more (I6); F138 adds that exemption with the first product.
+
+   *Amendment (Issue #642, 2026-11-30): registered results.* A product
+   has one further location of committed files that a build does not
+   regenerate, `products/<product>/results/registered/`, for the results
+   of a scientific experiment that was registered beforehand (for F148,
+   the frozen registration of `.agents/plans/642-system-discovery-lab.md`),
+   under these conditions:
+   - Only the results of an experiment registered beforehand, committed as
+     computed; positive and negative results alike.
+   - A manifest beside them, `manifest.yaml`, records the registration
+     digest, the code identity, the provenance, and the SHA-256 of every
+     file; the committed-artifact check admits only the files it names
+     with a matching checksum.
+   - A storage limit, for now 8 MiB in total and 2 MiB per file, which
+     the committed-artifact check enforces.
+   - CI verifies the registered subset the registration names
+     (registration 14 for F148) against the committed files on every
+     pull request.
+   They are research results, not experimental input datasets: ADR 007
+   and its dataset budget do not apply to them and are unchanged. Every
+   other generated output, cache, figure, and learner's result stays
+   excluded; a product's `results/` outside `registered/`, and `results/`
+   anywhere else, stay the reader's output and are never committed. The
+   requirements' reproducibility rule already allows a generated artifact
+   committed beside the code that produced it with a check that it is up
+   to date; this amendment applies it to registered results only.
 
 ## Alternatives considered
 

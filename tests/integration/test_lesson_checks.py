@@ -6,12 +6,14 @@ lesson passes every check, so a reported violation comes from the violation
 and not from the test setup.
 """
 
+import hashlib
 import subprocess
 from collections.abc import Callable
 from pathlib import Path
 from typing import Any
 
 import pytest
+import yaml
 from support import lesson_checks
 from support.checks import output, run_check
 from support.site_checks import Violation
@@ -1176,6 +1178,150 @@ def test_file_that_is_not_part_of_a_lesson_is_reported(
     assert [(violation.rule, violation.page) for violation in violations] == [
         ("lesson-layout", path)
     ]
+
+
+# --- The registered results of a product (ADR 022 decision 8 as amended, I6) --
+
+_REGISTERED = "products/discovery-lab/results/registered"
+_RESULT = '{"registration": "x", "entries": []}\n'
+
+
+def _sha(text: str) -> str:
+    return hashlib.sha256(text.encode("utf-8")).hexdigest()
+
+
+def results_manifest(named: dict[str, str], /, **fields: Any) -> str:
+    """A manifest of registered results naming ``named`` (name: SHA-256);
+    ``fields`` replace its fields, None removes one."""
+    data = {
+        "registration": "0" * 64,
+        "code": {"commit": "a" * 40},
+        "provenance": "computed in the registered order",
+        "files": {name: {"sha256": sha} for name, sha in named.items()},
+        **fields,
+    }
+    return yaml.safe_dump({k: v for k, v in data.items() if v is not None})
+
+
+def registered(**overrides: Any) -> dict[str, str]:
+    """A product's registered results: one file and its manifest."""
+    return {
+        f"{_REGISTERED}/controls.json": _RESULT,
+        f"{_REGISTERED}/manifest.yaml": results_manifest(
+            {"controls.json": _sha(_RESULT)}, **overrides
+        ),
+    }
+
+
+def test_registered_results_named_in_their_manifest_are_accepted(
+    make_repository: Repository,
+):
+    repository = make_repository(files=registered())
+    git(repository, "add", "--all")
+    git(repository, "commit", "--quiet", "--message", "Registered results")
+
+    assert lesson_checks.check_committed_files(repository) == []
+
+
+@pytest.mark.parametrize(
+    "path",
+    [
+        "products/discovery-lab/results/controls.json",
+        "products/discovery-lab/results/notes.md",
+        f"{_REGISTERED}/old/controls.json",
+    ],
+)
+def test_a_result_outside_the_registered_location_is_reported(
+    make_repository: Repository, path: str
+):
+    repository = make_repository(files={**registered(), path: _RESULT})
+
+    violations = lesson_checks.check_committed_files(repository)
+
+    assert [(v.rule, v.page) for v in violations] == [("registered-result", path)]
+
+
+def test_a_registered_result_the_manifest_does_not_name_is_reported(
+    make_repository: Repository,
+):
+    path = f"{_REGISTERED}/comparison.json"
+    repository = make_repository(files={**registered(), path: _RESULT})
+
+    violations = lesson_checks.check_committed_files(repository)
+
+    assert [(v.rule, v.page) for v in violations] == [("registered-result", path)]
+
+
+def test_a_changed_registered_result_is_reported(make_repository: Repository):
+    path = f"{_REGISTERED}/controls.json"
+    repository = make_repository(files={**registered(), path: _RESULT + " "})
+
+    violations = lesson_checks.check_committed_files(repository)
+
+    assert [(v.rule, v.page) for v in violations] == [("registered-result", path)]
+    assert "SHA-256" in violations[0].detail
+
+
+def test_a_named_result_that_is_missing_is_reported(make_repository: Repository):
+    files = registered()
+    del files[f"{_REGISTERED}/controls.json"]
+    repository = make_repository(files=files)
+
+    violations = lesson_checks.check_committed_files(repository)
+
+    assert [(v.rule, v.page) for v in violations] == [
+        ("registered-result", f"{_REGISTERED}/manifest.yaml")
+    ]
+
+
+@pytest.mark.parametrize(
+    "overrides",
+    [
+        {"registration": None},
+        {"registration": "06c629fe"},
+        {"code": None},
+        {"provenance": None},
+        {"files": {"controls.json": {"bytes": 10}}},
+    ],
+)
+def test_an_incomplete_manifest_admits_nothing(
+    make_repository: Repository, overrides: dict[str, Any]
+):
+    repository = make_repository(files=registered(**overrides))
+
+    violations = lesson_checks.check_committed_files(repository)
+
+    assert {(v.rule, v.page) for v in violations} == {
+        ("registered-result", f"{_REGISTERED}/manifest.yaml")
+    }
+
+
+def test_registered_results_without_a_manifest_are_reported(
+    make_repository: Repository,
+):
+    files = registered()
+    del files[f"{_REGISTERED}/manifest.yaml"]
+    repository = make_repository(files=files)
+
+    assert rules(lesson_checks.check_committed_files(repository)) == {
+        "registered-result"
+    }
+
+
+def test_registered_results_above_the_storage_limits_are_reported(
+    make_repository: Repository, monkeypatch: pytest.MonkeyPatch
+):
+    monkeypatch.setattr(lesson_checks, "REGISTERED_FILE_LIMIT", len(_RESULT) - 1)
+    repository = make_repository(files=registered())
+    assert [
+        (v.rule, v.page) for v in lesson_checks.check_committed_files(repository)
+    ] == [("registered-result", f"{_REGISTERED}/controls.json")]
+
+    monkeypatch.undo()
+    monkeypatch.setattr(lesson_checks, "REGISTERED_TOTAL_LIMIT", len(_RESULT) - 1)
+    assert [
+        (v.rule, v.page) for v in lesson_checks.check_committed_files(repository)
+    ] == [("registered-result", "products")]
 
 
 # --- Interface artwork under site/assets (ADR 018 decision 2) -----------------
