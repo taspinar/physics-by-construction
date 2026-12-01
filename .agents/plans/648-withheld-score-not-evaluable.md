@@ -58,7 +58,11 @@ On 2026-12-01 (this branch at 2a3bf07, equal to `main`):
 
 ## Risk
 
-This step changes one plan file: Level 1, no trigger.
+This step changes the plan, the handoff note, and the completion record
+`.agents/completion/648.json`: **Level 2**, no trigger. The plan and the
+handoff note alone would be Level 1, but the completion record is not on
+the Level 1 paths of `scripts/lib/risk.sh` (`risk_level1_path`), so the
+path minimum the scripts derive is 2; the change is never stated below it.
 
 The later steps (an addendum to registration 8.2 with its own digest, a
 change of `rule.score` and of the counting, tests) touch `src/` and tests
@@ -150,16 +154,37 @@ Three facts that the assessment rests on:
 3. **At the weak directions the registered number itself is not
    reproducible from the data.** The fit's Jacobian is a finite-difference
    estimate; it differs from a central-difference estimate with one
-   Richardson step by a median 4.2e-7 relative over the weak scores (3.1e-7
-   at the 10th percentile; in more than a tenth of them by far more, up to
-   5e-2 at the 90th percentile, a cause not examined). By
-   Weyl's inequality for singular values (Golub and Van Loan, *Matrix
-   Computations*), a singular value below that error times the largest is
-   not resolved by the Jacobian: the two estimates give s_rel differing by
-   a factor up to 81 (median about 4) in the 2,976 weak scores, and the
-   exact d² from the two differs by a median 1 % and up to 97 % (no
-   pass/fail flip in part 1). The weak set (s_rel < 1e-7) lies at this
-   resolution limit.
+   Richardson step (a one-sided step at a bound) by a median 4.2e-7
+   relative over the weak scores. "Relative" is the archived study's
+   `jac_fd_gap`: the largest absolute entry of the difference over the
+   largest absolute entry of the central Jacobian (an entrywise maximum
+   norm, not the spectral norm). For the fit Jacobians of part 1 (mostly
+   48 × 4) the spectral relative error lies within a factor √(48·4) ≈ 14
+   of it either way. By Weyl's inequality for singular values (Golub and
+   Van Loan, *Matrix Computations*), a singular value below the spectral
+   error is not resolved by the Jacobian: the two estimates give s_rel
+   differing by a factor up to 81 (median about 4) in the 2,976 weak
+   scores, and the exact d² from the two differs by a median 1 % and up to
+   97 % (no pass/fail flip in part 1). The weak set (s_rel < 1e-7) lies at
+   this resolution limit.
+
+   The gap has a heavy tail, and it is **not** at the bound: split by
+   whether a parameter is at its bound (the optimiser's `active_mask`),
+
+   | Weak scores (s_rel < 1e-7) | n | gap: 10th pct | median | 90th pct | largest |
+   |---|---|---|---|---|---|
+   | a parameter at its bound | 2,320 | 3.1e-7 | 4.2e-7 | 4.3e-7 | 0.18 |
+   | no parameter at a bound (interior) | 656 | 3.1e-7 | 3.6e-2 | 0.36 | 1.2 |
+
+   The 504 weak scores with a gap above 1e-4 are 464 interior fits and 40
+   at a bound; every one of the 265 flips has a gap of at most 4.3e-7. The
+   one-sided step at a bound is therefore not the cause of the tail; the
+   tail sits at interior F4 fits, and its cause (for example the step size
+   against the model's curvature at those fits) is not examined (section
+   G). Among the regular scores, 448 (all F4, s_rel from 1.0e-7 to
+   1.4e-4) have s_rel below their own measured gap: by their own accuracy
+   they are unresolved, though the bound 1e-7 calls them regular
+   (section B(c)).
 
 ### B. Question 1: on what quantity can evaluability rest
 
@@ -200,8 +225,34 @@ which is known before any withheld reading. This is option Q-e below.)
   power. **Statistics does not fix the bound**: it follows from two
   choices that are scientific, not statistical, the discrepancy that
   matters (δ*) and the power required (for example, δ* = 10 SE with power
-  ≥ 0.5 gives ρ ≤ about 2.4). The diagnostic bound of 10 corresponds to no
-  stated δ* and power; it is not justified by this argument.
+  ≥ 0.5 gives ρ ≤ about 2.4 at this setting). The diagnostic bound of 10
+  corresponds to no stated δ* and power; it is not justified by this
+  argument.
+
+  The table and the value 2.4 hold for **one setting type only**: d_w = 2
+  with the registered m = 8 (α = 0.0027, `ALPHA` in `registration.py`;
+  the limit is the χ² quantile at (1 − α)^(1/m)). The limit
+  and the noncentrality needed for a given power change with d_w and m,
+  so the same δ* and power give another bound b at every other setting
+  type. For δ* = 10 SE and power 0.5, at the limits registered in part 1:
+
+  | d_w | m | limit | b |
+  |---|---|---|---|
+  | 2 | 4 | 14.60 | 2.52 |
+  | 2 | 8 | 15.99 | 2.38 |
+  | 2 | 14 | 17.11 | 2.28 |
+  | 6 (square wave) | 8 | 25.03 | 2.00 |
+  | 6 (square wave) | 14 | 26.33 | 1.92 |
+  | 60 (part 2b, one setting) | 1 / 8 | 94.98 / 104.4 | 1.34 / 1.10 |
+
+  (the part 2b row is illustrative: its m is not examined.) An addendum
+  should therefore fix **δ* and the power**, and compute b per setting
+  from d_w and the registered m (by the noncentral χ² above); it should
+  not copy one number. The argument also assumes that the discrepancy
+  lies along the widest direction of the prediction (relative to the
+  SEs): a discrepancy along a narrower direction keeps more power, so ρ is
+  the worst case of the setting, not its power against every
+  discrepancy.
 - *On part 1* (ρ from the archived exact prediction variances, per
   observable maximum; "weak" as in the analysis, s_rel of the central
   Jacobian < 1e-7):
@@ -218,7 +269,10 @@ which is known before any withheld reading. This is option Q-e below.)
   development range) and 80 scores of F4 with s_rel between 1e-7 and
   1.6e-4. In those 378 the code equals the exact formula (361 pass, 17
   fail; 193 passes with the measurement more than six SEs from the
-  prediction).
+  prediction). By the power table these passes are of low power: at
+  ρ > 10 a discrepancy of 20 SE is detected less than one time in 25.
+  Only a rule on the total ρ (Q-a, Q-b) removes them; the advised Q-c
+  does not (section B(e)).
 - *Weaknesses:* (1) ρ is linearised: it ignores the box and the model's
   nonlinearity. In 342 of the 687 weak scores with ρ > 10, moving along
   the weak directions across the whole box shifts the prediction by less
@@ -258,10 +312,20 @@ which is known before any withheld reading. This is option Q-e below.)
   development data.
 - *Justification:* numerical rank: a singular value below the Jacobian's
   own error is not determined by it (fact A3; Weyl's inequality). The
-  bound 1e-7 used by the analysis sits at the measured accuracy of the
-  finite-difference Jacobian (median 4.2e-7), so a bound tied to that
-  accuracy has a basis, unlike an arbitrary cutoff such as the default of
-  `lstsq`.
+  bound 1e-7 used by the analysis sits below the median accuracy of the
+  finite-difference Jacobian (4.2e-7), so a bound tied to that accuracy
+  has a basis, unlike an arbitrary cutoff such as the default of `lstsq`.
+  But the median is not the accuracy at every score (fact A3): at the 656
+  interior weak fits the measured gap reaches 3.6e-2 at the median, and
+  448 regular F4 scores have s_rel below their own gap. A τ fixed at the
+  median would call those 448 resolved; the weak scores are unresolved
+  under either reading (every one of the 2,976 has s_rel below its own
+  gap). A τ with a basis is therefore tied to the accuracy **of the
+  Jacobian being classified**: a per-fit estimate (for example the gap
+  between the fit's Jacobian and a central difference at the frozen fit,
+  taken in the spectral norm), or a fixed τ at a stated high percentile of
+  that accuracy, examined over the fits it will classify; not the median
+  of all of them.
 - *On part 1:* 2,976 scores (central Jacobian; 2,928 with the fit's own
   Jacobian), all F4, 372 sessions; all 265 flips.
 - *Weaknesses:* it is a property of the candidate, not of the setting: it
@@ -286,7 +350,7 @@ which is known before any withheld reading. This is option Q-e below.)
   does not store the active set (a code change); it signals that the
   covariance is approximate, not that the test is empty.
 
-**(e) A combination (my advice, option Q-c below).** Not evaluable iff the
+**(e) A combination (my advice, option Q-c below, with the flag of Q-c+).** Not evaluable iff the
 part of Σ_pred that comes from the *unresolved* directions of the fit
 (singular values below τ times the largest, τ tied to the accuracy of the
 fit's Jacobian) makes the prediction wider than b measurement SEs (the
@@ -298,9 +362,76 @@ and rests on (c) for "unresolved" and on (a) for "too wide". It inherits
 (a)'s open bound b and (a)'s linearisation, and it needs the fit's
 Jacobian (its singular values and vectors) in the `Fit`.
 
+**What Q-c does not do, plainly.** Q-c leaves every setting whose total
+ρ exceeds the power-derived bound evaluable as long as the excess comes
+from resolved directions. On part 1 that is the 378 regular scores with
+total ρ > 10 of (a) (C7b F6' 160, C2e F6 138, 80 F4 with s_rel 1e-7 to
+1.6e-4): they stay evaluable, 361 of them pass, and 193 pass with the
+measurement more than 6 SE from the prediction, at a power that by the
+table in (a) is near α for any discrepancy up to 20 SE. In the replay
+(below), at b = 2.4, 172 scores are evaluable under Q-c with total ρ >
+2.4 (160 of C2e, 12 of C3), 170 pass, 113 of them more than 6 SE off. Q-c
+removes the empty passes **caused by unresolved directions**, not every
+uninformative pass.
+
+*Why the scope is limited to unresolved directions.* The Issue asks about
+the withheld score at practically unidentified directions, where the
+registered number is not reproducible from the data (fact A3) and the
+code departs from 8.2 (fact A1). A wide prediction from resolved
+parameters (an extrapolation) is computed reproducibly and exactly as
+registered; its low power is a property of the registered test design
+(which settings were withheld, and how far they lie outside the
+development range), part of the separate uncertainty problem the owner
+set apart. Classifying it "not evaluable" would change what C2e, C7b, R3
+and R2's secondary score report, beyond the Issue.
+
+*What b means under Q-c.* Σ_pred = Σ_resolved + Σ_unresolved, both
+positive semidefinite, so the total ρ is at least the unresolved ρ_u. A
+setting that Q-c marks not evaluable (ρ_u > b) therefore has, by the
+unresolved directions alone, less than the stated power against δ*: the
+power meaning of b holds exactly for the **not evaluable** side. For an
+**evaluable** setting, ρ_u ≤ b says only that the unresolved directions
+do not by themselves take the power below the target; the setting's
+power is that of its total ρ, and it reaches the target only when the
+resolved share is small too. b under Q-c is thus justified as "the
+unidentified directions alone make the test uninformative against δ*",
+not as "an evaluable setting has the stated power".
+
+*A variant that shows both (Q-c+).* Q-c as the outcome, and beside each
+evaluable setting a flag *low power* when its total ρ exceeds the
+power-derived bound b of that setting (reported, not scored, like the per
+observable z of 8.2). The pass/fail and the counting stay those of Q-c;
+the owner and the reader see which passes exclude little. On part 1 the
+flag would mark the 378 regular scores with ρ > 10 at b = 10, and more at
+b ≈ 2.4.
+
+**Q-c computed directly on the replay.** The archive does not hold the
+unresolved share separately, but the replay of 1,424 scores holds the
+fit's Jacobian (its J'J equals the stored information exactly). With
+ρ_u from the SVD of that Jacobian, unresolved = s_rel < τ = 1e-7:
+
+| b | Q-c, ρ_u > b: scores (sessions) | stand-in, weak and total ρ > b | both | total ρ > b, any candidate | Q-c at τ = 1e-5 / 1e-4 | flips left evaluable |
+|---|---|---|---|---|---|---|
+| 1 | 339 (74) | 341 | 339 | 517 | 354 / 367 | 0 |
+| 2.4 | 233 (73) | 233 | 233 | 405 | 244 / 257 | 0 |
+| 10 | 150 (70) | 150 | 150 | 311 | 156 / 168 | 0 |
+| 100 | 75 (69) | 75 | 75 | 77 | 77 / 77 | 0 |
+
+At weak scores the total ρ over ρ_u is 1.00 at the median, 1.24 at the
+90th percentile, and at most 1.81: in the replay the stand-in (weak by
+the fit's Jacobian, eigenvalue ρ of the whole Σ_pred) is an upper bound on
+Q-c's count, and within two scores of it. The part 1 table below is a
+looser proxy: it takes "weak" from the central Jacobian and ρ as the per
+observable maximum (up to 1.7 times smaller than the eigenvalue form), so
+it is neither strictly above nor below Q-c's count. The
+counts grow with τ (the 448 regular F4 scores of fact A3 sit there),
+which is why τ needs the basis of (c). The 62 flips of the replay all
+have ρ_u ≥ 7.4e12.
+
 What the choice of b does on part 1 (weak by the central Jacobian, ρ of
 the whole Σ_pred as a stand-in for the unresolved part, which the archive
-does not hold separately):
+does not hold separately; a proxy for Q-c, not Q-c itself, see the
+replay above):
 
 | Rule | Not evaluable: scores (sessions) | of them pass by the exact formula | by the code | flips left among evaluable scores |
 |---|---|---|---|---|
@@ -361,6 +492,14 @@ a frozen candidate and a session the options are:
   the code's present behaviour at the flips, without its arbitrariness.
 - **(iii) Not evaluable counts as passed.** The exact formula's behaviour;
   a pass that excludes nothing (fact A2).
+
+Option (i) removes the empty passes only as far as the rule does: under
+Q-c a pass at an evaluable setting with a wide resolved prediction (the
+378 regular scores with total ρ > 10 of B(a), 193 of them passing more
+than 6 SE off) is still counted *passed*, a pass of low power of the same
+kind (iii) is criticised for. Option (i) with Q-c+ (B(e)) reports those
+passes with the flag *low power*, beside the categories, without changing
+them; with Q-a they become not evaluable.
 - **(iv) Sessions with a not-evaluable setting leave the denominator.**
   A selection by a property that depends on the session's data; it biases
   the rate toward sessions with well-determined fits. Advised against.
@@ -415,34 +554,51 @@ at part 2a's data; the addendum is to be written without it.
 
 | | Option | Consequence | Risk |
 |---|---|---|---|
-| Q-a | ρ alone, bound b from a stated δ* and power (for example δ* = 10 SE, power 0.5: b ≈ 2.4) | One rule for every wide prediction; justified by power | Covers extrapolation (C2e, C7b, R3, R2 secondary): beyond the Issue's case; changes what a "not evaluable" LED or ring-down score means; linearised |
+| Q-a | ρ alone, bound b per setting from a stated δ* and power (for example δ* = 10 SE, power 0.5: b ≈ 2.4 at d_w = 2, m = 8; 1.9 to 2.5 at the other setting types of part 1, B(a)) | One rule for every wide prediction; justified by power | Covers extrapolation (C2e, C7b, R3, R2 secondary): beyond the Issue's case; changes what a "not evaluable" LED or ring-down score means; linearised |
 | Q-b | ρ alone with b = 10 | The analysis's diagnostic | No stated basis (the owner's condition); power at ρ = 10 is near α for any δ ≤ 20 SE; same scope as Q-a |
-| Q-c | Unresolved directions (s_rel < τ, τ from the Jacobian's accuracy) whose share of Σ_pred exceeds b SEs, b from δ* and power (my advice) | Specific to the Issue; per setting; extrapolations scored as registered | Two bounds (τ, b), both to be justified in the addendum; needs the fit's Jacobian in the `Fit`; linearised |
+| Q-c | Unresolved directions (s_rel < τ, τ from the accuracy of the Jacobian classified) whose share of Σ_pred exceeds b SEs, b per setting from δ* and power (my advice) | Specific to the Issue; per setting; extrapolations scored as registered. In the replay: 233 scores not evaluable at b = 2.4, τ = 1e-7 (computed directly, B(e)); the part 1 counts of B(e) are a proxy (stand-in quantities), not Q-c's counts | Leaves settings with total ρ above the power-derived bound evaluable: the 378 regular scores of part 1 with ρ > 10 stay evaluable, 361 pass, 193 of them more than 6 SE off, at a power near α; b's power meaning holds for the not-evaluable side only. Two bounds (τ, b), both to be justified in the addendum; τ is sensitive to the Jacobian's accuracy (448 regular F4 scores below their own gap); needs the fit's Jacobian in the `Fit`; linearised |
+| Q-c+ | Q-c, and a reported (not scored) flag *low power* at evaluable settings whose total ρ exceeds the setting's b | As Q-c; the reader sees which passes exclude little | One more reported field; the flag needs the same δ* and power |
 | Q-d | Conditioning alone (s_rel < τ) | Simple; numerically founded | Per candidate: marks informative settings (1,334 weak scores with ρ ≤ 1 in part 1) |
 | Q-e | Any of the above with the sigma model's SE (registration 6.1) in place of the measured SE | Decided entirely before the withheld reading | The scored d² still uses the measured SE; two SEs in one rule |
 | Q-f | Box-limited influence (b) | Uses the admissible range, not the linear covariance | Linear along a line, one direction at a time; the box is not data; its threshold is as open |
 | C-1 | Woodbury with an ordinary solve, no cutoff (my advice) | Equals 8.2 to 2.7e-10 in the replay where ρ ≤ 1e3; no flip | A not-evaluable rule is still needed: the exact score passes empty predictions |
 | C-2 | Keep `lstsq` | No code change | Differs from 8.2 by up to 96 % at weak but evaluable settings |
 | C-3 | Exact rational arithmetic in the product | Exact on the inputs | Slow for 60 observables; adds nothing over C-1 at the evaluable cases |
-| N-i | Three categories, failure first, denominator unchanged, m registered (my advice) | Every session counted; no empty pass, no unmeasured failure | Reports one more category |
+| N-i | Three categories, failure first, denominator unchanged, m registered (my advice) | Every session counted; no pass at a not-evaluable setting, no unmeasured failure; passes of low power at evaluable settings remain as far as the Q rule leaves them (under Q-c, the wide resolved predictions; flagged under Q-c+) | Reports one more category |
 | N-ii | Not evaluable as failed | One pass rate as now | Reports failures no measurement showed |
 | N-iii | Not evaluable as passed | One pass rate as now | Reports empty passes |
 | N-iv | Drop from the denominator | — | Selection by a data-dependent property; advised against |
 
-**My advice: Q-c with C-1 and N-i**, with b set in the addendum from a
-named δ* and power (not from part 1's outcomes) and τ from the measured
-accuracy of the fit's Jacobian. Reasons: the Issue concerns unresolved
-directions, and Q-c is the only rule that targets them per setting without
+**My advice: Q-c+ (Q-c with the low-power flag) with C-1 and N-i**,
+with δ* and the power named in the addendum (not from part 1's outcomes)
+and b computed from them per setting from d_w and the registered m, and τ
+tied to the accuracy of the Jacobian it classifies (a per-fit estimate, or
+a stated high percentile examined over those fits; not the median of all
+fits, section B(c)). Reasons: the Issue concerns unresolved directions,
+and Q-c is the only rule that targets them per setting without
 reclassifying well-resolved extrapolations; C-1 removes the only cause of
 the deviation from 8.2 that part 1 shows; N-i neither invents a pass nor a
-failure and keeps every session in the denominator. If the owner prefers a
-single quantity, Q-a with a stated δ* and power is the defensible form of
-the bound of ten SEs; Q-b as it stands is not.
+failure and keeps every session in the denominator. What it does not do:
+Q-c keeps the passes of wide resolved predictions (on part 1, 378 regular
+scores with ρ > 10, 193 passing more than 6 SE off) as evaluable passes of
+low power; the flag makes them visible without changing what is counted.
+If the owner wants those passes out of the pass rate too, Q-a with a
+stated δ* and power is the defensible form of the bound of ten SEs, at the
+cost of a scope beyond the Issue; Q-b as it stands is not.
 
 ### G. What is not established
 
 - The values of δ*, the power, and τ: they are choices for the owner,
   which this assessment informs but does not make.
+- The cause of the heavy tail of the Jacobian's measured accuracy (fact
+  A3): it sits at interior F4 fits (656 weak scores, median gap 3.6e-2),
+  not at the one-sided step at a bound; the step size against the
+  model's curvature is a candidate, not examined. The gap was measured in
+  an entrywise maximum norm; the spectral norm that Weyl's inequality
+  needs is known only within a factor of about 14 of it. Both bear on τ
+  and on which scores are "weak".
+- Q-c computed directly (ρ_u from the fit's Jacobian) beyond the 1,424
+  replayed scores: the part 1 counts are the proxy of B(e).
 - Whether a box-aware or profile-likelihood prediction interval would make
   part of the not-evaluable scores informative (342 of the 687 weak scores
   with ρ > 10 move less than one SE along the weak directions within the
