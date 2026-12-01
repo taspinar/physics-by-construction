@@ -132,6 +132,11 @@ report and the owner's decisions of 2026-11-30); the results files and
 their checksums are unchanged, and `results/registered/manifest.yaml`
 records the same three points.
 
+The platform and score report, its scripts, and the outputs per platform
+are archived as a supplementary post-hoc analysis (version v1.1, published
+2026-12-01): <https://doi.org/10.5281/zenodo.24711287>. It is no registered
+result and replaces none.
+
 1. **Reproducibility of the F4 sessions.** The sessions of the runs whose
    registered candidates include F4 (C3, C7a, comparison (b)) are
    reproducible bit for bit only on the recording environment (macOS

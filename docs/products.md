@@ -1384,7 +1384,9 @@ check. Those runs are reproducible bit for bit only on the recording
 environment, and the withheld pass rates as computed deviate from
 registration 8.2 at weakly identified directions of F4's fit; the
 product's `README.md` states both under "Limitations of the registered
-results of part 1", and `manifest.yaml` records them. The counts are regression
+results of part 1", and `manifest.yaml` records them. The analysis behind
+both is archived as a supplementary post-hoc analysis, no registered result
+(<https://doi.org/10.5281/zenodo.24711287>, version v1.1). The counts are regression
 and scenario-acceptance criteria for the registered scenarios, not
 estimates of a general error rate; a failed control or hypothesis is kept
 and shown.
