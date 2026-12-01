@@ -1,0 +1,43 @@
+control U1 S3: 16 scores, 0 s
+control C1 S3: 654 scores, 1 s
+control C2a S3: 1208 scores, 2 s
+control C2b S3: 1528 scores, 2 s
+control C2c S3: 1848 scores, 2 s
+control C2d S3: 2168 scores, 3 s
+control C2e S3: 2484 scores, 3 s
+control C3 k=0.001 S3: 2656 scores, 3 s
+control C3 k=0.00136233 S3: 3296 scores, 4 s
+control C3 k=0.00185596 S3: 3936 scores, 5 s
+control C3 k=0.00252843 S3: 4576 scores, 6 s
+control C3 k=0.00344457 S3: 5208 scores, 7 s
+control C3 k=0.00469266 S3: 5832 scores, 8 s
+control C3 k=0.00639297 S3: 6272 scores, 9 s
+control C3 k=0.00870936 S3: 6608 scores, 9 s
+control C3 k=0.0118651 S3: 6928 scores, 9 s
+control C3 k=0.0161642 S3: 7248 scores, 10 s
+control C3 k=0.022021 S3: 7568 scores, 10 s
+control C3 k=0.03 S3: 7888 scores, 11 s
+control C4 S3: 8216 scores, 11 s
+control C6a S3: 8848 scores, 12 s
+control C6b S3: 9168 scores, 12 s
+control C7a S3: 9496 scores, 12 s
+control C7b S3: 10128 scores, 13 s
+comparison (a) S1: 10448 scores, 14 s
+comparison (a) S2: 10768 scores, 14 s
+comparison (a) S3: 11088 scores, 15 s
+comparison (b) 0.5 T S1: 11416 scores, 15 s
+comparison (b) 0.5 T S2: 12040 scores, 16 s
+comparison (b) 0.5 T S3: 12592 scores, 17 s
+comparison (b) 1.5 T S1: 13144 scores, 17 s
+comparison (b) 1.5 T S2: 13576 scores, 18 s
+comparison (b) 1.5 T S3: 14080 scores, 19 s
+comparison (b) 4 T S1: 14464 scores, 19 s
+comparison (b) 4 T S2: 14784 scores, 20 s
+comparison (b) 4 T S3: 15224 scores, 20 s
+comparison (c) S1: 15552 scores, 21 s
+comparison (c) S2: 16192 scores, 22 s
+comparison (c) S3: 16832 scores, 22 s
+comparison (d) S1: 17464 scores, 23 s
+comparison (d) S2: 17784 scores, 24 s
+comparison (d) S3: 18104 scores, 24 s
+done: 18416 scores, 24 s

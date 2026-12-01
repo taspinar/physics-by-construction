@@ -1,0 +1,32 @@
+sessions replay 120 matched 120 missing []
+scores 1424 per_unit recomputed vs archive, max rel 6.9e-15
+
+Q-c rho_u, tau 1e-07
+ b=1: NE fit 339 (74 sess), NE central 428 (74 sess), both 339, change class 89 (fit-only 0, central-only 89; of them exact pass 89); sessions whose set of NE settings differs 67
+ b=2.4: NE fit 233 (73 sess), NE central 357 (73 sess), both 233, change class 124 (fit-only 0, central-only 124; of them exact pass 124); sessions whose set of NE settings differs 66
+ b=10: NE fit 150 (70 sess), NE central 221 (70 sess), both 150, change class 71 (fit-only 0, central-only 71; of them exact pass 71); sessions whose set of NE settings differs 65
+ b=100: NE fit 75 (69 sess), NE central 82 (69 sess), both 75, change class 7 (fit-only 0, central-only 7; of them exact pass 7); sessions whose set of NE settings differs 7
+
+Q-f box-limited influence of the unresolved directions, tau 1e-07
+ b=1: NE fit 78 (69 sess), NE central 78 (69 sess), both 78, change class 0 (fit-only 0, central-only 0; of them exact pass 0); sessions whose set of NE settings differs 0
+ b=2.4: NE fit 75 (69 sess), NE central 75 (69 sess), both 75, change class 0 (fit-only 0, central-only 0; of them exact pass 0); sessions whose set of NE settings differs 0
+ b=10: NE fit 72 (69 sess), NE central 72 (69 sess), both 72, change class 0 (fit-only 0, central-only 0; of them exact pass 0); sessions whose set of NE settings differs 0
+
+Q-c rho_u, tau 1e-05
+ b=1: NE fit 354 (77 sess), NE central 443 (77 sess), both 354, change class 89 (fit-only 0, central-only 89; of them exact pass 89); sessions whose set of NE settings differs 67
+ b=2.4: NE fit 244 (76 sess), NE central 368 (76 sess), both 244, change class 124 (fit-only 0, central-only 124; of them exact pass 124); sessions whose set of NE settings differs 66
+ b=10: NE fit 156 (72 sess), NE central 227 (72 sess), both 156, change class 71 (fit-only 0, central-only 71; of them exact pass 71); sessions whose set of NE settings differs 65
+ b=100: NE fit 77 (71 sess), NE central 84 (71 sess), both 77, change class 7 (fit-only 0, central-only 7; of them exact pass 7); sessions whose set of NE settings differs 7
+
+Q-f box-limited influence of the unresolved directions, tau 1e-05
+ b=1: NE fit 87 (71 sess), NE central 87 (71 sess), both 87, change class 0 (fit-only 0, central-only 0; of them exact pass 0); sessions whose set of NE settings differs 0
+ b=2.4: NE fit 81 (71 sess), NE central 81 (71 sess), both 81, change class 0 (fit-only 0, central-only 0; of them exact pass 0); sessions whose set of NE settings differs 0
+ b=10: NE fit 75 (71 sess), NE central 75 (71 sess), both 75, change class 0 (fit-only 0, central-only 0; of them exact pass 0); sessions whose set of NE settings differs 0
+
+rho_u fit/central (both unresolved at 1e-7): n 592 quantiles 0,.1,.5,.9,1: ['0.116', '0.191', '0.324', '0.764', '1.04']
+ |log10 ratio| median 0.48 p90 0.72 max 0.93
+unresolved at 1e-7 by fit only 0 by central only 0 both 592
+ b=1: scores with fit rho_u within a factor 81 of b: 373
+ b=2.4: scores with fit rho_u within a factor 81 of b: 372
+ b=10: scores with fit rho_u within a factor 81 of b: 372
+flips 62 min rho_u fit 7.5e+12 min rho_u central 6.4e+13 min box fit 4.12e+09 min box central 4.12e+09

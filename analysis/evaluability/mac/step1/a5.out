@@ -1,0 +1,78 @@
+== A: weak & rho>10 {'passed': 1143, 'passed on evaluable, some n.e.': 315, 'failed': 222}
+  C3 k=0.001 S3: registered passed 17; passed 11, passed-on-evaluable 26, failed 3, none evaluable 0
+  C3 k=0.00136233 S3: registered passed 8; passed 6, passed-on-evaluable 32, failed 2, none evaluable 0
+  C3 k=0.00185596 S3: registered passed 8; passed 7, passed-on-evaluable 33, failed 0, none evaluable 0
+  C3 k=0.00252843 S3: registered passed 14; passed 12, passed-on-evaluable 27, failed 1, none evaluable 0
+  C3 k=0.00344457 S3: registered passed 14; passed 11, passed-on-evaluable 29, failed 0, none evaluable 0
+  C3 k=0.00469266 S3: registered passed 33; passed 31, passed-on-evaluable 9, failed 0, none evaluable 0
+  C3 k=0.00639297 S3: registered passed 39; passed 38, passed-on-evaluable 2, failed 0, none evaluable 0
+  C3 k=0.00870936 S3: registered passed 40; passed 37, passed-on-evaluable 3, failed 0, none evaluable 0
+  C7a S3: registered passed 17; passed 11, passed-on-evaluable 26, failed 3, none evaluable 0
+  (b) 0.5 T S1: registered passed 5; passed 2, passed-on-evaluable 38, failed 0, none evaluable 0
+  (b) 0.5 T S2: registered passed 14; passed 13, passed-on-evaluable 22, failed 5, none evaluable 0
+  (b) 0.5 T S3: registered passed 20; passed 19, passed-on-evaluable 21, failed 0, none evaluable 0
+  (b) 1.5 T S1: registered passed 27; passed 27, passed-on-evaluable 13, failed 0, none evaluable 0
+  (b) 1.5 T S2: registered passed 20; passed 20, passed-on-evaluable 17, failed 3, none evaluable 0
+  (b) 1.5 T S3: registered passed 38; passed 36, passed-on-evaluable 4, failed 0, none evaluable 0
+  (b) 4 T S2: registered passed 25; passed 24, passed-on-evaluable 13, failed 3, none evaluable 0
+== B: weak & rho>1 {'passed': 1097, 'passed on evaluable, some n.e.': 361, 'failed': 222}
+  C3 k=0.001 S3: registered passed 17; passed 5, passed-on-evaluable 32, failed 3, none evaluable 0
+  C3 k=0.00136233 S3: registered passed 8; passed 2, passed-on-evaluable 36, failed 2, none evaluable 0
+  C3 k=0.00185596 S3: registered passed 8; passed 4, passed-on-evaluable 36, failed 0, none evaluable 0
+  C3 k=0.00252843 S3: registered passed 14; passed 7, passed-on-evaluable 32, failed 1, none evaluable 0
+  C3 k=0.00344457 S3: registered passed 14; passed 7, passed-on-evaluable 33, failed 0, none evaluable 0
+  C3 k=0.00469266 S3: registered passed 33; passed 28, passed-on-evaluable 12, failed 0, none evaluable 0
+  C3 k=0.00639297 S3: registered passed 39; passed 36, passed-on-evaluable 4, failed 0, none evaluable 0
+  C3 k=0.00870936 S3: registered passed 40; passed 37, passed-on-evaluable 3, failed 0, none evaluable 0
+  C3 k=0.0118651 S3: registered passed 40; passed 39, passed-on-evaluable 1, failed 0, none evaluable 0
+  C3 k=0.022021 S3: registered passed 39; passed 38, passed-on-evaluable 1, failed 1, none evaluable 0
+  C7a S3: registered passed 17; passed 1, passed-on-evaluable 36, failed 3, none evaluable 0
+  (b) 0.5 T S1: registered passed 5; passed 2, passed-on-evaluable 38, failed 0, none evaluable 0
+  (b) 0.5 T S2: registered passed 14; passed 12, passed-on-evaluable 23, failed 5, none evaluable 0
+  (b) 0.5 T S3: registered passed 20; passed 17, passed-on-evaluable 23, failed 0, none evaluable 0
+  (b) 1.5 T S1: registered passed 27; passed 27, passed-on-evaluable 13, failed 0, none evaluable 0
+  (b) 1.5 T S2: registered passed 20; passed 20, passed-on-evaluable 17, failed 3, none evaluable 0
+  (b) 1.5 T S3: registered passed 38; passed 34, passed-on-evaluable 6, failed 0, none evaluable 0
+  (b) 4 T S2: registered passed 25; passed 24, passed-on-evaluable 13, failed 3, none evaluable 0
+  (b) 4 T S3: registered passed 40; passed 38, passed-on-evaluable 2, failed 0, none evaluable 0
+== C: rho>10 (any) {'passed': 1047, 'passed on evaluable, some n.e.': 406, 'no evaluable setting': 18, 'failed': 209}
+  C2e S3: registered passed 40; passed 0, passed-on-evaluable 22, failed 0, none evaluable 18
+  C3 k=0.001 S3: registered passed 17; passed 11, passed-on-evaluable 29, failed 0, none evaluable 0
+  C3 k=0.00136233 S3: registered passed 8; passed 6, passed-on-evaluable 34, failed 0, none evaluable 0
+  C3 k=0.00185596 S3: registered passed 8; passed 6, passed-on-evaluable 34, failed 0, none evaluable 0
+  C3 k=0.00252843 S3: registered passed 14; passed 12, passed-on-evaluable 28, failed 0, none evaluable 0
+  C3 k=0.00344457 S3: registered passed 14; passed 10, passed-on-evaluable 30, failed 0, none evaluable 0
+  C3 k=0.00469266 S3: registered passed 33; passed 30, passed-on-evaluable 10, failed 0, none evaluable 0
+  C3 k=0.00639297 S3: registered passed 39; passed 36, passed-on-evaluable 4, failed 0, none evaluable 0
+  C3 k=0.00870936 S3: registered passed 40; passed 36, passed-on-evaluable 4, failed 0, none evaluable 0
+  C3 k=0.0118651 S3: registered passed 40; passed 38, passed-on-evaluable 2, failed 0, none evaluable 0
+  C7a S3: registered passed 17; passed 11, passed-on-evaluable 29, failed 0, none evaluable 0
+  C7b S3: registered passed 40; passed 0, passed-on-evaluable 40, failed 0, none evaluable 0
+  (b) 0.5 T S1: registered passed 5; passed 2, passed-on-evaluable 38, failed 0, none evaluable 0
+  (b) 0.5 T S2: registered passed 14; passed 12, passed-on-evaluable 26, failed 2, none evaluable 0
+  (b) 0.5 T S3: registered passed 20; passed 19, passed-on-evaluable 21, failed 0, none evaluable 0
+  (b) 1.5 T S1: registered passed 27; passed 27, passed-on-evaluable 13, failed 0, none evaluable 0
+  (b) 1.5 T S2: registered passed 20; passed 17, passed-on-evaluable 21, failed 2, none evaluable 0
+  (b) 1.5 T S3: registered passed 38; passed 34, passed-on-evaluable 6, failed 0, none evaluable 0
+  (b) 4 T S2: registered passed 25; passed 23, passed-on-evaluable 14, failed 3, none evaluable 0
+  (b) 4 T S3: registered passed 40; passed 39, passed-on-evaluable 1, failed 0, none evaluable 0
+== D: weak {'passed': 1086, 'passed on evaluable, some n.e.': 359, 'failed': 222, 'no evaluable setting': 13}
+  C3 k=0.001 S3: registered passed 17; passed 3, passed-on-evaluable 34, failed 3, none evaluable 0
+  C3 k=0.00136233 S3: registered passed 8; passed 2, passed-on-evaluable 36, failed 2, none evaluable 0
+  C3 k=0.00185596 S3: registered passed 8; passed 4, passed-on-evaluable 36, failed 0, none evaluable 0
+  C3 k=0.00252843 S3: registered passed 14; passed 5, passed-on-evaluable 34, failed 1, none evaluable 0
+  C3 k=0.00344457 S3: registered passed 14; passed 6, passed-on-evaluable 34, failed 0, none evaluable 0
+  C3 k=0.00469266 S3: registered passed 33; passed 25, passed-on-evaluable 13, failed 0, none evaluable 2
+  C3 k=0.00639297 S3: registered passed 39; passed 35, passed-on-evaluable 2, failed 0, none evaluable 3
+  C3 k=0.00870936 S3: registered passed 40; passed 37, passed-on-evaluable 0, failed 0, none evaluable 3
+  C3 k=0.0118651 S3: registered passed 40; passed 39, passed-on-evaluable 0, failed 0, none evaluable 1
+  C3 k=0.022021 S3: registered passed 39; passed 38, passed-on-evaluable 0, failed 1, none evaluable 1
+  C7a S3: registered passed 17; passed 1, passed-on-evaluable 36, failed 3, none evaluable 0
+  (b) 0.5 T S1: registered passed 5; passed 2, passed-on-evaluable 38, failed 0, none evaluable 0
+  (b) 0.5 T S2: registered passed 14; passed 11, passed-on-evaluable 24, failed 5, none evaluable 0
+  (b) 0.5 T S3: registered passed 20; passed 16, passed-on-evaluable 24, failed 0, none evaluable 0
+  (b) 1.5 T S1: registered passed 27; passed 27, passed-on-evaluable 13, failed 0, none evaluable 0
+  (b) 1.5 T S2: registered passed 20; passed 20, passed-on-evaluable 17, failed 3, none evaluable 0
+  (b) 1.5 T S3: registered passed 38; passed 34, passed-on-evaluable 5, failed 0, none evaluable 1
+  (b) 4 T S2: registered passed 25; passed 24, passed-on-evaluable 13, failed 3, none evaluable 0
+  (b) 4 T S3: registered passed 40; passed 38, passed-on-evaluable 0, failed 0, none evaluable 2

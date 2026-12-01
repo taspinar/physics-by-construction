@@ -1,0 +1,181 @@
+# Tables of the proposal for the bounds (Issue 648, step 3a); part 1 numbers illustrate only
+
+## C-1 against the exact reference, every replayed score
+
+scores 18416; registered d2 recomputed bit for bit: 18416
+exact reference not computable (exactly singular information or sum): 0
+| class | n | method | largest relative gap | median relative gap | largest absolute gap | pass/fail flips | problems |
+|---|---|---|---|---|---|---|---|
+| regular, rho <= 10 | 15009 | code | 1.1e-08 | 1.3e-16 | 7.1e-09 | 0 | none |
+| regular, rho <= 10 | 15009 | c1_lu | 3.1e-09 | 1.1e-16 | 3.6e-09 | 0 | none |
+| regular, rho <= 10 | 15009 | c1_chol | 4.3e-09 | 1.2e-16 | 9.1e-09 | 0 | none |
+| regular, rho > 10 | 479 | code | 2.9e-07 | 5.8e-12 | 5.1e-06 | 0 | none |
+| regular, rho > 10 | 479 | c1_lu | 1.6e-09 | 1.5e-12 | 1.9e-07 | 0 | none |
+| regular, rho > 10 | 479 | c1_chol | 9.3e-09 | 2.4e-12 | 1.2e-07 | 0 | none |
+| weak, rho <= 1 | 1051 | code | 0.94 | 4.4e-07 | 4 | 0 | none |
+| weak, rho <= 1 | 1051 | c1_lu | 5.6e-09 | 2.1e-16 | 5.3e-09 | 0 | none |
+| weak, rho <= 1 | 1051 | c1_chol | 9.2e-09 | 2.1e-16 | 8.6e-09 | 0 | none |
+| weak, 1 < rho <= 10 | 602 | code | 0.99 | 0.15 | 8.6 | 0 | none |
+| weak, 1 < rho <= 10 | 602 | c1_lu | 6.6e-09 | 2.4e-15 | 7.2e-08 | 0 | none |
+| weak, 1 < rho <= 10 | 602 | c1_chol | 1e-08 | 2.9e-15 | 9.5e-08 | 0 | none |
+| weak, 10 < rho <= 1e3 | 168 | code | 0.99 | 2.9e-09 | 8.5 | 0 | none |
+| weak, 10 < rho <= 1e3 | 168 | c1_lu | 3.2e-09 | 9.6e-16 | 1.9e-09 | 0 | none |
+| weak, 10 < rho <= 1e3 | 168 | c1_chol | 5.8e-10 | 1.2e-15 | 3.4e-10 | 0 | none |
+| weak, rho > 1e3 | 1107 | code | 1 | 0.31 | 3.3e+06 | 265 | none |
+| weak, rho > 1e3 | 1107 | c1_lu | 1 | 8.5e-16 | 0.012 | 0 | {'negative': 1} |
+| weak, rho > 1e3 | 1107 | c1_chol | 1 | 8.5e-16 | 0.025 | 0 | {'negative': 1} |
+| all | 18416 | code | 1 | 1.6e-16 | 3.3e+06 | 265 | none |
+| all | 18416 | c1_lu | 1 | 1.3e-16 | 0.012 | 0 | {'negative': 1} |
+| all | 18416 | c1_chol | 1 | 1.3e-16 | 0.025 | 0 | {'negative': 1} |
+
+by setting type (C-1 LU):
+  sine: n 13512, largest relative gap 1
+  square: n 4424, largest relative gap 1.8e-12
+  led: n 480, largest relative gap 2.7e-10
+
+The reliability indicator eps * cond(inner) * (r'Wr / d2), known before the comparison, against the gap of C-1 (LU):
+  indicator in [0, 1e-10): n 11560, largest gap 3e-15, median 0, largest gap/indicator 1.6
+  indicator in [1e-10, 1e-08): n 1114, largest gap 3.8e-12, median 1.4e-16, largest gap/indicator 0.0006
+  indicator in [1e-08, 1e-06): n 2035, largest gap 1.4e-10, median 1.4e-16, largest gap/indicator 0.00052
+  indicator in [1e-06, 0.0001): n 362, largest gap 2.7e-10, median 3.5e-15, largest gap/indicator 0.00014
+  indicator in [0.0001, 0.01): n 432, largest gap 1.4e-09, median 2.9e-14, largest gap/indicator 2.8e-07
+  indicator in [0.01, inf): n 2913, largest gap 1, median 6.4e-16, largest gap/indicator 3.1e-07
+  scores with indicator >= 1e-6: 3707; their largest total rho p0=0.0003 p10=0.0017 p50=0.8 p90=4.1e+02 p99=1.3e+13 p100=3.6e+13 n=2787
+  scores with a C-1 gap > 1e-6: 272; smallest total rho among them 3.2e+12; smallest indicator 2.02e+09
+
+## The measurement SE in physical units (the withheld readings of part 1)
+
+| setting type | observable | SE p10 | median | p90 | 10 SE at the median |
+|---|---|---|---|---|---|
+| led | observable 1 (G1) | 0.00012 | 0.00014 | 0.00022 | 0.0014 |
+| led | observable 2 (h3) | 9.8e-05 | 0.00012 | 0.00023 | 0.0012 |
+| sine | ln|H| (relative amplitude) | 0.00019 | 0.00066 | 0.0019 | 0.0066 in ln = 0.67 % amplitude |
+| sine | phase (rad) | 0.00019 | 0.00067 | 0.0019 | 0.0067 rad = 0.38 deg |
+| square | ln|H1| | 0.011 | 0.015 | 0.019 | 0.15 in ln = 16 % amplitude |
+| square | phase 1 (rad) | 0.011 | 0.015 | 0.019 | 0.15 rad = 8.5 deg |
+| square | ln|H3| | 0.033 | 0.045 | 0.055 | 0.45 in ln = 57 % amplitude |
+| square | phase 3 (rad) | 0.033 | 0.045 | 0.055 | 0.45 rad = 26 deg |
+| square | ln|H5| | 0.054 | 0.075 | 0.083 | 0.75 in ln = 1.1e+02 % amplitude |
+| square | phase 5 (rad) | 0.054 | 0.075 | 0.083 | 0.75 rad = 43 deg |
+
+## The per-fit estimate of tau (spectral norm), every frozen fit
+
+frozen fits 2332; members {'F5a': 200, 'F5b': 160, 'F2': 888, 'F1': 46, 'F2dp': 40, 'F3': 40, 'F6': 80, 'F4': 798, "F2'": 40, "F6'": 40}
+| fits | n | tau = gap(fit, rich4): p10 / median / p90 / max | spectral over entrywise: median, max | gap(fit, rich5) / gap(fit, rich4): p10 / median / p90 | gap(fit, rich3) / gap(fit, rich4) | gap(rich4, rich5) / gap(fit, rich4): median, max |
+|---|---|---|---|---|---|---|
+| F4, regular, at a bound | 18 | 2.3e-07 / 3.5e-07 / 0.13 / 0.39 | 1.1, 1.4 | 0.062 / 1 / 1 | 0.87 / 9.4 / 16 | 0.2, 2.4 |
+| F4, regular, interior | 414 | 3.6e-07 / 3.8e-07 / 0.00011 / 2.6 | 0.9, 1.4 | 0.19 / 1 / 1.3 | 14 / 3e+02 / 2.3e+04 | 0.068, 2.8 |
+| F4, weak, at a bound | 287 | 3.2e-07 / 3.4e-07 / 3.7e-07 / 0.18 | 0.85, 1.3 | 1 / 1 / 1 | 13 / 16 / 17 | 0.0016, 5 |
+| F4, weak, interior | 79 | 3.4e-07 / 0.034 / 0.36 / 10 | 1.2, 1.5 | 2.2e-05 / 0.00092 / 1 | 0.18 / 0.59 / 17 | 1, 11 |
+| other, regular, at a bound | 229 | 2.1e-07 / 1.3e-05 / 0.00016 / 0.00046 | 0.63, 1.5 | 0.099 / 0.1 / 1 | 1.1 / 10 / 10 | 0.9, 0.9 |
+| other, regular, interior | 1305 | 7.5e-08 / 1.3e-07 / 3.6e-07 / 0.00042 | 1, 1.6 | 1 / 1 / 1 | 1 / 1.8 / 17 | 0.0008, 1 |
+
+the other estimates against rich4 (spectral, relative), all fits:
+  gap|central6|rich4: p0=1.1e-11 p10=1.4e-10 p50=5.1e-10 p90=1.3e-05 p99=0.52 p100=11 n=2332
+  gap|backward8|rich4: p0=3.9e-08 p10=9e-08 p50=3.4e-07 p90=1.4e-05 p99=0.52 p100=10 n=2332
+  gap|fit|backward8: p0=1.6e-09 p10=9.1e-08 p50=6.4e-07 p90=7.8e-07 p99=0.00016 p100=0.0082 n=2332
+
+scores with a fit record: 18416
+
+## Check: the assessment's replay numbers from the full replay (three runs, tau 1e-7, b 2.4)
+
+scores of the three runs: 1424
+Q-c (fit) > 2.4: 233; Q-c (rich4) > 2.4: 357; Q-g (fit) > 2.4: 88; rho_g <= 2.4 < rho_u (fit): 145
+
+## Reproducibility across Jacobian estimates (native parametrisation; b = b(10 SE, 0.8) per setting)
+
+| rule | tau | NE fit | NE rich3 | NE rich4 | NE rich5 | NE central6 | NE backward8 | scores whose class differs between any two estimates |
+|---|---|---|---|---|---|---|---|---|
+| Q-c: rho_u > b | t7 | 1277 | 1666 | 1698 | 1727 | 1746 | 1277 | 540 |
+| Q-c: rho_u > b | prop | 1384 | 1789 | 1805 | 1822 | 1838 | 1385 | 542 |
+| Q-g: rho_g > b | t7 | 451 | 435 | 440 | 459 | 467 | 449 | 56 |
+| Q-g: rho_g > b | prop | 416 | 382 | 415 | 416 | 416 | 416 | 62 |
+| flag 1 (low power): rho_f > b, Q-g evaluable | t7 | 814 | 815 | 815 | 803 | 800 | 815 | 33 |
+| flag 1 (low power): rho_f > b, Q-g evaluable | prop | 708 | 693 | 708 | 708 | 708 | 708 | 25 |
+| Q-f: qf > 1 SE | t7 | 345 | 345 | 345 | 345 | 345 | 345 | 0 |
+| Q-f: qf > 1 SE | prop | 530 | 2199 | 942 | 530 | 530 | 530 | 1901 |
+  Q-c: rho_u > b, tau per fit: fit vs rich4 differ 451; rich4 vs rich5 differ 27
+  Q-g: rho_g > b, tau per fit: fit vs rich4 differ 1; rich4 vs rich5 differ 1
+  flag 1 (low power): rho_f > b, Q-g evaluable, tau per fit: fit vs rich4 differ 0; rich4 vs rich5 differ 0
+  Q-f: qf > 1 SE, tau per fit: fit vs rich4 differ 446; rich4 vs rich5 differ 446
+  Q-g, tau = 10 x tau, fit: NE 490 (tau as proposed: 416)
+  Q-g, tau = 10 x tau, rich4: NE 502 (tau as proposed: 415)
+  rho_g fit / rho_g rich4 (tau per fit, both > 0): p0=8e-06 p10=0.079 p50=1 p90=2.7 p99=5e+04 p100=8e+04 n=3392
+  rho_u fit / rho_u rich4 (tau per fit, both > 0): p0=0.048 p10=0.18 p50=0.4 p90=1 p99=2.4 p100=32 n=3392
+  unresolved directions (fit, rich4), tau per fit: {(0, 0): 14928, (2, 2): 2256, (1, 1): 568, (1, 3): 208, (3, 2): 16, (1, 2): 224, (4, 3): 24, (1, 4): 16, (0, 1): 96, (3, 3): 40, (3, 4): 16, (2, 3): 16, (4, 1): 8}
+
+## Influence of the parametrisation (fit and rich4; b = b(10 SE, 0.8))
+
+| estimate | tau | rule | native | box-scaled | linear (exp u) | class differs native vs box | native vs linear |
+|---|---|---|---|---|---|---|---|
+| fit | t7 | Q-g | 451 | 410 | 326 | 55 | 185 |
+| fit | t7 | flag 1 | 814 | 864 | 519 | 50 | 471 |
+| fit | t7 | unresolved at all | 2928 | 2768 | 8184 | 160 | 5256 |
+| fit | prop | Q-g | 416 | 421 | 311 | 9 | 111 |
+| fit | prop | flag 1 | 708 | 709 | 524 | 5 | 378 |
+| fit | prop | unresolved at all | 3392 | 3368 | 10304 | 24 | 6912 |
+| rich4 | t7 | Q-g | 440 | 399 | 331 | 59 | 177 |
+| rich4 | t7 | flag 1 | 815 | 869 | 530 | 56 | 483 |
+| rich4 | t7 | unresolved at all | 2976 | 2832 | 8168 | 144 | 5192 |
+| rich4 | prop | Q-g | 415 | 420 | 313 | 9 | 108 |
+| rich4 | prop | flag 1 | 708 | 708 | 533 | 4 | 387 |
+| rich4 | prop | unresolved at all | 3488 | 3480 | 10304 | 8 | 6816 |
+
+## The second flag, 'unresolved width above the floor', candidates (Q-g evaluable; fit, native, tau per fit, b = b(10 SE, 0.8))
+
+T_fit: rho_u(fit) > b: 968 of 18000 evaluable scores
+T_rich4: rho_u(rich4) > b: 1389 of 18000 evaluable scores
+T_any: rho_u > b by any estimate: 1446 of 18000 evaluable scores
+T_all: rho_u > b by every estimate: 905 of 18000 evaluable scores
+
+| candidate | flagged | finds T_fit | misses T_fit | finds T_rich4 | misses T_rich4 | finds T_any | misses T_any | flagged outside T_any | differs fit vs rich4 | differs across the six estimates |
+|---|---|---|---|---|---|---|---|---|---|---|
+| A(0.1): rho_g > 0.1 b | 113 | 95 | 873 | 94 | 1295 | 96 | 1350 | 17 | 33 | 157 |
+| A(0.01): rho_g > 0.01 b | 598 | 445 | 523 | 455 | 934 | 473 | 973 | 125 | 282 | 1279 |
+| A(0.001): rho_g > 0.001 b | 1907 | 940 | 28 | 1352 | 37 | 1381 | 65 | 526 | 462 | 2788 |
+| B: qf > 1 SE | 128 | 7 | 961 | 9 | 1380 | 22 | 1424 | 106 | 446 | 1899 |
+| D: any unresolved direction | 2976 | 968 | 0 | 1389 | 0 | 1430 | 16 | 1546 | 96 | 1748 |
+| A(0.1) or B | 240 | 101 | 867 | 102 | 1287 | 117 | 1329 | 123 | 466 | 1946 |
+
+the 145 of the assessment (three runs, tau 1e-7, b 2.4): 145
+  A(0.1) at tau 1e-7: finds 48, misses 97
+  A(0.01) at tau 1e-7: finds 145, misses 0
+  B at tau 1e-7: finds 0, misses 145
+  D at tau 1e-7: finds 145, misses 0
+
+why A misses: T_fit scores among the evaluable by rho_g / b (fit, tau per fit):
+  p0=6e-07 p10=0.0027 p50=0.0061 p90=0.086 p99=0.77 p100=0.96 n=968
+
+## The proposed rule on part 1 (illustration only; fit, native, tau per fit, b = b(10 SE, 0.8); flag 2 = D)
+
+scores 18416: {'evaluable': 18000, 'flag 1 (low power)': 708, 'flag 2 (unresolved width)': 2976, 'both flags': 4, 'not evaluable': 416}
+not evaluable by run: {'control C3 k=0.001 S3': 45, 'control C3 k=0.00136233 S3': 46, 'control C3 k=0.00185596 S3': 42, 'control C3 k=0.00252843 S3': 36, 'control C3 k=0.00344457 S3': 32, 'control C3 k=0.00469266 S3': 9, 'control C3 k=0.00639297 S3': 1, 'control C7a S3': 44, 'comparison (b) 0.5 T S1': 39, 'comparison (b) 0.5 T S2': 38, 'comparison (b) 0.5 T S3': 20, 'comparison (b) 1.5 T S1': 13, 'comparison (b) 1.5 T S2': 29, 'comparison (b) 1.5 T S3': 7, 'comparison (b) 4 T S2': 15}
+not evaluable by member: {'F4': 416}
+
+## N-i on part 1 (illustration only; evaluable settings scored by C-1; failure first; flag 2 = D)
+
+sessions 1680: {'passed': 1151, 'partly not evaluable': 320, 'failed': 209}
+  failed sessions with the low-power flag: 3
+  failed sessions with the unresolved-width flag: 2
+  partly not evaluable sessions with the low-power flag: 4
+  partly not evaluable sessions with the unresolved-width flag: 320
+  passed sessions with the low-power flag: 128
+  passed sessions with the unresolved-width flag: 102
+  sessions with the low-power flag: 135
+  sessions with the unresolved-width flag: 424
+runs with a not-evaluable category:
+  control C3 k=0.001 S3: {'partly not evaluable': 28, 'registered passed': 17, 'passed': 12}
+  control C3 k=0.00136233 S3: {'partly not evaluable': 33, 'registered passed': 8, 'passed': 7}
+  control C3 k=0.00185596 S3: {'partly not evaluable': 33, 'registered passed': 8, 'passed': 7}
+  control C3 k=0.00252843 S3: {'partly not evaluable': 27, 'registered passed': 14, 'passed': 13}
+  control C3 k=0.00344457 S3: {'partly not evaluable': 28, 'registered passed': 14, 'passed': 12}
+  control C3 k=0.00469266 S3: {'passed': 31, 'registered passed': 33, 'partly not evaluable': 9}
+  control C3 k=0.00639297 S3: {'passed': 39, 'registered passed': 39, 'partly not evaluable': 1}
+  control C7a S3: {'partly not evaluable': 28, 'registered passed': 17, 'passed': 12}
+  comparison (b) 0.5 T S1: {'partly not evaluable': 38, 'registered passed': 5, 'passed': 2}
+  comparison (b) 0.5 T S2: {'partly not evaluable': 25, 'registered passed': 14, 'passed': 13, 'failed': 2}
+  comparison (b) 0.5 T S3: {'passed': 20, 'registered passed': 20, 'partly not evaluable': 20}
+  comparison (b) 1.5 T S1: {'passed': 27, 'registered passed': 27, 'partly not evaluable': 13}
+  comparison (b) 1.5 T S2: {'partly not evaluable': 20, 'registered passed': 20, 'passed': 18, 'failed': 2}
+  comparison (b) 1.5 T S3: {'passed': 36, 'registered passed': 38, 'partly not evaluable': 4}
+  comparison (b) 4 T S2: {'passed': 24, 'registered passed': 25, 'partly not evaluable': 13, 'failed': 3}

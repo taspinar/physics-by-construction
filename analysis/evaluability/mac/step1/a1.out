@@ -1,0 +1,19 @@
+n 18416 weak 2928 members Counter({'F4': 2928})
+srel range weak 1.1091433096075653e-10 9.765802335915314e-08
+nonweak min srel 1.0104945928225599e-07
+srel None 0
+max rel diff code vs exact regular 2.892749814892217e-07
+flips regular 0
+flips weak Counter({(False, True): 265})
+rho> 1 all 2739 weak 1659 regular 1080
+rho> 2 all 2017 weak 1241 regular 776
+rho> 3 all 1713 weak 1064 regular 649
+rho> 5 all 1383 weak 847 regular 536
+rho> 10 all 1065 weak 691 regular 374
+rho> 30 all 624 weak 390 regular 234
+rho> 100 all 487 weak 340 regular 147
+rho> 1000.0 all 321 weak 303 regular 18
+rho> 10000.0 all 317 weak 300 regular 17
+rho max regular 231851861476.09076
+by freq rho>10 Counter({'sine 200000 Hz': 317, 'sine 170480 Hz': 316, '1.8 V': 80, '1.9 V': 80, '2 V': 80, '1.7 V': 58, 'sine 145317 Hz': 50, 'sine 123868 Hz': 31, 'sine 90000 Hz': 28, 'sine 105584 Hz': 25})
+by freq weak Counter({'sine 90000 Hz': 366, 'sine 105584 Hz': 366, 'sine 123868 Hz': 366, 'sine 145317 Hz': 366, 'sine 170480 Hz': 366, 'sine 200000 Hz': 366, 'square 5000 Hz': 366, 'square 12500 Hz': 366})

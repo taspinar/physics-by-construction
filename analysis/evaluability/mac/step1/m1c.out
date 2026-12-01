@@ -1,0 +1,9 @@
+tau 7 b=1: floor NE fit 93 central 92 change 1; among evaluable, low-power flag (floored total rho > b) fit 176, flag changes 0
+tau 7 b=2.4: floor NE fit 88 central 88 change 0; among evaluable, low-power flag (floored total rho > b) fit 172, flag changes 0
+tau 7 b=10: floor NE fit 82 central 82 change 0; among evaluable, low-power flag (floored total rho > b) fit 161, flag changes 0
+tau 5 b=1: floor NE fit 77 central 77 change 0; among evaluable, low-power flag (floored total rho > b) fit 163, flag changes 0
+tau 5 b=2.4: floor NE fit 74 central 74 change 0; among evaluable, low-power flag (floored total rho > b) fit 162, flag changes 0
+tau 5 b=10: floor NE fit 71 central 71 change 0; among evaluable, low-power flag (floored total rho > b) fit 155, flag changes 0
+tau gap b=1: floor NE fit 91 central 91 change 0; among evaluable, low-power flag (floored total rho > b) fit 167, flag changes 0
+tau gap b=2.4: floor NE fit 87 central 87 change 0; among evaluable, low-power flag (floored total rho > b) fit 166, flag changes 0
+tau gap b=10: floor NE fit 80 central 80 change 0; among evaluable, low-power flag (floored total rho > b) fit 158, flag changes 0

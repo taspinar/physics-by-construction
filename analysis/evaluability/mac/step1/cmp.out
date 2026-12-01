@@ -1,0 +1,38 @@
+n 1424 members Counter({'F2': 632, 'F4': 632, 'F6': 160})
+replay equals registered code d2 (max rel) 0.0
+regular (s_rel>=1e-7): n=832
+   code: none 0 max 1.1e-08 flips 0 neg 0
+   wood_solve: none 0 max 2.7e-10 flips 0 neg 0
+   direct: none 0 max 2.1e-01 flips 0 neg 0
+   svdJ: none 0 max 4.6e-01 flips 0 neg 0
+   exJ: none 0 max 2.9e-11 flips 0 neg 0
+weak rho<=1: n=251
+   code: none 0 max 4.8e-01 flips 0 neg 0
+   wood_solve: none 0 max 9.1e-11 flips 0 neg 0
+   direct: none 0 max 2.5e-11 flips 0 neg 0
+   svdJ: none 0 max 5.5e-09 flips 0 neg 0
+   exJ: none 0 max 3.1e-11 flips 0 neg 0
+weak 1<rho<=10: n=191
+   code: none 0 max 9.6e-01 flips 0 neg 0
+   wood_solve: none 0 max 3.8e-11 flips 0 neg 0
+   direct: none 0 max 4.0e-11 flips 0 neg 0
+   svdJ: none 0 max 6.2e-09 flips 0 neg 0
+   exJ: none 0 max 8.4e-11 flips 0 neg 0
+weak 10<rho<=1e3: n=81
+   code: none 0 max 9.9e-01 flips 0 neg 0
+   wood_solve: none 0 max 1.6e-12 flips 0 neg 0
+   direct: none 0 max 6.5e-13 flips 0 neg 0
+   svdJ: none 0 max 1.7e-09 flips 0 neg 0
+   exJ: none 0 max 2.5e-12 flips 0 neg 0
+weak rho>1e3: n=69
+   code: none 0 max 1.0e+00 flips 62 neg 0
+   wood_solve: none 0 max 1.0e-02 flips 0 neg 0
+   direct: none 1 max 1.1e+00 flips 1 neg 1
+   svdJ: none 0 max 1.1e+00 flips 2 neg 2
+   exJ: none 0 max 2.9e-15 flips 0 neg 0
+regular rho>10: n=161
+   code: none 0 max 1.7e-09 flips 0 neg 0
+   wood_solve: none 0 max 2.7e-10 flips 0 neg 0
+   direct: none 0 max 2.1e-01 flips 0 neg 0
+   svdJ: none 0 max 4.6e-01 flips 0 neg 0
+   exJ: none 0 max 2.9e-11 flips 0 neg 0

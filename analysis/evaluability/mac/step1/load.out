@@ -1,0 +1,2 @@
+18416
+['active', 'cond_info', 'd2_central_svd', 'd2_central_svd_trunc_1e-7', 'd2_direct_inv', 'd2_direct_pinv', 'd2_exact_from_central', 'd2_exact_from_information', 'd2_exact_from_jacobian', 'd2_registered_code', 'd2_svd', 'd2_svd_trunc_1e-05', 'd2_svd_trunc_1e-07', 'd2_svd_trunc_1e-10', 'directions', 'fit_chi2', 'fit_readings', 'fit_rows', 'info_rounding', 'jac_fd_gap', 'k', 'label', 'limit', 'member', 'passed', 'pred_var_exact_info', 'pred_var_exact_jac', 'r_over_se', 'rank_info', 'se2', 'sess', 'sess_passed', 'sv_central_jacobian', 'sv_fit_jacobian', 'u']

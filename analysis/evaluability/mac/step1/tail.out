@@ -1,0 +1,14 @@
+weak all p10=3.1e-07 p50=4.2e-07 p75=4.3e-07 p90=0.049 p99=0.71 p100=1.2 n=2976
+weak atbound True p10=3.1e-07 p50=4.2e-07 p75=4.2e-07 p90=4.3e-07 p99=0.067 p100=0.18 n=2320
+weak atbound False p10=3.1e-07 p50=0.036 p75=0.14 p90=0.36 p99=1.2 p100=1.2 n=656
+regular atbound True p10=3.1e-07 p50=2.2e-05 p75=2.3e-05 p90=0.00023 p99=0.00041 p100=0.56 n=1800
+regular atbound False p10=6.6e-08 p50=3.4e-07 p75=4.2e-07 p90=4.3e-07 p99=0.67 p100=14 n=13640
+weak gap>1e-4: 504 atbound 40 members Counter({'F4': 504})
+ of them rho>10 10 flips 0
+flips gap p10=3.1e-07 p50=4.2e-07 p75=4.2e-07 p90=4.3e-07 p99=4.3e-07 p100=4.3e-07 n=265
+gap<=1e-4 srel ratio p10=2.3 p50=4.5 p75=5.6 p90=6.7 p99=13 p100=18 n=2472 weak by fit J too 2472
+gap>1e-4 srel ratio p10=1 p50=1.5 p75=2.3 p90=7 p99=81 p100=81 n=504 weak by fit J too 408
+active patterns big [((0, 0, 0, 0), 464), ((0, 0, 0, -1), 40)]
+active patterns small-gap weak [((0, 1, 0, -1), 1992), ((0, 1, 0, 0), 272), ((0, 0, 0, 0), 192), ((0, 0, 0, -1), 16)]
+Jacobian shapes Counter({(4,): 2976})
+n readings [(None, 2976)] ['label', 'limit', 'd2_registered_code', 'passed', 'cond_info', 'rank_info', 'k', 'r_over_se', 'd2_direct_inv', 'd2_direct_pinv', 'd2_exact_from_information', 'pred_var_exact_info', 'se2', 'member', 'u', 'active', 'fit_rows', 'fit_chi2', 'fit_readings', 'd2_exact_from_jacobian', 'pred_var_exact_jac', 'info_rounding', 'sv_fit_jacobian', 'd2_svd', 'd2_svd_trunc_1e-10', 'd2_svd_trunc_1e-07', 'd2_svd_trunc_1e-05', 'sv_central_jacobian', 'jac_fd_gap', 'd2_central_svd', 'd2_central_svd_trunc_1e-7', 'd2_exact_from_central', 'directions', 'sess', 'sess_passed', 'srel_f', 'srel_c', 'rho', 'rho_info', 'ex', 'exact_pass', 'atbound', 'infl_weak', 'infl_any', 'rmax', 'weak']

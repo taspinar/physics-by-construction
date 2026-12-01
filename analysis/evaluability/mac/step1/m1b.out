@@ -1,0 +1,6 @@
+unresolved dims (fit, central) {(2, 2): 520, (1, 1): 72} smallest cosine of principal angles 0.999990436043
+floor rule b=1: NE fit 93, central 92, change class 1
+floor rule b=2.4: NE fit 88, central 88, change class 0
+floor rule b=10: NE fit 82, central 82, change class 0
+floor fit/central ratio min/max 0.859904 1.109364
+flips 62 min floor fit/central 9.47e+10 9.47e+10 ; floor NE at 2.4 exact pass 85

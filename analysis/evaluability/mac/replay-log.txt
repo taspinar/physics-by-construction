@@ -1,0 +1,43 @@
+control U1 S3: 4 s
+control C1 S3: 20 s
+control C2a S3: 22 s
+control C2b S3: 23 s
+control C2c S3: 26 s
+control C2d S3: 28 s
+control C2e S3: 29 s
+control C3 k=0.001 S3: 104 s
+control C3 k=0.00136233 S3: 178 s
+control C3 k=0.00185596 S3: 253 s
+control C3 k=0.00252843 S3: 328 s
+control C3 k=0.00344457 S3: 401 s
+control C3 k=0.00469266 S3: 460 s
+control C3 k=0.00639297 S3: 509 s
+control C3 k=0.00870936 S3: 554 s
+control C3 k=0.0118651 S3: 598 s
+control C3 k=0.0161642 S3: 631 s
+control C3 k=0.022021 S3: 668 s
+control C3 k=0.03 S3: 709 s
+control C4 S3: 712 s
+control C5 S1: 716 s
+control C6a S3: 722 s
+control C6b S3: 726 s
+control C7a S3: 801 s
+control C7b S3: 971 s
+comparison (a) S1: 973 s
+comparison (a) S2: 975 s
+comparison (a) S3: 977 s
+comparison (b) 0.5 T S1: 1027 s
+comparison (b) 0.5 T S2: 1066 s
+comparison (b) 0.5 T S3: 1133 s
+comparison (b) 1.5 T S1: 1171 s
+comparison (b) 1.5 T S2: 1204 s
+comparison (b) 1.5 T S3: 1257 s
+comparison (b) 4 T S1: 1289 s
+comparison (b) 4 T S2: 1316 s
+comparison (b) 4 T S3: 1364 s
+comparison (c) S1: 1368 s
+comparison (c) S2: 1372 s
+comparison (c) S3: 1376 s
+comparison (d) S1: 1381 s
+comparison (d) S2: 1386 s
+comparison (d) S3: 1390 s

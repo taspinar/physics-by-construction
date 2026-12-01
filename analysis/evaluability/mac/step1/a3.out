@@ -1,0 +1,35 @@
+flip scores 265 Counter({(False, True): 265}) sessions 265 Counter({'sine 200000 Hz': 265})
+flip rho quantiles [7463984146999.5, 12182424435026.7, 13793740405165.6, 14937358385307.6, 16056903698751.2, 17073923513671.9, 18059273419247.6, 19337468177798.5, 20172634043101.5, 22613071176769.3, 28324897175008.1] min 7463984146999.469
+flip weak 265 atbound 265 infl_weak>=1 265
+
+cond s_rel(central)<1e-7: not evaluable 2976 scores, 372 sessions; members {'F4': 2976}; flips left among evaluable 0; max rel code-exact among evaluable 2.9e-07; exact pass among NE 2960; code pass among NE 2695
+cond s_rel(fit J)<1e-7: not evaluable 2928 scores, 366 sessions; members {'F4': 2928}; flips left among evaluable 0; max rel code-exact among evaluable 2.9e-07; exact pass among NE 2907; code pass among NE 2642
+param at bound: not evaluable 4120 scores, 534 sessions; members {'F2dp': 160, 'F3': 136, 'F6': 8, 'F4': 2440, 'F2': 1232, "F6'": 144}; flips left among evaluable 0; max rel code-exact among evaluable 1; exact pass among NE 2863; code pass among NE 2598
+weak dir moves pred >=1 SE in box: not evaluable 345 scores, 302 sessions; members {'F4': 345}; flips left among evaluable 0; max rel code-exact among evaluable 0.99; exact pass among NE 329; code pass among NE 64
+rho>1: not evaluable 2739 scores, 563 sessions; members {'F5a': 240, 'F3': 194, 'F6': 320, 'F4': 1825, "F6'": 160}; flips left among evaluable 0; max rel code-exact among evaluable 0.48; exact pass among NE 2698; code pass among NE 2433
+rho>2: not evaluable 2017 scores, 513 sessions; members {'F5a': 161, 'F6': 320, 'F4': 1376, "F6'": 160}; flips left among evaluable 0; max rel code-exact among evaluable 0.8; exact pass among NE 1977; code pass among NE 1712
+rho>3: not evaluable 1713 scores, 509 sessions; members {'F5a': 50, 'F6': 320, 'F4': 1183, "F6'": 160}; flips left among evaluable 0; max rel code-exact among evaluable 0.89; exact pass among NE 1679; code pass among NE 1414
+rho>10: not evaluable 1065 scores, 427 sessions; members {'F6': 138, 'F4': 767, "F6'": 160}; flips left among evaluable 0; max rel code-exact among evaluable 0.96; exact pass among NE 1032; code pass among NE 767
+rho>30: not evaluable 624 scores, 378 sessions; members {'F6': 33, 'F4': 435, "F6'": 156}; flips left among evaluable 0; max rel code-exact among evaluable 0.99; exact pass among NE 592; code pass among NE 327
+rho>100: not evaluable 487 scores, 361 sessions; members {'F4': 369, "F6'": 118}; flips left among evaluable 0; max rel code-exact among evaluable 0.99; exact pass among NE 455; code pass among NE 190
+weak & rho>10: not evaluable 687 scores, 315 sessions; members {'F4': 687}; flips left among evaluable 0; max rel code-exact among evaluable 0.96; exact pass among NE 671; code pass among NE 406
+weak & rho>1: not evaluable 1642 scores, 361 sessions; members {'F4': 1642}; flips left among evaluable 0; max rel code-exact among evaluable 0.48; exact pass among NE 1626; code pass among NE 1361
+weak & infl>= 1: not evaluable 345 scores, 302 sessions; members {'F4': 345}; flips left among evaluable 0; max rel code-exact among evaluable 0.99; exact pass among NE 329; code pass among NE 64
+weak & infl>= 3: not evaluable 326 scores, 301 sessions; members {'F4': 326}; flips left among evaluable 0; max rel code-exact among evaluable 0.99; exact pass among NE 310; code pass among NE 45
+weak & infl>= 10: not evaluable 311 scores, 300 sessions; members {'F4': 311}; flips left among evaluable 0; max rel code-exact among evaluable 0.99; exact pass among NE 295; code pass among NE 30
+
+weak: rho<=1 1334 rho 1-10 955 >10 687
+weak by label rho>10 Counter({'sine 200000 Hz': 302, 'sine 170480 Hz': 301, 'sine 145317 Hz': 32, 'sine 123868 Hz': 21, 'sine 105584 Hz': 17, 'sine 90000 Hz': 14})
+weak by label rho<=1 Counter({'square 5000 Hz': 372, 'square 12500 Hz': 372, 'sine 90000 Hz': 270, 'sine 105584 Hz': 87, 'sine 200000 Hz': 68, 'sine 170480 Hz': 62, 'sine 145317 Hz': 57, 'sine 123868 Hz': 46})
+weak at bound 2320 regular at bound 1800
+ex vs d2_exact_from_information [weak] n=2976 median 3.6e-16 p90 9e-13 max 7.5e-09 passflips 0
+ex vs d2_exact_from_information [weak rho>10] n=687 median 3.7e-16 p90 5e-15 max 3.4e-09 passflips 0
+ex vs d2_exact_from_information [weak rho<=10] n=2289 median 3.5e-16 p90 2.6e-12 max 7.5e-09 passflips 0
+ex vs d2_exact_from_information [regular] n=15440 median 0 p90 1.9e-16 max 1.2e-08 passflips 0
+ex vs d2_exact_from_central [weak] n=2976 median 0.011 p90 0.38 max 0.97 passflips 0
+ex vs d2_exact_from_central [weak rho>10] n=687 median 0.0089 p90 0.16 max 0.32 passflips 0
+ex vs d2_exact_from_central [weak rho<=10] n=2289 median 0.011 p90 0.46 max 0.97 passflips 0
+ex vs d2_exact_from_central [regular] n=15440 median 1.9e-09 p90 7.1e-07 max 0.83 passflips 2
+weak srel fit/central ratio quantiles ['0.58', '1', '1.9', '3.3', '3.8', '4.2', '4.6', '5.1', '5.9', '6.9'] 81
+weak jac_fd_gap quantiles ['7.5e-08', '3.1e-07', '3.1e-07', '3.8e-07', '4.2e-07', '4.2e-07', '4.2e-07', '4.3e-07', '4.3e-07', '0.058']
+regular jac_fd_gap quantiles ['4.1e-08', '6.9e-08', '7.6e-08', '8.8e-08', '3e-07', '3.7e-07', '4.2e-07', '4.2e-07', '4.2e-07', '2.1e-05', '0.0004']

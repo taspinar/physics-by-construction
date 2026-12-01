@@ -1,0 +1,3 @@
+control C2e S3 160
+control C3 k=0.00136233 S3 800
+comparison (b) 0.5 T S1 1424

@@ -1,0 +1,17 @@
+replay Q-c b=2.4: evaluable with total rho>b 172, exact pass 170, pass with rmax>6 113, of them weak 0, runs {'control C2e S3': 160, 'control C3 k=0.00136233 S3': 12}
+replay Q-c b=10: evaluable with total rho>b 161, exact pass 159, pass with rmax>6 108, of them weak 0, runs {'control C2e S3': 155, 'control C3 k=0.00136233 S3': 6}
+limits (limit, d_w): count [((14.6, 2), 480), ((15.986, 2), 13032), ((17.105, 2), 480), ((25.025, 6), 4344), ((26.332, 6), 80)]
+d_w=2 limit=14.600 alpha_setting=6.76e-04 (m if alpha=0.05: 75.89); b for delta*=10,power .5: 2.522; delta*=6 power .5: 1.284; delta*=10 power .8: 1.962
+d_w=2 limit=15.986 alpha_setting=3.38e-04 (m if alpha=0.05: 151.77); b for delta*=10,power .5: 2.383; delta*=6 power .5: 1.185; delta*=10 power .8: 1.866
+d_w=2 limit=17.105 alpha_setting=1.93e-04 (m if alpha=0.05: 265.61); b for delta*=10,power .5: 2.283; delta*=6 power .5: 1.112; delta*=10 power .8: 1.796
+d_w=6 limit=25.025 alpha_setting=3.38e-04 (m if alpha=0.05: 151.77); b for delta*=10,power .5: 2.001; delta*=6 power .5: 0.895; delta*=10 power .8: 1.576
+d_w=6 limit=26.332 alpha_setting=1.93e-04 (m if alpha=0.05: 265.61); b for delta*=10,power .5: 1.922; delta*=6 power .5: 0.831; delta*=10 power .8: 1.519
+hypothetical d_w=2 m=4 limit 8.73: b(10,.5)=3.461
+hypothetical d_w=2 m=8 limit 10.11: b(10,.5)=3.163
+hypothetical d_w=2 m=16 limit 11.49: b(10,.5)=2.924
+hypothetical d_w=8 m=4 limit 19.43: b(10,.5)=2.664
+hypothetical d_w=8 m=8 limit 21.30: b(10,.5)=2.455
+hypothetical d_w=8 m=16 limit 23.13: b(10,.5)=2.285
+hypothetical d_w=60 m=4 limit 87.08: b(10,.5)=1.607
+hypothetical d_w=60 m=8 limit 90.71: b(10,.5)=1.473
+hypothetical d_w=60 m=16 limit 94.15: b(10,.5)=1.363

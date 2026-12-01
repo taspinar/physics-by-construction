@@ -1,0 +1,11 @@
+jfit None 0 jfit vs info max rel 0.0
+n 1424 weak(fit J) 592 regular 832
+weak: total rho / unresolved rho (tau 1e-7) quantiles ['1', '1', '1.001', '1.239', '1.812']
+b=1: Q-c (unresolved share, tau 1e-7) 339 [sess 74]; stand-in weak&rho>b 341; overlap 339; rho>b any 517; Q-c tau1e-5 354; tau1e-4 367; flips (code vs exact) left evaluable under Q-c 0
+b=2.4: Q-c (unresolved share, tau 1e-7) 233 [sess 73]; stand-in weak&rho>b 233; overlap 233; rho>b any 405; Q-c tau1e-5 244; tau1e-4 257; flips (code vs exact) left evaluable under Q-c 0
+b=3: Q-c (unresolved share, tau 1e-7) 222 [sess 72]; stand-in weak&rho>b 223; overlap 222; rho>b any 395; Q-c tau1e-5 234; tau1e-4 247; flips (code vs exact) left evaluable under Q-c 0
+b=10: Q-c (unresolved share, tau 1e-7) 150 [sess 70]; stand-in weak&rho>b 150; overlap 150; rho>b any 311; Q-c tau1e-5 156; tau1e-4 168; flips (code vs exact) left evaluable under Q-c 0
+b=100: Q-c (unresolved share, tau 1e-7) 75 [sess 69]; stand-in weak&rho>b 75; overlap 75; rho>b any 77; Q-c tau1e-5 77; tau1e-4 77; flips (code vs exact) left evaluable under Q-c 0
+regular rho>10 in replay 161 Counter({'control C2e S3': 155, 'control C3 k=0.00136233 S3': 6})
+runs Counter({'control C3 k=0.00136233 S3': 640, 'comparison (b) 0.5 T S1': 624, 'control C2e S3': 160})
+flips 62 min ru7 7463984586142.068
