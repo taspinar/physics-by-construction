@@ -1,0 +1,1038 @@
+﻿2026-11-30T14:20:36.7719946Z Current runner version: '2.338.2'
+2026-11-30T14:20:36.7760227Z ##[group]Runner Image Provisioner
+2026-11-30T14:20:36.7761691Z Hosted Compute Agent
+2026-11-30T14:20:36.7763180Z Version: 20261111.635
+2026-11-30T14:20:36.7764439Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-11-30T14:20:36.7765825Z Build Date: 2026-11-11T01:49:01Z
+2026-11-30T14:20:36.7767059Z Worker ID: {22eaa8d4-d5c4-43fb-81ca-e77541b20721}
+2026-11-30T14:20:36.7768332Z Region: eastus
+2026-11-30T14:20:36.7769535Z Cloud: Azure
+2026-11-30T14:20:36.7770536Z ##[endgroup]
+2026-11-30T14:20:36.7773659Z ##[group]Operating System
+2026-11-30T14:20:36.7774793Z Ubuntu
+2026-11-30T14:20:36.7775731Z 24.04.5
+2026-11-30T14:20:36.7776947Z LTS
+2026-11-30T14:20:36.7777947Z ##[endgroup]
+2026-11-30T14:20:36.7779108Z ##[group]Runner Image
+2026-11-30T14:20:36.7780249Z Image: ubuntu-24.04
+2026-11-30T14:20:36.7781495Z Version: 20261122.23.1
+2026-11-30T14:20:36.7784047Z Included Software: https://github.com/actions/runner-images/blob/ubuntu24/20261122.23/images/ubuntu/Ubuntu2404-Readme.md
+2026-11-30T14:20:36.7786822Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu24%2F20261122.23
+2026-11-30T14:20:36.7788554Z ##[endgroup]
+2026-11-30T14:20:36.7790746Z ##[group]GITHUB_TOKEN Permissions
+2026-11-30T14:20:36.7794023Z Contents: read
+2026-11-30T14:20:36.7795330Z Metadata: read
+2026-11-30T14:20:36.7796379Z ##[endgroup]
+2026-11-30T14:20:36.7799953Z Secret source: Actions
+2026-11-30T14:20:36.7801679Z Cache mode: write
+2026-11-30T14:20:36.7803407Z Prepare workflow directory
+2026-11-30T14:20:36.8332510Z Prepare all required actions
+2026-11-30T14:20:36.8411449Z Getting action download info
+2026-11-30T14:20:36.9979412Z Download action repository 'actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1' (SHA:3d3c42e5aac5ba805825da76410c181273ba90b1)
+2026-11-30T14:20:37.2353841Z Complete job name: code
+2026-11-30T14:20:37.3333522Z ##[group]Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+2026-11-30T14:20:37.3334648Z with:
+2026-11-30T14:20:37.3335129Z   persist-credentials: false
+2026-11-30T14:20:37.3335641Z   fetch-depth: 0
+2026-11-30T14:20:37.3336135Z   repository: taspinar/physics-by-construction
+2026-11-30T14:20:37.3339924Z   token: ***
+2026-11-30T14:20:37.3340356Z   ssh-strict: true
+2026-11-30T14:20:37.3340799Z   ssh-user: git
+2026-11-30T14:20:37.3341219Z   clean: true
+2026-11-30T14:20:37.3341663Z   sparse-checkout-cone-mode: true
+2026-11-30T14:20:37.3342186Z   fetch-tags: false
+2026-11-30T14:20:37.3342787Z   show-progress: true
+2026-11-30T14:20:37.3343243Z   lfs: false
+2026-11-30T14:20:37.3343671Z   submodules: false
+2026-11-30T14:20:37.3344127Z   set-safe-directory: true
+2026-11-30T14:20:37.3344638Z   allow-unsafe-pr-checkout: false
+2026-11-30T14:20:37.3345401Z ##[endgroup]
+2026-11-30T14:20:37.6220087Z Syncing repository: taspinar/physics-by-construction
+2026-11-30T14:20:37.6223640Z ##[group]Getting Git version info
+2026-11-30T14:20:37.6225290Z Working directory is '/home/runner/work/physics-by-construction/physics-by-construction'
+2026-11-30T14:20:37.6227329Z [command]/usr/bin/git version
+2026-11-30T14:20:37.6290568Z git version 2.56.1
+2026-11-30T14:20:37.6354260Z ##[endgroup]
+2026-11-30T14:20:37.6365802Z Temporarily overriding HOME='/home/runner/work/_temp/cae0dbfe-b406-4010-aae9-d7c6cbee37eb' before making global git config changes
+2026-11-30T14:20:37.6370270Z Adding repository directory to the temporary git global config as a safe directory
+2026-11-30T14:20:37.6374638Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/physics-by-construction/physics-by-construction
+2026-11-30T14:20:37.6435744Z Deleting the contents of '/home/runner/work/physics-by-construction/physics-by-construction'
+2026-11-30T14:20:37.6440131Z ##[group]Determining repository object format
+2026-11-30T14:20:37.6443070Z ##[endgroup]
+2026-11-30T14:20:37.6445487Z ##[group]Initializing the repository
+2026-11-30T14:20:37.6448407Z [command]/usr/bin/git init /home/runner/work/physics-by-construction/physics-by-construction
+2026-11-30T14:20:37.6599024Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-11-30T14:20:37.6603284Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-11-30T14:20:37.6606860Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-11-30T14:20:37.6609686Z hint: call:
+2026-11-30T14:20:37.6611016Z hint:
+2026-11-30T14:20:37.6612892Z hint: 	git config --global init.defaultBranch <name>
+2026-11-30T14:20:37.6615180Z hint:
+2026-11-30T14:20:37.6617309Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-11-30T14:20:37.6620537Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-11-30T14:20:37.6623010Z hint:
+2026-11-30T14:20:37.6624519Z hint: 	git branch -m <name>
+2026-11-30T14:20:37.6625727Z hint:
+2026-11-30T14:20:37.6628317Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-11-30T14:20:37.6640629Z Initialized empty Git repository in /home/runner/work/physics-by-construction/physics-by-construction/.git/
+2026-11-30T14:20:37.6648315Z [command]/usr/bin/git remote add origin https://github.com/taspinar/physics-by-construction
+2026-11-30T14:20:37.6747362Z ##[endgroup]
+2026-11-30T14:20:37.6751229Z ##[group]Disabling automatic garbage collection
+2026-11-30T14:20:37.6754520Z [command]/usr/bin/git config --local gc.auto 0
+2026-11-30T14:20:37.6759851Z ##[endgroup]
+2026-11-30T14:20:37.6762091Z ##[group]Setting up auth
+2026-11-30T14:20:37.6764543Z Removing SSH command configuration
+2026-11-30T14:20:37.6767538Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-11-30T14:20:37.6820706Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-11-30T14:20:37.7273098Z Removing HTTP extra header
+2026-11-30T14:20:37.7279517Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-11-30T14:20:37.7336366Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-11-30T14:20:37.7590941Z Removing includeIf entries pointing to credentials config files
+2026-11-30T14:20:37.7596666Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-11-30T14:20:37.7652487Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-11-30T14:20:37.7935344Z [command]/usr/bin/git config --file /home/runner/work/_temp/git-credentials-200e8366-fa0d-47d7-9067-9222a68260b0.config http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-11-30T14:20:37.8004943Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/physics-by-construction/physics-by-construction/.git.path /home/runner/work/_temp/git-credentials-200e8366-fa0d-47d7-9067-9222a68260b0.config
+2026-11-30T14:20:37.8056348Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/physics-by-construction/physics-by-construction/.git/worktrees/*.path /home/runner/work/_temp/git-credentials-200e8366-fa0d-47d7-9067-9222a68260b0.config
+2026-11-30T14:20:37.8142067Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git.path /github/runner_temp/git-credentials-200e8366-fa0d-47d7-9067-9222a68260b0.config
+2026-11-30T14:20:37.8199554Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git/worktrees/*.path /github/runner_temp/git-credentials-200e8366-fa0d-47d7-9067-9222a68260b0.config
+2026-11-30T14:20:37.8264899Z ##[endgroup]
+2026-11-30T14:20:37.8267886Z ##[group]Fetching the repository
+2026-11-30T14:20:37.8275498Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules origin +refs/heads/*:refs/remotes/origin/* +refs/tags/*:refs/tags/* +d877b24bc09f9b922ae3731eb2aaa8c0f168aa7f:refs/remotes/pull/645/merge
+2026-11-30T14:20:39.9695048Z From https://github.com/taspinar/physics-by-construction
+2026-11-30T14:20:39.9696935Z  * [new branch]      feature/150-bounded-full-verification-same -> origin/feature/150-bounded-full-verification-same
+2026-11-30T14:20:39.9698072Z  * [new branch]      feature/352-physics-reasoning-benchmarks-ev1 -> origin/feature/352-physics-reasoning-benchmarks-ev1
+2026-11-30T14:20:39.9699321Z  * [new branch]      feature/642-system-discovery-lab         -> origin/feature/642-system-discovery-lab
+2026-11-30T14:20:39.9700022Z  * [new branch]      main                                     -> origin/main
+2026-11-30T14:20:39.9700713Z  * [new branch]      planning/teaching-by-construction        -> origin/planning/teaching-by-construction
+2026-11-30T14:20:39.9701521Z  * [new ref]         d877b24bc09f9b922ae3731eb2aaa8c0f168aa7f -> pull/645/merge
+2026-11-30T14:20:39.9704616Z ##[endgroup]
+2026-11-30T14:20:39.9705596Z ##[group]Determining the checkout info
+2026-11-30T14:20:39.9706535Z ##[endgroup]
+2026-11-30T14:20:39.9707515Z [command]/usr/bin/git sparse-checkout disable
+2026-11-30T14:20:39.9791986Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+2026-11-30T14:20:39.9843182Z ##[group]Checking out the ref
+2026-11-30T14:20:39.9848640Z [command]/usr/bin/git checkout --progress --force refs/remotes/pull/645/merge
+2026-11-30T14:20:40.2861541Z Note: switching to 'refs/remotes/pull/645/merge'.
+2026-11-30T14:20:40.2862958Z 
+2026-11-30T14:20:40.2863393Z You are in 'detached HEAD' state. You can look around, make experimental
+2026-11-30T14:20:40.2864239Z changes and commit them, and you can discard any commits you make in this
+2026-11-30T14:20:40.2864974Z state without impacting any branches by switching back to a branch.
+2026-11-30T14:20:40.2865482Z 
+2026-11-30T14:20:40.2866325Z If you want to create a new branch to retain commits you create, you may
+2026-11-30T14:20:40.2867132Z do so (now or later) by using -c with the switch command. Example:
+2026-11-30T14:20:40.2867589Z 
+2026-11-30T14:20:40.2868394Z   git switch -c <new-branch-name>
+2026-11-30T14:20:40.2868659Z 
+2026-11-30T14:20:40.2868775Z Or undo this operation with:
+2026-11-30T14:20:40.2868950Z 
+2026-11-30T14:20:40.2869050Z   git switch -
+2026-11-30T14:20:40.2869185Z 
+2026-11-30T14:20:40.2869441Z Turn off this advice by setting config variable advice.detachedHead to false
+2026-11-30T14:20:40.2869777Z 
+2026-11-30T14:20:40.2870120Z HEAD is now at d877b24 Merge 9e42a10edaeb3b59e522e40e8f3a770634cb26fe into 82a66b3c28ebec7f53256bdf47d240f4de169c7e
+2026-11-30T14:20:40.2885539Z ##[endgroup]
+2026-11-30T14:20:40.2951455Z [command]/usr/bin/git log -1 --format=%H
+2026-11-30T14:20:40.2995513Z d877b24bc09f9b922ae3731eb2aaa8c0f168aa7f
+2026-11-30T14:20:40.3006140Z ##[group]Removing auth
+2026-11-30T14:20:40.3006489Z Removing SSH command configuration
+2026-11-30T14:20:40.3010639Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-11-30T14:20:40.3059099Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-11-30T14:20:40.3319677Z Removing HTTP extra header
+2026-11-30T14:20:40.3324856Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-11-30T14:20:40.3379647Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-11-30T14:20:40.3669900Z Removing includeIf entries pointing to credentials config files
+2026-11-30T14:20:40.3674069Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-11-30T14:20:40.3729614Z includeif.gitdir:/home/runner/work/physics-by-construction/physics-by-construction/.git.path
+2026-11-30T14:20:40.3731537Z includeif.gitdir:/home/runner/work/physics-by-construction/physics-by-construction/.git/worktrees/*.path
+2026-11-30T14:20:40.3733451Z includeif.gitdir:/github/workspace/.git.path
+2026-11-30T14:20:40.3734317Z includeif.gitdir:/github/workspace/.git/worktrees/*.path
+2026-11-30T14:20:40.3741365Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/physics-by-construction/physics-by-construction/.git.path
+2026-11-30T14:20:40.3785454Z /home/runner/work/_temp/git-credentials-200e8366-fa0d-47d7-9067-9222a68260b0.config
+2026-11-30T14:20:40.3799255Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/physics-by-construction/physics-by-construction/.git.path \/home\/runner\/work\/_temp\/git\-credentials\-200e8366\-fa0d\-47d7\-9067\-9222a68260b0\.config
+2026-11-30T14:20:40.3895333Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/physics-by-construction/physics-by-construction/.git/worktrees/*.path
+2026-11-30T14:20:40.3921119Z /home/runner/work/_temp/git-credentials-200e8366-fa0d-47d7-9067-9222a68260b0.config
+2026-11-30T14:20:40.3930904Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/physics-by-construction/physics-by-construction/.git/worktrees/*.path \/home\/runner\/work\/_temp\/git\-credentials\-200e8366\-fa0d\-47d7\-9067\-9222a68260b0\.config
+2026-11-30T14:20:40.4127763Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git.path
+2026-11-30T14:20:40.4175225Z /github/runner_temp/git-credentials-200e8366-fa0d-47d7-9067-9222a68260b0.config
+2026-11-30T14:20:40.4185269Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git.path \/github\/runner_temp\/git\-credentials\-200e8366\-fa0d\-47d7\-9067\-9222a68260b0\.config
+2026-11-30T14:20:40.4468804Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git/worktrees/*.path
+2026-11-30T14:20:40.4514582Z /github/runner_temp/git-credentials-200e8366-fa0d-47d7-9067-9222a68260b0.config
+2026-11-30T14:20:40.4525933Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git/worktrees/*.path \/github\/runner_temp\/git\-credentials\-200e8366\-fa0d\-47d7\-9067\-9222a68260b0\.config
+2026-11-30T14:20:40.4745967Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-11-30T14:20:40.5015733Z Removing credentials config '/home/runner/work/_temp/git-credentials-200e8366-fa0d-47d7-9067-9222a68260b0.config'
+2026-11-30T14:20:40.5025454Z ##[endgroup]
+2026-11-30T14:20:40.5414352Z Prepare all required actions
+2026-11-30T14:20:40.5415062Z Getting action download info
+2026-11-30T14:20:40.6308025Z Download action repository 'astral-sh/setup-uv@c18668ad3cf93ea998bef934396af7bb5c839dc7' (SHA:c18668ad3cf93ea998bef934396af7bb5c839dc7)
+2026-11-30T14:20:40.8276618Z Download action repository 'actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9' (SHA:55cc8345863c7cc4c66a329aec7e433d2d1c52a9)
+2026-11-30T14:20:41.0385175Z ##[group]Run ./.github/actions/prepare
+2026-11-30T14:20:41.0385503Z with:
+2026-11-30T14:20:41.0385708Z   lean-packages: none
+2026-11-30T14:20:41.0385937Z   browser: false
+2026-11-30T14:20:41.0386144Z ##[endgroup]
+2026-11-30T14:20:41.0449826Z ##[start-action display=Install uv;id=__self.__astral-sh_setup-uv]
+2026-11-30T14:20:41.0570185Z ##[group]Run astral-sh/setup-uv@c18668ad3cf93ea998bef934396af7bb5c839dc7
+2026-11-30T14:20:41.0570594Z with:
+2026-11-30T14:20:41.0570789Z   enable-cache: true
+2026-11-30T14:20:41.0571073Z   activate-environment: false
+2026-11-30T14:20:41.0571323Z   no-project: false
+2026-11-30T14:20:41.0571720Z   working-directory: /home/runner/work/physics-by-construction/physics-by-construction
+2026-11-30T14:20:41.0574609Z   github-token: ***
+2026-11-30T14:20:41.0575195Z   cache-dependency-glob: **/*requirements*.txt
+**/*requirements*.in
+**/*constraints*.txt
+**/*constraints*.in
+**/pyproject.toml
+**/uv.lock
+**/*.py.lock
+
+2026-11-30T14:20:41.0575829Z   restore-cache: true
+2026-11-30T14:20:41.0576043Z   save-cache: auto
+2026-11-30T14:20:41.0576476Z   prune-cache: false
+2026-11-30T14:20:41.0576692Z   cache-python: false
+2026-11-30T14:20:41.0576919Z   ignore-nothing-to-cache: false
+2026-11-30T14:20:41.0577182Z   ignore-empty-workdir: false
+2026-11-30T14:20:41.0577444Z   download-from-astral-mirror: true
+2026-11-30T14:20:41.0577711Z   add-problem-matchers: true
+2026-11-30T14:20:41.0577948Z   quiet: false
+2026-11-30T14:20:41.0578148Z   resolution-strategy: highest
+2026-11-30T14:20:41.0578384Z ##[endgroup]
+2026-11-30T14:20:41.2804042Z Trying to find version for uv in: /home/runner/work/physics-by-construction/physics-by-construction/uv.toml
+2026-11-30T14:20:41.2843617Z Could not find file: /home/runner/work/physics-by-construction/physics-by-construction/uv.toml
+2026-11-30T14:20:41.2845847Z Trying to find version for uv in: /home/runner/work/physics-by-construction/physics-by-construction/pyproject.toml
+2026-11-30T14:20:41.2863209Z Could not determine uv version from uv.toml or pyproject.toml. Falling back to latest.
+2026-11-30T14:20:41.2884524Z Fetching manifest data from https://raw.githubusercontent.com/astral-sh/versions/main/v1/uv.ndjson ...
+2026-11-30T14:20:41.3713006Z Downloading uv from "https://releases.astral.sh/github/uv/releases/download/0.13.10/uv-x86_64-unknown-linux-gnu.tar.gz" ...
+2026-11-30T14:20:41.5428818Z [command]/usr/bin/tar xz --warning=no-unknown-keyword --overwrite -C /home/runner/work/_temp/bce9478d-f4ba-458c-830b-be460ad8c8e1 -f /home/runner/work/_temp/3be56088-ffc6-4d62-89d1-90d950ac5d11
+2026-11-30T14:20:41.8621167Z Added /home/runner/.local/bin to the path
+2026-11-30T14:20:41.8625073Z Added /opt/hostedtoolcache/uv/0.13.10/x86_64 to the path
+2026-11-30T14:20:41.8626755Z Set UV_PYTHON_INSTALL_DIR to /home/runner/work/_temp/uv-python-dir
+2026-11-30T14:20:41.8627760Z Added /home/runner/work/_temp/uv-python-dir to the path
+2026-11-30T14:20:41.8647586Z Set UV_CACHE_DIR to /home/runner/work/_temp/setup-uv-cache
+2026-11-30T14:20:41.8648140Z Successfully installed uv version 0.13.10
+2026-11-30T14:20:41.9773527Z Searching files using cache dependency glob: /home/runner/work/physics-by-construction/physics-by-construction/**/*requirements*.txt,/home/runner/work/physics-by-construction/physics-by-construction/**/*requirements*.in,/home/runner/work/physics-by-construction/physics-by-construction/**/*constraints*.txt,/home/runner/work/physics-by-construction/physics-by-construction/**/*constraints*.in,/home/runner/work/physics-by-construction/physics-by-construction/**/pyproject.toml,/home/runner/work/physics-by-construction/physics-by-construction/**/uv.lock,/home/runner/work/physics-by-construction/physics-by-construction/**/*.py.lock
+2026-11-30T14:20:42.1378751Z /home/runner/work/physics-by-construction/physics-by-construction/products/physics-lab/starter/pyproject.toml
+2026-11-30T14:20:42.1445312Z /home/runner/work/physics-by-construction/physics-by-construction/products/research-workspace/starter/pyproject.toml
+2026-11-30T14:20:42.1460449Z /home/runner/work/physics-by-construction/physics-by-construction/pyproject.toml
+2026-11-30T14:20:42.3132737Z /home/runner/work/physics-by-construction/physics-by-construction/uv.lock
+2026-11-30T14:20:42.3145529Z Found 4 files to hash.
+2026-11-30T14:20:42.3236706Z Trying to restore cache from GitHub Actions cache with key: setup-uv-2-x86_64-unknown-linux-gnu-ubuntu-24.04-unknown-d7d1dfc52d7b36f0ea91408ce005d3e0d4e7834567cf13515b67987976725342
+2026-11-30T14:20:42.3785682Z Cache hit for: setup-uv-2-x86_64-unknown-linux-gnu-ubuntu-24.04-unknown-d7d1dfc52d7b36f0ea91408ce005d3e0d4e7834567cf13515b67987976725342
+2026-11-30T14:20:43.4098553Z Received 260046848 of 704559944 (36.9%), 247.8 MBs/sec
+2026-11-30T14:20:44.4203404Z Received 520093696 of 704559944 (73.8%), 247.1 MBs/sec
+2026-11-30T14:20:45.0399633Z Received 704559944 of 704559944 (100.0%), 255.4 MBs/sec
+2026-11-30T14:20:45.0400522Z Cache Size: ~672 MB (704559944 B)
+2026-11-30T14:20:45.0530812Z [command]/usr/bin/tar -xf /home/runner/work/_temp/615ea6bc-15bd-4758-ac68-718070836f01/cache.tzst -P -C /home/runner/work/physics-by-construction/physics-by-construction --use-compress-program unzstd
+2026-11-30T14:20:49.4729393Z Cache restored successfully
+2026-11-30T14:20:50.0480861Z cache restored from GitHub Actions cache with key: setup-uv-2-x86_64-unknown-linux-gnu-ubuntu-24.04-unknown-d7d1dfc52d7b36f0ea91408ce005d3e0d4e7834567cf13515b67987976725342
+2026-11-30T14:20:50.1668163Z ##[end-action id=__self.__astral-sh_setup-uv;outcome=success;conclusion=success;duration_ms=9121]
+2026-11-30T14:20:50.1671772Z ##[start-action display=Restore elan and the Lean toolchain;id=__self.__actions_cache]
+2026-11-30T14:20:50.3443291Z ##[group]Run actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9
+2026-11-30T14:20:50.3443658Z with:
+2026-11-30T14:20:50.3443861Z   path: ~/.elan
+2026-11-30T14:20:50.3444246Z   key: elan-Linux-d791b020c21edcc7e9e22797f1d59fde59e8af8f675af62dc2f1fd7521bfef93
+2026-11-30T14:20:50.3444712Z   enableCrossOsArchive: false
+2026-11-30T14:20:50.3444978Z   fail-on-cache-miss: false
+2026-11-30T14:20:50.3445221Z   lookup-only: false
+2026-11-30T14:20:50.3445441Z   save-always: false
+2026-11-30T14:20:50.3445667Z env:
+2026-11-30T14:20:50.3445953Z   UV_PYTHON_INSTALL_DIR: /home/runner/work/_temp/uv-python-dir
+2026-11-30T14:20:50.3446347Z   UV_CACHE_DIR: /home/runner/work/_temp/setup-uv-cache
+2026-11-30T14:20:50.3446659Z ##[endgroup]
+2026-11-30T14:20:50.6182613Z Cache hit for: elan-Linux-d791b020c21edcc7e9e22797f1d59fde59e8af8f675af62dc2f1fd7521bfef93
+2026-11-30T14:20:51.6879518Z Received 205520896 of 758997008 (27.1%), 195.8 MBs/sec
+2026-11-30T14:20:52.6933791Z Received 427819008 of 758997008 (56.4%), 203.6 MBs/sec
+2026-11-30T14:20:53.6921747Z Received 671088640 of 758997008 (88.4%), 213.0 MBs/sec
+2026-11-30T14:20:54.0790293Z Received 758997008 of 758997008 (100.0%), 213.4 MBs/sec
+2026-11-30T14:20:54.0793294Z Cache Size: ~724 MB (758997008 B)
+2026-11-30T14:20:54.0908398Z [command]/usr/bin/tar -xf /home/runner/work/_temp/9ada4066-4e26-4a8d-9da9-ff81823b886a/cache.tzst -P -C /home/runner/work/physics-by-construction/physics-by-construction --use-compress-program unzstd
+2026-11-30T14:20:59.8489878Z Cache restored successfully
+2026-11-30T14:20:59.8911961Z Cache restored from key: elan-Linux-d791b020c21edcc7e9e22797f1d59fde59e8af8f675af62dc2f1fd7521bfef93
+2026-11-30T14:20:59.9056887Z ##[end-action id=__self.__actions_cache;outcome=success;conclusion=success;duration_ms=9738]
+2026-11-30T14:20:59.9060681Z ##[start-action display=Restore Lean packages with the Mathlib build products;id=__self.__actions_cache_2]
+2026-11-30T14:20:59.9081405Z ##[end-action id=__self.__actions_cache_2;outcome=skipped;conclusion=skipped;duration_ms=0]
+2026-11-30T14:20:59.9084311Z ##[start-action display=Restore Lean packages with the Mathlib build products, without saving;id=__self.lake]
+2026-11-30T14:20:59.9092534Z ##[end-action id=__self.lake;outcome=skipped;conclusion=skipped;duration_ms=0]
+2026-11-30T14:20:59.9094896Z ##[start-action display=Restore the browser build;id=__self.__actions_cache_3]
+2026-11-30T14:20:59.9100420Z ##[end-action id=__self.__actions_cache_3;outcome=skipped;conclusion=skipped;duration_ms=0]
+2026-11-30T14:20:59.9103221Z ##[start-action display=Install elan;id=__self.__run]
+2026-11-30T14:20:59.9275861Z ##[group]Run if [ ! -x "$HOME/.elan/bin/elan" ]; then
+2026-11-30T14:20:59.9276583Z [36;1mif [ ! -x "$HOME/.elan/bin/elan" ]; then[0m
+2026-11-30T14:20:59.9277202Z [36;1m  curl -sSfL -o "$RUNNER_TEMP/elan.tar.gz" \[0m
+2026-11-30T14:20:59.9278218Z [36;1m    "https://github.com/leanprover/elan/releases/download/$ELAN_VERSION/elan-x86_64-unknown-linux-gnu.tar.gz"[0m
+2026-11-30T14:20:59.9279340Z [36;1m  echo "$ELAN_SHA256  $RUNNER_TEMP/elan.tar.gz" | sha256sum --check[0m
+2026-11-30T14:20:59.9280091Z [36;1m  tar -xzf "$RUNNER_TEMP/elan.tar.gz" -C "$RUNNER_TEMP"[0m
+2026-11-30T14:20:59.9280865Z [36;1m  "$RUNNER_TEMP/elan-init" -y --no-modify-path --default-toolchain none[0m
+2026-11-30T14:20:59.9281527Z [36;1mfi[0m
+2026-11-30T14:20:59.9281898Z [36;1mecho "$HOME/.elan/bin" >> "$GITHUB_PATH"[0m
+2026-11-30T14:20:59.9356076Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-11-30T14:20:59.9356997Z env:
+2026-11-30T14:20:59.9357477Z   UV_PYTHON_INSTALL_DIR: /home/runner/work/_temp/uv-python-dir
+2026-11-30T14:20:59.9358163Z   UV_CACHE_DIR: /home/runner/work/_temp/setup-uv-cache
+2026-11-30T14:20:59.9358697Z   ELAN_VERSION: v4.2.4
+2026-11-30T14:20:59.9359316Z   ELAN_SHA256: 42b94d4244e8353142c456ec0e4ca6528fd898a6c604d4059f494e706e431f63
+2026-11-30T14:20:59.9359926Z ##[endgroup]
+2026-11-30T14:20:59.9766465Z ##[end-action id=__self.__run;outcome=success;conclusion=success;duration_ms=66]
+2026-11-30T14:20:59.9768886Z ##[start-action display=Fetch Mathlib's build cache;id=__self.__run_2]
+2026-11-30T14:20:59.9776900Z ##[end-action id=__self.__run_2;outcome=skipped;conclusion=skipped;duration_ms=0]
+2026-11-30T14:20:59.9779014Z ##[start-action display=Install the Python environment;id=__self.__run_3]
+2026-11-30T14:21:00.0724463Z ##[group]Run uv sync --locked
+2026-11-30T14:21:00.0724940Z [36;1muv sync --locked[0m
+2026-11-30T14:21:00.0772676Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-11-30T14:21:00.0773068Z env:
+2026-11-30T14:21:00.0773372Z   UV_PYTHON_INSTALL_DIR: /home/runner/work/_temp/uv-python-dir
+2026-11-30T14:21:00.0773783Z   UV_CACHE_DIR: /home/runner/work/_temp/setup-uv-cache
+2026-11-30T14:21:00.0774093Z ##[endgroup]
+2026-11-30T14:21:00.2225334Z Downloading cpython-3.14.10-linux-x86_64-gnu (download) (35.2MiB)
+2026-11-30T14:21:00.8943321Z  Downloaded cpython-3.14.10-linux-x86_64-gnu (download)
+2026-11-30T14:21:01.1204124Z Using CPython 3.14.10
+2026-11-30T14:21:01.1204941Z Creating virtual environment at: .venv
+2026-11-30T14:21:01.1241001Z Resolved 132 packages in 0.92ms
+2026-11-30T14:21:01.1300677Z    Building pbc @ file:///home/runner/work/physics-by-construction/physics-by-construction
+2026-11-30T14:21:01.7696998Z       Built pbc @ file:///home/runner/work/physics-by-construction/physics-by-construction
+2026-11-30T14:21:01.7714041Z Prepared 1 package in 642ms
+2026-11-30T14:21:01.9701678Z Installed 115 packages in 198ms
+2026-11-30T14:21:01.9702616Z  + anyio==4.15.1
+2026-11-30T14:21:01.9703155Z  + argon2-cffi==25.1.0
+2026-11-30T14:21:01.9703656Z  + argon2-cffi-bindings==26.1.0
+2026-11-30T14:21:01.9704116Z  + arrow==1.4.0
+2026-11-30T14:21:01.9704494Z  + asttokens==3.0.2
+2026-11-30T14:21:01.9704875Z  + async-lru==2.3.0
+2026-11-30T14:21:01.9705249Z  + attrs==26.1.0
+2026-11-30T14:21:01.9705658Z  + axe-playwright-python==0.1.8
+2026-11-30T14:21:01.9706118Z  + babel==2.18.0
+2026-11-30T14:21:01.9706512Z  + beautifulsoup4==4.15.0
+2026-11-30T14:21:01.9707261Z  + bleach==6.4.0
+2026-11-30T14:21:01.9707665Z  + certifi==2026.7.22
+2026-11-30T14:21:01.9708059Z  + cffi==2.1.1
+2026-11-30T14:21:01.9708444Z  + charset-normalizer==3.5.2
+2026-11-30T14:21:01.9708945Z  + comm==0.2.3
+2026-11-30T14:21:01.9709402Z  + contourpy==1.4.0
+2026-11-30T14:21:01.9709801Z  + cycler==0.12.1
+2026-11-30T14:21:01.9710311Z  + debugpy==1.8.22
+2026-11-30T14:21:01.9710829Z  + defusedxml==0.7.1
+2026-11-30T14:21:01.9711310Z  + executing==2.2.1
+2026-11-30T14:21:01.9711800Z  + fastjsonschema==2.22.2
+2026-11-30T14:21:01.9712241Z  + fonttools==4.66.1
+2026-11-30T14:21:01.9712946Z  + fqdn==1.6.0
+2026-11-30T14:21:01.9721243Z  + greenlet==3.5.6
+2026-11-30T14:21:01.9721631Z  + h11==0.16.0
+2026-11-30T14:21:01.9721979Z  + httpcore==1.0.9
+2026-11-30T14:21:01.9722527Z  + httpx==0.28.1
+2026-11-30T14:21:01.9722882Z  + idna==3.20
+2026-11-30T14:21:01.9723213Z  + iniconfig==2.3.0
+2026-11-30T14:21:01.9723578Z  + ipykernel==7.4.0
+2026-11-30T14:21:01.9723928Z  + ipython==9.17.1
+2026-11-30T14:21:01.9724331Z  + ipython-pygments-lexers==1.1.1
+2026-11-30T14:21:01.9724785Z  + ipywidgets==8.1.9
+2026-11-30T14:21:01.9725162Z  + isoduration==20.11.0
+2026-11-30T14:21:01.9725526Z  + jedi==0.20.0
+2026-11-30T14:21:01.9725870Z  + jinja2==3.1.6
+2026-11-30T14:21:01.9726200Z  + json5==0.15.0
+2026-11-30T14:21:01.9726539Z  + jsonpointer==3.1.1
+2026-11-30T14:21:01.9726909Z  + jsonschema==4.26.0
+2026-11-30T14:21:01.9727313Z  + jsonschema-specifications==2025.9.1
+2026-11-30T14:21:01.9727778Z  + jupyter==1.1.1
+2026-11-30T14:21:01.9728149Z  + jupyter-builder==1.2.3
+2026-11-30T14:21:01.9728878Z  + jupyter-client==8.10.0
+2026-11-30T14:21:01.9729288Z  + jupyter-console==6.6.3
+2026-11-30T14:21:01.9729691Z  + jupyter-core==5.9.1
+2026-11-30T14:21:01.9730073Z  + jupyter-events==0.12.1
+2026-11-30T14:21:01.9730472Z  + jupyter-lsp==2.3.1
+2026-11-30T14:21:01.9730848Z  + jupyter-server==2.21.1
+2026-11-30T14:21:01.9731263Z  + jupyter-server-terminals==0.5.4
+2026-11-30T14:21:01.9731726Z  + jupyterlab==4.6.4
+2026-11-30T14:21:01.9732115Z  + jupyterlab-pygments==0.3.0
+2026-11-30T14:21:01.9732825Z  + jupyterlab-server==2.28.1
+2026-11-30T14:21:01.9733281Z  + jupyterlab-widgets==3.0.17
+2026-11-30T14:21:01.9733692Z  + kiwisolver==1.5.1
+2026-11-30T14:21:01.9734050Z  + lark==1.3.1
+2026-11-30T14:21:01.9734390Z  + markupsafe==3.0.4
+2026-11-30T14:21:01.9734749Z  + matplotlib==3.11.2
+2026-11-30T14:21:01.9735135Z  + matplotlib-inline==0.2.2
+2026-11-30T14:21:01.9735528Z  + mistune==3.3.4
+2026-11-30T14:21:01.9735877Z  + nbclient==0.11.0
+2026-11-30T14:21:01.9736226Z  + nbconvert==7.17.1
+2026-11-30T14:21:01.9736585Z  + nbformat==5.11.1
+2026-11-30T14:21:01.9736986Z  + nest-asyncio2==1.7.3
+2026-11-30T14:21:01.9737445Z  + notebook==7.6.3
+2026-11-30T14:21:01.9737813Z  + notebook-shim==0.2.4
+2026-11-30T14:21:01.9738187Z  + numpy==2.5.5
+2026-11-30T14:21:01.9738531Z  + packaging==26.3
+2026-11-30T14:21:01.9738899Z  + pandocfilters==1.5.1
+2026-11-30T14:21:01.9739275Z  + parso==0.8.7
+2026-11-30T14:21:01.9739960Z  + pbc==0.1.0 (from file:///home/runner/work/physics-by-construction/physics-by-construction)
+2026-11-30T14:21:01.9740736Z  + pexpect==4.9.0
+2026-11-30T14:21:01.9741096Z  + pillow==12.3.0
+2026-11-30T14:21:01.9741459Z  + platformdirs==4.12.3
+2026-11-30T14:21:01.9741837Z  + playwright==1.65.2
+2026-11-30T14:21:01.9742204Z  + pluggy==1.6.0
+2026-11-30T14:21:01.9742837Z  + prometheus-client==0.26.0
+2026-11-30T14:21:01.9743269Z  + prompt-toolkit==3.0.53
+2026-11-30T14:21:01.9743758Z  + psutil==7.2.2
+2026-11-30T14:21:01.9744115Z  + ptyprocess==0.7.0
+2026-11-30T14:21:01.9744479Z  + pure-eval==0.2.4
+2026-11-30T14:21:01.9744850Z  + pycparser==3.0
+2026-11-30T14:21:01.9745196Z  + pygments==2.21.0
+2026-11-30T14:21:01.9745549Z  + pyparsing==3.3.3
+2026-11-30T14:21:01.9745900Z  + pytest==9.2.0
+2026-11-30T14:21:01.9746264Z  + python-dateutil==2.9.0.post0
+2026-11-30T14:21:01.9746710Z  + python-json-logger==4.2.0
+2026-11-30T14:21:01.9747114Z  + pyyaml==6.0.4
+2026-11-30T14:21:01.9747447Z  + pyzmq==27.2.0
+2026-11-30T14:21:01.9747797Z  + quarto-cli==1.11.9
+2026-11-30T14:21:01.9748168Z  + referencing==0.37.0
+2026-11-30T14:21:01.9748782Z  + requests==2.34.2
+2026-11-30T14:21:01.9749171Z  + rfc3339-validator==0.1.4
+2026-11-30T14:21:01.9749582Z  + rfc3986-validator==0.1.1
+2026-11-30T14:21:01.9749987Z  + rfc3987-syntax==1.1.0
+2026-11-30T14:21:01.9750374Z  + rpds-py==2026.9.1
+2026-11-30T14:21:01.9750726Z  + ruff==0.17.6
+2026-11-30T14:21:01.9751066Z  + scipy==1.18.1
+2026-11-30T14:21:01.9751408Z  + send2trash==2.1.0
+2026-11-30T14:21:01.9751756Z  + six==1.17.0
+2026-11-30T14:21:01.9752099Z  + soupsieve==2.10
+2026-11-30T14:21:01.9752611Z  + stack-data==0.6.3
+2026-11-30T14:21:01.9752978Z  + terminado==0.18.1
+2026-11-30T14:21:01.9753352Z  + tinycss2==1.5.1
+2026-11-30T14:21:01.9753693Z  + tornado==6.5.10
+2026-11-30T14:21:01.9754045Z  + traitlets==5.16.1
+2026-11-30T14:21:01.9754429Z  + typing-extensions==4.16.0
+2026-11-30T14:21:01.9754837Z  + tzdata==2026.5
+2026-11-30T14:21:01.9755199Z  + uri-template==1.3.0
+2026-11-30T14:21:01.9755513Z  + urllib3==2.8.0
+2026-11-30T14:21:01.9755714Z  + wcwidth==0.9.2
+2026-11-30T14:21:01.9755945Z  + webcolors==25.10.0
+2026-11-30T14:21:01.9756167Z  + webencodings==0.6.1
+2026-11-30T14:21:01.9756398Z  + websocket-client==1.9.2
+2026-11-30T14:21:01.9756626Z  + wheel==0.48.0
+2026-11-30T14:21:01.9756838Z  + widgetsnbextension==4.0.16
+2026-11-30T14:21:01.9866892Z ##[end-action id=__self.__run_3;outcome=success;conclusion=success;duration_ms=2008]
+2026-11-30T14:21:01.9869358Z ##[start-action display=Install the browser build;id=__self.__run_4]
+2026-11-30T14:21:01.9874962Z ##[end-action id=__self.__run_4;outcome=skipped;conclusion=skipped;duration_ms=0]
+2026-11-30T14:21:01.9913926Z ##[group]Run ./scripts/verify.sh --all --only code
+2026-11-30T14:21:01.9914365Z [36;1m./scripts/verify.sh --all --only code[0m
+2026-11-30T14:21:01.9957507Z shell: /usr/bin/bash -e {0}
+2026-11-30T14:21:01.9957768Z env:
+2026-11-30T14:21:01.9958048Z   UV_PYTHON_INSTALL_DIR: /home/runner/work/_temp/uv-python-dir
+2026-11-30T14:21:01.9958460Z   UV_CACHE_DIR: /home/runner/work/_temp/setup-uv-cache
+2026-11-30T14:21:01.9958762Z ##[endgroup]
+2026-11-30T14:21:02.0155464Z == Agentic project verification ==
+2026-11-30T14:21:02.0738485Z Only the groups: code. A partial run is not a verification and records nothing.
+2026-11-30T14:21:02.1019284Z 
+2026-11-30T14:21:02.1020014Z -- lint: uv run --locked ruff check .
+2026-11-30T14:21:02.4083617Z All checks passed!
+2026-11-30T14:21:02.4119780Z 
+2026-11-30T14:21:02.4120365Z -- format: uv run --locked ruff format --check .
+2026-11-30T14:21:02.6226223Z 1324 files already formatted
+2026-11-30T14:21:02.6267614Z 
+2026-11-30T14:21:02.6268143Z -- unit-tests: uv run --locked pytest tests/unit
+2026-11-30T14:22:04.6977972Z ============================= test session starts ==============================
+2026-11-30T14:22:04.6978939Z platform linux -- Python 3.14.10, pytest-9.2.0, pluggy-1.6.0
+2026-11-30T14:22:04.6979691Z rootdir: /home/runner/work/physics-by-construction/physics-by-construction
+2026-11-30T14:22:04.6980340Z configfile: pyproject.toml
+2026-11-30T14:22:04.6980750Z plugins: platformdirs-4.12.3, anyio-4.15.1
+2026-11-30T14:22:04.6981196Z collected 5242 items
+2026-11-30T14:22:04.6981395Z 
+2026-11-30T14:22:04.7017909Z tests/unit/test_acceptance.py ...                                        [  0%]
+2026-11-30T14:22:08.7115720Z tests/unit/test_adaptive_phased_array_beam_steering_experiment.py ...... [  0%]
+2026-11-30T14:22:08.7131128Z ..                                                                       [  0%]
+2026-11-30T14:22:09.2158752Z tests/unit/test_advection_and_diffusion_experiment.py .......            [  0%]
+2026-11-30T14:22:12.8983356Z tests/unit/test_agent_experiment_experiment.py .......                   [  0%]
+2026-11-30T14:22:13.1216117Z tests/unit/test_agent_proposed_proof_experiment.py ..............        [  0%]
+2026-11-30T14:22:15.5635333Z tests/unit/test_agent_versus_non_agent_baselines_experiment.py .......   [  0%]
+2026-11-30T14:22:15.5712584Z tests/unit/test_agents_anthropic.py .............                        [  1%]
+2026-11-30T14:22:15.7409044Z tests/unit/test_agents_boundary.py ..................................... [  1%]
+2026-11-30T14:22:15.8029472Z ......................                                                   [  2%]
+2026-11-30T14:22:16.0319737Z tests/unit/test_agents_design.py ...................................     [  2%]
+2026-11-30T14:22:16.9303633Z tests/unit/test_agents_hunter.py ....................................... [  3%]
+2026-11-30T14:22:18.5937305Z .....                                                                    [  3%]
+2026-11-30T14:22:18.6080490Z tests/unit/test_agents_local.py .........................                [  4%]
+2026-11-30T14:22:18.6097792Z tests/unit/test_agents_openai.py ...                                     [  4%]
+2026-11-30T14:22:18.6754766Z tests/unit/test_agents_pictures.py ....                                  [  4%]
+2026-11-30T14:22:18.6881889Z tests/unit/test_agents_replay.py ..........                              [  4%]
+2026-11-30T14:22:18.7027390Z tests/unit/test_agents_secrets.py ...............                        [  4%]
+2026-11-30T14:22:18.7240916Z tests/unit/test_agents_tools.py ....................................     [  5%]
+2026-11-30T14:22:18.8964915Z tests/unit/test_agents_vision.py ................                        [  5%]
+2026-11-30T14:22:21.2926690Z tests/unit/test_analog_discovery.py .................................... [  6%]
+2026-11-30T14:22:23.0306989Z ...........                                                              [  6%]
+2026-11-30T14:22:23.0329814Z tests/unit/test_analog_discovery_device.py sssss                         [  6%]
+2026-11-30T14:22:23.9204248Z tests/unit/test_arrays.py ..............                                 [  7%]
+2026-11-30T14:22:24.9341828Z tests/unit/test_astrophysics.py ........................................ [  7%]
+2026-11-30T14:22:25.3560464Z ................                                                         [  8%]
+2026-11-30T14:22:26.8480622Z tests/unit/test_atlas.py ............................................... [  9%]
+2026-11-30T14:22:28.3363545Z .................................................                        [  9%]
+2026-11-30T14:22:57.7072263Z tests/unit/test_atomic_spectroscopy_experiment.py ...................... [ 10%]
+2026-11-30T14:22:57.7087008Z .                                                                        [ 10%]
+2026-11-30T14:22:58.0158363Z tests/unit/test_authoring.py ........................................... [ 11%]
+2026-11-30T14:22:58.7755829Z ..................................................................       [ 12%]
+2026-11-30T14:23:16.3429004Z tests/unit/test_automated_analysis_pipelines_experiment.py ...........   [ 12%]
+2026-11-30T14:23:56.8702628Z tests/unit/test_autonomous_physics_lab_experiment.py .............       [ 12%]
+2026-11-30T14:23:58.3405901Z tests/unit/test_bell_test.py ........................                    [ 13%]
+2026-11-30T14:23:58.3781310Z tests/unit/test_benchmark.py ................................            [ 14%]
+2026-11-30T14:23:59.9196602Z tests/unit/test_bifurcation.py ............                              [ 14%]
+2026-11-30T14:24:00.1685203Z tests/unit/test_black_box_force_law_experiment.py ....                   [ 14%]
+2026-11-30T14:24:00.3591534Z tests/unit/test_boundary_layer.py ........                               [ 14%]
+2026-11-30T14:24:00.4681505Z tests/unit/test_bounded_lab.py ............                              [ 14%]
+2026-11-30T14:24:00.9501755Z tests/unit/test_brownian.py .........                                    [ 14%]
+2026-11-30T14:24:22.6315644Z tests/unit/test_brownian_motion_tracking_experiment.py ................. [ 15%]
+2026-11-30T14:24:27.1249369Z ...........                                                              [ 15%]
+2026-11-30T14:25:23.5345299Z tests/unit/test_campaign.py ........................                     [ 15%]
+2026-11-30T14:25:24.8121340Z tests/unit/test_chaos.py ........                                        [ 16%]
+2026-11-30T14:25:26.3285423Z tests/unit/test_charged_particles_in_fields_experiment.py ......         [ 16%]
+2026-11-30T14:25:43.3705137Z tests/unit/test_checkable_reports_and_research_memory_experiment.py .... [ 16%]
+2026-11-30T14:25:59.6632488Z ......                                                                   [ 16%]
+2026-11-30T14:25:59.6718911Z tests/unit/test_chirp.py .........                                       [ 16%]
+2026-11-30T14:25:59.8110499Z tests/unit/test_chirp_law_proved_experiment.py ...                       [ 16%]
+2026-11-30T14:25:59.9049357Z tests/unit/test_circuits.py .............                                [ 16%]
+2026-11-30T14:26:04.3369528Z tests/unit/test_coding_agent_boundary.py ............................... [ 17%]
+2026-11-30T14:26:07.8200506Z .........                                                                [ 17%]
+2026-11-30T14:26:07.8278592Z tests/unit/test_coil_parallel_capacitor.py ............                  [ 17%]
+2026-11-30T14:26:08.1006778Z tests/unit/test_collision_momentum_proved_experiment.py ...              [ 17%]
+2026-11-30T14:26:11.7346228Z tests/unit/test_comparison.py ..............                             [ 18%]
+2026-11-30T14:26:11.9622262Z tests/unit/test_conduction.py ..............                             [ 18%]
+2026-11-30T14:26:13.3554750Z tests/unit/test_cosmic_expansion_experiment.py .....                     [ 18%]
+2026-11-30T14:26:17.3217372Z tests/unit/test_counterexample_hunter_experiment.py ........             [ 18%]
+2026-11-30T14:26:20.9925780Z tests/unit/test_crystal_lattices_and_phonons_experiment.py ......        [ 18%]
+2026-11-30T14:26:23.6075166Z tests/unit/test_curriculum.py .......................................... [ 19%]
+2026-11-30T14:26:32.6643258Z .....................                                                    [ 19%]
+2026-11-30T14:27:02.6195581Z tests/unit/test_cylinder_wake_piv_lab_experiment.py .................... [ 20%]
+2026-11-30T14:27:04.9564602Z .......                                                                  [ 20%]
+2026-11-30T14:27:06.4090077Z tests/unit/test_damped_pendulum.py ..............                        [ 20%]
+2026-11-30T14:27:09.0897402Z tests/unit/test_data_ad3_bench_2026_11.py ........                       [ 20%]
+2026-11-30T14:27:19.2416757Z tests/unit/test_data_ad3_rlc_coil_followup.py .......                    [ 21%]
+2026-11-30T14:27:20.5479250Z tests/unit/test_data_ad3_rlc_pilot.py ..........                         [ 21%]
+2026-11-30T14:27:21.1073196Z tests/unit/test_data_analysis.py ............................            [ 21%]
+2026-11-30T14:27:21.7631513Z tests/unit/test_data_bulk_water.py ..................                    [ 22%]
+2026-11-30T14:27:21.8015982Z tests/unit/test_data_cobe_firas.py ........                              [ 22%]
+2026-11-30T14:27:21.8487158Z tests/unit/test_data_cylinder_wake.py ..........                         [ 22%]
+2026-11-30T14:27:22.2700303Z tests/unit/test_data_dwd_soil.py ..........                              [ 22%]
+2026-11-30T14:27:22.2957584Z tests/unit/test_data_grazing_flow_hwa.py .......                         [ 22%]
+2026-11-30T14:27:23.0653224Z tests/unit/test_data_kamchatka_tsunami.py .......                        [ 22%]
+2026-11-30T14:27:23.4026542Z tests/unit/test_data_lab_card.py ..........................              [ 23%]
+2026-11-30T14:27:24.2932938Z tests/unit/test_data_lycopodium.py .........                             [ 23%]
+2026-11-30T14:27:24.6186299Z tests/unit/test_data_ost_hotwire.py .....                                [ 23%]
+2026-11-30T14:29:25.9964154Z tests/unit/test_data_plotting.py ....................................    [ 24%]
+2026-11-30T14:29:26.0484428Z tests/unit/test_data_publish.py ...........                              [ 24%]
+2026-11-30T14:29:31.2220922Z tests/unit/test_data_registry.py ..................                      [ 24%]
+2026-11-30T14:29:54.0658629Z tests/unit/test_data_samples.py ..........................               [ 25%]
+2026-11-30T14:29:57.1776402Z tests/unit/test_data_sdss_balmer.py ..................                   [ 25%]
+2026-11-30T14:29:59.0541331Z tests/unit/test_data_sparc_rotmod.py .............                       [ 26%]
+2026-11-30T14:30:16.3945804Z tests/unit/test_data_srm660c.py .........                                [ 26%]
+2026-11-30T14:30:40.4829058Z tests/unit/test_data_tess_wasp18.py ...............                      [ 26%]
+2026-11-30T14:30:41.0715263Z tests/unit/test_data_tudelft_boundary_layer.py .........                 [ 26%]
+2026-11-30T14:30:41.1688839Z tests/unit/test_data_use.py ......................                       [ 27%]
+2026-11-30T14:30:41.5471115Z tests/unit/test_data_xu_pendulum.py ..........                           [ 27%]
+2026-11-30T14:30:51.2265486Z tests/unit/test_defects_and_material_properties_experiment.py ......     [ 27%]
+2026-11-30T14:30:52.3388720Z tests/unit/test_defining_scientific_quality_experiment.py .....          [ 27%]
+2026-11-30T14:30:52.3674907Z tests/unit/test_design.py .............................................. [ 28%]
+2026-11-30T14:30:52.3864102Z ................................                                         [ 28%]
+2026-11-30T14:30:52.3893132Z tests/unit/test_diffraction.py .....                                     [ 29%]
+2026-11-30T14:30:57.2254290Z tests/unit/test_diffraction_and_imaging_experiment.py ...                [ 29%]
+2026-11-30T14:31:01.1636707Z tests/unit/test_discovering_conservation_laws_experiment.py .......      [ 29%]
+2026-11-30T14:31:03.8261451Z tests/unit/test_discovering_differential_equations_experiment.py ....... [ 29%]
+2026-11-30T14:31:03.8264745Z                                                                          [ 29%]
+2026-11-30T14:31:08.7790262Z tests/unit/test_discovering_gravity_experiment.py ....                   [ 29%]
+2026-11-30T14:31:09.2366167Z tests/unit/test_discovery.py ........................................... [ 30%]
+2026-11-30T14:31:09.2683448Z .........                                                                [ 30%]
+2026-11-30T14:31:52.8290256Z tests/unit/test_discovery_lab.py ................................        [ 31%]
+2026-11-30T14:33:42.8917919Z tests/unit/test_discovery_lab_results.py ...........F....F..FF.....F.... [ 31%]
+2026-11-30T14:34:28.7799179Z ..F..............                                                        [ 31%]
+2026-11-30T14:34:33.4971095Z tests/unit/test_discovery_under_noise_experiment.py ...........          [ 32%]
+2026-11-30T14:34:38.3285308Z tests/unit/test_discrepancies_and_follow_up_experiments_experiment.py .. [ 32%]
+2026-11-30T14:34:42.2990836Z ......                                                                   [ 32%]
+2026-11-30T14:34:48.9428073Z tests/unit/test_double_pendulum_chaos_experiment.py ....                 [ 32%]
+2026-11-30T14:34:49.3941237Z tests/unit/test_drag.py ..............                                   [ 32%]
+2026-11-30T14:34:49.4037272Z tests/unit/test_dynamics.py ...............                              [ 32%]
+2026-11-30T14:34:49.4170773Z tests/unit/test_educators.py .........                                   [ 33%]
+2026-11-30T14:34:50.0866127Z tests/unit/test_elasticity_and_deformation_experiment.py .....           [ 33%]
+2026-11-30T14:34:51.9055399Z tests/unit/test_electric_fields_and_potential_experiment.py .....        [ 33%]
+2026-11-30T14:34:52.4844367Z tests/unit/test_electromagnetism.py .........................            [ 33%]
+2026-11-30T14:34:53.1105805Z tests/unit/test_electronic_band_structure_experiment.py ......           [ 33%]
+2026-11-30T14:34:53.1146225Z tests/unit/test_energy.py ....                                           [ 33%]
+2026-11-30T14:34:57.7118184Z tests/unit/test_energy_conservation_experiment.py ....                   [ 34%]
+2026-11-30T14:34:58.0891815Z tests/unit/test_entropy_from_ensembles_experiment.py ...                 [ 34%]
+2026-11-30T14:34:58.1606017Z tests/unit/test_equations.py ...........                                 [ 34%]
+2026-11-30T14:35:03.4006743Z tests/unit/test_equations_from_noisy_trajectories_experiment.py .....    [ 34%]
+2026-11-30T14:36:42.7677683Z tests/unit/test_evidence.py ...........                                  [ 34%]
+2026-11-30T14:36:42.7966068Z tests/unit/test_evidence_map_import.py .                                 [ 34%]
+2026-11-30T14:36:43.0239236Z tests/unit/test_evidence_pilot.py .............                          [ 34%]
+2026-11-30T14:36:43.0335170Z tests/unit/test_evidence_records.py .............                        [ 35%]
+2026-11-30T14:36:43.0509922Z tests/unit/test_evidence_report.py .................                     [ 35%]
+2026-11-30T14:36:43.1573395Z tests/unit/test_evidence_resumable.py ....................               [ 35%]
+2026-11-30T14:36:43.1610207Z tests/unit/test_evidence_reviewers.py ........                           [ 35%]
+2026-11-30T14:36:45.5081803Z tests/unit/test_evidence_robustness.py ...........................       [ 36%]
+2026-11-30T14:36:45.6141503Z tests/unit/test_evidence_sealed.py ........                              [ 36%]
+2026-11-30T14:36:45.6187128Z tests/unit/test_execution_settings.py ........                           [ 36%]
+2026-11-30T14:37:51.8021478Z tests/unit/test_exoplanet_light_curves_experiment.py ................... [ 37%]
+2026-11-30T14:37:53.9865220Z ......                                                                   [ 37%]
+2026-11-30T14:37:59.2533403Z tests/unit/test_exoplanet_transit_experiment.py .....                    [ 37%]
+2026-11-30T14:38:00.6939690Z tests/unit/test_experiment.py .............                              [ 37%]
+2026-11-30T14:38:22.8847368Z tests/unit/test_experiment_specification_experiment.py ................  [ 37%]
+2026-11-30T14:38:27.5648688Z tests/unit/test_experimental_design_agent_experiment.py ......           [ 38%]
+2026-11-30T14:38:27.7681373Z tests/unit/test_explorer.py .........                                    [ 38%]
+2026-11-30T14:38:31.0786489Z tests/unit/test_failure_analysis_and_reviewer_evaluation_experiment.py . [ 38%]
+2026-11-30T14:38:31.0817808Z .....                                                                    [ 38%]
+2026-11-30T14:38:33.1018182Z tests/unit/test_faradays_law_and_induction_experiment.py .....           [ 38%]
+2026-11-30T14:38:33.1404170Z tests/unit/test_fdtd.py .....................                            [ 38%]
+2026-11-30T14:38:33.6552760Z tests/unit/test_fem.py ..................................                [ 39%]
+2026-11-30T14:38:34.9234216Z tests/unit/test_figure_credits.py .......                                [ 39%]
+2026-11-30T14:44:01.3612031Z tests/unit/test_figure_language.py ..................................... [ 40%]
+2026-11-30T14:44:38.4076813Z ........................................................................ [ 41%]
+2026-11-30T14:45:12.3346805Z ....................................                                     [ 42%]
+2026-11-30T14:45:22.4928784Z tests/unit/test_figure_provenance.py ................................... [ 43%]
+2026-11-30T14:45:22.8293750Z ...........                                                              [ 43%]
+2026-11-30T14:45:23.9901916Z tests/unit/test_finite_volume_methods_and_conservation_laws_experiment.py . [ 43%]
+2026-11-30T14:45:25.1490301Z .....                                                                    [ 43%]
+2026-11-30T14:45:25.2559688Z tests/unit/test_fluids.py .............................................. [ 44%]
+2026-11-30T14:45:25.5216429Z ........................................................................ [ 45%]
+2026-11-30T14:45:25.7889246Z ........................................................................ [ 47%]
+2026-11-30T14:45:25.9186618Z ....................................................                     [ 47%]
+2026-11-30T14:45:25.9218070Z tests/unit/test_flume.py ....                                            [ 48%]
+2026-11-30T14:45:26.0914981Z tests/unit/test_force_lab.py ...................                         [ 48%]
+2026-11-30T14:45:28.1076978Z tests/unit/test_from_finite_differences_to_finite_elements_experiment.py . [ 48%]
+2026-11-30T14:45:28.1112003Z .....                                                                    [ 48%]
+2026-11-30T14:45:37.6567023Z tests/unit/test_from_question_to_research_plan_experiment.py ..........  [ 48%]
+2026-11-30T14:46:17.6092791Z tests/unit/test_galaxy_rotation_curves_experiment.py ................... [ 49%]
+2026-11-30T14:46:23.7488422Z .......                                                                  [ 49%]
+2026-11-30T14:46:24.1810956Z tests/unit/test_gas.py .................                                 [ 49%]
+2026-11-30T14:46:36.9412074Z tests/unit/test_generalisation_lab.py .......                            [ 49%]
+2026-11-30T14:46:47.6811455Z tests/unit/test_generalisation_to_unseen_systems_experiment.py ......    [ 49%]
+2026-11-30T14:46:48.3474382Z tests/unit/test_generating_and_selecting_research_ideas_experiment.py .. [ 49%]
+2026-11-30T14:46:49.3521374Z ........                                                                 [ 50%]
+2026-11-30T14:46:49.3582015Z tests/unit/test_glossary.py ........                                     [ 50%]
+2026-11-30T14:46:49.5868084Z tests/unit/test_glossary_definitions.py ...                              [ 50%]
+2026-11-30T14:46:51.2004623Z tests/unit/test_gravitational_lensing_experiment.py .....                [ 50%]
+2026-11-30T14:46:51.9113719Z tests/unit/test_gravitational_wave_chirp_experiment.py .....             [ 50%]
+2026-11-30T14:47:20.5338866Z tests/unit/test_gravitational_wave_strain_experiment.py .........        [ 50%]
+2026-11-30T14:47:23.5585869Z tests/unit/test_gravity_lab.py .......                                   [ 50%]
+2026-11-30T14:47:38.4568948Z tests/unit/test_gwstrain.py ...........                                  [ 50%]
+2026-11-30T14:47:42.3679757Z tests/unit/test_halo.py .......                                          [ 51%]
+2026-11-30T14:47:44.0319057Z tests/unit/test_hamiltonian.py ..........                                [ 51%]
+2026-11-30T14:47:45.6612609Z tests/unit/test_hamiltonian_mechanics_experiment.py ....                 [ 51%]
+2026-11-30T14:47:50.0611767Z tests/unit/test_harmonic_oscillator_experiment.py ....                   [ 51%]
+2026-11-30T14:47:52.6296854Z tests/unit/test_heat_conduction_and_diffusion_experiment.py .......      [ 51%]
+2026-11-30T14:47:53.0224207Z tests/unit/test_heat_engines_and_thermodynamic_cycles_experiment.py .... [ 51%]
+2026-11-30T14:47:53.0228418Z                                                                          [ 51%]
+2026-11-30T14:47:53.8268072Z tests/unit/test_hidden_variables_experiment.py .......                   [ 51%]
+2026-11-30T14:47:55.1448598Z tests/unit/test_home.py ...........................................      [ 52%]
+2026-11-30T14:47:59.0355820Z tests/unit/test_home_opening_experiment.py .......                       [ 52%]
+2026-11-30T14:47:59.0821492Z tests/unit/test_hydrogen.py ......                                       [ 52%]
+2026-11-30T14:47:59.1249403Z tests/unit/test_improvement.py ...........                               [ 53%]
+2026-11-30T14:47:59.6877923Z tests/unit/test_independent_scoring_and_sealed_evaluation_experiment.py . [ 53%]
+2026-11-30T14:47:59.6899669Z ...                                                                      [ 53%]
+2026-11-30T14:48:00.4600090Z tests/unit/test_instructor_pack_numerical_integrators.py ..              [ 53%]
+2026-11-30T14:48:00.5540381Z tests/unit/test_instrument_channels.py .........                         [ 53%]
+2026-11-30T14:48:06.4453515Z tests/unit/test_instrument_conformance.py ...................            [ 53%]
+2026-11-30T14:48:09.2300799Z tests/unit/test_instrument_waveforms.py ...................              [ 54%]
+2026-11-30T14:48:09.8493824Z tests/unit/test_instruments.py ..............................            [ 54%]
+2026-11-30T14:48:10.2549577Z tests/unit/test_integrators.py ..............                            [ 54%]
+2026-11-30T14:48:12.2626631Z tests/unit/test_interactive_discovery_benchmarks_experiment.py ........  [ 55%]
+2026-11-30T14:48:13.5655841Z tests/unit/test_interference_and_resonance_experiment.py ....            [ 55%]
+2026-11-30T14:48:13.8530012Z tests/unit/test_interpretable_physics_explanations_experiment.py ....... [ 55%]
+2026-11-30T14:48:13.8544758Z ..                                                                       [ 55%]
+2026-11-30T14:48:15.0676745Z tests/unit/test_introductions.py ....................................... [ 56%]
+2026-11-30T14:48:17.7005891Z ........................................................................ [ 57%]
+2026-11-30T14:48:18.0233729Z ...............                                                          [ 57%]
+2026-11-30T14:48:18.1743890Z tests/unit/test_invariant_lab.py .....                                   [ 57%]
+2026-11-30T14:48:18.8098572Z tests/unit/test_invariants.py ........                                   [ 57%]
+2026-11-30T14:48:19.1143118Z tests/unit/test_inverse.py ...........                                   [ 58%]
+2026-11-30T14:48:32.9941506Z tests/unit/test_inverse_optics_experiment.py ...                         [ 58%]
+2026-11-30T14:49:07.1883905Z tests/unit/test_inverse_physics_experiment.py .........                  [ 58%]
+2026-11-30T14:49:09.3333836Z tests/unit/test_investigation.py .................                       [ 58%]
+2026-11-30T14:49:18.4174758Z tests/unit/test_ising_model_and_phase_transitions_experiment.py .....    [ 58%]
+2026-11-30T14:49:19.2760522Z tests/unit/test_journey.py ............................................. [ 59%]
+2026-11-30T14:49:20.1243681Z ...................                                                      [ 59%]
+2026-11-30T14:49:30.6059617Z tests/unit/test_kepler_orbit_experiment.py ....                          [ 60%]
+2026-11-30T14:49:30.6137473Z tests/unit/test_kinematics.py .........                                  [ 60%]
+2026-11-30T14:49:31.5621736Z tests/unit/test_kinematics_experiment.py ......                          [ 60%]
+2026-11-30T14:49:38.1399487Z tests/unit/test_kinetic_theory_of_gases_experiment.py ...                [ 60%]
+2026-11-30T14:49:38.2164172Z tests/unit/test_lagrangian.py ...........                                [ 60%]
+2026-11-30T14:49:40.2962130Z tests/unit/test_lagrangian_mechanics_experiment.py ....                  [ 60%]
+2026-11-30T14:49:40.6282004Z tests/unit/test_latent_lab.py ........                                   [ 60%]
+2026-11-30T14:49:40.6977397Z tests/unit/test_lean_authoring.py .....................                  [ 61%]
+2026-11-30T14:49:40.7201433Z tests/unit/test_lean_exercises.py ................                       [ 61%]
+2026-11-30T14:49:40.8489264Z tests/unit/test_lean_exercises_on_your_machine_experiment.py ..          [ 61%]
+2026-11-30T14:49:40.9439185Z tests/unit/test_learning_path.py ....................................... [ 62%]
+2026-11-30T14:49:41.3113572Z ............                                                             [ 62%]
+2026-11-30T14:49:42.6401023Z tests/unit/test_lesson_header.py ....                                    [ 62%]
+2026-11-30T14:49:42.7641806Z tests/unit/test_lesson_template_experiment.py .                          [ 62%]
+2026-11-30T14:49:43.1413114Z tests/unit/test_literature_and_evidence_maps_experiment.py ........      [ 62%]
+2026-11-30T14:50:09.2999766Z tests/unit/test_lycopodium_diffraction_lab_experiment.py ............... [ 63%]
+2026-11-30T14:50:21.5535925Z ............                                                             [ 63%]
+2026-11-30T14:50:29.7492629Z tests/unit/test_many_body_gravitation_experiment.py ......               [ 63%]
+2026-11-30T14:50:30.0403636Z tests/unit/test_materials.py .........................................   [ 64%]
+2026-11-30T14:50:31.1067574Z tests/unit/test_maxwells_equations_and_fdtd_experiment.py ......         [ 64%]
+2026-11-30T14:50:31.2073779Z tests/unit/test_measurement.py ............                              [ 64%]
+2026-11-30T14:50:44.7434335Z tests/unit/test_measurement_campaigns_experiment.py ........             [ 64%]
+2026-11-30T14:52:08.2049409Z tests/unit/test_measurement_quality_experiment.py ................       [ 65%]
+2026-11-30T14:52:08.2069945Z tests/unit/test_menu_script.py ...                                       [ 65%]
+2026-11-30T14:52:10.1059760Z tests/unit/test_microwave_sparameter_lab_experiment.py ................. [ 65%]
+2026-11-30T14:52:25.1987432Z .............                                                            [ 65%]
+2026-11-30T14:52:25.4068844Z tests/unit/test_modified_force_law_experiment.py ....                    [ 65%]
+2026-11-30T14:52:29.1725192Z tests/unit/test_modified_gravity_experiment.py .....                     [ 65%]
+2026-11-30T14:52:39.4565713Z tests/unit/test_molecular_dynamics_experiment.py ....                    [ 65%]
+2026-11-30T14:52:42.1062755Z tests/unit/test_momentum_and_collisions_experiment.py ....               [ 65%]
+2026-11-30T14:52:54.9688760Z tests/unit/test_multimodal_physics_reasoning_experiment.py .......       [ 66%]
+2026-11-30T14:52:54.9993722Z tests/unit/test_navier_stokes.py ................                        [ 66%]
+2026-11-30T14:52:58.5905228Z tests/unit/test_navier_stokes_fundamentals_experiment.py .....           [ 66%]
+2026-11-30T14:52:58.9941981Z tests/unit/test_nbody.py .......                                         [ 66%]
+2026-11-30T14:52:59.3517728Z tests/unit/test_needle.py .............                                  [ 66%]
+2026-11-30T14:53:03.5310292Z tests/unit/test_networks.py ..............                               [ 67%]
+2026-11-30T14:53:04.0958031Z tests/unit/test_newtons_laws_experiment.py ....                          [ 67%]
+2026-11-30T14:53:05.9697407Z tests/unit/test_noise_lab.py .........                                   [ 67%]
+2026-11-30T14:53:09.8457330Z tests/unit/test_nonlinear_dynamics_and_bifurcations_experiment.py .....  [ 67%]
+2026-11-30T14:53:14.6473629Z tests/unit/test_numerical_integrators_experiment.py ....                 [ 67%]
+2026-11-30T14:53:14.6501441Z tests/unit/test_observations.py .....                                    [ 67%]
+2026-11-30T14:53:15.2774837Z tests/unit/test_open_quantum_systems_experiment.py ....                  [ 67%]
+2026-11-30T14:53:15.4333658Z tests/unit/test_optics.py ..........................                     [ 68%]
+2026-11-30T14:53:15.5033091Z tests/unit/test_orbit.py ............................................... [ 69%]
+2026-11-30T14:53:17.8962178Z ............                                                             [ 69%]
+2026-11-30T14:53:17.9079043Z tests/unit/test_oscillator.py .............                              [ 69%]
+2026-11-30T14:53:18.0413332Z tests/unit/test_package.py ...................                           [ 69%]
+2026-11-30T14:53:26.2750516Z tests/unit/test_particle_based_fluid_simulation_experiment.py .....      [ 70%]
+2026-11-30T14:53:26.7275932Z tests/unit/test_particles.py ...................                         [ 70%]
+2026-11-30T14:53:54.8088731Z tests/unit/test_particles_in_a_box_experiment.py ............            [ 70%]
+2026-11-30T14:53:55.1172241Z tests/unit/test_pendulum.py ...........                                  [ 70%]
+2026-11-30T14:54:16.1721428Z tests/unit/test_pendulum_measurements_experiment.py .................... [ 71%]
+2026-11-30T14:54:20.4903135Z .......                                                                  [ 71%]
+2026-11-30T14:54:20.6945409Z tests/unit/test_periodic_conduction.py .....                             [ 71%]
+2026-11-30T14:54:59.5909345Z tests/unit/test_physics_lab.py ......................................    [ 72%]
+2026-11-30T14:55:33.0186523Z tests/unit/test_physics_lab_campaigns.py ............................... [ 72%]
+2026-11-30T14:55:35.3739195Z ................                                                         [ 73%]
+2026-11-30T14:55:44.9150021Z tests/unit/test_physics_lab_protocols.py .........................       [ 73%]
+2026-11-30T14:55:55.6157399Z tests/unit/test_pipeline.py ...............                              [ 73%]
+2026-11-30T14:55:55.6375785Z tests/unit/test_piv.py .........                                         [ 74%]
+2026-11-30T14:55:56.6360544Z tests/unit/test_polarisation_and_maluss_law_experiment.py ...            [ 74%]
+2026-11-30T14:55:57.1053531Z tests/unit/test_prerequisite_graph.py ............                       [ 74%]
+2026-11-30T14:56:00.9243216Z tests/unit/test_previews.py .........                                    [ 74%]
+2026-11-30T14:56:01.4946629Z tests/unit/test_prior_knowledge_in_discovery_experiment.py ........      [ 74%]
+2026-11-30T14:56:03.0157027Z tests/unit/test_products_boundary.py ................................... [ 75%]
+2026-11-30T14:56:04.1419288Z ..........................................                               [ 76%]
+2026-11-30T14:56:04.1463243Z tests/unit/test_progress.py .......                                      [ 76%]
+2026-11-30T14:56:04.8242831Z tests/unit/test_projectile.py ............                               [ 76%]
+2026-11-30T14:56:08.0832842Z tests/unit/test_projectile_with_drag_experiment.py ....                  [ 76%]
+2026-11-30T14:56:08.0967151Z tests/unit/test_proof_lab.py ......................                      [ 76%]
+2026-11-30T14:56:08.3263246Z tests/unit/test_proving_what_the_simulation_showed_experiment.py ....    [ 77%]
+2026-11-30T14:56:08.3693588Z tests/unit/test_quality.py ........                                      [ 77%]
+2026-11-30T14:56:08.5887265Z tests/unit/test_quantum.py ..................                            [ 77%]
+2026-11-30T14:56:08.9673905Z tests/unit/test_quantum_entanglement_experiment.py ....                  [ 77%]
+2026-11-30T14:56:09.3992604Z tests/unit/test_quantum_harmonic_oscillator_experiment.py ....           [ 77%]
+2026-11-30T14:56:12.4864187Z tests/unit/test_quantum_measurement_statistics_experiment.py ........... [ 77%]
+2026-11-30T14:56:13.4153179Z ..                                                                       [ 77%]
+2026-11-30T14:56:14.4203551Z tests/unit/test_quantum_spin.py ...........................              [ 78%]
+2026-11-30T14:56:16.9200928Z tests/unit/test_quantum_tunnelling_experiment.py ....                    [ 78%]
+2026-11-30T14:56:17.1440689Z tests/unit/test_random_walks_and_diffusion_experiment.py ...             [ 78%]
+2026-11-30T14:56:24.2776944Z tests/unit/test_reconstructing_the_2025_kamchatka_tsunami_experiment.py . [ 78%]
+2026-11-30T14:56:45.5844047Z .....................................                                    [ 79%]
+2026-11-30T14:56:46.1980221Z tests/unit/test_refraction_and_snells_law_experiment.py ...              [ 79%]
+2026-11-30T14:56:47.9101919Z tests/unit/test_relativistic_orbits_experiment.py .......                [ 79%]
+2026-11-30T14:56:48.2682896Z tests/unit/test_research_followup.py .......................             [ 79%]
+2026-11-30T14:56:49.0339623Z tests/unit/test_research_ideas.py .............                          [ 80%]
+2026-11-30T14:56:49.5450764Z tests/unit/test_research_literature.py ................................. [ 80%]
+2026-11-30T14:56:49.5529900Z ........                                                                 [ 80%]
+2026-11-30T14:56:49.5556384Z tests/unit/test_research_memory.py .....                                 [ 81%]
+2026-11-30T14:56:57.2077811Z tests/unit/test_research_plan.py ...................                     [ 81%]
+2026-11-30T14:56:57.2163584Z tests/unit/test_research_report.py .............                         [ 81%]
+2026-11-30T14:57:01.9848353Z tests/unit/test_research_workspace.py ................................   [ 82%]
+2026-11-30T14:57:02.0596027Z tests/unit/test_research_workspace_original.py ......................... [ 82%]
+2026-11-30T14:57:48.9733370Z ............................................................             [ 83%]
+2026-11-30T14:57:51.0365520Z tests/unit/test_resonance.py ...........                                 [ 84%]
+2026-11-30T14:57:57.1383002Z tests/unit/test_resonance_experiment.py ....                             [ 84%]
+2026-11-30T14:57:57.4521828Z tests/unit/test_review_lab.py .....................                      [ 84%]
+2026-11-30T14:58:00.9739557Z tests/unit/test_review_panel.py ...............                          [ 84%]
+2026-11-30T14:58:02.3667775Z tests/unit/test_rigid_body.py ..........                                 [ 85%]
+2026-11-30T14:58:06.7606656Z tests/unit/test_rlc_circuit_measurements_experiment.py ............      [ 85%]
+2026-11-30T14:58:19.2547489Z tests/unit/test_rlc_circuits_and_resonance_experiment.py .....           [ 85%]
+2026-11-30T14:58:26.5744570Z tests/unit/test_robustness_and_statistical_uncertainty_experiment.py ... [ 85%]
+2026-11-30T14:58:26.5769260Z ....                                                                     [ 85%]
+2026-11-30T14:58:26.6463184Z tests/unit/test_rotation_curves.py ........                              [ 85%]
+2026-11-30T14:58:27.4766440Z tests/unit/test_rotational_motion_experiment.py ......                   [ 85%]
+2026-11-30T14:58:28.7187229Z tests/unit/test_route.py .............                                   [ 86%]
+2026-11-30T14:58:28.7220688Z tests/unit/test_sample.py ......                                         [ 86%]
+2026-11-30T14:58:29.9847493Z tests/unit/test_schrodinger_equation_experiment.py ....                  [ 86%]
+2026-11-30T14:58:53.0312943Z tests/unit/test_scientific_research_workspace_experiment.py ...........  [ 86%]
+2026-11-30T14:58:55.7998290Z tests/unit/test_scientific_review_experiment.py .........                [ 86%]
+2026-11-30T14:58:58.4402087Z tests/unit/test_shallow_water_equations_experiment.py ......             [ 86%]
+2026-11-30T14:58:58.4481508Z tests/unit/test_shards.py ...............                                [ 87%]
+2026-11-30T14:58:58.9964105Z tests/unit/test_shock_waves_and_burgers_equation_experiment.py ......    [ 87%]
+2026-11-30T14:59:04.4252137Z tests/unit/test_simulators_and_instruments_experiment.py ...........     [ 87%]
+2026-11-30T14:59:04.6623095Z tests/unit/test_site_chrome.py ............                              [ 87%]
+2026-11-30T14:59:18.9948968Z tests/unit/test_skills_boundary.py .........                             [ 87%]
+2026-11-30T14:59:19.1401593Z tests/unit/test_skills_config.py .................................       [ 88%]
+2026-11-30T14:59:31.2105146Z tests/unit/test_soil_temperature_measurements_experiment.py ............ [ 88%]
+2026-11-30T14:59:44.4059495Z ...........                                                              [ 88%]
+2026-11-30T14:59:49.6670709Z tests/unit/test_sound_and_the_doppler_effect_experiment.py ...           [ 88%]
+2026-11-30T14:59:50.2671302Z tests/unit/test_special_relativity_experiment.py ......                  [ 89%]
+2026-11-30T14:59:50.2918550Z tests/unit/test_specification.py ....................................... [ 89%]
+2026-11-30T14:59:50.2936162Z ..                                                                       [ 89%]
+2026-11-30T14:59:50.5969095Z tests/unit/test_sph.py ............                                      [ 90%]
+2026-11-30T14:59:53.2132846Z tests/unit/test_spin_and_stern_gerlach_experiment.py ....                [ 90%]
+2026-11-30T15:00:15.2099314Z tests/unit/test_starter_ringdown.py ....                                 [ 90%]
+2026-11-30T15:00:19.7470054Z tests/unit/test_starters.py .........                                    [ 90%]
+2026-11-30T15:00:20.3297609Z tests/unit/test_state_selection.py ......                                [ 90%]
+2026-11-30T15:00:21.2585147Z tests/unit/test_strategy_lab.py ..................                       [ 90%]
+2026-11-30T15:00:21.2638236Z tests/unit/test_stress_strain.py ........                                [ 90%]
+2026-11-30T15:00:37.6631241Z tests/unit/test_stress_strain_measurements_experiment.py ............... [ 91%]
+2026-11-30T15:00:42.5429825Z .........                                                                [ 91%]
+2026-11-30T15:00:42.5531492Z tests/unit/test_symbolic.py ...........                                  [ 91%]
+2026-11-30T15:00:55.2091259Z tests/unit/test_symbolic_regression_experiment.py ........               [ 91%]
+2026-11-30T15:00:55.3427806Z tests/unit/test_symplectic_euler_conserved_energy_experiment.py ...      [ 91%]
+2026-11-30T15:00:55.3477974Z tests/unit/test_tables.py .........                                      [ 92%]
+2026-11-30T15:00:55.4501116Z tests/unit/test_tasks.py ..............                                  [ 92%]
+2026-11-30T15:01:03.1563796Z tests/unit/test_thermal_engineering_of_an_ai_accelerator_experiment.py . [ 92%]
+2026-11-30T15:01:03.1653198Z ...............                                                          [ 92%]
+2026-11-30T15:01:03.2890362Z tests/unit/test_thermal_transfer.py .......                              [ 92%]
+2026-11-30T15:01:09.5112678Z tests/unit/test_thermodynamics.py ...................................... [ 93%]
+2026-11-30T15:01:09.5180711Z ......                                                                   [ 93%]
+2026-11-30T15:01:24.7040520Z tests/unit/test_three_body_problem_experiment.py ......                  [ 93%]
+2026-11-30T15:01:24.7205994Z tests/unit/test_towing_tank.py ............                              [ 93%]
+2026-11-30T15:01:27.4708486Z tests/unit/test_tsunami.py ..................                            [ 94%]
+2026-11-30T15:01:30.6148762Z tests/unit/test_turbulent_boundary_layer_measurements_experiment.py .... [ 94%]
+2026-11-30T15:01:55.5748953Z ..................                                                       [ 94%]
+2026-11-30T15:01:55.5858069Z tests/unit/test_two_port.py .............                                [ 94%]
+2026-11-30T15:01:56.4384225Z tests/unit/test_unknown_physical_worlds_experiment.py ....               [ 94%]
+2026-11-30T15:02:00.2958790Z tests/unit/test_verification.py ............................             [ 95%]
+2026-11-30T15:02:02.3529466Z tests/unit/test_verification_constraints.py .........................    [ 95%]
+2026-11-30T15:02:07.4632750Z tests/unit/test_verification_driven.py ......................            [ 96%]
+2026-11-30T15:02:09.5266854Z tests/unit/test_verify.py ........                                       [ 96%]
+2026-11-30T15:02:14.7945951Z tests/unit/test_verifying_scientific_code_experiment.py ...........      [ 96%]
+2026-11-30T15:02:31.8678831Z tests/unit/test_vortex_formation_and_flow_around_obstacles_experiment.py . [ 96%]
+2026-11-30T15:02:31.8708779Z ....                                                                     [ 96%]
+2026-11-30T15:02:31.9302718Z tests/unit/test_vortices.py .........                                    [ 97%]
+2026-11-30T15:02:31.9529332Z tests/unit/test_water.py ...............                                 [ 97%]
+2026-11-30T15:02:32.5665729Z tests/unit/test_wave_equation_experiment.py ....                         [ 97%]
+2026-11-30T15:02:41.2192062Z tests/unit/test_wave_flume_lab_experiment.py ...................         [ 97%]
+2026-11-30T15:02:41.2783403Z tests/unit/test_waveguides.py .............                              [ 98%]
+2026-11-30T15:02:47.1695664Z tests/unit/test_waveguides_and_antenna_basics_experiment.py .....        [ 98%]
+2026-11-30T15:02:48.2369119Z tests/unit/test_waves.py ............................................... [ 99%]
+2026-11-30T15:02:48.2409222Z ...                                                                      [ 99%]
+2026-11-30T15:02:48.2469636Z tests/unit/test_widgets.py ..........                                    [ 99%]
+2026-11-30T15:02:48.5083132Z tests/unit/test_worlds.py ........                                       [ 99%]
+2026-11-30T15:03:40.8613790Z tests/unit/test_xray_diffraction_lab_experiment.py ..................... [ 99%]
+2026-11-30T15:03:48.1779493Z ..........                                                               [100%]
+2026-11-30T15:03:48.1780071Z 
+2026-11-30T15:03:48.1780322Z =================================== FAILURES ===================================
+2026-11-30T15:03:48.1780933Z _____ test_seeds_1_and_2_of_every_control_are_recomputed[C3 k=0.00136233] ______
+2026-11-30T15:03:48.1781317Z 
+2026-11-30T15:03:48.1782154Z run = Run(key='C3 k=0.00136233', truth_name='transfer-f4(k)', scenario=Scenario(name='transfer-f4', port='transfer', nodes=(... 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40), strategy='S3', extra=(('k', 0.0013623344859430982),))
+2026-11-30T15:03:48.1783524Z 
+2026-11-30T15:03:48.1783785Z     @pytest.mark.parametrize("run", controls.all_runs(), ids=lambda r: r.key)
+2026-11-30T15:03:48.1784333Z     def test_seeds_1_and_2_of_every_control_are_recomputed(run):
+2026-11-30T15:03:48.1784854Z         entry = next(e for e in CONTROLS["entries"] if e["key"] == run.key)
+2026-11-30T15:03:48.1785395Z         seeds = run.seeds[:2]
+2026-11-30T15:03:48.1794903Z         for seed in seeds:
+2026-11-30T15:03:48.1795219Z             result = _control_session(run, seed)
+2026-11-30T15:03:48.1795538Z             if run.key == "C5":
+2026-11-30T15:03:48.1796029Z                 again = controls.coverage(run, [result])["per_trial"][0]
+2026-11-30T15:03:48.1796767Z                 stored = next(t for t in entry["per_trial"] if t["seed"] == seed)
+2026-11-30T15:03:48.1797274Z                 assert again["covered"] == stored["covered"]
+2026-11-30T15:03:48.1797805Z                 continue
+2026-11-30T15:03:48.1798284Z             stored = next(s for s in entry["sessions"] if s["seed"] == seed)
+2026-11-30T15:03:48.1798847Z             summary = result.summary()
+2026-11-30T15:03:48.1799419Z             for key in ("outcome", "decided", "tie_group", "label", "readings"):
+2026-11-30T15:03:48.1800103Z                 assert summary[key] == stored[key], (run.key, seed, key)
+2026-11-30T15:03:48.1800764Z >           assert summary["withheld_passed"] == stored["withheld_passed"]
+2026-11-30T15:03:48.1801392Z E           assert True == False
+2026-11-30T15:03:48.1801686Z 
+2026-11-30T15:03:48.1801968Z tests/unit/test_discovery_lab_results.py:85: AssertionError
+2026-11-30T15:03:48.1803034Z _____ test_seeds_1_and_2_of_every_control_are_recomputed[C3 k=0.00639297] ______
+2026-11-30T15:03:48.1803579Z 
+2026-11-30T15:03:48.1805138Z run = Run(key='C3 k=0.00639297', truth_name='transfer-f4(k)', scenario=Scenario(name='transfer-f4', port='transfer', nodes=(..., 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40), strategy='S3', extra=(('k', 0.006392967587771188),))
+2026-11-30T15:03:48.1806751Z 
+2026-11-30T15:03:48.1807173Z     @pytest.mark.parametrize("run", controls.all_runs(), ids=lambda r: r.key)
+2026-11-30T15:03:48.1808052Z     def test_seeds_1_and_2_of_every_control_are_recomputed(run):
+2026-11-30T15:03:48.1808828Z         entry = next(e for e in CONTROLS["entries"] if e["key"] == run.key)
+2026-11-30T15:03:48.1809497Z         seeds = run.seeds[:2]
+2026-11-30T15:03:48.1809937Z         for seed in seeds:
+2026-11-30T15:03:48.1810399Z             result = _control_session(run, seed)
+2026-11-30T15:03:48.1810802Z             if run.key == "C5":
+2026-11-30T15:03:48.1811127Z                 again = controls.coverage(run, [result])["per_trial"][0]
+2026-11-30T15:03:48.1811575Z                 stored = next(t for t in entry["per_trial"] if t["seed"] == seed)
+2026-11-30T15:03:48.1812006Z                 assert again["covered"] == stored["covered"]
+2026-11-30T15:03:48.1812579Z                 continue
+2026-11-30T15:03:48.1812921Z             stored = next(s for s in entry["sessions"] if s["seed"] == seed)
+2026-11-30T15:03:48.1813311Z             summary = result.summary()
+2026-11-30T15:03:48.1813678Z             for key in ("outcome", "decided", "tie_group", "label", "readings"):
+2026-11-30T15:03:48.1814109Z >               assert summary[key] == stored[key], (run.key, seed, key)
+2026-11-30T15:03:48.1814510Z E               AssertionError: ('C3 k=0.00639297', 1, 'readings')
+2026-11-30T15:03:48.1814846Z E               assert 22 == 21
+2026-11-30T15:03:48.1815012Z 
+2026-11-30T15:03:48.1815173Z tests/unit/test_discovery_lab_results.py:84: AssertionError
+2026-11-30T15:03:48.1815627Z ______ test_seeds_1_and_2_of_every_control_are_recomputed[C3 k=0.0161642] ______
+2026-11-30T15:03:48.1815926Z 
+2026-11-30T15:03:48.1816548Z run = Run(key='C3 k=0.0161642', truth_name='transfer-f4(k)', scenario=Scenario(name='transfer-f4', port='transfer', nodes=('..., 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40), strategy='S3', extra=(('k', 0.016164182824074787),))
+2026-11-30T15:03:48.1817290Z 
+2026-11-30T15:03:48.1817523Z     @pytest.mark.parametrize("run", controls.all_runs(), ids=lambda r: r.key)
+2026-11-30T15:03:48.1818005Z     def test_seeds_1_and_2_of_every_control_are_recomputed(run):
+2026-11-30T15:03:48.1818452Z         entry = next(e for e in CONTROLS["entries"] if e["key"] == run.key)
+2026-11-30T15:03:48.1818826Z         seeds = run.seeds[:2]
+2026-11-30T15:03:48.1819076Z         for seed in seeds:
+2026-11-30T15:03:48.1819337Z             result = _control_session(run, seed)
+2026-11-30T15:03:48.1819627Z             if run.key == "C5":
+2026-11-30T15:03:48.1819962Z                 again = controls.coverage(run, [result])["per_trial"][0]
+2026-11-30T15:03:48.1820401Z                 stored = next(t for t in entry["per_trial"] if t["seed"] == seed)
+2026-11-30T15:03:48.1820819Z                 assert again["covered"] == stored["covered"]
+2026-11-30T15:03:48.1821130Z                 continue
+2026-11-30T15:03:48.1821435Z             stored = next(s for s in entry["sessions"] if s["seed"] == seed)
+2026-11-30T15:03:48.1821806Z             summary = result.summary()
+2026-11-30T15:03:48.1822162Z             for key in ("outcome", "decided", "tie_group", "label", "readings"):
+2026-11-30T15:03:48.1822867Z >               assert summary[key] == stored[key], (run.key, seed, key)
+2026-11-30T15:03:48.1823266Z E               AssertionError: ('C3 k=0.0161642', 2, 'readings')
+2026-11-30T15:03:48.1823584Z E               assert 22 == 5
+2026-11-30T15:03:48.1823741Z 
+2026-11-30T15:03:48.1823906Z tests/unit/test_discovery_lab_results.py:84: AssertionError
+2026-11-30T15:03:48.1824355Z ______ test_seeds_1_and_2_of_every_control_are_recomputed[C3 k=0.022021] _______
+2026-11-30T15:03:48.1824652Z 
+2026-11-30T15:03:48.1825532Z run = Run(key='C3 k=0.022021', truth_name='transfer-f4(k)', scenario=Scenario(name='transfer-f4', port='transfer', nodes=('o..., 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40), strategy='S3', extra=(('k', 0.022021023698326182),))
+2026-11-30T15:03:48.1826398Z 
+2026-11-30T15:03:48.1826616Z     @pytest.mark.parametrize("run", controls.all_runs(), ids=lambda r: r.key)
+2026-11-30T15:03:48.1827084Z     def test_seeds_1_and_2_of_every_control_are_recomputed(run):
+2026-11-30T15:03:48.1827528Z         entry = next(e for e in CONTROLS["entries"] if e["key"] == run.key)
+2026-11-30T15:03:48.1827900Z         seeds = run.seeds[:2]
+2026-11-30T15:03:48.1828149Z         for seed in seeds:
+2026-11-30T15:03:48.1828403Z             result = _control_session(run, seed)
+2026-11-30T15:03:48.1828692Z             if run.key == "C5":
+2026-11-30T15:03:48.1829017Z                 again = controls.coverage(run, [result])["per_trial"][0]
+2026-11-30T15:03:48.1829457Z                 stored = next(t for t in entry["per_trial"] if t["seed"] == seed)
+2026-11-30T15:03:48.1829869Z                 assert again["covered"] == stored["covered"]
+2026-11-30T15:03:48.1830176Z                 continue
+2026-11-30T15:03:48.1830488Z             stored = next(s for s in entry["sessions"] if s["seed"] == seed)
+2026-11-30T15:03:48.1830856Z             summary = result.summary()
+2026-11-30T15:03:48.1831208Z             for key in ("outcome", "decided", "tie_group", "label", "readings"):
+2026-11-30T15:03:48.1831637Z >               assert summary[key] == stored[key], (run.key, seed, key)
+2026-11-30T15:03:48.1832026Z E               AssertionError: ('C3 k=0.022021', 2, 'readings')
+2026-11-30T15:03:48.1832663Z E               assert 21 == 22
+2026-11-30T15:03:48.1832828Z 
+2026-11-30T15:03:48.1832996Z tests/unit/test_discovery_lab_results.py:84: AssertionError
+2026-11-30T15:03:48.1833448Z ___________ test_seeds_1_and_2_of_every_control_are_recomputed[C7a] ____________
+2026-11-30T15:03:48.1833737Z 
+2026-11-30T15:03:48.1834366Z run = Run(key='C7a', truth_name='transfer-f2', scenario=Scenario(name='transfer-f2', port='transfer', nodes=('out',), candid..., 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40), strategy='S3', extra=())
+2026-11-30T15:03:48.1835080Z 
+2026-11-30T15:03:48.1835297Z     @pytest.mark.parametrize("run", controls.all_runs(), ids=lambda r: r.key)
+2026-11-30T15:03:48.1835757Z     def test_seeds_1_and_2_of_every_control_are_recomputed(run):
+2026-11-30T15:03:48.1836182Z         entry = next(e for e in CONTROLS["entries"] if e["key"] == run.key)
+2026-11-30T15:03:48.1836552Z         seeds = run.seeds[:2]
+2026-11-30T15:03:48.1836799Z         for seed in seeds:
+2026-11-30T15:03:48.1837060Z             result = _control_session(run, seed)
+2026-11-30T15:03:48.1837342Z             if run.key == "C5":
+2026-11-30T15:03:48.1837646Z                 again = controls.coverage(run, [result])["per_trial"][0]
+2026-11-30T15:03:48.1838082Z                 stored = next(t for t in entry["per_trial"] if t["seed"] == seed)
+2026-11-30T15:03:48.1838487Z                 assert again["covered"] == stored["covered"]
+2026-11-30T15:03:48.1838802Z                 continue
+2026-11-30T15:03:48.1839113Z             stored = next(s for s in entry["sessions"] if s["seed"] == seed)
+2026-11-30T15:03:48.1839473Z             summary = result.summary()
+2026-11-30T15:03:48.1839830Z             for key in ("outcome", "decided", "tie_group", "label", "readings"):
+2026-11-30T15:03:48.1840252Z                 assert summary[key] == stored[key], (run.key, seed, key)
+2026-11-30T15:03:48.1840678Z >           assert summary["withheld_passed"] == stored["withheld_passed"]
+2026-11-30T15:03:48.1841047Z E           assert True == False
+2026-11-30T15:03:48.1841209Z 
+2026-11-30T15:03:48.1841367Z tests/unit/test_discovery_lab_results.py:85: AssertionError
+2026-11-30T15:03:48.1841816Z ______ test_seeds_1_and_2_of_the_comparison_are_recomputed[(b) 0.5 T-S3] _______
+2026-11-30T15:03:48.1842107Z 
+2026-11-30T15:03:48.1843161Z run = Run(key='(b) 0.5 T', truth_name='transfer-f4(k)', scenario=Scenario(name='transfer-f4', port='transfer', nodes=('out',...29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40), strategy='S3', extra=(('k', 0.004204375215569871), ('multiple', 0.5)))
+2026-11-30T15:03:48.1844118Z strategy = 'S3'
+2026-11-30T15:03:48.1844243Z 
+2026-11-30T15:03:48.1844349Z     @pytest.mark.parametrize(
+2026-11-30T15:03:48.1844711Z         "run,strategy", _comparison_runs(), ids=lambda x: getattr(x, "key", x)
+2026-11-30T15:03:48.1845083Z     )
+2026-11-30T15:03:48.1845374Z     def test_seeds_1_and_2_of_the_comparison_are_recomputed(run, strategy):
+2026-11-30T15:03:48.1845750Z         entry = next(
+2026-11-30T15:03:48.1845955Z             e
+2026-11-30T15:03:48.1846172Z             for e in COMPARISON["entries"]
+2026-11-30T15:03:48.1846506Z             if (e["key"], e["strategy"]) == (run.key, strategy)
+2026-11-30T15:03:48.1846810Z         )
+2026-11-30T15:03:48.1847065Z         th = calibrate.thresholds(run.scenario, CALIBRATION)
+2026-11-30T15:03:48.1847399Z         for seed in rg.CI_SEEDS:
+2026-11-30T15:03:48.1847654Z             result = run_session(
+2026-11-30T15:03:48.1848027Z                 run.scenario, rg.Private(run.truth, seed), strategy, th, DIGEST
+2026-11-30T15:03:48.1848385Z             )
+2026-11-30T15:03:48.1848668Z             stored = next(s for s in entry["sessions"] if s["seed"] == seed)
+2026-11-30T15:03:48.1849023Z >           assert (
+2026-11-30T15:03:48.1849264Z                 result.outcome == stored["outcome"]
+2026-11-30T15:03:48.1849601Z                 and result.readings == stored["readings"]
+2026-11-30T15:03:48.1849887Z             )
+2026-11-30T15:03:48.1850158Z E           AssertionError: assert ('decided' == 'outside the family'
+2026-11-30T15:03:48.1850497Z E             
+2026-11-30T15:03:48.1850713Z E             - outside the family
+2026-11-30T15:03:48.1850977Z E             + decided)
+2026-11-30T15:03:48.1851112Z 
+2026-11-30T15:03:48.1851275Z tests/unit/test_discovery_lab_results.py:109: AssertionError
+2026-11-30T15:03:48.1851718Z =========================== short test summary info ============================
+2026-11-30T15:03:48.1852528Z SKIPPED [1] tests/unit/test_analog_discovery_device.py:90: drives a device: set PBC_LIVE_DEVICE=1 with the pilot's circuit wired
+2026-11-30T15:03:48.1853379Z SKIPPED [1] tests/unit/test_analog_discovery_device.py:109: drives a device: set PBC_LIVE_DEVICE=1 with the pilot's circuit wired
+2026-11-30T15:03:48.1854203Z SKIPPED [1] tests/unit/test_analog_discovery_device.py:129: drives a device: set PBC_LIVE_DEVICE=1 with the pilot's circuit wired
+2026-11-30T15:03:48.1855047Z SKIPPED [1] tests/unit/test_analog_discovery_device.py:213: drives a device: set PBC_LIVE_DEVICE=1 with the pilot's circuit wired
+2026-11-30T15:03:48.1855860Z SKIPPED [1] tests/unit/test_analog_discovery_device.py:255: drives a device: set PBC_LIVE_DEVICE=1 with the pilot's circuit wired
+2026-11-30T15:03:48.1856794Z FAILED tests/unit/test_discovery_lab_results.py::test_seeds_1_and_2_of_every_control_are_recomputed[C3 k=0.00136233] - assert True == False
+2026-11-30T15:03:48.1857799Z FAILED tests/unit/test_discovery_lab_results.py::test_seeds_1_and_2_of_every_control_are_recomputed[C3 k=0.00639297] - AssertionError: ('C3 k=0.00639297', 1, 'readings')
+2026-11-30T15:03:48.1858482Z assert 22 == 21
+2026-11-30T15:03:48.1859087Z FAILED tests/unit/test_discovery_lab_results.py::test_seeds_1_and_2_of_every_control_are_recomputed[C3 k=0.0161642] - AssertionError: ('C3 k=0.0161642', 2, 'readings')
+2026-11-30T15:03:48.1859751Z assert 22 == 5
+2026-11-30T15:03:48.1860353Z FAILED tests/unit/test_discovery_lab_results.py::test_seeds_1_and_2_of_every_control_are_recomputed[C3 k=0.022021] - AssertionError: ('C3 k=0.022021', 2, 'readings')
+2026-11-30T15:03:48.1861003Z assert 21 == 22
+2026-11-30T15:03:48.1861489Z FAILED tests/unit/test_discovery_lab_results.py::test_seeds_1_and_2_of_every_control_are_recomputed[C7a] - assert True == False
+2026-11-30T15:03:48.1862706Z FAILED tests/unit/test_discovery_lab_results.py::test_seeds_1_and_2_of_the_comparison_are_recomputed[(b) 0.5 T-S3] - AssertionError: assert ('decided' == 'outside the family'
+2026-11-30T15:03:48.1863685Z   
+2026-11-30T15:03:48.1863887Z   - outside the family
+2026-11-30T15:03:48.1864105Z   + decided)
+2026-11-30T15:03:48.1864403Z ============ 6 failed, 5231 passed, 5 skipped in 2563.85s (0:42:43) ============
+2026-11-30T15:03:49.4077661Z Error: required check 'unit-tests' failed with status 1.
+2026-11-30T15:03:49.4078289Z 
+2026-11-30T15:03:49.4078641Z -- starters: uv run --locked python -m pbc.products.starters
+2026-11-30T15:04:02.6195037Z products/physics-lab/starter, current tree: passed. ssssssssssss......                                                       [100%] | 6 passed, 12 skipped in 5.74s
+2026-11-30T15:04:02.6197655Z products/physics-lab/starter, at pin: passed. pbc at 84d1477bbfef063a0bec3ca1d92c94787a2c8fcf: ssssssssssss......                                                       [100%] | 6 passed, 12 skipped in 4.46s
+2026-11-30T15:04:02.6200520Z products/research-workspace/starter, current tree: passed. ..........                                                               [100%] | 10 passed in 0.41s
+2026-11-30T15:04:02.6202721Z products/research-workspace/starter, at pin: passed. pbc at 0e293d65f4d1399fd5f1977f992ac5c37103ade2: ..........                                                               [100%] | 10 passed in 0.43s
+2026-11-30T15:04:02.6317934Z 
+2026-11-30T15:04:02.6318672Z -- planning-drift: ./scripts/check-guardrails.sh --planning
+2026-11-30T15:04:02.6567870Z planning: no planning-only document changed.
+2026-11-30T15:04:02.6573599Z 
+2026-11-30T15:04:02.6573925Z -- lesson-checks: uv run --locked pytest tests/lessons
+2026-11-30T15:04:03.4618769Z ============================= test session starts ==============================
+2026-11-30T15:04:03.4619677Z platform linux -- Python 3.14.10, pytest-9.2.0, pluggy-1.6.0
+2026-11-30T15:04:03.4620607Z rootdir: /home/runner/work/physics-by-construction/physics-by-construction
+2026-11-30T15:04:03.4621362Z configfile: pyproject.toml
+2026-11-30T15:04:03.4621851Z plugins: platformdirs-4.12.3, anyio-4.15.1
+2026-11-30T15:04:03.4622745Z collected 15 items
+2026-11-30T15:04:03.4622995Z 
+2026-11-30T15:05:23.1340233Z tests/lessons/test_lesson_sources.py ...............                     [100%]
+2026-11-30T15:05:23.1340823Z 
+2026-11-30T15:05:23.1341090Z ======================== 15 passed in 79.85s (0:01:19) =========================
+2026-11-30T15:05:23.9568438Z 
+2026-11-30T15:05:23.9569197Z -- lesson-pages: ./scripts/check-lesson-pages.sh
+2026-11-30T15:05:24.4993210Z Nothing to render: this run has no targeted selection, so the site build, the determinism check, and the reproduction cover every lesson it executes.
+2026-11-30T15:05:24.4999357Z 
+2026-11-30T15:05:24.4999568Z == Workflow self-tests: requested with --all ==
+2026-11-30T15:05:24.5006308Z 
+2026-11-30T15:05:24.5006629Z == Verification summary ==
+2026-11-30T15:05:24.5007078Z PASS  lint
+2026-11-30T15:05:24.5007396Z PASS  format
+2026-11-30T15:05:24.5007755Z FAIL  unit-tests (exit 1)
+2026-11-30T15:05:24.5008147Z PASS  starters
+2026-11-30T15:05:24.5008494Z PASS  planning-drift
+2026-11-30T15:05:24.5008927Z PASS  lesson-checks
+2026-11-30T15:05:24.5009315Z PASS  lesson-pages
+2026-11-30T15:05:24.5023396Z Verification failed.
+2026-11-30T15:05:24.5136607Z ##[error]Process completed with exit code 1.
+2026-11-30T15:05:24.5279781Z Post job cleanup.
+2026-11-30T15:05:24.5284751Z ##[start-action display=Restore elan and the Lean toolchain;id=__8f7eba1c-340e-4a02-9104-2e3f574500d4.__actions_cache]
+2026-11-30T15:05:24.5287141Z ##[end-action id=__8f7eba1c-340e-4a02-9104-2e3f574500d4.__actions_cache;outcome=skipped;conclusion=skipped;duration_ms=0]
+2026-11-30T15:05:24.5289100Z ##[start-action display=Install uv;id=__8f7eba1c-340e-4a02-9104-2e3f574500d4.__astral-sh_setup-uv]
+2026-11-30T15:05:24.5291067Z ##[end-action id=__8f7eba1c-340e-4a02-9104-2e3f574500d4.__astral-sh_setup-uv;outcome=skipped;conclusion=skipped;duration_ms=0]
+2026-11-30T15:05:24.5356623Z Post job cleanup.
+2026-11-30T15:05:24.6230004Z [command]/usr/bin/git version
+2026-11-30T15:05:24.6280914Z git version 2.56.1
+2026-11-30T15:05:24.6359107Z Temporarily overriding HOME='/home/runner/work/_temp/b250fb66-f801-4146-a7ae-86a1ba88f9e4' before making global git config changes
+2026-11-30T15:05:24.6360457Z Adding repository directory to the temporary git global config as a safe directory
+2026-11-30T15:05:24.6361737Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/physics-by-construction/physics-by-construction
+2026-11-30T15:05:24.6401912Z Removing SSH command configuration
+2026-11-30T15:05:24.6409705Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-11-30T15:05:24.6453946Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-11-30T15:05:24.6750432Z Removing HTTP extra header
+2026-11-30T15:05:24.6766536Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-11-30T15:05:24.6844781Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-11-30T15:05:24.7209172Z Removing includeIf entries pointing to credentials config files
+2026-11-30T15:05:24.7218606Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-11-30T15:05:24.7311692Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-11-30T15:05:24.7772676Z Cleaning up orphan processes

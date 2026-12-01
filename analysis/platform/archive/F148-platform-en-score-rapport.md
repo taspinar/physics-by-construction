@@ -257,7 +257,7 @@ De oorspronkelijke Mac-resultaten blijven in elke optie byte-identiek.
 ## Bestanden
 
 Alle uitvoer staat apart in
-`/private/tmp/claude-501/-Users-ataspinar-Documents-projects-physics-by-construction/b506b92c-60f4-40ba-8943-219db996a959/scratchpad/platform/`
+een tijdelijke werkmap op de opnamemachine (pad verwijderd in archiefversie v1.1; de inhoud is deze map, `analysis/platform/archive/`)
 (mappen `mac` en `linux`, plus de scripts). De scratchmap is tijdelijk; de
 Linux-uitvoer staat ook 30 dagen als artefact bij de workflow-runs van de
 analysetak.

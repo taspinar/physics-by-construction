@@ -1,0 +1,44 @@
+control U1 S3: 40 sessions, 5 s
+control C1 S3: 40 sessions, 21 s
+control C2a S3: 40 sessions, 23 s
+control C2b S3: 40 sessions, 25 s
+control C2c S3: 40 sessions, 27 s
+control C2d S3: 40 sessions, 30 s
+control C2e S3: 40 sessions, 31 s
+control C3 k=0.001 S3: 40 sessions, 109 s
+control C3 k=0.00136233 S3: 40 sessions, 187 s
+control C3 k=0.00185596 S3: 40 sessions, 264 s
+control C3 k=0.00252843 S3: 40 sessions, 341 s
+control C3 k=0.00344457 S3: 40 sessions, 417 s
+control C3 k=0.00469266 S3: 40 sessions, 478 s
+control C3 k=0.00639297 S3: 40 sessions, 529 s
+control C3 k=0.00870936 S3: 40 sessions, 577 s
+control C3 k=0.0118651 S3: 40 sessions, 623 s
+control C3 k=0.0161642 S3: 40 sessions, 657 s
+control C3 k=0.022021 S3: 40 sessions, 695 s
+control C3 k=0.03 S3: 40 sessions, 738 s
+control C4 S3: 40 sessions, 741 s
+control C5 S1: 200 sessions, 745 s
+control C6a S3: 40 sessions, 751 s
+control C6b S3: 40 sessions, 756 s
+control C7a S3: 40 sessions, 834 s
+control C7b S3: 40 sessions, 1010 s
+comparison (a) S1: 40 sessions, 1012 s
+comparison (a) S2: 40 sessions, 1014 s
+comparison (a) S3: 40 sessions, 1016 s
+comparison (b) 0.5 T S1: 40 sessions, 1069 s
+comparison (b) 0.5 T S2: 40 sessions, 1108 s
+comparison (b) 0.5 T S3: 40 sessions, 1178 s
+comparison (b) 1.5 T S1: 40 sessions, 1217 s
+comparison (b) 1.5 T S2: 40 sessions, 1252 s
+comparison (b) 1.5 T S3: 40 sessions, 1307 s
+comparison (b) 4 T S1: 40 sessions, 1340 s
+comparison (b) 4 T S2: 40 sessions, 1368 s
+comparison (b) 4 T S3: 40 sessions, 1418 s
+comparison (c) S1: 40 sessions, 1422 s
+comparison (c) S2: 40 sessions, 1427 s
+comparison (c) S3: 40 sessions, 1431 s
+comparison (d) S1: 40 sessions, 1436 s
+comparison (d) S2: 40 sessions, 1441 s
+comparison (d) S3: 40 sessions, 1446 s
+1880 sessions in 1446 s

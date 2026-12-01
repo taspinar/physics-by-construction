@@ -18,3 +18,14 @@ code of the feature branch at commit 9e42a10).
 - `SHA256SUMS`: the checksums of every file here (`shasum -a 256 -c SHA256SUMS` from this directory).
 
 Each output directory holds `env.json` (Python, NumPy, SciPy, machine, BLAS/LAPACK, threads) and, on Linux, `lscpu.txt`.
+
+## Version v1.1 (2026-12-01)
+
+Tag `f148-part1-platform-analysis-v1` (commit 91bb5ad) lacks four files that
+`SHA256SUMS` lists, because the repository ignores `*.log`:
+`642-ci-code.log`, `mac/diag.log`, `mac/diag-one-thread.log`, `mac/score.log`.
+v1.1 adds them unchanged (their checksums are those of v1's `SHA256SUMS`).
+It also replaces one local path of the recording machine in the report's
+section "Bestanden" by a description; no number or finding changes.
+`SHA256SUMS` is regenerated for the two changed files (this README, the
+report).
