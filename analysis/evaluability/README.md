@@ -45,6 +45,13 @@ python analysis/evaluability/<script>`, or from this directory):
 - `compact.py`: the compact output of the proposed classification for the
   comparison across processor environments. Output: `mac/compact.csv.gz`.
 - `study2.py`: the supplementary tables (the reference of the per-fit τ, fixed against per-fit τ across the six estimates, how far below the floor the unresolved singular values lie, the reliability checks of C-1, the proposed rule with its counting). Output: `mac/study2.txt`.
+- `study3.py` (step 3b, after the owner's approval of the proposal, Issue
+  648 comment 7320338046): the sensitivity to a factor 3 around the
+  approved tau (both parts, the lower limit alone, a(J) alone), the
+  convergence check of the Jacobian's references and the candidate rules
+  for it, the second flag "unresolved parameter direction" against
+  rho_g > 0, and check (iv) of C-1 near d2 = 0 with several absolute
+  scales. Output: `mac/study3.txt`. Sensitivity only: it chooses nothing.
 - `common.py`: shared helpers. `env.py`: the numerical environment
   (`mac/env.json`).
 - `../../.github/workflows/analysis-648-evaluability.yml`: runs
@@ -96,6 +103,7 @@ uv run --locked python classify.py mac/replay.jsonl.gz mac/classify > mac/classi
 uv run --locked python bounds.py > mac/bounds.txt
 uv run --locked python study.py mac/replay.jsonl.gz mac/c1.csv.gz mac/classify > mac/study.txt
 uv run --locked python study2.py mac/replay.jsonl.gz mac/c1.csv.gz > mac/study2.txt
+uv run --locked python study3.py mac/replay.jsonl.gz mac/c1.csv.gz > mac/study3.txt
 uv run --locked python compact.py mac/replay.jsonl.gz mac/classify mac/compact.csv.gz
 uv run --locked --with threadpoolctl python env.py > mac/env.json
 ```
