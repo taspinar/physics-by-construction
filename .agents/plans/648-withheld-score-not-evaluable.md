@@ -26,16 +26,16 @@ registered result, replaces one, or is committed.
 ## Status of this plan
 
 **Step 1 is written and independently reviewed (four rounds); the owner
-has not chosen.** Review round 1 was made and its findings worked in (the
-assessment revised); review round 2 was made and its findings worked in
-(the robustness of the classification against the Jacobian estimate, the
-counts of B(a), the options of D and F); review round 3 (pass with minor
-findings) was made and its two findings worked in by hand (the side of b
-of the 145 settings and the option Q-g++, also deferred mechanically to
-Issue 652, now closed; the wording of the advice); review round 4 (pass
-with one minor finding, this status) was made. Steps 3
-to 5 wait for the review to close and for the owner's choice among the
-options at the end of the assessment.
+has chosen (Issue 648, comment 7312670036): Q-g++, C-1 under further
+validation, N-i with partly and wholly not-evaluable sessions apart, and a
+substantiated proposal for the bounds first.** Review rounds 1 to 4 were
+made and their findings worked in (rounds 3 and 4 passed with minor
+findings). **Step 3a, the proposal for the bounds, is written** (section
+"Proposal for the bounds (step 3a)" at the end, with its archive on the
+branch analysis/648-evaluability, pushed, head 98bd130; the comparison
+across processor environments is made, its section 8); it waits for the
+independent review and the owner's approval. Steps 4 and 5 wait
+for that approval.
 Nothing is fixed: the registration (digest
 06c629fe52ea082442c77064ee43a1337819e5850606082fcd173ab01aa8f2a0), the
 addenda to registrations 14 and 5, the thresholds, the calibration, the
@@ -94,13 +94,19 @@ Skills: none (no lesson's teaching changes; ADR 023 decision 2: not applicable)
    and its findings worked in. *Done:* rounds 1 to 4 made and their
    findings worked in; rounds 3 and 4 passed with minor findings.
 3. **The owner's choice** among the options (the quantity and the bound;
-   the computation; the counting). *Waits.*
+   the computation; the counting). *Done* (2026-12-01): Q-g++, C-1 under
+   further validation, N-i; a substantiated proposal for the bounds first.
+3a. **The proposal for the bounds** (δ*, the power, τ, the second flag,
+   unreachable power, unreliable scores, the counting detail), with the
+   archive of every script and number on the analysis branch. *Written*;
+   the comparison across processor environments is made (section 8);
+   waits for the independent review and the owner's approval.
 4. **The addendum to registration 8.2** in the form of the addendum to
    registration 5: its own text between markers in the plan of F148, a
    byte copy beside `products/discovery-lab/registration-addendum-5.md`,
    its digest in `registration.py`, written before part 2a computes
    anything; with a check that the registration's digest, both earlier
-   addenda, and the three results files are byte-identical. *Waits for 3.*
+   addenda, and the three results files are byte-identical. *Waits for 3a.*
 5. **The code and the tests**: `rule.score` and the counting as the
    addendum states; tests against exact rational references for evaluable
    and not-evaluable cases; part 1's registered files unchanged
@@ -721,7 +727,10 @@ cost of a scope beyond the Issue; Q-b as it stands is not.
 - The cause of the heavy tail of the Jacobian's measured accuracy (fact
   A3): it sits at interior F4 fits (656 weak scores, median gap 3.6e-2),
   not at the one-sided step at a bound; the step size against the
-  model's curvature is a candidate, not examined. The gap was measured in
+  model's curvature is a candidate, not examined. *Step 3a (section 5 of
+  the proposal): the tail is the error of the reference at step 1e-4, not
+  of the fit's Jacobian; against the Richardson difference at 1e-5 the
+  fit's Jacobian is accurate to about 1e-6 at the median there.* The gap was measured in
   an entrywise maximum norm; the spectral norm that Weyl's inequality
   needs is known only within a factor of about 14 of it. Both bear on τ
   and on which scores are "weak".
@@ -747,3 +756,411 @@ cost of a scope beyond the Issue; Q-b as it stands is not.
 - That forming J'J explicitly is harmless for evaluable scores: the
   archive shows the exact d² from J'J and from J agree to 7.5e-9 relative
   on part 1; not shown beyond it.
+
+## Proposal for the bounds (step 3a)
+
+Written 2026-12-01 after the owner's decisions on Issue 648 (comment
+7312670036: rule Q-g++, computation C-1 under further validation, counting
+N-i with partly and wholly not-evaluable sessions apart, a substantiated
+proposal before any addendum). **A proposal, not approved parameters:**
+nothing is frozen, no addendum or digest is written, and `src/`, `tests/`,
+the registration, the earlier addenda, the calibration, and the registered
+results are unchanged. Post hoc: every number of part 1 below was computed
+after its registered results were seen; the counts of part 1 illustrate,
+and no bound was chosen by the pass rates it gives. No recorded data of
+part 2a were read.
+
+**The archive.** Every number here and in the assessment above comes from
+the scripts, inputs, and outputs under `analysis/evaluability/` on the
+branch analysis/648-evaluability (never merged; cut from `main` at
+88a3468, whose product code equals 2a3bf07): a replay of **all** 1,880
+registered sessions of part 1 (1,680 with withheld scores; 18,416 scores;
+every replayed d² equal to the archived registered one bit for bit, every
+session's withheld outcome equal), recording each score's float inputs and,
+per frozen fit (2,332), the optimiser's Jacobian and five finite-difference
+estimates (Richardson central at relative steps 1e-3, 1e-4, 1e-5 = "R3",
+"R4", "R5"; plain central at 1e-6; backward at 1.5e-8). R4 is the archived
+study's central Jacobian (its entrywise gap is reproduced to the last
+digit). The scripts of step 1 and of review rounds 1 and 2 are in `step1/`
+and reproduce the assessment's numbers (2,976 weak scores, 265 flips, 233 /
+357 / 124 for Q-c, the floor rule's 88 and 0). The archive has a README
+(post hoc label, files, how to rerun), `env.json` (Python 3.14.7, NumPy
+2.5.5, SciPy 1.18.1, Apple M1 arm64, Accelerate BLAS/LAPACK), and
+`SHA256SUMS`. Paths below are relative to it; the tables are in
+`mac/study.txt`, `mac/study2.txt`, `mac/bounds.txt`, and `linux/compare/`.
+
+### 1. C-1 validated on all 18,416 scores
+
+d² by registration 8.2 computed exactly in rationals from each score's float
+inputs (`c1.py`; computable for all 18,416), against the registered code
+(`lstsq`) and C-1 (the same Woodbury form, solved by LU and by Cholesky).
+Classes: "weak" is s_rel of the fit's Jacobian < 1e-7, ρ the total
+eigenvalue ρ in floating point.
+
+| Class | n | registered code: largest relative gap, flips | C-1 (LU): largest relative gap, largest absolute gap, flips | problems (LU, Cholesky) |
+|---|---|---|---|---|
+| regular, ρ ≤ 10 | 15,009 | 1.1e-8, 0 | 3.1e-9, 3.6e-9, 0 | none |
+| regular, ρ > 10 | 479 | 2.9e-7, 0 | 1.6e-9, 1.9e-7, 0 | none |
+| weak, ρ ≤ 1 | 1,051 | 0.94, 0 | 5.6e-9, 5.3e-9, 0 | none |
+| weak, 1 < ρ ≤ 10 | 602 | 0.99, 0 | 6.6e-9, 7.2e-8, 0 | none |
+| weak, 10 < ρ ≤ 1e3 | 168 | 0.99, 0 | 3.2e-9, 1.9e-9, 0 | none |
+| weak, ρ > 1e3 | 1,107 | 1, **265** | 1, 0.012, 0 | one negative d² |
+
+By setting type the C-1 gap is at most 1.8e-12 at the square-wave settings
+and 2.7e-10 at the LED settings. C-1 never changes a pass or fail against
+the exact formula. Its gap exceeds 1e-6 in 272 scores, all with ρ ≥ 3.2e12;
+the one negative d² (C3 at k = 0.001, seed 31, 200 kHz at the output; LU
+−1.9e-9, Cholesky −9.3e-10, exact 1.3e-12; ρ 2.4e13) is one of them. No
+solve failed, no value was non-finite, and the inner matrix factorised by
+Cholesky in every score (no loss of positive definiteness in floating
+point). Every one of the 272 is not evaluable under the proposed rule
+(section 3; smallest ρ_g/b among them 1.4e10).
+
+**Detecting an unreliable C-1 value before any comparison.** Three checks
+were measured against the exact gap (`study2.py`):
+
+| Check (known without the exact reference) | marked at 1e-6 | of them not evaluable (Q-g) | largest C-1 gap among the unmarked |
+|---|---|---|---|
+| one step of iterative refinement: \|b'(c_refined − c)\| / d² | 271 | 271 | 1.8e-6 |
+| the same at 1e-9 | 295 | 278 | 5.6e-9 |
+| LU and Cholesky differ by ≥ 1e-6 relative | 271 | 271 | 1.8e-6 |
+| the condition bound eps · cond(inner) · r'Wr / d², at 1e6 | 273 | 273 | 3.3e-8 |
+
+The condition bound is very pessimistic (at 1 it marks 2,303 scores whose
+gaps are all below 6.6e-9). The refinement check is cheap (one more solve)
+and tracks the actual gap.
+
+**Proposed handling (for the addendum and step 5):** d² by C-1 with a
+Cholesky factorisation of the inner matrix; the setting's outcome becomes
+an explicit **"not computable"** with its reason, and is never passed or
+failed, when (i) the Cholesky factorisation fails (the inner matrix not
+positive definite in floating point), (ii) d² is non-finite, (iii) d² is
+negative, or (iv) one step of iterative refinement changes d² by more
+than 1e-9 relative (numerically unreliable). There is no fallback to
+`lstsq` or to any truncating solve. Q-g is applied first, so these outcomes
+would fall mostly on the not-evaluable side in part 1: of the 295 scores
+(iv) marks at 1e-9, 278 are not evaluable under the proposed Q-g and 17
+evaluable, with exact gaps of at most 6.6e-9 (whether to keep those as
+"not computable" or to relax (iv) to 1e-6, which marks 271, all not
+evaluable, is a choice in the table of section 10). In N-i a "not computable" setting is counted
+with the not-evaluable ones and reported apart by its reason. **The test:**
+fixtures from the replay with the exact d² as a stored fraction:
+(a) regular and weak evaluable scores equal to the exact value to 1e-9
+relative with the same pass/fail; (b) the negative case above, scored
+"not computable: negative" when the rule is bypassed in the test (it is
+not evaluable under Q-g); (c) a constructed inner matrix that is not
+positive definite, "not computable: not positive definite"; (d) a non-finite
+input, "not computable: non-finite"; (e) every case with `np.linalg.lstsq`
+replaced by a function that raises, so a silent fallback cannot pass.
+
+### 2. The scientific meaning of δ*
+
+The measurement SE of the withheld readings of part 1 (sigma model of
+registration 6.1, measured per capture; `study.py`) and what 10 SE is in
+physical units, at the median:
+
+| Setting type | Observable | SE: 10th pct / median / 90th pct | 10 SE at the median |
+|---|---|---|---|
+| sine | ln\|H\| | 1.9e-4 / 6.6e-4 / 1.9e-3 | 0.67 % in amplitude |
+| sine | phase | 1.9e-4 / 6.7e-4 / 1.9e-3 rad | 0.38° |
+| square | ln\|H1\|, phase 1 | 0.011 / 0.015 / 0.019 | 16 %, 8.5° |
+| square | ln\|H3\|, phase 3 | 0.033 / 0.045 / 0.055 | 57 %, 26° |
+| square | ln\|H5\|, phase 5 | 0.054 / 0.075 / 0.083 | > 100 %, 43° |
+| LED | G1, h3 (dimensionless) | 1.4e-4, 1.2e-4 | 1.4e-3, 1.2e-3 |
+
+A physical anchor: a 1 % change of one fitted parameter (the fitted
+coordinates are logarithms) moves the withheld prediction, at the median
+over the frozen fits, by 4 to 35 SE at the sine settings (F5a 4.7, F2 24,
+F4 35), 22 to 24 SE at the LED settings, and 0.02 to 0.7 SE at the
+square-wave settings (`study2.py`). So **one δ* in SE means very different
+things by observable**: at the sine and LED settings 10 SE is a fraction of
+a percent of a parameter, smaller than a 1 % component tolerance, so δ* =
+10 SE asks the test to see small discrepancies; at the square-wave
+settings 10 SE is 16 % to over 100 % in a harmonic's amplitude, so those
+settings can only detect gross discrepancies whatever b is. Where the SE is
+small against the effects one would care about (sine, LED), δ* in SE is a
+strict requirement; where it is large (the square-wave harmonics), it is a
+lenient one. A δ* stated in physical units (for example a relative
+amplitude) and converted per setting would remove this, at the cost of one
+more choice per observable type; it is offered as an alternative in
+section 10, not proposed. Which discrepancies matter for part 2a's bench is
+not examined here (it would need the recorded data).
+
+### 3. Sensitivity of b, and b per setting type
+
+b = √(δ*²/λ(P) − 1), λ(P) the noncentrality at which the noncentral χ²
+with d_w degrees of freedom exceeds the registered limit (α = 0.0027 at
+(1 − α)^(1/m)) with probability P (`bounds.py`; the assessment's B(a)
+values for P = 0.5 are reproduced). m is the registered number of withheld
+settings of the scenario: part 1 from the registration in code; part 2a
+from registration 12 (R1 four sine settings; R2 the ring-down as one
+setting; R3 five amplitudes); part 2b illustrative (registration 13; its m
+and the hot start's d_w not examined). "none": not reachable (below).
+
+| Setting type | d_w | m | limit | δ* = 6: P 0.5 / 0.8 / 0.9 / 0.95 | δ* = 10 | δ* = 15 | δ* = 20 |
+|---|---|---|---|---|---|---|---|
+| part 1 LED (C2e, C7a, C7b) | 2 | 4 | 14.60 | 1.28 / 0.86 / 0.67 / 0.51 | 2.52 / **1.96** / 1.74 / 1.58 | 3.94 / 3.15 / 2.84 / 2.62 | 5.33 / 4.29 / 3.88 / 3.60 |
+| part 1 one-node sine | 2 | 8 | 15.99 | 1.18 / 0.78 / 0.59 / 0.42 | 2.38 / **1.87** / 1.66 / 1.50 | 3.75 / 3.01 / 2.72 / 2.52 | 5.07 / 4.11 / 3.74 / 3.47 |
+| part 1 one-node square | 6 | 8 | 25.03 | 0.90 / 0.50 / 0.25 / none | 2.00 / **1.58** / 1.40 / 1.27 | 3.20 / 2.61 / 2.38 / 2.20 | 4.36 / 3.60 / 3.29 / 3.07 |
+| part 1 two-node sine (C1) | 2 | 14 | 17.11 | 1.11 / 0.72 / 0.53 / 0.34 | 2.28 / **1.80** / 1.60 / 1.45 | 3.60 / 2.92 / 2.64 / 2.45 | 4.88 / 3.99 / 3.63 / 3.38 |
+| part 1 two-node square (C1) | 6 | 14 | 26.33 | 0.83 / 0.44 / 0.12 / none | 1.92 / **1.52** / 1.35 / 1.22 | 3.09 / 2.54 / 2.31 / 2.15 | 4.22 / 3.50 / 3.20 / 2.99 |
+| part 2a R1 (sine, capacitor) | 2 | 4 | 14.60 | as part 1 LED | 2.52 / **1.96** / 1.74 / 1.58 | as part 1 LED | as part 1 LED |
+| part 2a R2 (ring-down f0, Q) | 2 | 1 | 11.83 | 1.53 / 1.05 / 0.84 / 0.68 | 2.87 / **2.19** / 1.93 / 1.75 | 4.45 / 3.48 / 3.11 / 2.85 | 6.00 / 4.72 / 4.24 / 3.90 |
+| part 2a R3 (LED) | 2 | 5 | 15.05 | 1.25 / 0.84 / 0.64 / 0.48 | 2.48 / **1.93** / 1.71 / 1.55 | 3.88 / 3.10 / 2.80 / 2.58 | 5.24 / 4.23 / 3.83 / 3.56 |
+| part 2b step (60 obs., illustrative) | 60 | 4 / 5 | 101.4 / 102.4 | none | 1.17–1.15 / **0.86–0.84** / 0.72–0.70 / 0.61–0.59 | 2.08–2.05 / 1.71–1.69 / 1.56–1.54 / 1.44–1.42 | 2.91–2.87 / 2.45–2.42 / 2.25–2.23 / 2.11–2.09 |
+
+At the provisional reference (δ* = 10 SE, power 0.8, bold) b lies between
+1.52 and 2.19 over every registered setting type of parts 1 and 2a. b grows
+roughly in proportion to δ* and falls slowly with the power; the choice of
+δ* moves b about four times as much as the choice between powers 0.5 and
+0.95. At ρ = b the setting keeps power 0.155 against 6 SE and 0.999 against
+15 SE (d_w 2, m 8): b is a statement about one δ*, not about every
+discrepancy.
+
+### 4. When the wanted power is not reachable
+
+λ(P) > δ*² means that even an exact prediction (ρ = 0) does not reach
+power P against δ*: b does not exist. The smallest δ that reaches P at
+ρ = 0 is 3.3 to 5.7 SE at d_w = 2 and 4.5 to 6.3 SE at d_w = 6 over the
+powers 0.5 to 0.95, and 6.5 to 8.6 SE at the 60-observable setting
+(`bounds.txt`). In parts 1 and 2a this happens only at δ* = 6 with power
+0.95 at the square-wave settings; at δ* = 6 it happens for every power at
+part 2b's 60-observable setting. Options:
+
+- **U-a (proposed): the addendum checks reachability for every registered
+  setting type before it is frozen**, and states the rule for a type where
+  b does not exist as U-b. At δ* = 10 SE and power 0.8 every setting type
+  of parts 1 and 2a, and the illustrative part 2b setting, has a b.
+- **U-b (the fallback written into the rule): b := 0 for that setting.**
+  Q-g then reads "not evaluable iff ρ_g > 0" (any component along an
+  unresolved direction makes the setting not evaluable, since even the
+  resolved width alone already falls short of P), and the low-power flag
+  is set at every evaluable score of the setting, reported as "low power by
+  design (P not reachable against δ*)". It keeps Q-g's scope: a setting
+  with no unresolved direction stays evaluable and is scored as registered.
+- U-c: the whole setting not evaluable. It applies Q-a's logic to the
+  design, beyond the Issue's scope (the owner set Q-a apart); advised
+  against.
+- U-d: b from the highest reachable power. It changes the stated power per
+  setting silently; advised against.
+
+### 5. τ per fit: definition, cost, reliability
+
+**Definition.** The accuracy of the classified Jacobian J (the optimiser's
+own, which the product would store) in the spectral norm:
+a(J) = ‖J − J_R‖₂ / ‖J_R‖₂, with J_R the Richardson central difference at
+relative step 1e-5 (a step that would leave the box is cut at the bound).
+**Cost:** 4k residual evaluations for J_R (16 for F4) plus 2k for the
+convergence check below, against the tens to hundreds the fit itself takes
+(`nfev` is recorded in the replay); negligible.
+
+**Reliability of the reference** (`study2.py`, F4 fits; spectral gaps
+relative):
+
+| F4 fits | n | a(J) against R5: median, 90th pct | against central 1e-6 | against R4 | against R3 | R5 against central 1e-6 (convergence) |
+|---|---|---|---|---|---|---|
+| unresolved (s_rel < 1e-7), at a bound | 287 | 3.4e-7, 3.7e-7 | 3.4e-7, 3.7e-7 | 3.4e-7, 3.7e-7 | 5.6e-6, 5.9e-6 | 7.9e-10, 8.6e-10 |
+| unresolved, interior | 79 | 1.2e-6, 2.0e-3 | 6.0e-7, 1.4e-4 | **3.4e-2**, 0.36 | 1.2e-2, 0.16 | 1.6e-6, 2.1e-3 |
+| regular, interior | 414 | 3.8e-7, 8.8e-7 | 3.8e-7, 9.4e-7 | 3.8e-7, 1.1e-4 | 4.1e-4, 6.1e-2 | 1.2e-9, 8.0e-8 |
+
+This **corrects fact A3**: the heavy tail of the Jacobian's measured
+accuracy at the interior F4 fits (median 3.6e-2 entrywise over the 656
+interior weak scores in A3, 3.4e-2 spectral over the 79 interior
+unresolved fits here) is the error of the reference at step 1e-4, not of the fit's
+Jacobian: against R5 and the central difference at 1e-6 the fit's Jacobian
+is accurate to about 1e-6 at the median there, and R4 itself differs from
+R5 as much as the fit does. The step 1e-4 is too large against the model's
+curvature at those fits (the candidate cause named in G, now with
+evidence); 1e-3 is worse everywhere. Over all 2,332 fits a(J) against R5
+has median 3.4e-7, 90th percentile 1.3e-6; 293 fits (154 F2, 90 F4, 25 F3,
+21 F2dp, 3 F6) have a(J) > 1e-6, and in 296 the two references R5 and
+central 1e-6 differ by more than half of a(J), so there a(J) is known only
+within a factor of about two.
+
+**The classification against τ** (`study2.py`, Q-g with b = b(10 SE, 0.8),
+the low-power flag; "differs" counts scores whose class changes):
+
+| τ | Q-g not evaluable when classifying J_fit / R3 / R4 / R5 / central 1e-6 / backward | class differs: any two estimates; J_fit vs backward; R5 vs central | low-power flag differs: any two |
+|---|---|---|---|
+| fixed 1e-7 | 451 / 435 / 440 / 459 / 467 / 449 | 56 | 33 |
+| fixed 1e-6 | 418 / 414 / 417 / 418 / 418 / 418 | 4; 0; 0 | 2 |
+| fixed 1e-5 | 490 (all six) | 0; 0; 0 | 0 |
+| own a(J) per fit | 417 / 383 / 872 / 874 / 874 / 417 | 818; 0; 0 | 396 |
+| **max(1e-6, own a(J))** | 416 / 382 / 415 / 416 / 416 / 416 | 62 (1 without R3); 0; 0 | 25 |
+
+With τ equal to each estimate's own accuracy, Q-g is reproducible only
+among estimates of equal accuracy: a more accurate Jacobian (R4, R5) has a
+lower floor and calls twice as many scores not evaluable (874 against
+417). That is the floor working as defined, but it makes the outcome
+depend on which Jacobian is classified. A fixed lower limit on τ above the
+accuracy of the estimates in use removes this: at max(1e-6, a(J)) the
+class agrees between J_fit, R4, R5, the central and the backward estimate
+except for one score (415 or 416 not evaluable); the other 61 changes
+involve R3, itself inaccurate. With τ = a(J) alone, changing the reference (R4, R5, or central 1e-6)
+changes Q-g for 0 to 2 scores, and τ three times larger changes it for 66
+(of 417); with the proposed τ ten times larger, Q-g calls 490 not
+evaluable instead of 416.
+
+**At the interior F4 fits whose Jacobian was "inaccurate"** in A3: against
+R5 most are not; where a(J) is large (90th percentile 2e-3), τ rises with
+it, the floor rises, more directions count as unresolved, and ρ_g, which
+divides by τ · s_max, falls. A poor Jacobian therefore makes Q-g lenient
+(fewer not evaluable), not strict, and the second flag (section 7) is then
+what marks the setting. This is a limitation of the floor form: its lower
+bound on the unresolved width is only as tight as the Jacobian is
+accurate.
+
+### 6. Parametrisation and numerical differentiation
+
+The exact d², the total Σ_pred, and so the low-power flag's total ρ are
+invariant under a reparametrisation of the same model (to first order);
+the split into resolved and unresolved directions is not. With the
+proposed τ (`study.py`):
+
+| Rule | fitted coordinates (log) | box-scaled | physical (exp u) | differs: log vs box | log vs physical |
+|---|---|---|---|---|---|
+| Q-g not evaluable | 416 | 421 | 311 | 9 | 111 |
+| low-power flag | 708 | 709 | 524 | 5 | 378 |
+| some direction unresolved | 3,392 | 3,368 | 10,304 | 24 | 6,912 |
+
+The log coordinates and the box-scaled ones agree closely (the logs
+already put the parameters on comparable scales); the physical scale
+(farads, henries, hertz) makes s_rel meaningless (10,304 of the 18,416
+scores then have a direction below the floor) and changes Q-g for 111
+scores. **The
+addendum therefore has to fix the parametrisation: the registered fitted
+coordinates** (registration 2, the logarithm of each positive parameter),
+in which the fit is defined and its box stated. The numerical
+differentiation enters through the classified Jacobian and through τ;
+section 5 gives its effect (none between the converged estimates at the
+proposed τ). The withheld prediction's own Jacobian J_w (central, step
+1e-6 in the product) is common to every variant here; its accuracy was not
+varied.
+
+### 7. The second flag, "unresolved width above the floor"
+
+Target: an evaluable setting (ρ_g ≤ b) whose unresolved width, if the
+unresolved singular values are as the Jacobian estimates them, exceeds b
+(Q-c: ρ_u > b). Reference sets over all 18,000 evaluable scores (proposed
+τ, b = b(10 SE, 0.8)): T_fit (ρ_u > b with the fit's Jacobian) 968, T_R4
+1,389, T_any (by any of the six estimates) 1,446, T_all 905. The
+unresolved singular values lie below the floor by a factor with median
+0.011, 10th percentile 1e-3, smallest 1.6e-8 (`study2.py`): they are not
+determined below the floor, so the target sets themselves are not
+reproducible (the reason Q-c was not advised).
+
+| Candidate (at Q-g-evaluable settings) | basis | flagged | misses T_fit / T_R4 / T_any | flagged outside T_any | class differs J_fit vs R4 |
+|---|---|---|---|---|---|
+| A(0.1): ρ_g > 0.1 b | unresolved width above b if the unresolved values were 10× below the floor | 113 | 873 / 1,295 / 1,350 | 17 | 33 |
+| A(0.01): ρ_g > 0.01 b | the same at 100× | 598 | 523 / 934 / 973 | 125 | 282 |
+| A(0.001): ρ_g > 0.001 b | the same at 1,000× | 1,907 | 28 / 37 / 65 | 526 | 462 |
+| B: box-limited shift (Q-f) > 1 SE | the prediction can move 1 SE along an unresolved direction within the box | 128 | 961 / 1,380 / 1,424 | 106 | 446 |
+| **D: any unresolved direction (ρ_g > 0)** | the prediction has a component along a direction the development data do not resolve; no factor assumed | 2,976 | **0 / 0** / 16 | 1,546 | 96 |
+
+On the 145 settings of the assessment (three runs, τ = 1e-7, b = 2.4), D
+and A(0.01) find all 145, A(0.1) 48, B none. A(c) misses whatever lies
+further below the floor than c, and the spread of that factor (eight
+orders) leaves no c with a basis beyond part 1's own distribution. B is
+neither reproducible nor aimed at the target. **D is proposed**: it misses
+no score of T_fit or T_R4, 16 of T_any (scores where another estimate sees
+an unresolved direction the fit's Jacobian does not), it changes for 96
+scores between J_fit and R4, and it over-flags (1,546 flagged settings whose estimated
+unresolved width is below b). Being reported and not counted, an
+over-flag costs the reader attention; a miss hides exactly the case the
+owner named. A(0.001) is the alternative with fewer flags (1,907) and 28
+misses of T_fit. **Neither is a guarantee that every problematic score is
+found**: D marks only what the classified Jacobian resolves as unresolved
+at τ, and every candidate inherits the linearisation of the prediction.
+
+### 8. Reproducibility across processor environments
+
+`compact.py` writes, per score, the proposed outcome, both flags, τ, ρ_g,
+ρ_f, the C-1 d², and the registered d² (`mac/compact.csv.gz` on the Mac).
+The workflow .github/workflows/analysis-648-evaluability.yml on the
+analysis branch ran `classify.py` and `compact.py` on Linux x86-64 (Intel
+Xeon 6975P-C) and Linux arm64 (Neoverse-N2), both with Python 3.14.10,
+NumPy 2.5.5, SciPy 1.18.1, OpenBLAS (run 46670082143 of 2026-12-01, by the
+supervisor; outputs in `linux/`, the comparisons by `compare.py` and
+`sessions.py` in `linux/compare/`). Two modes per runner.
+
+**The same inputs (the Mac's recorded replay classified on the runner):
+the rule and both flags are reproduced exactly.** On both runners the
+outcome, the low-power flag, the unresolved-width flag, and the number of
+unresolved directions are equal to the Mac's for 18,416 of 18,416 scores,
+and every session has the same N-i category (1,151 / 320 / 0 / 209). τ
+agrees to 1e-15, ρ_g to 7e-9, ρ_f to 2e-11 relative. The C-1 d² differs by
+more than 1e-6 relative in 268 (x86-64) and 267 (arm64) scores (largest
+0.026 and 0.5); every one of them is not evaluable on both sides, the
+class of section 1 where C-1 itself is not accurate.
+
+**The whole chain (a replay made on the runner, with its own fits): the
+classification inherits the platform dependence of the fits.** The platform
+analysis of Issue 642 found that fits and adaptive courses differ between
+platforms; here that reaches the rule.
+
+| Mac against | scores matched (of 18,416), other fitted member | sessions with another course | outcome differs (same member) | of them: not evaluable → passed / passed → not evaluable / pass ↔ fail | low-power flag differs | unresolved-width flag differs | sessions whose N-i category differs (of 1,680) | N-i: passed / partly / wholly / failed |
+|---|---|---|---|---|---|---|---|---|
+| Linux x86-64 | 18,344, 200 | 27 | 44 | 25 / 18 / 1 | 54 | 221 | 38 | 1,157 / 315 / 0 / 208 |
+| Linux arm64 | 18,328, 304 | 39 | 54 | 31 / 19 / 4 | 58 | 221 | 54 | 1,165 / 305 / 0 / 210 |
+| (x86-64 against arm64) | 18,344, 264 | 32 | 53 | 29 / 21 / 3 | 59 | 221 | 50 | — |
+
+(The Mac: 1,151 / 320 / 0 / 209.) The changes of outcome are almost all
+between "not evaluable" and "passed", in C3 at k ≤ 0.0034 and C7a, at fits
+of F4 whose number of directions below the floor differs between the
+platforms (it differs in 464 to 496 matched scores of the same member).
+The flag differences that are not a change of outcome: 11 (low power) and
+178 (unresolved width) against x86-64. Between any two of the three
+platforms, 2 to 3 % of the sessions change their N-i category, the two
+Linux platforms among themselves as much as either against the Mac.
+
+So the rule is a deterministic function of the fit (first mode), and where
+the registered fit of F4 ends at a different point on another platform,
+the class of the setting can differ (second mode). This is the dependence
+Issue 642 reported for the registered withheld outcome itself, not a new
+one, and the rule does not remove it; whether the multi-start fit of Issue
+647 reduces it is not examined. A reported result therefore has to name
+the platform it was computed on, as the registered results do. Not
+examined: other processors, other BLAS builds, other library versions.
+
+### 9. The proposed rule on part 1 (illustration only)
+
+J_fit, fitted coordinates, τ = max(1e-6, a(J_fit)), b = b(10 SE, 0.8) per
+setting, flag 2 = D, evaluable settings scored by C-1 (`study.py`): 416
+scores not evaluable (all F4, in C3 at k ≤ 0.0064, C7a, and comparison (b)),
+18,000 evaluable, 708 with the low-power flag, 2,976 with the
+unresolved-width flag, 4 with both. Sessions (N-i, failure first): 1,151
+passed, 320 partly not evaluable (passed on their evaluable settings), 0
+wholly not evaluable, 209 failed; 135 sessions carry a low-power flag
+(128 of them passed) and 424 an unresolved-width flag (102 passed, 320
+partly not evaluable). Registered: 1,177 passed. These are post hoc counts
+of part 1 and replace nothing.
+
+### 10. What I propose
+
+| Item | Proposal | Alternatives | Consequence | Risk |
+|---|---|---|---|---|
+| δ* | 10 measurement SEs | 6, 15, 20 SE; or a δ* in physical units per observable type (section 2) | b 1.52–2.19 over parts 1 and 2a at P 0.8 | One SE scale means a fraction of a percent of a parameter at sine and LED settings and up to over 100 % of a harmonic at square-wave settings: strict at the first, lenient at the second |
+| Power P | 0.8 | 0.5 (b about 25 % larger), 0.9, 0.95 | b varies less with P than with δ* | At 0.95 and δ* = 6 b does not exist at square-wave settings |
+| b | computed per setting from d_w and the registered m (`bounds.py`), never one number | — | — | assumes the discrepancy along the widest prediction direction (B(a)) |
+| τ | max(1e-6, a(J)): a(J) the spectral accuracy of the fit's Jacobian against the Richardson central difference at step 1e-5, checked against the central difference at 1e-6 | fixed 1e-6 (reproducible across all estimates, 418 not evaluable; not tied to each fit); own a(J) alone (not reproducible across estimates of different accuracy: 417 against 874) | 416 not evaluable in part 1; the class agrees across five converged estimates | where a(J) is large the floor rises and Q-g becomes lenient (section 5); a(J) known within about 2 in 296 fits; ×3 on τ changes 66 classes |
+| Parametrisation | the registered fitted coordinates (logarithms) | box-scaled (9 changes); physical (111 changes, advised against) | stated in the addendum | the classification is not invariant; any later change of the coordinates changes it |
+| Flag 2 | D: an evaluable setting of a fit with a direction below the floor (ρ_g > 0) | A(0.001) (fewer flags, 28 misses of T_fit); A(0.01), A(0.1), B (advised against) | 2,976 flagged scores in part 1; misses none of T_fit or T_R4 | over-flags; not a guarantee; changes for 96 scores between J_fit and R4 |
+| Unreachable power | U-a: check every registered setting type when freezing; U-b as the written fallback (b := 0, flag "low power by design") | U-c (beyond the Issue), U-d (silent) | none in parts 1 and 2a at δ* 10, P 0.8 | part 2b's 60-observable setting at δ* = 6 |
+| Unreliable scores | C-1 by Cholesky; explicit outcome "not computable" with its reason for a failed factorisation, non-finite, negative, or refinement change > 1e-9 relative; never `lstsq` | refinement bound 1e-6 (271 marked, all not evaluable); the condition bound (very pessimistic) | in part 1, of 295 marked at 1e-9, 278 not evaluable and 17 evaluable with exact gaps ≤ 6.6e-9 | 17 evaluable settings of part 1 would have been "not computable" at 1e-9 although accurate |
+| Counting (N-i) | passed, failed, not evaluable; failure first; within not evaluable, partly and wholly not-evaluable sessions apart; "not computable" counted with not evaluable and reported by reason; both flags reported apart, per setting and per session; denominator, registered m, and thresholds unchanged | — | part 1 illustration: 1,151 / 320 / 0 / 209 | no influence on the terminal outcomes, the controls, or the hypothesis |
+
+**What is not established.** (1) The values themselves: δ*, P, the lower
+limit 1e-6 on τ, and flag 2's form are choices for the owner that this
+proposal informs. (2) The reproducibility across processor environments
+beyond the three examined, and whether another fit (Issue 647) reduces the
+2 to 3 % of sessions whose category differs between platforms (section 8). (3) Whether the 1e-6 lower limit stays above the Jacobian's
+accuracy at the fits of part 2a (on the bench data the fit's accuracy is
+not examined). (4) The accuracy of J_w (the withheld prediction's Jacobian,
+central at 1e-6), not varied here. (5) The linearisation of every
+quantity: a box-aware or profile-likelihood interval may judge some
+not-evaluable settings informative (the uncertainty problem the owner set
+apart). (6) Which physical discrepancies matter at part 2a's bench
+(section 2). (7) Whether a 1e-9 refinement bound marks evaluable scores in
+part 2a that are in fact accurate (17 in part 1). (8) That the replay's
+inputs equal those the product will see after the change of `Fit` (it
+must store the fit's Jacobian and a(J); step 5).
