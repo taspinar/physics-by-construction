@@ -1277,6 +1277,74 @@ Addendum digest (sha256 of the bytes between the markers, as for the
 registration): `fd50648fd5fb7d709eb0b739c56181b77a1290e7b72416e659ce64cb99df6660`. Recompute it with
 `awk '/^<!-- addendum-14:begin -->$/{f=1;next}/^<!-- addendum-14:end -->$/{f=0}f' .agents/plans/642-system-discovery-lab.md | shasum -a 256`.
 
+## Addendum to registration 5 (rules 5.3 and 5.4, 2026-12-01)
+
+The owner's decision of 2026-11-30 (option B, Issue #642), permitted as the
+first of three steps before part 2a on 2026-12-01. Its own text and digest,
+beside the frozen registration and the addendum to registration 14, which it
+does not touch; the byte copy is
+`products/discovery-lab/registration-addendum-5.md`, and
+`registration.ADDENDUM_5_DIGEST` holds its digest. The details the decision
+leaves open (item 4) are this step's choices, listed with their
+alternatives in the handoff note, for the owner's approval at the merge.
+
+<!-- addendum-5:begin -->
+Addendum to registration 5, written on 2026-12-01 after the results of
+part 1 were seen and before any session of part 2a. It amends rules 5.3 and
+5.4 of the frozen registration with the digest
+06c629fe52ea082442c77064ee43a1337819e5850606082fcd173ab01aa8f2a0, whose text
+is not changed, and leaves the addendum to registration 14 (digest
+fd50648fd5fb7d709eb0b739c56181b77a1290e7b72416e659ce64cb99df6660) as it is.
+It changes no threshold, no other rule, no outcome of 5.8, and no session or
+result of part 1.
+
+1. What registration 5 says. 5.3: a candidate A of S is decided only if
+every other candidate of the scenario is rejected against it by 5.1 or 5.2
+at this look, or has a goodness-of-fit p-value below min(alpha/L, 0.001) at
+this look. 5.4: otherwise R is the candidates of C not rejected and A the
+candidate of R within S with the smallest AICc; if R holds no nested pair
+and every other B in R is structural, the outcome is "not distinguishable by
+the allowed measurements" with the tie group R, and the session stops.
+
+2. The case. At a look, R holds exactly one candidate A, A is accepted, and
+5.3 is not met for A: another candidate is rejected at this look, but not
+against A (for example a smaller nested member rejected by 5.1 against a
+larger member that 5.2 then rejects against A), and its p-value is not
+below min(alpha/L, 0.001). "Every other B in R is structural" then holds
+because R holds no other B, and 5.4 as written yields "not distinguishable"
+with a tie group of one. The case needs at least three candidates.
+
+3. The rule. In the case of item 2 the outcome is not "not distinguishable".
+The session measures on with the strategy's next setting; when n_left = 0
+the outcome is "inconclusive within the budget", and the session stops. In
+the recorded track, where no new measurement is available, the outcome is
+"inconclusive within the budget" at once. When R holds one candidate that
+is not accepted, 5.7 applies as registered. The outcomes stay the four of
+5.8.
+
+4. The details, settled closest to registrations 5.6, 5.7, 6.4, and 8.1.
+4.1 The next setting: S1 and S2 their next setting as registered; S3 S1's
+next setting not yet measured (as 5.7, and as 6.4 where no design
+separates), since R holds no rival to design against.
+4.2 The report: 5.6's smallest n with D(n - n_used) >= T(A, B) needs a
+rival B in R; with A alone none is computed, and neither an n nor "beyond
+1024 N" is reported. The look's record names the case and each candidate
+for which 5.3 is not met (rejected, but not against A).
+4.3 The label: 5.6's label applies to a nested pair in R, which one
+candidate cannot hold; the outcome carries no label.
+4.4 The freeze: as for every inconclusive outcome (8.1), the top of R and
+each member of R, here A alone.
+
+5. Part 1. The rule applies to the looks of part 1 as to every later look.
+The evidence that the case arises at no look of part 1's sessions, so that
+no session and no result of part 1 changes, is recorded beside this text
+(the plan's "Discoveries during the work"), not in it.
+<!-- addendum-5:end -->
+
+Addendum digest (sha256 of the bytes between the markers, as for the
+registration): `47e9c0896ea7986db5761761bedf45d7f2f7ba4c29482965523d6a5aa701235d`. Recompute it with
+`awk '/^<!-- addendum-5:begin -->$/{f=1;next}/^<!-- addendum-5:end -->$/{f=0}f' .agents/plans/642-system-discovery-lab.md | shasum -a 256`.
+
 ## Open questions for the owner
 
 None blocks part 0. The decisions of 2026-11-30 are worked in. Two points
@@ -1417,14 +1485,20 @@ starts): with three candidates and a nested pair (R1, R2: F1, F2, F4), a
 smaller nested member rejected by 5.1 is not compared under 5.2, so 5.3 may
 not decide the remaining candidate although every other is rejected; 5.4
 then has R holding the top alone, and "every other B in R is structural"
-holds vacuously ("not distinguishable" with a tie group of one). The code
-implements the text literally and notes the case in the look's record.
+holds vacuously ("not distinguishable" with a tie group of one). Part 1's
+code implemented the text literally and noted the case in the look's
+record. **Settled (2026-12-01):** the addendum to registration 5 (above,
+own digest) registers the owner's option B, and `rule.decide` implements
+it; see "Addendum to registration 5 (2026-12-01)" below for the evidence
+that part 1 is unchanged.
 
 Before part 2a starts, in this order of the owner's decisions of
 2026-11-30 (none is part of pull request 645):
 
-- the registration addendum on rule 5.3/5.4 for the case above (option B),
-  after pull request 645 merges;
+- ~~the registration addendum on rule 5.3/5.4 for the case above (option B),
+  after pull request 645 merges;~~ done on 2026-12-01 (the addendum to
+  registration 5, its own pull request); the next steps before part 2a
+  are Issue #648 and then Issue #647, in this order;
 - the registration addendum that introduces "not evaluable" for a
   withheld score at a practically unidentified direction (Issue #648),
   with the scientific basis of the evaluability bound assessed (the
@@ -1537,3 +1611,29 @@ the manifest state the same points.
 | (b) 1.5 T S3 | 40 | 38 | 40 | 6 |
 | (b) 4 T S2 | 40 | 25 | 37 | 13 |
 | (b) 4 T S3 | 40 | 40 | 40 | 2 |
+
+### Addendum to registration 5 (2026-12-01)
+
+The step before part 2a that registers the owner's option B (the section
+"Addendum to registration 5 (rules 5.3 and 5.4, 2026-12-01)" above, digest
+`47e9c0896ea7986db5761761bedf45d7f2f7ba4c29482965523d6a5aa701235d`). The
+code: `rule.decide` gains `_alone` (R holds the accepted top alone, 5.3 not
+met: continue, S3 with S1's next setting not yet measured; inconclusive
+when n_left = 0 or, with `recorded=True`, at once) and the keyword
+`recorded`, which part 2a's recorded track will pass; nothing else in the
+rule module changed (`rule.score`, `identify.fit`, the start grid, the
+thresholds, the calibration untouched).
+
+**Part 1 unchanged.** On the recording platform (Apple M1, macOS arm64,
+Python 3.14.7, NumPy 2.5.5, SciPy 1.18.1), U1, the controls, and the
+comparison with its bisection were recomputed once with the addendum's code
+and the registered calibration into a directory outside the repository
+(controls 963 s, comparison 416 s): **1,880 of 1,880 sessions equal** to the
+registered files, field by field, timings aside (the 1,680 sessions with a
+frozen candidate and C5's 200 trials), and every run's summary and the
+couplings and hypothesis equal. The case of the addendum arose at **0 of
+22,422 looks**. The registered files, `registration.md`, and addendum 14
+are byte-identical (their SHA-256 unchanged); nothing was recomputed into
+them. The CI subset (`tests/unit/test_discovery_lab_results.py`) now checks
+each recomputed session for the case at every look (strict, or reported
+for a run with F4 as addendum 14 requires).

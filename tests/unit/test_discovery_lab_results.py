@@ -12,6 +12,11 @@ and compared in the same way, but every deviation is reported as a
 instead of failing; its sessions must still end with a registered outcome.
 Every other run, the calibration subset, and the null points stay strict.
 
+The addendum to registration 5 (``registration-addendum-5.md``, its own
+digest) changes the decision only where R holds the accepted top alone and
+5.3 is not met; each recomputed session is checked to meet that case at no
+look (strictly, or reported for a run with F4, as above).
+
 The results files were computed by the product's commands in the
 registered order (calibration first); these tests never write them.
 """
@@ -78,6 +83,14 @@ def compare_session(
     return deviations
 
 
+def alone(result) -> bool:
+    """Whether the case of the addendum to registration 5 (R holds the
+    accepted top alone, 5.3 not met) arises at any look of the session; it
+    arises at none of the registered CI subset, so the addendum changes no
+    session of it."""
+    return any(rule.ALONE in look["notes"] for look in result.looks)
+
+
 def test_the_results_files_name_the_registration_and_the_calibration():
     for data in (CALIBRATION, CONTROLS, COMPARISON):
         assert data["registration"] == rg.DIGEST
@@ -138,6 +151,7 @@ def test_seeds_1_and_2_of_every_control_are_recomputed(run):
             )
         }
         fields["class"] = (stored["class"], controls.classify(run, result))
+        fields["addendum 5 case"] = (False, alone(result))
         compare_session(run, "S3", seed, fields)
         assert result.outcome in rule.OUTCOMES
 
@@ -167,6 +181,7 @@ def test_seeds_1_and_2_of_the_comparison_are_recomputed(run, strategy):
             "readings": (stored["readings"], result.readings),
             "category": (stored["category"], compare.category(run, result)),
             "cost": (stored["cost"], compare.run_cost(run, result)),
+            "addendum 5 case": (False, alone(result)),
         }
         compare_session(run, strategy, seed, fields)
         assert result.outcome in rule.OUTCOMES

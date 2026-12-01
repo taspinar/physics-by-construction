@@ -1389,6 +1389,14 @@ and scenario-acceptance criteria for the registered scenarios, not
 estimates of a general error rate; a failed control or hypothesis is kept
 and shown.
 
+**The addendum to registration 5** (`products/discovery-lab/registration-addendum-5.md`,
+with its own digest; the owner's decision of 2026-11-30, written before
+part 2a) settles a case the frozen rule 5.4 left to a tie group of one:
+when R holds one accepted candidate and rule 5.3 is not met, the session
+measures on and ends "inconclusive within the budget" (in the recorded
+track at once). The four outcomes stay; the case arises at no look of
+part 1, so no session and no result of part 1 changes.
+
 **The agent route** is the replay of a scripted placeholder only (a policy
 equal to S1 through the same tool), committed at
 `products/discovery-lab/fixtures/placeholder-u1-seed-1.json` and labelled so;

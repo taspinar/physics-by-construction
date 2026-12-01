@@ -24,6 +24,7 @@ from pbc.instruments.conformance import CallLog
 from pbc.products.discovery_lab import (
     agent,
     calibrate,
+    identify,
     report,
     rule,
     select,
@@ -74,6 +75,22 @@ def test_addendum_14_copy_matches_its_digest():
         end = lines.index("<!-- addendum-14:end -->\n")
         assert "".join(lines[begin + 1 : end]).encode() == copied
         # outside the registration's markers, which it leaves as frozen
+        assert begin > lines.index("<!-- registration:end -->\n")
+
+
+def test_addendum_5_copy_matches_its_digest():
+    copied = (ROOT / rg.ADDENDUM_5_FILE).read_bytes()
+    assert hashlib.sha256(copied).hexdigest() == rg.ADDENDUM_5_DIGEST
+    assert rg.ADDENDUM_5_DIGEST not in (rg.DIGEST, rg.ADDENDUM_14_DIGEST)
+    text = copied.decode()
+    assert rg.DIGEST in text and rg.ADDENDUM_14_DIGEST in text
+    if PLAN.is_file():  # the plan's text between its own markers is the copy
+        lines = PLAN.read_text(encoding="utf-8").splitlines(keepends=True)
+        begin = lines.index("<!-- addendum-5:begin -->\n")
+        end = lines.index("<!-- addendum-5:end -->\n")
+        assert "".join(lines[begin + 1 : end]).encode() == copied
+        # outside the registration's markers and addendum 14's
+        assert begin > lines.index("<!-- addendum-14:end -->\n")
         assert begin > lines.index("<!-- registration:end -->\n")
 
 
@@ -471,6 +488,69 @@ def test_a_nested_pair_with_the_smaller_member_true_is_not_decided():
     assert result.outcome == rule.INCONCLUSIVE
     assert result.label == "F6 suffices for the data; F6' is not excluded"
     assert result.readings == run.scenario.budget
+
+
+def _alone_look(
+    n_used: int, adaptive: bool = True, recorded: bool = False, top_accepted=True
+) -> rule.Decision:
+    """A constructed look of the case of the addendum to registration 5:
+    candidates F1, F2, F4; F2 is rejected by 5.1 against F4, and F4 by 5.2
+    against F1, so R holds F1 alone, and 5.3 is not met for F1 because F2,
+    in contention, is not rejected against F1."""
+    sc = rg.transfer(("F1", "F2", "F4"))
+    chi2 = {"F1": 990.0, "F4": 1040.0, "F2": 1080.0}
+    fits = {
+        c: identify.Fit(
+            c, (0.0,) * member(c).k, x, 1000, member(c).k, True, (), (), (), ""
+        )
+        for c, x in chi2.items()
+    }
+    acceptance = {
+        c: rule.Acceptance(c != "F1" or top_accepted, True, (), True) for c in fits
+    }
+    readings = [Reading(sc.development[0], (0.0, 0.0), (1.0, 1.0))] * n_used
+    th = rule.Thresholds(sc.looks)
+    # the constructed chi^2 meet the thresholds as the case needs
+    assert chi2["F2"] - chi2["F4"] >= th("F4", "F2")
+    assert chi2["F4"] - chi2["F1"] >= th("F1", "F4")
+    assert all(fits[c].p >= rule.contention_level(sc.looks) for c in fits)
+    return rule.decide(sc, fits, acceptance, readings, th, 1, adaptive, recorded)
+
+
+def test_the_top_alone_without_5_3_measures_on():
+    """Addendum to registration 5: not "not distinguishable" with a tie
+    group of one; the session continues (S3: S1's next setting not yet
+    measured; S1 and S2: their next setting)."""
+    d = _alone_look(10)
+    assert d.remaining == ("F1",) and d.top == "F1"
+    assert d.rejected.keys() == {"F2", "F4"}
+    assert d.outcome is None and d.decided is None and d.tie_group == ()
+    assert d.next_rule == "s1-unmeasured" and d.next_setting is None
+    assert rule.ALONE in d.notes
+    assert "5.3 not met: F2 is not rejected against F1" in d.notes
+    assert _alone_look(10, adaptive=False).next_rule == "strategy"
+
+
+def test_the_top_alone_without_5_3_is_inconclusive_at_the_end_of_the_budget():
+    d = _alone_look(rg.LINEAR_N)
+    assert d.n_left == 0
+    assert d.outcome == rule.INCONCLUSIVE and d.decided is None
+    assert d.tie_group == ("F1",) and d.top == "F1"
+    # no rival in R: no n of 5.6, no "beyond 1024 N", no label of 5.6
+    assert d.rival is None and d.extrapolation == "" and d.label == ""
+    assert rule.ALONE in d.notes
+
+
+def test_the_top_alone_without_5_3_is_inconclusive_at_once_when_recorded():
+    d = _alone_look(10, recorded=True)
+    assert d.n_left > 0
+    assert d.outcome == rule.INCONCLUSIVE and d.tie_group == ("F1",)
+
+
+def test_one_candidate_in_r_not_accepted_stays_with_5_7():
+    d = _alone_look(10, top_accepted=False)
+    assert rule.ALONE not in d.notes and d.next_rule == "s1-unmeasured"
+    assert _alone_look(rg.LINEAR_N, top_accepted=False).outcome == rule.OUTSIDE
 
 
 def test_out_of_family_is_reported_with_the_best_member_not_accepted():
