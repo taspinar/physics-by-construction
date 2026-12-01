@@ -51,6 +51,8 @@ INCONCLUSIVE = "inconclusive within the budget"
 OUTSIDE = "outside the family"
 OUTCOMES = (DECIDED, NOT_DISTINGUISHABLE, INCONCLUSIVE, OUTSIDE)
 BEYOND = "beyond 1024 N"
+# The case of the addendum to registration 5, named in the look's notes.
+ALONE = "R holds the top alone and 5.3 is not met (addendum to registration 5)"
 
 
 # -- 1.5 the sigma model --------------------------------------------------------
@@ -405,9 +407,12 @@ def decide(
     thresholds: Thresholds,
     look: int,
     adaptive: bool,
+    recorded: bool = False,
 ) -> Decision:
-    """Registration 5 at one look. ``adaptive`` asks for the maximising
-    design of 6.4 when the session continues (strategy S3)."""
+    """Registration 5 at one look, with the addendum to registration 5.
+    ``adaptive`` asks for the maximising design of 6.4 when the session
+    continues (strategy S3); ``recorded`` says that no new measurement is
+    available (the recorded track)."""
     candidates = scenario.candidates
     n_used = len(readings)
     n_left = scenario.budget - n_used
@@ -491,11 +496,9 @@ def decide(
             )
     decision.nested_in_r = tuple(nested_pairs)
     others = [b for b in r if b != top]
+    if not others:
+        return _alone(decision, against, candidates, top, adaptive, recorded)
     if not nested_pairs and all(structural_of[b] for b in others):
-        if not others:
-            decision.notes.append(
-                "R holds the top alone: the tie group of 5.4 has one member"
-            )
         decision.outcome = NOT_DISTINGUISHABLE
         decision.tie_group = tuple(r)
         return decision
@@ -565,6 +568,35 @@ def decide(
             )
             break
     decision.tie_group = tuple(r)
+    return decision
+
+
+def _alone(
+    decision: Decision,
+    against: Mapping[str, set[str]],
+    candidates: Sequence[str],
+    top: str,
+    adaptive: bool,
+    recorded: bool,
+) -> Decision:
+    """The addendum to registration 5: R holds the accepted top A alone and
+    5.3 is not met. The session continues with the strategy's next setting
+    (S3: S1's next setting not yet measured, as 5.7); when n_left = 0, or at
+    once in the recorded track, "inconclusive within the budget". Without a
+    rival in R, 5.6's n is not computed and its label does not apply; the
+    look's notes name the case and the candidates for which 5.3 is not met."""
+    blocking = [
+        c for c in candidates if c in decision.rejected and top not in against[c]
+    ]
+    decision.notes.append(ALONE)
+    decision.notes += [
+        f"5.3 not met: {c} is not rejected against {top}" for c in blocking
+    ]
+    if decision.n_left == 0 or recorded:
+        decision.outcome = INCONCLUSIVE
+        decision.tie_group = (top,)
+    else:
+        decision.next_rule = "s1-unmeasured" if adaptive else "strategy"
     return decision
 
 

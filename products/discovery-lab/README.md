@@ -43,6 +43,12 @@ scenario, control, and comparison are registered in advance:
 3. **Inconclusive within the budget:** the rule cannot decide with the
    readings left, with the number of readings that would (D(n)); with a
    nested pair, "the smaller member suffices; the larger is not excluded".
+   When one accepted candidate remains but is not decided (another is
+   rejected, though not against it), the session measures on and ends
+   inconclusive within the budget, without an n and without that label;
+   in the recorded track at once (the addendum to registration 5,
+   `registration-addendum-5.md`, with its own digest, written before
+   part 2a; it changes no session of part 1).
 4. **Outside the family:** no candidate is accepted; the best member is
    frozen and scored, labelled "not accepted".
 

@@ -32,6 +32,13 @@ ADDENDUM_14_FILE = "products/discovery-lab/registration-addendum-14.md"
 # CI subset with every deviation reported, not failed (addendum 14, item 3).
 ADDENDUM_14_CANDIDATE = "F4"
 
+# The addendum to registration 5 (the plan's "Addendum to registration 5",
+# written after the results of part 1 were seen and before part 2a): when R
+# holds the accepted top alone and 5.3 is not met, the session measures on
+# and ends "inconclusive within the budget" (``rule.decide``).
+ADDENDUM_5_DIGEST = "47e9c0896ea7986db5761761bedf45d7f2f7ba4c29482965523d6a5aa701235d"
+ADDENDUM_5_FILE = "products/discovery-lab/registration-addendum-5.md"
+
 # -- 1. Observables and noise ------------------------------------------------
 PERIODS = 8
 SAMPLES_PER_PERIOD = 64
