@@ -5,8 +5,8 @@ registered results of `products/discovery-lab/results/registered/`, which are
 unchanged (registration digest 06c629fe52ea082442c77064ee43a1337819e5850606082fcd173ab01aa8f2a0;
 code of the feature branch at commit 9e42a10).
 
-- `F148-platform-en-score-rapport.md`: the full report to the owner (Dutch).
-- `F148-deel1-analyse.md`: the earlier analysis of part 1 (rule ambiguity, F4 replay).
+- `F148-platform-and-score-report.md`: the full report (English translation, v1.2); `F148-platform-en-score-rapport.md` is the Dutch original written for the owner.
+- `F148-part1-analysis.md`: the earlier analysis of part 1 (rule ambiguity, F4 replay; English translation, v1.2); `F148-deel1-analyse.md` is the Dutch original.
 - `../diag.py`, `../env.py`: the diagnostic and the environment record that ran on every platform.
 - `score_diag.py`: the study of the withheld score (exact rational references), run on the Mac.
 - `compare_diag.py`, `compare_results.py`, `crosstab.py`, `cli_vs_diag.py`, `singular.py`, `score_analyse.py`: the comparisons the report's numbers come from.
@@ -29,3 +29,11 @@ It also replaces one local path of the recording machine in the report's
 section "Bestanden" by a description; no number or finding changes.
 `SHA256SUMS` is regenerated for the two changed files (this README, the
 report).
+
+## Version v1.2 (2026-12-01)
+
+Adds English translations of the two reports
+(`F148-platform-and-score-report.md`, `F148-part1-analysis.md`). The Dutch
+originals and every output file are unchanged; the translations add a short
+header, a closing note on the decisions taken afterwards, and a correction
+note at section 3 of the earlier analysis. No number changes.
