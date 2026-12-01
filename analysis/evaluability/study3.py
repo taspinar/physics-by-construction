@@ -244,7 +244,8 @@ def main() -> int:
     print(f"  tau K-1 / approved over all fits: {pct([max(1e-6, f['a5'], f['a6']) / max(1e-6, f['a5']) for f in fitrows])}")
     print(f"  tau K-2 / approved over all fits: {pct([max(1e-6, f['a5'] + f['conv']) / max(1e-6, f['a5']) for f in fitrows])}")
     # option K-3: the setting 'not evaluable: Jacobian accuracy not established' when conv > tau of K-1
-    for lab, thr in (("K-3 (K-1, plus not converged when conv > tau)", lambda f: f["conv"] > max(1e-6, f["a5"], f["a6"])),):
+    for lab, thr in (("K-3 (K-1, plus not converged when conv > tau)", lambda f: f["conv"] > max(1e-6, f["a5"], f["a6"])),
+                     ("K-3 at 2 tau (sensitivity, chosen: tau)", lambda f: f["conv"] > 2 * max(1e-6, f["a5"], f["a6"]))):
         bad = {i for i, f in enumerate(fitrows) if thr(f)}
         cl = [("not evaluable", False, False) if r["fit"] in bad and c[0] != "not evaluable" else c
               for r, c in zip(rows, results["K-1: max(1e-6, a5, a6)"])]
@@ -257,6 +258,9 @@ def main() -> int:
         print(f"  {lab}: its {len(sel)} settings under K-1: {dict(C.Counter(c[0] for r, c in sel))}; "
               f"of the fits, s_rel < 1e-7: {sum(fitrows[i]['s_rel'] < 1e-7 for i in bad)}, interior: {sum(fitrows[i]['interior'] for i in bad)}")
         print(f"  {lab}: settings marked not converged {moved}; N-i {cat['passed']} / {cat['partly']} / {cat['wholly']} / {cat['failed']}")
+        sess = {(r["key"]) for r in rows if r["fit"] in bad}
+        print(f"  {lab}: fits {len(bad)} {dict(C.Counter(fitrows[i]['member'] for i in sorted(bad)))}; settings {len(sel)} in {len(sess)} sessions; "
+              f"sessions with low-power / unresolved-direction flag {lp} / {ud}")
 
     # ---------------------------------------------------------------- (3) flag 2
     print("\n## 3. Flag 2 'unresolved parameter direction' (n_u >= 1) against rho_g > 0, approved tau")

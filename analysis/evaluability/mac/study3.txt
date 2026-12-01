@@ -54,6 +54,11 @@ scores 18416, frozen fits 2332, sessions 1680
   K-3 (K-1, plus not converged when conv > tau): of its 55 fits, s_rel > 10 conv (no singular value near any tau up to 10 conv): 5; conv > 2 tau: 5
   K-3 (K-1, plus not converged when conv > tau): its 440 settings under K-1: {'passed': 439, 'failed': 1}; of the fits, s_rel < 1e-7: 23, interior: 48
   K-3 (K-1, plus not converged when conv > tau): settings marked not converged 440; N-i 1097 / 346 / 29 / 208
+  K-3 (K-1, plus not converged when conv > tau): fits 55 {'F2dp': 1, 'F3': 4, 'F4': 50}; settings 440 in 55 sessions; sessions with low-power / unresolved-direction flag 135 / 375
+  K-3 at 2 tau (sensitivity, chosen: tau): of its 5 fits, s_rel > 10 conv (no singular value near any tau up to 10 conv): 0; conv > 2 tau: 5
+  K-3 at 2 tau (sensitivity, chosen: tau): its 40 settings under K-1: {'passed': 39, 'failed': 1}; of the fits, s_rel < 1e-7: 2, interior: 5
+  K-3 at 2 tau (sensitivity, chosen: tau): settings marked not converged 40; N-i 1147 / 320 / 5 / 208
+  K-3 at 2 tau (sensitivity, chosen: tau): fits 5 {'F4': 5}; settings 40 in 5 sessions; sessions with low-power / unresolved-direction flag 135 / 420
 
 ## 3. Flag 2 'unresolved parameter direction' (n_u >= 1) against rho_g > 0, approved tau
   evaluable scores with a fit: 18000; n_u >= 1: 2976; rho_g > 0: 2976; differ: 0
