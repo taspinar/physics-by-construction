@@ -33,9 +33,13 @@ made and their findings worked in (rounds 3 and 4 passed with minor
 findings). **Step 3a, the proposal for the bounds, is written** (section
 "Proposal for the bounds (step 3a)" at the end, with its archive on the
 branch analysis/648-evaluability, pushed; the comparison
-across processor environments is made, its section 8); it waits for the
-independent review and the owner's approval. Steps 4 and 5 wait
-for that approval.
+across processor environments is made, its section 8). **The owner
+approved the proposal on 2026-12-01 with precisions** (Issue 648, comment
+7320338046); **step 3b, the precisions, is written** (section 11 of the
+proposal, with `study3.py` in the archive, not yet committed there). It
+waits for the sixth, targeted review round; the convergence rule (K-3 or
+K-4, section 11.3) is the one choice left to the owner. Steps 4 and 5
+wait for that review.
 Nothing is fixed: the registration (digest
 06c629fe52ea082442c77064ee43a1337819e5850606082fcd173ab01aa8f2a0), the
 addenda to registrations 14 and 5, the thresholds, the calibration, the
@@ -98,15 +102,22 @@ Skills: none (no lesson's teaching changes; ADR 023 decision 2: not applicable)
    further validation, N-i; a substantiated proposal for the bounds first.
 3a. **The proposal for the bounds** (δ*, the power, τ, the second flag,
    unreachable power, unreliable scores, the counting detail), with the
-   archive of every script and number on the analysis branch. *Written*;
-   the comparison across processor environments is made (section 8);
-   waits for the independent review and the owner's approval.
+   archive of every script and number on the analysis branch. *Done*:
+   written, the comparison across processor environments made (section
+   8), independently checked, and approved by the owner on 2026-12-01
+   with precisions (comment 7320338046).
+3b. **The precisions** (section 11 of the proposal): δ* and the power as
+   operational choices, the factor-3 sensitivity of τ, the convergence
+   check of the Jacobian, the definition of the flag "unresolved parameter
+   direction", check (iv) near zero with its regression tests, the
+   limitations to report. *Written*; waits for the sixth, targeted review
+   round and the owner's choice between K-3 and K-4.
 4. **The addendum to registration 8.2** in the form of the addendum to
    registration 5: its own text between markers in the plan of F148, a
    byte copy beside `products/discovery-lab/registration-addendum-5.md`,
    its digest in `registration.py`, written before part 2a computes
    anything; with a check that the registration's digest, both earlier
-   addenda, and the three results files are byte-identical. *Waits for 3a.*
+   addenda, and the three results files are byte-identical. *Waits for 3b.*
 5. **The code and the tests**: `rule.score` and the counting as the
    addendum states; tests against exact rational references for evaluable
    and not-evaluable cases; part 1's registered files unchanged
@@ -762,10 +773,33 @@ cost of a scope beyond the Issue; Q-b as it stands is not.
 Written 2026-12-01 after the owner's decisions on Issue 648 (comment
 7312670036: rule Q-g++, computation C-1 under further validation, counting
 N-i with partly and wholly not-evaluable sessions apart, a substantiated
-proposal before any addendum). **A proposal, not approved parameters:**
-nothing is frozen, no addendum or digest is written, and `src/`, `tests/`,
-the registration, the earlier addenda, the calibration, and the registered
-results are unchanged. Post hoc: every number of part 1 below was computed
+proposal before any addendum).
+
+**Approved by the owner on 2026-12-01** (Issue 648, comment 7320338046,
+on commit 7f6ff31), with precisions that step 3b works in (section 11):
+
+1. δ* = 10 measurement standard errors;
+2. power P = 0.8;
+3. τ = max(1e-6, a(J)) per fit, in the spectral norm (the convergence
+   check of a(J) in section 11.3);
+4. the registered logarithmic fitted coordinates;
+5. the second flag D, named "unresolved parameter direction" (definition
+   in section 11.4);
+6. C-1 by Cholesky with one step of iterative refinement and the
+   reliability bound 1e-6 (check (iv); its scale near zero in section
+   11.5), an explicit outcome "not computable", never a fallback to
+   `lstsq`;
+7. U-a and U-b for unreachable power;
+8. N-i, failure first, with partly and wholly not-evaluable sessions
+   reported apart.
+
+This section stays a plan text, not the addendum: nothing is frozen until
+the addendum to registration 8.2 is written with its own digest (step 4),
+after a sixth, targeted review round. No addendum or digest is written,
+and `src/`, `tests/`, the registration, the earlier addenda, the
+calibration, and the registered results are unchanged. The tables below
+keep the wording of the proposal ("proposed") where they record what step
+3a compared; a value the owner approved is marked so. Post hoc: every number of part 1 below was computed
 after its registered results were seen; the counts of part 1 illustrate,
 and no bound was chosen by the pass rates it gives. No recorded data of
 part 2a were read.
@@ -797,10 +831,24 @@ numbers the committed outputs did not print, are in `check/`. Its findings
 are worked in below. It also found that the heading "The proposed rule" in
 `mac/study2.txt` is computed with τ = a(J) without the lower limit (417 /
 749 / 2,911); the numbers of section 9 are those of `mac/study.txt`, with
-the proposed τ. In the code flag D is "the fit has a direction below the
-floor" (n_u > 0), equal to ρ_g > 0 on part 1 (2,976 either way); the own
-a(J) of the estimate R5 is measured against the central difference at
-1e-6; a "relative step" h is h · max(1, |u_k|).
+the proposed τ. Flag D is defined by n_u ≥ 1 (section 11.4; the code of
+the archive computes it so); ρ_g > 0 equals it on part 1 (2,976 either
+way) but is not its definition. The own a(J) of the estimate R5 is
+measured against the central difference at 1e-6; a "relative step" h is
+h · max(1, |u_k|).
+
+**Reading the archive from this worktree, without a checkout.** The
+README: `git show analysis/648-evaluability:analysis/evaluability/README.md`;
+the list of files: `git ls-tree -r --name-only analysis/648-evaluability
+analysis/evaluability`; the tables, by the same `git show` with the path
+after the colon: `analysis/evaluability/mac/study.txt`, `mac/study2.txt`,
+`mac/study3.txt`, `mac/bounds.txt`, `linux/compare/*.txt`, and
+`check/*.txt` under the same directory (the exact names from the
+`git ls-tree` listing). Where only the remote branch is present, fetch
+it first (`git fetch origin analysis/648-evaluability`) and write
+`origin/analysis/648-evaluability`. Step 3b's `study3.py` and
+`mac/study3.txt` reach the branch when the supervisor commits and pushes
+the analysis worktree.
 
 ### 1. C-1 validated on all 18,416 scores
 
@@ -855,23 +903,27 @@ and `check/my_chol_ni.txt`. "Relative gap" in this section is
 code's 0.94 to 1 at the weak classes are ratios of up to 38, 88, and
 5.8e6 between the registered and the exact value in the check's sample.)
 
-**Proposed handling (for the addendum and step 5):** d² by C-1 with a
+**The handling (approved on 2026-12-01; for the addendum and step 5):** d² by C-1 with a
 Cholesky factorisation of the inner matrix; the setting's outcome becomes
 an explicit **"not computable"** with its reason, and is never passed or
 failed, when (i) the Cholesky factorisation fails (the inner matrix not
 positive definite in floating point), (ii) d² is non-finite, (iii) d² is
 negative, or (iv) one step of iterative refinement (by the same Cholesky
-factor) changes d² by more than 1e-6 relative (numerically unreliable).
+factor) changes d² by more than 1e-6 · max(|d²|, d_w) (numerically
+unreliable; the scale near zero and its reason in section 11.5; step 3a
+wrote "1e-6 relative").
 There is no fallback to `lstsq` or to any truncating solve. Q-g is applied
-first, so in part 1 these outcomes fall on the not-evaluable side: the 271
-scores (iv) marks at 1e-6 are all not evaluable under the proposed Q-g,
-and no session's category changes. The stricter bound 1e-9 is the
+first, so in part 1 these outcomes fall on the not-evaluable side: the
+scores (iv) marks (271 in the purely relative form, 265 with the scale of
+section 11.5) are all not evaluable under Q-g, and no session's category
+changes. The stricter bound 1e-9 is the
 alternative (section 10): it would mark 29 evaluable, accurate, passed
 scores by Cholesky (17 by LU) and move 16 (10) passed sessions of part 1
 to partly not evaluable (N-i 1,135 / 336 / 0 / 209 by Cholesky, 1,141 /
 330 / 0 / 209 by LU), and its marks depend on the factorisation. This
 proposal first named 1e-9; the independent check of the numbers showed
-that dependence, and 1e-6 is proposed for that reason, not for the counts.
+that dependence, and 1e-6 was proposed, and approved, for that reason,
+not for the counts.
 In N-i a "not computable" setting is counted
 with the not-evaluable ones and reported apart by its reason. **The test:**
 fixtures from the replay with the exact d² as a stored fraction:
@@ -881,7 +933,8 @@ relative with the same pass/fail; (b) the negative case above, scored
 not evaluable under Q-g); (c) a constructed inner matrix that is not
 positive definite, "not computable: not positive definite"; (d) a non-finite
 input, "not computable: non-finite"; (e) every case with `np.linalg.lstsq`
-replaced by a function that raises, so a silent fallback cannot pass.
+replaced by a function that raises, so a silent fallback cannot pass;
+(f) the cases near zero of section 11.5.
 
 ### 2. The scientific meaning of δ*
 
@@ -1069,7 +1122,11 @@ proposed τ). The withheld prediction's own Jacobian J_w (central, step
 1e-6 in the product) is common to every variant here; its accuracy was not
 varied.
 
-### 7. The second flag, "unresolved width above the floor"
+### 7. The second flag, "unresolved parameter direction" (step 3a: "unresolved width above the floor")
+
+The owner approved candidate D under the name "unresolved parameter
+direction", defined by n_u ≥ 1 alone (section 11.4). The comparison below
+is step 3a's, made against the target "unresolved width above b".
 
 Target: an evaluable setting (ρ_g ≤ b) whose unresolved width, if the
 unresolved singular values are as the Jacobian estimates them, exceeds b
@@ -1088,13 +1145,14 @@ reproducible (the reason Q-c was not advised).
 | A(0.01): ρ_g > 0.01 b | the same at 100× | 598 | 523 / 934 / 973 | 125 | 282 |
 | A(0.001): ρ_g > 0.001 b | the same at 1,000× | 1,907 | 28 / 37 / 65 | 526 | 462 |
 | B: box-limited shift (Q-f) > 1 SE | the prediction can move 1 SE along an unresolved direction within the box | 128 | 961 / 1,380 / 1,424 | 106 | 446 |
-| **D: any unresolved direction (ρ_g > 0)** | the prediction has a component along a direction the development data do not resolve; no factor assumed | 2,976 | **0 / 0** / 16 | 1,546 | 96 |
+| **D: an unresolved parameter direction (n_u ≥ 1; approved)** | the fit has a direction the development data do not resolve at τ; no factor assumed (on part 1 every flagged setting also has ρ_g > 0) | 2,976 | **0 / 0** / 16 | 1,546 | 96 |
 
 On the 145 settings of the assessment (three runs, τ = 1e-7, b = 2.4), D
 and A(0.01) find all 145, A(0.1) 48, B none. A(c) misses whatever lies
 further below the floor than c, and the spread of that factor (eight
 orders) leaves no c with a basis beyond part 1's own distribution. B is
-neither reproducible nor aimed at the target. **D is proposed**: it misses
+neither reproducible nor aimed at the target. **D was proposed, and is
+approved**: it misses
 no score of T_fit or T_R4, 16 of T_any (scores where another estimate sees
 an unresolved direction the fit's Jacobian does not), it changes for 96
 scores between J_fit and R4, and it over-flags (1,546 flagged settings whose estimated
@@ -1118,7 +1176,8 @@ supervisor; outputs in `linux/`, the comparisons by `compare.py` and
 
 **The same inputs (the Mac's recorded replay classified on the runner):
 the rule and both flags are reproduced exactly.** On both runners the
-outcome, the low-power flag, the unresolved-width flag, and the number of
+outcome, the low-power flag, the unresolved-direction flag (D; the column
+`flag_unresolved_width` of the compact output, named in step 3a), and the number of
 unresolved directions are equal to the Mac's for 18,416 of 18,416 scores,
 and every session has the same N-i category (1,151 / 320 / 0 / 209). τ
 agrees to 1e-15, ρ_g to 7e-9, ρ_f to 2e-11 relative. The C-1 d² differs by
@@ -1131,7 +1190,7 @@ classification inherits the platform dependence of the fits.** The platform
 analysis of Issue 642 found that fits and adaptive courses differ between
 platforms; here that reaches the rule.
 
-| Mac against | scores matched (of 18,416), other fitted member | sessions with unmatched scores or another fitted member | outcome differs (same member) | of them: not evaluable → passed / passed → not evaluable / pass ↔ fail | low-power flag differs | unresolved-width flag differs | sessions whose N-i category differs (of 1,680) | N-i: passed / partly / wholly / failed |
+| Mac against | scores matched (of 18,416), other fitted member | sessions with unmatched scores or another fitted member | outcome differs (same member) | of them: not evaluable → passed / passed → not evaluable / pass ↔ fail | low-power flag differs | unresolved-direction flag differs | sessions whose N-i category differs (of 1,680) | N-i: passed / partly / wholly / failed |
 |---|---|---|---|---|---|---|---|---|
 | Linux x86-64 | 18,344, 200 | 27 | 44 | 25 / 18 / 1 | 54 | 221 | 38 | 1,157 / 315 / 0 / 208 |
 | Linux arm64 | 18,328, 304 | 39 | 54 | 31 / 19 / 4 | 58 | 221 | 54 | 1,165 / 305 / 0 / 210 |
@@ -1143,7 +1202,7 @@ and C7a (a few in C3 at k = 0.0064 and 0.0162 and in comparison (b)), at fits
 of F4 whose number of directions below the floor differs between the
 platforms (it differs in 464 to 496 matched scores of the same member).
 The flag differences that are not a change of outcome: 11 (low power) and
-178 (unresolved width) against x86-64. Between any two of the three
+178 (unresolved direction) against x86-64. Between any two of the three
 platforms, 2.3 to 3.2 % of the sessions change their N-i category, the two
 Linux platforms among themselves as much as either against the Mac.
 
@@ -1156,38 +1215,43 @@ one, and the rule does not remove it; whether the multi-start fit of Issue
 the platform it was computed on, as the registered results do. Not
 examined: other processors, other BLAS builds, other library versions.
 
-### 9. The proposed rule on part 1 (illustration only)
+### 9. The approved rule on part 1 (illustration only)
 
 J_fit, fitted coordinates, τ = max(1e-6, a(J_fit)), b = b(10 SE, 0.8) per
 setting, flag 2 = D, evaluable settings scored by C-1 (`study.py`, which
 solves by LU and applies no "not computable" check; with check (iv) at the
-proposed 1e-6 the counts are the same, section 1): 416
+approved 1e-6 the counts are the same, section 1; the convergence rule of
+section 11.3 is not applied here, its effect is stated there): 416
 scores not evaluable (all F4, in C3 at k ≤ 0.0064, C7a, and comparison (b)),
 18,000 evaluable, 708 with the low-power flag, 2,976 with the
-unresolved-width flag, 4 with both. Sessions (N-i, failure first): 1,151
+unresolved-direction flag, 4 with both. Sessions (N-i, failure first): 1,151
 passed, 320 partly not evaluable (passed on their evaluable settings), 0
 wholly not evaluable, 209 failed; 135 sessions carry a low-power flag
-(128 of them passed) and 424 an unresolved-width flag (102 passed, 320
+(128 of them passed) and 424 an unresolved-direction flag (102 passed, 320
 partly not evaluable). Registered: 1,177 passed. These are post hoc counts
 of part 1 and replace nothing.
 
-### 10. What I propose
+### 10. What I proposed (approved by the owner on 2026-12-01)
 
-| Item | Proposal | Alternatives | Consequence | Risk |
+Every row's proposal was approved (Issue 648, comment 7320338046), with
+the precisions of section 11.
+
+| Item | Proposal (approved) | Alternatives | Consequence | Risk |
 |---|---|---|---|---|
 | δ* | 10 measurement SEs | 6, 15, 20 SE; or a δ* in physical units per observable type (section 2) | b 1.52–2.19 over parts 1 and 2a at P 0.8 | One SE scale means a fraction of a percent of a parameter at sine and LED settings and up to over 100 % of a harmonic at square-wave settings: strict at the first, lenient at the second |
 | Power P | 0.8 | 0.5 (b about 30 % larger), 0.9, 0.95 | b varies less with P than with δ* | At 0.95 and δ* = 6 b does not exist at square-wave settings |
 | b | computed per setting from d_w and the registered m (`bounds.py`), never one number | — | — | assumes the discrepancy along the widest prediction direction (B(a)) |
-| τ | max(1e-6, a(J)): a(J) the spectral accuracy of the fit's Jacobian against the Richardson central difference at step 1e-5, checked against the central difference at 1e-6 | fixed 1e-6 (reproducible across all estimates, 418 not evaluable; not tied to each fit); own a(J) alone (not reproducible across estimates of different accuracy: 417 against 874) | 416 not evaluable in part 1; the class agrees across five estimates except for one score | where a(J) is large the floor rises and Q-g becomes lenient (section 5); a(J) known within about 2 in 296 fits; ×3 on τ changes 66 classes (measured with τ = a(J) alone) |
+| τ | max(1e-6, a(J)): a(J) the spectral accuracy of the fit's Jacobian against the Richardson central difference at step 1e-5, checked against the central difference at 1e-6 | fixed 1e-6 (reproducible across all estimates, 418 not evaluable; not tied to each fit); own a(J) alone (not reproducible across estimates of different accuracy: 417 against 874) | 416 not evaluable in part 1; the class agrees across five estimates except for one score | where a(J) is large the floor rises and Q-g becomes lenient (section 5); a(J) known within about 2 in 296 fits (the rule for that case: section 11.3); a factor 3 on the approved τ changes 72 (×1/3) or 159 (×3) classes, through the lower limit (section 11.2) |
 | Parametrisation | the registered fitted coordinates (logarithms) | box-scaled (9 changes); physical (111 changes, advised against) | stated in the addendum | the classification is not invariant; any later change of the coordinates changes it |
-| Flag 2 | D: an evaluable setting of a fit with a direction below the floor (ρ_g > 0) | A(0.001) (fewer flags, 28 misses of T_fit); A(0.01), A(0.1), B (advised against) | 2,976 flagged scores in part 1; misses none of T_fit or T_R4 | over-flags; not a guarantee; changes for 96 scores between J_fit and R4 |
+| Flag 2 | D, "unresolved parameter direction": an otherwise evaluable setting of a fit with at least one singular value below the floor (n_u ≥ 1; section 11.4) | A(0.001) (fewer flags, 28 misses of T_fit); A(0.01), A(0.1), B (advised against) | 2,976 flagged scores in part 1; misses none of T_fit or T_R4 | over-flags; not a guarantee; changes for 96 scores between J_fit and R4 |
 | Unreachable power | U-a: check every registered setting type when freezing; U-b as the written fallback (b := 0, flag "low power by design") | U-c (beyond the Issue), U-d (silent) | none in parts 1 and 2a at δ* 10, P 0.8 | part 2b's 60-observable setting at δ* = 6 |
-| Unreliable scores | C-1 by Cholesky; explicit outcome "not computable" with its reason for a failed factorisation, non-finite, negative, or refinement change > 1e-6 relative; never `lstsq` | refinement bound 1e-9 (310 marked by Cholesky, 29 of them evaluable, accurate, and passed; 16 passed sessions of part 1 become partly not evaluable; the marks depend on the factorisation); the condition bound (very pessimistic) | in part 1 the 271 marked at 1e-6 are all not evaluable already; no count changes | an evaluable score with a C-1 error between 1e-9 and 1e-6 is scored (none in part 1: the largest gap among evaluable scores is 6.6e-9); the reproducibility of "not computable" across platforms was not examined |
+| Unreliable scores | C-1 by Cholesky; explicit outcome "not computable" with its reason for a failed factorisation, non-finite, negative, or refinement change > 1e-6 · max(\|d²\|, d_w) (section 11.5); never `lstsq` | refinement bound 1e-9 (310 marked by Cholesky, 29 of them evaluable, accurate, and passed; 16 passed sessions of part 1 become partly not evaluable; the marks depend on the factorisation); the condition bound (very pessimistic) | in part 1 the 271 marked at 1e-6 are all not evaluable already; no count changes | an evaluable score with a C-1 error between 1e-9 and 1e-6 is scored (none in part 1: the largest gap among evaluable scores is 6.6e-9); the reproducibility of "not computable" across platforms was not examined |
 | Counting (N-i) | passed, failed, not evaluable; failure first; within not evaluable, partly and wholly not-evaluable sessions apart; "not computable" counted with not evaluable and reported by reason; both flags reported apart, per setting and per session; denominator, registered m, and thresholds unchanged | — | part 1 illustration: 1,151 / 320 / 0 / 209 | no influence on the terminal outcomes, the controls, or the hypothesis |
 
 **What is not established.** (1) The values themselves: δ*, P, the lower
-limit 1e-6 on τ, and flag 2's form are choices for the owner that this
-proposal informs. (2) The reproducibility across processor environments
+limit 1e-6 on τ, and flag 2's form are operational choices, approved by
+the owner (section 11.1); this proposal informed them and does not prove
+them. (2) The reproducibility across processor environments
 beyond the three examined, and whether another fit (Issue 647) reduces the
 2.3 to 3.2 % of sessions whose category differs between platforms (section 8). (3) Whether the 1e-6 lower limit stays above the Jacobian's
 accuracy at the fits of part 2a (on the bench data the fit's accuracy is
@@ -1200,3 +1264,236 @@ apart). (6) Which physical discrepancies matter at part 2a's bench
 part 2a that are in fact accurate (17 in part 1). (8) That the replay's
 inputs equal those the product will see after the change of `Fit` (it
 must store the fit's Jacobian and a(J); step 5).
+(9) The threshold of the convergence check (section 11.3) and the
+absolute scale of check (iv) (section 11.5) are judgements stated with
+their basis in part 1; part 2a's fits may sit elsewhere in either
+distribution.
+
+### 11. The precisions of step 3b (the owner's approval of 2026-12-01)
+
+The owner's precisions (Issue 648, comment 7320338046), worked in so that
+the addendum can be written from this section without a further choice.
+The numbers are from `study3.py` on the Mac's replay (`mac/study3.txt` in
+the archive); the counts of part 1 illustrate, and none of the eight
+approved values is reopened or chosen by them.
+
+#### 11.1 δ* and the power are operational scientific choices
+
+δ* = 10 SE and P = 0.8 are not derived from the physics of the bench or
+from a property of the data. They state which discrepancy a withheld
+evaluation is required to be able to see (δ*, in measurement SEs) and how
+often (P). Other values are defensible: section 3 gives b over δ* = 6 to
+20 SE and P = 0.5 to 0.95, and section 2 shows that one δ* in SEs is a
+different physical discrepancy for each observable (11.6).
+
+**An evaluable setting under Q-g is not guaranteed to have 80 % power
+against δ*.** b bounds ρ_g, which counts the prediction's width along the
+unresolved directions only as if their singular values were at the floor
+τ · s_max. The true unresolved singular values lie below the floor by a
+factor the data do not determine (section 7, measured with τ = a(J):
+median 0.011, smallest 1.6e-8), and the resolved directions add their own width. ρ_g is therefore
+a lower bound of the setting's prediction width, and the true width can
+exceed b at an evaluable setting; the power against δ* is then below 0.8.
+The low-power flag (ρ_f > b: the total width with the unresolved singular
+values raised to the floor) marks the cases this estimate sees; it is a
+lower bound too. The unresolved-parameter-direction flag (11.4) marks the
+settings where the estimate is known to rest on the floor. The power also
+rests on the linear covariance approximation (11.6).
+
+#### 11.2 Sensitivity to a factor 3 around the approved τ
+
+τ = max(L, a(J)) with L = 1e-6 and a(J) the spectral gap between the
+fit's Jacobian and R5; the fit's Jacobian classified in the fitted
+coordinates, b = b(10 SE, 0.8) per setting, check (iv) as in 11.5. "c"
+scales both parts; "L" the lower limit alone; "a" a(J) alone. Class and
+flag changes are counted against the approved τ, per score; flags at the
+evaluable settings.
+
+| τ | not evaluable | low-power flag | unresolved-direction flag | class changes | low-power flag changes | unresolved-direction flag changes | N-i: passed / partly / wholly / failed | sessions with low-power / unresolved-direction flag | sessions whose N-i category changes (of 1,680) |
+|---|---|---|---|---|---|---|---|---|---|
+| **approved: max(1e-6, a)** | 416 | 708 | 2,976 | — | — | — | 1,151 / 320 / 0 / 209 | 135 / 424 | — |
+| c = 1/3: max(1e-6/3, a/3) | 422 | 748 | 2,882 | 72 | 48 | 94 | 1,150 / 315 / 0 / 215 | 143 / 413 | 11 |
+| c = 3: max(3e-6, 3a) | 501 | 582 | 3,043 | 159 | 130 | 67 | 1,121 / 350 / 0 / 209 | 131 / 428 | 32 |
+| L/3: max(1e-6/3, a) | 421 | 744 | 2,915 | 63 | 44 | 61 | 1,153 / 313 / 0 / 214 | 143 / 417 | 7 |
+| 3L: max(3e-6, a) | 501 | 582 | 3,035 | 159 | 130 | 59 | 1,121 / 350 / 0 / 209 | 131 / 427 | 32 |
+| a/3: max(1e-6, a/3) | 416 | 708 | 2,960 | 0 | 0 | 16 | 1,151 / 320 / 0 / 209 | 135 / 422 | 0 |
+| 3a: max(1e-6, 3a) | 415 | 706 | 2,993 | 1 | 2 | 17 | 1,151 / 320 / 0 / 209 | 133 / 426 | 0 |
+
+The lower limit carries the sensitivity: at most fits a(J) is below 1e-6
+(median 3.4e-7, section 5), so τ = L there, and a factor 3 on L moves 63
+or 159 classes, while a factor 3 on a(J) alone moves at most one class.
+Scaling both is the same as scaling L. The changes are at fits of F4 and
+F6'. The class does not move monotonically with τ: both c = 1/3 and c = 3
+call more settings not evaluable than the approved τ (422 and 501 against
+416), because a higher floor counts more directions as unresolved but each
+with a smaller width. Under c = 1/3, 39 settings move from passed to not
+evaluable, 27 from not evaluable to passed, and 6 from not evaluable to
+failed (so 6 more sessions fail); under c = 3, 122 move from passed to not
+evaluable and 37 back. 11 (c = 1/3) and 32 (c = 3) of the 1,680 sessions
+change their N-i category. This documents the sensitivity of the approved
+rule; it is not used to choose anything, and the approved τ stays.
+
+#### 11.3 The convergence check of the Jacobian
+
+Definitions (spectral norm, relative): a5 = ‖J − R5‖ / ‖R5‖ (the approved
+a(J)), a6 = ‖J − C6‖ / ‖C6‖ against the central difference at 1e-6, and
+conv = ‖R5 − C6‖ / ‖C6‖, the disagreement of the two references.
+
+**The data of part 1.** In 296 of the 2,332 frozen fits conv > a5/2 (154
+F2, 91 F4, 27 F3, 21 F2dp, 3 F6; 96 interior, 52 with s_rel < 1e-7):
+there a5 is known only within about a factor two. At most of them the
+references still agree at the level of the lower limit (conv median
+1.2e-6), so the floor is not in doubt. In 65 fits conv exceeds the
+approved τ (60 F4, 4 F3, 1 F2dp; 520 withheld settings in 65 sessions;
+conv from 1e-6 to 3.3, median 3.8e-4): there the two references differ by
+more than the floor they are used to set. The ratio conv / τ shows no
+natural break at 1 (with τ as in K-1 below: 2,028 fits below 0.1, 14 in
+0.1 to 0.5, 235 in 0.5 to 1, 52 in 1 to 3, 3 in 3 to 10, none above), so
+the threshold is a choice, stated with its meaning.
+
+**Options** (consequences on part 1 as illustration; `study3.py`):
+
+- **K-1:** a(J) := max(a5, a6), the larger of the two gaps; τ =
+  max(1e-6, a(J)). τ rises at a few fits (by up to 6.1, 90th percentile
+  1). Part 1: no class changes, 8 more settings with the
+  unresolved-direction flag (2,984), N-i unchanged. The remaining
+  disagreement of the references is not reported.
+- **K-2:** a(J) := a5 + conv (by the triangle inequality, a bound on the
+  error of J if C6 were exact). τ rises by up to 7.1 (90th percentile
+  1.9); part 1 as K-1 (no class changes, 8 flags). Because then τ ≥ conv
+  always, a disagreement of the references is absorbed into τ and never
+  shown; advised against for that reason.
+- **K-3 (proposed, the more conservative):** K-1, and the fit's Jacobian
+  is **"not converged" when conv > τ** (τ = max(1e-6, a5, a6)): the two
+  references differ by more than the floor, so neither the floor nor which
+  directions lie below it is established. Every withheld setting of that
+  fit gets the outcome **"not evaluable" with the reason "Jacobian
+  accuracy not established (references not converged)"**: never passed or
+  failed, never silently classified; counted with the not-evaluable
+  settings in N-i and reported apart by its reason, like "not computable".
+  The check comes before Q-g. Part 1: 55 fits (50 F4, 4 F3, 1 F2dp), 440
+  settings in 55 sessions, of which under K-1 439 passed and 1 failed; N-i
+  1,097 / 346 / 29 / 208 (against 1,151 / 320 / 0 / 209). In 50 of the 55
+  fits the smallest relative singular value is at most ten times conv
+  (s_rel ≤ 10 conv), within reach of a floor as uncertain as the
+  references, so the classification could change within their
+  disagreement; 23 of them have s_rel < 1e-7. The one failed
+  setting becomes not evaluable: K-3 can hide a failure whose computation
+  rests on an unverified Jacobian, and the report names it by its reason.
+- **K-4 (the alternative for the owner):** K-1, and a third reported flag
+  "Jacobian references not converged" at the same 440 settings, which are
+  classified and counted as under K-1 (N-i unchanged). Less strict: it
+  keeps the outcome of settings whose floor is not established.
+
+K-3 is proposed because, of the defensible options (K-3, K-4), it does not
+report as passed a setting whose classification is not established; K-4
+is the alternative. **This is a precision the owner asked to be fixed;
+the choice between K-3 and K-4 is the owner's.** At a threshold of 2 τ
+instead of τ, K-3 would mark 5 fits. The check costs the 2k residual
+evaluations of C6 that the approved rule already makes.
+
+#### 11.4 The second flag, "unresolved parameter direction"
+
+**Definition:** at a setting that is otherwise evaluable (computable,
+Jacobian converged, evaluable under Q-g), the flag is set iff the frozen
+fit has at least one singular value of its Jacobian, in the registered
+fitted coordinates, below the floor τ · s_max (n_u ≥ 1). It depends on the
+fit, not on the setting's prediction.
+
+It states that the development data do not resolve some parameter
+direction at the floor. **It does not prove that the prediction at this
+setting is too wide**: the prediction's width along that direction can be
+negligible (ρ_g / b at the flagged settings of part 1: median 0.0023,
+smallest 8.5e-10, largest 0.96), and an unflagged setting is not thereby
+shown to be accurate (section 7).
+
+ρ_g > 0 is not its definition. ρ_g > 0 holds iff the prediction has a
+non-zero component along an unresolved direction. On part 1 the two agree
+at every score (2,976 of the 18,000 evaluable scores, 3,392 of all scores
+with a fit; none differ), but they differ where the prediction has no
+component along the unresolved direction (J_w v_u = 0, for example an
+observable that does not depend on the unresolved combination of
+parameters): there the flag is set and ρ_g = 0. The step-3a column
+`flag_unresolved_width` of the compact output computes n_u > 0, this
+definition.
+
+#### 11.5 Check (iv) near zero
+
+**Definition.** c solves the inner system by its Cholesky factor, c₂ = c
++ one refinement step by the same factor, d² = r'Wr − b'c, and Δd² =
+b'(c₂ − c). The score is **"not computable: numerically unreliable"**
+when |Δd²| > 1e-6 · max(|d²|, d_w), with d_w the setting's number of
+observables.
+
+**The reason for the scale d_w.** A purely relative test is undefined at
+d² = 0 and marks rounding-level changes at a tiny d², which cannot affect
+the decision. The decision compares d² with the limit, and under the
+registered model d² is χ² with d_w degrees of freedom (mean d_w; the
+limit is several d_w: 11.83 to 26.33 at d_w = 2 to 6, 101 to 102 at 60).
+An absolute change below 1e-6 · d_w can move a decision only for a d²
+within that distance of the limit. Above d² = d_w the test is the
+relative one approved.
+
+**On all 18,416 scores** (`study3.py`, Cholesky):
+
+| scale S in max(\|d²\|, S) | marked | of them not evaluable (Q-g) | in the 271 of the purely relative form |
+|---|---|---|---|
+| 0 (purely relative, step 3a) | 271 | 271 | 271 |
+| 1 | 265 | 265 | 265 |
+| **d_w (proposed)** | 265 | 265 | 265 |
+| the limit | 265 | 265 | 265 |
+| r'Wr | 0 | 0 | 0 |
+
+The 6 scores the purely relative form marks and the scale d_w does not
+have d² between −9.3e-10 and 2.1e-5 and |Δd²| ≤ 6.5e-7 (limit 15.99), all
+not evaluable; one of them is the negative case of section 1 (d²
+−9.3e-10, exact 1.3e-12), which check (iii) marks "not computable:
+negative" whatever (iv) says. The largest exact relative gap among the
+unmarked evaluable scores is 1.0e-8. The scale r'Wr is rejected: at the
+not-evaluable scores it is up to 5e7 times max(|d²|, d_w) (median
+6.6e6), so it would mark none of the 265 inaccurate values. The limit is
+an alternative with the same marks in part 1; d_w is proposed because it
+does not depend on m.
+
+**1e-6 is a numerical check, not a guaranteed bound of the true error.**
+One refinement step estimates the error of the solve for the inner matrix
+and right-hand side as formed in floating point; it does not see the
+error of forming them or the rounding of r'Wr − b'c. In part 1 the
+unmarked evaluable scores agree with the exact reference to 1.0e-8
+relative: an observation, not a guarantee.
+
+**Regression tests (step 5):** (a) d² = 0 exactly (r = 0): scored passed,
+not "not computable", with no division by zero; (b) d² tiny and positive
+(of the order of 1e-12 at d_w = 2, a rounding-level Δd²): scored, not
+marked; (c) d² negative (the replay's C3 fixture, Q-g bypassed in the
+test, or a constructed case): "not computable: negative" by (iii); (d)
+an ordinary score (replay fixtures, regular and weak, evaluable): equal
+to the exact rational reference to 1e-7 relative, not marked; (e) an
+unreliable solve (a replay fixture marked by (iv), Q-g bypassed):
+"not computable: numerically unreliable"; (f) the boundary, with the
+refinement step replaced by a stub that returns a set Δd² just below and
+just above 1e-6 · max(|d²|, d_w), for d² below and above d_w.
+
+#### 11.6 Limitations to be reported
+
+For the addendum and the product's README:
+
+- **The linear covariance approximation.** The prediction's covariance
+  J_w C J_w' with C from the fit's information J'J is a linearisation:
+  it ignores the box (parameters at a bound), the model's curvature across
+  the parameters' uncertainty, and the unresolved singular values below
+  the floor. ρ_g, ρ_f, the power behind b, and both flags inherit it
+  (11.1; section G). A box-aware or profile-likelihood interval may judge
+  some settings differently; that is the uncertainty problem the owner set
+  apart.
+- **The platform dependence of the fits.** Classifying the same inputs
+  gives identical outcomes and flags on the three platforms examined;
+  with each platform's own fits, 38 and 54 of the 1,680 sessions change
+  their N-i category against the Mac (50 between the two Linux runners),
+  almost all between "not evaluable" and "passed" (section 8). A reported
+  result names the platform it was computed on.
+- **The physical meaning of δ* differs by observable.** 10 SE at the
+  median is 0.67 % in amplitude and 0.38° in phase at the sine settings,
+  1.4e-3 in G1 at the LED settings, and 16 % to over 100 % in a harmonic's
+  amplitude at the square-wave settings (section 2): strict at the first,
+  lenient at the second.
