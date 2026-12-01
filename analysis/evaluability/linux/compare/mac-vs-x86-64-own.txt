@@ -1,0 +1,90 @@
+rows: reference 18416, other 18416, matched 18344, only in reference 72, only in other 72
+matched rows identical in every field (as text): 0
+matched rows with another fitted member: 200
+outcome: differs in 44 of 18144 matched rows of the same member
+    not evaluable -> passed: 25
+    passed -> not evaluable: 18
+    failed -> passed: 1
+    in control C3 k=0.001 S3: 9
+    in control C7a S3: 9
+    in control C3 k=0.00136233 S3: 8
+    in control C3 k=0.00185596 S3: 6
+    in control C3 k=0.00252843 S3: 5
+    in control C3 k=0.00344457 S3: 5
+    in control C3 k=0.0161642 S3: 1
+    in comparison (b) 0.5 T S3: 1
+flag_low_power: differs in 54 of 18144 matched rows of the same member
+    - -> 0: 25
+    0 -> -: 18
+    0 -> 1: 6
+    1 -> 0: 5
+    in control C3 k=0.001 S3: 11
+    in control C7a S3: 10
+    in control C3 k=0.00136233 S3: 9
+    in control C3 k=0.00344457 S3: 8
+    in control C3 k=0.00185596 S3: 6
+    in control C3 k=0.00252843 S3: 6
+    in control C3 k=0.0161642 S3: 3
+    in comparison (b) 0.5 T S3: 1
+flag_unresolved_width: differs in 221 of 18144 matched rows of the same member
+    1 -> 0: 108
+    0 -> 1: 70
+    - -> 1: 21
+    1 -> -: 16
+    - -> 0: 4
+    0 -> -: 2
+    in comparison (b) 4 T S3: 40
+    in control C3 k=0.00639297 S3: 32
+    in control C3 k=0.00870936 S3: 24
+    in control C3 k=0.00185596 S3: 20
+    in control C3 k=0.00252843 S3: 19
+    in control C3 k=0.00344457 S3: 19
+    in control C3 k=0.0118651 S3: 16
+    in control C3 k=0.001 S3: 9
+n_u: differs in 464 of 18144 matched rows of the same member
+    2 -> 1: 144
+    1 -> 2: 80
+    1 -> 0: 56
+    2 -> 0: 32
+    0 -> 1: 32
+    0 -> 2: 24
+    3 -> 0: 24
+    3 -> 2: 16
+    2 -> 3: 16
+    3 -> 4: 8
+    0 -> 4: 8
+    0 -> 3: 8
+    1 -> 3: 8
+    4 -> 1: 8
+    in control C3 k=0.00136233 S3: 64
+    in control C3 k=0.001 S3: 48
+    in control C3 k=0.00252843 S3: 48
+    in control C3 k=0.00185596 S3: 40
+    in control C3 k=0.00344457 S3: 40
+    in control C3 k=0.00639297 S3: 40
+    in comparison (b) 4 T S3: 40
+    in control C7a S3: 32
+d2_registered: relative gap over 18144 rows: equal 1, median 2.97e-08, 99th pct 5.36e-01, largest 1.00e+00, above 1e-6: 4999
+d2_c1: relative gap over 18144 rows: equal 1, median 5.57e-08, 99th pct 5.77e-01, largest 1.00e+00, above 1e-6: 6061
+tau: relative gap over 18144 rows: equal 15708, median 0.00e+00, 99th pct 9.91e-01, largest 1.00e+00, above 1e-6: 2412
+s_rel: relative gap over 18144 rows: equal 368, median 7.09e-08, 99th pct 9.98e-01, largest 1.00e+00, above 1e-6: 7184
+rho_g: relative gap over 18144 rows: equal 14760, median 0.00e+00, 99th pct 1.00e+00, largest 1.00e+00, above 1e-6: 3271
+rho_f: relative gap over 18144 rows: equal 0, median 3.44e-08, 99th pct 6.33e-01, largest 1.00e+00, above 1e-6: 6444
+reference: failed 1592, not evaluable 416, passed 16408; low-power flag 708, unresolved-width flag 2976
+other: failed 1591, not evaluable 411, passed 16414; low-power flag 709, unresolved-width flag 2973
+sessions: 1680 in the reference; 27 with unmatched rows or another member
+reference: {'passed': 1151, 'partly not evaluable': 320, 'failed': 209}
+other:     {'passed': 1157, 'partly not evaluable': 315, 'failed': 208}
+sessions whose category differs: 38 of 1680
+    partly not evaluable -> passed: 21
+    passed -> partly not evaluable: 16
+    failed -> passed: 1
+sessions with flag_low_power: reference 135, other 136, in one only 7
+sessions with flag_unresolved_width: reference 424, other 423, in one only 39
+matched rows with a C-1 d2 gap above 1e-6, by (reference outcome, other outcome):
+    ('passed', 'passed'): 5647
+    ('not evaluable', 'not evaluable'): 352
+    ('not evaluable', 'passed'): 25
+    ('passed', 'not evaluable'): 18
+    ('failed', 'failed'): 18
+    ('failed', 'passed'): 1

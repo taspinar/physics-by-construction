@@ -1,0 +1,23 @@
+rows: reference 18416, other 18416, matched 18416, only in reference 0, only in other 0
+matched rows identical in every field (as text): 2235
+matched rows with another fitted member: 0
+outcome: differs in 0 of 18416 matched rows of the same member
+flag_low_power: differs in 0 of 18416 matched rows of the same member
+flag_unresolved_width: differs in 0 of 18416 matched rows of the same member
+n_u: differs in 0 of 18416 matched rows of the same member
+d2_registered: relative gap over 18416 rows: equal 18416, median 0.00e+00, 99th pct 0.00e+00, largest 0.00e+00, above 1e-6: 0
+d2_c1: relative gap over 18416 rows: equal 12668, median 0.00e+00, 99th pct 9.00e-04, largest 5.00e-01, above 1e-6: 267
+tau: relative gap over 18416 rows: equal 16776, median 0.00e+00, 99th pct 4.69e-16, largest 1.03e-15, above 1e-6: 0
+s_rel: relative gap over 18416 rows: equal 4808, median 2.15e-16, 99th pct 9.08e-10, largest 3.25e-09, above 1e-6: 0
+rho_g: relative gap over 18416 rows: equal 15104, median 0.00e+00, 99th pct 1.20e-09, largest 6.94e-09, above 1e-6: 0
+rho_f: relative gap over 18416 rows: equal 5329, median 2.16e-16, 99th pct 3.25e-12, largest 1.58e-11, above 1e-6: 0
+reference: failed 1592, not evaluable 416, passed 16408; low-power flag 708, unresolved-width flag 2976
+other: failed 1592, not evaluable 416, passed 16408; low-power flag 708, unresolved-width flag 2976
+sessions: 1680 in the reference; 0 with unmatched rows or another member
+reference: {'passed': 1151, 'partly not evaluable': 320, 'failed': 209}
+other:     {'passed': 1151, 'partly not evaluable': 320, 'failed': 209}
+sessions whose category differs: 0 of 1680
+sessions with flag_low_power: reference 135, other 135, in one only 0
+sessions with flag_unresolved_width: reference 424, other 424, in one only 0
+matched rows with a C-1 d2 gap above 1e-6, by (reference outcome, other outcome):
+    ('not evaluable', 'not evaluable'): 267
