@@ -25,11 +25,15 @@ registered result, replaces one, or is committed.
 
 ## Status of this plan
 
-**Step 1 is written and in independent review; the owner has not
-chosen.** Review round 1 was made and its findings worked in (the
+**Step 1 is written and independently reviewed (four rounds); the owner
+has not chosen.** Review round 1 was made and its findings worked in (the
 assessment revised); review round 2 was made and its findings worked in
 (the robustness of the classification against the Jacobian estimate, the
-counts of B(a), the options of D and F); a re-review is under way. Steps 3
+counts of B(a), the options of D and F); review round 3 (pass with minor
+findings) was made and its two findings worked in by hand (the side of b
+of the 145 settings and the option Q-g++, also deferred mechanically to
+Issue 652, now closed; the wording of the advice); review round 4 (pass
+with one minor finding, this status) was made. Steps 3
 to 5 wait for the review to close and for the owner's choice among the
 options at the end of the assessment.
 Nothing is fixed: the registration (digest
@@ -85,10 +89,10 @@ Skills: none (no lesson's teaching changes; ADR 023 decision 2: not applicable)
 ## Steps
 
 1. **The assessment** (this session): the section below, with its options
-   and advice. Written, and revised after review rounds 1 and 2.
+   and advice. Written, and revised after review rounds 1, 2, and 3.
 2. **The independent review of the assessment** (the supervisor runs it),
-   and its findings worked in. *Under way:* rounds 1 and 2 made and their
-   findings worked in; a re-review follows.
+   and its findings worked in. *Done:* rounds 1 to 4 made and their
+   findings worked in; rounds 3 and 4 passed with minor findings.
 3. **The owner's choice** among the options (the quantity and the bound;
    the computation; the counting). *Waits.*
 4. **The addendum to registration 8.2** in the form of the addendum to
