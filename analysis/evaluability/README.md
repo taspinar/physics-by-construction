@@ -55,6 +55,13 @@ python analysis/evaluability/<script>`, or from this directory):
   After the owner chose K-3 (Issue 648 comment 7321591750) it also prints
   K-3 at the threshold 2 tau beside tau (fits, settings, sessions, N-i),
   as sensitivity; the chosen threshold stays tau.
+- `unavailable.py` (review round 8, M1, the owner's decision of
+  2026-12-02): whether a withheld measurement with no values or no SEs
+  (missing or rejected, skipped by part 1's registered route) occurs in
+  part 1: each frozen candidate's number of scores against the registered
+  m of its scenario. Output: `mac/unavailable.txt` (it does not occur: all
+  2,332 frozen candidates of the 1,680 sessions with withheld scores carry
+  exactly m scores).
 - `fixtures.py` (step 5, Issue 648): ten replayed scores of part 1 with
   their float inputs, the exact d2 of registration 8.2 as a fraction, and
   the approved rule's outcome and flags by this archive's code; written
@@ -121,6 +128,7 @@ uv run --locked python bounds.py > mac/bounds.txt
 uv run --locked python study.py mac/replay.jsonl.gz mac/c1.csv.gz mac/classify > mac/study.txt
 uv run --locked python study2.py mac/replay.jsonl.gz mac/c1.csv.gz > mac/study2.txt
 uv run --locked python study3.py mac/replay.jsonl.gz mac/c1.csv.gz > mac/study3.txt
+uv run --locked python unavailable.py mac/replay.jsonl.gz > mac/unavailable.txt
 uv run --locked python fixtures.py mac/replay.jsonl.gz fixtures-648.json  # not committed here
 uv run --locked python compact.py mac/replay.jsonl.gz mac/classify mac/compact.csv.gz
 uv run --locked --with threadpoolctl python env.py > mac/env.json

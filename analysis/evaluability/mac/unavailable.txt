@@ -1,0 +1,35 @@
+sessions 1880; with withheld scores 1680
+sessions with frozen candidates but no score 0
+frozen candidates checked 2332
+run: registered m; scores per frozen candidate -> candidates
+comparison (a): m 8; {8: 120}
+comparison (b) 0.5 T: m 8; {8: 217}
+comparison (b) 1.5 T: m 8; {8: 165}
+comparison (b) 4 T: m 8; {8: 135}
+comparison (c): m 8; {8: 240}
+comparison (d): m 8; {8: 120}
+control C1: m 14; {14: 40}
+control C2a: m 8; {8: 40}
+control C2b: m 8; {8: 40}
+control C2c: m 8; {8: 40}
+control C2d: m 8; {8: 40}
+control C2e: m 4; {4: 40}
+control C3 k=0.001: m 8; {8: 80}
+control C3 k=0.00136233: m 8; {8: 80}
+control C3 k=0.00185596: m 8; {8: 80}
+control C3 k=0.00252843: m 8; {8: 79}
+control C3 k=0.00344457: m 8; {8: 79}
+control C3 k=0.00469266: m 8; {8: 55}
+control C3 k=0.00639297: m 8; {8: 42}
+control C3 k=0.00870936: m 8; {8: 40}
+control C3 k=0.0118651: m 8; {8: 40}
+control C3 k=0.0161642: m 8; {8: 40}
+control C3 k=0.022021: m 8; {8: 40}
+control C3 k=0.03: m 8; {8: 40}
+control C4: m 8; {8: 80}
+control C6a: m 8; {8: 40}
+control C6b: m 8; {8: 40}
+control C7a: m 8; {8: 80}
+control C7b: m 4; {4: 80}
+control U1: m 8; {8: 80}
+runs with a frozen candidate scored on fewer or more than m: []
