@@ -90,7 +90,11 @@ scenario, control, and comparison are registered in advance:
    addendum only with `evaluability=True`). The export of such a session
    (`run.json`, `report.md`) carries the session's and each candidate's
    category and every setting's outcome, reason, flags, and numerical
-   diagnostics (null where not computed).
+   diagnostics (null where not computed). The assessment behind the
+   addendum, its scripts, and their outputs are archived as a
+   supplementary post-hoc analysis (version v1, published 2026-12-02):
+   <https://doi.org/10.5281/zenodo.24753516>. It is no registered result
+   and replaces none.
 3. The underdetermined case U1 (F5a at the driving point, candidates F2dp,
    F3, F5a, F5b) ends "not distinguishable" with a tie group holding F5a
    and F5b; the control C1 decides it with the internal node.

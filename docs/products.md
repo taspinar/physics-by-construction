@@ -1416,7 +1416,9 @@ with the unavailable measurements reported apart and the denominator, m,
 and the limits unchanged. Part 1's registered
 results keep the registered score and are not recomputed (the code
 evaluates by the addendum only when a session is run with
-`evaluability=True`).
+`evaluability=True`). The analysis behind the addendum is archived as a
+supplementary post-hoc analysis, no registered result
+(<https://doi.org/10.5281/zenodo.24753516>, version v1).
 
 **The agent route** is the replay of a scripted placeholder only (a policy
 equal to S1 through the same tool), committed at
