@@ -102,6 +102,18 @@ code from the plan's text (`python mycheck.py mac/replay.jsonl.gz`). It
 found nothing that changes the rule; its two corrections of wording are in
 plan section 11.2, its note on the counts at d2 = 0 in section 11.5.
 
+`report/`: the written account, copied from the feature branch
+`feature/648-not-evaluable` at commit d432380 (pull request 651):
+`648-withheld-score-not-evaluable.md`, the feature plan with the assessment
+(step 1), the proposal for the bounds (step 3a, sections 1 to 11), the
+owner's decisions, and the review rounds; and
+`registration-addendum-8-2.md`, the frozen addendum to registration 8.2
+(digest, sha256 of the file:
+ba839e77afc7b3441da83013befd5df642fda966fc09b21e6c60def63abaa786; a first
+freeze, 9ccd9cf87fb26b41b7d24bb81cdd29ccd18d8a6790715a009614e603d3633769,
+was supplemented once for an unavailable withheld measurement). Paths the
+plan cites are those of the repository, not of this directory.
+
 Scripts of step 1 and of review rounds 1 and 2 (`step1/`), brought in from
 the session scratch directories with only a header and the input paths
 changed; their outputs are in `mac/step1/`.
