@@ -2,7 +2,9 @@
 truth"): the sigma model (registration 1.5), acceptance (3), the
 thresholds (4), the decision after every look (5), Delta_struct and D(n)
 (6), the next setting of the adaptive strategy (6.4), the withheld score
-d^2 (8.2), and the comparison's cost and sign test (11).
+d^2 (8.2) and, from part 2a on, its amended evaluation (the addendum to
+registration 8.2: ``assess`` and ``withheld_category``), and the
+comparison's cost and sign test (11).
 
 Every route calls these functions: the simulated sessions, the controls,
 the comparison, the calibration (through ``threshold``), the placeholder's
@@ -15,6 +17,8 @@ from collections.abc import Mapping, Sequence
 from dataclasses import dataclass, field
 
 import numpy as np
+import scipy.linalg
+from scipy.optimize import brentq
 from scipy.stats import binom, ncx2
 
 from pbc.evidence.records import digest_value
@@ -33,8 +37,12 @@ from pbc.products.discovery_lab.registration import (
     AUTOCORRELATION_SIGMAS,
     CAPTURE_SAMPLES,
     DESIGN_SPREADS,
+    EVALUABILITY_DELTA,
+    EVALUABILITY_POWER,
     EXTRAPOLATION_POWERS,
     P_ACCEPT,
+    REFINEMENT_BOUND,
+    RESOLUTION_LOWER_LIMIT,
     SIGMA_V,
     STRUCTURAL_FRACTION,
     Scenario,
@@ -674,7 +682,9 @@ def score(
     formula computed exactly (265 sessions of part 1, all at 200 kHz; none
     the other way). The registered results keep these scores as computed;
     the exact ones are a supplementary analysis (the product's README, the
-    plan's "Discoveries", Issue #642)."""
+    plan's "Discoveries", Issue #642). From part 2a on, ``assess`` (the
+    addendum to registration 8.2) evaluates the withheld settings instead;
+    this function stays part 1's registered computation."""
     r = np.asarray(measured, float) - np.asarray(predicted, float)
     if wrap_odd:
         r[1::2] = np.pi - np.mod(np.pi - r[1::2], 2.0 * np.pi)
@@ -693,6 +703,303 @@ def score(
         variance = np.full(dof, np.inf)
     z = tuple(float(x) for x in r / np.sqrt(variance))
     return Score(label, d2, dof, limit, bool(d2 <= limit), z)
+
+
+# -- 8.2 as amended: the addendum to registration 8.2 (from part 2a on) ---------------
+#
+# Part 1's registered results keep ``score`` above; ``assess`` and
+# ``withheld_category`` are the addendum's, which part 2a's sessions use
+# (``session.run_session(..., evaluability=True)``).
+
+# The outcomes of a withheld setting (addendum, items 5 and 7).
+PASSED = "passed"
+FAILED = "failed"
+NOT_EVALUABLE = "not evaluable"
+NOT_COMPUTABLE = "not computable"
+# The reasons, reported apart (addendum, item 5).
+UNAVAILABLE = "withheld measurement unavailable"
+NOT_CONVERGED = "Jacobian accuracy not established (references not converged)"
+UNRESOLVED_WIDTH = "unresolved width above the bound"
+NOT_POSITIVE_DEFINITE = "not positive definite"
+NON_FINITE = "non-finite"
+NEGATIVE = "negative"
+UNRELIABLE = "numerically unreliable"
+# The categories of a session's withheld evaluation (N-i, addendum, item 7).
+PARTLY = "partly not evaluable"
+WHOLLY = "wholly not evaluable"
+CATEGORIES = (PASSED, PARTLY, WHOLLY, FAILED)
+
+
+def power_bound(dof: int, m: int) -> float | None:
+    """b = sqrt(delta*^2 / lambda - 1) (addendum, item 4): lambda the
+    noncentrality at which the noncentral chi^2 with ``dof`` degrees of
+    freedom exceeds the setting's registered limit (8.2, with the registered
+    m) with probability P; None when delta*^2 <= lambda (P is not reached
+    even with no prediction uncertainty; U-b)."""
+    limit = chi2_quantile(withheld_level(m), dof)
+    high = 1.0
+    while ncx2.sf(limit, dof, high) < EVALUABILITY_POWER:
+        high *= 2.0
+    lam = float(
+        brentq(
+            lambda x: ncx2.sf(limit, dof, x) - EVALUABILITY_POWER,
+            0.0,
+            high,
+            xtol=1e-12,
+            rtol=1e-14,
+        )
+    )
+    if lam >= EVALUABILITY_DELTA**2:
+        return None
+    return math.sqrt(EVALUABILITY_DELTA**2 / lam - 1.0)
+
+
+def _widest(a: np.ndarray) -> float:
+    """sqrt of the largest eigenvalue of a a' (0 for no columns)."""
+    if a.shape[1] == 0:
+        return 0.0
+    return math.sqrt(max(float(np.linalg.eigvalsh(a @ a.T).max()), 0.0))
+
+
+def _refinement(
+    factor: tuple[np.ndarray, bool], inner: np.ndarray, b: np.ndarray, c: np.ndarray
+) -> float:
+    """|b' (c2 - c)|, c2 = c + one step of iterative refinement by the same
+    Cholesky factor (check (iv) of the addendum, item 5)."""
+    step = scipy.linalg.cho_solve(factor, b - inner @ c)
+    return abs(float(b @ step))
+
+
+def _c1(
+    r: np.ndarray, weight: np.ndarray, j: np.ndarray, information: np.ndarray
+) -> tuple[float, float, str | None]:
+    """d^2 of 8.2 in the Woodbury form, solved by a Cholesky factorisation
+    of the inner matrix without truncation (C-1; addendum, item 5): d^2, the
+    refinement change |delta d^2|, and the reason it is not computable, or
+    None. Never a least-squares or other truncating solve."""
+    dof = len(r)
+    b = j.T @ (weight * r)
+    inner = information + j.T @ (weight[:, None] * j)
+    rwr = float(r @ (weight * r))
+    if not (
+        np.all(np.isfinite(inner)) and np.all(np.isfinite(b)) and math.isfinite(rwr)
+    ):
+        return math.nan, math.nan, NON_FINITE
+    try:
+        factor = scipy.linalg.cho_factor(inner, lower=True)
+    except np.linalg.LinAlgError:
+        return math.nan, math.nan, NOT_POSITIVE_DEFINITE
+    c = scipy.linalg.cho_solve(factor, b)
+    d2 = rwr - float(b @ c)
+    if not math.isfinite(d2):
+        return d2, math.nan, NON_FINITE
+    delta = _refinement(factor, inner, b, c)
+    if d2 < 0:
+        return d2, delta, NEGATIVE
+    if not delta <= REFINEMENT_BOUND * max(abs(d2), dof):
+        return d2, delta, UNRELIABLE
+    return d2, delta, None
+
+
+@dataclass(frozen=True)
+class Resolution:
+    """A frozen fit's resolution (addendum, item 3): tau = max(1e-6, a5,
+    a6); converged iff conv <= tau; the singular values s (descending) and
+    right singular vectors of its Jacobian in the fitted coordinates; a
+    direction is unresolved iff s_i < tau s_1."""
+
+    tau: float
+    converged: bool
+    s: np.ndarray
+    vt: np.ndarray
+
+    @property
+    def unresolved(self) -> np.ndarray:
+        return self.s < self.tau * self.s[0]
+
+
+def resolution(found: Fit) -> Resolution:
+    """The resolution of ``found``; it needs the Jacobian's accuracy
+    (``identify.with_accuracy``)."""
+    if not found.jacobian or not all(
+        math.isfinite(x) for x in (found.a5, found.a6, found.conv)
+    ):
+        raise ValueError(
+            f"the fit of {found.member} carries no Jacobian accuracy"
+            " (identify.with_accuracy)"
+        )
+    tau = max(RESOLUTION_LOWER_LIMIT, found.a5, found.a6)
+    _, s, vt = np.linalg.svd(np.asarray(found.jacobian, float), full_matrices=False)
+    return Resolution(tau, bool(found.conv <= tau), s, vt)
+
+
+@dataclass(frozen=True)
+class Assessment:
+    """A withheld setting under the addendum to registration 8.2: its
+    outcome (passed, failed, not evaluable, not computable), the reason when
+    it is neither passed nor failed, both reported flags (set only at an
+    evaluable setting), and the numerical diagnostics, kept whatever the
+    outcome (d2 is C-1's value, nan where it was not computed)."""
+
+    setting: str
+    outcome: str
+    reason: str | None
+    d2: float
+    dof: int
+    limit: float
+    bound: float  # b; 0 when the power is not reachable (U-b)
+    power_reachable: bool
+    low_power: bool
+    unresolved_direction: bool
+    tau: float
+    a5: float
+    a6: float
+    conv: float
+    n_unresolved: int
+    rho_g: float
+    rho_f: float
+    refinement: float
+    z: tuple[float, ...]
+
+    @property
+    def passed(self) -> bool:
+        return self.outcome == PASSED
+
+    @property
+    def evaluable(self) -> bool:
+        return self.outcome in (PASSED, FAILED)
+
+
+def assess(
+    label: str,
+    measured: np.ndarray,
+    predicted: np.ndarray,
+    jacobian: np.ndarray,
+    found: Fit,
+    measurement_se: np.ndarray,
+    m: int,
+    wrap_odd: bool,
+) -> Assessment:
+    """The withheld setting under the addendum to registration 8.2, in its
+    order (a setting whose measurement is unavailable is ``unavailable``'s,
+    item 5 (0), before these): (1) the fit's Jacobian not converged
+    (conv > tau): not evaluable;
+    (2) rho_g > b (the prediction's width along the unresolved directions,
+    their singular values raised to the floor tau s_1, in measurement SEs):
+    not evaluable; (3) d^2 by C-1 not computable (not positive definite,
+    non-finite, negative, or numerically unreliable); (4) passed iff d^2 is
+    at most the registered limit. r, J (``jacobian``, of the prediction),
+    the SEs, the limit, and m as in 8.2; the fit's ``information`` and
+    Jacobian as stored. The flags at an evaluable setting: low power iff
+    rho_f > b (the whole width with the unresolved singular values at the
+    floor), or always when b does not exist (U-b, "low power by design");
+    unresolved parameter direction iff the fit has one (n_u >= 1)."""
+    r = np.asarray(measured, float) - np.asarray(predicted, float)
+    if wrap_odd:
+        r[1::2] = np.pi - np.mod(np.pi - r[1::2], 2.0 * np.pi)
+    j = np.asarray(jacobian, float)
+    se = np.asarray(measurement_se, float)
+    weight = 1.0 / se**2
+    information = np.asarray(found.information, float)
+    dof = len(r)
+    limit = chi2_quantile(withheld_level(m), dof)
+    found_bound = power_bound(dof, m)
+    reachable = found_bound is not None
+    bound = found_bound if found_bound is not None else 0.0
+    res = resolution(found)
+    unresolved = res.unresolved
+    floor = res.tau * res.s[0]
+    a_all = (j / se[:, None]) @ res.vt.T
+    rho_g = _widest(a_all[:, unresolved] / floor)
+    rho_f = _widest(a_all / np.where(unresolved, floor, res.s))
+    n_u = int(unresolved.sum())
+    d2, delta, failure = _c1(r, weight, j, information)
+    if not res.converged:
+        outcome, reason = NOT_EVALUABLE, NOT_CONVERGED
+    elif rho_g > bound:
+        outcome, reason = NOT_EVALUABLE, UNRESOLVED_WIDTH
+    elif failure is not None:
+        outcome, reason = NOT_COMPUTABLE, failure
+    else:
+        outcome, reason = (PASSED if d2 <= limit else FAILED), None
+    evaluable = outcome in (PASSED, FAILED)
+    try:
+        c = np.linalg.inv(information)
+        variance = np.einsum("ik,kl,il->i", j, c, j) + 1.0 / weight
+    except np.linalg.LinAlgError:
+        variance = np.full(dof, np.inf)
+    z = tuple(float(x) for x in r / np.sqrt(variance))
+    return Assessment(
+        setting=label,
+        outcome=outcome,
+        reason=reason,
+        d2=float(d2),
+        dof=dof,
+        limit=limit,
+        bound=bound,
+        power_reachable=reachable,
+        low_power=evaluable and (not reachable or rho_f > bound),
+        unresolved_direction=evaluable and n_u >= 1,
+        tau=res.tau,
+        a5=found.a5,
+        a6=found.a6,
+        conv=found.conv,
+        n_unresolved=n_u,
+        rho_g=rho_g,
+        rho_f=rho_f,
+        refinement=float(delta),
+        z=z,
+    )
+
+
+def unavailable(label: str, dof: int, found: Fit, m: int) -> Assessment:
+    """A withheld setting whose measurement is unavailable (missing or
+    rejected: no values or no SEs) under the addendum to registration 8.2,
+    item 5 (0): not evaluable, reason "withheld measurement unavailable";
+    nothing is imputed and the setting is not skipped. ``dof`` is d_w of the
+    prediction at the setting; its registered limit and b (with the
+    registered m) and the fit's own diagnostics are kept; d^2, rho_g, rho_f,
+    and the refinement change need the measurement and are nan; no flag is
+    set (the setting is not evaluable)."""
+    found_bound = power_bound(dof, m)
+    res = resolution(found)
+    return Assessment(
+        setting=label,
+        outcome=NOT_EVALUABLE,
+        reason=UNAVAILABLE,
+        d2=math.nan,
+        dof=dof,
+        limit=chi2_quantile(withheld_level(m), dof),
+        bound=found_bound if found_bound is not None else 0.0,
+        power_reachable=found_bound is not None,
+        low_power=False,
+        unresolved_direction=False,
+        tau=res.tau,
+        a5=found.a5,
+        a6=found.a6,
+        conv=found.conv,
+        n_unresolved=int(res.unresolved.sum()),
+        rho_g=math.nan,
+        rho_f=math.nan,
+        refinement=math.nan,
+        z=(),
+    )
+
+
+def withheld_category(outcomes: Sequence[str]) -> str:
+    """A session's withheld evaluation under N-i (addendum, item 7), over
+    the outcomes of every withheld setting of every frozen candidate,
+    failure first: failed if any setting failed; else passed if every
+    setting passed; else wholly not evaluable if none passed (every one not
+    evaluable or not computable); else partly not evaluable. No scored
+    setting is not a pass, as in 8.2: failed."""
+    if not outcomes or FAILED in outcomes:
+        return FAILED
+    if all(o == PASSED for o in outcomes):
+        return PASSED
+    if any(o not in (NOT_EVALUABLE, NOT_COMPUTABLE, PASSED) for o in outcomes):
+        raise ValueError(f"not an outcome of a withheld setting: {outcomes}")
+    return PARTLY if PASSED in outcomes else WHOLLY
 
 
 # -- 10 and 11 counting ---------------------------------------------------------------

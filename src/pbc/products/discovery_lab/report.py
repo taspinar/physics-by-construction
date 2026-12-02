@@ -10,8 +10,10 @@ the same seed gives the same bytes. ``fig-candidates``: the measured
 ln-gain and phase with their one-standard-error bars, each accepted
 candidate's fit as a line apart, and the residuals in units of the SE below.
 ``fig-withheld``: d^2 of every withheld setting for each frozen candidate,
-against its limit. Both are ``simulated``: the readings come from a
-simulated bench.
+against its limit. Under the addendum to registration 8.2 ``run.json``
+also holds the session's and each candidate's category and every
+setting's assessment with its diagnostics, and ``report.md`` shows them.
+Both are ``simulated``: the readings come from a simulated bench.
 """
 
 import csv
@@ -139,7 +141,13 @@ def run_data(
                 "withheld_passed": f.passed,
             }
         )
-    return {
+        if f.assessments:
+            # The addendum to registration 8.2: the candidate's category
+            # (N-i) and every setting's outcome, reason, flags, and the
+            # numerical diagnostics of its item 5, whatever the outcome.
+            frozen[-1]["withheld_category"] = f.category
+            frozen[-1]["assessments"] = [_assessment(a) for a in f.assessments]
+    data = {
         "registration": DIGEST,
         "calibration": calibration,
         "scenario": {
@@ -185,6 +193,27 @@ def run_data(
         "largest_current_a": result.largest_current_a,
         "isolation": list(ISOLATION),
     }
+    if result.amended:
+        data["withheld_category"] = result.withheld_category
+    return data
+
+
+def _assessment(a: rule.Assessment) -> dict[str, Any]:
+    """One setting under the addendum to registration 8.2, with every
+    diagnostic of its item 5; a value that was not computed (not finite) is
+    null."""
+    return {
+        k: [_finite(x) for x in v] if isinstance(v, tuple) else _finite(v)
+        for k, v in asdict(a).items()
+    }
+
+
+def _finite(value: Any) -> Any:
+    if isinstance(value, np.generic):
+        value = value.item()
+    if isinstance(value, float) and not math.isfinite(value):
+        return None
+    return value
 
 
 def draw_candidates(path: Path, data: dict[str, Any]) -> None:
@@ -283,11 +312,14 @@ def draw_withheld(path: Path, data: dict[str, Any]) -> None:
     figure = Figure(figsize=(7.0, 3.8), layout="constrained")
     axes = figure.subplots()
     frozen = data["frozen"]
-    labels = [s["setting"] for s in frozen[0]["scores"]] if frozen else []
+    rows = [_withheld_rows(f) for f in frozen]
+    labels = [s["setting"] for s in rows[0]] if frozen else []
     width = 0.8 / max(len(frozen), 1)
     hatches = ("", "//", "..", "xx")
     for k, f in enumerate(frozen):
-        d2 = [max(s["d2"], 1e-3) for s in f["scores"]]
+        # No bar where d^2 was not computed (the addendum to registration
+        # 8.2).
+        d2 = [math.nan if s["d2"] is None else max(s["d2"], 1e-3) for s in rows[k]]
         axes.bar(
             np.arange(len(d2)) + k * width,
             d2,
@@ -297,7 +329,7 @@ def draw_withheld(path: Path, data: dict[str, Any]) -> None:
             label=f["candidate"],
         )
     if frozen:
-        limits = [s["limit"] for s in frozen[0]["scores"]]
+        limits = [s["limit"] for s in rows[0]]
         for i, lim in enumerate(limits):
             axes.plot(
                 [i - 0.1, i + 0.9], [lim, lim], linestyle="--", color=FIGURE_COLOURS[2]
@@ -313,6 +345,12 @@ def draw_withheld(path: Path, data: dict[str, Any]) -> None:
     )
     axes.legend(fontsize=8)
     figure.savefig(path, format="svg", metadata={"Date": None})
+
+
+def _withheld_rows(f: dict[str, Any]) -> list[dict[str, Any]]:
+    """The scored withheld settings of a frozen candidate: part 1's scores,
+    or the assessments under the addendum to registration 8.2."""
+    return f.get("assessments", f["scores"])
 
 
 def write_report(path: Path, data: dict[str, Any]) -> None:
@@ -343,6 +381,12 @@ def write_report(path: Path, data: dict[str, Any]) -> None:
         + (f". {data['label']}" if data["label"] else ""),
         "",
     ]
+    if "withheld_category" in data:
+        lines += [
+            "Withheld evaluation over every frozen candidate (the addendum to"
+            f" registration 8.2): **{data['withheld_category']}**",
+            "",
+        ]
     lines += _tie_evidence(data)
     if data["extrapolation"]:
         lines += [f"Readings that would decide, by D(n): {data['extrapolation']}.", ""]
@@ -387,6 +431,9 @@ def write_report(path: Path, data: dict[str, Any]) -> None:
             lines.append(
                 f"- Not identified at this port: {', '.join(f['not_identified'])}"
             )
+        if "assessments" in f:
+            lines += ["", *_assessment_lines(f)]
+            continue
         lines += [
             "",
             "| Withheld setting | d^2 | dof | limit | passed |",
@@ -418,6 +465,35 @@ def write_report(path: Path, data: dict[str, Any]) -> None:
         "",
     ]
     path.write_text("\n".join(lines), encoding="utf-8")
+
+
+def _assessment_lines(f: dict[str, Any]) -> list[str]:
+    """The withheld settings of a frozen candidate under the addendum to
+    registration 8.2: its category, each setting's outcome and reason, d^2
+    where computed, the bound b, rho_g, and both flags (run.json keeps every
+    diagnostic)."""
+    lines = [
+        f"Withheld evaluation (the addendum to registration 8.2):"
+        f" **{f['withheld_category']}**",
+        "",
+        "| Withheld setting | outcome | reason | d^2 | dof | limit | b | rho_g |"
+        " low power | unresolved direction |",
+        "|---|---|---|---|---|---|---|---|---|---|",
+    ]
+    for a in f["assessments"]:
+        d2 = "not computed" if a["d2"] is None else f"{a['d2']:.4g}"
+        lines.append(
+            f"| {a['setting']} | {a['outcome']} | {a['reason'] or ''} | {d2} |"
+            f" {a['dof']} | {a['limit']:.4g} | {_g(a['bound'])} |"
+            f" {_g(a['rho_g'])} | {_yes_no(a['low_power'])} |"
+            f" {_yes_no(a['unresolved_direction'])} |"
+        )
+    lines.append("")
+    return lines
+
+
+def _g(value: float | None) -> str:
+    return "not computed" if value is None else f"{value:.4g}"
 
 
 def _tie_evidence(data: dict[str, Any]) -> list[str]:

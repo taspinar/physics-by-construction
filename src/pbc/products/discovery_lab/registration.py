@@ -39,6 +39,24 @@ ADDENDUM_14_CANDIDATE = "F4"
 ADDENDUM_5_DIGEST = "47e9c0896ea7986db5761761bedf45d7f2f7ba4c29482965523d6a5aa701235d"
 ADDENDUM_5_FILE = "products/discovery-lab/registration-addendum-5.md"
 
+# The addendum to registration 8.2 (the plan's "Addendum to registration
+# 8.2", Issue #648, written after the results of part 1 were seen and before
+# part 2a; it applies from part 2a on): the outcomes "not evaluable" and "not
+# computable" of a withheld setting, d^2 without truncation, both flags, and
+# the counting N-i (``rule.assess``, ``rule.unavailable``,
+# ``rule.withheld_category``). Supplemented on 2026-12-02 for an unavailable
+# withheld measurement (review round 8, M1; the digest before it was
+# 9ccd9cf87fb2...).
+ADDENDUM_8_2_DIGEST = "ba839e77afc7b3441da83013befd5df642fda966fc09b21e6c60def63abaa786"
+ADDENDUM_8_2_FILE = "products/discovery-lab/registration-addendum-8-2.md"
+# Its values (addendum to registration 8.2, items 3 to 5).
+EVALUABILITY_DELTA = 10.0  # delta*, in measurement SEs
+EVALUABILITY_POWER = 0.8
+RESOLUTION_LOWER_LIMIT = 1e-6  # tau = max(1e-6, a5, a6)
+REFERENCE_STEP = 1e-5  # R5: Richardson central difference, relative step
+CHECK_STEP = 1e-6  # C6: central difference, relative step
+REFINEMENT_BOUND = 1e-6  # check (iv): |delta d^2| <= 1e-6 max(|d^2|, d_w)
+
 # -- 1. Observables and noise ------------------------------------------------
 PERIODS = 8
 SAMPLES_PER_PERIOD = 64

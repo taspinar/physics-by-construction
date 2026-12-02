@@ -81,7 +81,11 @@ limitations:
     product's README and the plan's "Discoveries", part 1, have it per
     run); the registered numbers are those in these files. No terminal
     outcome, no control's pass or fail, and not the hypothesis depend on
-    the score.
+    the score. From part 2a on, the addendum to registration 8.2
+    (products/discovery-lab/registration-addendum-8-2.md, its own digest,
+    Issue #648) amends the score with the outcomes "not evaluable" and
+    "not computable"; it does not apply to these files, which are not
+    recomputed.
   - >-
     The earlier statement that the Woodbury form of the score is "the same
     number" as the registered formula holds only for the 15,440 regular

@@ -1399,6 +1399,25 @@ measures on and ends "inconclusive within the budget" (in the recorded
 track at once). The four outcomes stay; the case arises at no look of
 part 1, so no session and no result of part 1 changes.
 
+**The addendum to registration 8.2** (`products/discovery-lab/registration-addendum-8-2.md`,
+with its own digest; Issue #648, the owner's decisions of 2026-11-30,
+2026-12-01, and 2026-12-02, written after part 1's results were seen and
+before part 2a) amends the withheld score from part 2a on. A withheld
+setting is "not evaluable" when its measurement is unavailable (missing or
+rejected; never skipped, nothing imputed), when the frozen fit's Jacobian is not converged against its two
+finite-difference references, or when the prediction's width along the
+fit's unresolved directions, at the resolution floor, exceeds a bound
+derived per setting from a discrepancy of 10 measurement SEs and power
+0.8; d^2 is computed without truncation and is "not computable", with its
+reason, where that computation is unreliable. Two flags, *low power* and
+*unresolved parameter direction*, are reported and not counted. Sessions
+are counted failure first: passed, failed, partly or wholly not evaluable,
+with the unavailable measurements reported apart and the denominator, m,
+and the limits unchanged. Part 1's registered
+results keep the registered score and are not recomputed (the code
+evaluates by the addendum only when a session is run with
+`evaluability=True`).
+
 **The agent route** is the replay of a scripted placeholder only (a policy
 equal to S1 through the same tool), committed at
 `products/discovery-lab/fixtures/placeholder-u1-seed-1.json` and labelled so;
