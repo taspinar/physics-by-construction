@@ -249,6 +249,86 @@ def test_the_replayed_scores_get_the_archives_outcome(c):
         assert a.passed == (d2 <= Fraction(c["limit"]))
 
 
+# The not-evaluable fixtures against their exact references (Issue #655).
+# AGREES: C-1 agrees with the exact d^2 to the tolerance of the evaluable
+# settings above (observed on macOS arm64: relative 3.5e-10 and 6e-17).
+# DEVIATES: agreement is not expected and the deviation is recorded: the
+# unresolved width makes the inner matrix so ill-conditioned that C-1's own
+# checks (Q-g bypassed) call d^2 not computable, with the reason given.
+# Observed on macOS arm64: d^2 0.70609 against an exact 0.70290 (relative
+# +0.45 %) for the flip of part 1, which the fixture "C-1 unreliable" repeats
+# (the same score); d^2 -9.3e-10 against an exact 1.3e-12 for the negative.
+# The bounds leave room for another platform's rounding: a relative
+# deviation of at most 5 %, and for the negative an absolute one below the
+# rule's refinement tolerance 1e-6 dof, so only its sign is wrong.
+AGREEMENT = Fraction(1, 10**7)
+AGREES = "agrees"
+DEVIATES = "deviates"
+NOT_EVALUABLE_REFERENCES = {
+    # case: (agreement, C-1's reason with Q-g bypassed, exact d^2 <= limit)
+    "not evaluable: unresolved width, a flip of part 1": (
+        DEVIATES,
+        rule.UNRELIABLE,
+        True,
+    ),
+    "not evaluable: unresolved width, C-1 negative": (DEVIATES, rule.NEGATIVE, True),
+    "not evaluable: unresolved width, C-1 unreliable": (
+        DEVIATES,
+        rule.UNRELIABLE,
+        True,
+    ),
+    "not evaluable: references not converged, failed otherwise": (
+        AGREES,
+        None,
+        False,
+    ),
+    "not evaluable: references not converged, passed otherwise": (
+        AGREES,
+        None,
+        True,
+    ),
+}
+
+
+def test_every_not_evaluable_fixture_has_an_exact_reference_record():
+    names = {
+        c["case"] for c in FIXTURES if c["expected"]["outcome"] == rule.NOT_EVALUABLE
+    }
+    assert names == set(NOT_EVALUABLE_REFERENCES) and len(names) == 5
+
+
+@pytest.mark.parametrize(
+    "name", sorted(NOT_EVALUABLE_REFERENCES), ids=lambda name: name
+)
+def test_a_not_evaluable_fixture_against_its_exact_reference(name, monkeypatch):
+    agreement, c1_reason, within_limit = NOT_EVALUABLE_REFERENCES[name]
+    c = case(name)
+    d2 = exact(c)
+    assert (d2 <= Fraction(c["limit"])) == within_limit
+    a = assess_case(c)
+    # never passed or failed, whatever the exact d^2 would give
+    assert a.outcome == rule.NOT_EVALUABLE == c["expected"]["outcome"]
+    assert not a.evaluable and not a.passed
+    assert not a.low_power and not a.unresolved_direction
+    assert a.limit == pytest.approx(c["limit"], rel=1e-12)
+    deviation = Fraction(a.d2) - d2
+    if agreement == AGREES:
+        assert abs(deviation) <= AGREEMENT * d2
+    elif c1_reason == rule.NEGATIVE:
+        assert a.d2 < 0 < d2
+        assert abs(deviation) <= Fraction(1, 10**6) * a.dof
+    else:
+        assert AGREEMENT * d2 < abs(deviation) <= Fraction(5, 100) * d2
+    # where it deviates, C-1's own checks also refuse the score
+    bypass_q_g(monkeypatch)
+    alone = assess_case(c)
+    if c1_reason is None:
+        assert (alone.outcome, alone.reason) == (a.outcome, a.reason)
+    else:
+        assert (alone.outcome, alone.reason) == (rule.NOT_COMPUTABLE, c1_reason)
+    assert Fraction(alone.d2) == Fraction(a.d2)  # the diagnostics are the same
+
+
 def test_c1_differs_from_the_registered_code_only_where_it_truncated():
     """The flip of part 1: the registered code (lstsq) failed it; the exact
     formula passes; the amended rule calls it not evaluable."""
