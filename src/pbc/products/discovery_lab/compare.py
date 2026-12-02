@@ -145,7 +145,12 @@ def describe(run: Run, results: Sequence[SessionResult]) -> dict[str, Any]:
             "wilson": rule.wilson(k, n),
         }
     passed = sum(1 for r in results if r.withheld_passed)
-    return {
+    amended = (
+        {"withheld_counting": withheld_counting(results)}
+        if any(r.amended for r in results)
+        else {}
+    )
+    return amended | {
         "rates": rates,
         "median_readings": statistics.median(r.readings for r in results)
         if n
@@ -159,6 +164,66 @@ def describe(run: Run, results: Sequence[SessionResult]) -> dict[str, Any]:
             r.summary() | {"category": c, "cost": run_cost(run, r)}
             for r, c in zip(results, categories, strict=True)
         ],
+    }
+
+
+def withheld_counting(results: Sequence[SessionResult]) -> dict[str, Any]:
+    """N-i under the addendum to registration 8.2 (item 7): the sessions by
+    category, failure first, over every session of the run (the registered
+    denominator); the not-evaluable and not-computable settings by their
+    reason; the unavailable withheld measurements and both flags per setting
+    and per session, apart."""
+    n = len(results)
+    categories = [r.withheld_category for r in results]
+    settings = [a for r in results for f in r.frozen for a in f.assessments]
+    held = [a for a in settings if not a.evaluable]
+    return {
+        "sessions": n,
+        "categories": {
+            c: {
+                "count": categories.count(c),
+                "rate": categories.count(c) / n if n else math.nan,
+                "wilson": rule.wilson(categories.count(c), n),
+            }
+            for c in rule.CATEGORIES
+        },
+        "settings": {
+            o: sum(1 for a in settings if a.outcome == o)
+            for o in (rule.PASSED, rule.FAILED, rule.NOT_EVALUABLE, rule.NOT_COMPUTABLE)
+        },
+        "reasons": {
+            reason: sum(1 for a in held if a.reason == reason)
+            for reason in sorted({a.reason for a in held if a.reason is not None})
+        },
+        # Unavailable withheld measurements, apart, also in failed
+        # sessions (item 7).
+        "unavailable": {
+            "settings": sum(a.reason == rule.UNAVAILABLE for a in settings),
+            "sessions": sum(
+                any(
+                    a.reason == rule.UNAVAILABLE
+                    for f in r.frozen
+                    for a in f.assessments
+                )
+                for r in results
+            ),
+        },
+        "flags": {
+            "low power": {
+                "settings": sum(a.low_power for a in settings),
+                "sessions": sum(
+                    any(a.low_power for f in r.frozen for a in f.assessments)
+                    for r in results
+                ),
+            },
+            "unresolved parameter direction": {
+                "settings": sum(a.unresolved_direction for a in settings),
+                "sessions": sum(
+                    any(a.unresolved_direction for f in r.frozen for a in f.assessments)
+                    for r in results
+                ),
+            },
+        },
     }
 
 

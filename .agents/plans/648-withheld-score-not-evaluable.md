@@ -36,15 +36,20 @@ branch analysis/648-evaluability, pushed; the comparison
 across processor environments is made, its section 8). **The owner
 approved the proposal on 2026-12-01 with precisions** (Issue 648, comment
 7320338046); **step 3b, the precisions, is written** (section 11 of the
-proposal, with `study3.py` in the archive, not yet committed there). It
-waits for the sixth, targeted review round; the convergence rule (K-3 or
-K-4, section 11.3) is the one choice left to the owner. Steps 4 and 5
-wait for that review.
-Nothing is fixed: the registration (digest
+proposal, with `study3.py` in the archive). The sixth review round passed
+with no findings, and **the owner chose K-3** (comment 7321591750).
+**Steps 4 and 5 are written** (section "Steps 4 and 5: the addendum and
+the implementation" at the end): the addendum to registration 8.2 with
+its own digest (ba839e77afc7b3441da83013befd5df642fda966fc09b21e6c60def63abaa786, after its supplement of 2026-12-02 for an
+unavailable withheld measurement; before it 9ccd9cf87fb26b41b7d24bb81cdd29ccd18d8a6790715a009614e603d3633769;
+see "Review round 8, M1" at the end), the code, and the tests. They wait for the full Level 3 verification,
+the independent review of the implementation, and the owner's approval at
+the merge. The registration (digest
 06c629fe52ea082442c77064ee43a1337819e5850606082fcd173ab01aa8f2a0), the
-addenda to registrations 14 and 5, the thresholds, the calibration, the
-code, and the three registered results files under
-`products/discovery-lab/results/registered/` are unchanged.
+addenda to registrations 14 and 5, the thresholds, the calibration, and
+the three registered results files under
+`products/discovery-lab/results/registered/` are unchanged (byte for
+byte; a test checks their SHA-256).
 
 ## Checked before writing
 
@@ -70,20 +75,16 @@ On 2026-12-01 (this branch at 2a3bf07, equal to `main`):
 
 ## Risk
 
-This step changes the plan, the handoff note, and the completion record
-`.agents/completion/648.json`: **Level 2**, no trigger. The plan and the
-handoff note alone would be Level 1, but the completion record is not on
-the Level 1 paths of `scripts/lib/risk.sh` (`risk_level1_path`), so the
-path minimum the scripts derive is 2; the change is never stated below it.
+Steps 1 to 3b changed the plan, the handoff note, and the completion
+record only (Level 2 by the completion record's path, no trigger).
 
-The later steps (an addendum to registration 8.2 with its own digest, a
-change of `rule.score` and of the counting, tests) touch `src/` and tests
-(Level 2 by path) and change how a registered statistic is computed and
-counted from part 2a on. I assess them at **Level 3** (the trigger: a
-scientific claim's rule, the withheld evaluation that the product reports),
-with the full verification, a full review after it, and the owner's
-approval of the exact head; the step that implements them confirms or
-raises this.
+Steps 4 and 5 (the addendum to registration 8.2 with its own digest, the
+amended withheld evaluation and its counting in `src/`, tests) are
+**Level 3**: the trigger is a changed scientific claim's rule, the
+withheld evaluation that the product reports and the registration
+governs, from part 2a on; the approval request `.agents/approvals/648.md`
+names it. They need the full `./scripts/verify.sh`, a full review after
+it, and the owner's approval of the exact head.
 
 ## Skills
 
@@ -112,17 +113,20 @@ Skills: none (no lesson's teaching changes; ADR 023 decision 2: not applicable)
    direction", check (iv) near zero with its regression tests, the
    limitations to report. *Written*; waits for the sixth, targeted review
    round and the owner's choice between K-3 and K-4.
+   *Done*: reviewed (sixth round, no findings); the owner chose K-3.
 4. **The addendum to registration 8.2** in the form of the addendum to
    registration 5: its own text between markers in the plan of F148, a
    byte copy beside `products/discovery-lab/registration-addendum-5.md`,
    its digest in `registration.py`, written before part 2a computes
    anything; with a check that the registration's digest, both earlier
-   addenda, and the three results files are byte-identical. *Waits for 3b.*
-5. **The code and the tests**: `rule.score` and the counting as the
-   addendum states; tests against exact rational references for evaluable
-   and not-evaluable cases; part 1's registered files unchanged
+   addenda, and the three results files are byte-identical. *Written*
+   (section "Steps 4 and 5" below).
+5. **The code and the tests**: the amended evaluation and the counting as
+   the addendum states; tests against exact rational references for
+   evaluable and not-evaluable cases; part 1's registered files unchanged
    (checksums), no recomputation replacing them; the README and manifest
-   of the product state the addendum. *Waits for 4.*
+   of the product state the addendum. *Written* (section "Steps 4 and 5"
+   below); waits for the full verification and the implementation review.
 
 ## Assessment of the evaluability bound (step 1)
 
@@ -1322,11 +1326,14 @@ evaluable settings.
 The lower limit carries the sensitivity: at most fits a(J) is below 1e-6
 (median 3.4e-7, section 5), so τ = L there, and a factor 3 on L moves 63
 or 159 classes, while a factor 3 on a(J) alone moves at most one class.
-Scaling both is the same as scaling L. The changes are at fits of F4 and
+Scaling both up by 3 gives the same classes as scaling L up by 3;
+scaling down, a/3 adds 9 class changes (72 against 63). The changes are at fits of F4 and
 F6'. The class does not move monotonically with τ: both c = 1/3 and c = 3
 call more settings not evaluable than the approved τ (422 and 501 against
 416), because a higher floor counts more directions as unresolved but each
-with a smaller width. Under c = 1/3, 39 settings move from passed to not
+with a smaller width, and a lower floor counts fewer directions as
+unresolved but each with a larger width (the width is in proportion to
+1 / (τ · s_max)). Under c = 1/3, 39 settings move from passed to not
 evaluable, 27 from not evaluable to passed, and 6 from not evaluable to
 failed (so 6 more sessions fail); under c = 3, 122 move from passed to not
 evaluable and 37 back. 11 (c = 1/3) and 32 (c = 3) of the 1,680 sessions
@@ -1392,6 +1399,33 @@ the choice between K-3 and K-4 is the owner's.** At a threshold of 2 τ
 instead of τ, K-3 would mark 5 fits. The check costs the 2k residual
 evaluations of C6 that the approved rule already makes.
 
+**Chosen by the owner on 2026-12-01: K-3** (Issue 648, comment
+7321591750, on commit e831223; the sixth review round passed with no
+findings). Fixed for the addendum:
+
+- τ = max(1e-6, a5, a6) per fit (K-1's τ, which replaces max(1e-6, a5)
+  of the step-3a proposal; in part 1 it changes no class and sets the
+  unresolved-direction flag at 8 more settings, above).
+- When conv > τ, every withheld setting of that fit is **not evaluable,
+  with the reason "Jacobian accuracy not established (references not
+  converged)"**. The check comes before Q-g; the N-i counting, failure
+  first, stays for the remaining evaluable settings; the reason is
+  reported apart from Q-g's, and the numerical diagnostics (a5, a6, conv,
+  τ, ρ_g, ρ_f, n_u, d² where computed) are kept with the setting.
+- **Sensitivity τ against 2 τ** (`study3.py`, part 1, illustration; the
+  chosen threshold stays τ): at τ, 55 fits (50 F4, 4 F3, 1 F2dp), 440
+  withheld settings in 55 sessions, N-i 1,097 / 346 / 29 / 208, sessions
+  with the low-power / unresolved-direction flag 135 / 375; at 2 τ, 5
+  fits (all F4; 2 with s_rel < 1e-7, all interior), 40 settings in 5
+  sessions (under K-1 39 passed, 1 failed), N-i 1,147 / 320 / 5 / 208,
+  flagged sessions 135 / 420. (K-1 alone: 1,151 / 320 / 0 / 209.)
+- **K-3 can make an otherwise failed setting not evaluable**: one setting
+  of part 1 (failed under K-1, at a fit marked at τ and at 2 τ); its
+  session moves from failed to a not-evaluable category (209 → 208
+  failed). The report names it by its reason, so the failure is not
+  hidden as a pass; it rests on a Jacobian whose accuracy is not
+  established.
+
 #### 11.4 The second flag, "unresolved parameter direction"
 
 **Definition:** at a setting that is otherwise evaluable (computable,
@@ -1453,7 +1487,9 @@ unmarked evaluable scores is 1.0e-8. The scale r'Wr is rejected: at the
 not-evaluable scores it is up to 5e7 times max(|d²|, d_w) (median
 6.6e6), so it would mark none of the 265 inaccurate values. The limit is
 an alternative with the same marks in part 1; d_w is proposed because it
-does not depend on m.
+does not depend on m. The counts of the purely relative form sit at the
+rounding level (another Cholesky call path marks 272, not 271; second
+independent check, 2026-12-01); with the scale d_w both paths mark 265.
 
 **1e-6 is a numerical check, not a guaranteed bound of the true error.**
 One refinement step estimates the error of the solve for the inner matrix
@@ -1497,3 +1533,171 @@ For the addendum and the product's README:
   1.4e-3 in G1 at the LED settings, and 16 % to over 100 % in a harmonic's
   amplitude at the square-wave settings (section 2): strict at the first,
   lenient at the second.
+
+## Steps 4 and 5: the addendum and the implementation
+
+Written 2026-12-01 after the owner's choice of K-3 (comment 7321591750)
+and the passed sixth review round. Every value is the approved one; no
+value was chosen here.
+
+**The addendum** is the section "Addendum to registration 8.2 (the
+withheld score, "not evaluable", 2026-12-01)" of
+`.agents/plans/642-system-discovery-lab.md`, between the markers
+`<!-- addendum-8-2:begin -->` and `<!-- addendum-8-2:end -->`, after the
+addendum to registration 5; its byte copy is
+`products/discovery-lab/registration-addendum-8-2.md` and its digest
+`registration.ADDENDUM_8_2_DIGEST` =
+ba839e77afc7b3441da83013befd5df642fda966fc09b21e6c60def63abaa786 (supplemented on 2026-12-02; the
+digest of the text first frozen was
+9ccd9cf87fb26b41b7d24bb81cdd29ccd18d8a6790715a009614e603d3633769; see "Review round 8, M1"
+below). Items: 1
+what 8.2 says; 2 why it is amended and its scope; 3 the resolution of a
+fit (J, R5, C6, a5, a6, conv, τ = max(1e-6, a5, a6), unresolved
+directions, converged iff conv ≤ τ; the registered logarithmic
+coordinates); 4 b per setting (δ* = 10 SE, P = 0.8), U-a with b for every
+registered setting type of parts 1, 2a, and 2b, U-b as the fallback; 5
+the outcome in order ((0) an unavailable withheld measurement, added on
+2026-12-02; K-3, Q-g, C-1 with the four "not computable"
+reasons and the scale max(|d²|, d_w), pass or fail), the diagnostics
+kept; 6 both flags (low power ρ_f > b; unresolved parameter direction
+n_u ≥ 1, not ρ_g > 0); 7 N-i; 8 the statements of 11.1 and 11.5; 9 the
+limitations of 11.6; 10 the post hoc status. It applies from part 2a on;
+part 1's registered results stay the registered record. One reading the
+addendum states without a new choice: ρ_g, ρ_f, and d² use the same
+covariance and SEs as the score, so in a secondary score of registration
+12 the scaled ones (section E's statement on R2).
+
+**The code.**
+
+- `identify.Fit` stores the optimiser's Jacobian (`jacobian`) and, after
+  `identify.with_accuracy`, a5, a6, and conv (nan until computed).
+  `identify.difference_jacobian` is the replay's finite difference
+  (central; Richardson). The references are computed only for frozen fits
+  of a session run under the addendum, not at every look.
+- `rule.assess` returns an `Assessment` (outcome, reason, d², b, both
+  flags, and the diagnostics); `rule.power_bound` computes b (None when P
+  is not reachable); `rule.resolution` gives τ, the convergence, and the
+  SVD; `rule._c1` the Cholesky solve with the four checks;
+  `rule.withheld_category` N-i; `rule.unavailable` the assessment of a
+withheld setting whose measurement is unavailable (item 5 (0), added on
+2026-12-02). No least-squares solve is used; `rule.score`
+  is unchanged.
+- `session.run_session(..., evaluability=False)`: the default is part 1's
+  registered scoring by `rule.score`, untouched, so every route that
+  regenerates or checks part 1 (calibration, controls, comparison, the CI
+  subset) computes the same bytes. With `evaluability=True` (which part
+  2a's sessions will pass, as the recorded keyword of addendum 5) the
+  frozen fit gets its accuracy, every withheld setting is assessed,
+  `Frozen.assessments` replaces `scores`, the session's
+  `withheld_category` and `withheld_passed` follow N-i, the summary adds
+  the category and each setting's outcome, reason, and flags (part 1's
+  summary keys are unchanged), and the final evaluation names the
+  evaluator "version 2 (the addendum to registration 8.2)" with `correct`
+  None for a partly or wholly not-evaluable candidate.
+- `compare.describe` adds `withheld_counting` (categories with Wilson
+  intervals over all sessions, settings by outcome and reason, the
+  unavailable withheld measurements, both flags per setting and per
+  session) only when a session is amended.
+
+**The tests** (`tests/unit/test_discovery_lab_evaluability.py`, 63 cases after review round 8;
+every one with `np.linalg.lstsq` and `scipy.linalg.lstsq` replaced by a
+function that raises, within the amended evaluation for the session
+test): the addendum's copy, digest, and markers; the SHA-256 of the
+registration, both earlier addenda, and the three results files (equal to
+the manifest's); b per setting type against `mac/bounds.txt` and the
+power at ρ = b; U-a over every scenario of part 1; U-b; ten replayed
+fixtures of part 1 (`tests/support/data/discovery-lab-withheld-648.json`,
+written by `analysis/evaluability/fixtures.py` on the analysis branch
+with the archive's own code; regular passed, failed, square, low power,
+weak evaluable, a flip, the negative case, an unreliable case, and the
+two kinds of not-converged fit) against the archive's outcome and flags
+and, where evaluable, against the exact rational d² to 1e-7 with the same
+pass or fail; section 1's cases (a) to (e); section 11.5's cases (a) to
+(f); the convergence check (τ from its three parts, conv at τ and just
+above, the check before Q-g, the failure it hides named by its reason,
+the diagnostics kept); flag D against ρ_g > 0; N-i (failure first, partly
+and wholly, not computable with not evaluable, a not-converged fit beside
+a failure fails); the counting of categories, reasons, and flags apart;
+one session (C1 seed 1, no F4) under the addendum, whose a5 and a6 equal
+the replay's and whose settings equal the fixtures; and the default
+session route with `with_accuracy` and `assess` refused. A mutation
+check (C-1 solved by `lstsq`) fails 26 of them.
+
+**Part 1 unchanged.** The registration, the addenda to registrations 14
+and 5, and the three results files keep their SHA-256 (the test above);
+nothing was recomputed into them. The registered CI subset
+(`tests/unit/test_discovery_lab_results.py`) runs the default route,
+whose code is unchanged.
+
+**Observations for the review, not choices.** (1) A session with no
+scored withheld setting counts as failed under N-i, as `Frozen.passed`
+treats it in part 1's code; in part 1 every one of the 1,680 sessions
+with a frozen candidate has scored withheld settings (the replay). A
+withheld capture that cannot be read is skipped on part 1's registered
+route only; under the addendum it is "not evaluable" with its reason
+(review round 8, M1, below). (2) The export of an amended session (`report.py`: `run.json` and
+`report.md`, review 07 M1) carries the session's and each candidate's
+category and every assessment with the diagnostics of the addendum's item
+5 (null where not computed); part 1's export keeps its shape. The static
+view (`view.py`, outside this feature's files) still shows part 1's
+scores only; an amended session's view is part 2a's work.
+(3) The archive's `study3.py` now also prints K-3 at 2 τ, and
+`fixtures.py` writes the test fixtures; both are in the analysis worktree,
+for the supervisor to commit.
+
+## Review round 8, M1: an unavailable withheld measurement (2026-12-02)
+
+Finding M1 of review round 8: `session.run_session` with
+`evaluability=True` skipped a withheld measurement with no values or no
+SEs, so the session's category was taken from the remaining settings and
+could be "passed" with a registered withheld setting never evaluated.
+Reproduced before the change: C1 seed 1 with the fourth withheld capture
+read as rejected gave 13 assessments and the category "passed".
+
+**The owner's decision of 2026-12-02 (option A)**, recorded in the
+handoff note: such a setting is "not evaluable", reason "withheld
+measurement unavailable"; every registered withheld setting of every
+frozen candidate is evaluated; failure first stays; unavailable
+measurements are reported apart, also in failed sessions; denominator,
+registered m, and thresholds unchanged; no imputation and no silent
+skipping; the addendum supplemented for this alone and frozen again.
+
+**The addendum.** Item 5 (0) added (before K-3: the checks need the
+measurement), the diagnostics sentence of item 5 and item 7 (every
+registered setting counted; the unavailable measurements reported apart)
+supplemented, and the head says when and for what it was supplemented.
+Nothing else changed. Digest before: 9ccd9cf87fb26b41b7d24bb81cdd29ccd18d8a6790715a009614e603d3633769;
+after: ba839e77afc7b3441da83013befd5df642fda966fc09b21e6c60def63abaa786. The registration, both earlier
+addenda, the calibration, and the three registered results files are
+unchanged (their test).
+
+**The code.** `rule.UNAVAILABLE` and `rule.unavailable` (outcome not
+evaluable with the reason; d_w of the prediction, the registered limit
+and b with the registered m, and the fit's own diagnostics kept; d²,
+ρ_g, ρ_f, and the refinement change nan; no flag); `session.run_session`
+appends it for each unavailable measurement on the amended route; part
+1's route (`evaluability=False`) skips it as registered.
+`compare.withheld_counting` reports `unavailable` (settings and sessions)
+apart; the reason is also counted with the other reasons. The export and
+the report carry the setting with its reason (null where not computed).
+
+**The tests** (`tests/unit/test_discovery_lab_evaluability.py`, the
+section "an unavailable withheld measurement"; C1 seed 1 with the chosen
+withheld captures read as rejected after the freeze): one unavailable
+with the others passed (partly not evaluable, 14 assessments, `correct`
+None); all unavailable (wholly not evaluable, counted apart); one
+unavailable beside a failed setting (failed, the unavailable one counted
+apart in the failed session); the export and the report; part 1's route
+still skipping it (13 scores).
+
+**Does the case occur in part 1?** No. `analysis/evaluability/unavailable.py`
+(output `mac/unavailable.txt`, in the analysis worktree for the
+supervisor to commit) compares, for every replayed session of part 1,
+each frozen candidate's number of withheld scores with the registered m
+of its scenario: all 2,332 frozen candidates of the 1,680 sessions with
+withheld scores carry exactly m scores (14, 8, or 4); no session has a
+frozen candidate without a score. The replay's scores are bit-equal to the
+registered study's (section on the archive), so no withheld measurement of
+part 1 was unavailable, and the supplement changes no illustrative count
+of part 1.
+

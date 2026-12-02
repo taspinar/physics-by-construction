@@ -63,7 +63,34 @@ scenario, control, and comparison are registered in advance:
    withheld setting was probed.
 2. Every prediction is scored by the evaluator with d^2 against the chi^2
    quantile at (1 - alpha)^(1/m), alpha = 0.0027, m the number of withheld
-   settings.
+   settings. From part 2a on, the addendum to registration 8.2
+   (`registration-addendum-8-2.md`, with its own digest; Issue #648,
+   written after part 1's results were seen, before part 2a) amends this:
+   a setting is **not evaluable** when its withheld measurement is
+   unavailable (missing or rejected; never skipped, nothing imputed), when
+   the frozen fit's Jacobian is not converged (its two finite-difference references differ by more than the
+   resolution tau = max(1e-6, a5, a6)) or when the prediction's width along
+   the fit's unresolved directions, at the resolution floor, exceeds the
+   bound b of the setting (b from delta* = 10 measurement SEs and power
+   0.8, per setting from d_w and m); d^2 is computed without truncation (a
+   Cholesky solve) and is **not computable**, with its reason, when the
+   solve fails, gives a non-finite or negative d^2, or one refinement step
+   changes it by more than 1e-6 max(|d^2|, d_w). Two flags are reported at
+   evaluable settings, not counted: *low power* and *unresolved parameter
+   direction*. A session's withheld evaluation is failed if any setting
+   failed, else passed, partly not evaluable, or wholly not evaluable;
+   the reasons, the unavailable measurements (also in failed sessions),
+   and both flags are reported apart, and the denominator, m,
+   and the limits are unchanged. delta* and the power are operational
+   choices; an evaluable setting is not guaranteed that power; the
+   covariance is a linearisation, the fits depend on the platform, and 10
+   SEs mean very different physical discrepancies by observable (the
+   addendum, items 8 and 9). Part 1's registered results keep the
+   registered score and are not recomputed (`run_session` evaluates by the
+   addendum only with `evaluability=True`). The export of such a session
+   (`run.json`, `report.md`) carries the session's and each candidate's
+   category and every setting's outcome, reason, flags, and numerical
+   diagnostics (null where not computed).
 3. The underdetermined case U1 (F5a at the driving point, candidates F2dp,
    F3, F5a, F5b) ends "not distinguishable" with a tie group holding F5a
    and F5b; the control C1 decides it with the internal node.

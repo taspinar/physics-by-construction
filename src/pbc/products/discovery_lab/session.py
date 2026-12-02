@@ -9,13 +9,19 @@ with the digest of their files. Only then is the evaluator's bench built
 (a fresh simulated bench with the scenario's private part, noise seed
 1000000 + the session's), which measures every withheld setting once; each
 frozen candidate is scored by ``rule.score``, and the final evaluation is
-recorded against the frozen digest.
+recorded against the frozen digest. With ``evaluability=True`` (part 2a on,
+the addendum to registration 8.2) each withheld setting is assessed by
+``rule.assess`` instead, after the frozen fit's Jacobian accuracy is
+computed (``identify.with_accuracy``), and the session's withheld
+evaluation is counted by ``rule.withheld_category``; part 1's registered
+results keep ``rule.score``, the default.
 
 The scenario's public part goes to the strategy, the tools, and the fits;
 the private part (the truth and the seed) only to the bench factories.
 """
 
 import json
+import math
 import tempfile
 import time
 from collections.abc import Callable, Mapping, Sequence
@@ -48,7 +54,7 @@ from pbc.instruments.simulated import SimulatedLEDBench, SimulatedNetworkBench
 from pbc.products.discovery_lab import rule
 from pbc.products.discovery_lab.evaluate import Measurement, predict, read_capture
 from pbc.products.discovery_lab.family import member, truth_network
-from pbc.products.discovery_lab.identify import Fit, Reading, fit
+from pbc.products.discovery_lab.identify import Fit, Reading, fit, with_accuracy
 from pbc.products.discovery_lab.registration import (
     AMPLITUDE_PORT,
     CAPTURE_SAMPLES,
@@ -73,6 +79,11 @@ from pbc.products.discovery_lab.space import (
 )
 
 EVALUATOR = "pbc.products.discovery_lab withheld evaluation, version 1"
+# The addendum to registration 8.2 (``evaluability=True``).
+EVALUATOR_AMENDED = (
+    "pbc.products.discovery_lab withheld evaluation, version 2"
+    " (the addendum to registration 8.2)"
+)
 ISOLATION = (
     "The candidate's only tool, measure_response, is bounded to the"
     " development space and has no waveform argument; a withheld setting is"
@@ -133,10 +144,21 @@ class Frozen:
     label: str
     fit: Fit
     scores: list[rule.Score] = field(default_factory=list)
+    # Under the addendum to registration 8.2 (``evaluability=True``) instead
+    # of ``scores``.
+    assessments: list[rule.Assessment] = field(default_factory=list)
 
     @property
     def passed(self) -> bool:
+        if self.assessments:
+            return all(a.passed for a in self.assessments)
         return bool(self.scores) and all(s.passed for s in self.scores)
+
+    @property
+    def category(self) -> str:
+        """N-i of this candidate's settings (the addendum to registration
+        8.2)."""
+        return rule.withheld_category([a.outcome for a in self.assessments])
 
 
 @dataclass
@@ -170,11 +192,53 @@ class SessionResult:
         return sum(1 for _, never in self.never_probed if not never)
 
     @property
+    def amended(self) -> bool:
+        """Whether the withheld evaluation is the addendum's to registration
+        8.2."""
+        return any(f.assessments for f in self.frozen)
+
+    @property
+    def withheld_category(self) -> str | None:
+        """N-i over every withheld setting of every frozen candidate (the
+        addendum to registration 8.2); None for part 1's registered
+        evaluation."""
+        if not self.amended:
+            return None
+        return rule.withheld_category(
+            [a.outcome for f in self.frozen for a in f.assessments]
+        )
+
+    @property
     def withheld_passed(self) -> bool:
+        if self.amended:
+            return self.withheld_category == rule.PASSED
         return bool(self.frozen) and all(f.passed for f in self.frozen)
 
     def summary(self) -> dict[str, Any]:
-        """The compact record a results file keeps per session."""
+        """The compact record a results file keeps per session (part 1's
+        keys unchanged; under the addendum to registration 8.2 also the
+        category, each setting's outcome, reason, and flags)."""
+        record = self._summary()
+        if self.amended:
+            record["withheld_category"] = self.withheld_category
+            for entry, f in zip(record["frozen"], self.frozen, strict=True):
+                entry["withheld_category"] = f.category
+                entry["failed_settings"] = [
+                    a.setting for a in f.assessments if a.outcome == rule.FAILED
+                ]
+                entry["settings"] = [
+                    {
+                        "setting": a.setting,
+                        "outcome": a.outcome,
+                        "reason": a.reason,
+                        "low_power": a.low_power,
+                        "unresolved_direction": a.unresolved_direction,
+                    }
+                    for a in f.assessments
+                ]
+        return record
+
+    def _summary(self) -> dict[str, Any]:
         return {
             "seed": self.seed,
             "strategy": self.strategy,
@@ -274,12 +338,16 @@ def run_session(
     policy: Callable[[Sequence[Setting]], Setting] | None = None,
     stop: bool = True,
     on_freeze: Callable[[Ledger], None] | None = None,
+    evaluability: bool = False,
 ) -> SessionResult:
     """One session of ``strategy`` on ``scenario`` with the private part
     ``private``. ``policy``, when given, names the settings instead of the
     strategy (the placeholder's replay). ``stop=False`` runs the whole S1
     design without stopping (control C5). The files of the ledger are
-    written to ``out_dir`` (a temporary directory when None)."""
+    written to ``out_dir`` (a temporary directory when None).
+    ``evaluability=True`` evaluates the withheld settings by the addendum to
+    registration 8.2 (part 2a on); the default is part 1's registered
+    ``rule.score``."""
     started = time.perf_counter()
     seed = private.seed
     bench = DevelopmentBench(instruments(scenario, private, seed), Split(scenario))
@@ -407,29 +475,73 @@ def run_session(
     for f in frozen:
         mem = member(f.candidate)
         cov = np.array(f.fit.covariance)
+        if evaluability:
+            # The frozen fit was fitted to exactly these readings (the last
+            # look's).
+            f.fit = with_accuracy(f.fit, mem, readings, scenario.nodes, scenario.port)
         for m in withheld:
             if m.values is None or m.ses is None:
+                if evaluability:
+                    # Not evaluable with its reason, never skipped (the
+                    # addendum to registration 8.2, item 5 (0)); part 1's
+                    # registered route skips it, as registered.
+                    p = predict(
+                        mem, f.fit.u, cov, m.setting, scenario.nodes, scenario.port
+                    )
+                    f.assessments.append(
+                        rule.unavailable(
+                            _setting_label(m.setting, scenario),
+                            len(p.values),
+                            f.fit,
+                            m_count,
+                        )
+                    )
                 continue
             p = predict(mem, f.fit.u, cov, m.setting, scenario.nodes, scenario.port)
+            label = _setting_label(m.setting, scenario)
+            wrap_odd = scenario.port != AMPLITUDE_PORT
+            if evaluability:
+                f.assessments.append(
+                    rule.assess(
+                        label,
+                        np.array(m.values),
+                        np.array(p.values),
+                        np.array(p.jacobian),
+                        f.fit,
+                        np.array(m.ses),
+                        m_count,
+                        wrap_odd=wrap_odd,
+                    )
+                )
+                continue
             f.scores.append(
                 rule.score(
-                    _setting_label(m.setting, scenario),
+                    label,
                     np.array(m.values),
                     np.array(p.values),
                     np.array(p.jacobian),
                     np.array(f.fit.information),
                     np.array(m.ses),
                     m_count,
-                    wrap_odd=scenario.port != AMPLITUDE_PORT,
+                    wrap_odd=wrap_odd,
                 )
             )
         frozen_record = ledger.frozen_of(f.candidate, ledger.cycle)
         assert frozen_record is not None
+        if evaluability:
+            # Not evaluable or not computable decides nothing (None); d^2
+            # where C-1 computed a finite value.
+            category = f.category
+            correct = None if category in (rule.PARTLY, rule.WHOLLY) else f.passed
+            metrics = {a.setting: a.d2 for a in f.assessments if math.isfinite(a.d2)}
+        else:
+            correct = f.passed
+            metrics = {s.setting: s.d2 for s in f.scores}
         evaluation = Evaluation(
             f"final evaluation of {f.candidate}",
-            EVALUATOR,
-            f.passed,
-            {s.setting: s.d2 for s in f.scores},
+            EVALUATOR_AMENDED if evaluability else EVALUATOR,
+            correct,
+            metrics,
             {"withheld settings": m_count},
             (withheld_artifact, *frozen_record.artifacts),
             _code_identity(),

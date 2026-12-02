@@ -7,11 +7,17 @@ its box; and the minimum of a weighted misfit between two members, which
 A reading is one capture's real observables with their capture SEs. The
 residual of a phase is wrapped into (-pi, pi]. The covariance of a fit is
 the inverse of J'J at the minimum, in the fitted coordinates, unscaled.
+
+A fit keeps the optimiser's own Jacobian J of its weighted residuals. For a
+frozen candidate under the addendum to registration 8.2, ``with_accuracy``
+adds the accuracy of J against two finite-difference references at the
+frozen parameters (a5, a6) and the references' disagreement (conv); part
+1's registered computation does not use them.
 """
 
 import math
-from collections.abc import Sequence
-from dataclasses import dataclass
+from collections.abc import Callable, Sequence
+from dataclasses import dataclass, replace
 
 import numpy as np
 from scipy.optimize import least_squares
@@ -21,6 +27,8 @@ from pbc.data.inverse import residual_autocorrelation
 from pbc.products.discovery_lab.family import Member
 from pbc.products.discovery_lab.registration import (
     AMPLITUDE_PORT,
+    CHECK_STEP,
+    REFERENCE_STEP,
     STRICT_TOLERANCE,
     Setting,
 )
@@ -64,6 +72,15 @@ class Fit:
     information: tuple[tuple[float, ...], ...]  # J'J at the minimum
     autocorrelation: tuple[tuple[float, float], ...]  # (rho, z) per observable
     message: str
+    # The optimiser's Jacobian of the weighted residuals at the minimum, in
+    # the fitted coordinates (J'J is ``information``).
+    jacobian: tuple[tuple[float, ...], ...] = ()
+    # Addendum to registration 8.2, item 3 (``with_accuracy``; nan until
+    # computed): the spectral gaps ||J - R5|| / ||R5||, ||J - C6|| / ||C6||,
+    # and ||R5 - C6|| / ||C6||.
+    a5: float = math.nan
+    a6: float = math.nan
+    conv: float = math.nan
 
     @property
     def dof(self) -> int:
@@ -149,6 +166,73 @@ def fit(
         information=tuple(tuple(float(v) for v in row) for row in jac.T @ jac),
         autocorrelation=tuple((float(a), float(b)) for a, b in autocorrelation),
         message=str(solution.message),
+        jacobian=tuple(tuple(float(v) for v in row) for row in jac),
+    )
+
+
+def difference_jacobian(
+    residual: Callable[[np.ndarray], np.ndarray],
+    u: np.ndarray,
+    low: np.ndarray,
+    high: np.ndarray,
+    h: float,
+    richardson: bool,
+) -> np.ndarray:
+    """The Jacobian of ``residual`` at ``u`` by central differences at the
+    relative step h (h max(1, |u_k|) per coordinate; a step that would leave
+    the box is cut at its bound); with ``richardson``, one Richardson step
+    from the central differences at 2h and h, (4 D(h) - D(2h)) / 3
+    (addendum to registration 8.2, item 3)."""
+    u = np.asarray(u, dtype=float)
+
+    def central(step_h: float) -> np.ndarray:
+        cols = []
+        for k in range(len(u)):
+            step = step_h * max(1.0, abs(u[k]))
+            up, down = u.copy(), u.copy()
+            up[k] = min(u[k] + step, high[k])
+            down[k] = max(u[k] - step, low[k])
+            cols.append((residual(up) - residual(down)) / (up[k] - down[k]))
+        return np.array(cols).T
+
+    if richardson:
+        return (4.0 * central(h) - central(2.0 * h)) / 3.0
+    return central(h)
+
+
+def _spectral_gap(a: np.ndarray, reference: np.ndarray) -> float:
+    return float(np.linalg.norm(a - reference, 2) / np.linalg.norm(reference, 2))
+
+
+def with_accuracy(
+    found: Fit,
+    member: Member,
+    readings: Sequence[Reading],
+    nodes: Sequence[str],
+    port: str,
+) -> Fit:
+    """``found`` with a5, a6, and conv (addendum to registration 8.2, item
+    3): the fit's Jacobian J against R5, the Richardson central difference at
+    relative step 1e-5, and C6, the central difference at 1e-6, of the same
+    weighted residuals at the frozen parameters, in the spectral norm."""
+    settings = [r.setting for r in readings]
+    measured = np.array([r.values for r in readings], dtype=float)
+    ses = np.array([r.ses for r in readings], dtype=float)
+
+    def residual(u: np.ndarray) -> np.ndarray:
+        predicted = member.predict(u, settings, nodes, port)
+        return (differences(predicted, measured, port) / ses).ravel()
+
+    low, high = (np.asarray(x, dtype=float) for x in member.box)
+    u = np.array(found.u, dtype=float)
+    jac = np.array(found.jacobian, dtype=float)
+    r5 = difference_jacobian(residual, u, low, high, REFERENCE_STEP, richardson=True)
+    c6 = difference_jacobian(residual, u, low, high, CHECK_STEP, richardson=False)
+    return replace(
+        found,
+        a5=_spectral_gap(jac, r5),
+        a6=_spectral_gap(jac, c6),
+        conv=_spectral_gap(r5, c6),
     )
 
 
