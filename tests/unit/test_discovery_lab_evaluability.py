@@ -520,8 +520,13 @@ def test_an_amended_session_assesses_every_withheld_setting(monkeypatch):
     fixtures = {c["label"]: c for c in FIXTURES if c["run"] == "control C1 S3"}
     assert len(fixtures) == 2
     e = next(iter(fixtures.values()))["expected"]
-    assert frozen.fit.a5 == pytest.approx(e["a5"], rel=1e-6)
-    assert frozen.fit.a6 == pytest.approx(e["a6"], rel=1e-6)
+    # a5 and a6 are differences at the rounding level (about 5e-8 here) and
+    # differ between platforms (4.5e-8 on macOS arm64, 5.3e-8 on Linux
+    # x86-64 for a5); what the rule uses is that both stay below the lower
+    # limit 1e-6 of tau, here and in the replayed fixture.
+    assert 0.0 < frozen.fit.a5 < 1e-6 and 0.0 < e["a5"] < 1e-6
+    assert 0.0 < frozen.fit.a6 < 1e-6 and 0.0 < e["a6"] < 1e-6
+    assert all(a.tau == 1e-6 for a in frozen.assessments)
     assert frozen.fit.conv < 1e-8 and e["conv"] < 1e-8  # both far below tau
     for a in frozen.assessments:
         if a.setting in fixtures:
