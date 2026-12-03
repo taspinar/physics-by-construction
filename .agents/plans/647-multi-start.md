@@ -58,8 +58,14 @@ no session campaign, no results file, no run on another processor
 environment. The pull requests before the last do not name the Issue with
 a closing keyword.
 
-Next: step 5, the registered computations in the order of F.10, after
-step 4 is merged.
+Step 4 is merged (pull request 661, 2026-12-03). The owner split step 5
+in two pull requests: 5a, the two review points of step 4 and the
+orchestration of F.10 (code and tests only; the implementer session of
+2026-12-03, see "Discoveries during the work", "Step 5a"), and 5b, the
+registered computations, started only after the owner has seen 5a.
+
+Next: step 5b, after 5a is merged and the owner has answered the open
+question of step 5a (where the follow-up's results files are committed).
 
 ## Checked before writing
 
@@ -1102,3 +1108,163 @@ before any computation).
   manifest, the per-fit timing of F.7, and the analysis branch with the
   runner workflow of F.9 ii and iii). It calls the code above and changes
   no rule; it is written before the first registered computation.
+
+### Step 5a (2026-12-03, the review points and the orchestration; code only)
+
+Nothing registered is computed: no MS5 calibration, no session of seeds 1
+to 80 under the registered configuration, no file under
+products/discovery-lab/results/followup-647/ *(new, step 5b)*, no run on
+another processor environment. The registration between its markers is
+unchanged.
+
+- **MIN1 (Issue #660).** `controls.run` and `compare.run` refuse a
+  `calibration` whose `calibrate.method_of` is not the sessions' `method`
+  (`controls.refuse_another_method`), before anything is written; `bands`
+  and `fixed_couplings` stay exempt (O-11, O-8). Under SS with part 1's
+  calibration nothing changes. The step-4 test that ran MS5 sessions with
+  part 1's calibration now gives MS5's own file.
+- **S1 of round 1: the per-fit records of full sessions.** Chosen: a
+  returned record that only the follow-up's routes read.
+  `session.run_session(..., log_fits=None)` keeps, by default under MS5
+  only, one record per fit at every look in `SessionResult.fit_log`
+  (`session.logged_fit`): member, chi^2, the fitted coordinates,
+  convergence, the grid index of the start, the wall-clock seconds of the
+  fit (grid included), and under MS5 chi^2 of SS's refinement, the rank,
+  the tie flag, and the chi^2 levels (`followup.minima`). Reason: the fit
+  is the same call (`identify.multi_start(...).fit` is what
+  `fit(method="MS5")` returns), and the record is in no summary, no ledger,
+  no configuration digest, and no decision, so part 1's route and its
+  records stay byte-identical (tests: an SS session keeps part 1's
+  registered fields and logs nothing; with `log_fits=True` its summary,
+  looks, and configuration digest are unchanged). Under SS with
+  `log_fits=True` (F.9 ii) the start index is computed after the timing by
+  `identify.start_index`, the same grid choice. `controls.run` and
+  `compare.run` take `on_session` (the orchestration writes the records to
+  `fits-ms5-<label>.jsonl.gz`), `evaluability` (9a), and `header` (code,
+  platform, seeds); `compare.run` takes `keys` (tests). Each default is
+  part 1's. The total computing time per run and method is the entries'
+  `seconds`, as in part 1.
+- **The orchestration of F.10**, `followup_runs.py` and the command
+  `python -m pbc.products.discovery_lab followup PART`. The parts in
+  F.10's order: (3) `calibration`; (4) `identity`; (5)
+  `same-data-exploratory`, `same-data-confirmatory`; (6)
+  `runs-ss-confirmatory`, `runs-ms5-exploratory`, `runs-ms5-confirmatory`;
+  (7) `primary`; (8) `secondary`; (9) `environment` and `divergence` on
+  the recording platform, then `environments` and `divergences` with the
+  runners' files. A part runs only when every earlier part is recorded in
+  the manifest (completed, failed, or stopped); a recorded part is refused;
+  a results file is never overwritten; the command line knows only the
+  registered configuration (a test configuration may not write the
+  registered directory). A part computes in `results/followup-647/.work/
+  <part>/` and its files are moved into the results directory when it
+  ends; the sessions' parts resume after an interruption (the entries
+  already written are not run again; the sessions are deterministic, so a
+  resumed part computes what an uninterrupted one would). A failure is
+  recorded with its error as the part's result and the next part runs;
+  (A) a failed identity check makes every later part refuse; (B) a failed
+  or unusable MS5 calibration (ends without every planned calibration, or
+  a T not finite) records the parts that need it (`runs-ms5-*`, `primary`,
+  `secondary`) as stopped, and the third outcome of F.7 and the MS5 half
+  of F.9 (ii) as stopped inside their parts. Part 1's eight files are
+  checked against their registered SHA-256 before every part (a part
+  refuses to start otherwise) and recorded before and after (criterion
+  2). The manifest, `manifest.yaml`, records the registration's digest and
+  part 1's, and per part its status, reason or error, seconds, code
+  identity, commit, platform, seeds, files, and part 1's digests; per file
+  its SHA-256, size, and part. The platform record is the form of part
+  1's platform analysis (its env.py: Python, machine, processor, NumPy and
+  SciPy with their build configuration, threads, thread pools, processor
+  features); the files carry a summary of it. A runner job calls
+  `followup environment --out DIR --runner RUNNER --attempt N` or
+  `followup divergence --archive DIR --readings x86 --out DIR --runner
+  linux-x86-64 --attempt N`: it writes only to that empty directory,
+  records its platform and its group, and records nothing in the manifest.
+  The runner workflow and the analysis branch are step 5b's (the
+  supervisor's).
+- **Interpretations for the review** (where the registration's words leave
+  a detail open; none changes a rule or a threshold):
+  1. 9a: every session of the follow-up evaluates the withheld settings
+     by the addendum to registration 8.2, the identity check's included
+     (its compared fields do not read the withheld evaluation). In F.9
+     (ii) the CI subset runs as registration 14 defines it, under part
+     1's withheld route; the sessions of the F4-truth runs and C7a on
+     seeds 1 to 40 under 9a.
+  2. F.9 (i): C5 has no terminal outcome; its coverage per trial is
+     compared and reported in `identity.json`, deciding nothing.
+  3. F.9 (ii), the class of a first divergence, in the way of the
+     archive's compare_diag.py (walking the fits in time): "adaptive
+     choice", "start choice" (its "start-grid point"; under MS5 the
+     winning start's grid index), "refinement" (chi^2 or a fitted
+     coordinate more than 1e-6 relative apart, the script's gap),
+     "threshold" (its "decision rule at equal fits"), and, reported when
+     they occur, "structure", "withheld evaluation", "none found". The
+     calibration subset counts as equal by the CI test's own tolerance
+     (relative 1e-7, absolute 1e-6). A runner's group: Linux arm64; Linux
+     x86-64 on an AMD EPYC 7763; Linux x86-64 with AVX512F on another
+     processor; per group the first job that reached it within six
+     attempts of its runner (see 8).
+  4. F.9 (iii): the setting the look would choose is S3's (the
+     maximising design's setting, or S1's next unmeasured setting where
+     the rule says so); "reproduced" compares it with the archived k-th
+     setting by the settings' keys. The part on the recording platform is
+     recorded "failed" when the script lists another number than the 38.
+  5. F.10 (B) names "the secondary (8)" as a whole: it is stopped
+     entirely, its SS half included.
+  6. (Review 01, M1.) F.6's X_s and Y_s count exactly the 21 F4-truth
+     runs on every seed of the label: a label of the primary, and a
+     method and seed set of the secondary (every control, U1, every
+     comparison run on every seed, and the hypothesis), is computed only
+     when the runs part it reads is recorded as completed and its files
+     are complete; otherwise it is recorded as not computed, with the
+     reasons, and the part as failed (a registered quantity not computed,
+     F.12). The same holds for `environments` and `divergences`, which
+     read the recording platform's parts.
+  7. (Review 01, M2.) F.10's per-file record: every results file holds
+     the registration's digest, the code identity, the digests of the
+     calibrations the part computes with (`calibration_digests`, keyed by
+     file: part 1's `calibration.json` always, MS5's when the part uses it
+     and it is usable; empty for MS5's calibration file itself, whose
+     digest the manifest records), the platform, and the seeds (the
+     configuration). A `.jsonl.gz` file holds this record in its first
+     line, `{"header": ...}`; `platform.json` under `header`. The manifest
+     records the calibrations' digests per part.
+  8. (Review 01, MIN1.) F.9 (ii)'s attempts: a job cannot choose between
+     the two x86-64 groups, so the attempts are counted per runner (x86-64
+     or arm64), not per landed group. A runner job names its runner and
+     its attempt, 1 to 6 (`--runner`, `--attempt`, recorded in its files);
+     a job's attempt is the larger of its number and its place among its
+     runner's jobs, so a missing or repeated number hides no attempt. A
+     group is reached by the first job of its runner that lands in it
+     within six attempts; a later job, or one without a runner and
+     attempt, is rejected and listed. F.9 (iii) takes its x86-64 AVX-512
+     job by the same rule.
+- **Tests** (`tests/unit/test_discovery_lab_followup_runs.py`, 20): the
+  method refusals in both routes and both directions, with the exempt
+  `bands` and `fixed_couplings`; the SS and MS5 per-fit records; the order,
+  the no-repeat and no-overwrite rules, a recorded failure, F.10 (A) and
+  (B), a changed file of part 1 or of the registration, the registered
+  directory refused to a test configuration, the runner directory, the
+  command line without a seed option; the runner groups, the archive's
+  list, the classes of a first divergence; and every part on one small
+  case (C2a and comparison (a), seed 1 and 41, the MS5 calibration and the
+  calibration subset stood in for by part 1's values, a stand-in archive
+  with one C7a session).
+- **Timing** (an estimate from the tests' small cases only, not a
+  measurement of the registered computation): one C7a session under SS
+  takes about 2 s on the recording platform, one C2a session 0.05 s; the
+  whole small case of every part takes about 12 s.
+- **Open for step 5b (the owner):** ADR 022 decision 8 as amended on
+  2026-11-30 and the committed-artifact check
+  (`tests/support/lesson_checks.py`, `_registered_results`) admit committed
+  results only directly in `products/<product>/results/registered/`, at
+  most 2 MiB per file and 8 MiB in all (part 1 holds 1.3 MB), and the
+  repository's .gitignore ignores the rest of `results/`. The follow-up's
+  files under `results/followup-647/` would be reported, and their size
+  exceeds those limits (an estimate: the per-fit records of F.7 alone are
+  some 28,000 rows per seed set, several MB compressed). Committing them
+  needs the owner's decision: an amendment of ADR 022 decision 8 and of the
+  check for a second registered location and its budget, or another
+  place for the bulky per-fit records (an archive with a DOI, as for the
+  platform analysis). The orchestration takes the directory as
+  `--results` and changes nothing of this.
+

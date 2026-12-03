@@ -20,13 +20,13 @@ import json
 import math
 import statistics
 import time
-from collections.abc import Sequence
+from collections.abc import Callable, Sequence
 from pathlib import Path
 from typing import Any
 
 from pbc.products.discovery_lab import rule
 from pbc.products.discovery_lab.calibrate import thresholds
-from pbc.products.discovery_lab.controls import _plain, d_truth
+from pbc.products.discovery_lab.controls import _plain, d_truth, refuse_another_method
 from pbc.products.discovery_lab.registration import (
     BISECTION_RANGE,
     BISECTION_TOLERANCE,
@@ -251,17 +251,27 @@ def run(
     log=print,
     method: str = SS,
     fixed_couplings: dict[str, Any] | None = None,
+    evaluability: bool = False,
+    on_session: Callable[[Run, str, SessionResult], None] | None = None,
+    header: dict[str, Any] | None = None,
+    keys: Sequence[str] | None = None,
 ) -> dict[str, Any]:
     """The bisection, then every scenario under every strategy, writing
     ``path`` after each; an entry already there is not run again.
-    ``method`` fits the sessions (SS by default). ``fixed_couplings``, a
-    comparison file's ``couplings``, are used instead of the bisection,
-    which is then computed under ``calibration`` and reported as
-    ``own_couplings`` only (the follow-up's F.5, the owner's choice 8a)."""
+    ``method`` fits the sessions (SS by default) and must be
+    ``calibration``'s. ``fixed_couplings``, a comparison file's
+    ``couplings``, are used instead of the bisection, which is then
+    computed under ``calibration`` and reported as ``own_couplings`` only
+    (the follow-up's F.5, the owner's choice 8a). ``evaluability``,
+    ``on_session``, and ``header`` as in ``controls.run``; ``keys`` limits
+    the scenarios (the follow-up's tests). The defaults are part 1's."""
+    refuse_another_method(calibration, method)
     data = json.loads(path.read_text()) if path.is_file() else {"entries": []}
     data |= {"registration": DIGEST, "calibration": calibration_digest}
     if method != SS or fixed_couplings is not None:
         data |= {"followup": FOLLOWUP_647_DIGEST, "method": method}
+    if header is not None:
+        data |= header
     if fixed_couplings is not None and "couplings" not in data:
         data["couplings"] = dict(fixed_couplings)
         own = couplings(calibration)
@@ -275,22 +285,27 @@ def run(
     ks = {float(m): v["k"] for m, v in data["couplings"].items()}
     done = {(e["key"], e["strategy"]) for e in data["entries"]}
     for r in comparison_runs(ks):
+        if keys is not None and r.key not in keys:
+            continue
         th = thresholds(r.scenario, calibration)
         for strategy in STRATEGIES:
             if (r.key, strategy) in done:
                 continue
             started = time.perf_counter()
-            results = [
-                run_session(
+            results = []
+            for s in r.seeds if seeds is None else seeds:
+                result = run_session(
                     r.scenario,
                     Private(r.truth, s),
                     strategy,
                     th,
                     calibration_digest,
                     method=method,
+                    evaluability=evaluability,
                 )
-                for s in (r.seeds if seeds is None else seeds)
-            ]
+                if on_session is not None:
+                    on_session(r, strategy, result)
+                results.append(result)
             entry = {
                 "key": r.key,
                 "strategy": strategy,

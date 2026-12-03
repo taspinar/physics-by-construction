@@ -24,7 +24,7 @@ from typing import Any
 import numpy as np
 
 from pbc.products.discovery_lab import rule
-from pbc.products.discovery_lab.calibrate import thresholds
+from pbc.products.discovery_lab.calibrate import method_of, thresholds
 from pbc.products.discovery_lab.family import identifiable_of_truth, member
 from pbc.products.discovery_lab.registration import (
     C3_POWER,
@@ -254,7 +254,12 @@ def all_runs() -> tuple[Run, ...]:
 
 
 def session_of(
-    run: Run, seed: int, th: rule.Thresholds, calibration: str, method: str = SS
+    run: Run,
+    seed: int,
+    th: rule.Thresholds,
+    calibration: str,
+    method: str = SS,
+    evaluability: bool = False,
 ) -> SessionResult:
     stop = run.key != "C5"
     strategy = "S1" if run.key == "C5" else "S3"
@@ -266,7 +271,20 @@ def session_of(
         calibration,
         stop=stop,
         method=method,
+        evaluability=evaluability,
     )
+
+
+def refuse_another_method(calibration: dict[str, Any], method: str) -> None:
+    """The follow-up's F.3: sessions under a method use that method's
+    calibration. A calibration file of another method is refused (the
+    review of step 4, MIN1); ``bands`` and ``fixed_couplings`` are exempt,
+    since they take part 1's data on purpose (F.5, O-11 and O-8)."""
+    if method_of(calibration) != method:
+        raise ValueError(
+            f"a calibration by {method_of(calibration)} cannot set the thresholds"
+            f" of sessions under {method}"
+        )
 
 
 def run(
@@ -278,11 +296,20 @@ def run(
     log=print,
     method: str = SS,
     bands: dict[str, Any] | None = None,
+    evaluability: bool = False,
+    on_session: Callable[[Run, str, SessionResult], None] | None = None,
+    header: dict[str, Any] | None = None,
 ) -> dict[str, Any]:
     """Run U1 and every control over their seeds, writing ``path`` after
     each; an entry already in the file is not run again. ``method`` fits
-    the sessions (SS by default); ``bands``, a calibration file's data,
-    sets C3's bands (the follow-up's F.5) instead of ``calibration``."""
+    the sessions (SS by default) and must be ``calibration``'s; ``bands``,
+    a calibration file's data, sets C3's bands (the follow-up's F.5)
+    instead of ``calibration``. ``evaluability`` evaluates the withheld
+    settings by the addendum to registration 8.2 (the follow-up's choice
+    9a); ``on_session`` receives every session as it ends (the follow-up's
+    per-fit records); ``header`` is written into the file (the follow-up's
+    record of code, platform, and seeds). The defaults are part 1's."""
+    refuse_another_method(calibration, method)
     data = json.loads(path.read_text()) if path.is_file() else {"entries": []}
     data |= {
         "registration": DIGEST,
@@ -291,6 +318,8 @@ def run(
     }
     if method != SS or bands is not None:
         data |= {"followup": FOLLOWUP_647_DIGEST, "method": method}
+    if header is not None:
+        data |= header
     done = {e["key"] for e in data["entries"]}
     for r in all_runs():
         if r.key in done or (keys is not None and r.key not in keys):
@@ -299,7 +328,12 @@ def run(
         band_th = None if bands is None else thresholds(r.scenario, bands)
         chosen = list(r.seeds if seeds is None else seeds(r))
         started = time.perf_counter()
-        results = [session_of(r, s, th, calibration_digest, method) for s in chosen]
+        results = []
+        for s in chosen:
+            result = session_of(r, s, th, calibration_digest, method, evaluability)
+            if on_session is not None:
+                on_session(r, r.strategy, result)
+            results.append(result)
         entry = evaluate_control(r, results, th, band_th)
         entry["seconds"] = round(time.perf_counter() - started, 1)
         data["entries"].append(entry)

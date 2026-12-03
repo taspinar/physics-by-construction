@@ -246,6 +246,15 @@ def fit(
     return _refine(member, readings, problem.residual, best, strict)
 
 
+def start_index(
+    member: Member, readings: Sequence[Reading], nodes: Sequence[str], port: str
+) -> int:
+    """The grid index of SS's start (the best point of the start grid, the
+    first on a tie), as ``fit`` chooses it; a record only (the follow-up's
+    per-fit records), the fit is not repeated."""
+    return _best_start(_problem(member, readings, nodes, port).rows)
+
+
 @dataclass(frozen=True)
 class MultiStart:
     """MS5's fit with every refinement it chose among (F.1): ``starts``
