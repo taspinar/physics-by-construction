@@ -1324,6 +1324,235 @@ def test_registered_results_above_the_storage_limits_are_reported(
     ] == [("registered-result", "products")]
 
 
+# --- The results of a registered follow-up (ADR 022 decision 8, 2026-12-03) ---
+
+_FOLLOWUP = "products/discovery-lab/results/followup-647"
+_ARCHIVED = {
+    "sha256": "1" * 64,
+    "bytes": 5_000_000,
+    "archived": "https://doi.org/10.5281/zenodo.1",
+}
+
+
+def followup_manifest(named: dict[str, str], /, **fields: Any) -> str:
+    """A follow-up's manifest as its orchestration writes it (Issue #647):
+    the code identity per part, not at the top; ``fields`` replace its
+    fields, None removes one."""
+    data = {
+        "registration": "2" * 64,
+        "registration_file": ".agents/plans/647-registration.md",
+        "part1_registration": "0" * 64,
+        "provenance": "computed one part at a time in the registered order",
+        "parts": [{"part": "calibration", "code": {"commit": "b" * 40}}],
+        "files": {
+            name: {"sha256": sha, "part": "calibration"} for name, sha in named.items()
+        },
+        **fields,
+    }
+    return yaml.safe_dump({k: v for k, v in data.items() if v is not None})
+
+
+def followup(content: str = _RESULT, **overrides: Any) -> dict[str, str]:
+    """A follow-up's results: one file and its manifest."""
+    return {
+        f"{_FOLLOWUP}/calibration-ms5.json": content,
+        f"{_FOLLOWUP}/manifest.yaml": followup_manifest(
+            {"calibration-ms5.json": _sha(content)}, **overrides
+        ),
+    }
+
+
+def test_a_followup_location_beside_the_registered_results_is_accepted(
+    make_repository: Repository,
+):
+    files = {**registered(), **followup()}
+    data = yaml.safe_load(files[f"{_FOLLOWUP}/manifest.yaml"])
+    data["files"]["fits-ms5-exploratory.jsonl.gz"] = _ARCHIVED
+    files[f"{_FOLLOWUP}/manifest.yaml"] = yaml.safe_dump(data)
+    repository = make_repository(files=files)
+    git(repository, "add", "--all")
+    git(repository, "commit", "--quiet", "--message", "Follow-up results")
+
+    assert lesson_checks.check_committed_files(repository) == []
+
+
+def test_the_gitignore_admits_only_a_followup_location_and_not_its_subdirectories(
+    make_repository: Repository,
+):
+    gitignore = (Path(__file__).parents[2] / ".gitignore").read_text()
+    repository = make_repository(
+        files={
+            ".gitignore": gitignore,
+            **followup(),
+            f"{_FOLLOWUP}/.work/calibration/partial.json": _RESULT,
+            "products/discovery-lab/results/followup-x/a.json": _RESULT,
+            "products/discovery-lab/results/run-1/a.json": _RESULT,
+        }
+    )
+
+    assert {p.as_posix() for p in lesson_checks.committed_files(repository)} >= {
+        f"{_FOLLOWUP}/calibration-ms5.json",
+        f"{_FOLLOWUP}/manifest.yaml",
+    }
+    assert not {
+        p.as_posix()
+        for p in lesson_checks.committed_files(repository)
+        if "/.work/" in p.as_posix()
+        or "followup-x" in p.as_posix()
+        or "run-1" in p.as_posix()
+    }
+
+
+def test_a_followup_file_its_manifest_does_not_name_is_reported(
+    make_repository: Repository,
+):
+    path = f"{_FOLLOWUP}/primary.json"
+    repository = make_repository(files={**followup(), path: _RESULT})
+
+    violations = lesson_checks.check_committed_files(repository)
+
+    assert [(v.rule, v.page) for v in violations] == [("registered-result", path)]
+
+
+def test_an_archived_followup_file_that_is_committed_is_reported(
+    make_repository: Repository,
+):
+    files = followup()
+    data = yaml.safe_load(files[f"{_FOLLOWUP}/manifest.yaml"])
+    data["files"]["fits.jsonl.gz"] = _ARCHIVED
+    files[f"{_FOLLOWUP}/manifest.yaml"] = yaml.safe_dump(data)
+    path = f"{_FOLLOWUP}/fits.jsonl.gz"
+    repository = make_repository(files={**files, path: _RESULT})
+
+    violations = lesson_checks.check_committed_files(repository)
+
+    assert [(v.rule, v.page) for v in violations] == [("registered-result", path)]
+    assert "archived" in violations[0].detail
+
+
+@pytest.mark.parametrize(
+    "overrides",
+    [
+        {"registration": None},
+        {"provenance": None},
+        {"parts": None},
+        {"parts": [{"part": "calibration"}]},
+        {"files": {"calibration-ms5.json": {"bytes": 10}}},
+    ],
+)
+def test_an_incomplete_followup_manifest_admits_nothing(
+    make_repository: Repository, overrides: dict[str, Any]
+):
+    repository = make_repository(files=followup(**overrides))
+
+    violations = lesson_checks.check_committed_files(repository)
+
+    assert {(v.rule, v.page) for v in violations} == {
+        ("registered-result", f"{_FOLLOWUP}/manifest.yaml")
+    }
+
+
+@pytest.mark.parametrize(
+    "entry",
+    [
+        {"sha256": "1" * 64, "bytes": 10, "archived": "zenodo record 1"},
+        {"sha256": "1" * 64, "archived": "https://doi.org/10.5281/zenodo.1"},
+    ],
+)
+def test_an_archived_entry_needs_a_doi_and_a_size(
+    make_repository: Repository, entry: dict[str, Any]
+):
+    files = followup()
+    data = yaml.safe_load(files[f"{_FOLLOWUP}/manifest.yaml"])
+    data["files"]["fits.jsonl.gz"] = entry
+    files[f"{_FOLLOWUP}/manifest.yaml"] = yaml.safe_dump(data)
+    repository = make_repository(files=files)
+
+    violations = lesson_checks.check_committed_files(repository)
+
+    assert [(v.rule, v.page) for v in violations] == [
+        ("registered-result", f"{_FOLLOWUP}/manifest.yaml")
+    ]
+
+
+def test_the_registered_location_names_no_archive(make_repository: Repository):
+    files = registered()
+    data = yaml.safe_load(files[f"{_REGISTERED}/manifest.yaml"])
+    data["files"]["fits.jsonl.gz"] = _ARCHIVED
+    files[f"{_REGISTERED}/manifest.yaml"] = yaml.safe_dump(data)
+    repository = make_repository(files=files)
+
+    violations = lesson_checks.check_committed_files(repository)
+
+    assert [(v.rule, v.page) for v in violations] == [
+        ("registered-result", f"{_REGISTERED}/manifest.yaml")
+    ]
+
+
+def test_a_followup_file_above_the_file_limit_is_reported(
+    make_repository: Repository, monkeypatch: pytest.MonkeyPatch
+):
+    monkeypatch.setattr(lesson_checks, "REGISTERED_FILE_LIMIT", len(_RESULT))
+    repository = make_repository(files={**registered(), **followup(_RESULT * 2)})
+
+    violations = lesson_checks.check_committed_files(repository)
+
+    assert [(v.rule, v.page) for v in violations] == [
+        ("registered-result", f"{_FOLLOWUP}/calibration-ms5.json")
+    ]
+
+
+@pytest.mark.parametrize(
+    ("product", "content", "reported"),
+    [
+        # Each location alone is within the limit; together they are above it.
+        ("discovery-lab", _RESULT, []),
+        ("discovery-lab", _RESULT * 2, [("registered-result", "products")]),
+        # The total is summed over every product, not counted per product.
+        ("other-lab", _RESULT, []),
+        ("other-lab", _RESULT * 2, [("registered-result", "products")]),
+    ],
+)
+def test_the_total_limit_is_shared_by_every_product_and_location(
+    make_repository: Repository,
+    monkeypatch: pytest.MonkeyPatch,
+    product: str,
+    content: str,
+    reported: list[tuple[str, str]],
+):
+    monkeypatch.setattr(lesson_checks, "REGISTERED_TOTAL_LIMIT", len(_RESULT) * 2)
+    files = {
+        path.replace("discovery-lab", product): text
+        for path, text in followup(content).items()
+    }
+    repository = make_repository(files={**registered(), **files})
+
+    violations = lesson_checks.check_committed_files(repository)
+
+    assert [(v.rule, v.page) for v in violations] == reported
+
+
+@pytest.mark.parametrize(
+    "path",
+    [
+        f"{_FOLLOWUP}/.work/calibration/partial.json",
+        f"{_FOLLOWUP}/old/calibration-ms5.json",
+        "products/discovery-lab/results/followup-x/calibration-ms5.json",
+        "products/discovery-lab/results/followup-0647/calibration-ms5.json",
+        "products/discovery-lab/results/followup/calibration-ms5.json",
+        "products/discovery-lab/results/follow-up-647/calibration-ms5.json",
+    ],
+)
+def test_a_nested_or_otherwise_named_followup_directory_is_reported(
+    make_repository: Repository, path: str
+):
+    repository = make_repository(files={**followup(), path: _RESULT})
+
+    violations = lesson_checks.check_committed_files(repository)
+
+    assert [(v.rule, v.page) for v in violations] == [("registered-result", path)]
+
+
 # --- Interface artwork under site/assets (ADR 018 decision 2) -----------------
 
 _MARK = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 8 8"/>\n'

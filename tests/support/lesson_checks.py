@@ -1146,17 +1146,25 @@ _SOURCE_TREES = (SITE, "src", PRODUCTS)
 PRODUCT_FIXTURES = "fixtures"
 _PRODUCT_TRACE = re.compile(r"[a-z0-9]+(?:-[a-z0-9]+)*\.json")
 # The registered results of a product's scientific experiments (ADR 022
-# decision 8 and ADR 002 condition 2 as amended on 2026-11-30, Issue #642;
-# I6): products/<product>/results/registered/, each file named with its
-# SHA-256 in the manifest there, under a storage limit. Every other file
-# under a product's results/ is the reader's output and never committed.
+# decision 8 and ADR 002 condition 2 as amended on 2026-11-30, Issue #642,
+# and on 2026-12-03, Issue #662; I6): products/<product>/results/registered/
+# and, for a registered follow-up, products/<product>/results/followup-<issue>/,
+# each file directly beside the manifest there and named in it with its
+# SHA-256, under one storage limit summed over every product and location.
+# Every other file under a product's results/ is the reader's output and
+# never committed.
 PRODUCT_RESULTS = "results"
 REGISTERED_RESULTS = "registered"
+FOLLOWUP_RESULTS = re.compile(r"followup-[1-9][0-9]*")
 RESULTS_MANIFEST = "manifest.yaml"
 REGISTERED_FILE_LIMIT = 2 * 1024 * 1024
 REGISTERED_TOTAL_LIMIT = 8 * 1024 * 1024
 _MANIFEST_FIELDS = ("registration", "code", "provenance", "files")
+# A follow-up's manifest records the code identity per part, as the
+# follow-up's orchestration writes it (Issue #647, followup_runs.py).
+_FOLLOWUP_MANIFEST_FIELDS = ("registration", "provenance", "files", "parts")
 _SHA256 = re.compile(r"[0-9a-f]{64}")
+_DOI = re.compile(r"https://doi\.org/10\.[0-9]{4,9}/\S+")
 # The interface artwork of the site and its provenance register.
 ASSETS = f"{SITE}/assets"
 ASSET_REGISTER = f"{ASSETS}/provenance.yaml"
@@ -1206,24 +1214,40 @@ def _in_product_results(path: Path) -> bool:
     return len(parts) > 3 and parts[0] == PRODUCTS and parts[2] == PRODUCT_RESULTS
 
 
+def _results_location(path: Path) -> bool:
+    """Whether ``path`` lies directly in an admitted results location of a
+    product: ``results/registered/`` or ``results/followup-<issue>/``."""
+    parts = path.parts
+    return len(parts) == 5 and (
+        parts[3] == REGISTERED_RESULTS
+        or FOLLOWUP_RESULTS.fullmatch(parts[3]) is not None
+    )
+
+
 def _registered_results(repository: Path, files: list[Path]) -> list[Violation]:
     """What the committed-artifact check reports under the products'
     ``results/``.
 
-    Admitted are the manifest ``results/registered/manifest.yaml`` of a
-    product, with its registration digest, code identity, provenance, and
-    files, and each file directly beside it that the manifest names with
-    the file's SHA-256, at most 2 MiB each and 8 MiB in all. Anything else
-    under a product's ``results/`` is reported: an unnamed or changed file,
-    a named file that is missing, an incomplete manifest, a file above a
-    limit, and every file outside ``results/registered/`` (the reader's).
+    Admitted are, per product, the manifest ``results/registered/manifest.yaml``
+    with its registration digest, code identity, provenance, and files, and
+    the manifest ``results/followup-<issue>/manifest.yaml`` of a registered
+    follow-up with its registration digest, provenance, files, and parts,
+    each part with its code identity; and each file directly beside a
+    manifest that the manifest names with the file's SHA-256, at most 2 MiB
+    each and 8 MiB in all, summed over every product and every location. A
+    follow-up's manifest may also name a file archived elsewhere (its
+    ``archived`` DOI, SHA-256, and size), which is not committed. Anything
+    else under a product's ``results/`` is reported: an unnamed or changed
+    file, a named file that is missing, an archived file that is committed,
+    an incomplete manifest, a file above a limit, and every file outside
+    the admitted locations (the reader's).
     """
     violations: list[Violation] = []
     by_location: dict[Path, list[Path]] = {}
     for path in files:
         if not _in_product_results(path):
             continue
-        if len(path.parts) == 5 and path.parts[3] == REGISTERED_RESULTS:
+        if _results_location(path):
             by_location.setdefault(path.parent, []).append(path)
         else:
             violations.append(
@@ -1232,14 +1256,16 @@ def _registered_results(repository: Path, files: list[Path]) -> list[Violation]:
                     path.as_posix(),
                     f"{PRODUCTS}/<product>/{PRODUCT_RESULTS}/ is the reader's"
                     " output and never committed; only the registered results"
-                    f" in {PRODUCT_RESULTS}/{REGISTERED_RESULTS}/, named in"
-                    f" its {RESULTS_MANIFEST}, are",
+                    f" in {PRODUCT_RESULTS}/{REGISTERED_RESULTS}/ and in"
+                    f" {PRODUCT_RESULTS}/followup-<issue>/, named in the"
+                    f" {RESULTS_MANIFEST} there, are",
                 )
             )
     total = 0
     for location, paths in sorted(by_location.items()):
         manifest = location / RESULTS_MANIFEST
-        problems, named = _manifest_problems(repository, manifest)
+        followup = location.name != REGISTERED_RESULTS
+        problems, named, archived = _manifest_problems(repository, manifest, followup)
         violations += [
             Violation("registered-result", manifest.as_posix(), p) for p in problems
         ]
@@ -1258,7 +1284,12 @@ def _registered_results(repository: Path, files: list[Path]) -> list[Violation]:
                 continue
             content = (repository / path).read_bytes()
             total += len(content)
-            if path.name not in named:
+            if path.name in archived:
+                problem = (
+                    f"{manifest.as_posix()} records it as archived; an archived"
+                    " file is not committed"
+                )
+            elif path.name not in named:
                 problem = f"not named in {manifest.as_posix()}"
             elif hashlib.sha256(content).hexdigest() != named[path.name]:
                 problem = "its SHA-256 differs from the one its manifest records"
@@ -1283,38 +1314,60 @@ def _registered_results(repository: Path, files: list[Path]) -> list[Violation]:
 
 
 def _manifest_problems(
-    repository: Path, manifest: Path
-) -> tuple[list[str], dict[str, str]]:
-    """What is wrong with a registered-results manifest, and the SHA-256 of
-    each file it names."""
+    repository: Path, manifest: Path, followup: bool = False
+) -> tuple[list[str], dict[str, str], set[str]]:
+    """What is wrong with a registered-results manifest, the SHA-256 of each
+    file it names beside it, and the names of the files a follow-up's
+    manifest records as archived."""
+    fields = _FOLLOWUP_MANIFEST_FIELDS if followup else _MANIFEST_FIELDS
     if not (repository / manifest).is_file():
-        return [
-            "missing: the registered results need a manifest with the"
-            " registration digest, the code identity, the provenance, and the"
-            " SHA-256 of every file"
-        ], {}
+        return (
+            [
+                "missing: the registered results need a manifest with the"
+                f" {', '.join(fields)} it records"
+            ],
+            {},
+            set(),
+        )
     try:
         data = yaml.safe_load((repository / manifest).read_text(encoding="utf-8"))
     except yaml.YAMLError as error:
-        return [f"not valid YAML: {error}"], {}
+        return [f"not valid YAML: {error}"], {}, set()
     if not isinstance(data, dict):
-        return ["not a mapping"], {}
-    problems = [f"no {field}" for field in _MANIFEST_FIELDS if not data.get(field)]
+        return ["not a mapping"], {}, set()
+    problems = [f"no {field}" for field in fields if not data.get(field)]
     if data.get("registration") and not _SHA256.fullmatch(str(data["registration"])):
         problems.append("the registration digest is not a SHA-256")
+    if followup and data.get("parts"):
+        parts = data["parts"]
+        if not isinstance(parts, list) or not all(
+            isinstance(part, dict) and part.get("code") for part in parts
+        ):
+            problems.append("a part records no code identity")
     named: dict[str, str] = {}
+    archived: set[str] = set()
     files = data.get("files") or {}
     if not isinstance(files, dict):
-        return [*problems, "files is not a mapping of file names"], {}
+        return [*problems, "files is not a mapping of file names"], {}, set()
     for name, entry in files.items():
         sha = entry.get("sha256") if isinstance(entry, dict) else None
         if not isinstance(sha, str) or not _SHA256.fullmatch(sha):
             problems.append(f"{name} has no SHA-256")
         elif "/" in str(name) or name == RESULTS_MANIFEST:
             problems.append(f"{name} is not a file beside the manifest")
+        elif isinstance(entry, dict) and "archived" in entry:
+            size = entry.get("bytes")
+            if not followup:
+                problems.append(f"{name}: only a follow-up's manifest names archives")
+            elif not _DOI.fullmatch(str(entry["archived"])):
+                problems.append(f"{name}: archived is not a DOI (https://doi.org/...)")
+            elif not isinstance(size, int) or isinstance(size, bool) or size <= 0:
+                problems.append(f"{name}: an archived file needs its size in bytes")
+            else:
+                archived.add(str(name))
         else:
             named[str(name)] = sha
-    return problems, named
+    return problems, named, archived
 
 
 def committed_files(repository: Path) -> list[Path]:
@@ -1356,12 +1409,15 @@ def check_committed_files(repository: Path) -> list[Violation]:
     the directory holds nothing else, and a trace anywhere else under
     ``products/`` is reported like any other stored output.
 
-    And one location of committed results (ADR 022 decision 8 as amended
-    on 2026-11-30, Issue #642): ``products/<product>/results/registered/``,
-    the results of a scientific experiment registered beforehand, each file
-    named with its SHA-256 in the manifest beside it, within the storage
-    limits (``_registered_results``); the rest of a product's ``results/``
-    is the reader's and reported.
+    And the locations of committed results (ADR 022 decision 8 as amended
+    on 2026-11-30, Issue #642, and on 2026-12-03, Issue #662):
+    ``products/<product>/results/registered/``, the results of a scientific
+    experiment registered beforehand, and
+    ``products/<product>/results/followup-<issue>/``, those of a registered
+    follow-up, each file named with its SHA-256 in the manifest beside it,
+    within the storage limits summed over every product and location
+    (``_registered_results``);
+    the rest of a product's ``results/`` is the reader's and reported.
     """
     files = committed_files(repository)
     violations = _registered_results(repository, files)
