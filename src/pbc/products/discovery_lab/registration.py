@@ -57,6 +57,36 @@ REFERENCE_STEP = 1e-5  # R5: Richardson central difference, relative step
 CHECK_STEP = 1e-6  # C6: central difference, relative step
 REFINEMENT_BOUND = 1e-6  # check (iv): |delta d^2| <= 1e-6 max(|d^2|, d_w)
 
+# The registration of the follow-up of Issue #647 (multi-start least squares
+# against the registered fit; post hoc, written after the results of part 1
+# were seen): its own text, a byte copy in products/discovery-lab/ of the
+# text between the markers of .agents/plans/647-multi-start.md, frozen on
+# ``main`` with its own digest. It changes no rule, threshold, scenario,
+# seed, start grid, or result of F148; the registered fit (SS) stays the
+# default and MS5 is a named variant (``identify.fit``).
+FOLLOWUP_647_DIGEST = "e80b1e2f930ff43f06e1ba24608a32030b6db66f3cac80a2999171639d1c50fd"
+FOLLOWUP_647_FILE = "products/discovery-lab/registration-647.md"
+# F.1: the two methods, and the tie rule anchored to the lowest chi^2.
+SS = "SS"  # the registered fit, the default
+MS5 = "MS5"  # the multi-start fit
+METHODS = (SS, MS5)
+MULTI_STARTS = 5
+TIE_TOLERANCE = 1e-9  # tied iff chi^2 - chi^2_min <= 1e-9 max(1, chi^2_min)
+# F.7: another point at the winner's chi^2 level, and SS missing a lower
+# minimum.
+SAME_LEVEL_DISTANCE = 1e-3  # Euclidean, in the fitted coordinates
+MISSED_MINIMUM = 1e-6  # chi^2_SS - chi^2_MS5 > 1e-6 max(1, chi^2_MS5)
+# F.4: the confirmatory seeds (the exploratory ones are F148's).
+FOLLOWUP_SEEDS = tuple(range(41, 81))
+FOLLOWUP_COVERAGE_SEEDS = tuple(range(1201, 1401))
+# F.6: the primary test and its descriptive intervals.
+FOLLOWUP_LEVEL = 0.05
+BOOTSTRAP_SEED = 647
+BOOTSTRAP_RESAMPLES = 10_000
+INTERVAL_CONFIDENCE = 0.95
+# F.9 (iii): classes (a) and (b), in the form of F.1's tie rule.
+DIVERGENCE_TOLERANCE = 1e-6  # 1e-6 max(1, D), D the smaller value
+
 # -- 1. Observables and noise ------------------------------------------------
 PERIODS = 8
 SAMPLES_PER_PERIOD = 64

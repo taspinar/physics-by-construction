@@ -32,7 +32,9 @@ from pbc.products.discovery_lab.registration import (
     BISECTION_TOLERANCE,
     COMPARISON_MULTIPLES,
     DIGEST,
+    FOLLOWUP_647_DIGEST,
     SIGN_TEST_LEVEL,
+    SS,
     STRATEGIES,
     Private,
     Run,
@@ -247,11 +249,25 @@ def run(
     calibration_digest: str,
     seeds: Sequence[int] | None = None,
     log=print,
+    method: str = SS,
+    fixed_couplings: dict[str, Any] | None = None,
 ) -> dict[str, Any]:
     """The bisection, then every scenario under every strategy, writing
-    ``path`` after each; an entry already there is not run again."""
+    ``path`` after each; an entry already there is not run again.
+    ``method`` fits the sessions (SS by default). ``fixed_couplings``, a
+    comparison file's ``couplings``, are used instead of the bisection,
+    which is then computed under ``calibration`` and reported as
+    ``own_couplings`` only (the follow-up's F.5, the owner's choice 8a)."""
     data = json.loads(path.read_text()) if path.is_file() else {"entries": []}
     data |= {"registration": DIGEST, "calibration": calibration_digest}
+    if method != SS or fixed_couplings is not None:
+        data |= {"followup": FOLLOWUP_647_DIGEST, "method": method}
+    if fixed_couplings is not None and "couplings" not in data:
+        data["couplings"] = dict(fixed_couplings)
+        own = couplings(calibration)
+        data["own_couplings"] = {str(m): v for m, v in own.items()}
+        log(f"own couplings (reported): { {m: v['k'] for m, v in own.items()} }")
+        _write(path, data)
     if "couplings" not in data:
         data["couplings"] = {str(m): v for m, v in couplings(calibration).items()}
         log(f"couplings: { {m: v['k'] for m, v in data['couplings'].items()} }")
@@ -266,7 +282,12 @@ def run(
             started = time.perf_counter()
             results = [
                 run_session(
-                    r.scenario, Private(r.truth, s), strategy, th, calibration_digest
+                    r.scenario,
+                    Private(r.truth, s),
+                    strategy,
+                    th,
+                    calibration_digest,
+                    method=method,
                 )
                 for s in (r.seeds if seeds is None else seeds)
             ]

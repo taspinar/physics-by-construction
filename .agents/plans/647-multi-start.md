@@ -48,20 +48,18 @@ a later step creates is marked *(new, step n)*.
 
 ## Status of this plan
 
-**Steps 1 and 2 (rounds 1 and 2) are done and the owner has chosen O-1
-to O-11 (2026-12-02, all eleven recommendations, with precisions). The
-two findings of review round 2 and the two suggestions of review round 3
-are repaired in the draft as the owner decided on 2026-12-03 (option A
-both times), and the registration's digest, recomputed after round 3, is
-recorded after the end marker with the earlier one. The registration is not yet frozen, and
-nothing is computed.** The freeze is the owner's merge of this pull
-request (step 3). The pull requests before the last do not name the
-Issue with a closing keyword.
+**Steps 1 to 3 are done: the registration is frozen on `main` (pull
+request 659, merge commit 4728863, 2026-12-03) with the digest
+`e80b1e2f930ff43f06e1ba24608a32030b6db66f3cac80a2999171639d1c50fd`
+(criterion 1).** Step 4, the code and the tests, is in its own pull
+request (the implementer session of 2026-12-03; see "Discoveries during
+the work", "Step 4"). Nothing registered is computed: no MS5 calibration,
+no session campaign, no results file, no run on another processor
+environment. The pull requests before the last do not name the Issue with
+a closing keyword.
 
-Next: review round 4 of the plan, limited to the changes since round 3
-(the supervisor runs it); a change to the registration's text in that
-round changes its digest, which is then recomputed and recorded again; the freeze pull request merged by the
-owner (step 3); only then the code and the computations (steps 4 and 5).
+Next: step 5, the registered computations in the order of F.10, after
+step 4 is merged.
 
 ## Checked before writing
 
@@ -1055,3 +1053,52 @@ before any computation).
   the environments can contribute to class (a).
 - The digest recomputed and recorded with the earlier one and the
   reason. Nothing computed; only this file changed.
+
+### Step 4 (2026-12-03, the code and the tests)
+
+- **The registration's copy.** products/discovery-lab/registration-647.md
+  is the byte copy of the text between the markers;
+  `registration.FOLLOWUP_647_DIGEST` and the test
+  `tests/unit/test_discovery_lab_followup.py` check it against the digest
+  and against this plan. The plan's text between the markers is
+  unchanged.
+- **The fit.** `identify.fit` keeps SS as the default (`method="SS"`); its
+  problem set-up and its one refinement are factored into `_problem` and
+  `_refine` with the same operations in the same order, and the registered
+  CI subset (`tests/unit/test_discovery_lab_results.py`, 51 tests) still
+  recomputes part 1 as before. MS5 is `identify.multi_start` (every
+  refinement kept, `refinements[0]` is SS's fit), reached by
+  `fit(method="MS5")`; `start_order` and `winner` are F.1's order of the
+  starts and its tie rule. The registered constants of the follow-up are in
+  `registration.py`.
+- **A detail found:** SS's `converged` is a NumPy bool when the optimiser
+  succeeds (`bool(success) and np.all(...)`); it is left as it is (part 1's
+  route). MS5's case of no finite refinement sets it to Python `False`;
+  the two are equal by value.
+- **The minimisation of registration 6** (`identify.minimum_misfit`) is
+  not changed (O-7, 7a). The five-start minimisation of F.9 (iii) is a
+  separate function, `identify.minimum_misfit_multi_start`; `rule.misfit`
+  and `rule.discriminability` take it through an optional `minimiser`
+  whose default is the registered one, and `rule.Decision.larger_only`
+  records the nested pair's larger member, so that F.9 (iii) can recompute
+  every design's D at the same look. A test shows a session under MS5
+  never calls the five-start minimisation.
+- **The routes.** `session.run_session`, `calibrate` (its own file, which
+  names its method and the follow-up's digest; a file of the other method
+  is refused), `controls.run` (`bands`: the calibration whose T(F4, F2)
+  sets C3's bands, 11a; the bands under the sessions' own T reported
+  beside them), and `compare.run` (`fixed_couplings`: part 1's couplings,
+  8a; the own bisection reported as `own_couplings`) take `method`. Under
+  SS every record is part 1's; under MS5 the run record's configuration
+  also holds the method and the follow-up's digest.
+- **The reports** (`followup.py`): `levels` and `minima` (F.7, 6b),
+  `primary` and `bootstrap_interval` (F.6), `s1_measurements`, `replay`,
+  `outside_per_seed`, and `distinct_sets` (F.7; 15 distinct sets among the
+  21 F4-truth runs, checked from the registered runs), and
+  `divergence_class` (F.9 iii). They decide nothing `rule` decides.
+- **Not in step 4, for step 5:** the orchestration of F.10 (a command
+  line that writes the follow-up's results files under
+  products/discovery-lab/results/followup-647/ *(new, step 5)* with their
+  manifest, the per-fit timing of F.7, and the analysis branch with the
+  runner workflow of F.9 ii and iii). It calls the code above and changes
+  no rule; it is written before the first registered computation.

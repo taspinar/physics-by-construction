@@ -28,8 +28,13 @@ from pbc.products.discovery_lab.family import Member
 from pbc.products.discovery_lab.registration import (
     AMPLITUDE_PORT,
     CHECK_STEP,
+    METHODS,
+    MS5,
+    MULTI_STARTS,
     REFERENCE_STEP,
+    SS,
     STRICT_TOLERANCE,
+    TIE_TOLERANCE,
     Setting,
 )
 
@@ -110,40 +115,90 @@ def ordered(readings: Sequence[Reading]) -> list[int]:
     )
 
 
+def _start_sums(objective_rows: np.ndarray) -> np.ndarray:
+    """The sum of squares of each start's rows, a non-finite sum as inf."""
+    total = np.sum(objective_rows**2, axis=tuple(range(1, objective_rows.ndim)))
+    return np.where(np.isfinite(total), total, np.inf)
+
+
 def _best_start(objective_rows: np.ndarray) -> int:
     """The index of the smallest finite sum of squares (first on a tie)."""
-    total = np.sum(objective_rows**2, axis=tuple(range(1, objective_rows.ndim)))
-    total = np.where(np.isfinite(total), total, np.inf)
-    return int(np.argmin(total))
+    return int(np.argmin(_start_sums(objective_rows)))
 
 
-def fit(
-    member: Member,
-    readings: Sequence[Reading],
-    nodes: Sequence[str],
-    port: str,
-    strict: bool = False,
-) -> Fit:
-    """Fit ``member`` to ``readings``; ``strict`` uses the tolerances of
-    registration 6."""
+def start_order(objective_rows: np.ndarray, count: int = MULTI_STARTS) -> list[int]:
+    """The starts of MS5 (registration of the follow-up, F.1): the indices
+    of the ``count`` grid points with the smallest finite sums of squares,
+    in ascending order of the sum, the earlier grid point on equal sums;
+    all of them when fewer are finite, and the first grid point alone (SS's
+    start) when none is. The first index is ``_best_start``'s."""
+    sums = _start_sums(objective_rows)
+    finite = np.flatnonzero(np.isfinite(sums))
+    if finite.size == 0:
+        return [0]
+    order = finite[np.argsort(sums[finite], kind="stable")]
+    return [int(i) for i in order[:count]]
+
+
+def winner(chi2s: Sequence[float]) -> tuple[int, bool]:
+    """F.1's choice among refinements given in the order of their starts:
+    the index of the fit, and whether the tie rule decided (a winner other
+    than the strictly smallest chi^2, the earlier on exact equality). A
+    refinement is tied iff chi^2 - chi^2_min <= 1e-9 max(1, chi^2_min),
+    chi^2_min the smallest finite chi^2, never chained; the earliest tied
+    refinement wins. When no chi^2 is finite, the first (0, False)."""
+    values = [float(c) for c in chi2s]
+    finite = [i for i, c in enumerate(values) if math.isfinite(c)]
+    if not finite:
+        return 0, False
+    lowest = min(values[i] for i in finite)
+    exact = next(i for i in finite if values[i] == lowest)
+    bound = TIE_TOLERANCE * max(1.0, lowest)
+    chosen = next(i for i in finite if values[i] - lowest <= bound)
+    return chosen, chosen != exact
+
+
+@dataclass(frozen=True)
+class _Problem:
+    """A member's weighted-residual problem on fixed readings."""
+
+    starts: np.ndarray
+    rows: np.ndarray  # the start grid's weighted residuals
+    residual: Callable[[np.ndarray], np.ndarray]
+
+
+def _problem(
+    member: Member, readings: Sequence[Reading], nodes: Sequence[str], port: str
+) -> _Problem:
     settings = [r.setting for r in readings]
     measured = np.array([r.values for r in readings], dtype=float)
     ses = np.array([r.ses for r in readings], dtype=float)
     starts = member.starts()
     grid = member.predict_many(starts, settings, nodes, port)
-    best = starts[_best_start(differences(grid, measured[None], port) / ses[None])]
 
     def residual(u: np.ndarray) -> np.ndarray:
         predicted = member.predict(u, settings, nodes, port)
         return (differences(predicted, measured, port) / ses).ravel()
 
+    rows = differences(grid, measured[None], port) / ses[None]
+    return _Problem(starts, rows, residual)
+
+
+def _refine(
+    member: Member,
+    readings: Sequence[Reading],
+    residual: Callable[[np.ndarray], np.ndarray],
+    start: np.ndarray,
+    strict: bool,
+) -> Fit:
+    """One refinement by ``least_squares`` from ``start`` within the box."""
     low, high = member.box
     tolerances = (
         {"ftol": STRICT_TOLERANCE, "xtol": STRICT_TOLERANCE, "gtol": STRICT_TOLERANCE}
         if strict
         else {}
     )
-    solution = least_squares(residual, best, bounds=(low, high), **tolerances)
+    solution = least_squares(residual, start, bounds=(low, high), **tolerances)
     r = solution.fun
     jac = solution.jac
     try:
@@ -168,6 +223,70 @@ def fit(
         message=str(solution.message),
         jacobian=tuple(tuple(float(v) for v in row) for row in jac),
     )
+
+
+def fit(
+    member: Member,
+    readings: Sequence[Reading],
+    nodes: Sequence[str],
+    port: str,
+    strict: bool = False,
+    method: str = SS,
+) -> Fit:
+    """Fit ``member`` to ``readings``; ``strict`` uses the tolerances of
+    registration 6. ``method`` is SS, the registered fit and the default,
+    or MS5, the multi-start fit of the follow-up's registration
+    (``multi_start``)."""
+    if method == MS5:
+        return multi_start(member, readings, nodes, port, strict).fit
+    if method != SS:
+        raise ValueError(f"unknown fitting method {method!r}; known: {METHODS}")
+    problem = _problem(member, readings, nodes, port)
+    best = problem.starts[_best_start(problem.rows)]
+    return _refine(member, readings, problem.residual, best, strict)
+
+
+@dataclass(frozen=True)
+class MultiStart:
+    """MS5's fit with every refinement it chose among (F.1): ``starts``
+    are the grid indices in the order of F.1, ``refinements`` the fit from
+    each; ``refinements[0]`` is SS's fit."""
+
+    fit: Fit
+    starts: tuple[int, ...]
+    refinements: tuple[Fit, ...]
+    winner: int  # the index of the winning refinement in ``refinements``
+    tie_decided: bool
+
+    @property
+    def ss(self) -> Fit:
+        return self.refinements[0]
+
+
+def multi_start(
+    member: Member,
+    readings: Sequence[Reading],
+    nodes: Sequence[str],
+    port: str,
+    strict: bool = False,
+    count: int = MULTI_STARTS,
+) -> MultiStart:
+    """MS5 (the follow-up's registration, F.1): the ``count`` best points of
+    the registered start grid by the sum of squares, each refined by the
+    same call as SS, and the fit by ``winner``. When no refinement has a
+    finite chi^2 the fit is the first start's refinement, with converged
+    False."""
+    problem = _problem(member, readings, nodes, port)
+    starts = start_order(problem.rows, count)
+    refinements = tuple(
+        _refine(member, readings, problem.residual, problem.starts[i], strict)
+        for i in starts
+    )
+    chosen, tie = winner([f.chi2 for f in refinements])
+    found = refinements[chosen]
+    if not any(math.isfinite(f.chi2) for f in refinements):
+        found = replace(found, converged=False)
+    return MultiStart(found, tuple(starts), refinements, chosen, tie)
 
 
 def difference_jacobian(
@@ -282,3 +401,45 @@ def minimum_misfit(
     )
     value = float(solution.fun @ solution.fun)
     return (value if math.isfinite(value) else math.inf), tuple(map(float, solution.x))
+
+
+def minimum_misfit_multi_start(
+    other: Member,
+    target: Target,
+    nodes: Sequence[str],
+    port: str,
+    grid_predictions: np.ndarray | None = None,
+    count: int = MULTI_STARTS,
+) -> tuple[float, tuple[float, ...]]:
+    """``minimum_misfit`` with F.1's rule (the follow-up's registration,
+    F.9 (iii), a diagnostic only): the ``count`` best points of ``other``'s
+    start grid, each refined by the same call, the smallest value by
+    ``winner``. The registered minimisation of registration 6 stays
+    ``minimum_misfit`` under both methods (F.1)."""
+    settings = list(target.settings)
+    weight = np.sqrt(target.counts)[:, None] / target.sigma
+    starts = other.starts()
+    if grid_predictions is None:
+        grid_predictions = other.predict_many(starts, settings, nodes, port)
+    rows = differences(grid_predictions, target.observables[None], port) * weight[None]
+
+    def residual(u: np.ndarray) -> np.ndarray:
+        predicted = other.predict(u, settings, nodes, port)
+        return (differences(predicted, target.observables, port) * weight).ravel()
+
+    low, high = other.box
+    ends = []
+    for i in start_order(rows, count):
+        solution = least_squares(
+            residual,
+            starts[i],
+            bounds=(low, high),
+            ftol=STRICT_TOLERANCE,
+            xtol=STRICT_TOLERANCE,
+            gtol=STRICT_TOLERANCE,
+        )
+        value = float(solution.fun @ solution.fun)
+        value = value if math.isfinite(value) else math.inf
+        ends.append((value, tuple(map(float, solution.x))))
+    chosen, _ = winner([v for v, _ in ends])
+    return ends[chosen]

@@ -23,6 +23,10 @@ an earlier one is not repeated and draws nothing.
 ``run`` writes ``calibration.json`` after every calibration, so an
 interrupted run resumes: the draws are replayed in order (they are cheap),
 and a calibration already in the file is not computed again.
+
+``method`` names the fit of every A and B: SS, the registered fit and the
+default, or MS5, whose own calibration (the follow-up's registration, F.3)
+is the same procedure with every fit by MS5, written to its own file.
 """
 
 import json
@@ -46,6 +50,8 @@ from pbc.products.discovery_lab.registration import (
     CALIBRATION_SEED,
     CI_CALIBRATION_DATASETS,
     DIGEST,
+    FOLLOWUP_647_DIGEST,
+    SS,
     Run,
     Scenario,
     controls,
@@ -141,26 +147,32 @@ def dataset(c: Calibration, u: np.ndarray, seed: int) -> list[Reading]:
     ]
 
 
-def delta(c: Calibration, readings: Sequence[Reading]) -> float:
+def delta(c: Calibration, readings: Sequence[Reading], method: str = SS) -> float:
     sc = c.scenario
-    fa = fit(member(c.a), readings, sc.nodes, sc.port)
-    fb = fit(member(c.b), readings, sc.nodes, sc.port)
+    fa = fit(member(c.a), readings, sc.nodes, sc.port, method=method)
+    fb = fit(member(c.b), readings, sc.nodes, sc.port, method=method)
     return fb.chi2 - fa.chi2
 
 
 def deltas(
-    c: Calibration, u: np.ndarray, j: int, count: int = CALIBRATION_DATASETS
+    c: Calibration,
+    u: np.ndarray,
+    j: int,
+    count: int = CALIBRATION_DATASETS,
+    method: str = SS,
 ) -> list[float]:
     """Delta over the first ``count`` data sets of null point j (1-based)."""
     first = CALIBRATION_NOISE_SEED + 1000 * (j - 1)
-    return [delta(c, dataset(c, u, first + d)) for d in range(count)]
+    return [delta(c, dataset(c, u, first + d), method) for d in range(count)]
 
 
-def compute(c: Calibration, points: Sequence[np.ndarray]) -> dict[str, Any]:
+def compute(
+    c: Calibration, points: Sequence[np.ndarray], method: str = SS
+) -> dict[str, Any]:
     started = time.perf_counter()
     quantiles, kept = [], []
     for j, u in enumerate(points, start=1):
-        values = deltas(c, u, j)
+        values = deltas(c, u, j, method=method)
         quantiles.append(float(np.quantile(values, CALIBRATION_QUANTILE)))
         if j == 1:
             kept = [round(v, 9) for v in values[:KEPT_DELTAS]]
@@ -188,9 +200,21 @@ def compute(c: Calibration, points: Sequence[np.ndarray]) -> dict[str, Any]:
     }
 
 
-def load(path: Path) -> dict[str, Any]:
+def load(path: Path, method: str = SS) -> dict[str, Any]:
     if path.is_file():
-        return json.loads(path.read_text(encoding="utf-8"))
+        data = json.loads(path.read_text(encoding="utf-8"))
+        if data.get("method", SS) != method:
+            raise ValueError(
+                f"{path} is a calibration by {data.get('method', SS)}, not {method}"
+            )
+        return data
+    if method != SS:
+        return {
+            "registration": DIGEST,
+            "followup": FOLLOWUP_647_DIGEST,
+            "method": method,
+            "calibrations": [],
+        }
     return {"registration": DIGEST, "calibrations": []}
 
 
@@ -199,14 +223,17 @@ def write(path: Path, data: dict[str, Any]) -> None:
     path.write_text(json.dumps(data, indent=1) + "\n", encoding="utf-8")
 
 
-def run(path: Path, runs: Sequence[Run] | None = None, log=print) -> dict[str, Any]:
+def run(
+    path: Path, runs: Sequence[Run] | None = None, log=print, method: str = SS
+) -> dict[str, Any]:
     """Compute every calibration of ``runs`` (the part-1 runs by default)
-    not yet in ``path``, in the registered order, writing after each."""
+    not yet in ``path``, in the registered order, writing after each, every
+    fit by ``method``."""
     from pbc.products.discovery_lab.session import _code_identity
 
     calibrations = plan(part1_runs() if runs is None else runs)
     points = null_points(calibrations)
-    data = load(path)
+    data = load(path, method)
     done = {e["key"] for e in data["calibrations"]}
     data["code"] = _code_identity()
     for c, p in zip(calibrations, points, strict=True):
@@ -216,7 +243,7 @@ def run(path: Path, runs: Sequence[Run] | None = None, log=print) -> dict[str, A
             f"calibrating {c.a} against null {c.b} at the {c.scenario.port}"
             f" design of {c.run}"
         )
-        entry = compute(c, p)
+        entry = compute(c, p, method)
         data["calibrations"].append(entry)
         log(
             f"  q_j = {entry['q_j']}, T = {entry['threshold']:.4g}"
@@ -243,6 +270,11 @@ def digest(path: Path) -> str:
     return digest_bytes(path.read_bytes())
 
 
+def method_of(data: dict[str, Any]) -> str:
+    """The fitting method of a calibration file: SS unless it names MS5."""
+    return str(data.get("method", SS))
+
+
 def ci_subset(data: dict[str, Any]) -> tuple[list[float], list[float]]:
     """Registration 14: the calibration of F1 against F2 at the transfer
     design (the ordered pair with null member F1) on its first 200 data
@@ -253,5 +285,5 @@ def ci_subset(data: dict[str, Any]) -> tuple[list[float], list[float]]:
     c = Calibration(a, b, "C2a", transfer(("F1", "F2")))
     entry = next(e for e in data["calibrations"] if e["key"] == c.key)
     u = np.array(entry["null_points_fitted"][0])
-    recomputed = deltas(c, u, 1, KEPT_DELTAS)
+    recomputed = deltas(c, u, 1, KEPT_DELTAS, method_of(data))
     return recomputed, entry["deltas_null_point_1_first_200"]

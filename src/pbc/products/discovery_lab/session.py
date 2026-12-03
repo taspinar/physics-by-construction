@@ -60,7 +60,9 @@ from pbc.products.discovery_lab.registration import (
     CAPTURE_SAMPLES,
     DIGEST,
     EVALUATOR_SEED_OFFSET,
+    FOLLOWUP_647_DIGEST,
     OPENING_SETTINGS,
+    SS,
     VERSION,
     Private,
     Scenario,
@@ -186,6 +188,9 @@ class SessionResult:
     final_fits: dict[str, Fit] = field(default_factory=dict)
     captures: list[tuple[str, Setting, Any]] = field(default_factory=list)
     root: Path | None = None
+    # The fitting method (the follow-up's registration, F.1): SS, the
+    # registered fit, unless MS5 is named.
+    method: str = SS
 
     @property
     def probed_withheld(self) -> int:
@@ -219,6 +224,8 @@ class SessionResult:
         keys unchanged; under the addendum to registration 8.2 also the
         category, each setting's outcome, reason, and flags)."""
         record = self._summary()
+        if self.method != SS:
+            record["method"] = self.method
         if self.amended:
             record["withheld_category"] = self.withheld_category
             for entry, f in zip(record["frozen"], self.frozen, strict=True):
@@ -276,7 +283,17 @@ def run_record(
     seed: int,
     thresholds: rule.Thresholds,
     calibration: str,
+    method: str = SS,
 ) -> RunRecord:
+    configuration: dict[str, Any] = {
+        "registration": DIGEST,
+        "scenario": asdict(scenario),
+        "strategy": strategy,
+        "thresholds": {f"{a}|{b}": v for (a, b), v in thresholds.calibrated.items()},
+        "calibration": calibration,
+    }
+    if method != SS:  # part 1's configuration digest unchanged under SS
+        configuration |= {"method": method, "followup": FOLLOWUP_647_DIGEST}
     return RunRecord(
         task=(
             f"Say which of {', '.join(scenario.candidates)} is in the box at the"
@@ -298,17 +315,7 @@ def run_record(
         seeds=(seed, EVALUATOR_SEED_OFFSET + seed),
         budgets={"readings": scenario.budget, "looks": scenario.looks},
         code=_code_identity(),
-        configuration=digest_value(
-            {
-                "registration": DIGEST,
-                "scenario": asdict(scenario),
-                "strategy": strategy,
-                "thresholds": {
-                    f"{a}|{b}": v for (a, b), v in thresholds.calibrated.items()
-                },
-                "calibration": calibration,
-            }
-        ),
+        configuration=digest_value(configuration),
         environment=environment(),
     )
 
@@ -339,6 +346,7 @@ def run_session(
     stop: bool = True,
     on_freeze: Callable[[Ledger], None] | None = None,
     evaluability: bool = False,
+    method: str = SS,
 ) -> SessionResult:
     """One session of ``strategy`` on ``scenario`` with the private part
     ``private``. ``policy``, when given, names the settings instead of the
@@ -347,7 +355,9 @@ def run_session(
     written to ``out_dir`` (a temporary directory when None).
     ``evaluability=True`` evaluates the withheld settings by the addendum to
     registration 8.2 (part 2a on); the default is part 1's registered
-    ``rule.score``."""
+    ``rule.score``. ``method`` fits every candidate at every look by SS,
+    the registered fit and the default, or by MS5 (the follow-up's
+    registration, F.1)."""
     started = time.perf_counter()
     seed = private.seed
     bench = DevelopmentBench(instruments(scenario, private, seed), Split(scenario))
@@ -380,7 +390,7 @@ def run_session(
         ):
             continue
         fits = {
-            c: fit(member(c), readings, scenario.nodes, scenario.port)
+            c: fit(member(c), readings, scenario.nodes, scenario.port, method=method)
             for c in scenario.candidates
         }
         if not stop:
@@ -399,11 +409,15 @@ def run_session(
         if decision.outcome is not None:
             break
     if not stop:
-        return _unstopped(scenario, strategy, seed, readings, trace, fits, started)
+        unstopped = _unstopped(scenario, strategy, seed, readings, trace, fits, started)
+        unstopped.method = method
+        return unstopped
     assert decision is not None and decision.outcome is not None
     root = Path(tempfile.mkdtemp(prefix="discovery-")) if out_dir is None else out_dir
     root.mkdir(parents=True, exist_ok=True)
-    ledger = Ledger(run_record(scenario, strategy, seed, thresholds, calibration))
+    ledger = Ledger(
+        run_record(scenario, strategy, seed, thresholds, calibration, method)
+    )
     development = _write(
         root / "development.json",
         {
@@ -587,6 +601,7 @@ def run_session(
             for k, (st, cap) in enumerate(bench.captures)
         ],
         root=root,
+        method=method,
     )
 
 
