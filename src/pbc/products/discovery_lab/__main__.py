@@ -7,6 +7,8 @@
     python -m pbc.products.discovery_lab placeholder [--fixture PATH]
     python -m pbc.products.discovery_lab replay [--fixture PATH] [--out DIR]
     python -m pbc.products.discovery_lab view DIR
+    python -m pbc.products.discovery_lab followup PART [--results DIR]
+        [--out DIR --runner RUNNER --attempt N]
 
 The registered order: ``calibrate`` first (every run that uses a threshold
 reads its file and records its digest), then ``controls`` and ``compare``.
@@ -17,6 +19,10 @@ never committed; the registered results as computed are committed in
 ``--results`` names another directory.
 Everything runs on the simulated benches; no device, model, key, or
 network is used.
+
+``followup`` runs one part of the follow-up of Issue #647 in the order of
+its registration's F.10 (``followup_runs``); its files go to
+``results/followup-647/`` with their own manifest.
 """
 
 import argparse
@@ -25,7 +31,15 @@ import sys
 import tomllib
 from pathlib import Path
 
-from pbc.products.discovery_lab import agent, calibrate, compare, controls, report, view
+from pbc.products.discovery_lab import (
+    agent,
+    calibrate,
+    compare,
+    controls,
+    followup_runs,
+    report,
+    view,
+)
 from pbc.products.discovery_lab.registration import Private, comparison_runs, u1
 from pbc.products.discovery_lab.registration import controls as control_runs
 from pbc.products.discovery_lab.session import run_session
@@ -102,6 +116,7 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("--out", type=Path, default=None)
     p = sub.add_parser("view")
     p.add_argument("directory", type=Path)
+    followup_runs.add_arguments(sub.add_parser("followup"))
     args = parser.parse_args(argv)
 
     if args.command == "calibrate":
@@ -124,6 +139,8 @@ def main(argv: list[str] | None = None) -> int:
         print(f"replayed {len(result.trace)} calls ({agent.LABEL}): {result.outcome}")
         if args.out is not None:
             report.export(args.out, result, agent.RUN().scenario, digest)
+    elif args.command == "followup":
+        return followup_runs.run_from(args)
     elif args.command == "view":
         data = json.loads((args.directory / "run.json").read_text(encoding="utf-8"))
         view.write_view(args.directory / "view.html", data)

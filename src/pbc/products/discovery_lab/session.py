@@ -54,13 +54,21 @@ from pbc.instruments.simulated import SimulatedLEDBench, SimulatedNetworkBench
 from pbc.products.discovery_lab import rule
 from pbc.products.discovery_lab.evaluate import Measurement, predict, read_capture
 from pbc.products.discovery_lab.family import member, truth_network
-from pbc.products.discovery_lab.identify import Fit, Reading, fit, with_accuracy
+from pbc.products.discovery_lab.identify import (
+    Fit,
+    Reading,
+    fit,
+    multi_start,
+    start_index,
+    with_accuracy,
+)
 from pbc.products.discovery_lab.registration import (
     AMPLITUDE_PORT,
     CAPTURE_SAMPLES,
     DIGEST,
     EVALUATOR_SEED_OFFSET,
     FOLLOWUP_647_DIGEST,
+    MS5,
     OPENING_SETTINGS,
     SS,
     VERSION,
@@ -191,6 +199,10 @@ class SessionResult:
     # The fitting method (the follow-up's registration, F.1): SS, the
     # registered fit, unless MS5 is named.
     method: str = SS
+    # One record per fit at every look (``log_fits``; by default under MS5
+    # only): the follow-up's per-fit quantities of F.7 for full sessions.
+    # Never part of ``summary``, the ledger, or a decision.
+    fit_log: list[dict[str, Any]] = field(default_factory=list)
 
     @property
     def probed_withheld(self) -> int:
@@ -347,6 +359,7 @@ def run_session(
     on_freeze: Callable[[Ledger], None] | None = None,
     evaluability: bool = False,
     method: str = SS,
+    log_fits: bool | None = None,
 ) -> SessionResult:
     """One session of ``strategy`` on ``scenario`` with the private part
     ``private``. ``policy``, when given, names the settings instead of the
@@ -357,8 +370,13 @@ def run_session(
     registration 8.2 (part 2a on); the default is part 1's registered
     ``rule.score``. ``method`` fits every candidate at every look by SS,
     the registered fit and the default, or by MS5 (the follow-up's
-    registration, F.1)."""
+    registration, F.1). ``log_fits`` (by default: under MS5) keeps one
+    record per fit at every look in ``SessionResult.fit_log``
+    (``logged_fit``); the fits, and so the session, are the same with or
+    without it."""
     started = time.perf_counter()
+    logging = method == MS5 if log_fits is None else log_fits
+    fit_log: list[dict[str, Any]] = []
     seed = private.seed
     bench = DevelopmentBench(instruments(scenario, private, seed), Split(scenario))
     tools, arguments = development_tools(bench, scenario.budget)
@@ -389,10 +407,20 @@ def run_session(
             not stop and len(measured) < scenario.budget
         ):
             continue
-        fits = {
-            c: fit(member(c), readings, scenario.nodes, scenario.port, method=method)
-            for c in scenario.candidates
-        }
+        if logging:
+            fits = {}
+            for c in scenario.candidates:
+                fits[c], entry = logged_fit(member(c), readings, scenario, method)
+                where = {"look": len(looks) + 1 if stop else None}
+                where |= {"measured": len(measured), "readings": len(readings)}
+                fit_log.append(where | entry)
+        else:
+            fits = {
+                c: fit(
+                    member(c), readings, scenario.nodes, scenario.port, method=method
+                )
+                for c in scenario.candidates
+            }
         if not stop:
             continue
         acceptance = {c: rule.accept(fits[c], readings, scenario.looks) for c in fits}
@@ -411,6 +439,7 @@ def run_session(
     if not stop:
         unstopped = _unstopped(scenario, strategy, seed, readings, trace, fits, started)
         unstopped.method = method
+        unstopped.fit_log = fit_log
         return unstopped
     assert decision is not None and decision.outcome is not None
     root = Path(tempfile.mkdtemp(prefix="discovery-")) if out_dir is None else out_dir
@@ -602,7 +631,43 @@ def run_session(
         ],
         root=root,
         method=method,
+        fit_log=fit_log,
     )
+
+
+def logged_fit(
+    mem: Any, readings: Sequence[Reading], scenario: Scenario, method: str
+) -> tuple[Fit, dict[str, Any]]:
+    """The fit ``run_session`` makes, with its record (the follow-up's F.7
+    for full sessions): the member, chi^2, the fitted coordinates,
+    convergence, the grid index of the start the fit came from, and the
+    wall-clock seconds of the fit (the grid evaluation included); under MS5
+    also chi^2 of SS's refinement, the winning start's rank, the tie flag,
+    and the chi^2 levels (``followup.minima``). The seconds are reported
+    only, never an input of a decision."""
+    from pbc.products.discovery_lab.followup import minima
+
+    nodes, port = scenario.nodes, scenario.port
+    began = time.perf_counter()
+    if method == MS5:
+        found = multi_start(mem, readings, nodes, port)
+        seconds = time.perf_counter() - began
+        chosen = found.fit
+        start = found.starts[found.winner]
+        extra = minima(found, mem).record()
+    else:
+        chosen = fit(mem, readings, nodes, port, method=method)
+        seconds = time.perf_counter() - began
+        start = start_index(mem, readings, nodes, port)  # after the timing
+        extra = {"member": mem.name}
+    return chosen, extra | {
+        "method": method,
+        "chi2": chosen.chi2,
+        "u": list(chosen.u),
+        "converged": bool(chosen.converged),
+        "start": int(start),
+        "seconds": seconds,
+    }
 
 
 def _safe(name: str) -> str:

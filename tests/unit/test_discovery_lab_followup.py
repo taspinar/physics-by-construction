@@ -612,7 +612,7 @@ def test_the_comparison_keeps_part_1s_couplings_and_reports_its_own(
     monkeypatch.setattr(compare, "run_session", refuse)
     data = compare.run(
         tmp_path / "c.json",
-        registered("calibration.json"),
+        registered("calibration.json") | {"method": rg.MS5},  # MS5's own (F.3)
         "digest",
         seeds=[],
         log=lambda *a: None,

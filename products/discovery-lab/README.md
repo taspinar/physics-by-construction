@@ -138,6 +138,72 @@ model run:
 uv run python -m pbc.products.discovery_lab replay --out /tmp/placeholder
 ```
 
+### The follow-up of Issue #647 (multi-start, post hoc)
+
+The computations of the follow-up's registration (`registration-647.md`)
+run one named part at a time, in the order of its F.10, and write to
+`results/followup-647/` with their own `manifest.yaml`:
+
+```sh
+uv run python -m pbc.products.discovery_lab followup calibration
+uv run python -m pbc.products.discovery_lab followup identity
+# ... same-data-exploratory, same-data-confirmatory, runs-ss-confirmatory,
+# runs-ms5-exploratory, runs-ms5-confirmatory, primary, secondary,
+# environment, divergence --archive DIR, environments --runners DIR,
+# divergences --runners DIR
+```
+
+A part runs only when every earlier part is recorded, never twice, and
+never over an existing file; there is no option for other seeds. A failure
+is recorded as the part's result. A failed identity check stops every later
+part; a failed MS5 calibration stops the parts that need it (each recorded
+as stopped). Part 1's files are checked against their SHA-256 before and
+after every part. The primary and the secondary are computed only from
+runs parts recorded as completed whose files hold every registered run on
+every seed; otherwise the quantity is recorded as not computed, with the
+reasons, and the part as failed. A GitHub runner job runs `environment
+--out DIR --runner RUNNER --attempt N` or `divergence --archive DIR
+--readings x86 --out DIR --runner linux-x86-64 --attempt N`, which write
+only to that directory; a group counts as reached only by a job within the
+first six attempts on its runner (F.9 ii). No result of the follow-up is
+computed yet.
+
+The files and their fields (a draft for the capstone page, which shows both
+results side by side). Every results file records F.10's fields: the
+registration's digest (`followup`), the code identity, the digests of the
+calibrations the part computes with (`calibration_digests`), the platform,
+and the seeds (`configuration`); a `.jsonl.gz` file holds them in its first
+line, `{"header": ...}`.
+
+- `manifest.yaml`: the follow-up's registration digest and part 1's; per
+  part its status (completed, failed, stopped), the reason or error, the
+  wall-clock seconds, the code identity, the commit, the platform, the
+  seeds, the calibrations' digests, the files, and the SHA-256 of part 1's
+  eight files before and after; per file its SHA-256, size, and part.
+- `calibration-ms5.json`: MS5's calibration, in the form of part 1's
+  `calibration.json`, with `method: MS5`.
+- `identity.json`, `controls-identity-ss.json`,
+  `comparison-identity-ss.json`: SS on seeds 1 to 40 recomputed and the
+  fields compared with part 1's files (F.9 i).
+- `same-data-<label>.json` and `same-data-<label>-fits.jsonl.gz` (label
+  exploratory or confirmatory): per fit chi^2 under SS and MS5, the time
+  of each, the winning start's rank, the tie flag, the chi^2 levels; per
+  session the S1 outcome under SS and MS5 with part 1's calibration and
+  under MS5 with its own; per seed the counts of "outside the family"
+  over the 15 distinct sets of S1 readings (F.7, diagnostics).
+- `controls-<method>-<label>.json`, `comparison-<method>-<label>.json`:
+  the runs of F.5, in the form of part 1's files, with the method, the
+  label, and the seeds; `fits-ms5-<label>.jsonl.gz`: every fit of the MS5
+  sessions.
+- `primary.json`: the primary test of F.6 on the confirmatory seeds and,
+  labelled exploratory, on seeds 1 to 40: n_plus, n_minus, n_0, p, the
+  verdict, the effect with its bootstrap interval, the share with its
+  exact interval, the counts per seed and per run.
+- `secondary.json`: F.8 in its order under SS and MS5, and every T of both
+  calibrations side by side.
+- `recording-*`, `environments.json`, `divergence-*.json`,
+  `divergences.json`: F.9 (ii) and (iii), per processor environment.
+
 ## Limits
 
 - Every scenario of part 1 is **simulated**: a simulated experiment on a
