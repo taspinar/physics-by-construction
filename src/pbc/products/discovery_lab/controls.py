@@ -7,6 +7,11 @@ registered scenarios: they show that the rule, as built, behaves as
 registered on these cases. They are not estimates of a general error rate
 (0 of 40 wrong bounds the rate on that scenario only to about 7 %,
 one-sided 95 %). A failed control is kept and shown, never retuned.
+
+Under the follow-up's registration (Issue #647) the sessions may fit by
+MS5 with MS5's own thresholds (``method``), while C3's bands are set by
+part 1's T(F4, F2) (F.5, the owner's choice 11a, ``bands``); the bands
+under the sessions' own T are then reported beside them, deciding nothing.
 """
 
 import json
@@ -27,6 +32,8 @@ from pbc.products.discovery_lab.registration import (
     COVERAGE_RANGE,
     COVERAGE_Z,
     DIGEST,
+    FOLLOWUP_647_DIGEST,
+    SS,
     WRONG_AT_MOST,
     Private,
     Run,
@@ -147,13 +154,39 @@ def coverage(run: Run, results: Sequence[SessionResult]) -> dict[str, Any]:
     }
 
 
+def _c3_band(
+    run: Run, t: float, d: float, classes: Sequence[str], full: bool
+) -> dict[str, Any]:
+    """C3's band at T(F4, F2) = ``t`` and its criterion (registration 10)."""
+    lam = rule.lambda_up(t, C3_POWER)
+    band = "upper" if d >= lam else ("lower" if d < t / 2 else "between")
+    found: dict[str, Any] = {"T(F4,F2)": t, "lambda_up": lam, "band": band}
+    if band == "upper":
+        found["passed"] = (
+            classes.count("decided F4") >= CORRECT_AT_LEAST if full else None
+        )
+        found["criterion"] = f"decided for F4 in at least {CORRECT_AT_LEAST} of 40"
+    elif band == "lower":
+        found["passed"] = (
+            classes.count("not distinguishable") <= WRONG_AT_MOST if full else None
+        )
+        found["criterion"] = f'"not distinguishable" in at most {WRONG_AT_MOST} of 40'
+    else:
+        found["passed"] = None
+        found["criterion"] = "between the bands: shown only"
+    return found
+
+
 def evaluate_control(
     run: Run,
     results: Sequence[SessionResult],
     th: rule.Thresholds,
+    bands: rule.Thresholds | None = None,
 ) -> dict[str, Any]:
     """The counts of one control and whether it meets its registered
-    criterion."""
+    criterion. ``bands``, when given, are the thresholds whose T(F4, F2)
+    sets C3's bands (the follow-up's F.5: part 1's); the bands under
+    ``th`` are then reported as a diagnostic."""
     entry: dict[str, Any] = {
         "key": run.key,
         "scenario": run.truth_name,
@@ -178,33 +211,23 @@ def evaluate_control(
     }
     if run.key.startswith("C3"):
         values = dict(run.truth.values)
-        t = th("F4", "F2")
         d = d_truth(run.scenario, values)
-        lam = rule.lambda_up(t, C3_POWER)
-        band = "upper" if d >= lam else ("lower" if d < t / 2 else "between")
+        full = len(results) == 40
+        setting = th if bands is None else bands
+        found = _c3_band(run, setting("F4", "F2"), d, classes, full)
         entry |= {
             "k": dict(run.extra)["k"],
             "D_truth": d,
-            "T(F4,F2)": t,
-            "lambda_up": lam,
-            "band": band,
+            "T(F4,F2)": found["T(F4,F2)"],
+            "lambda_up": found["lambda_up"],
+            "band": found["band"],
+            "passed": found["passed"],
+            "criterion": found["criterion"],
         }
-        full = len(results) == 40
-        if band == "upper":
-            entry["passed"] = (
-                classes.count("decided F4") >= CORRECT_AT_LEAST if full else None
+        if bands is not None:
+            entry["bands_under_the_sessions_T"] = _c3_band(
+                run, th("F4", "F2"), d, classes, full
             )
-            entry["criterion"] = f"decided for F4 in at least {CORRECT_AT_LEAST} of 40"
-        elif band == "lower":
-            entry["passed"] = (
-                classes.count("not distinguishable") <= WRONG_AT_MOST if full else None
-            )
-            entry["criterion"] = (
-                f'"not distinguishable" in at most {WRONG_AT_MOST} of 40'
-            )
-        else:
-            entry["passed"] = None
-            entry["criterion"] = "between the bands: shown only"
         return entry
     n = len(results)
     correct, wrong = classes.count("correct"), classes.count("wrong")
@@ -231,12 +254,18 @@ def all_runs() -> tuple[Run, ...]:
 
 
 def session_of(
-    run: Run, seed: int, th: rule.Thresholds, calibration: str
+    run: Run, seed: int, th: rule.Thresholds, calibration: str, method: str = SS
 ) -> SessionResult:
     stop = run.key != "C5"
     strategy = "S1" if run.key == "C5" else "S3"
     return run_session(
-        run.scenario, Private(run.truth, seed), strategy, th, calibration, stop=stop
+        run.scenario,
+        Private(run.truth, seed),
+        strategy,
+        th,
+        calibration,
+        stop=stop,
+        method=method,
     )
 
 
@@ -247,24 +276,31 @@ def run(
     seeds: Callable[[Run], Sequence[int]] | None = None,
     keys: Sequence[str] | None = None,
     log=print,
+    method: str = SS,
+    bands: dict[str, Any] | None = None,
 ) -> dict[str, Any]:
     """Run U1 and every control over their seeds, writing ``path`` after
-    each; an entry already in the file is not run again."""
+    each; an entry already in the file is not run again. ``method`` fits
+    the sessions (SS by default); ``bands``, a calibration file's data,
+    sets C3's bands (the follow-up's F.5) instead of ``calibration``."""
     data = json.loads(path.read_text()) if path.is_file() else {"entries": []}
     data |= {
         "registration": DIGEST,
         "calibration": calibration_digest,
         "statement": STATEMENT,
     }
+    if method != SS or bands is not None:
+        data |= {"followup": FOLLOWUP_647_DIGEST, "method": method}
     done = {e["key"] for e in data["entries"]}
     for r in all_runs():
         if r.key in done or (keys is not None and r.key not in keys):
             continue
         th = thresholds(r.scenario, calibration)
+        band_th = None if bands is None else thresholds(r.scenario, bands)
         chosen = list(r.seeds if seeds is None else seeds(r))
         started = time.perf_counter()
-        results = [session_of(r, s, th, calibration_digest) for s in chosen]
-        entry = evaluate_control(r, results, th)
+        results = [session_of(r, s, th, calibration_digest, method) for s in chosen]
+        entry = evaluate_control(r, results, th, band_th)
         entry["seconds"] = round(time.perf_counter() - started, 1)
         data["entries"].append(entry)
         log(

@@ -11,7 +11,9 @@ development bench, the candidate's one tool), ``select`` (S1, S2, S3),
 ``evaluate`` (observables and predictions), ``session`` (develop, freeze,
 evaluate), ``calibrate``, ``controls``, ``compare`` (the registered
 procedures and their results files), ``agent`` (the scripted placeholder's
-replay), ``report`` and ``view`` (the export and its static view), and
-``__main__`` (the command line). The networks are
+replay), ``report`` and ``view`` (the export and its static view),
+``followup`` (the reports of the follow-up of Issue #647, whose
+multi-start fit MS5 is ``identify.fit(method="MS5")``; the registered fit
+SS stays the default), and ``__main__`` (the command line). The networks are
 ``pbc.electromagnetism.networks``; the benches are ``pbc.instruments``.
 """

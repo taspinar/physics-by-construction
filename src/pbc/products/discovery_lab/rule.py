@@ -13,7 +13,7 @@ copy of its own.
 """
 
 import math
-from collections.abc import Mapping, Sequence
+from collections.abc import Callable, Mapping, Sequence
 from dataclasses import dataclass, field
 
 import numpy as np
@@ -223,12 +223,14 @@ def misfit(
     settings: Sequence[Setting],
     counts: Sequence[float],
     scenario: Scenario,
+    minimiser: Callable[..., tuple[float, tuple[float, ...]]] = minimum_misfit,
 ) -> float:
     """Registration 6.1: the misfit of ``other`` on the settings with their
     counts, against ``source`` at its current fit, with sigma from the
-    sigma model at ``source``'s fit."""
+    sigma model at ``source``'s fit. ``minimiser`` is the registered
+    ``minimum_misfit`` except in the follow-up's diagnostic F.9 (iii)."""
     target = _target(source, settings, counts, scenario)
-    value, _ = minimum_misfit(other, target, scenario.nodes, scenario.port)
+    value, _ = minimiser(other, target, scenario.nodes, scenario.port)
     return value
 
 
@@ -332,12 +334,13 @@ def discriminability(
     readings: Sequence[Reading],
     scenario: Scenario,
     larger_only: str | None = None,
+    minimiser: Callable[..., tuple[float, tuple[float, ...]]] = minimum_misfit,
 ) -> Discriminability:
     """Registration 6.3: the largest, over the designs, of the smaller of
     the two directions of the misfit on the development settings (counts as
     measured) together with the design, the other member refitted to both.
     ``larger_only`` names the larger member of a nested pair, whose
-    direction alone counts."""
+    direction alone counts. ``minimiser``: as in ``misfit``."""
     measured = development_counts(readings)
     best: tuple[float, str, dict[Setting, int]] | None = None
     per_design = []
@@ -351,7 +354,9 @@ def discriminability(
         for source, other in ((a, b), (b, a)):
             if larger_only is not None and source.name != larger_only:
                 continue
-            values.append(misfit(source, other.member, settings, weights, scenario))
+            values.append(
+                misfit(source, other.member, settings, weights, scenario, minimiser)
+            )
         value = min(values)
         per_design.append((label, value))
         if best is None or value > best[0]:
@@ -400,6 +405,9 @@ class Decision:
     nested_in_r: tuple[tuple[str, str], ...] = ()
     structural: dict[str, dict[str, float]] = field(default_factory=dict)
     discriminability: Discriminability | None = None
+    # The larger member of a nested (top, rival) pair, whose direction alone
+    # counts in D (6.3); None otherwise.
+    larger_only: str | None = None
     threshold: float | None = None
     extrapolation: str = ""
     next_rule: str = ""  # "strategy", "s1-unmeasured", "design"
@@ -528,6 +536,7 @@ def decide(
         (p for p in nested_pairs if set(p) == {top, rival}), None
     )
     larger_only = pair[1] if pair is not None else None
+    decision.larger_only = larger_only
 
     if nested_pairs and n_left > 0:
         # 5.1: no stop through 5.5 or 5.6 before the budget is spent.

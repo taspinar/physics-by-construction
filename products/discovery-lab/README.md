@@ -184,7 +184,14 @@ result and replaces none.
    The registered CI subset reports the deviations of those runs instead
    of failing (the addendum to registration 14,
    `registration-addendum-14.md`, with its own digest); restoring a strict
-   check is a research goal of Issue #647.
+   check is a research goal of Issue #647. That follow-up has its own
+   registration (`registration-647.md`, with its own digest, frozen on
+   2026-12-03 before anything of it was computed; post hoc), which tests a
+   multi-start fit MS5 (the five best points of the registered start grid,
+   each refined, the smallest chi^2 winning) against the registered fit
+   SS. The code holds MS5 as a named variant (`method="MS5"`); SS stays
+   the default of every route, and part 1's results are unchanged. No
+   result of the follow-up is computed yet.
 2. **The withheld score as computed deviates from registration 8.2 at weak
    directions.** In 2,976 of the 18,416 scores (16 %, all of candidate F4,
    in 372 sessions) a direction of the fit is practically unidentified
