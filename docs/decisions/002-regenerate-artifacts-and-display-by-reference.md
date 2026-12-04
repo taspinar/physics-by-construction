@@ -53,7 +53,13 @@ SHA-256 in the manifest there and within a storage limit (8 MiB in total,
 2 MiB per file), are a fourth category of committed files a build does
 not regenerate, and the committed-artifact check admits them under those
 conditions; every other generated output stays regenerated and is never
-committed, and the other decisions below are unchanged.
+committed, and the other decisions below are unchanged. Amended again by
+ADR 022 (2026-12-03, Issue #662, the second amendment note under its
+decision 8) in the same condition 2: the registered results of a
+registered follow-up are admitted at
+`products/<product>/results/followup-<issue>/` under the same conditions,
+within the same storage limit (8 MiB in all, summed over every product
+and every admitted location, and 2 MiB per file).
 
 Amended by [ADR 020](020-risk-proportionate-verification-and-review.md) (2026-10-19, change cycle
 `risk-proportionate-workflow`, requirements decision 39) in one process

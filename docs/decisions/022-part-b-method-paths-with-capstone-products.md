@@ -73,6 +73,15 @@ experiments at `products/<product>/results/registered/` (the amendment
 note under decision 8). The other decisions of this record, ADR 007, and
 the dataset budget are unchanged.
 
+Amended on 2026-12-03 (Issue #662, F148, the owner's decision of
+2026-12-03 recorded on Issue #647) in decision 8, and with it once more
+ADR 002's replay-fixture condition 2: a second location of registered
+results, `products/<product>/results/followup-<issue>/`, for the results
+of a registered follow-up, under the same rules and within the same
+storage limit, summed over every product and every location (the second
+amendment note under decision 8). The other decisions of this record,
+ADR 007, and the dataset budget are unchanged.
+
 Date: 2026-11-01
 
 ## Context
@@ -359,6 +368,40 @@ evidence record contains.
    requirements' reproducibility rule already allows a generated artifact
    committed beside the code that produced it with a check that it is up
    to date; this amendment applies it to registered results only.
+
+   *Amendment (Issue #662, 2026-12-03): the results of a registered
+   follow-up.* A follow-up of a product's registered experiment, under its
+   own registration frozen before it computes (for F148, Issue #647), has
+   its own location of registered results,
+   `products/<product>/results/followup-<issue>/`, named by the follow-up's
+   Issue number, under the conditions of the amendment above with these
+   differences:
+   - The location holds its own `manifest.yaml`, every file directly
+     beside it and named in it with its SHA-256; the committed-artifact
+     check admits only those files with a matching checksum. The manifest
+     records the digest of the follow-up's registration, the provenance,
+     the files, and the parts of the computation, each part with its code
+     identity (the form the follow-up's orchestration writes,
+     `followup_runs.py` of Issue #647, which records the code identity per
+     part, not once).
+   - A file too large to commit, such as the per-fit records of Issue
+     #647, is archived with a DOI (Zenodo) and not committed; the manifest
+     names it with its SHA-256, its size in bytes, and the DOI as
+     `archived`, and the check reports such a file if it is committed. Only
+     a follow-up's manifest names archived files.
+   - The storage limit is unchanged: at most 2 MiB per file, and 8 MiB in
+     all, summed as before over every product and over every admitted
+     location, `results/registered/` and each follow-up location alike.
+   - The results of the experiment the follow-up follows stay where they
+     are, byte-identical: their manifest names no file of the follow-up,
+     which is why the follow-up needs a location of its own.
+   Everything else under a product's `results/` (a subdirectory of a
+   follow-up location, a working directory, an otherwise named directory)
+   stays the reader's output, is never committed, and is reported when it
+   is. Reason: the follow-up of Issue #647 must commit its compact results
+   with their own manifest while part 1's manifest stays byte-identical, so
+   its files cannot be named in `results/registered/`; one shared budget
+   keeps the committed results of all products bounded as before.
 
 ## Alternatives considered
 
