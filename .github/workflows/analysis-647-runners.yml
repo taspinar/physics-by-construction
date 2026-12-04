@@ -21,10 +21,12 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - {runner: linux-x86-64, os: ubuntu-24.04, attempt: 1}
-          - {runner: linux-x86-64, os: ubuntu-24.04, attempt: 2}
-          - {runner: linux-x86-64, os: ubuntu-24.04, attempt: 3}
-          - {runner: linux-arm64, os: ubuntu-24.04-arm, attempt: 1}
+          # Round 2: round 1 (attempts 1 to 3 on linux-x86-64, 1 on linux-arm64)
+          # reached the AVX-512 and arm64 groups; the EPYC 7763 group was not
+          # reached, so the x86-64 runner gets its attempts 4 to 6.
+          - {runner: linux-x86-64, os: ubuntu-24.04, attempt: 4}
+          - {runner: linux-x86-64, os: ubuntu-24.04, attempt: 5}
+          - {runner: linux-x86-64, os: ubuntu-24.04, attempt: 6}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
