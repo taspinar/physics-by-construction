@@ -64,8 +64,16 @@ orchestration of F.10 (code and tests only; the implementer session of
 2026-12-03, see "Discoveries during the work", "Step 5a"), and 5b, the
 registered computations, started only after the owner has seen 5a.
 
-Next: step 5b, after 5a is merged and the owner has answered the open
-question of step 5a (where the follow-up's results files are committed).
+Step 5a is merged (pull request 663, 2026-12-04), and Issue #662
+admitted the follow-up's location `products/<product>/results/followup-<issue>/`
+(pull request 665). By the owner's decisions of 2026-12-03 a small pull
+request comes before step 5b: the archive directory for the per-fit
+records, the command that records the archive's DOI, the limits checked
+before anything is committed, Issue #664 (the manifest against the
+committed-artifact check), and the small case with F4-truth runs (see
+"Discoveries during the work", "Before step 5b").
+
+Next: step 5b, after that pull request is merged and verified.
 
 ## Checked before writing
 
@@ -1267,4 +1275,85 @@ unchanged.
   place for the bulky per-fit records (an archive with a DOI, as for the
   platform analysis). The orchestration takes the directory as
   `--results` and changes nothing of this.
+
+### Before step 5b (2026-12-04, the archive, the DOI, the limits; code only)
+
+Nothing registered is computed: no MS5 calibration, no session of seeds 1
+to 80 under the registered configuration, no file under
+products/discovery-lab/results/followup-647/ *(new, step 5b)*, no run on
+another processor environment, no upload. The registration between its
+markers, ADR 022, the committed-artifact check, and the dataset budget are
+unchanged.
+
+- **The archive directory (the owner's option 2).** `run_part` moves the
+  per-fit and per-reading row files to `<results>/archive/`, which the
+  repository's .gitignore already ignores (a subdirectory of a follow-up
+  location). Which files: `followup_runs.ARCHIVED_KINDS`, a fixed list by
+  kind (`fits-<tag>.jsonl.gz`, `same-data-<label>-fits.jsonl.gz`,
+  `<name>-environment.jsonl.gz`), never by size or result; every other
+  file stays beside the manifest. The manifest names an archived file with
+  its SHA-256, size, part, and `archived: null`; `Context.earlier` reads
+  an archived kind from the archive directory (the `environments` part
+  reads the recording platform's rows there). The manifest gets a
+  descriptive field `archive`.
+- **The DOI.** `followup record-doi --doi DOI` (`record_doi`) writes the
+  DOI into the `archived` field of every archived entry and changes no
+  other field; it refuses a DOI in another form than the check's, a part
+  that can still run (`remaining_parts`: not recorded and not stopped by
+  F.10 A), a manifest without archived files, a DOI recorded already (no
+  second DOI), and an archived file missing or differing in size or
+  SHA-256 from the manifest. Before the DOI the manifest is not
+  committable: the check reports `archived is not a DOI` (the README's run
+  order says so).
+- **The limits.** `commit_limits` (also `followup limits`, exit 1 above a
+  limit) sums every file meant for commit: the follow-up's files beside
+  its manifest that are not archived, and every other results location of
+  every product under the root (part 1's `results/registered/` included),
+  as the check sums them (no manifest counted), against 2 MiB per file and
+  8 MiB in all (`FILE_LIMIT`, `TOTAL_LIMIT`, equal to the check's numbers,
+  a test). Every part's manifest entry records `limits` (the total,
+  whether within, the files above); a part above a limit stops every later
+  part (`RULE_LIMITS`), and nothing is moved, split, or dropped.
+- **Issue #664: the manifest against the check, field by field** (the
+  writer is `followup_runs.load_manifest` and `run_part`; the check is
+  `_FOLLOWUP_MANIFEST_FIELDS` and `_manifest_problems` in
+  `tests/support/lesson_checks.py`; ADR 022 decision 8, the amendment of
+  2026-12-03):
+  - `registration`: written (the follow-up's digest, a SHA-256); required
+    and checked as a SHA-256. Agrees.
+  - `provenance`: written (a sentence); required non-empty. Agrees.
+  - `files`: written as a mapping of bare file names to `sha256`, `bytes`,
+    `part`; required a mapping, each with a SHA-256 and no `/`. Agrees.
+  - `parts`: written as a list of mappings, each with `code` (the package
+    digest of `session._code_identity`, a string) and `commit` beside it,
+    also for a stopped or failed part; required a list whose every entry
+    has a non-empty `code`. Agrees; the ADR's "each part with its code
+    identity" holds.
+  - `archived` entries: written with `sha256`, `bytes` (> 0, a gzip file
+    is never empty), and `archived` null until `record-doi`; the check
+    requires a DOI of the form `https://doi.org/10.<4 to 9 digits>/...`
+    and an integer size. Agrees after the DOI; before it the manifest is
+    reported, as intended. `record-doi` uses the check's DOI pattern.
+  - Fields the writer adds that the check does not read: `experiment`,
+    `registration_file`, `part1_registration`, `archive`, and per part its
+    status, timing, platform, seeds, calibration digests, part 1's digests,
+    and limits. The check ignores them.
+  - The ADR says a file "too large to commit, such as the per-fit records"
+    is archived; the writer archives by kind (the owner's rule of
+    2026-12-04), and the per-fit records are exactly those kinds. No
+    conflict.
+  - The integration fixture `followup_manifest` had `code` as a mapping,
+    no `bytes`, and a stale `registration_file`; it now has the writer's
+    shape (the part's other records left out, which the check does not
+    read). No change on the check's or the ADR's side is needed. A unit
+    test runs `_registered_results` on the manifest the small case wrote:
+    reported before the DOI, clean after it.
+- **S1 of review round 2 of step 5a.** The small case runs C2a, C3 at
+  k = 0.00639297, and (b) 1.5 T under S1 to S3, so that the primary and
+  the secondary are computed from files the orchestration wrote; the test
+  asserts both parts `completed`, the primary's counts against the runs
+  parts' files (and part 1's for X_s on the exploratory seed), and the
+  secondary's C3, hypothesis, and controls for each method and seed set.
+  It runs once per module (a fixture) for the DOI, check, and limits tests;
+  the file's 23 tests take about 55 s on the recording platform, as before.
 

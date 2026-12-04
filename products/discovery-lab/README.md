@@ -151,6 +151,9 @@ uv run python -m pbc.products.discovery_lab followup identity
 # runs-ms5-exploratory, runs-ms5-confirmatory, primary, secondary,
 # environment, divergence --archive DIR, environments --runners DIR,
 # divergences --runners DIR
+uv run python -m pbc.products.discovery_lab followup limits
+# the owner publishes results/followup-647/archive/ on Zenodo, then:
+uv run python -m pbc.products.discovery_lab followup record-doi --doi https://doi.org/10....
 ```
 
 A part runs only when every earlier part is recorded, never twice, and
@@ -165,8 +168,25 @@ reasons, and the part as failed. A GitHub runner job runs `environment
 --out DIR --runner RUNNER --attempt N` or `divergence --archive DIR
 --readings x86 --out DIR --runner linux-x86-64 --attempt N`, which write
 only to that directory; a group counts as reached only by a job within the
-first six attempts on its runner (F.9 ii). No result of the follow-up is
-computed yet.
+first six attempts on its runner (F.9 ii).
+
+The per-fit and per-reading row files (the `.jsonl.gz` files below, a fixed
+list by kind in `followup_runs.ARCHIVED_KINDS`) go to
+`results/followup-647/archive/`, which Git ignores; the manifest names each
+with its SHA-256, its size, its part, and `archived`, empty until the DOI is
+recorded. Every other file is committed beside the manifest; nothing is
+withheld, and the manifest says which file is where. **Before the DOI is
+recorded the manifest is not committable**: the committed-artifact check of
+ADR 022 decision 8 asks for the DOI of every archived file. The order is
+therefore: every part; `limits`; the owner publishes the archive directory
+on Zenodo; `record-doi`, which first checks every archived file against the
+SHA-256 and size the manifest holds, changes no other field, and refuses a
+second DOI; then the commit. After every part, and with `limits`, the size
+of every file meant for commit and their total with every other registered
+result (part 1's included) are checked against 2 MiB per file and 8 MiB in
+all; a part above a limit is recorded with it and stops every later part
+for the owner. Nothing is moved to the archive, split, or dropped to fit.
+No result of the follow-up is computed yet.
 
 The files and their fields (a draft for the capstone page, which shows both
 results side by side). Every results file records F.10's fields: the
@@ -179,13 +199,15 @@ line, `{"header": ...}`.
   part its status (completed, failed, stopped), the reason or error, the
   wall-clock seconds, the code identity, the commit, the platform, the
   seeds, the calibrations' digests, the files, and the SHA-256 of part 1's
-  eight files before and after; per file its SHA-256, size, and part.
+  eight files before and after, and the limits found after the part; per
+  file its SHA-256, size, and part, and for an archived file `archived`
+  (the DOI).
 - `calibration-ms5.json`: MS5's calibration, in the form of part 1's
   `calibration.json`, with `method: MS5`.
 - `identity.json`, `controls-identity-ss.json`,
   `comparison-identity-ss.json`: SS on seeds 1 to 40 recomputed and the
   fields compared with part 1's files (F.9 i).
-- `same-data-<label>.json` and `same-data-<label>-fits.jsonl.gz` (label
+- `same-data-<label>.json` and `same-data-<label>-fits.jsonl.gz` (archived; label
   exploratory or confirmatory): per fit chi^2 under SS and MS5, the time
   of each, the winning start's rank, the tie flag, the chi^2 levels; per
   session the S1 outcome under SS and MS5 with part 1's calibration and
@@ -193,16 +215,18 @@ line, `{"header": ...}`.
   over the 15 distinct sets of S1 readings (F.7, diagnostics).
 - `controls-<method>-<label>.json`, `comparison-<method>-<label>.json`:
   the runs of F.5, in the form of part 1's files, with the method, the
-  label, and the seeds; `fits-ms5-<label>.jsonl.gz`: every fit of the MS5
-  sessions.
+  label, and the seeds; `fits-ms5-<label>.jsonl.gz` (archived): every fit
+  of the MS5 sessions.
 - `primary.json`: the primary test of F.6 on the confirmatory seeds and,
   labelled exploratory, on seeds 1 to 40: n_plus, n_minus, n_0, p, the
   verdict, the effect with its bootstrap interval, the share with its
   exact interval, the counts per seed and per run.
 - `secondary.json`: F.8 in its order under SS and MS5, and every T of both
   calibrations side by side.
-- `recording-*`, `environments.json`, `divergence-*.json`,
-  `divergences.json`: F.9 (ii) and (iii), per processor environment.
+- `recording-*`, `<group>-*`, `environments.json`, `divergence-*.json`,
+  `divergences.json`: F.9 (ii) and (iii), per processor environment; the
+  sessions with every fit, `recording-environment.jsonl.gz` and
+  `<group>-environment.jsonl.gz`, are archived.
 
 ## Limits
 

@@ -9,6 +9,9 @@ files, with their own manifest, under
         --runner RUNNER --attempt N
     python -m pbc.products.discovery_lab followup divergence --archive DIR \\
         --readings x86 --out DIR --runner linux-x86-64 --attempt N
+    python -m pbc.products.discovery_lab followup limits [--results DIR]
+    python -m pbc.products.discovery_lab followup record-doi --doi DOI \\
+        [--results DIR]
 
 The parts, in the order of F.10 (``PARTS``): (3) ``calibration``, MS5's
 calibration (F.3); (4) ``identity``, SS recomputed on seeds 1 to 40 and
@@ -36,6 +39,17 @@ What it holds to (the owner's scope of step 5a, 2026-12-03):
 - Part 1's eight files are checked against their registered SHA-256 before
   and after every part, and their digests recorded (criterion 2); a part
   refuses to start when one differs.
+- The per-fit and per-reading row files (``ARCHIVED_KINDS``, a fixed list
+  by kind) go to ``<results>/archive/``, never committed, and are named in
+  the manifest with their SHA-256, size, part, and ``archived``; the owner
+  publishes them with a DOI, which ``record-doi`` records after checking
+  every archived file. Before that the manifest is not committable (the
+  committed-artifact check of ADR 022 decision 8 asks for the DOI).
+- After every part, and by ``limits``, the size of every file meant for
+  commit and their total with every other registered result are checked
+  against ADR 022 decision 8 (2 MiB per file, 8 MiB in all); a part above a
+  limit stops the orchestration for the owner, and nothing is moved,
+  split, or dropped to fit.
 - It calls the existing code and decides nothing ``rule``, ``controls``,
   ``compare``, or ``followup`` decide. Wall-clock times are reported, never
   an input of a decision.
@@ -104,6 +118,34 @@ RESULTS = PRODUCT / "results" / "followup-647"
 REGISTERED = PRODUCT / "results" / "registered"
 MANIFEST = "manifest.yaml"
 WORK = ".work"
+
+# The per-fit and per-reading row files of F.7 and F.9 (ii), archived
+# outside the repository with a DOI (the owner's option 2 of 2026-12-03):
+# written to ``<results>/archive/``, which Git ignores, and named in the
+# manifest with their SHA-256, size, part, and ``archived`` (null until
+# ``followup record-doi`` records the DOI). Which files are archived is a
+# fixed list by kind, never a choice by a computed size or a result.
+ARCHIVE_DIRECTORY = "archive"
+ARCHIVED_KINDS = (
+    # the fit records of full sessions (the runs parts)
+    re.compile(r"fits-[a-z0-9-]+\.jsonl\.gz"),
+    # the refits on the same measured data (F.7)
+    re.compile(r"same-data-[a-z]+-fits\.jsonl\.gz"),
+    # the sessions with every fit of F.9 (ii): the recording platform's and
+    # the runners' kept beside the comparison
+    re.compile(r"[a-z0-9-]+-environment\.jsonl\.gz"),
+)
+# ADR 022 decision 8 as amended on 2026-12-03 (Issue #662): every committed
+# file of a results location at most 2 MiB, and at most 8 MiB in all,
+# summed over every product and location (the committed-artifact check,
+# tests/support/lesson_checks.py, holds the same numbers).
+FILE_LIMIT = 2 * 1024 * 1024
+TOTAL_LIMIT = 8 * 1024 * 1024
+RESULTS_LOCATION = re.compile(r"registered|followup-[1-9][0-9]*")
+DOI = re.compile(r"https://doi\.org/10\.[0-9]{4,9}/\S+")
+# The two commands beside the parts: the limits report, and the DOI.
+LIMITS = "limits"
+RECORD_DOI = "record-doi"
 
 # Part 1's eight files with their SHA-256 when the follow-up's registration
 # was frozen (the plan of Issue #647, "Checked before writing"; F.11 and
@@ -177,6 +219,11 @@ COARSE = ("outcome", "decided", "tie_group", "label", "readings", "withheld_cate
 IDENTITY = ("outcome", "decided", "tie_group", "label", "readings")
 
 COMPLETED, FAILED, STOPPED = "completed", "failed", "stopped"
+RULE_LIMITS = (
+    "stopped for the owner: a file meant for commit, or their total with every"
+    " other registered result, is above a limit of ADR 022 decision 8; nothing"
+    " is moved to the archive, split, or dropped to fit"
+)
 RULE_A = "stopped by F.10 (A): the identity check F.9 (i) failed; no later step runs"
 RULE_B = (
     "stopped by F.10 (B): the MS5 calibration failed or is unusable; every"
@@ -435,6 +482,19 @@ def read_jsonl_header(path: Path) -> dict[str, Any] | None:
     return first["header"] if set(first) == {"header"} else None
 
 
+def archived_kind(name: str) -> bool:
+    """Whether a results file is of an archived kind (``ARCHIVED_KINDS``)."""
+    return any(kind.fullmatch(name) for kind in ARCHIVED_KINDS)
+
+
+def located(results: Path, name: str) -> Path:
+    """Where a results file of the follow-up lies: in the archive directory
+    for an archived kind, beside the manifest otherwise."""
+    if archived_kind(name):
+        return results / ARCHIVE_DIRECTORY / name
+    return results / name
+
+
 # -- the parts -------------------------------------------------------------------------
 
 
@@ -485,7 +545,7 @@ class Context:
         return None
 
     def earlier(self, name: str) -> Path:
-        path = self.results / name
+        path = located(self.results, name)
         if not path.is_file():
             raise FileNotFoundError(f"{path}: an earlier part did not write it")
         return path
@@ -1784,6 +1844,12 @@ def load_manifest(results: Path) -> dict[str, Any]:
         " PART`, one part at a time in the order of the registration's F.10; each"
         " part's code, platform, and the digests of part 1's files before and after"
         " are recorded below.",
+        "archive": "A file whose entry holds `archived` is a per-fit or"
+        " per-reading row file, kept in the archive directory beside this"
+        " manifest, never committed, and published by the owner with a DOI;"
+        " `followup record-doi` records the DOI after checking every archived"
+        " file against its SHA-256 and size. Every other file is committed"
+        " beside this manifest.",
         "parts": [],
         "files": {},
     }
@@ -1830,6 +1896,9 @@ def in_order(part: Part, done: Mapping[str, Mapping[str, Any]]) -> None:
     later = PARTS.index(part) > PARTS.index(BY_NAME["identity"])
     if later and identity is not None and identity.get("identity_failed"):
         raise Refused(RULE_A)
+    over = [n for n, e in done.items() if not e.get("limits", {}).get("within", True)]
+    if over:
+        raise Refused(f"{RULE_LIMITS} (after {', '.join(over)})")
     earlier = PARTS[: PARTS.index(part)]
     missing = [p.name for p in earlier if p.name not in done]
     if missing:
@@ -1911,7 +1980,7 @@ def run_part(
             if name == "identity":
                 outcome["identity_failed"] = True
     produced = sorted(p for p in work.iterdir() if p.is_file())
-    clash = [p.name for p in produced if (results / p.name).exists()]
+    clash = [p.name for p in produced if located(results, p.name).exists()]
     if clash:
         raise Refused(f"results files exist already: {', '.join(clash)}")
     after = part1_digests(root)
@@ -1929,18 +1998,158 @@ def run_part(
         "files": [p.name for p in produced],
     }
     for p in produced:
-        target = results / p.name
+        target = located(results, p.name)
+        target.parent.mkdir(parents=True, exist_ok=True)
         p.rename(target)
         manifest["files"][p.name] = {
             "sha256": sha256(target),
             "bytes": target.stat().st_size,
             "part": name,
         }
+        if archived_kind(p.name):
+            manifest["files"][p.name]["archived"] = None
     shutil.rmtree(work, ignore_errors=True)
+    found = commit_limits(results, root, manifest)
+    entry["limits"] = {
+        "total": found["total"],
+        "within": found["within"],
+        "above": found["above"],
+    }
     manifest["parts"].append(entry)
     write_manifest(results, manifest)
     log(f"{name}: {entry['status']} ({entry['seconds']} s)")
+    if not found["within"]:
+        log(f"{name}: {RULE_LIMITS}: {', '.join(found['above']) or 'the total'}")
     return entry
+
+
+# -- the limits of the committed files and the archive's DOI ---------------------------
+
+
+def _committed(location: Path, manifest: Mapping[str, Any] | None) -> list[Path]:
+    """The files of a results location that are committed: every file
+    directly in it but its manifest and the files it records as archived."""
+    entries = (manifest or {}).get("files") or {}
+    archived = {
+        n for n, e in entries.items() if isinstance(e, dict) and "archived" in e
+    }
+    return sorted(
+        p
+        for p in location.iterdir()
+        if p.is_file() and p.name != MANIFEST and p.name not in archived
+    )
+
+
+def commit_limits(
+    results: Path = RESULTS,
+    root: Path = ROOT,
+    manifest: Mapping[str, Any] | None = None,
+) -> dict[str, Any]:
+    """The size of every file meant for commit, against ADR 022 decision 8:
+    the follow-up's committed files (``results``; its ``manifest``, or the
+    one written there) with every other results location of every product
+    under ``root`` (part 1's ``results/registered/`` included), at most
+    ``FILE_LIMIT`` each and ``TOTAL_LIMIT`` in all; a manifest is not
+    counted, as the committed-artifact check counts none. A report only:
+    nothing is moved, split, or dropped."""
+    if not results.is_absolute():
+        results = root / results
+    if manifest is None:
+        manifest = load_manifest(results) if (results / MANIFEST).is_file() else {}
+    locations: dict[Path, Mapping[str, Any] | None] = {}
+    for location in sorted((root / PRODUCT.parent).glob("*/results/*")):
+        if (
+            location.is_dir()
+            and RESULTS_LOCATION.fullmatch(location.name)
+            and location.resolve() != results.resolve()
+        ):
+            other = location / MANIFEST
+            locations[location] = (
+                yaml.safe_load(other.read_text(encoding="utf-8"))
+                if other.is_file()
+                else None
+            )
+    if results.is_dir():
+        locations[results] = manifest
+    files: dict[str, int] = {}
+    for location, data in locations.items():
+        for path in _committed(location, data):
+            try:
+                shown = path.resolve().relative_to(root.resolve()).as_posix()
+            except ValueError:
+                shown = path.as_posix()
+            files[shown] = path.stat().st_size
+    above = [n for n, size in files.items() if size > FILE_LIMIT]
+    total = sum(files.values())
+    return {
+        "file_limit": FILE_LIMIT,
+        "total_limit": TOTAL_LIMIT,
+        "files": files,
+        "total": total,
+        "above": above,
+        "total_above": total > TOTAL_LIMIT,
+        "within": not above and total <= TOTAL_LIMIT,
+    }
+
+
+def remaining_parts(done: Mapping[str, Mapping[str, Any]]) -> list[str]:
+    """The parts that can still run: not recorded, and not stopped for good
+    by a failed identity check (F.10 A)."""
+    identity = done.get("identity")
+    stopped = identity is not None and bool(identity.get("identity_failed"))
+    after = PARTS.index(BY_NAME["identity"])
+    return [
+        p.name
+        for p in PARTS
+        if p.name not in done and not (stopped and PARTS.index(p) > after)
+    ]
+
+
+def record_doi(doi: str, results: Path = RESULTS, root: Path = ROOT) -> list[str]:
+    """Record the archive's DOI in the entries of the archived files
+    (``archived``), after every part has run and every archived file in the
+    archive directory matches the SHA-256 and the size the manifest holds.
+    Changes no other field. Refused: a DOI in another form, a part that can
+    still run, no archived file, a DOI recorded already (no second DOI), a
+    file missing or different. Returns the names of the archived files."""
+    if not DOI.fullmatch(doi):
+        raise Refused(f"{doi!r} is not a DOI of the form https://doi.org/10.<n>/...")
+    if not results.is_absolute():
+        results = root / results
+    if not (results / MANIFEST).is_file():
+        raise Refused(f"{results / MANIFEST}: no manifest")
+    manifest = load_manifest(results)
+    if waiting := remaining_parts(recorded(manifest)):
+        raise Refused(
+            "the archive is published after the last part; not yet recorded: "
+            + ", ".join(waiting)
+        )
+    entries = {
+        n: e
+        for n, e in manifest["files"].items()
+        if isinstance(e, dict) and "archived" in e
+    }
+    if not entries:
+        raise Refused("the manifest names no archived file")
+    if given := sorted({str(e["archived"]) for e in entries.values() if e["archived"]}):
+        raise Refused(f"a DOI is recorded already ({', '.join(given)}); no second DOI")
+    problems = []
+    for name, entry in entries.items():
+        path = results / ARCHIVE_DIRECTORY / name
+        if not path.is_file():
+            problems.append(f"{name}: missing from {path.parent}")
+        elif path.stat().st_size != entry["bytes"]:
+            problems.append(
+                f"{name}: {path.stat().st_size} bytes, not {entry['bytes']}"
+            )
+        elif sha256(path) != entry["sha256"]:
+            problems.append(f"{name}: its SHA-256 differs from the manifest's")
+    if problems:
+        raise Refused("the archive differs from the manifest: " + "; ".join(problems))
+    for entry in entries.values():
+        entry["archived"] = doi
+    write_manifest(results, manifest)
+    return sorted(entries)
 
 
 def main(argv: Sequence[str] | None = None) -> int:
@@ -1953,7 +2162,8 @@ def main(argv: Sequence[str] | None = None) -> int:
 
 
 def add_arguments(parser: Any) -> None:
-    parser.add_argument("part", choices=list(BY_NAME))
+    parser.add_argument("part", choices=[*BY_NAME, LIMITS, RECORD_DOI])
+    parser.add_argument("--doi", default=None)
     parser.add_argument("--results", type=Path, default=RESULTS)
     parser.add_argument("--out", type=Path, default=None)
     parser.add_argument("--archive", type=Path, default=None)
@@ -1964,7 +2174,19 @@ def add_arguments(parser: Any) -> None:
 
 
 def run_from(args: Any) -> int:
+    if args.part == LIMITS:
+        found = commit_limits(args.results)
+        print(yaml.safe_dump(found, sort_keys=False), end="")
+        if not found["within"]:
+            print(RULE_LIMITS, file=sys.stderr)
+        return 0 if found["within"] else 1
     try:
+        if args.part == RECORD_DOI:
+            if args.doi is None:
+                raise Refused("record-doi needs --doi https://doi.org/...")
+            names = record_doi(args.doi, args.results)
+            print(f"recorded {args.doi} for {len(names)} archived files")
+            return 0
         entry = run_part(
             args.part,
             results=args.results,

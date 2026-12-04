@@ -15,6 +15,7 @@ import shutil
 from pathlib import Path
 
 import pytest
+from support import lesson_checks
 
 from pbc.products.discovery_lab import (
     calibrate,
@@ -462,21 +463,25 @@ def fake_archive(directory: Path, run: rg.Run, seed: int, k: int) -> None:
     )
 
 
-def test_every_part_on_a_small_case(tmp_path, monkeypatch):
+def every_part_on_a_small_case(tmp_path, monkeypatch):
     stand_ins(monkeypatch)
     monkeypatch.setattr(followup_runs, "check_archive", lambda archive: None)
     monkeypatch.setattr(followup_runs, "ARCHIVED_SESSIONS", 1)  # the stand-in's
     archive = tmp_path / "archive"
     fake_archive(archive, run_of("C7a"), 1, 7)
     c3 = next(r for r in controls.all_runs() if r.key == followup_runs.C3_SECONDARY)
+    # S1 of review round 2 of step 5a: F4-truth runs (C3 at k = 0.0064 and
+    # (b) 1.5 T under S1 to S3), so that the primary and the secondary are
+    # computed from files the orchestration wrote.
     config = Config(
-        keys=("C2a", "(a)"),
+        keys=("C2a", followup_runs.C3_SECONDARY, followup_runs.B_HYPOTHESIS),
         exploratory=(1,),
         confirmatory=(41,),
         calibration_runs=(run_of("C2a"), c3),
         ci_seeds=(1,),
     )
     results = tmp_path / "results"
+    archived = results / followup_runs.ARCHIVE_DIRECTORY
     runners = tmp_path / "runners"
 
     def part(name, **kw):
@@ -497,7 +502,7 @@ def test_every_part_on_a_small_case(tmp_path, monkeypatch):
     entry = part("identity")
     assert entry["status"] == "completed" and not entry.get("identity_failed")
     identity = json.loads((results / "identity.json").read_text())
-    assert identity["identical"] and identity["sessions_compared"] == 1 + 3
+    assert identity["identical"] and identity["sessions_compared"] == 1 + 1 + 3
     assert identity["calibration_digests"] == part1_cal
     assert identity["fields"] == [
         "outcome",
@@ -509,14 +514,20 @@ def test_every_part_on_a_small_case(tmp_path, monkeypatch):
 
     part("same-data-exploratory")
     found = json.loads((results / "same-data-exploratory.json").read_text())
-    (session_found,) = found["sessions"]
-    assert session_found["run"] == "C2a" and session_found["seed"] == 1
+    assert [(x["run"], x["seed"]) for x in found["sessions"]] == [
+        ("C2a", 1),
+        (followup_runs.C3_SECONDARY, 1),
+        ("(b) 1.5 T", 1),
+    ]
+    session_found = found["sessions"][0]
     assert set(session_found["outcomes"]) == {
         "SS, part 1's calibration",
         "MS5, part 1's calibration",
         "MS5, MS5's calibration",
     }
-    path = results / "same-data-exploratory-fits.jsonl.gz"
+    # the per-fit rows go to the archive directory, never beside the manifest
+    assert not (results / "same-data-exploratory-fits.jsonl.gz").exists()
+    path = archived / "same-data-exploratory-fits.jsonl.gz"
     rows = followup_runs.read_jsonl_gz(path)
     assert rows and all(r["ss_equal"] for r in rows)
     # M2 of review 01: every file records F.10's fields, the gzip ones in a
@@ -526,12 +537,13 @@ def test_every_part_on_a_small_case(tmp_path, monkeypatch):
     }
     assert_record(followup_runs.read_jsonl_header(path), both)
     assert_record(found, both)
-    assert {r["member"] for r in rows} == {"F1", "F2"}
+    assert {r["member"] for r in rows if r["run"] == "C2a"} == {"F1", "F2"}
+    assert "F4" in {r["member"] for r in rows if r["run"] == "(b) 1.5 T"}
     part("same-data-confirmatory")
 
     part("runs-ss-confirmatory")
     data = json.loads((results / "controls-ss-confirmatory.json").read_text())
-    assert [e["key"] for e in data["entries"]] == ["C2a"]
+    assert [e["key"] for e in data["entries"]] == ["C2a", followup_runs.C3_SECONDARY]
     assert data["entries"][0]["seeds"] == [41]
     assert (
         data["followup"] == rg.FOLLOWUP_647_DIGEST and data["label"] == "confirmatory"
@@ -540,33 +552,63 @@ def test_every_part_on_a_small_case(tmp_path, monkeypatch):
     assert_record(data, part1_cal)
     assert "withheld_category" in data["entries"][0]["sessions"][0]  # 9a
     assert not (results / "fits-ss-confirmatory.jsonl.gz").exists()
+    assert not (archived / "fits-ss-confirmatory.jsonl.gz").exists()
 
     part("runs-ms5-exploratory")
     data = json.loads((results / "controls-ms5-exploratory.json").read_text())
     assert data["method"] == rg.MS5
     assert data["calibration"] == calibrate.digest(results / "calibration-ms5.json")
-    fits = followup_runs.read_jsonl_gz(results / "fits-ms5-exploratory.jsonl.gz")
+    fits = followup_runs.read_jsonl_gz(archived / "fits-ms5-exploratory.jsonl.gz")
     assert_record(data, both)
     assert followup_runs.read_jsonl_header(
-        results / "fits-ms5-exploratory.jsonl.gz"
+        archived / "fits-ms5-exploratory.jsonl.gz"
     ) == {k: data[k] for k in followup_runs.read_jsonl_header(
-        results / "fits-ms5-exploratory.jsonl.gz")}  # fmt: skip
+        archived / "fits-ms5-exploratory.jsonl.gz")}  # fmt: skip
     assert {(f["run"], f["strategy"]) for f in fits} == {
         ("C2a", "S3"),
-        ("(a)", "S1"),
-        ("(a)", "S2"),
-        ("(a)", "S3"),
+        (followup_runs.C3_SECONDARY, "S3"),
+        ("(b) 1.5 T", "S1"),
+        ("(b) 1.5 T", "S2"),
+        ("(b) 1.5 T", "S3"),
     }
     part("runs-ms5-confirmatory")
 
-    part("primary")
+    entry = part("primary")
+    assert entry["status"] == "completed", entry.get("reason")
     primary = json.loads((results / "primary.json").read_text())
+    f4_runs = [followup_runs.C3_SECONDARY] + [f"(b) 1.5 T {s}" for s in rg.STRATEGIES]
     for label, seed in (("confirmatory", 41), ("exploratory", 1)):
-        assert primary[label]["seeds"] == [seed] and primary[label]["p"] == 1.0
+        found = primary[label]
+        assert "not_computed" not in found and found["seeds"] == [seed]
+        assert sorted(found["per_run"]) == sorted(f4_runs)
+        # X_s and Y_s are the counts of the files the runs parts wrote (part
+        # 1's files for X_s on the exploratory seed)
+        ss_tag = None if label == "exploratory" else "ss-confirmatory"
+        for method, tag in (("SS", ss_tag), ("MS5", f"ms5-{label}")):
+            if tag is None:
+                files = (registered("controls.json"), registered("comparison.json"))
+            else:
+                files = tuple(
+                    json.loads((results / f"{kind}-{tag}.json").read_text())
+                    for kind in ("controls", "comparison")
+                )
+            x, per_run = followup_runs.outside_counts(*files, [seed], config.wanted)
+            assert found["per_seed"][str(seed)][method] == x[seed], (label, method)
+            assert {r: v[method] for r, v in found["per_run"].items()} == per_run
+        assert found["n_plus"] + found["n_minus"] + found["n_0"] == 1
+        assert 0.0 <= found["p"] <= 1.0
     assert_record(primary, both)
-    part("secondary")
+    entry = part("secondary")
+    assert entry["status"] == "completed", entry.get("reason")
     secondary = json.loads((results / "secondary.json").read_text())
     assert_record(secondary, both)
+    for name in ("SS confirmatory", "MS5 confirmatory", "MS5 exploratory"):
+        found = secondary[name]
+        assert "not_computed" not in found, name
+        assert found["C3 at k = 0.0064"]["counts"] is not None, name
+        assert "passed" in found["C3 at k = 0.0064"], name
+        assert found["hypothesis"] is not None, name
+        assert [c["key"] for c in found["controls"]] == ["C2a"], name
     assert set(secondary["multiples_of_ms5_T_at_part_1s_couplings"]) == {
         "0.5",
         "1.5",
@@ -574,9 +616,9 @@ def test_every_part_on_a_small_case(tmp_path, monkeypatch):
     }
 
     part("environment")
-    recording = followup_runs.read_jsonl_gz(results / "recording-environment.jsonl.gz")
+    recording = followup_runs.read_jsonl_gz(archived / "recording-environment.jsonl.gz")
     assert_record(
-        followup_runs.read_jsonl_header(results / "recording-environment.jsonl.gz"),
+        followup_runs.read_jsonl_header(archived / "recording-environment.jsonl.gz"),
         both,
     )
     assert_record(
@@ -584,7 +626,7 @@ def test_every_part_on_a_small_case(tmp_path, monkeypatch):
     )
     kinds = {(r["kind"], r["method"]) for r in recording}
     assert kinds == {
-        (k, m) for k in ("ci", "calibration subset") for m in ("SS", "MS5")
+        (k, m) for k in ("ci", "calibration subset", "f4") for m in ("SS", "MS5")
     }
     part("divergence")
     divergence = json.loads((results / "divergence-mac.json").read_text())
@@ -607,7 +649,9 @@ def test_every_part_on_a_small_case(tmp_path, monkeypatch):
         if readings is None:
             out.mkdir(parents=True)
             for name in ("environment.jsonl.gz", "platform.json"):
-                shutil.copyfile(results / f"recording-{name}", out / name)
+                shutil.copyfile(
+                    followup_runs.located(results, f"recording-{name}"), out / name
+                )
             facts = json.loads((out / "platform.json").read_text())
             job_ = {"runner": "linux-arm64", "attempt": 1}
             (out / "platform.json").write_text(
@@ -642,8 +686,181 @@ def test_every_part_on_a_small_case(tmp_path, monkeypatch):
     manifest = manifest_of(results)
     assert [p["part"] for p in manifest["parts"]] == NAMES
     assert all(p["part1_unchanged"] for p in manifest["parts"])
+    assert all(p["limits"]["within"] for p in manifest["parts"])
     for name, record_ in manifest["files"].items():
-        assert followup_runs.sha256(results / name) == record_["sha256"], name
+        path = followup_runs.located(results, name)
+        assert followup_runs.sha256(path) == record_["sha256"], name
+        assert path.stat().st_size == record_["bytes"], name
+    # the archive: every row file and only those, each named with its part
+    # and "archived" empty until the DOI is recorded
+    gz = {n for n in manifest["files"] if n.endswith(".jsonl.gz")}
+    assert gz == {
+        "same-data-exploratory-fits.jsonl.gz",
+        "same-data-confirmatory-fits.jsonl.gz",
+        "fits-ms5-exploratory.jsonl.gz",
+        "fits-ms5-confirmatory.jsonl.gz",
+        "recording-environment.jsonl.gz",
+        "linux-arm64-environment.jsonl.gz",
+    }
+    for name, record_ in manifest["files"].items():
+        assert ("archived" in record_) == (name in gz), name
+        assert record_.get("archived") is None
+    assert sorted(p.name for p in archived.iterdir()) == sorted(gz)
+    assert not list(results.glob("*.jsonl.gz"))
+    return results, manifest
+
+
+@pytest.fixture(scope="module")
+def small_case(tmp_path_factory):
+    """The orchestration's every part on the small case, run once for the
+    tests that read what it wrote."""
+    monkeypatch = pytest.MonkeyPatch()
+    try:
+        return every_part_on_a_small_case(tmp_path_factory.mktemp("small"), monkeypatch)
+    finally:
+        monkeypatch.undo()  # the stand-ins serve the computation only
+
+
+DOI = "https://doi.org/10.5281/zenodo.1234567"
+
+
+def committable(results: Path, repository: Path) -> list:
+    """What the committed-artifact check reports on the follow-up's files
+    meant for commit (every file beside the manifest), placed at the
+    follow-up's location of a repository holding nothing else."""
+    location = repository / "products/discovery-lab/results/followup-647"
+    location.mkdir(parents=True, exist_ok=True)
+    for path in results.iterdir():
+        if path.is_file():
+            shutil.copyfile(path, location / path.name)
+    files = [p.relative_to(repository) for p in location.iterdir()]
+    return lesson_checks._registered_results(repository, files)
+
+
+def test_the_written_manifest_meets_the_committed_artifact_check_with_its_doi(
+    small_case, tmp_path
+):
+    """Issue 664: the manifest the orchestration wrote, with the DOI
+    recorded, passes the check of ADR 022 decision 8 for a follow-up
+    location; before the DOI it is not committable."""
+    written, manifest = small_case
+    results = tmp_path / "results"
+    shutil.copytree(written, results)
+    before = committable(results, tmp_path / "before")
+    assert {v.page for v in before} == {
+        "products/discovery-lab/results/followup-647/manifest.yaml"
+    }
+    assert all("archived is not a DOI" in v.detail for v in before)
+    # the fields the check requires of a follow-up's manifest
+    for field in lesson_checks._FOLLOWUP_MANIFEST_FIELDS:
+        assert manifest[field], field
+    assert all(p["code"] for p in manifest["parts"])
+
+    names = followup_runs.record_doi(DOI, results)
+    assert committable(results, tmp_path / "after") == []
+    after = manifest_of(results)
+    assert sorted(names) == sorted(
+        n for n, e in after["files"].items() if e.get("archived") == DOI
+    )
+    # nothing but the archived entries' DOI changed
+    for entry in after["files"].values():
+        if entry.get("archived") == DOI:
+            entry["archived"] = None
+    assert after == manifest
+    with pytest.raises(Refused, match="no second DOI"):
+        followup_runs.record_doi("https://doi.org/10.5281/zenodo.7654321", results)
+
+
+def test_the_doi_is_recorded_only_for_an_unchanged_archive_after_the_last_part(
+    small_case, tmp_path
+):
+    written, manifest = small_case
+    results = tmp_path / "results"
+    shutil.copytree(written, results)
+    with pytest.raises(Refused, match="not a DOI"):
+        followup_runs.record_doi("10.5281/zenodo.1234567", results)
+    archive = results / followup_runs.ARCHIVE_DIRECTORY
+    target = archive / "fits-ms5-exploratory.jsonl.gz"
+    kept = target.read_bytes()
+    target.write_bytes(kept + b"x")
+    with pytest.raises(Refused, match=r"fits-ms5-exploratory\.jsonl\.gz: .* bytes"):
+        followup_runs.record_doi(DOI, results)
+    target.write_bytes(kept[:-1] + bytes([kept[-1] ^ 1]))
+    with pytest.raises(Refused, match="SHA-256 differs"):
+        followup_runs.record_doi(DOI, results)
+    target.unlink()
+    with pytest.raises(Refused, match="missing"):
+        followup_runs.record_doi(DOI, results)
+    target.write_bytes(kept)
+    # a part that can still run: the archive is published after the last
+    shortened = manifest | {"parts": manifest["parts"][:-1]}
+    followup_runs.write_manifest(results, shortened)
+    with pytest.raises(Refused, match=r"after the last part.*divergences"):
+        followup_runs.record_doi(DOI, results)
+    assert manifest_of(results) == shortened  # a refusal changes nothing
+    # after a failed identity check no later part can run
+    stopped = manifest | {
+        "parts": [
+            p | {"identity_failed": True} if p["part"] == "identity" else p
+            for p in manifest["parts"][:2]
+        ]
+    }
+    followup_runs.write_manifest(results, stopped)
+    assert followup_runs.remaining_parts(followup_runs.recorded(stopped)) == []
+    followup_runs.record_doi(DOI, results)
+    # the command line
+    followup_runs.write_manifest(results, manifest)
+    assert cli(["followup", "record-doi", "--results", str(results)]) == 2
+    assert cli(["followup", "record-doi", "--doi", DOI, "--results", str(results)]) == 0
+    assert cli(["followup", "record-doi", "--doi", DOI, "--results", str(results)]) == 2
+
+
+def test_the_limits_are_reported_and_a_part_above_one_stops_the_orchestration(
+    small_case, tmp_path, monkeypatch, capsys
+):
+    written, _ = small_case
+    found = followup_runs.commit_limits(written)
+    # the follow-up's committed files with part 1's, never an archived one
+    assert found["within"] and found["total"] == sum(found["files"].values())
+    assert set(found["files"]) >= {
+        f"products/discovery-lab/results/registered/{n}"
+        for n in ("calibration.json", "controls.json", "comparison.json")
+    }
+    shown = {Path(n).name for n in found["files"]}
+    assert "primary.json" in shown and "manifest.yaml" not in shown
+    assert not any(n.endswith(".jsonl.gz") for n in shown)
+    assert (followup_runs.FILE_LIMIT, followup_runs.TOTAL_LIMIT) == (
+        lesson_checks.REGISTERED_FILE_LIMIT,
+        lesson_checks.REGISTERED_TOTAL_LIMIT,
+    )
+    assert cli(["followup", "limits", "--results", str(written)]) == 0
+    assert "within: true" in capsys.readouterr().out
+
+    # a part whose file is above the limit per file: recorded, reported, and
+    # every later part refused for the owner; nothing is moved or dropped
+    monkeypatch.setattr(followup_runs, "FILE_LIMIT", 100)
+    fake_parts(monkeypatch, {"calibration": {"ms5_usable": True}})
+    results = tmp_path / "results"
+    entry = run_part("calibration", results, TINY, quiet)
+    assert entry["limits"]["within"] is False
+    assert (
+        "products/discovery-lab/results/registered/controls.json"
+        in (entry["limits"]["above"])
+    )
+    assert (results / "calibration.json").is_file()
+    with pytest.raises(Refused, match="stopped for the owner"):
+        run_part("identity", results, TINY, quiet)
+    assert cli(["followup", "limits", "--results", str(results)]) == 1
+    monkeypatch.setattr(
+        followup_runs, "FILE_LIMIT", lesson_checks.REGISTERED_FILE_LIMIT
+    )
+    monkeypatch.setattr(followup_runs, "TOTAL_LIMIT", 1000)
+    assert followup_runs.commit_limits(results)["total_above"] is True
+
+
+def test_every_part_on_a_small_case(small_case):
+    _, manifest = small_case
+    assert [p["part"] for p in manifest["parts"]] == NAMES
 
 
 def assert_record(record, calibrations):
@@ -785,7 +1002,9 @@ def test_a_group_reached_after_the_sixth_attempt_is_not_examined(tmp_path):
     rows = [{"kind": "calibration subset", "method": "SS", "recomputed": [1.0]}]
     results, work = tmp_path / "results", tmp_path / "work"
     work.mkdir()
-    followup_runs.write_jsonl_gz(results / "recording-environment.jsonl.gz", rows, {})
+    followup_runs.write_jsonl_gz(
+        followup_runs.located(results, "recording-environment.jsonl.gz"), rows, {}
+    )
     x86 = [
         (f"{i}-x86", {"runner": "linux-x86-64", "attempt": i}, epyc if i == 7 else avx)
         for i in range(1, 8)
