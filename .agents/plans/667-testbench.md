@@ -13,8 +13,10 @@ changed only this file, the handoff note, and the completion record, called
 no provider, held no key, and ran no heavy verification (a registered
 computation of Issue #647 was running on the machine).
 
-**This is the plan only.** Nothing is built. The owner reads it, answers the
-questions at the end, and starts part 1 on the Issue. The plan promises no
+**This is the plan only.** Nothing is built. The owner answered the
+questions on 2026-12-04; the section "The owner's decisions (2026-12-04)" at
+the end states them, and they bind every part. The owner starts part 1 on
+the Issue. The plan promises no
 outcome of an evaluation: it fixes what is measured, how, and what the
 reports show, never what they will say.
 
@@ -96,13 +98,13 @@ On 2026-12-04, this branch at 93753ff (`main`):
 | Item | Holds? | Where this plan settles it, or what the owner decides |
 |---|---|---|
 | B-1. No pre-registered statistical experiment; descriptive reports per task; one sealed final evaluation through `pbc.evidence` | **Holds.** | "The sealed final evaluation". Its traces are replay fixtures, its numbers are recomputed by the build; nothing goes under `results/` (question Q5). |
-| B-2. One candidate, the physics lab's agent route; two non-agent baselines; other agents through the interface, not evaluated | **Holds only with a reading the owner confirms.** The agent route is defined on the physics lab's three protocols, with tools `measure_point`, `measure_ringdown`, `measure_amplitude`. It has no notion of a conceptual question or a picture. On the tasks of F149 and F150 the candidate can only be **the route's configuration** (provider client, model, harness, budget rules, `MeteredClient`), given each task's own tools. | Question Q1. Recommended: the candidate is the route's configuration, named and digested as one version, run on every task with the task's tools; on the physics lab's protocols it is the route itself. |
-| B-2, the baselines | **Holds, with one gap.** For the experiment tasks the repository has deterministic workflows and random selection (`benchmark.baselines`, `random_fit`, `tasks.world_baselines`, `world_random_fit`, `robustness.baseline`, the physics lab's `scripted` and `adaptive` routes). For the question tasks it has only chance (`quality.by_category`, `chance_distribution`); no deterministic workflow answers a conceptual question. | "The baselines". The second baseline of the question tasks is a fixed rule (first option, middle of the numeric range), new but trivial, labelled as a floor and not as a method; question Q3. |
+| B-2. One candidate, the physics lab's agent route; two non-agent baselines; other agents through the interface, not evaluated | **Holds with the reading the owner confirmed (decision Q1).** The agent route is defined on the physics lab's three protocols, with tools `measure_point`, `measure_ringdown`, `measure_amplitude`. It has no notion of a conceptual question or a picture. On the tasks of F149 and F150 the candidate can only be **the route's configuration** (provider client, model, harness, budget rules, `MeteredClient`), given each task's own tools. | Decision Q1: the candidate is the route's configuration, named and digested as one version, run on every task with the task's tools; on the physics lab's protocols it is the route itself. |
+| B-2, the baselines | **Holds, with one gap.** For the experiment tasks the repository has deterministic workflows and random selection (`benchmark.baselines`, `random_fit`, `tasks.world_baselines`, `world_random_fit`, `robustness.baseline`, the physics lab's `scripted` and `adaptive` routes). For the question tasks it has only chance (`quality.by_category`, `chance_distribution`); no deterministic workflow answers a conceptual question. | "The baselines". The second baseline of the question tasks is a fixed rule (first option, middle of the numeric range), new but trivial, labelled as a floor and not as a method; the lab tasks have no random baseline, and their second column is an additional reference run (decision Q3). |
 | B-3. Tasks reused from F149 and F150, no new task families | **Holds for the task families; does not hold for the default candidate's own tasks.** The Issue names the physics lab's agent route as the default; its tasks are F145's protocols, not F149's or F150's. Leaving them out would evaluate the default candidate only away from the tasks it was built for. | "The task set": F145's frequency-response and LED-pair campaigns are added as tasks of an earlier product, on the simulator, with no new family. New *instances* (sealed seeds, sealed settings) of existing families are made for the sealed split; question Q2. |
 | B-3, the task kinds without a fixture | Every kind has one (table under "The task set"); but no kind has a fixture **of the default candidate made by a model**. | Part 1 replays scripted placeholders of the candidate, labelled; the live evaluation makes the first model traces. |
 | B-4. One live evaluation within EUR 50; everything else replay; CI never depends on a provider | **Holds.** | "The live evaluation": estimate about EUR 21 to 42 (USD list prices at 1 USD = 1 EUR), metered with a hard stop at the ceiling. |
 | B-5. Two parts: 1 product with fixtures and tests, 2 live evaluation and page; a static HTML report | **Holds, with two small additions that are not parts of the build.** The live evaluation is recorded between the two parts by the owner or the supervisor (no session calls a provider), and the starter's first pin bump is the small Level 3 change after part 2 merges (the Issue's rule). | "The parts". |
-| B-6. Diagram-interpretation tasks: replay of committed answers only, or in full | **Open; the owner decides.** | "B-6: the two options with their cost", question Q4. Recommended: in full. |
+| B-6. Diagram-interpretation tasks: replay of committed answers only, or in full | **Decided: in full (F).** | "B-6: the two options with their cost"; decision Q4. |
 
 ## The parts of the Issue
 
@@ -210,7 +212,7 @@ reviewers, and the testbench's regression detection (below) reuses their
 idea, not their cases.
 
 The earlier recorded runs in the fixture column are **not** results of the
-candidate. Their use is Q6: by default the testbench reads them in place to
+candidate. Their use is decision Q6: the testbench reads them in place to
 show the evaluator working on real model runs of the same tasks, reported in
 a separate section labelled "earlier recorded runs of the lessons (other
 agent configurations), not the candidate", never mixed with the candidate's
@@ -246,14 +248,17 @@ prior exposure to their values is excluded; to the families it is not.
 
 ## The baselines (B-2)
 
-Two non-agent baselines per task, each with the task's information and
-budget:
+Non-agent comparisons per task, each with the task's information and
+budget. Baseline B is a random baseline only where one exists: the lab tasks
+T7 and T8 have none, and their second column is an **additional reference
+run**, never labelled "random" or "baseline B" in a report, a table, or the
+code:
 
-| Task kind | Baseline A: deterministic workflow | Baseline B: random |
+| Task kind | Baseline A: deterministic workflow | Baseline B: random, or the additional reference run |
 |---|---|---|
 | T1, T2 questions | a fixed rule: the first option, the middle of a numeric range (new, a floor, not a method; Q3) | uniform guessing, its distribution exact (`quality.chance_distribution`), no sampling |
 | T3 to T6 discovery | `benchmark.baselines` / `tasks.world_baselines` / `robustness.baseline` (the existing grid and least-squares workflows) | `random_fit` / `world_random_fit` over the repository's seeds, the spread over seeds as its uncertainty |
-| T7, T8 lab | F145's `scripted` route (the plan's sweep) | F145's `adaptive` policy is not random; Baseline B here is the scripted route at another seed of the simulated noise, so the variation of a fixed workflow is shown. The adaptive policy is shown beside them as the physics lab's own comparison (Q3) |
+| T7, T8 lab | F145's `scripted` route (the plan's sweep) | **No random baseline.** An additional reference run: the scripted route at another seed of the simulated noise, shown under the heading "additional reference run (same scripted route, another noise seed)". It shows the variation of one fixed workflow; it is not an independent method and not a baseline. The adaptive policy is shown beside them as the physics lab's own comparison (decision Q3) |
 
 "Models without tools" (B3.3) is AE3's subject and stays there: its plain
 runs are among the earlier recorded runs of Q6, not a baseline of this
@@ -292,10 +297,13 @@ feature.
   the report says so; no test of a difference between candidate and
   baseline is made (B-1).
 - **No aggregate alone** (criterion 2): the report's first table is per
-  task; an overall line, if shown at all, sits under it, names what it
-  sums, and carries its interval. A structural test fails a report whose
-  per-task table is missing, whose rows lack a baseline, an interval, a
-  cost, or a failure column, or whose headline is a single number.
+  task, and **no report shows an overall or composite score**: no line,
+  row, headline, or figure combines the scores of different tasks (the
+  owner's decision of 2026-12-04). Sums of cost and counts of runs and of
+  failures are bookkeeping, not scores, and may be totalled. A structural
+  test fails a report whose per-task table is missing, whose rows lack a
+  comparison, an interval, a cost, or a failure column, or that holds any
+  score combined over tasks.
 - **Execution modes** in every record: `replay` (a committed trace
   re-executed), `live` (recorded now, on the learner's machine),
   `scripted placeholder`, and, for T7 and T8, `simulated` for the bench.
@@ -379,7 +387,7 @@ from disk.
 
 ## B-6: the two options with their cost
 
-| | Option R: replay of committed answers only | Option F: in full (recommended) |
+| | Option R: replay of committed answers only | Option F: in full (decided, Q4) |
 |---|---|---|
 | What the candidate does on T2 | nothing: T2 is scored on `replay-picturetask.json`, a run of another agent configuration (Opus 5.5 in a Claude Code session, F149) | the candidate answers the nine questions with the two pictures in the live evaluation, like T1 without them |
 | What the report can say of the candidate on diagram interpretation | nothing; the block's B3.C requirement "diagram interpretation" is met for the product (it can evaluate such a task) and not for the candidate | the candidate's per-category score with and without pictures (T2 against T1), on its own runs |
@@ -391,9 +399,9 @@ from disk.
 
 Recorded by the owner or the supervisor, from the merged commit of part 1,
 on the owner's go, with the owner's key; the session that builds never
-calls a provider. The candidate's model is the owner's choice (Q7;
-recommended claude-opus-5-5 through the Anthropic API, the model of the
-newer lesson traces).
+calls a provider. The candidate's model is claude-opus-5-5 through
+the Anthropic API (decision Q7), the model of the newer lesson traces; the
+supervisor session records (decision Q8).
 
 **Estimate, not a promise** (tokens from the existing traces' sizes: 2 to 7
 model calls per question or discovery run, up to about 30 per lab campaign;
@@ -463,17 +471,36 @@ and baselines; changes to AE1 to AE6, their modules, or their fixtures; any
 change to the physics lab, the discovery lab, the research workspace, their
 registrations, results, or pages; hardware.
 
-## Open questions for the owner
+## The owner's decisions (2026-12-04)
 
-Each with a recommendation; nothing is built before the answers.
+The owner answered Q1 to Q8 on 2026-12-04 (Issue #667). These are decided;
+an implementing session applies them as written and reinterprets none. A
+case they do not cover is a question for the owner, not a choice of the
+session.
 
-| # | Question | Options | Recommendation |
-|---|---|---|---|
-| Q1 | What is "the physics lab's agent route" as a candidate on the tasks of F149 and F150? | a. its configuration (client, model, harness, budget rules, metering), given each task's tools; b. the route only on T7 and T8, and a second candidate on T1 to T6 (against B-2's one candidate); c. only T7 and T8 (against B3.C's conceptual and diagram tasks) | **a**: one candidate, every task kind, one digest |
-| Q2 | The task set and the sealed split | a. T1 to T8 as above, with F145's two campaigns added to F149's and F150's families, and sealed new instances (seeds, settings) of existing families; b. without T7 and T8 (B-3 to the letter; the default candidate then never runs its own tasks) | **a**; the prior-knowledge condition of T3 and T4 is `none` (the hardest, and the one where prior knowledge matters least to a hidden world), unless the owner prefers `full` |
-| Q3 | The second baseline where the repository has none | a. the question tasks' fixed rule and the lab's scripted route at another seed, as above; b. chance only for the questions and the adaptive policy for the lab, labelled not a random baseline | **a**, labelled a floor |
-| Q4 | B-6: diagram tasks | R. replay of committed answers only; F. in full, live with pictures | **F**: about EUR 2 of the ceiling, existing clients and scorer |
-| Q5 | Where the sealed evaluation's results live | a. only its traces, as fixtures; every number regenerated by the build (ADR 022 unchanged, Level 2); b. also its ledger and tables under a results location (needs the sealed evaluation read as "registered beforehand", an ADR 022 amendment, Level 3) | **a** |
-| Q6 | The lessons' recorded runs (the fixture column) | a. read in place, never copied, declared in a digest-inputs.toml (ADR 014 addendum), shown only in a separate "earlier recorded runs" section; b. copied byte for byte into products/testbench/fixtures/ with a digest test; c. not used | **a**: ADR 022 decision 8 places the product's own traces; these are the lessons' runs, owned by their lessons. If the owner reads decision 8 as covering them, **b** |
-| Q7 | The candidate's model for the live evaluation | claude-opus-5-5; claude-sonnet-5-5 (about half the cost); another provider | **claude-opus-5-5** through the Anthropic API |
-| Q8 | Who records, and when | the owner; the supervisor session with the owner's key, after part 1 merges and no registered computation runs | the supervisor, on the owner's go on the Issue, with the rules of "The live evaluation" |
+| # | Subject | Decided |
+|---|---|---|
+| Q1 | The candidate on the tasks of F149 and F150 | **a.** One candidate: the route's configuration (provider client, model, harness, budget rules, metering), given each task's own tools; on T7 and T8 the route itself, unchanged. **What is evaluated is the full agent configuration, not the model alone**, and every report says so. The candidate's digest covers the task-specific prompts and the tools (allowlist) of every task, and they are recorded with each run. |
+| Q2 | The task set and the sealed split | **a.** T1 to T8, with sealed new instances (seeds, settings) of the existing families; the prior-knowledge condition of T3 and T4 is `none`. |
+| Q3 | The second comparison where the repository has no random baseline | **a.** The question tasks get the fixed rule, labelled a floor. The lab tasks get the scripted route at another noise seed, **presented as an additional reference run, not as an independent method** and not as a random baseline. |
+| Q4 | B-6, the diagram tasks | **F.** In full, live with pictures. **The conditions of T1 and T2 are kept as equal as possible** (the same questions, order, prompt wording apart from the pictures, model settings, limits, and number of repeats), so that a difference can be read as the pictures' effect. Every remaining difference is listed in the report. |
+| Q5 | Where the sealed evaluation's results live | **a.** Only the traces, as replay fixtures; every number regenerated by the build. ADR 022 unchanged. |
+| Q6 | The lessons' recorded runs | **a.** Read in place, never copied, declared in a digest-inputs.toml, shown only in a separate "earlier recorded runs" section. |
+| Q7 | The candidate's model in the live evaluation | **claude-opus-5-5** through the Anthropic API. |
+| Q8 | Who records, and when | **The supervisor session**, with the owner's key, on the owner's go on the Issue, after part 1 merges and while no registered computation runs. |
+
+Further decisions of the same date, binding on every part:
+
+- **The evaluation configuration is fixed before the live evaluation.** The
+  candidate's configuration, the task set, the sealed instances, the
+  repeats, and the cut order are committed and their digest recorded before
+  the first live call.
+- **The sealed results are not used to improve the candidate afterwards.**
+  No prompt, tool, setting, or task changes after a sealed result is seen;
+  a later change is a new candidate version with its own digest, and it is
+  not re-run on the sealed instances within this feature.
+- **The hard budget of EUR 50 holds.** Every failure and every incomplete
+  run is reported, with its class and its cost; none is dropped or re-run
+  silently.
+- **No extension of the scope, no further task families, and no composite
+  overall score.**
