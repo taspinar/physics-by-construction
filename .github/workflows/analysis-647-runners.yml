@@ -1,0 +1,60 @@
+# Temporary, on the analysis branch only (Issue #647, step 5b); never merged.
+# Runs the runner jobs of registration F.9 (ii) and (iii) on GitHub-hosted
+# runners, read-only: nothing is committed, the outputs are artifacts. Each
+# job is one attempt of its runner (at most six per runner, F.9 ii).
+name: analysis-647-runners
+
+on:
+  push:
+    branches: [analysis/647-runners]
+    paths: [.github/workflows/analysis-647-runners.yml]
+
+permissions:
+  contents: read
+
+jobs:
+  attempt:
+    name: ${{ matrix.runner }}-${{ matrix.attempt }}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 340
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {runner: linux-x86-64, os: ubuntu-24.04, attempt: 1}
+          - {runner: linux-x86-64, os: ubuntu-24.04, attempt: 2}
+          - {runner: linux-x86-64, os: ubuntu-24.04, attempt: 3}
+          - {runner: linux-arm64, os: ubuntu-24.04-arm, attempt: 1}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: The archive of the platform analysis (F.9 iii)
+        if: matrix.runner == 'linux-x86-64'
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: f148-part1-platform-analysis-v1.1
+          path: platform-analysis
+          persist-credentials: false
+      - uses: ./.github/actions/prepare
+      - name: Processor
+        run: |
+          mkdir -p out
+          lscpu > out/lscpu.txt
+          grep -m1 "model name" /proc/cpuinfo || true
+      - name: Environment (F.9 ii)
+        run: >
+          uv run --locked python -m pbc.products.discovery_lab followup environment
+          --out out/environment --runner ${{ matrix.runner }} --attempt ${{ matrix.attempt }}
+      - name: Divergence (F.9 iii)
+        if: matrix.runner == 'linux-x86-64'
+        run: >
+          uv run --locked python -m pbc.products.discovery_lab followup divergence
+          --archive platform-analysis/analysis/platform/archive --readings x86
+          --out out/divergence --runner ${{ matrix.runner }} --attempt ${{ matrix.attempt }}
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: always()
+        with:
+          name: ${{ matrix.runner }}-${{ matrix.attempt }}
+          path: out
+          retention-days: 30
