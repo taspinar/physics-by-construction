@@ -1335,17 +1335,32 @@ _ARCHIVED = {
 
 
 def followup_manifest(named: dict[str, str], /, **fields: Any) -> str:
-    """A follow-up's manifest as its orchestration writes it (Issue #647):
-    the code identity per part, not at the top; ``fields`` replace its
-    fields, None removes one."""
+    """A follow-up's manifest in the shape its orchestration writes it
+    (Issue #647, ``followup_runs.load_manifest`` and ``run_part``; Issue
+    #664): the code identity per part (the package digest, beside the
+    commit), not at the top; per file its SHA-256, size, and part. The
+    part's other records (status, platform, seeds, part 1's digests) are
+    left out: the check reads none of them. ``fields`` replace its fields,
+    None removes one."""
     data = {
+        "experiment": "The follow-up of F148 (Issue #647)",
         "registration": "2" * 64,
-        "registration_file": ".agents/plans/647-registration.md",
+        "registration_file": "products/discovery-lab/registration-647.md",
         "part1_registration": "0" * 64,
         "provenance": "computed one part at a time in the registered order",
-        "parts": [{"part": "calibration", "code": {"commit": "b" * 40}}],
+        "archive": "a file whose entry holds archived is not committed",
+        "parts": [
+            {
+                "part": "calibration",
+                "step": 3,
+                "status": "completed",
+                "code": "c" * 64,
+                "commit": "b" * 40,
+            }
+        ],
         "files": {
-            name: {"sha256": sha, "part": "calibration"} for name, sha in named.items()
+            name: {"sha256": sha, "bytes": 37, "part": "calibration"}
+            for name, sha in named.items()
         },
         **fields,
     }
