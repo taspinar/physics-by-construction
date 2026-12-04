@@ -147,6 +147,8 @@ run one named part at a time, in the order of its F.10, and write to
 ```sh
 uv run python -m pbc.products.discovery_lab followup calibration
 uv run python -m pbc.products.discovery_lab followup identity
+# once, for the two session files identity wrote plain before 2026-12-04:
+uv run python -m pbc.products.discovery_lab followup compress
 # ... same-data-exploratory, same-data-confirmatory, runs-ss-confirmatory,
 # runs-ms5-exploratory, runs-ms5-confirmatory, primary, secondary,
 # environment, divergence --archive DIR, environments --runners DIR,
@@ -186,6 +188,31 @@ of every file meant for commit and their total with every other registered
 result (part 1's included) are checked against 2 MiB per file and 8 MiB in
 all; a part above a limit is recorded with it and stops every later part
 for the owner. Nothing is moved to the archive, split, or dropped to fit.
+
+The session files (`controls-<tag>.json` and `comparison-<tag>.json` of the
+identity part and of the three runs parts, a fixed list by kind in
+`followup_runs.COMPRESSED_KINDS`) are committed gzip-compressed as
+`<name>.gz` (the owner's decision of 2026-12-04, after the identity part's
+two files, 2,784,226 and 2,142,533 bytes, passed 2 MiB): the compressed
+file holds exactly the bytes the part's writer produced, and the gzip stream
+is byte-reproducible (no file name, modification time 0, level 9). Its
+manifest entry holds the SHA-256 and size of the committed file, which the
+committed-artifact check reads, and `content_sha256` and `content_bytes`,
+those of the JSON it decompresses to. Every other file stays plain JSON;
+the limits count the committed, compressed files. The identity part ran
+before that decision and wrote its two session files plain; `compress`
+converts them: it checks each plain file against the manifest, writes
+`<name>.gz`, checks that it decompresses to the same bytes, moves the plain
+file's SHA-256 and size to the content fields of the renamed entry, records
+the conversion under `conversions` (what, when, the code identity, the
+commit), and only then removes the plain file. It recomputes nothing,
+changes no part's record, and refuses when a check fails or a file would be
+overwritten. The stop of the limits rule is lifted only by the state it
+protects: a later part runs when every file that was above a limit has a
+recorded conversion and the committed files are within both limits at that
+moment; no option overrides it. The code identity recorded by the parts
+before the conversion differs from that of the later parts, by design:
+each part records its own.
 No result of the follow-up is computed yet.
 
 The files and their fields (a draft for the capstone page, which shows both
@@ -200,12 +227,13 @@ line, `{"header": ...}`.
   wall-clock seconds, the code identity, the commit, the platform, the
   seeds, the calibrations' digests, the files, and the SHA-256 of part 1's
   eight files before and after, and the limits found after the part; per
-  file its SHA-256, size, and part, and for an archived file `archived`
-  (the DOI).
+  file its SHA-256, size, and part, for an archived file `archived`
+  (the DOI), and for a compressed file `content_sha256` and
+  `content_bytes`; under `conversions` each run of `compress`.
 - `calibration-ms5.json`: MS5's calibration, in the form of part 1's
   `calibration.json`, with `method: MS5`.
-- `identity.json`, `controls-identity-ss.json`,
-  `comparison-identity-ss.json`: SS on seeds 1 to 40 recomputed and the
+- `identity.json`, `controls-identity-ss.json.gz`,
+  `comparison-identity-ss.json.gz`: SS on seeds 1 to 40 recomputed and the
   fields compared with part 1's files (F.9 i).
 - `same-data-<label>.json` and `same-data-<label>-fits.jsonl.gz` (archived; label
   exploratory or confirmatory): per fit chi^2 under SS and MS5, the time
@@ -213,8 +241,8 @@ line, `{"header": ...}`.
   session the S1 outcome under SS and MS5 with part 1's calibration and
   under MS5 with its own; per seed the counts of "outside the family"
   over the 15 distinct sets of S1 readings (F.7, diagnostics).
-- `controls-<method>-<label>.json`, `comparison-<method>-<label>.json`:
-  the runs of F.5, in the form of part 1's files, with the method, the
+- `controls-<method>-<label>.json.gz`, `comparison-<method>-<label>.json.gz`:
+  the runs of F.5, in the form of part 1's files (compressed), with the method, the
   label, and the seeds; `fits-ms5-<label>.jsonl.gz` (archived): every fit
   of the MS5 sessions.
 - `primary.json`: the primary test of F.6 on the confirmatory seeds and,

@@ -10,6 +10,7 @@ calibration subset are stood in for by part 1's values.
 """
 
 import gzip
+import hashlib
 import json
 import shutil
 from pathlib import Path
@@ -45,6 +46,12 @@ def run_of(key: str) -> rg.Run:
 
 def quiet(*args):
     return None
+
+
+def result(results: Path, name: str):
+    """A results file by the name its writer gives it, read where the
+    orchestration put it (``<name>.gz`` for a compressed kind)."""
+    return followup_runs.read_json(followup_runs.located(results, name))
 
 
 # -- MIN1: the calibration of another method is refused ----------------------------
@@ -542,7 +549,7 @@ def every_part_on_a_small_case(tmp_path, monkeypatch):
     part("same-data-confirmatory")
 
     part("runs-ss-confirmatory")
-    data = json.loads((results / "controls-ss-confirmatory.json").read_text())
+    data = result(results, "controls-ss-confirmatory.json")
     assert [e["key"] for e in data["entries"]] == ["C2a", followup_runs.C3_SECONDARY]
     assert data["entries"][0]["seeds"] == [41]
     assert (
@@ -555,7 +562,7 @@ def every_part_on_a_small_case(tmp_path, monkeypatch):
     assert not (archived / "fits-ss-confirmatory.jsonl.gz").exists()
 
     part("runs-ms5-exploratory")
-    data = json.loads((results / "controls-ms5-exploratory.json").read_text())
+    data = result(results, "controls-ms5-exploratory.json")
     assert data["method"] == rg.MS5
     assert data["calibration"] == calibrate.digest(results / "calibration-ms5.json")
     fits = followup_runs.read_jsonl_gz(archived / "fits-ms5-exploratory.jsonl.gz")
@@ -589,7 +596,7 @@ def every_part_on_a_small_case(tmp_path, monkeypatch):
                 files = (registered("controls.json"), registered("comparison.json"))
             else:
                 files = tuple(
-                    json.loads((results / f"{kind}-{tag}.json").read_text())
+                    result(results, f"{kind}-{tag}.json")
                     for kind in ("controls", "comparison")
                 )
             x, per_run = followup_runs.outside_counts(*files, [seed], config.wanted)
@@ -707,6 +714,43 @@ def every_part_on_a_small_case(tmp_path, monkeypatch):
         assert record_.get("archived") is None
     assert sorted(p.name for p in archived.iterdir()) == sorted(gz)
     assert not list(results.glob("*.jsonl.gz"))
+    # the owner's decision of 2026-12-04: the session files of the identity
+    # part and of the three runs parts are committed compressed, each entry
+    # with the committed file's SHA-256 and size and its content's, the
+    # compressed file exactly the deterministic gzip of the content
+    compressed = {
+        f"{kind}-{tag}.json.gz"
+        for kind in ("controls", "comparison")
+        for tag in (
+            "identity-ss",
+            "ss-confirmatory",
+            "ms5-exploratory",
+            "ms5-confirmatory",
+        )
+    }
+    assert {n for n, e in manifest["files"].items() if "content_sha256" in e} == (
+        compressed
+    )
+    assert {p.name for p in results.glob("*.gz")} == compressed
+    assert not [
+        p.name for p in results.iterdir() if followup_runs.compressed_kind(p.name)
+    ]
+    for name in compressed:
+        record_ = manifest["files"][name]
+        packed = (results / name).read_bytes()
+        content = gzip.decompress(packed)
+        assert followup_runs.compress(content) == packed, name
+        assert len(content) == record_["content_bytes"], name
+        assert hashlib.sha256(content).hexdigest() == (record_["content_sha256"])
+        assert set(record_) == {
+            "sha256", "bytes", "part", "content_sha256", "content_bytes"
+        }  # fmt: skip
+    parts = {p["part"]: p for p in manifest["parts"]}
+    assert set(parts["identity"]["files"]) >= {
+        "controls-identity-ss.json.gz",
+        "comparison-identity-ss.json.gz",
+    }
+    assert manifest["compressed"] == followup_runs.COMPRESSED_STATEMENT
     return results, manifest
 
 
@@ -758,6 +802,18 @@ def test_the_written_manifest_meets_the_committed_artifact_check_with_its_doi(
 
     names = followup_runs.record_doi(DOI, results)
     assert committable(results, tmp_path / "after") == []
+    # the compressed session files are committed and pass the check by the
+    # SHA-256 of the committed (compressed) file
+    location = tmp_path / "after/products/discovery-lab/results/followup-647"
+    assert (location / "controls-identity-ss.json.gz").is_file()
+    changed = location / "comparison-ms5-exploratory.json.gz"
+    changed.write_bytes(
+        followup_runs.compress(gzip.decompress(changed.read_bytes()) + b" ")
+    )
+    files = [p.relative_to(tmp_path / "after") for p in location.iterdir()]
+    (problem,) = lesson_checks._registered_results(tmp_path / "after", files)
+    assert problem.page.endswith("comparison-ms5-exploratory.json.gz")
+    assert "SHA-256 differs" in problem.detail
     after = manifest_of(results)
     assert sorted(names) == sorted(
         n for n, e in after["files"].items() if e.get("archived") == DOI
@@ -1054,3 +1110,163 @@ def test_the_platform_comparisons_need_their_recording_part_completed(tmp_path):
         assert f"{part} is recorded failed (OSError: x)" in found["reason"]
         (written,) = work.iterdir()
         assert json.loads(written.read_text())["not_computed"]
+
+
+# -- the compressed session files (the owner's decision of 2026-12-04) ----------------
+
+
+def test_the_compressed_kinds_are_a_fixed_list_by_kind():
+    for tag in (
+        "identity-ss",
+        "ss-confirmatory",
+        "ms5-exploratory",
+        "ms5-confirmatory",
+    ):
+        for kind in ("controls", "comparison"):
+            name = f"{kind}-{tag}.json"
+            assert followup_runs.compressed_kind(name), name
+            assert followup_runs.committed_name(name) == name + ".gz"
+            assert followup_runs.located(Path("r"), name) == Path("r") / (name + ".gz")
+    for name in (
+        "calibration-ms5.json",
+        "identity.json",
+        "same-data-exploratory.json",
+        "primary.json",
+        "secondary.json",
+        "recording-platform.json",
+        "divergence-mac.json",
+        "divergence-x86.json",
+        "environments.json",
+        "divergences.json",
+        "fits-ms5-exploratory.jsonl.gz",
+        "controls-identity-ss.json.gz",
+    ):
+        assert not followup_runs.compressed_kind(name), name
+        assert followup_runs.committed_name(name) == name
+
+
+def test_the_compression_is_deterministic_and_exact():
+    content = json.dumps({"entries": list(range(1000))}, indent=1).encode() + b"\n"
+    packed = followup_runs.compress(content)
+    assert followup_runs.compress(content) == packed
+    assert gzip.decompress(packed) == content
+    # no file name, the modification time 0 (RFC 1952: FLG and MTIME)
+    assert packed[3] == 0 and packed[4:8] == b"\0\0\0\0"
+    # the fixed level
+    assert packed == gzip.compress(content, compresslevel=9, mtime=0)
+
+
+ABOVE = 700_000  # above part 1's largest file (controls.json, 658,177 bytes)
+
+
+def stopped_at_the_limits(tmp_path, monkeypatch):
+    """The state of step 5b on 2026-12-04, on stand-ins: ``identity`` wrote
+    its session files plain (the code before the owner's decision), one of
+    them above the limit per file, and the limits rule stopped the later
+    parts. Returns the results directory and the plain file's bytes."""
+    content = (
+        json.dumps({"entries": [{"seed": s, "outcome": "x"} for s in range(25000)]})
+        + "\n"
+    ).encode()
+    assert len(content) > ABOVE
+
+    def identity(ctx):
+        (ctx.work / "controls-identity-ss.json").write_bytes(content)
+        (ctx.work / "comparison-identity-ss.json").write_text('{"entries": []}\n')
+        (ctx.work / "identity.json").write_text('{"identical": true}\n')
+        return {"status": "completed"}
+
+    fake_parts(monkeypatch, {"calibration": {"ms5_usable": True}, "identity": identity})
+    monkeypatch.setattr(followup_runs, "FILE_LIMIT", 680_000)
+    monkeypatch.setattr(followup_runs, "COMPRESSED_KINDS", ())  # the code before
+    results = tmp_path / "results"
+    run_part("calibration", results, TINY, quiet)
+    entry = run_part("identity", results, TINY, quiet)
+    assert entry["limits"]["within"] is False
+    assert [Path(n).name for n in entry["limits"]["above"]] == [
+        "controls-identity-ss.json"
+    ]
+    monkeypatch.undo()
+    fake_parts(monkeypatch, {})
+    monkeypatch.setattr(followup_runs, "FILE_LIMIT", 680_000)
+    return results, content
+
+
+def test_the_conversion_lifts_the_limits_stop_only_when_the_state_holds(
+    tmp_path, monkeypatch, capsys
+):
+    results, content = stopped_at_the_limits(tmp_path, monkeypatch)
+    with pytest.raises(Refused, match=r"not converted: .*controls-identity-ss\.json"):
+        run_part("same-data-exploratory", results, TINY, quiet)
+    before = manifest_of(results)
+    plain = results / "controls-identity-ss.json"
+
+    # refusals change nothing: a file differing from its entry, a file the
+    # manifest does not name, a compressed file that exists already
+    plain.write_bytes(content[:-1] + b" ")
+    with pytest.raises(Refused, match=r"controls-identity-ss\.json: its SHA-256"):
+        followup_runs.compress_files(results)
+    plain.write_bytes(content)
+    stray = results / "controls-stray.json"
+    stray.write_text("{}\n")
+    with pytest.raises(Refused, match=r"controls-stray\.json: not named"):
+        followup_runs.compress_files(results)
+    stray.unlink()
+    (results / "comparison-identity-ss.json.gz").write_bytes(b"kept")
+    with pytest.raises(Refused, match=r"comparison-identity-ss\.json\.gz: exists"):
+        followup_runs.compress_files(results)
+    (results / "comparison-identity-ss.json.gz").unlink()
+    assert manifest_of(results) == before
+    assert plain.read_bytes() == content
+    assert not list(results.glob("*.gz"))
+
+    # the conversion, by the command line
+    assert cli(["followup", "compress", "--results", str(results)]) == 0
+    assert "compressed 2 files" in capsys.readouterr().out
+    after = manifest_of(results)
+    assert not plain.exists() and not (results / "comparison-identity-ss.json").exists()
+    packed = results / "controls-identity-ss.json.gz"
+    assert gzip.decompress(packed.read_bytes()) == content
+    old = before["files"]["controls-identity-ss.json"]
+    new = after["files"]["controls-identity-ss.json.gz"]
+    assert new == {
+        "sha256": followup_runs.sha256(packed),
+        "bytes": packed.stat().st_size,
+        "part": "identity",
+        "content_sha256": old["sha256"],
+        "content_bytes": old["bytes"],
+    }
+    assert "controls-identity-ss.json" not in after["files"]
+    # no other field changed; the parts' own records stay as written
+    assert after["parts"] == before["parts"]
+    assert {k: v for k, v in after.items() if k not in ("files", "conversions")} == {
+        k: v for k, v in before.items() if k != "files"
+    }
+    kept = {n for n in before["files"] if not followup_runs.compressed_kind(n)}
+    assert {n: after["files"][n] for n in kept} == {n: before["files"][n] for n in kept}
+    (conversion,) = after["conversions"]
+    assert [c["from"] for c in conversion["converted"]] == [
+        "comparison-identity-ss.json",
+        "controls-identity-ss.json",
+    ]
+    assert conversion["code"] == session._code_identity()
+    assert len(conversion["commit"]) == 40 and conversion["at"]
+    with pytest.raises(Refused, match="no plain file"):
+        followup_runs.compress_files(results)
+    assert cli(["followup", "compress", "--results", str(results)]) == 2
+
+    # converted, but the total is still above a limit: still stopped
+    monkeypatch.setattr(followup_runs, "TOTAL_LIMIT", 1000)
+    with pytest.raises(Refused, match="now above: the total"):
+        run_part("same-data-exploratory", results, TINY, quiet)
+    monkeypatch.setattr(followup_runs, "TOTAL_LIMIT", 8 * 1024 * 1024)
+    # the state holds: the next part runs
+    entry = run_part("same-data-exploratory", results, TINY, quiet)
+    assert entry["status"] == "completed" and entry["limits"]["within"]
+    # the limits count the committed, compressed file
+    sizes = {
+        Path(n).name: v
+        for n, v in followup_runs.commit_limits(results)["files"].items()
+    }
+    assert sizes["controls-identity-ss.json.gz"] == packed.stat().st_size
+    assert "controls-identity-ss.json" not in sizes
