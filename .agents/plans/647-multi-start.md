@@ -73,7 +73,13 @@ before anything is committed, Issue #664 (the manifest against the
 committed-artifact check), and the small case with F4-truth runs (see
 "Discoveries during the work", "Before step 5b").
 
-Next: step 5b, after that pull request is merged and verified.
+That pull request is merged (pull request 666, 2026-12-04). Step 5b
+started and stopped at the limits after `identity`; by the owner's decision
+of 2026-12-04 a pull request commits the session files compressed (see
+"Discoveries during the work", "The compressed session files").
+
+Next: step 5b continues after that pull request is merged, with `followup
+compress` for the identity part's two files first.
 
 ## Checked before writing
 
@@ -1357,3 +1363,80 @@ unchanged.
   It runs once per module (a fixture) for the DOI, check, and limits tests;
   the file's 23 tests take about 55 s on the recording platform, as before.
 
+### The compressed session files (2026-12-04, the owner's option 1; code only)
+
+Step 5b stopped at the limits after `identity` (Issue #647, comment of
+2026-12-04): its session files `controls-identity-ss.json` (2,784,226
+bytes) and `comparison-identity-ss.json` (2,142,533 bytes) are above 2 MiB.
+Nothing registered is computed in this pull request, and the results
+worktree is not touched; the registration between its markers, the fit, the
+rule, the calibration, the seeds, part 1's files, the limits, ADR 022, and
+the committed-artifact check are unchanged.
+
+- **The kinds (by kind, never by size or result).**
+  `followup_runs.COMPRESSED_KINDS`: `controls-<tag>.json` and
+  `comparison-<tag>.json`, the session files of the identity part and the
+  three runs parts, committed as `<name>.gz`. The scaled estimate of every
+  other kind, from the sizes the small case of
+  `tests/unit/test_discovery_lab_followup_runs.py` writes (one seed per
+  label, three runs) scaled to the registered seeds and runs:
+  `same-data-<label>.json` about 0.4 MB (about 540 bytes per session, 17
+  runs times 40 seeds, plus about 30 kB of summaries); `divergence-mac.json`
+  and `divergence-x86.json` about 0.14 MB each (38 sessions of about 3.7
+  kB); `secondary.json` some tens of kB (its controls per method);
+  `primary.json`, `environments.json`, `divergences.json`, the platform
+  files a few kB; `calibration-ms5.json` the size of part 1's
+  `calibration.json` (149,630 bytes); `identity.json` small (its
+  differences; at most about 0.7 MB if all 1,680 sessions differed). None
+  comes near 2 MiB, so every other kind stays plain JSON. The total with
+  part 1's 1.3 MB and eight compressed session files (about 30 to 50 kB
+  each by the gzip -9 measurement of the identity part's two) stays near
+  3 MB of the 8 MiB.
+- **The stream.** `compress`: gzip with no file name, modification time 0,
+  level 9 (`GZIP_LEVEL`), so the same content gives the same file (with the
+  same zlib); `write_compressed` refuses an existing file and checks that
+  the file decompresses to exactly the writer's bytes. `run_part` writes a
+  compressed kind this way when it moves the part's files, and the
+  manifest entry holds `sha256` and `bytes` of the committed file (as the
+  check requires) and `content_sha256` and `content_bytes` of the content;
+  the part's `files` list names the committed files. The manifest's new
+  descriptive field `compressed` states this (`COMPRESSED_STATEMENT`).
+- **The readers.** `Context.load` reads a compressed kind through
+  `located` (`<name>.gz`) and `read_json`; the primary and the secondary
+  read the runs parts' files this way. The environment parts and the runner
+  jobs read only the calibrations and the row files, none of a compressed
+  kind. `commit_limits` and `followup limits` count the files on disk, the
+  compressed ones.
+- **The conversion.** `followup compress` (`compress_files`): for each
+  plain file of a compressed kind beside the manifest, it checks the file
+  against the manifest's SHA-256 and size, writes `<name>.gz`, checks the
+  decompression, renames the entry to the committed file with its SHA-256
+  and size, the plain file's moved to `content_sha256` and
+  `content_bytes`, its part kept, records the conversion under
+  `conversions` (the files, when, the code identity, the commit, a
+  statement), writes the manifest, and only then removes the plain files.
+  It refuses with nothing changed: no manifest, no plain file to convert, a
+  file not named or differing from its entry, a compressed file that exists
+  already. The parts' own records, with the identity part's limits reading,
+  stay as written.
+- **The stop lifted by the state only.** `limits_stop`: a part recorded
+  above a limit stops every later part until a recorded conversion exists
+  for every file in its `above` and `commit_limits` is within both limits
+  at that moment; `in_order` asks it before every part (also a runner
+  job's). No option overrides it.
+- **The check.** ADR 022 decision 8 admits a file beside the manifest
+  named with the SHA-256 of the committed file; a `.json.gz` there is such
+  a file, and the check skips the stored-output rule inside a results
+  location. No change to the ADR or the check. The test of Issue #664 now
+  runs the check on a manifest with compressed files and shows a changed
+  compressed file reported by its SHA-256.
+- **Tests.** The small case asserts the eight compressed files, their
+  entries, and that each is the deterministic gzip of its content, and
+  reads the session files through `located`; new tests: the kinds as a
+  fixed list, the stream's determinism and exactness, and the conversion
+  on the stopped state (refusals that change nothing, the command line,
+  the entry and the conversion record, no other field changed, still
+  stopped while the total is above, the next part running once the state
+  holds, the limits counting the compressed file). Three existing reads
+  of the small case changed from the plain file to `located`, so the
+  change is Level 3 by the trigger of a changed test assertion.

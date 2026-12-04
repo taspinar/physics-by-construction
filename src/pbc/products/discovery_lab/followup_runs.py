@@ -12,6 +12,7 @@ files, with their own manifest, under
     python -m pbc.products.discovery_lab followup limits [--results DIR]
     python -m pbc.products.discovery_lab followup record-doi --doi DOI \\
         [--results DIR]
+    python -m pbc.products.discovery_lab followup compress [--results DIR]
 
 The parts, in the order of F.10 (``PARTS``): (3) ``calibration``, MS5's
 calibration (F.3); (4) ``identity``, SS recomputed on seeds 1 to 40 and
@@ -50,6 +51,14 @@ What it holds to (the owner's scope of step 5a, 2026-12-03):
   against ADR 022 decision 8 (2 MiB per file, 8 MiB in all); a part above a
   limit stops the orchestration for the owner, and nothing is moved,
   split, or dropped to fit.
+- The session files (``COMPRESSED_KINDS``, a fixed list by kind) are
+  committed gzip-compressed as ``<name>.gz``, byte-reproducible, holding
+  exactly the bytes the writer produced (the owner's decision of
+  2026-12-04); their manifest entries hold the SHA-256 and size of the
+  committed file and of the content. ``compress`` converts such a file
+  written plain before that decision, and the stop of the limits rule is
+  lifted only when every file that was above a limit is converted and the
+  committed files are within both limits again (``limits_stop``).
 - It calls the existing code and decides nothing ``rule``, ``controls``,
   ``compare``, or ``followup`` decide. Wall-clock times are reported, never
   an input of a decision.
@@ -135,6 +144,21 @@ ARCHIVED_KINDS = (
     # the runners' kept beside the comparison
     re.compile(r"[a-z0-9-]+-environment\.jsonl\.gz"),
 )
+# The files committed gzip-compressed (the owner's decision of 2026-12-04,
+# after step 5b stopped at the limits): a fixed list by kind, never by a
+# computed size or a result. The session files of the identity part and of
+# the three runs parts (``controls-<tag>.json``, ``comparison-<tag>.json``)
+# pass 2 MiB uncompressed (the identity part's 2,784,226 and 2,142,533
+# bytes). No other kind does on the scaled estimate of the plan's
+# "Discoveries during the work" (the largest, ``same-data-<label>.json``,
+# about 0.4 MB), so every other file stays plain JSON. A compressed file is
+# committed as ``<name>.gz`` and holds exactly the bytes the writer produced.
+COMPRESSED_KINDS = (
+    re.compile(r"controls-[a-z0-9-]+\.json"),
+    re.compile(r"comparison-[a-z0-9-]+\.json"),
+)
+COMPRESSED_SUFFIX = ".gz"
+GZIP_LEVEL = 9
 # ADR 022 decision 8 as amended on 2026-12-03 (Issue #662): every committed
 # file of a results location at most 2 MiB, and at most 8 MiB in all,
 # summed over every product and location (the committed-artifact check,
@@ -146,6 +170,7 @@ DOI = re.compile(r"https://doi\.org/10\.[0-9]{4,9}/\S+")
 # The two commands beside the parts: the limits report, and the DOI.
 LIMITS = "limits"
 RECORD_DOI = "record-doi"
+COMPRESS = "compress"
 
 # Part 1's eight files with their SHA-256 when the follow-up's registration
 # was frozen (the plan of Issue #647, "Checked before writing"; F.11 and
@@ -487,12 +512,65 @@ def archived_kind(name: str) -> bool:
     return any(kind.fullmatch(name) for kind in ARCHIVED_KINDS)
 
 
+def compressed_kind(name: str) -> bool:
+    """Whether a results file is of a kind committed gzip-compressed
+    (``COMPRESSED_KINDS``; ``name`` is the name the writer gives it)."""
+    return any(kind.fullmatch(name) for kind in COMPRESSED_KINDS)
+
+
+def committed_name(name: str) -> str:
+    """The name under which a results file lies: ``<name>.gz`` for a
+    compressed kind, ``name`` otherwise."""
+    return name + COMPRESSED_SUFFIX if compressed_kind(name) else name
+
+
 def located(results: Path, name: str) -> Path:
     """Where a results file of the follow-up lies: in the archive directory
-    for an archived kind, beside the manifest otherwise."""
+    for an archived kind, beside the manifest otherwise, as ``<name>.gz``
+    for a compressed kind."""
     if archived_kind(name):
         return results / ARCHIVE_DIRECTORY / name
-    return results / name
+    return results / committed_name(name)
+
+
+def compress(content: bytes) -> bytes:
+    """``content`` gzip-compressed, byte-reproducible: no file name, the
+    modification time 0, and the fixed level ``GZIP_LEVEL``, so the same
+    content gives the same file (with the same zlib)."""
+    packed = io.BytesIO()
+    with gzip.GzipFile(
+        filename="", mode="wb", fileobj=packed, mtime=0, compresslevel=GZIP_LEVEL
+    ) as handle:
+        handle.write(content)
+    return packed.getvalue()
+
+
+def write_compressed(target: Path, content: bytes) -> dict[str, Any]:
+    """Write ``content`` compressed to ``target`` (never over a file),
+    check that it decompresses to exactly ``content``, and return the
+    manifest fields of the committed file and of its content."""
+    if target.exists():
+        raise Refused(f"{target} exists already; no results file is overwritten")
+    packed = compress(content)
+    target.parent.mkdir(parents=True, exist_ok=True)
+    with open(target, "xb") as handle:
+        handle.write(packed)
+    if gzip.decompress(target.read_bytes()) != content:
+        target.unlink()
+        raise Refused(f"{target} does not decompress to the content written")
+    return {
+        "sha256": sha256(target),
+        "bytes": target.stat().st_size,
+        "content_sha256": hashlib.sha256(content).hexdigest(),
+        "content_bytes": len(content),
+    }
+
+
+def read_json(path: Path) -> Any:
+    """A JSON results file, decompressed when it is committed compressed."""
+    if path.name.endswith(COMPRESSED_SUFFIX):
+        return json.loads(gzip.decompress(path.read_bytes()).decode("utf-8"))
+    return json.loads(path.read_text(encoding="utf-8"))
 
 
 # -- the parts -------------------------------------------------------------------------
@@ -551,7 +629,9 @@ class Context:
         return path
 
     def load(self, name: str) -> dict[str, Any]:
-        return json.loads(self.earlier(name).read_text(encoding="utf-8"))
+        """An earlier part's JSON file by the name its writer gives it,
+        read compressed for a compressed kind."""
+        return read_json(self.earlier(name))
 
     def part1(self, name: str) -> dict[str, Any]:
         path = self.config.root / REGISTERED / name
@@ -1850,9 +1930,19 @@ def load_manifest(results: Path) -> dict[str, Any]:
         " `followup record-doi` records the DOI after checking every archived"
         " file against its SHA-256 and size. Every other file is committed"
         " beside this manifest.",
+        "compressed": COMPRESSED_STATEMENT,
         "parts": [],
         "files": {},
     }
+
+
+COMPRESSED_STATEMENT = (
+    "A file whose entry holds `content_sha256` is committed gzip-compressed"
+    " (`<name>.gz`, no file name, modification time 0, level 9; the owner's"
+    " decision of 2026-12-04): `sha256` and `bytes` are the committed file's,"
+    " `content_sha256` and `content_bytes` those of the JSON it decompresses"
+    " to, exactly the bytes the part's writer produced."
+)
 
 
 def write_manifest(results: Path, data: Mapping[str, Any]) -> None:
@@ -1886,19 +1976,64 @@ def admissible(
     if part.name in done:
         status = done[part.name]["status"]
         raise Refused(f"{part.name} is recorded ({status}); no part is repeated")
-    in_order(part, done)
+    in_order(part, manifest, results, config.root)
 
 
-def in_order(part: Part, done: Mapping[str, Mapping[str, Any]]) -> None:
+def converted(manifest: Mapping[str, Any]) -> set[str]:
+    """The names of the files a recorded conversion compressed (``compress``)."""
+    return {
+        str(c["from"])
+        for record in manifest.get("conversions") or []
+        for c in record.get("converted") or []
+    }
+
+
+def limits_stop(manifest: Mapping[str, Any], results: Path, root: Path) -> str | None:
+    """Why the limits rule still stops the orchestration (None: it does
+    not). A part recorded above a limit stops every later part until the
+    state the rule protects holds again: a recorded conversion exists for
+    every file that was above a limit, and the committed files are within
+    both limits now (``commit_limits``). No option overrides it."""
+    done = recorded(manifest)
+    over = [n for n, e in done.items() if not e.get("limits", {}).get("within", True)]
+    if not over:
+        return None
+    done_names = converted(manifest)
+    open_files = sorted(
+        {
+            name
+            for n in over
+            for name in done[n]["limits"].get("above") or []
+            if Path(name).name not in done_names
+        }
+    )
+    if open_files:
+        return (
+            f"{RULE_LIMITS} (after {', '.join(over)}; not converted:"
+            f" {', '.join(open_files)})"
+        )
+    found = commit_limits(results, root, manifest)
+    if not found["within"]:
+        return (
+            f"{RULE_LIMITS} (after {', '.join(over)}; now above:"
+            f" {', '.join(found['above']) or 'the total'})"
+        )
+    return None
+
+
+def in_order(
+    part: Part, manifest: Mapping[str, Any], results: Path, root: Path
+) -> None:
     """F.10's order: after a failed identity check no later part runs (A);
-    otherwise every earlier part must be recorded."""
+    a part above a limit stops every later part until ``limits_stop``
+    lifts it; otherwise every earlier part must be recorded."""
+    done = recorded(manifest)
     identity = done.get("identity")
     later = PARTS.index(part) > PARTS.index(BY_NAME["identity"])
     if later and identity is not None and identity.get("identity_failed"):
         raise Refused(RULE_A)
-    over = [n for n, e in done.items() if not e.get("limits", {}).get("within", True)]
-    if over:
-        raise Refused(f"{RULE_LIMITS} (after {', '.join(over)})")
+    if why := limits_stop(manifest, results, root):
+        raise Refused(why)
     earlier = PARTS[: PARTS.index(part)]
     missing = [p.name for p in earlier if p.name not in done]
     if missing:
@@ -1944,7 +2079,7 @@ def run_part(
                 f"a runner job names its runner ({', '.join(RUNNERS)}) and its"
                 f" attempt, 1 to {MAX_ATTEMPTS} (F.9 ii)"
             )
-        in_order(part, done)
+        in_order(part, manifest, results, root)
         out.mkdir(parents=True, exist_ok=True)
         if any(out.iterdir()):
             raise Refused(f"{out} is not empty; no results file is overwritten")
@@ -1980,7 +2115,11 @@ def run_part(
             if name == "identity":
                 outcome["identity_failed"] = True
     produced = sorted(p for p in work.iterdir() if p.is_file())
-    clash = [p.name for p in produced if located(results, p.name).exists()]
+    clash = [
+        p.name
+        for p in produced
+        if located(results, p.name).exists() or (results / p.name).exists()
+    ]
     if clash:
         raise Refused(f"results files exist already: {', '.join(clash)}")
     after = part1_digests(root)
@@ -1995,10 +2134,21 @@ def run_part(
         "part1_before": before,
         "part1_after": after,
         "part1_unchanged": part1_unchanged(before) and part1_unchanged(after),
-        "files": [p.name for p in produced],
+        "files": [located(results, p.name).name for p in produced],
     }
     for p in produced:
         target = located(results, p.name)
+        if compressed_kind(p.name):
+            fields = write_compressed(target, p.read_bytes())
+            p.unlink()
+            manifest["files"][target.name] = {
+                "sha256": fields["sha256"],
+                "bytes": fields["bytes"],
+                "part": name,
+                "content_sha256": fields["content_sha256"],
+                "content_bytes": fields["content_bytes"],
+            }
+            continue
         target.parent.mkdir(parents=True, exist_ok=True)
         p.rename(target)
         manifest["files"][p.name] = {
@@ -2152,6 +2302,100 @@ def record_doi(doi: str, results: Path = RESULTS, root: Path = ROOT) -> list[str
     return sorted(entries)
 
 
+def compress_files(results: Path = RESULTS, root: Path = ROOT) -> list[str]:
+    """Convert the files of a compressed kind written plain before the
+    owner's decision of 2026-12-04 (``COMPRESSED_KINDS``): for each plain
+    file of such a kind beside the manifest, check it against the SHA-256
+    and size the manifest holds, write ``<name>.gz`` (``write_compressed``),
+    check that it decompresses to the same bytes, move the plain file's
+    SHA-256 and size to the entry's ``content_sha256`` and
+    ``content_bytes`` (the entry renamed to the committed file, its part
+    kept), record the conversion in ``conversions`` (what, when, the code
+    identity, the commit), write the manifest, and only then remove the
+    plain files. Recomputes nothing and changes no other field; the parts'
+    own records stay as written. Refused: no manifest, no plain file to
+    convert, a file the manifest does not name or that differs from its
+    entry, a compressed file that exists already. Returns the names
+    converted."""
+    if not results.is_absolute():
+        results = root / results
+    if not (results / MANIFEST).is_file():
+        raise Refused(f"{results / MANIFEST}: no manifest")
+    manifest = load_manifest(results)
+    plain = sorted(
+        p for p in results.iterdir() if p.is_file() and compressed_kind(p.name)
+    )
+    if not plain:
+        raise Refused("no plain file of a compressed kind to convert")
+    problems = []
+    for path in plain:
+        entry = manifest["files"].get(path.name)
+        target = located(results, path.name)
+        if not isinstance(entry, dict):
+            problems.append(f"{path.name}: not named in the manifest")
+        elif path.stat().st_size != entry.get("bytes"):
+            problems.append(
+                f"{path.name}: {path.stat().st_size} bytes, not {entry.get('bytes')}"
+            )
+        elif sha256(path) != entry.get("sha256"):
+            problems.append(f"{path.name}: its SHA-256 differs from the manifest's")
+        elif target.exists() or target.name in manifest["files"]:
+            problems.append(f"{target.name}: exists already; nothing is overwritten")
+    if problems:
+        raise Refused("no file is converted: " + "; ".join(problems))
+    converted_now = []
+    written: list[Path] = []
+    try:
+        for path in plain:
+            target = located(results, path.name)
+            fields = write_compressed(target, path.read_bytes())
+            written.append(target)
+            old = manifest["files"][path.name]
+            if (fields["content_sha256"], fields["content_bytes"]) != (
+                old["sha256"],
+                old["bytes"],
+            ):
+                raise Refused(f"{path.name}: changed while it was converted")
+            converted_now.append(
+                {"from": path.name, "to": target.name, "part": old.get("part")} | fields
+            )
+    except Exception:
+        for target in written:
+            target.unlink(missing_ok=True)
+        raise
+    files: dict[str, Any] = {}
+    renamed = {c["from"]: c for c in converted_now}
+    for key, entry in manifest["files"].items():
+        if key in renamed:
+            c = renamed[key]
+            files[c["to"]] = {
+                k: v for k, v in entry.items() if k not in ("sha256", "bytes")
+            } | {
+                "sha256": c["sha256"],
+                "bytes": c["bytes"],
+                "content_sha256": c["content_sha256"],
+                "content_bytes": c["content_bytes"],
+            }
+        else:
+            files[key] = entry
+    manifest["files"] = files
+    manifest.setdefault("conversions", []).append(
+        {
+            "converted": converted_now,
+            "at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
+            "code": _code_identity(),
+            "commit": git_commit(root),
+            "statement": COMPRESSED_STATEMENT
+            + " Converted by `followup compress` from the plain files the"
+            " part wrote, checked against the manifest; nothing recomputed.",
+        }
+    )
+    write_manifest(results, manifest)
+    for path in plain:
+        path.unlink()
+    return [c["from"] for c in converted_now]
+
+
 def main(argv: Sequence[str] | None = None) -> int:
     import argparse
 
@@ -2162,7 +2406,7 @@ def main(argv: Sequence[str] | None = None) -> int:
 
 
 def add_arguments(parser: Any) -> None:
-    parser.add_argument("part", choices=[*BY_NAME, LIMITS, RECORD_DOI])
+    parser.add_argument("part", choices=[*BY_NAME, LIMITS, RECORD_DOI, COMPRESS])
     parser.add_argument("--doi", default=None)
     parser.add_argument("--results", type=Path, default=RESULTS)
     parser.add_argument("--out", type=Path, default=None)
@@ -2181,6 +2425,10 @@ def run_from(args: Any) -> int:
             print(RULE_LIMITS, file=sys.stderr)
         return 0 if found["within"] else 1
     try:
+        if args.part == COMPRESS:
+            names = compress_files(args.results)
+            print(f"compressed {len(names)} files: {', '.join(names)}")
+            return 0
         if args.part == RECORD_DOI:
             if args.doi is None:
                 raise Refused("record-doi needs --doi https://doi.org/...")
