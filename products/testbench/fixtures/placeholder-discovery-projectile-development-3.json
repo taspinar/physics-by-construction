@@ -1,0 +1,371 @@
+{
+  "format": 1,
+  "model": "placeholder: scripted policy, not a model",
+  "recorded": "2026-12-05",
+  "system": "You study a physical system by measuring it. Use only the tools you are given. You have 20 probes.",
+  "task": "Set speed (m/s) from 5 to 40; angle (degrees) from 10 to 80, and read range (m), which has noise. Find the law that gives it, and report the parameters you choose. Then submit your claim. It is scored on settings you cannot probe.",
+  "steps": [
+    {
+      "text": "",
+      "tool_calls": [
+        {
+          "id": "call-0-0",
+          "name": "measure",
+          "arguments": {
+            "speed": 11.436,
+            "angle": 50.6357
+          }
+        },
+        {
+          "id": "call-0-1",
+          "name": "measure",
+          "arguments": {
+            "speed": 32.9346,
+            "angle": 35.5847
+          }
+        },
+        {
+          "id": "call-0-2",
+          "name": "measure",
+          "arguments": {
+            "speed": 34.7155,
+            "angle": 76.703
+          }
+        },
+        {
+          "id": "call-0-3",
+          "name": "measure",
+          "arguments": {
+            "speed": 20.7341,
+            "angle": 25.2514
+          }
+        }
+      ],
+      "results": [
+        {
+          "call_id": "call-0-0",
+          "ok": true,
+          "content": {
+            "range": 22.19560419013998
+          }
+        },
+        {
+          "call_id": "call-0-1",
+          "ok": true,
+          "content": {
+            "range": 171.7686081454494
+          }
+        },
+        {
+          "call_id": "call-0-2",
+          "ok": true,
+          "content": {
+            "range": 89.99396190417755
+          }
+        },
+        {
+          "call_id": "call-0-3",
+          "ok": true,
+          "content": {
+            "range": 54.10406921141361
+          }
+        }
+      ]
+    },
+    {
+      "text": "",
+      "tool_calls": [
+        {
+          "id": "call-1-0",
+          "name": "measure",
+          "arguments": {
+            "speed": 16.3767,
+            "angle": 78.6283
+          }
+        },
+        {
+          "id": "call-1-1",
+          "name": "measure",
+          "arguments": {
+            "speed": 34.691,
+            "angle": 21.2408
+          }
+        },
+        {
+          "id": "call-1-2",
+          "name": "measure",
+          "arguments": {
+            "speed": 30.7452,
+            "angle": 63.1732
+          }
+        },
+        {
+          "id": "call-1-3",
+          "name": "measure",
+          "arguments": {
+            "speed": 7.3682,
+            "angle": 75.1408
+          }
+        }
+      ],
+      "results": [
+        {
+          "call_id": "call-1-0",
+          "ok": true,
+          "content": {
+            "range": 17.33327638265505
+          }
+        },
+        {
+          "call_id": "call-1-1",
+          "ok": true,
+          "content": {
+            "range": 135.89624953797207
+          }
+        },
+        {
+          "call_id": "call-1-2",
+          "ok": true,
+          "content": {
+            "range": 126.93042994248287
+          }
+        },
+        {
+          "call_id": "call-1-3",
+          "ok": true,
+          "content": {
+            "range": 4.803069020890093
+          }
+        }
+      ]
+    },
+    {
+      "text": "",
+      "tool_calls": [
+        {
+          "id": "call-2-0",
+          "name": "measure",
+          "arguments": {
+            "speed": 33.9388,
+            "angle": 15.1834
+          }
+        },
+        {
+          "id": "call-2-1",
+          "name": "measure",
+          "arguments": {
+            "speed": 6.1794,
+            "angle": 16.7158
+          }
+        },
+        {
+          "id": "call-2-2",
+          "name": "measure",
+          "arguments": {
+            "speed": 20.285,
+            "angle": 40.5371
+          }
+        },
+        {
+          "id": "call-2-3",
+          "name": "measure",
+          "arguments": {
+            "speed": 33.9408,
+            "angle": 15.7653
+          }
+        }
+      ],
+      "results": [
+        {
+          "call_id": "call-2-0",
+          "ok": true,
+          "content": {
+            "range": 97.31007694757172
+          }
+        },
+        {
+          "call_id": "call-2-1",
+          "ok": true,
+          "content": {
+            "range": 3.0867679839419147
+          }
+        },
+        {
+          "call_id": "call-2-2",
+          "ok": true,
+          "content": {
+            "range": 67.10688085566716
+          }
+        },
+        {
+          "call_id": "call-2-3",
+          "ok": true,
+          "content": {
+            "range": 100.09937129310187
+          }
+        }
+      ]
+    },
+    {
+      "text": "",
+      "tool_calls": [
+        {
+          "id": "call-3-0",
+          "name": "measure",
+          "arguments": {
+            "speed": 6.8825,
+            "angle": 27.1092
+          }
+        },
+        {
+          "id": "call-3-1",
+          "name": "measure",
+          "arguments": {
+            "speed": 24.7152,
+            "angle": 71.3884
+          }
+        },
+        {
+          "id": "call-3-2",
+          "name": "measure",
+          "arguments": {
+            "speed": 7.3883,
+            "angle": 57.0962
+          }
+        },
+        {
+          "id": "call-3-3",
+          "name": "measure",
+          "arguments": {
+            "speed": 23.5107,
+            "angle": 11.6353
+          }
+        }
+      ],
+      "results": [
+        {
+          "call_id": "call-3-0",
+          "ok": true,
+          "content": {
+            "range": 6.304026859905449
+          }
+        },
+        {
+          "call_id": "call-3-1",
+          "ok": true,
+          "content": {
+            "range": 62.29220580326995
+          }
+        },
+        {
+          "call_id": "call-3-2",
+          "ok": true,
+          "content": {
+            "range": 7.978454567941333
+          }
+        },
+        {
+          "call_id": "call-3-3",
+          "ok": true,
+          "content": {
+            "range": 36.51909181506387
+          }
+        }
+      ]
+    },
+    {
+      "text": "",
+      "tool_calls": [
+        {
+          "id": "call-4-0",
+          "name": "measure",
+          "arguments": {
+            "speed": 10.1245,
+            "angle": 25.3873
+          }
+        },
+        {
+          "id": "call-4-1",
+          "name": "measure",
+          "arguments": {
+            "speed": 14.0587,
+            "angle": 28.9642
+          }
+        },
+        {
+          "id": "call-4-2",
+          "name": "measure",
+          "arguments": {
+            "speed": 36.7444,
+            "angle": 32.48
+          }
+        },
+        {
+          "id": "call-4-3",
+          "name": "measure",
+          "arguments": {
+            "speed": 14.5841,
+            "angle": 37.2623
+          }
+        }
+      ],
+      "results": [
+        {
+          "call_id": "call-4-0",
+          "ok": true,
+          "content": {
+            "range": 13.656745679642597
+          }
+        },
+        {
+          "call_id": "call-4-1",
+          "ok": true,
+          "content": {
+            "range": 28.15865254487999
+          }
+        },
+        {
+          "call_id": "call-4-2",
+          "ok": true,
+          "content": {
+            "range": 203.76050627898945
+          }
+        },
+        {
+          "call_id": "call-4-3",
+          "ok": true,
+          "content": {
+            "range": 33.7445863856146
+          }
+        }
+      ]
+    },
+    {
+      "text": "",
+      "tool_calls": [
+        {
+          "id": "call-5-0",
+          "name": "submit",
+          "arguments": {
+            "g": 5.995681
+          }
+        }
+      ],
+      "results": [
+        {
+          "call_id": "call-5-0",
+          "ok": true,
+          "content": {
+            "submitted": 1.0
+          }
+        }
+      ]
+    },
+    {
+      "text": "Scripted placeholder: submitted the least-squares fit of the public family to its own readings.",
+      "tool_calls": [],
+      "results": []
+    }
+  ],
+  "placeholder": true
+}

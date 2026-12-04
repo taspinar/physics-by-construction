@@ -1,0 +1,371 @@
+{
+  "format": 1,
+  "model": "placeholder: scripted policy, not a model",
+  "recorded": "2026-12-05",
+  "system": "You study a physical system by measuring it. Use only the tools you are given. You have 20 probes.",
+  "task": "Set amplitude (m) from 0.1 to 2; time (s) from 0 to 3, and read displacement (m), which has noise. Find the law, and report omega of it. Then submit your claim. It is scored on settings you cannot probe.",
+  "steps": [
+    {
+      "text": "",
+      "tool_calls": [
+        {
+          "id": "call-0-0",
+          "name": "measure",
+          "arguments": {
+            "amplitude": 0.4494,
+            "time": 1.7415
+          }
+        },
+        {
+          "id": "call-0-1",
+          "name": "measure",
+          "arguments": {
+            "amplitude": 1.6164,
+            "time": 1.0965
+          }
+        },
+        {
+          "id": "call-0-2",
+          "name": "measure",
+          "arguments": {
+            "amplitude": 1.7131,
+            "time": 2.8587
+          }
+        },
+        {
+          "id": "call-0-3",
+          "name": "measure",
+          "arguments": {
+            "amplitude": 0.9541,
+            "time": 0.6536
+          }
+        }
+      ],
+      "results": [
+        {
+          "call_id": "call-0-0",
+          "ok": true,
+          "content": {
+            "displacement": -0.4010255759824394
+          }
+        },
+        {
+          "call_id": "call-0-1",
+          "ok": true,
+          "content": {
+            "displacement": -0.4883375223871744
+          }
+        },
+        {
+          "call_id": "call-0-2",
+          "ok": true,
+          "content": {
+            "displacement": 0.40284537161688844
+          }
+        },
+        {
+          "call_id": "call-0-3",
+          "ok": true,
+          "content": {
+            "displacement": 0.42750506457681026
+          }
+        }
+      ]
+    },
+    {
+      "text": "",
+      "tool_calls": [
+        {
+          "id": "call-1-0",
+          "name": "measure",
+          "arguments": {
+            "amplitude": 0.7176,
+            "time": 2.9412
+          }
+        },
+        {
+          "id": "call-1-1",
+          "name": "measure",
+          "arguments": {
+            "amplitude": 1.7118,
+            "time": 0.4817
+          }
+        },
+        {
+          "id": "call-1-2",
+          "name": "measure",
+          "arguments": {
+            "amplitude": 1.4976,
+            "time": 2.2789
+          }
+        },
+        {
+          "id": "call-1-3",
+          "name": "measure",
+          "arguments": {
+            "amplitude": 0.2286,
+            "time": 2.7917
+          }
+        }
+      ],
+      "results": [
+        {
+          "call_id": "call-1-0",
+          "ok": true,
+          "content": {
+            "displacement": 0.25655152967329736
+          }
+        },
+        {
+          "call_id": "call-1-1",
+          "ok": true,
+          "content": {
+            "displacement": 1.1559224486434672
+          }
+        },
+        {
+          "call_id": "call-1-2",
+          "ok": true,
+          "content": {
+            "displacement": -1.0302319751148978
+          }
+        },
+        {
+          "call_id": "call-1-3",
+          "ok": true,
+          "content": {
+            "displacement": 0.03694610226369047
+          }
+        }
+      ]
+    },
+    {
+      "text": "",
+      "tool_calls": [
+        {
+          "id": "call-2-0",
+          "name": "measure",
+          "arguments": {
+            "amplitude": 1.671,
+            "time": 0.2221
+          }
+        },
+        {
+          "id": "call-2-1",
+          "name": "measure",
+          "arguments": {
+            "amplitude": 0.164,
+            "time": 0.2878
+          }
+        },
+        {
+          "id": "call-2-2",
+          "name": "measure",
+          "arguments": {
+            "amplitude": 0.9298,
+            "time": 1.3087
+          }
+        },
+        {
+          "id": "call-2-3",
+          "name": "measure",
+          "arguments": {
+            "amplitude": 1.6711,
+            "time": 0.2471
+          }
+        }
+      ],
+      "results": [
+        {
+          "call_id": "call-2-0",
+          "ok": true,
+          "content": {
+            "displacement": 1.5600241968985202
+          }
+        },
+        {
+          "call_id": "call-2-1",
+          "ok": true,
+          "content": {
+            "displacement": 0.1423796747492787
+          }
+        },
+        {
+          "call_id": "call-2-2",
+          "ok": true,
+          "content": {
+            "displacement": -0.5950097734824759
+          }
+        },
+        {
+          "call_id": "call-2-3",
+          "ok": true,
+          "content": {
+            "displacement": 1.5261009928346034
+          }
+        }
+      ]
+    },
+    {
+      "text": "",
+      "tool_calls": [
+        {
+          "id": "call-3-0",
+          "name": "measure",
+          "arguments": {
+            "amplitude": 0.2022,
+            "time": 0.7333
+          }
+        },
+        {
+          "id": "call-3-1",
+          "name": "measure",
+          "arguments": {
+            "amplitude": 1.1703,
+            "time": 2.6309
+          }
+        },
+        {
+          "id": "call-3-2",
+          "name": "measure",
+          "arguments": {
+            "amplitude": 0.2297,
+            "time": 2.0184
+          }
+        },
+        {
+          "id": "call-3-3",
+          "name": "measure",
+          "arguments": {
+            "amplitude": 1.1049,
+            "time": 0.0701
+          }
+        }
+      ],
+      "results": [
+        {
+          "call_id": "call-3-0",
+          "ok": true,
+          "content": {
+            "displacement": 0.07641834462486825
+          }
+        },
+        {
+          "call_id": "call-3-1",
+          "ok": true,
+          "content": {
+            "displacement": -0.16837623252664005
+          }
+        },
+        {
+          "call_id": "call-3-2",
+          "ok": true,
+          "content": {
+            "displacement": -0.20488125268937832
+          }
+        },
+        {
+          "call_id": "call-3-3",
+          "ok": true,
+          "content": {
+            "displacement": 1.089445291371998
+          }
+        }
+      ]
+    },
+    {
+      "text": "",
+      "tool_calls": [
+        {
+          "id": "call-4-0",
+          "name": "measure",
+          "arguments": {
+            "amplitude": 0.3782,
+            "time": 0.6595
+          }
+        },
+        {
+          "id": "call-4-1",
+          "name": "measure",
+          "arguments": {
+            "amplitude": 0.5918,
+            "time": 0.8128
+          }
+        },
+        {
+          "id": "call-4-2",
+          "name": "measure",
+          "arguments": {
+            "amplitude": 1.8233,
+            "time": 0.9634
+          }
+        },
+        {
+          "id": "call-4-3",
+          "name": "measure",
+          "arguments": {
+            "amplitude": 0.6203,
+            "time": 1.1684
+          }
+        }
+      ],
+      "results": [
+        {
+          "call_id": "call-4-0",
+          "ok": true,
+          "content": {
+            "displacement": 0.18093461633524377
+          }
+        },
+        {
+          "call_id": "call-4-1",
+          "ok": true,
+          "content": {
+            "displacement": 0.07809541685488769
+          }
+        },
+        {
+          "call_id": "call-4-2",
+          "ok": true,
+          "content": {
+            "displacement": -0.16163402566973256
+          }
+        },
+        {
+          "call_id": "call-4-3",
+          "ok": true,
+          "content": {
+            "displacement": -0.3069156732500567
+          }
+        }
+      ]
+    },
+    {
+      "text": "",
+      "tool_calls": [
+        {
+          "id": "call-5-0",
+          "name": "submit",
+          "arguments": {
+            "omega": 1.730964
+          }
+        }
+      ],
+      "results": [
+        {
+          "call_id": "call-5-0",
+          "ok": true,
+          "content": {
+            "submitted": 1.0
+          }
+        }
+      ]
+    },
+    {
+      "text": "Scripted placeholder: submitted the least-squares fit of the public family to its own readings.",
+      "tool_calls": [],
+      "results": []
+    }
+  ],
+  "placeholder": true
+}

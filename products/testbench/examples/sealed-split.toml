@@ -1,0 +1,21 @@
+# The sealed split of the Scientific Agent Testbench (F151; the plan's "The
+# sealed final evaluation", the owner's decision Q2). Each seed draws the
+# sealed instance of its task (pbc.products.testbench.tasks) and sets its
+# noise. Committed before the live evaluation, so that the order "split
+# fixed, then development, then freeze, then final" is shown by the Git
+# history; its digest is in every run record before the first development
+# attempt. Public in the repository: the sealed values are withheld from
+# the candidate's tools, not secret from a reader of the source.
+#
+# The questions (T1, T2) have no sealed variant: their key is public code.
+
+[sealed]
+version = "f151-sealed-1"
+
+[sealed.seeds]
+discovery-projectile = 6671
+discovery-central-force = 6672
+drawn-world = 6673
+spring-repeated = 6674
+lab-frequency-response = 6675
+lab-led-pair = 6676

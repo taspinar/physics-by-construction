@@ -1,0 +1,12 @@
+# The repository files that modules of this package read by paths the input
+# digest of a lesson cannot follow (ADR 014 decision 1, addendum of F155).
+# The digest of a lesson that reaches a module named here covers these
+# paths and this file.
+
+# The lessons' earlier recorded runs, read in place (the owner's decision
+# Q6 of Issue #667): AE2's and EV2's fixtures, and AE5's trials.
+[modules."earlier.py"]
+reads = [
+  "site/lessons/agents-llm/12-interactive-discovery-benchmarks",
+  "site/lessons/agents-llm/23-robustness-and-statistical-uncertainty",
+]

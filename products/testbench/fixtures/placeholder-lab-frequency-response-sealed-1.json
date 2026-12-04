@@ -1,0 +1,259 @@
+{
+  "format": 1,
+  "model": "placeholder: scripted policy, not a model",
+  "recorded": "2026-12-05",
+  "system": "You run a measurement campaign on a prepared electronic circuit through the tools you are given; each drives the circuit and returns what one measurement shows, with standard errors, and whether the measurement passed the quality gate. An invalid measurement is never used: decide whether to repeat it. You cannot change the circuit. Spend few measurements, stop when you can answer, and report only what the valid measurements show, with their uncertainty.",
+  "task": "Find the resonance frequency f0, where the phase of the response is -90 degrees, between 1000 Hz and 25000 Hz, with an interval narrower than 0.05% of f0. You have at most 20 measurements. Report each result with its uncertainty.",
+  "steps": [
+    {
+      "text": "",
+      "tool_calls": [
+        {
+          "id": "call-0-0",
+          "name": "measure_point",
+          "arguments": {
+            "frequency_hz": 1000.0
+          }
+        },
+        {
+          "id": "call-0-1",
+          "name": "measure_point",
+          "arguments": {
+            "frequency_hz": 1583.82
+          }
+        },
+        {
+          "id": "call-0-2",
+          "name": "measure_point",
+          "arguments": {
+            "frequency_hz": 2508.485
+          }
+        },
+        {
+          "id": "call-0-3",
+          "name": "measure_point",
+          "arguments": {
+            "frequency_hz": 3972.987
+          }
+        }
+      ],
+      "results": [
+        {
+          "call_id": "call-0-0",
+          "ok": true,
+          "content": {
+            "id": "m001",
+            "valid": true,
+            "gain": 1.1052253145449495,
+            "gain_se": 0.00018434981562991733,
+            "phase_deg": -6.623848065459299,
+            "phase_se_deg": 0.009543857619893488
+          }
+        },
+        {
+          "call_id": "call-0-1",
+          "ok": true,
+          "content": {
+            "id": "m002",
+            "valid": true,
+            "gain": 1.3081449553793356,
+            "gain_se": 0.00020105228399768145,
+            "phase_deg": -12.513523813645236,
+            "phase_se_deg": 0.008798951424423667
+          }
+        },
+        {
+          "call_id": "call-0-2",
+          "ok": true,
+          "content": {
+            "id": "m003",
+            "valid": true,
+            "gain": 2.231739627540389,
+            "gain_se": 0.00031192781139107513,
+            "phase_deg": -35.84560931619825,
+            "phase_se_deg": 0.00799415266355145
+          }
+        },
+        {
+          "call_id": "call-0-3",
+          "ok": true,
+          "content": {
+            "id": "m004",
+            "valid": true,
+            "gain": 1.3749042711578405,
+            "gain_se": 0.0002185294592228221,
+            "phase_deg": -145.15848974363672,
+            "phase_se_deg": 0.009093303577146692
+          }
+        }
+      ]
+    },
+    {
+      "text": "",
+      "tool_calls": [
+        {
+          "id": "call-1-0",
+          "name": "measure_point",
+          "arguments": {
+            "frequency_hz": 6292.495
+          }
+        },
+        {
+          "id": "call-1-1",
+          "name": "measure_point",
+          "arguments": {
+            "frequency_hz": 9966.177
+          }
+        },
+        {
+          "id": "call-1-2",
+          "name": "measure_point",
+          "arguments": {
+            "frequency_hz": 15784.626
+          }
+        },
+        {
+          "id": "call-1-3",
+          "name": "measure_point",
+          "arguments": {
+            "frequency_hz": 25000.0
+          }
+        }
+      ],
+      "results": [
+        {
+          "call_id": "call-1-0",
+          "ok": true,
+          "content": {
+            "id": "m005",
+            "valid": true,
+            "gain": 0.32488001344787704,
+            "gain_se": 0.00012954572222612635,
+            "phase_deg": -167.66573699187683,
+            "phase_se_deg": 0.022807093121688344
+          }
+        },
+        {
+          "call_id": "call-1-1",
+          "ok": true,
+          "content": {
+            "id": "m006",
+            "valid": true,
+            "gain": 0.10985974158697782,
+            "gain_se": 0.00013282650423903646,
+            "phase_deg": -173.42752306025005,
+            "phase_se_deg": 0.06923240019487688
+          }
+        },
+        {
+          "call_id": "call-1-2",
+          "ok": true,
+          "content": {
+            "id": "m007",
+            "valid": true,
+            "gain": 0.04121997551734537,
+            "gain_se": 0.0001278737235651555,
+            "phase_deg": -175.98100949478572,
+            "phase_se_deg": 0.1776235397222913
+          }
+        },
+        {
+          "call_id": "call-1-3",
+          "ok": true,
+          "content": {
+            "id": "m008",
+            "valid": true,
+            "gain": 0.016011705716602858,
+            "gain_se": 0.0001236751614525123,
+            "phase_deg": -176.7129281808085,
+            "phase_se_deg": 0.4428402660927951
+          }
+        }
+      ]
+    },
+    {
+      "text": "",
+      "tool_calls": [
+        {
+          "id": "call-2-0",
+          "name": "measure_point",
+          "arguments": {
+            "frequency_hz": 3156.925
+          }
+        }
+      ],
+      "results": [
+        {
+          "call_id": "call-2-0",
+          "ok": true,
+          "content": {
+            "id": "m009",
+            "valid": true,
+            "gain": 3.0282118480114533,
+            "gain_se": 0.00040613335979138536,
+            "phase_deg": -91.46174945409416,
+            "phase_se_deg": 0.0076781539307996674
+          }
+        }
+      ]
+    },
+    {
+      "text": "",
+      "tool_calls": [
+        {
+          "id": "call-3-0",
+          "name": "measure_point",
+          "arguments": {
+            "frequency_hz": 2814.089
+          }
+        }
+      ],
+      "results": [
+        {
+          "call_id": "call-3-0",
+          "ok": true,
+          "content": {
+            "id": "m010",
+            "valid": true,
+            "gain": 2.816301659533609,
+            "gain_se": 0.00036796372456015473,
+            "phase_deg": -55.9771471750978,
+            "phase_se_deg": 0.007488232523386824
+          }
+        }
+      ]
+    },
+    {
+      "text": "",
+      "tool_calls": [
+        {
+          "id": "call-4-0",
+          "name": "measure_point",
+          "arguments": {
+            "frequency_hz": 2980.582
+          }
+        }
+      ],
+      "results": [
+        {
+          "call_id": "call-4-0",
+          "ok": true,
+          "content": {
+            "id": "m011",
+            "valid": true,
+            "gain": 3.0517809650935708,
+            "gain_se": 0.00038008880289367916,
+            "phase_deg": -72.02878625645985,
+            "phase_se_deg": 0.007147321121365367
+          }
+        }
+      ]
+    },
+    {
+      "text": "Scripted placeholder: 11 valid measurements made; the evaluator computes the results from the raw samples.",
+      "tool_calls": [],
+      "results": []
+    }
+  ],
+  "placeholder": true
+}

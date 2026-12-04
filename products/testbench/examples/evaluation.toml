@@ -1,0 +1,42 @@
+# An evaluation of the Scientific Agent Testbench (F151): the candidate, the
+# sealed split, the traces, and the development repeats of every task.
+# Paths are relative to this file.
+#
+#   uv run --locked python -m pbc.products.testbench evaluate --out testbench-run
+#
+# The traces named "placeholder-..." were written by a scripted policy, not
+# a model; every report says so.
+
+[evaluation]
+candidate = "candidate.toml"
+sealed = "sealed-split.toml"
+fixtures = "../fixtures"
+prefix = "placeholder"
+seed_offset = 0          # added to the development noise seeds
+
+# Development repeats per task, each a fresh session. Every task with a
+# sealed instance has one final run on it after the freeze (two of T6's
+# variants have none).
+[repeats]
+questions-text = 3
+questions-pictures = 3
+discovery-projectile = 3
+discovery-central-force = 3
+drawn-world = 3
+spring-repeated = 3
+spring-noisier = 3
+spring-failing = 3
+lab-frequency-response = 2
+lab-led-pair = 2
+
+# The rules of the live recording (the plan's "The live evaluation"), fixed
+# before the first live call and in the digest of every run record.
+[recording]
+ceiling_eur = 50.0
+reserve_final_eur = 12.0   # kept for the sealed runs
+pilot = "questions-text"   # one run first, to measure the real cost
+pilot_overrun_factor = 1.5 # above 1.5 times its estimate, cut in this order:
+cut_order = [
+  "development repeats from 3 to 2",
+  "lab-frequency-response and lab-led-pair to one development run",
+]

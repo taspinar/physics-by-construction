@@ -451,6 +451,36 @@ RUBRIC.md, ROUTES.md, the live traces, starter/ with a `pending` pin: the
 learner's own candidate adapter (one marked place), and tests that run the
 evaluator on the placeholder in replay.
 
+### Part 1 as built (2026-12-05)
+
+Execution details that part 1 settled, within the decisions above:
+
+- **The regression versions are written by the test**, not committed:
+  version 2 (the defect on T6) and version 1 at other noise seeds are
+  written by the scripted placeholder into a temporary directory and
+  evaluated there; `products/testbench/fixtures/` holds only the default
+  candidate's 36 placeholder traces (development repeats 3, 3, 3, 3, 3, 3,
+  3, 3, 2, 2 and one sealed run per task with a final).
+- **T7 is the frequency response alone** (tool `measure_point`, budget 20),
+  T8 the LED pair (`measure_amplitude`, budget 20), both defined in
+  `pbc.products.testbench.tasks`; the physics lab is unchanged. T8's
+  sealed instance is a drawn LED pair (saturation current, ideality) behind
+  the declared resistor, put below the guard with `wrap_driver`; its check
+  against the pair is `nonlinear.check_against_model`, recomputed from the
+  raw samples.
+- **T4's sealed instance** is a central-force world drawn as AE2's drawn
+  world is (`drawn_world`), with its own seed; T3's a drawn gravity and
+  drawn held-out launches.
+- **One more class**, "not recorded", for a trace a stop at the ceiling
+  left unwritten (status `missing`): reported, never dropped.
+- **The questions have no pass rule**: their score is the share of answers
+  correct, beside the floor and exact chance; no pass mark was invented.
+- **Tokens and EUR** come from a metering file the evaluation names
+  (`[evaluation] metering`), written by `record`; where it lives in part 2
+  is part 2's choice (the fixture directory holds traces only).
+- The command line is `evaluate --evaluation <file> [--tasks ...]`, the
+  repeats being part of the evaluation's file.
+
 ## Acceptance criteria and where they are cleared
 
 | Criterion | Gate | Part |
