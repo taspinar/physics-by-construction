@@ -15,9 +15,20 @@ refusal" instead of being lost; ``MeteredClient`` (the physics lab's,
 unchanged) counts the tokens of every call at the recorder's prices and
 stops at the ceiling. The rules fixed before the first live call hold here:
 the development runs stop where the spend reaches the ceiling less the
-reserve kept for the sealed runs; a sealed run is recorded only for the
-candidate digest the recorder froze; no trace is overwritten, so no run is
+reserve kept for the sealed runs; no trace is overwritten, so no run is
 re-run silently.
+
+**The freeze** (``freeze``) is recorded when it is made, between the
+development runs and the sealed ones: it writes into the metering file,
+under ``"freeze"``, the candidate's identity on the evaluation's units and
+the sha256 of every development trace (null for a run the ceiling left
+unrecorded), and it is refused once a sealed trace exists or a freeze is
+recorded. A sealed run is recorded only after it, only while the candidate's
+identity and the development traces are those the freeze recorded, and
+only when the recorder gives the frozen digest kept there
+(``--frozen-digest``); its metering entry and its spend-ledger entry carry
+that digest. The evaluator checks the same binding when it replays
+(``evaluate.freeze_problems``).
 """
 
 import datetime
@@ -42,6 +53,7 @@ from pbc.products.testbench import tasks
 from pbc.products.testbench.evaluate import (
     PROVIDER_MARK,
     EvaluationConfig,
+    development_traces,
     fixture_name,
     instances,
 )
@@ -174,6 +186,73 @@ def _metering(path: Path) -> dict[str, Any]:
     return {"runs": {}}
 
 
+def _write_metering(path: Path, data: dict[str, Any]) -> None:
+    path.write_text(json.dumps(data, indent=1) + "\n", encoding="utf-8")
+
+
+def freeze(
+    config: EvaluationConfig, *, metering: Path, today: str | None = None
+) -> dict[str, Any]:
+    """Record the freeze of the candidate in the metering file, after the
+    development runs and before any sealed run; returns the freeze."""
+    data = _metering(metering)
+    if "freeze" in data:
+        raise RecordingRefused(
+            f"a freeze is already recorded in {metering}: the candidate is frozen once"
+        )
+    sealed = [
+        name
+        for _, _, name in plan(config, config.units, (SEALED,))
+        if (config.fixtures / name).exists()
+    ]
+    if sealed:
+        raise RecordingRefused(
+            f"{sealed[0]} exists: the freeze comes before every sealed run"
+        )
+    candidate = candidates.load_candidate(config.candidate)
+    identity = candidates.identity(candidate, config.units)
+    data["freeze"] = {
+        "candidate": identity["candidate"],
+        "digests": identity,
+        "version": candidate.version,
+        "development": development_traces(config),
+        "frozen": today or datetime.date.today().isoformat(),
+    }
+    data.setdefault("runs", {})
+    _write_metering(metering, data)
+    return data["freeze"]
+
+
+def _check_freeze(
+    config: EvaluationConfig, metering: Path, frozen_digest: str | None
+) -> str:
+    """The frozen digest a sealed run is recorded under, or the refusal."""
+    recorded = _metering(metering).get("freeze")
+    if recorded is None:
+        raise RecordingRefused(
+            f"no freeze is recorded in {metering}: run the command 'freeze'"
+            " after the development runs"
+        )
+    if frozen_digest != recorded["candidate"]:
+        raise RecordingRefused(
+            "a sealed run is recorded only for the frozen candidate: give"
+            f" --frozen-digest as recorded under 'freeze' in {metering}"
+        )
+    candidate = candidates.load_candidate(config.candidate)
+    if candidates.identity(candidate, config.units)["candidate"] != frozen_digest:
+        raise RecordingRefused(
+            "the candidate (its configuration, interface, or code) changed since"
+            f" the freeze recorded in {metering}"
+        )
+    now, then = development_traces(config), recorded["development"]
+    changed = sorted(n for n in set(now) | set(then) if now.get(n) != then.get(n))
+    if changed:
+        raise RecordingRefused(
+            f"the development trace {changed[0]} changed since the freeze"
+        )
+    return frozen_digest
+
+
 def record_live(
     client: Any,
     config: EvaluationConfig,
@@ -199,15 +278,15 @@ def record_live(
             f" EUR {candidate.ceiling_eur:g}"
         )
     reserve = float(config.recording.get("reserve_final_eur", 0.0))
+    frozen = None
     if split == SEALED:
-        digest = candidates.identity(candidate, config.units)["candidate"]
-        if frozen_digest != digest:
-            raise RecordingRefused(
-                "a sealed run is recorded only for the frozen candidate: give"
-                f" --frozen-digest {digest} after the development runs, as frozen"
-            )
+        frozen = _check_freeze(config, metering, frozen_digest)
         limit = ceiling
     else:
+        if "freeze" in _metering(metering):
+            raise RecordingRefused(
+                f"a freeze is recorded in {metering}: no development run follows it"
+            )
         limit = ceiling - reserve
     today = today or datetime.date.today().isoformat()
     config.fixtures.mkdir(parents=True, exist_ok=True)
@@ -245,12 +324,16 @@ def record_live(
             "provider_error": guarded.failed,
             "recorded": today,
         }
+        if frozen is not None:
+            entry["frozen_digest"] = frozen
         add_to_ledger(spend_ledger, {**entry, "product": "testbench"})
         data = _metering(metering)
         data["runs"][name] = {
-            k: entry[k] for k in ("input_tokens", "output_tokens", "cost_eur")
+            k: entry[k]
+            for k in ("input_tokens", "output_tokens", "cost_eur", "frozen_digest")
+            if k in entry
         }
-        metering.write_text(json.dumps(data, indent=1) + "\n", encoding="utf-8")
+        _write_metering(metering, data)
         done.append(entry)
         if on_run is not None:
             on_run(name, entry)

@@ -175,6 +175,12 @@ def per_task_rows(data: dict[str, Any]) -> list[list[str]]:
     return rows
 
 
+def _freeze(freeze: dict[str, Any] | None) -> str:
+    if not freeze:
+        return "not checked"
+    return "; ".join([freeze["binding"], *freeze["problems"]])
+
+
 def final_rows(data: dict[str, Any]) -> list[list[str]]:
     rows = []
     for f in data["finals"]:
@@ -193,6 +199,7 @@ def final_rows(data: dict[str, Any]) -> list[list[str]]:
                 f["failure"],
                 ", ".join(f["modes"]) or "none",
                 f["sealed_note"],
+                _freeze(f.get("freeze")),
             ]
         )
     return rows
@@ -210,6 +217,7 @@ FINAL_COLUMNS = (
     "Failure",
     "Modes",
     "Sealed instance",
+    "Freeze",
 )
 
 
@@ -630,7 +638,9 @@ def markdown(data: dict[str, Any], figure_files: dict[str, str]) -> str:
     if data["finals"]:
         lines += [
             "The candidate was frozen by its digest before each sealed run; each"
-            " sealed instance was scored once.",
+            " sealed instance was scored once. The column Freeze says whether"
+            " the sealed trace is bound to the freeze recorded at the time of"
+            " the recording; a final that is not bound is invalid.",
             "",
             *_md_table(FINAL_COLUMNS, final_rows(data)),
             "",

@@ -480,6 +480,14 @@ Execution details that part 1 settled, within the decisions above:
   is part 2's choice (the fixture directory holds traces only).
 - The command line is `evaluate --evaluation <file> [--tasks ...]`, the
   repeats being part of the evaluation's file.
+- **The freeze is recorded when it is made** (review 01, M2): the command
+  `freeze` writes the candidate's identity and the sha256 of every
+  development trace into the metering file, between the development and
+  the sealed runs; `record --split sealed` needs it, the frozen digest kept
+  there, an unchanged candidate and unchanged development traces, and
+  writes the frozen digest into the run's metering and spend-ledger
+  entries; the evaluator checks the same binding and marks a final that is
+  not bound `invalid` (the column Freeze of the report).
 
 ## Acceptance criteria and where they are cleared
 

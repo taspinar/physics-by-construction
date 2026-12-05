@@ -5,6 +5,7 @@
     uv run --locked python -m pbc.products.testbench compare <run a> <run b> --out <dir>
     uv run --locked python -m pbc.products.testbench report <run>
     uv run --locked python -m pbc.products.testbench placeholders
+    uv run --locked python -m pbc.products.testbench freeze --metering <file>
 
 ``evaluate`` replays the committed traces (default: the scripted
 placeholders under ``products/testbench/fixtures/``), computes the
@@ -70,7 +71,17 @@ def _parser() -> argparse.ArgumentParser:
         help="the recorder's spend ledger, outside the repository",
     )
     live.add_argument("--metering", type=Path, required=True)
-    live.add_argument("--frozen-digest")
+    live.add_argument(
+        "--frozen-digest",
+        help="for the sealed split: the digest recorded under 'freeze' in --metering",
+    )
+    f = commands.add_parser(
+        "freeze",
+        help="record the freeze after the development runs (the owner or the"
+        " supervisor only)",
+    )
+    f.add_argument("--evaluation", type=Path, default=EVALUATION)
+    f.add_argument("--metering", type=Path, required=True)
     return parser
 
 
@@ -124,6 +135,18 @@ def main(argv: list[str] | None = None) -> int:
             config, arguments.out, seed=arguments.seed, defect=arguments.defect
         )
         print(f"Wrote {len(written)} placeholder traces")
+        return 0
+    if arguments.command == "freeze":
+        from pbc.products.testbench import record
+
+        try:
+            frozen = record.freeze(
+                evaluate.load_config(arguments.evaluation), metering=arguments.metering
+            )
+        except record.RecordingRefused as error:
+            print(f"refused: {error}", file=sys.stderr)
+            return 2
+        print(f"Frozen: {frozen['candidate']} (recorded in {arguments.metering})")
         return 0
     return _record(arguments)
 

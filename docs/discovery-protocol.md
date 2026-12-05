@@ -714,8 +714,11 @@ are unchanged.
   rule), and the resources it counted from the trace.
 - **The freeze and the final run.** After development the candidate is
   frozen by the digest of its configuration, its interface on every task,
-  and its code; the sealed instance is replayed once and recorded as the
-  `FinalEvaluation`, with the isolation as it actually was: the sealed
+  and its code, and in a live evaluation the freeze is recorded when it is
+  made (the identity and the development traces' sha256, in the metering
+  file); a sealed trace is recorded only for that frozen digest, and the
+  evaluator marks a final not bound to it `invalid`; the sealed instance is
+  replayed once and recorded as the `FinalEvaluation`, with the isolation as it actually was: the sealed
   seeds are public in the repository, withheld from the candidate's tools,
   not secret; the questions are sealed in procedure only.
 - **What the candidate says.** Its final message is a `CandidateReport`,

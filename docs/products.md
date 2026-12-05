@@ -1507,7 +1507,14 @@ no regression between two runs of version 1 at other noise seeds.
 **The live recording** (`record.py`, `__main__.py record`): for the owner or
 the supervisor only; the provider is imported lazily in the command line.
 `MeteredClient` meters at the recorder's prices; the development runs stop
-at the ceiling less the reserve for the sealed runs; a sealed run needs the
-frozen digest; no trace is overwritten; a provider's error ends and saves
-the run with its class. The tests exercise it with a client that is not a
+at the ceiling less the reserve for the sealed runs; the freeze is recorded
+when it is made, by the command `freeze` between the development and the
+sealed runs, in the metering file (the candidate's identity and the sha256
+of every development trace), refused once a sealed trace exists; a sealed
+run is recorded only after it, for the frozen digest kept there, while the
+candidate and the development traces are unchanged, and its metering and
+spend-ledger entries carry that digest; the evaluator checks the same
+binding and marks a final that is not bound `invalid` with the reason; no
+trace is overwritten; a provider's error ends and saves the run with its
+class. The tests exercise it with a client that is not a
 model.

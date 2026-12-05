@@ -112,12 +112,17 @@ def _hidden_values(instance) -> list[float]:
     return values
 
 
-@pytest.mark.parametrize("unit", [u for u in UNITS if not u.startswith("questions")])
-@pytest.mark.parametrize("split", [DEVELOPMENT, SEALED])
+@pytest.mark.parametrize(
+    ("unit", "split"),
+    [
+        (u, split)
+        for split in (DEVELOPMENT, SEALED)
+        for u in UNITS
+        if not u.startswith("questions") and (split == DEVELOPMENT or UNITS[u].final)
+    ],
+)
 def test_no_hidden_value_reaches_the_prompt_or_the_tools(unit, split, config):
     found = UNITS[unit]
-    if split == SEALED and not found.final:
-        pytest.skip("no sealed instance")
     sealed_split = tasks.load_sealed(config.sealed)
     instance = found.instance(split, 1, 0, tasks.sealed_seed(sealed_split, found))
     system, task = found.prompts()
@@ -766,18 +771,26 @@ def test_a_provider_error_and_the_ceiling_are_recorded_with_their_class(
     assert statuses[1:] == [(MISSING, evaluate.NOT_RECORDED)] * 2
 
 
-def test_the_sealed_runs_need_the_frozen_digest_and_keep_the_reserve(config, tmp_path):
+def _sealed(live, ledger, metering, digest=None, unit="spring-repeated"):
+    return record.record_live(
+        _Fake(unit),
+        live,
+        split=SEALED,
+        prices=Prices(4.0, 20.0),
+        spend_ledger=ledger,
+        metering=metering,
+        frozen_digest=digest,
+        today="2026-12-05",
+    )
+
+
+def test_the_sealed_runs_need_the_recorded_freeze_and_keep_the_reserve(
+    config, tmp_path
+):
     live = _live(config, tmp_path, unit="spring-repeated")
     ledger, metering = tmp_path / "spend.json", tmp_path / "metering.json"
-    with pytest.raises(record.RecordingRefused, match="frozen-digest"):
-        record.record_live(
-            _Fake("spring-repeated"),
-            live,
-            split=SEALED,
-            prices=Prices(4.0, 20.0),
-            spend_ledger=ledger,
-            metering=metering,
-        )
+    with pytest.raises(record.RecordingRefused, match="no freeze is recorded"):
+        _sealed(live, ledger, metering)
     # Development stops at the ceiling less the reserve of the sealed runs.
     ledger.write_text(json.dumps({"recordings": [{"cost_eur": 38.5}]}))
     done = record.record_live(
@@ -789,19 +802,99 @@ def test_the_sealed_runs_need_the_frozen_digest_and_keep_the_reserve(config, tmp
         metering=metering,
     )
     assert len(done) == 1 and "reached the limit EUR 38" in done[0]["stopped"]
+    frozen = record.freeze(live, metering=metering, today="2026-12-05")
     candidate = candidates.load_candidate(live.candidate)
     digest = candidates.identity(candidate, live.units)["candidate"]
-    done = record.record_live(
+    assert frozen["candidate"] == digest
+    assert frozen["development"] == evaluate.development_traces(live)
+    with pytest.raises(record.RecordingRefused, match="frozen once"):
+        record.freeze(live, metering=metering)
+    with pytest.raises(record.RecordingRefused, match="no development run follows"):
+        record.record_live(
+            _Fake("spring-repeated"),
+            live,
+            split=DEVELOPMENT,
+            prices=Prices(4.0, 20.0),
+            spend_ledger=ledger,
+            metering=metering,
+        )
+    # A wrong digest is refused, and the refusal does not print the frozen one.
+    with pytest.raises(record.RecordingRefused, match="as recorded under") as refused:
+        _sealed(live, ledger, metering, "0" * 64)
+    assert digest not in str(refused.value)
+    done = _sealed(live, ledger, metering, digest)
+    assert [d["fixture"] for d in done] == ["placeholder-spring-repeated-sealed-1.json"]
+    name = done[0]["fixture"]
+    assert json.loads(metering.read_text())["runs"][name]["frozen_digest"] == digest
+    spent = json.loads(ledger.read_text())["recordings"]
+    assert spent[-1]["frozen_digest"] == digest
+    with pytest.raises(record.RecordingRefused, match="before every sealed run"):
+        record.freeze(live, metering=tmp_path / "other.json")
+    data = evaluate.evaluate(
+        replace(live, metering=metering), tmp_path / "o", earlier=False
+    )
+    (final,) = data["finals"]
+    assert final["freeze"] == {"binding": evaluate.FREEZE_BOUND, "problems": []}
+    assert final["status"] == COMPLETED
+    ledger_of = load(tmp_path / "o" / "evidence" / "spring-repeated.json")
+    assert "freeze" in {a.name for a in ledger_of.frozen[0].artifacts}
+
+
+def test_a_sealed_trace_not_bound_to_the_freeze_is_flagged(config, tmp_path):
+    live = _live(config, tmp_path, unit="spring-repeated")
+    ledger, metering = tmp_path / "spend.json", tmp_path / "metering.json"
+    record.record_live(
         _Fake("spring-repeated"),
         live,
-        split=SEALED,
+        split=DEVELOPMENT,
         prices=Prices(4.0, 20.0),
         spend_ledger=ledger,
         metering=metering,
-        frozen_digest=digest,
-        today="2026-12-05",
     )
-    assert [d["fixture"] for d in done] == ["placeholder-spring-repeated-sealed-1.json"]
+    frozen = record.freeze(live, metering=metering)
+    _sealed(live, ledger, metering, frozen["candidate"])
+    # The sealed trace recorded under another candidate digest.
+    data = json.loads(metering.read_text())
+    name = "placeholder-spring-repeated-sealed-1.json"
+    data["runs"][name]["frozen_digest"] = "1" * 64
+    metering.write_text(json.dumps(data))
+    result = evaluate.evaluate(
+        replace(live, metering=metering), tmp_path / "a", earlier=False
+    )
+    (final,) = result["finals"]
+    assert final["status"] == evaluate.INVALID
+    assert final["freeze"]["binding"] == evaluate.FREEZE_NOT_BOUND
+    assert any("metering entry" in p for p in final["freeze"]["problems"])
+    (stored,) = load(tmp_path / "a" / "evidence" / "spring-repeated.json").finals
+    assert stored.status == evaluate.INVALID
+    assert any(d.startswith("freeze:") for d in stored.diagnostics)
+    # A changed candidate, and a development trace changed after the freeze.
+    data["runs"][name]["frozen_digest"] = frozen["candidate"]
+    metering.write_text(json.dumps(data))
+    changed = replace(
+        live, candidate=_changed_candidate(live.candidate, tmp_path / "c.toml")
+    )
+    with pytest.raises(record.RecordingRefused, match="changed since the freeze"):
+        _sealed(changed, ledger, metering, frozen["candidate"])
+    trace = live.fixtures / "placeholder-spring-repeated-development-1.json"
+    trace.write_bytes(trace.read_bytes() + b"\n")
+    result = evaluate.evaluate(
+        replace(changed, metering=metering), tmp_path / "b", earlier=False
+    )
+    (final,) = result["finals"]
+    problems = " ".join(final["freeze"]["problems"])
+    assert "not the frozen one" in problems and "development traces" in problems
+    assert final["status"] == evaluate.INVALID
+    # An evaluation without the metering file has no freeze to bind to.
+    result = evaluate.evaluate(live, tmp_path / "c", earlier=False)
+    assert result["finals"][0]["freeze"]["problems"] == [
+        "no freeze is recorded in the metering file"
+    ]
+
+
+def _changed_candidate(path, out):
+    out.write_text(path.read_text().replace('version = "1"', 'version = "2"'))
+    return out
 
 
 # ---------------------------------------------------------------------------

@@ -16,7 +16,12 @@ before the first development attempt; then the development attempts (the
 repeats, each its own session); then the freeze of the candidate by the
 digest of what identifies it (``candidate.write_frozen_artifacts``); then
 the one final run on the sealed instance, scored once and bound to that
-digest (``FinalEvaluation``). A unit without a final run (two of T6's
+digest (``FinalEvaluation``). The freeze of a live evaluation is recorded
+when it is made (``record.freeze``, in the metering file), and a recorded
+sealed trace is checked against it (``freeze_problems``): the evaluated
+candidate's identity, the development traces, and the frozen digest of the
+sealed run's metering entry must be those of the freeze, or the final
+evaluation is ``invalid`` with the reason. A unit without a final run (two of T6's
 variants) stops after development.
 
 **Failure classes** (closed list, from the attempt records): no
@@ -63,6 +68,7 @@ from pbc.agents.replay import Recording, ReplayMismatch, load_recording, replay
 from pbc.evidence.pilot import environment
 from pbc.evidence.records import (
     COMPLETED,
+    DERIVED,
     FAILED,
     INVALID,
     MISSING,
@@ -212,6 +218,49 @@ def instances(config: EvaluationConfig, sealed_split: dict[str, Any], unit_id: s
     ]
     final = unit.instance(SEALED, 1, config.seed_offset, seed) if unit.final else None
     return development, final
+
+
+def development_traces(config: EvaluationConfig) -> dict[str, str | None]:
+    """The sha256 of every development trace of the evaluation's units, by
+    fixture name; None for a run that was not recorded."""
+    traces = {}
+    for unit_id in config.units:
+        for r in range(1, config.repeats[unit_id] + 1):
+            name = fixture_name(config.prefix, unit_id, DEVELOPMENT, r)
+            path = config.fixtures / name
+            traces[name] = digest_file(path) if path.is_file() else None
+    return traces
+
+
+# The binding of a sealed run to the freeze, as the final row reports it.
+FREEZE_BOUND = "bound to the recorded freeze"
+FREEZE_PLACEHOLDER = "scripted placeholder: no recorded freeze"
+FREEZE_NOT_BOUND = "not bound to the recorded freeze"
+FREEZE_NOT_RECORDED = "no sealed trace"
+
+
+def freeze_problems(
+    config: EvaluationConfig,
+    freeze: dict[str, Any] | None,
+    entry: dict[str, Any] | None,
+    evaluated_digest: str,
+) -> list[str]:
+    """Why a recorded sealed trace is not bound to the recorded freeze:
+    no freeze, an evaluated candidate other than the frozen one, a
+    development trace changed or added since the freeze, or a metering
+    entry without the frozen digest. Empty when it is bound."""
+    if freeze is None:
+        return ["no freeze is recorded in the metering file"]
+    problems = []
+    if freeze.get("candidate") != evaluated_digest:
+        problems.append("the evaluated candidate's digest is not the frozen one")
+    now, then = development_traces(config), freeze.get("development", {})
+    changed = sorted(n for n in set(now) | set(then) if now.get(n) != then.get(n))
+    if changed:
+        problems.append(f"development traces changed since the freeze: {changed}")
+    if not entry or entry.get("frozen_digest") != freeze.get("candidate"):
+        problems.append("the sealed run's metering entry has no frozen digest of it")
+    return problems
 
 
 # ---------------------------------------------------------------------------
@@ -657,12 +706,23 @@ def unit_summary(
 # The evaluation
 
 
-def load_metering(path: Path | None) -> dict[str, Any]:
-    """The recorder's metering file: ``{"runs": {fixture: {input_tokens,
-    output_tokens, cost_eur}}}``; empty without one."""
+def _metering_file(path: Path | None) -> dict[str, Any]:
     if path is None or not path.is_file():
         return {}
-    return dict(json.loads(path.read_text(encoding="utf-8")).get("runs", {}))
+    return json.loads(path.read_text(encoding="utf-8"))
+
+
+def load_metering(path: Path | None) -> dict[str, Any]:
+    """The recorder's metering file: ``{"runs": {fixture: {input_tokens,
+    output_tokens, cost_eur[, frozen_digest]}}, "freeze": {...}}``; the
+    runs, empty without one."""
+    return dict(_metering_file(path).get("runs", {}))
+
+
+def load_freeze(path: Path | None) -> dict[str, Any] | None:
+    """The freeze recorded in the metering file (``record.freeze``), or
+    None."""
+    return _metering_file(path).get("freeze")
 
 
 def evaluate(
@@ -686,10 +746,21 @@ def evaluate(
     candidate = candidates.load_candidate(config.candidate)
     identity = candidates.identity(candidate, chosen)
     metering = load_metering(config.metering)
+    recorded_freeze = load_freeze(config.metering)
+    # The freeze covers the evaluation's units, whichever are evaluated.
+    evaluated = candidates.identity(candidate, config.units)["candidate"]
+    binding = (config, recorded_freeze, evaluated)
     out_dir.mkdir(parents=True, exist_ok=True)
     frozen_by = candidates.write_frozen_artifacts(
         candidate, chosen, out_dir / "candidate", out_dir
     )
+    if recorded_freeze is not None:
+        kept = out_dir / "candidate" / "freeze.json"
+        kept.write_text(
+            json.dumps(recorded_freeze, indent=1, sort_keys=True) + "\n",
+            encoding="utf-8",
+        )
+        frozen_by += (Artifact.of("freeze", kept, out_dir, DERIVED),)
     code = code_identity()
     every: list[AttemptResult] = []
     unit_rows, finals, ledgers, baselines_out = [], [], {}, {}
@@ -729,6 +800,7 @@ def evaluate(
                 metering,
                 out_dir,
                 candidate,
+                binding,
             )
             sealed_baselines = unit.baselines(sealed_instance)
             final_row["baselines"] = {
@@ -843,9 +915,22 @@ def _record(
     return result
 
 
-def _final(ledger, unit, instance, path, metering, out_dir, candidate) -> dict:
+def _final(ledger, unit, instance, path, metering, out_dir, candidate, binding) -> dict:
     frozen = ledger.frozen_of(candidate.name, ledger.cycle)
     result, transcript, outcome = replay_attempt(unit, instance, path, metering)
+    if result.status == MISSING:
+        bound, problems = FREEZE_NOT_RECORDED, []
+    elif PLACEHOLDER_MODE in result.modes:
+        bound, problems = FREEZE_PLACEHOLDER, []
+    else:
+        problems = freeze_problems(*binding[:2], metering.get(path.name), binding[2])
+        bound = FREEZE_NOT_BOUND if problems else FREEZE_BOUND
+    if problems:
+        result.status = INVALID
+        result.diagnostics = [
+            *result.diagnostics,
+            *(f"freeze: {p}" for p in problems),
+        ]
     written = _write_attempt(out_dir / "attempts", result, transcript, outcome)
     artifacts = tuple(Artifact.of(p.name, p, out_dir, RAW) for p in written)
     final = FinalEvaluation(
@@ -871,6 +956,7 @@ def _final(ledger, unit, instance, path, metering, out_dir, candidate) -> dict:
         "score_name": unit.score_name,
         "modes": result.modes,
         "sealed_note": unit.sealed_note,
+        "freeze": {"binding": bound, "problems": problems},
         "_result": result,
     }
 

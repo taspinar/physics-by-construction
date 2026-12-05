@@ -105,8 +105,16 @@ only by the command line's `record`:
 
 The rules of `examples/evaluation.toml` (`[recording]`) hold: the ceiling
 of EUR 50, EUR 12 kept for the sealed runs, the pilot first, and the cut
-order. A sealed run is recorded only with `--frozen-digest` equal to the
-candidate's digest; no trace is overwritten. A provider's error and a stop
+order. After the development runs, the freeze is recorded in the metering
+file:
+
+    uv run --locked python -m pbc.products.testbench freeze --metering <file>
+
+A sealed run is recorded only after it, with `--frozen-digest` equal to the
+digest recorded under `freeze` in that file, while the candidate and the
+development traces are those the freeze recorded; its metering entry
+carries the frozen digest, and the evaluator marks a final that is not bound
+to the freeze `invalid`. No trace is overwritten. A provider's error and a stop
 at the ceiling end the run, which is saved and reported with its class.
 
 ## Limitations of part 1
