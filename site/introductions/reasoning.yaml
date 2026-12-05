@@ -1,0 +1,143 @@
+# The introduction of the method path Reliable scientific agents and
+# experiment automation (F163, requirements decision 43). Prose and
+# references only; see site/introductions/mechanics.yaml for the rules.
+sequence: reasoning
+
+why:
+  - >-
+    A program that runs experiments for you, a script or a language model
+    with tools, is only as useful as the trust you can place in what it
+    reports. It may ask for a setting the apparatus should never see, fit a
+    reading that was clipped, stop too early, or describe a result in words
+    that its data do not support. The question is not whether such a
+    program can produce an answer, but how anyone, including you, can check
+    that answer without taking the program's word for it.
+  - >-
+    This path builds the pieces that make that check possible, one at a
+    time: a question written so that a result can contradict it, simulation
+    code that is tested before it is trusted, an instrument that refuses
+    what it must not do, measurements whose quality is judged before they
+    are fitted, and an agent whose every step is recorded and recomputed.
+    Each piece is a habit of experimental science made explicit enough that
+    a build can enforce it.
+
+questions:
+  - >-
+    What has to be written down before an experiment runs, so that its
+    result can count against the hypothesis and not only for it?
+  - >-
+    How is simulation code shown to be right, and how is code that a coding
+    agent wrote checked and reviewed?
+  - >-
+    Which safeguards belong in the instrument itself, below any program
+    that drives it, and what does it take for one procedure to run the same
+    way on a simulator, a recording, and a device?
+  - >-
+    When is a measurement too poor to fit, and what can and cannot be read
+    from a picture?
+  - >-
+    How do you bound an agent that runs experiments, and how do you tell
+    what it did from what it says it did?
+  - >-
+    How do you tell a correct prediction from a correct explanation, and
+    trace each statement of a report to the runs behind it?
+
+learn:
+  - >-
+    Write an experiment specification that a check can refuse, and tell a
+    refuted hypothesis from an experiment that failed ({slot:SA1}).
+  - >-
+    Test a simulation against limits, conservation, and convergence, and
+    verify and review code a coding agent wrote ({slot:SA2}).
+  - >-
+    Measure through an instrument interface that enforces its envelope
+    below the caller and passes the same contract tests for every adapter,
+    and judge a record by its calibration, clipping, lost samples, and
+    sampling rate ({slot:SA3}, {slot:SA4}).
+  - >-
+    Bound an agent by tools, a protocol, a budget, and a stopping rule,
+    recompute every result of its recorded run, and compare it with a
+    scripted route through the same protocol ({slot:SA5}).
+  - >-
+    Run an adaptive measurement campaign that links each point to the
+    measurements it follows from, and resume it only from a checkpoint that
+    passes its checks ({slot:SA6}).
+  - >-
+    Try to refute a claim with counterexamples and physical constraints,
+    and say why a failed hunt is inconclusive and not a proof ({slot:SA7}).
+  - >-
+    Test an explanation separately from its prediction, and write a report
+    in which every statement is marked observed, computed, or proposed and
+    traced to its evidence ({slot:SA8}).
+
+order:
+  - >-
+    {slot:SA1} comes first because everything later is measured against a
+    specification: a hypothesis, the actions that are permitted, the
+    criteria of success, and the point at which to stop. {slot:SA2} then
+    turns to the tools, because an experiment run on untested simulation
+    code proves nothing about the physics.
+  - >-
+    The next lessons move from the code to the apparatus. {slot:SA3} puts
+    an instrument between the procedure and the device, with the limits
+    enforced at the bottom, and {slot:SA4} asks what the readings that come
+    back are worth. {slot:SA5} then hands an experiment to a language
+    model, inside a protocol and a budget, and {slot:SA6} lets a campaign
+    choose its next measurement and survive an interruption.
+  - >-
+    The last lessons turn from collecting evidence to judging claims.
+    {slot:SA7} tries to break a claim before accepting it, and {slot:SA8}
+    asks whether an explanation holds as well as a prediction, and how a
+    report shows where each of its statements comes from. The optional
+    extension {slot:AI6}, which sits after the path and is not part of it,
+    asks what a model reads from figures whose answers the build can
+    compute.
+
+method:
+  - >-
+    The method is the experiment run under rules that a build can check.
+    The systems are a thrown ball, an oscillator, a falling particle, and an
+    RLC circuit, simulated so that their true behaviour is known, with a
+    recorded sample of the circuit beside the simulator. A route through an
+    experiment, scripted or driven by a model, is judged by what the build
+    recomputes from its records, never by the route's own account.
+  - >-
+    Several lessons let a language model choose the steps. The runs shown
+    are worked examples: recordings stored with the lesson and replayed, not
+    live calls to a provider, so another run may differ. They show how an
+    agent can be bounded and checked in toy worlds whose answers are known;
+    they are not evidence that an agent finds new physics, and each lesson
+    says where its evidence stops.
+
+capstone:
+  - >-
+    The path ends in a product capstone, {slot:SA9}: a local application
+    that runs three experiment protocols on electronic circuits through a
+    guarded instrument, refuses bad measurements and keeps them out of every
+    fit, checks each protocol independently, and exports raw data, a
+    report, and an evidence package that a third party can recompute. It
+    gathers the path into one tool: the specification, the instrument and
+    its limits, the quality of a measurement, the campaign, and the
+    traceable report.
+  - >-
+    The capstone runs on the simulator and is set against the measured
+    record of one real circuit. It compares an agent route with classical
+    ones by the measurements each needs; the agent route it shows is
+    replayed from a trace that a scripted policy wrote, not a language
+    model, and the page says so. What the capstone produces is checked
+    measurements of a circuit and an account of how they were made, not a
+    discovery.
+
+next:
+  - >-
+    The same discipline leads on in three directions. To let the method
+    find the law itself rather than measure a known one, continue with
+    {sequence:law-discovery}. To ask how scientific agents should be
+    evaluated, with hidden tests and honest baselines, continue with
+    {sequence:benchmarking}. To organise a whole investigation, from the
+    choice of a question to a report that a reader can check, continue
+    with {sequence:autonomous-research}, which starts from the
+    specification of {slot:SA1}.
+  - >-
+    The systems of this path come from {sequence:mechanics} and
+    {sequence:electromagnetism}, where their physics is taught.
