@@ -1,0 +1,138 @@
+# The introduction of the method path Reproducible research with agents
+# (F163, requirements decision 43). Prose and references only; see
+# site/introductions/mechanics.yaml for the rules.
+sequence: autonomous-research
+
+why:
+  - >-
+    An investigation is more than one experiment. Someone chooses a
+    question among many, plans how to answer it, reads what is already
+    known, runs and reruns an analysis, meets a reviewer who doubts the
+    result, and finally writes a report. At each step a decision can be
+    made after the fact and presented as if it had been made before, a
+    failed branch can quietly disappear, and a claim can drift away from
+    the records that once supported it.
+  - >-
+    Agents make each of these steps faster, and that makes the problem
+    sharper, not smaller: an investigation that produces text quickly can
+    also produce unsupported claims quickly. This path asks what has to be
+    recorded, and when, so that every conclusion of an investigation ties
+    back to evidence a reader can reproduce, including the conclusion that
+    a result did not reproduce or that an experiment decided nothing.
+
+questions:
+  - >-
+    How do you choose a question to investigate, and keep a record of the
+    ones you did not choose and why?
+  - >-
+    What must a research plan fix before anything runs, and how is a change
+    made after the results visible as a change?
+  - >-
+    How do you compare a claim with the literature without mistaking an
+    empty search for novelty?
+  - >-
+    How do you make an analysis that can be rerun, resumed, and trusted,
+    with its failed branches and negative results kept?
+  - >-
+    How should review be organised, and what decides a disagreement between
+    reviewers?
+  - >-
+    When a reviewer asks for evidence, how do you answer with new evidence
+    rather than new words, and how does a reader check the final report?
+
+learn:
+  - >-
+    Formulate candidate questions as draft specifications, compare them by
+    checks the build computes and by recorded judgements, and keep every
+    idea in an archive with its decision ({slot:RR1}).
+  - >-
+    Write a replication and an original question as research plans with
+    hypotheses, controls, budgets, stopping conditions, and withheld tests,
+    declared before execution ({slot:RR2}).
+  - >-
+    Tell supporting, contradicting, and insufficient passages apart, read
+    what a simple retrieval misses, and log proposed sources for human
+    review ({slot:RR3}).
+  - >-
+    Build an analysis pipeline whose stages record their states, resume
+    only from a valid one, and keep failed branches with their lineage
+    ({slot:RR4}).
+  - >-
+    Give review agents and the other roles of an investigation bounded
+    interfaces, and decide a review by recomputed checks rather than by a
+    vote ({slot:RR5}).
+  - >-
+    Turn a review finding into a test between competing explanations, run
+    an ablation, and revise a claim from new records ({slot:RR6}).
+  - >-
+    Write a report in which every number and citation resolves to a record
+    or a quoted passage, bundle the records so that they can be computed
+    again, and keep a research memory with its limitations ({slot:RR7}).
+
+order:
+  - >-
+    Most of the path follows one investigation about a thrown tennis ball
+    from its start to its report. {slot:RR1} chooses the question, and {slot:RR2}
+    turns it, beside a replication of a published result, into a plan
+    fixed before anything runs. {slot:RR3} then sets the plans' claims
+    against what is already written, before any of them is believed.
+  - >-
+    The path then supplies the machinery an investigation needs:
+    {slot:RR4} a pipeline that runs an analysis again and again without
+    losing a branch, and {slot:RR5} a review split into roles with bounded
+    checks. {slot:RR6} returns to the tennis ball and answers a review of
+    its claim: each request for evidence becomes a test declared before it
+    runs, and the claim is revised from what the test shows. {slot:RR7} closes the investigation
+    with a report that a reader can check number by number, and a memory
+    that hands a result on only with its limitations.
+
+method:
+  - >-
+    The method is the investigation as a set of records: archives, plans,
+    run states, review findings, and reports, each checked by the build.
+    Most lessons run their investigation with a scripted route and no model
+    at all, because the question they ask is what must be recorded, and that
+    question does not depend on who does the work. The literature is a
+    small local corpus of quoted passages, and no search of the web is made
+    while the site is built.
+  - >-
+    Where review agents appear, their runs are recordings stored with the
+    lesson and replayed, and the verdict comes from checks the build
+    recomputes, not from the reviewers' words. The systems are small: a
+    simulated throw, a piece of simulation code, measured waves, and in the
+    capstone a published spectrum and a circuit on a bench. The path
+    teaches how a conclusion is
+    tied to its evidence, not that an agent can conduct research on its
+    own, and no result of an agent is presented as a discovery.
+
+capstone:
+  - >-
+    The path ends in a product capstone, {slot:RR8}: a local research
+    workspace that keeps the question and every question considered, a
+    plan registered before any result, the run graph with its failed
+    branches, typed discrepancies, review findings, the human's decisions,
+    and a report in which every claim names its run or source and its
+    evidence status.
+  - >-
+    The capstone runs two investigations on committed data: a reproduction
+    of a published spectrum fit that does not fully reproduce, and a
+    registered bench experiment that did not decide its question. Both are
+    reported as results, with every difference typed and every attempt
+    kept. No model is called on the page, and its agent reviewer's fixture
+    is a placeholder written by a scripted policy. The workspace assesses
+    no novelty and is not a substitute for peer review; what it produces is
+    evidence with its status, not a discovery.
+
+next:
+  - >-
+    This path starts from the specification of {slot:SA1}, and the
+    experiments it organises are those of {sequence:reasoning}: bounded
+    routes, guarded instruments, and traceable reports. To ask how the
+    agents that do such work should themselves be evaluated, continue with
+    {sequence:benchmarking}. To let an investigation search for a law
+    rather than test a stated claim, continue with
+    {sequence:law-discovery}.
+  - >-
+    The investigations of this path draw on {sequence:mechanics} for the
+    thrown ball and on {sequence:electromagnetism} for the circuit of the
+    capstone.
