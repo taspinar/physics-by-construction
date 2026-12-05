@@ -78,8 +78,14 @@ started and stopped at the limits after `identity`; by the owner's decision
 of 2026-12-04 a pull request commits the session files compressed (see
 "Discoveries during the work", "The compressed session files").
 
-Next: step 5b continues after that pull request is merged, with `followup
-compress` for the identity part's two files first.
+That pull request is merged (pull request 668, 2026-12-04). Step 5b is
+computed: the thirteen registered parts ran once each, in the registered
+order, on 2026-12-04 and 2026-12-05, and the owner published the archive
+(https://doi.org/10.5281/zenodo.24854562, 2026-12-05); see "Discoveries
+during the work", "Step 5b".
+
+Next: step 6, the report, and the owner's decision on the method of
+part 2a.
 
 ## Checked before writing
 
@@ -1440,3 +1446,50 @@ the committed-artifact check are unchanged.
   holds, the limits counting the compressed file). Three existing reads
   of the small case changed from the plain file to `located`, so the
   change is Level 3 by the trigger of a changed test assertion.
+
+### Step 5b (2026-12-04 and 2026-12-05, the registered computations)
+
+The supervisor ran the parts with `followup PART` in the registered order
+on the recording platform (macOS 15.7.7, arm64). Every part completed
+once; none was repeated, adjusted, or left out. The results are reported
+here as computed; the report of step 6 reads them from the committed
+files.
+
+- **Two code identities.** `calibration` and `identity` ran before pull
+  request 668 and record the code identity
+  `d9a24c62c9be58064e4853aed0e423f6a793cef2fd52e40ac1f9aea97b24b135`; the
+  eleven parts after it record
+  `5109db21b78bf450ca8c714166391ce050bb188a3b50e36caa3407d467a448f5`.
+  Each file holds its own. Pull request 668 changed how session files are
+  written (compressed), the readers, and the limits stop; the identity
+  part's two session files were converted by `followup compress`, which
+  the manifest records with the content's SHA-256 and size.
+- **Identity.** 1,680 sessions under SS, 0 differences from part 1.
+- **Primary** (one-sided paired sign test, p <= 0.05). Confirmatory seeds
+  41 to 80: 25 better, 9 worse, 6 ties, "outside the family" 120 under SS
+  and 80 under MS5, p = 0.0045, supported. Exploratory seeds 1 to 40: 20
+  better, 15 worse, 5 ties, 88 and 72, p = 0.25, not supported.
+- **Secondary.** Controls passed: SS confirmatory 23 of 24, MS5
+  confirmatory 20 of 24, MS5 exploratory 21 of 24. C3 at k = 0.0064 is
+  passed in none of the three (31, 31, and 26 of 40; 38 needed). Under MS5
+  C3 also fails at k = 0.0087, 0.0119, and (confirmatory only) 0.0162. The
+  cost hypothesis (S3 against S1 at 1.5 T) is not supported in any of the
+  three (p = 0.999, 0.066, 0.155).
+- **Environments** (966 sessions per method against the recording
+  platform). Strictly identical under SS and under MS5: Linux x86-64 with
+  AVX-512 875 and 621; Linux x86-64 EPYC 7763 877 and 639; Linux arm64 867
+  and 627. The strict check is restorable under neither method; the
+  calibration subset is equal on every platform.
+- **The runners.** The jobs ran on GitHub-hosted runners from the branch
+  analysis/647-runners (never merged; workflow runs 47437471667 and
+  47450326780). Of the six x86-64 attempts, 1 to 3 and 6 landed on AVX-512
+  machines and 4 and 5 on EPYC 7763; the first job of each group is used,
+  as registered; no attempt was rejected.
+- **Divergences.** All 38 archived sessions are class (b); (a) 0, (c) 0.
+- **The limits.** `followup limits`: within, 3,339,422 bytes of the 8 MiB
+  in total, no file above 2 MiB.
+- **The archive.** The eight row files (40 MB) are published by the owner
+  at https://doi.org/10.5281/zenodo.24854562 with a README and a checksum
+  file. The supervisor downloaded the published files and found each
+  byte-identical to the local one before `followup record-doi` recorded
+  the DOI in the manifest.

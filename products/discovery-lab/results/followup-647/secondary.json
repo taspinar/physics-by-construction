@@ -1,0 +1,844 @@
+{
+ "followup": "e80b1e2f930ff43f06e1ba24608a32030b6db66f3cac80a2999171639d1c50fd",
+ "part": "secondary",
+ "code": "5109db21b78bf450ca8c714166391ce050bb188a3b50e36caa3407d467a448f5",
+ "calibration_digests": {
+  "products/discovery-lab/results/registered/calibration.json": "15e6c00804b53eab39b505300fa5c5594871760c49c53628388e26b1bd180799",
+  "calibration-ms5.json": "ac7d913f38df7f712e35da3be2e3ea01043fff5cd266008c5e03392533c0179d"
+ },
+ "platform": {
+  "python": "3.14.7 (main, Aug  5 2026, 10:29:49) [Clang 17.0.0 (clang-1700.6.4.2)]",
+  "machine": "arm64",
+  "platform": "macOS-15.7.7-arm64-arm-64bit-Mach-O",
+  "processor": "arm",
+  "numpy": "2.5.5",
+  "scipy": "1.18.1"
+ },
+ "configuration": {
+  "registered": true,
+  "exploratory": "1 to 40",
+  "confirmatory": "41 to 80",
+  "coverage_exploratory": "1001 to 1200",
+  "coverage_confirmatory": "1201 to 1400",
+  "keys": null,
+  "calibration_runs": null,
+  "ci_seeds": [
+   1,
+   2
+  ]
+ },
+ "SS confirmatory": {
+  "C3 at k = 0.0064": {
+   "counts": {
+    "decided F4": 31,
+    "inconclusive, F2 suffices": 1,
+    "outside the family": 8
+   },
+   "T(F4,F2)": 18.32894352043483,
+   "lambda_up": 42.41894071928869,
+   "band": "upper",
+   "criterion": "decided for F4 in at least 38 of 40",
+   "passed": false
+  },
+  "hypothesis": {
+   "statement": "On (b) at 1.5 T, S3 reaches the correct outcome with a lower cost than S1 in more seeds than the reverse (exact one-sided sign test on the 40 paired costs, ties dropped; supported iff p <= 0.05).",
+   "n_plus": 7,
+   "n_minus": 23,
+   "ties": 10,
+   "p": 0.9992845468223095,
+   "supported": false
+  },
+  "controls": [
+   {
+    "key": "U1",
+    "criterion": "correct in at least 38 of 40 and wrong in at most 1 of 40",
+    "passed": true,
+    "counts": {
+     "correct": 40
+    }
+   },
+   {
+    "key": "C1",
+    "criterion": "correct in at least 38 of 40 and wrong in at most 1 of 40",
+    "passed": true,
+    "counts": {
+     "correct": 40
+    }
+   },
+   {
+    "key": "C2a",
+    "criterion": "correct in at least 38 of 40 and wrong in at most 1 of 40",
+    "passed": true,
+    "counts": {
+     "correct": 40
+    }
+   },
+   {
+    "key": "C2b",
+    "criterion": "correct in at least 38 of 40 and wrong in at most 1 of 40",
+    "passed": true,
+    "counts": {
+     "correct": 40
+    }
+   },
+   {
+    "key": "C2c",
+    "criterion": "correct in at least 38 of 40 and wrong in at most 1 of 40",
+    "passed": true,
+    "counts": {
+     "correct": 40
+    }
+   },
+   {
+    "key": "C2d",
+    "criterion": "correct in at least 38 of 40 and wrong in at most 1 of 40",
+    "passed": true,
+    "counts": {
+     "correct": 40
+    }
+   },
+   {
+    "key": "C2e",
+    "criterion": "correct in at least 38 of 40 and wrong in at most 1 of 40",
+    "passed": true,
+    "counts": {
+     "correct": 40
+    }
+   },
+   {
+    "key": "C3 k=0.001",
+    "criterion": "\"not distinguishable\" in at most 1 of 40",
+    "passed": true,
+    "counts": {
+     "inconclusive, F2 suffices": 40
+    }
+   },
+   {
+    "key": "C3 k=0.00136233",
+    "criterion": "\"not distinguishable\" in at most 1 of 40",
+    "passed": true,
+    "counts": {
+     "inconclusive, F2 suffices": 40
+    }
+   },
+   {
+    "key": "C3 k=0.00185596",
+    "criterion": "\"not distinguishable\" in at most 1 of 40",
+    "passed": true,
+    "counts": {
+     "inconclusive, F2 suffices": 40
+    }
+   },
+   {
+    "key": "C3 k=0.00252843",
+    "criterion": "\"not distinguishable\" in at most 1 of 40",
+    "passed": true,
+    "counts": {
+     "inconclusive, F2 suffices": 40
+    }
+   },
+   {
+    "key": "C3 k=0.00344457",
+    "criterion": "\"not distinguishable\" in at most 1 of 40",
+    "passed": true,
+    "counts": {
+     "inconclusive, F2 suffices": 35,
+     "outside the family": 5
+    }
+   },
+   {
+    "key": "C3 k=0.00469266",
+    "criterion": "between the bands: shown only",
+    "passed": null,
+    "counts": {
+     "decided F4": 5,
+     "inconclusive, F2 suffices": 13,
+     "outside the family": 22
+    }
+   },
+   {
+    "key": "C3 k=0.00870936",
+    "criterion": "decided for F4 in at least 38 of 40",
+    "passed": true,
+    "counts": {
+     "decided F4": 39,
+     "outside the family": 1
+    }
+   },
+   {
+    "key": "C3 k=0.0118651",
+    "criterion": "decided for F4 in at least 38 of 40",
+    "passed": true,
+    "counts": {
+     "decided F4": 39,
+     "outside the family": 1
+    }
+   },
+   {
+    "key": "C3 k=0.0161642",
+    "criterion": "decided for F4 in at least 38 of 40",
+    "passed": true,
+    "counts": {
+     "decided F4": 39,
+     "outside the family": 1
+    }
+   },
+   {
+    "key": "C3 k=0.022021",
+    "criterion": "decided for F4 in at least 38 of 40",
+    "passed": true,
+    "counts": {
+     "decided F4": 40
+    }
+   },
+   {
+    "key": "C3 k=0.03",
+    "criterion": "decided for F4 in at least 38 of 40",
+    "passed": true,
+    "counts": {
+     "decided F4": 40
+    }
+   },
+   {
+    "key": "C4",
+    "criterion": "correct in at least 38 of 40 and wrong in at most 1 of 40",
+    "passed": true,
+    "counts": {
+     "correct": 40
+    }
+   },
+   {
+    "key": "C5",
+    "criterion": [
+     176,
+     198
+    ],
+    "passed": true,
+    "counts": {
+     "f0": 190,
+     "Q": 190
+    }
+   },
+   {
+    "key": "C6a",
+    "criterion": "correct in at least 38 of 40 and wrong in at most 1 of 40",
+    "passed": true,
+    "counts": {
+     "correct": 40
+    }
+   },
+   {
+    "key": "C6b",
+    "criterion": "correct in at least 38 of 40 and wrong in at most 1 of 40",
+    "passed": true,
+    "counts": {
+     "correct": 40
+    }
+   },
+   {
+    "key": "C7a",
+    "criterion": "correct in at least 38 of 40 and wrong in at most 1 of 40",
+    "passed": true,
+    "counts": {
+     "correct": 40
+    }
+   },
+   {
+    "key": "C7b",
+    "criterion": "correct in at least 38 of 40 and wrong in at most 1 of 40",
+    "passed": true,
+    "counts": {
+     "correct": 40
+    }
+   }
+  ]
+ },
+ "MS5 confirmatory": {
+  "C3 at k = 0.0064": {
+   "counts": {
+    "decided F4": 31,
+    "inconclusive, F2 suffices": 2,
+    "outside the family": 7
+   },
+   "T(F4,F2)": 18.32894352043483,
+   "lambda_up": 42.41894071928869,
+   "band": "upper",
+   "criterion": "decided for F4 in at least 38 of 40",
+   "passed": false,
+   "bands_under_the_sessions_T": {
+    "T(F4,F2)": 22.83210944488456,
+    "lambda_up": 49.25766059195002,
+    "band": "upper",
+    "passed": false,
+    "criterion": "decided for F4 in at least 38 of 40"
+   }
+  },
+  "hypothesis": {
+   "statement": "On (b) at 1.5 T, S3 reaches the correct outcome with a lower cost than S1 in more seeds than the reverse (exact one-sided sign test on the 40 paired costs, ties dropped; supported iff p <= 0.05).",
+   "n_plus": 23,
+   "n_minus": 13,
+   "ties": 4,
+   "p": 0.06624908198136838,
+   "supported": false
+  },
+  "controls": [
+   {
+    "key": "U1",
+    "criterion": "correct in at least 38 of 40 and wrong in at most 1 of 40",
+    "passed": true,
+    "counts": {
+     "correct": 40
+    }
+   },
+   {
+    "key": "C1",
+    "criterion": "correct in at least 38 of 40 and wrong in at most 1 of 40",
+    "passed": true,
+    "counts": {
+     "correct": 40
+    }
+   },
+   {
+    "key": "C2a",
+    "criterion": "correct in at least 38 of 40 and wrong in at most 1 of 40",
+    "passed": true,
+    "counts": {
+     "correct": 40
+    }
+   },
+   {
+    "key": "C2b",
+    "criterion": "correct in at least 38 of 40 and wrong in at most 1 of 40",
+    "passed": true,
+    "counts": {
+     "correct": 40
+    }
+   },
+   {
+    "key": "C2c",
+    "criterion": "correct in at least 38 of 40 and wrong in at most 1 of 40",
+    "passed": true,
+    "counts": {
+     "correct": 40
+    }
+   },
+   {
+    "key": "C2d",
+    "criterion": "correct in at least 38 of 40 and wrong in at most 1 of 40",
+    "passed": true,
+    "counts": {
+     "correct": 40
+    }
+   },
+   {
+    "key": "C2e",
+    "criterion": "correct in at least 38 of 40 and wrong in at most 1 of 40",
+    "passed": true,
+    "counts": {
+     "correct": 40
+    }
+   },
+   {
+    "key": "C3 k=0.001",
+    "criterion": "\"not distinguishable\" in at most 1 of 40",
+    "passed": true,
+    "counts": {
+     "inconclusive, F2 suffices": 40
+    }
+   },
+   {
+    "key": "C3 k=0.00136233",
+    "criterion": "\"not distinguishable\" in at most 1 of 40",
+    "passed": true,
+    "counts": {
+     "inconclusive, F2 suffices": 40
+    }
+   },
+   {
+    "key": "C3 k=0.00185596",
+    "criterion": "\"not distinguishable\" in at most 1 of 40",
+    "passed": true,
+    "counts": {
+     "inconclusive, F2 suffices": 40
+    }
+   },
+   {
+    "key": "C3 k=0.00252843",
+    "criterion": "\"not distinguishable\" in at most 1 of 40",
+    "passed": true,
+    "counts": {
+     "inconclusive, F2 suffices": 40
+    }
+   },
+   {
+    "key": "C3 k=0.00344457",
+    "criterion": "\"not distinguishable\" in at most 1 of 40",
+    "passed": true,
+    "counts": {
+     "decided F4": 2,
+     "inconclusive, F2 suffices": 38
+    }
+   },
+   {
+    "key": "C3 k=0.00469266",
+    "criterion": "between the bands: shown only",
+    "passed": null,
+    "counts": {
+     "decided F4": 11,
+     "inconclusive, F2 suffices": 22,
+     "outside the family": 7
+    }
+   },
+   {
+    "key": "C3 k=0.00870936",
+    "criterion": "decided for F4 in at least 38 of 40",
+    "passed": false,
+    "counts": {
+     "decided F4": 26,
+     "inconclusive, F2 suffices": 1,
+     "outside the family": 13
+    }
+   },
+   {
+    "key": "C3 k=0.0118651",
+    "criterion": "decided for F4 in at least 38 of 40",
+    "passed": false,
+    "counts": {
+     "decided F4": 36,
+     "outside the family": 4
+    }
+   },
+   {
+    "key": "C3 k=0.0161642",
+    "criterion": "decided for F4 in at least 38 of 40",
+    "passed": false,
+    "counts": {
+     "decided F4": 33,
+     "inconclusive, F2 suffices": 3,
+     "outside the family": 4
+    }
+   },
+   {
+    "key": "C3 k=0.022021",
+    "criterion": "decided for F4 in at least 38 of 40",
+    "passed": true,
+    "counts": {
+     "decided F4": 40
+    }
+   },
+   {
+    "key": "C3 k=0.03",
+    "criterion": "decided for F4 in at least 38 of 40",
+    "passed": true,
+    "counts": {
+     "decided F4": 40
+    }
+   },
+   {
+    "key": "C4",
+    "criterion": "correct in at least 38 of 40 and wrong in at most 1 of 40",
+    "passed": true,
+    "counts": {
+     "correct": 40
+    }
+   },
+   {
+    "key": "C5",
+    "criterion": [
+     176,
+     198
+    ],
+    "passed": true,
+    "counts": {
+     "f0": 190,
+     "Q": 190
+    }
+   },
+   {
+    "key": "C6a",
+    "criterion": "correct in at least 38 of 40 and wrong in at most 1 of 40",
+    "passed": true,
+    "counts": {
+     "correct": 40
+    }
+   },
+   {
+    "key": "C6b",
+    "criterion": "correct in at least 38 of 40 and wrong in at most 1 of 40",
+    "passed": true,
+    "counts": {
+     "correct": 40
+    }
+   },
+   {
+    "key": "C7a",
+    "criterion": "correct in at least 38 of 40 and wrong in at most 1 of 40",
+    "passed": true,
+    "counts": {
+     "correct": 40
+    }
+   },
+   {
+    "key": "C7b",
+    "criterion": "correct in at least 38 of 40 and wrong in at most 1 of 40",
+    "passed": true,
+    "counts": {
+     "correct": 40
+    }
+   }
+  ]
+ },
+ "MS5 exploratory": {
+  "C3 at k = 0.0064": {
+   "counts": {
+    "decided F4": 26,
+    "inconclusive, F2 suffices": 3,
+    "outside the family": 11
+   },
+   "T(F4,F2)": 18.32894352043483,
+   "lambda_up": 42.41894071928869,
+   "band": "upper",
+   "criterion": "decided for F4 in at least 38 of 40",
+   "passed": false,
+   "bands_under_the_sessions_T": {
+    "T(F4,F2)": 22.83210944488456,
+    "lambda_up": 49.25766059195002,
+    "band": "upper",
+    "passed": false,
+    "criterion": "decided for F4 in at least 38 of 40"
+   }
+  },
+  "hypothesis": {
+   "statement": "On (b) at 1.5 T, S3 reaches the correct outcome with a lower cost than S1 in more seeds than the reverse (exact one-sided sign test on the 40 paired costs, ties dropped; supported iff p <= 0.05).",
+   "n_plus": 21,
+   "n_minus": 14,
+   "ties": 5,
+   "p": 0.15525232953950768,
+   "supported": false
+  },
+  "controls": [
+   {
+    "key": "U1",
+    "criterion": "correct in at least 38 of 40 and wrong in at most 1 of 40",
+    "passed": true,
+    "counts": {
+     "correct": 40
+    }
+   },
+   {
+    "key": "C1",
+    "criterion": "correct in at least 38 of 40 and wrong in at most 1 of 40",
+    "passed": true,
+    "counts": {
+     "correct": 40
+    }
+   },
+   {
+    "key": "C2a",
+    "criterion": "correct in at least 38 of 40 and wrong in at most 1 of 40",
+    "passed": true,
+    "counts": {
+     "correct": 40
+    }
+   },
+   {
+    "key": "C2b",
+    "criterion": "correct in at least 38 of 40 and wrong in at most 1 of 40",
+    "passed": true,
+    "counts": {
+     "correct": 40
+    }
+   },
+   {
+    "key": "C2c",
+    "criterion": "correct in at least 38 of 40 and wrong in at most 1 of 40",
+    "passed": true,
+    "counts": {
+     "correct": 40
+    }
+   },
+   {
+    "key": "C2d",
+    "criterion": "correct in at least 38 of 40 and wrong in at most 1 of 40",
+    "passed": true,
+    "counts": {
+     "correct": 40
+    }
+   },
+   {
+    "key": "C2e",
+    "criterion": "correct in at least 38 of 40 and wrong in at most 1 of 40",
+    "passed": true,
+    "counts": {
+     "correct": 40
+    }
+   },
+   {
+    "key": "C3 k=0.001",
+    "criterion": "\"not distinguishable\" in at most 1 of 40",
+    "passed": true,
+    "counts": {
+     "inconclusive, F2 suffices": 40
+    }
+   },
+   {
+    "key": "C3 k=0.00136233",
+    "criterion": "\"not distinguishable\" in at most 1 of 40",
+    "passed": true,
+    "counts": {
+     "inconclusive, F2 suffices": 40
+    }
+   },
+   {
+    "key": "C3 k=0.00185596",
+    "criterion": "\"not distinguishable\" in at most 1 of 40",
+    "passed": true,
+    "counts": {
+     "inconclusive, F2 suffices": 40
+    }
+   },
+   {
+    "key": "C3 k=0.00252843",
+    "criterion": "\"not distinguishable\" in at most 1 of 40",
+    "passed": true,
+    "counts": {
+     "inconclusive, F2 suffices": 40
+    }
+   },
+   {
+    "key": "C3 k=0.00344457",
+    "criterion": "\"not distinguishable\" in at most 1 of 40",
+    "passed": true,
+    "counts": {
+     "decided F4": 4,
+     "inconclusive, F2 suffices": 36
+    }
+   },
+   {
+    "key": "C3 k=0.00469266",
+    "criterion": "between the bands: shown only",
+    "passed": null,
+    "counts": {
+     "decided F4": 13,
+     "inconclusive, F2 suffices": 24,
+     "outside the family": 3
+    }
+   },
+   {
+    "key": "C3 k=0.00870936",
+    "criterion": "decided for F4 in at least 38 of 40",
+    "passed": false,
+    "counts": {
+     "decided F4": 28,
+     "outside the family": 12
+    }
+   },
+   {
+    "key": "C3 k=0.0118651",
+    "criterion": "decided for F4 in at least 38 of 40",
+    "passed": false,
+    "counts": {
+     "decided F4": 33,
+     "outside the family": 7
+    }
+   },
+   {
+    "key": "C3 k=0.0161642",
+    "criterion": "decided for F4 in at least 38 of 40",
+    "passed": true,
+    "counts": {
+     "decided F4": 38,
+     "inconclusive, F2 suffices": 1,
+     "outside the family": 1
+    }
+   },
+   {
+    "key": "C3 k=0.022021",
+    "criterion": "decided for F4 in at least 38 of 40",
+    "passed": true,
+    "counts": {
+     "decided F4": 39,
+     "inconclusive, F2 suffices": 1
+    }
+   },
+   {
+    "key": "C3 k=0.03",
+    "criterion": "decided for F4 in at least 38 of 40",
+    "passed": true,
+    "counts": {
+     "decided F4": 40
+    }
+   },
+   {
+    "key": "C4",
+    "criterion": "correct in at least 38 of 40 and wrong in at most 1 of 40",
+    "passed": true,
+    "counts": {
+     "correct": 40
+    }
+   },
+   {
+    "key": "C5",
+    "criterion": [
+     176,
+     198
+    ],
+    "passed": true,
+    "counts": {
+     "f0": 190,
+     "Q": 189
+    }
+   },
+   {
+    "key": "C6a",
+    "criterion": "correct in at least 38 of 40 and wrong in at most 1 of 40",
+    "passed": true,
+    "counts": {
+     "correct": 40
+    }
+   },
+   {
+    "key": "C6b",
+    "criterion": "correct in at least 38 of 40 and wrong in at most 1 of 40",
+    "passed": true,
+    "counts": {
+     "correct": 40
+    }
+   },
+   {
+    "key": "C7a",
+    "criterion": "correct in at least 38 of 40 and wrong in at most 1 of 40",
+    "passed": true,
+    "counts": {
+     "correct": 40
+    }
+   },
+   {
+    "key": "C7b",
+    "criterion": "correct in at least 38 of 40 and wrong in at most 1 of 40",
+    "passed": true,
+    "counts": {
+     "correct": 40
+    }
+   }
+  ]
+ },
+ "thresholds_side_by_side": [
+  {
+   "key": "F3|F2dp|driving point|2049390de09086ea",
+   "SS": 14.662612380171979,
+   "MS5": 14.662612380171979
+  },
+  {
+   "key": "F2dp|F3|driving point|2049390de09086ea",
+   "SS": 14.662612380171979,
+   "MS5": 14.662612380171979
+  },
+  {
+   "key": "F5a|F2dp|driving point|2049390de09086ea",
+   "SS": 14.662612380171979,
+   "MS5": 14.662612380171979
+  },
+  {
+   "key": "F2dp|F5a|driving point|2049390de09086ea",
+   "SS": 14.662612380171979,
+   "MS5": 14.662612380171979
+  },
+  {
+   "key": "F5b|F2dp|driving point|2049390de09086ea",
+   "SS": 14.662612380171979,
+   "MS5": 14.662612380171979
+  },
+  {
+   "key": "F2dp|F5b|driving point|2049390de09086ea",
+   "SS": 14.662612380171979,
+   "MS5": 14.662612380171979
+  },
+  {
+   "key": "F5a|F3|driving point|2049390de09086ea",
+   "SS": 14.662612380171979,
+   "MS5": 14.662612380171979
+  },
+  {
+   "key": "F3|F5a|driving point|2049390de09086ea",
+   "SS": 14.662612380171979,
+   "MS5": 14.662612380171979
+  },
+  {
+   "key": "F5b|F3|driving point|2049390de09086ea",
+   "SS": 14.662612380171979,
+   "MS5": 14.662612380171979
+  },
+  {
+   "key": "F3|F5b|driving point|2049390de09086ea",
+   "SS": 14.662612380171979,
+   "MS5": 14.662612380171979
+  },
+  {
+   "key": "F5b|F5a|driving point|2049390de09086ea",
+   "SS": 14.662612380171979,
+   "MS5": 14.662612380171979
+  },
+  {
+   "key": "F5a|F5b|driving point|2049390de09086ea",
+   "SS": 14.662612380171979,
+   "MS5": 14.662612380171979
+  },
+  {
+   "key": "F5b|F5a|driving point|f352bc562abbebc0",
+   "SS": 14.662612380171979,
+   "MS5": 14.662612380171979
+  },
+  {
+   "key": "F5a|F5b|driving point|f352bc562abbebc0",
+   "SS": 14.662612380171979,
+   "MS5": 14.662612380171979
+  },
+  {
+   "key": "F2|F1|transfer|5f872252fbfdcac5",
+   "SS": 14.662612380171979,
+   "MS5": 14.662612380171979
+  },
+  {
+   "key": "F1|F2|transfer|5f872252fbfdcac5",
+   "SS": 14.662612380171979,
+   "MS5": 14.662612380171979
+  },
+  {
+   "key": "F6|F0|amplitude|83d486698d42788e",
+   "SS": 13.44656986182598,
+   "MS5": 13.44656986182598
+  },
+  {
+   "key": "F0|F6|amplitude|83d486698d42788e",
+   "SS": 13.44656986182598,
+   "MS5": 13.44656986182598
+  },
+  {
+   "key": "F4|F2|transfer|5f872252fbfdcac5",
+   "SS": 18.32894352043483,
+   "MS5": 22.83210944488456
+  },
+  {
+   "key": "F2|F4|transfer|5f872252fbfdcac5",
+   "SS": 66809070.10915394,
+   "MS5": 17.918051887389787
+  },
+  {
+   "key": "F2'|F2|transfer|5f872252fbfdcac5",
+   "SS": 14.662612380171979,
+   "MS5": 14.662612380171979
+  },
+  {
+   "key": "F2|F2'|transfer|5f872252fbfdcac5",
+   "SS": 14.662612380171979,
+   "MS5": 14.662612380171979
+  }
+ ],
+ "ms5_T(F4,F2)": 22.83210944488456,
+ "multiples_of_ms5_T_at_part_1s_couplings": {
+  "0.5": 0.4011175832464886,
+  "1.5": 1.2046522206416956,
+  "4.0": 3.2103882518123275
+ }
+}

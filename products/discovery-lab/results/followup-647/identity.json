@@ -1,0 +1,52 @@
+{
+ "followup": "e80b1e2f930ff43f06e1ba24608a32030b6db66f3cac80a2999171639d1c50fd",
+ "part": "identity",
+ "code": "d9a24c62c9be58064e4853aed0e423f6a793cef2fd52e40ac1f9aea97b24b135",
+ "calibration_digests": {
+  "products/discovery-lab/results/registered/calibration.json": "15e6c00804b53eab39b505300fa5c5594871760c49c53628388e26b1bd180799"
+ },
+ "platform": {
+  "python": "3.14.7 (main, Aug  5 2026, 10:29:49) [Clang 17.0.0 (clang-1700.6.4.2)]",
+  "machine": "arm64",
+  "platform": "macOS-15.7.7-arm64-arm-64bit-Mach-O",
+  "processor": "arm",
+  "numpy": "2.5.5",
+  "scipy": "1.18.1"
+ },
+ "configuration": {
+  "registered": true,
+  "exploratory": "1 to 40",
+  "confirmatory": "41 to 80",
+  "coverage_exploratory": "1001 to 1200",
+  "coverage_confirmatory": "1201 to 1400",
+  "keys": null,
+  "calibration_runs": null,
+  "ci_seeds": [
+   1,
+   2
+  ]
+ },
+ "statement": "F.9 (i): SS on seeds 1 to 40 under the code of the follow-up, compared with part 1's registered files",
+ "fields": [
+  "outcome",
+  "decided",
+  "tie_group",
+  "label",
+  "readings"
+ ],
+ "sessions_compared": 1680,
+ "differences": [],
+ "identical": true,
+ "c5_coverage_reported": {
+  "trials": 200,
+  "covered": {
+   "f0": 190,
+   "Q": 189
+  },
+  "part1_covered": {
+   "f0": 190,
+   "Q": 189
+  },
+  "trials_with_another_coverage": []
+ }
+}
