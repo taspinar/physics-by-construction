@@ -1006,6 +1006,91 @@ def test_the_fixture_directory_holds_only_traces():
     assert len(list(FIXTURES.iterdir())) == 36
 
 
+LIVE = EXAMPLES / "evaluation-live.toml"
+
+
+def test_the_live_evaluation_file_differs_only_in_its_prefix_fixtures_and_metering(
+    config,
+):
+    live = evaluate.load_config(LIVE)
+    assert live.prefix == "live" and live.prefix != config.prefix
+    assert live.fixtures == PRODUCT / "live" and live.fixtures != FIXTURES
+    assert live.metering == PRODUCT / "live-metering.json"
+    assert config.metering is None
+    assert replace(
+        live, path=config.path, prefix=config.prefix, fixtures=FIXTURES, metering=None
+    ) == replace(config, path=config.path)
+    names = {name for _, _, name in record.plan(live)}
+    assert len(names) == len(record.plan(live)) == 36
+    assert not names & {p.name for p in FIXTURES.iterdir()}
+    assert all(name.startswith("live-") for name in names)
+
+
+def _live_checkout(tmp_path) -> Path:
+    """A copy of the product's examples and committed fixtures, as a clean
+    checkout of the merged part 1 holds them; returns its live file."""
+    product = tmp_path / "products" / "testbench"
+    shutil.copytree(EXAMPLES, product / "examples")
+    shutil.copytree(FIXTURES, product / "fixtures")
+    return product / "examples" / "evaluation-live.toml"
+
+
+def test_the_live_evaluation_file_is_not_refused_by_the_committed_fixtures(tmp_path):
+    first = evaluate.load_config(_live_checkout(tmp_path / "a"))
+    done = record.record_live(
+        _Fake("spring-noisier"),
+        first,
+        split=DEVELOPMENT,
+        prices=Prices(4.0, 20.0),
+        spend_ledger=tmp_path / "spend.json",
+        metering=first.metering,
+        units=["spring-noisier"],
+        today="2026-12-05",
+    )
+    assert [d["fixture"] for d in done] == [
+        f"live-spring-noisier-development-{r}.json" for r in (1, 2, 3)
+    ]
+    assert (first.fixtures / done[0]["fixture"]).is_file()
+    assert set(json.loads(first.metering.read_text())["runs"]) == {
+        d["fixture"] for d in done
+    }
+    # The freeze, on a checkout with the committed fixtures only.
+    second = evaluate.load_config(_live_checkout(tmp_path / "b"))
+    frozen = record.freeze(second, metering=second.metering, today="2026-12-05")
+    assert json.loads(second.metering.read_text())["freeze"] == frozen
+    # The default (placeholder) file refuses both, which is why the live
+    # evaluation has its own.
+    placeholder = evaluate.load_config(second.path.parent / "evaluation.toml")
+    with pytest.raises(record.RecordingRefused, match="before every sealed run"):
+        record.freeze(placeholder, metering=tmp_path / "m.json")
+    with pytest.raises(record.RecordingRefused, match="never re-run silently"):
+        record.record_live(
+            _Fake("spring-noisier"),
+            placeholder,
+            split=DEVELOPMENT,
+            prices=Prices(4.0, 20.0),
+            spend_ledger=tmp_path / "spend2.json",
+            metering=tmp_path / "m.json",
+            units=["spring-noisier"],
+        )
+
+
+def test_the_live_commands_name_the_live_evaluation_file():
+    readme = (PRODUCT / "README.md").read_text()
+    section = readme.split("## The live evaluation", 1)[1].split("\n## ", 1)[0]
+    commands = [
+        block
+        for block in section.split("python -m pbc.products.testbench ")[1:]
+        if block.startswith(("record", "freeze"))
+    ]
+    assert [c.split()[0] for c in commands] == ["record", "freeze", "record"]
+    for command in commands:
+        lines = command.split("\n\n", 1)[0]
+        assert "--evaluation products/testbench/examples/evaluation-live.toml" in lines
+        assert "--metering products/testbench/live-metering.json" in lines
+    assert "<live evaluation file>" not in readme
+
+
 def test_the_declaration_names_the_lessons_the_earlier_runs_are_read_from():
     from pbc.authoring.digest import Digester
     from pbc.products.testbench import earlier

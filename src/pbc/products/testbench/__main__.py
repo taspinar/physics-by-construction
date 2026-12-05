@@ -5,13 +5,20 @@
     uv run --locked python -m pbc.products.testbench compare <run a> <run b> --out <dir>
     uv run --locked python -m pbc.products.testbench report <run>
     uv run --locked python -m pbc.products.testbench placeholders
-    uv run --locked python -m pbc.products.testbench freeze --metering <file>
+    uv run --locked python -m pbc.products.testbench freeze \
+        --evaluation products/testbench/examples/evaluation-live.toml \
+        --metering products/testbench/live-metering.json
 
 ``evaluate`` replays the committed traces (default: the scripted
 placeholders under ``products/testbench/fixtures/``), computes the
 baselines, and writes the export. ``record`` is the live recording, for the
 owner or the supervisor only, with a key: the provider client is imported
 lazily, here and nowhere else; the build, the checks, and CI never run it.
+``record`` and ``freeze`` take the live evaluation's own file,
+``products/testbench/examples/evaluation-live.toml``, with ``--metering``
+equal to its ``[evaluation]`` metering, not the default placeholder file,
+whose traces they would refuse to overwrite (products/testbench/README.md,
+"The live evaluation").
 """
 
 import argparse

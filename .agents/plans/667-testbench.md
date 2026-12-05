@@ -476,8 +476,12 @@ Execution details that part 1 settled, within the decisions above:
 - **The questions have no pass rule**: their score is the share of answers
   correct, beside the floor and exact chance; no pass mark was invented.
 - **Tokens and EUR** come from a metering file the evaluation names
-  (`[evaluation] metering`), written by `record`; where it lives in part 2
-  is part 2's choice (the fixture directory holds traces only).
+  (`[evaluation] metering`), written by `record`. The live recording has
+  its own evaluation file, `products/testbench/examples/evaluation-live.toml`
+  (review 02, MIN1; the owner's decision of 2026-12-05): prefix `live`,
+  traces in the directory live/ of the product and the metering file
+  live-metering.json beside it (both written by the recording, absent
+  until then); part 2 commits both where they were written.
 - The command line is `evaluate --evaluation <file> [--tasks ...]`, the
   repeats being part of the evaluation's file.
 - **The freeze is recorded when it is made** (review 01, M2): the command

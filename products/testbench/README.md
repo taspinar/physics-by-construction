@@ -96,26 +96,56 @@ candidate's tools, not secret.
 
 Recorded by the owner or the supervisor session with a key, never by the
 build, a check, CI, or an implementer session; the provider is imported
-only by the command line's `record`:
+only by the command line's `record`.
+
+The live recording has its own evaluation file,
+`examples/evaluation-live.toml`, recorded from the merged commit of part 1.
+It keeps the candidate, the sealed split, the repeats, and the
+`[recording]` rules of `examples/evaluation.toml`, and differs from it in
+three lines only: the prefix `live`, the fixtures directory live (beside
+fixtures, so that no live trace is named or written where the 36
+placeholder traces are), and under `[evaluation]` the metering file
+live-metering.json beside it. The placeholders' file is not for the live
+recording: `record` would refuse its first run ("exists: a recorded run is
+never re-run silently") and `freeze` would refuse because the placeholder
+sealed traces exist. Every command of the live evaluation names the live
+file with `--evaluation`, and `--metering` is the same file as its
+`[evaluation]` `metering`: the evaluator reads the cost and the freeze from
+there only, and marks a sealed final it cannot bind to the freeze
+`invalid`. Run from the repository's root:
 
     uv run --locked --extra anthropic python -m pbc.products.testbench record \
+        --evaluation products/testbench/examples/evaluation-live.toml \
+        --metering products/testbench/live-metering.json \
         --provider anthropic --split development \
         --price-in <EUR per Mtok> --price-out <EUR per Mtok> \
-        --spend-ledger <file outside the repository> --metering <file>
+        --spend-ledger <file outside the repository>
 
-The rules of `examples/evaluation.toml` (`[recording]`) hold: the ceiling
-of EUR 50, EUR 12 kept for the sealed runs, the pilot first, and the cut
-order. After the development runs, the freeze is recorded in the metering
-file:
+The rules of `[recording]` hold: the ceiling of EUR 50, EUR 12 kept for
+the sealed runs, the pilot first, and the cut order. After the development
+runs, the freeze is recorded in the metering file:
 
-    uv run --locked python -m pbc.products.testbench freeze --metering <file>
+    uv run --locked python -m pbc.products.testbench freeze \
+        --evaluation products/testbench/examples/evaluation-live.toml \
+        --metering products/testbench/live-metering.json
 
 A sealed run is recorded only after it, with `--frozen-digest` equal to the
 digest recorded under `freeze` in that file, while the candidate and the
-development traces are those the freeze recorded; its metering entry
-carries the frozen digest, and the evaluator marks a final that is not bound
-to the freeze `invalid`. No trace is overwritten. A provider's error and a stop
-at the ceiling end the run, which is saved and reported with its class.
+development traces are those the freeze recorded:
+
+    uv run --locked --extra anthropic python -m pbc.products.testbench record \
+        --evaluation products/testbench/examples/evaluation-live.toml \
+        --metering products/testbench/live-metering.json \
+        --provider anthropic --split sealed --frozen-digest <the digest> \
+        --price-in <EUR per Mtok> --price-out <EUR per Mtok> \
+        --spend-ledger <file outside the repository>
+
+Its metering entry carries the frozen digest, and the evaluator marks a
+final that is not bound to the freeze `invalid`. No trace is overwritten. A
+provider's error and a stop at the ceiling end the run, which is saved and
+reported with its class. The live traces and the metering file stay where
+they were written; part 2 commits them, and the evaluation of the live runs
+is `evaluate --evaluation products/testbench/examples/evaluation-live.toml`.
 
 ## Limitations of part 1
 
