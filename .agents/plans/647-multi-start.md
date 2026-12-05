@@ -85,7 +85,8 @@ order, on 2026-12-04 and 2026-12-05, and the owner published the archive
 during the work", "Step 5b".
 
 Next: step 6, the report, and the owner's decision on the method of
-part 2a.
+part 2a. The report explains the two points of "Discoveries during the
+work", "Step 6: what the report must explain".
 
 ## Checked before writing
 
@@ -1493,3 +1494,42 @@ files.
   file. The supervisor downloaded the published files and found each
   byte-identical to the local one before `followup record-doi` recorded
   the DOI in the manifest.
+
+### Step 6: what the report must explain (review round 01 of step 5b, findings S1 and S2)
+
+The report of step 6 reads the committed files as they are; no file is
+changed for these points. Besides every registered quantity, it must
+explain two things a reader would otherwise take for errors:
+
+- **SS's threshold for F2|F4 (S1).** In secondary.json,
+  `thresholds_side_by_side`, the key `F2|F4|transfer|5f872252fbfdcac5`
+  has SS 66,809,070.1 against MS5 17.918. The report states that the SS
+  value is the `threshold` of that key in part 1's calibration file,
+  products/discovery-lab/results/registered/calibration.json (SHA-256
+  `15e6c00804b53eab39b505300fa5c5594871760c49c53628388e26b1bd180799`,
+  unchanged), where it is `t_cal`, the larger of `t_seq` (17.918) and
+  `t_cal`. It comes from the first null point alone: its `q_j` is
+  30,231,398.1 against about 1e-4 for the other two, and its kept Deltas
+  (`deltas_null_point_1_first_200`) are all near 3.02e7. Since Delta =
+  chi^2_B - chi^2_A with B = F4, the null member that generated the
+  data, the single-start fit of F4 ended far from the true minimum at
+  that null point on every dataset. Under MS5 the same null point gives
+  `q_j` = -0.213 (calibration-ms5.json), so the MS5 threshold is `t_seq`,
+  17.918. The report states these facts from the two files and nothing
+  beyond them: no registered analysis establishes the cause, and the
+  report names none as established. The page shows the value with this
+  account, never bare.
+- **Coarse counts below strict counts (S2).** In environments.json the
+  count `identical_coarse` is below `identical_strict` for MS5 on all
+  three platforms (AVX-512 604 against 621, EPYC 7763 614 against 639,
+  arm64 603 against 627) and for SS on EPYC 7763 (871 against 877) and
+  arm64 (862 against 867). The two comparisons are not nested:
+  `compare_environments` (src/pbc/products/discovery_lab/followup_runs.py)
+  compares `strict_fields` (10a) and `coarse_fields` (F.9 (ii), 10b)
+  separately, and the coarse fields include fields the strict set does
+  not hold: `withheld_category` for every session, and for comparison
+  sessions also `decided`, `tie_group`, and `label` (the strict set of a
+  comparison is outcome, readings, category, cost, and the addendum 5
+  case); for C5 the strict set is the coverage alone. A session can thus
+  agree strictly and differ coarsely. The report says so beside the
+  counts.
