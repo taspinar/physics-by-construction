@@ -1,0 +1,918 @@
+experiment: 'The follow-up of F148 (Issue #647): multi-start least squares against
+  the registered fit, under its own registration; post hoc (the method was conceived
+  after the results of seeds 1 to 40 were seen).'
+registration: e80b1e2f930ff43f06e1ba24608a32030b6db66f3cac80a2999171639d1c50fd
+registration_file: products/discovery-lab/registration-647.md
+part1_registration: 06c629fe52ea082442c77064ee43a1337819e5850606082fcd173ab01aa8f2a0
+provenance: Computed by `python -m pbc.products.discovery_lab followup PART`, one
+  part at a time in the order of the registration's F.10; each part's code, platform,
+  and the digests of part 1's files before and after are recorded below.
+archive: A file whose entry holds `archived` is a per-fit or per-reading row file,
+  kept in the archive directory beside this manifest, never committed, and published
+  by the owner with a DOI; `followup record-doi` records the DOI after checking every
+  archived file against its SHA-256 and size. Every other file is committed beside
+  this manifest.
+parts:
+- part: calibration
+  step: 3
+  started: '2026-12-04T11:00:11Z'
+  status: completed
+  ms5_usable: true
+  summary:
+    calibrations: 22
+    planned: 22
+    every_T_finite: true
+  seconds: 2236.9
+  code: d9a24c62c9be58064e4853aed0e423f6a793cef2fd52e40ac1f9aea97b24b135
+  commit: 93753ff55339b565ba1559fc9079aebcff148d93
+  platform:
+    python: 3.14.7 (main, Aug  5 2026, 10:29:49) [Clang 17.0.0 (clang-1700.6.4.2)]
+    machine: arm64
+    platform: macOS-15.7.7-arm64-arm-64bit-Mach-O
+    processor: arm
+    numpy: 2.5.5
+    scipy: 1.18.1
+  configuration:
+    registered: true
+    exploratory: 1 to 40
+    confirmatory: 41 to 80
+    coverage_exploratory: 1001 to 1200
+    coverage_confirmatory: 1201 to 1400
+    keys: null
+    calibration_runs: null
+    ci_seeds:
+    - 1
+    - 2
+  calibration_digests: {}
+  part1_before:
+    products/discovery-lab/registration.md: 06c629fe52ea082442c77064ee43a1337819e5850606082fcd173ab01aa8f2a0
+    products/discovery-lab/registration-addendum-14.md: fd50648fd5fb7d709eb0b739c56181b77a1290e7b72416e659ce64cb99df6660
+    products/discovery-lab/registration-addendum-5.md: 47e9c0896ea7986db5761761bedf45d7f2f7ba4c29482965523d6a5aa701235d
+    products/discovery-lab/registration-addendum-8-2.md: ba839e77afc7b3441da83013befd5df642fda966fc09b21e6c60def63abaa786
+    products/discovery-lab/results/registered/calibration.json: 15e6c00804b53eab39b505300fa5c5594871760c49c53628388e26b1bd180799
+    products/discovery-lab/results/registered/controls.json: 20722a172929e1a2d7a0466d54de8a75a3fb0b5f46f340465cdd1ddfe5ebdb12
+    products/discovery-lab/results/registered/comparison.json: 1d30c6115047fc00ff8de78c12c74df89aca43c2ce62d9d6616c1c6bfc6cd04f
+    products/discovery-lab/results/registered/manifest.yaml: 8fd88cc27036f4cc1f042e159c90256f2efbba978f32ea9a172dcb3f4c622eb3
+  part1_after:
+    products/discovery-lab/registration.md: 06c629fe52ea082442c77064ee43a1337819e5850606082fcd173ab01aa8f2a0
+    products/discovery-lab/registration-addendum-14.md: fd50648fd5fb7d709eb0b739c56181b77a1290e7b72416e659ce64cb99df6660
+    products/discovery-lab/registration-addendum-5.md: 47e9c0896ea7986db5761761bedf45d7f2f7ba4c29482965523d6a5aa701235d
+    products/discovery-lab/registration-addendum-8-2.md: ba839e77afc7b3441da83013befd5df642fda966fc09b21e6c60def63abaa786
+    products/discovery-lab/results/registered/calibration.json: 15e6c00804b53eab39b505300fa5c5594871760c49c53628388e26b1bd180799
+    products/discovery-lab/results/registered/controls.json: 20722a172929e1a2d7a0466d54de8a75a3fb0b5f46f340465cdd1ddfe5ebdb12
+    products/discovery-lab/results/registered/comparison.json: 1d30c6115047fc00ff8de78c12c74df89aca43c2ce62d9d6616c1c6bfc6cd04f
+    products/discovery-lab/results/registered/manifest.yaml: 8fd88cc27036f4cc1f042e159c90256f2efbba978f32ea9a172dcb3f4c622eb3
+  part1_unchanged: true
+  files:
+  - calibration-ms5.json
+  limits:
+    total: 1453963
+    within: true
+    above: []
+- part: identity
+  step: 4
+  started: '2026-12-04T11:37:40Z'
+  status: completed
+  identity_failed: false
+  summary:
+    sessions_compared: 1680
+    differences: 0
+  seconds: 1401.7
+  code: d9a24c62c9be58064e4853aed0e423f6a793cef2fd52e40ac1f9aea97b24b135
+  commit: 93753ff55339b565ba1559fc9079aebcff148d93
+  platform:
+    python: 3.14.7 (main, Aug  5 2026, 10:29:49) [Clang 17.0.0 (clang-1700.6.4.2)]
+    machine: arm64
+    platform: macOS-15.7.7-arm64-arm-64bit-Mach-O
+    processor: arm
+    numpy: 2.5.5
+    scipy: 1.18.1
+  configuration:
+    registered: true
+    exploratory: 1 to 40
+    confirmatory: 41 to 80
+    coverage_exploratory: 1001 to 1200
+    coverage_confirmatory: 1201 to 1400
+    keys: null
+    calibration_runs: null
+    ci_seeds:
+    - 1
+    - 2
+  calibration_digests:
+    products/discovery-lab/results/registered/calibration.json: 15e6c00804b53eab39b505300fa5c5594871760c49c53628388e26b1bd180799
+  part1_before:
+    products/discovery-lab/registration.md: 06c629fe52ea082442c77064ee43a1337819e5850606082fcd173ab01aa8f2a0
+    products/discovery-lab/registration-addendum-14.md: fd50648fd5fb7d709eb0b739c56181b77a1290e7b72416e659ce64cb99df6660
+    products/discovery-lab/registration-addendum-5.md: 47e9c0896ea7986db5761761bedf45d7f2f7ba4c29482965523d6a5aa701235d
+    products/discovery-lab/registration-addendum-8-2.md: ba839e77afc7b3441da83013befd5df642fda966fc09b21e6c60def63abaa786
+    products/discovery-lab/results/registered/calibration.json: 15e6c00804b53eab39b505300fa5c5594871760c49c53628388e26b1bd180799
+    products/discovery-lab/results/registered/controls.json: 20722a172929e1a2d7a0466d54de8a75a3fb0b5f46f340465cdd1ddfe5ebdb12
+    products/discovery-lab/results/registered/comparison.json: 1d30c6115047fc00ff8de78c12c74df89aca43c2ce62d9d6616c1c6bfc6cd04f
+    products/discovery-lab/results/registered/manifest.yaml: 8fd88cc27036f4cc1f042e159c90256f2efbba978f32ea9a172dcb3f4c622eb3
+  part1_after:
+    products/discovery-lab/registration.md: 06c629fe52ea082442c77064ee43a1337819e5850606082fcd173ab01aa8f2a0
+    products/discovery-lab/registration-addendum-14.md: fd50648fd5fb7d709eb0b739c56181b77a1290e7b72416e659ce64cb99df6660
+    products/discovery-lab/registration-addendum-5.md: 47e9c0896ea7986db5761761bedf45d7f2f7ba4c29482965523d6a5aa701235d
+    products/discovery-lab/registration-addendum-8-2.md: ba839e77afc7b3441da83013befd5df642fda966fc09b21e6c60def63abaa786
+    products/discovery-lab/results/registered/calibration.json: 15e6c00804b53eab39b505300fa5c5594871760c49c53628388e26b1bd180799
+    products/discovery-lab/results/registered/controls.json: 20722a172929e1a2d7a0466d54de8a75a3fb0b5f46f340465cdd1ddfe5ebdb12
+    products/discovery-lab/results/registered/comparison.json: 1d30c6115047fc00ff8de78c12c74df89aca43c2ce62d9d6616c1c6bfc6cd04f
+    products/discovery-lab/results/registered/manifest.yaml: 8fd88cc27036f4cc1f042e159c90256f2efbba978f32ea9a172dcb3f4c622eb3
+  part1_unchanged: true
+  files:
+  - comparison-identity-ss.json
+  - controls-identity-ss.json
+  - identity.json
+  limits:
+    total: 6382023
+    within: false
+    above:
+    - products/discovery-lab/results/followup-647/comparison-identity-ss.json
+    - products/discovery-lab/results/followup-647/controls-identity-ss.json
+- part: same-data-exploratory
+  step: 5
+  started: '2026-12-04T18:56:37Z'
+  status: completed
+  seconds: 2051.5
+  code: 5109db21b78bf450ca8c714166391ce050bb188a3b50e36caa3407d467a448f5
+  commit: 10cd867bc548116c8c2a19abfa33b3ec800824de
+  platform:
+    python: 3.14.7 (main, Aug  5 2026, 10:29:49) [Clang 17.0.0 (clang-1700.6.4.2)]
+    machine: arm64
+    platform: macOS-15.7.7-arm64-arm-64bit-Mach-O
+    processor: arm
+    numpy: 2.5.5
+    scipy: 1.18.1
+  configuration:
+    registered: true
+    exploratory: 1 to 40
+    confirmatory: 41 to 80
+    coverage_exploratory: 1001 to 1200
+    coverage_confirmatory: 1201 to 1400
+    keys: null
+    calibration_runs: null
+    ci_seeds:
+    - 1
+    - 2
+  calibration_digests:
+    products/discovery-lab/results/registered/calibration.json: 15e6c00804b53eab39b505300fa5c5594871760c49c53628388e26b1bd180799
+    calibration-ms5.json: ac7d913f38df7f712e35da3be2e3ea01043fff5cd266008c5e03392533c0179d
+  part1_before:
+    products/discovery-lab/registration.md: 06c629fe52ea082442c77064ee43a1337819e5850606082fcd173ab01aa8f2a0
+    products/discovery-lab/registration-addendum-14.md: fd50648fd5fb7d709eb0b739c56181b77a1290e7b72416e659ce64cb99df6660
+    products/discovery-lab/registration-addendum-5.md: 47e9c0896ea7986db5761761bedf45d7f2f7ba4c29482965523d6a5aa701235d
+    products/discovery-lab/registration-addendum-8-2.md: ba839e77afc7b3441da83013befd5df642fda966fc09b21e6c60def63abaa786
+    products/discovery-lab/results/registered/calibration.json: 15e6c00804b53eab39b505300fa5c5594871760c49c53628388e26b1bd180799
+    products/discovery-lab/results/registered/controls.json: 20722a172929e1a2d7a0466d54de8a75a3fb0b5f46f340465cdd1ddfe5ebdb12
+    products/discovery-lab/results/registered/comparison.json: 1d30c6115047fc00ff8de78c12c74df89aca43c2ce62d9d6616c1c6bfc6cd04f
+    products/discovery-lab/results/registered/manifest.yaml: 8fd88cc27036f4cc1f042e159c90256f2efbba978f32ea9a172dcb3f4c622eb3
+  part1_after:
+    products/discovery-lab/registration.md: 06c629fe52ea082442c77064ee43a1337819e5850606082fcd173ab01aa8f2a0
+    products/discovery-lab/registration-addendum-14.md: fd50648fd5fb7d709eb0b739c56181b77a1290e7b72416e659ce64cb99df6660
+    products/discovery-lab/registration-addendum-5.md: 47e9c0896ea7986db5761761bedf45d7f2f7ba4c29482965523d6a5aa701235d
+    products/discovery-lab/registration-addendum-8-2.md: ba839e77afc7b3441da83013befd5df642fda966fc09b21e6c60def63abaa786
+    products/discovery-lab/results/registered/calibration.json: 15e6c00804b53eab39b505300fa5c5594871760c49c53628388e26b1bd180799
+    products/discovery-lab/results/registered/controls.json: 20722a172929e1a2d7a0466d54de8a75a3fb0b5f46f340465cdd1ddfe5ebdb12
+    products/discovery-lab/results/registered/comparison.json: 1d30c6115047fc00ff8de78c12c74df89aca43c2ce62d9d6616c1c6bfc6cd04f
+    products/discovery-lab/results/registered/manifest.yaml: 8fd88cc27036f4cc1f042e159c90256f2efbba978f32ea9a172dcb3f4c622eb3
+  part1_unchanged: true
+  files:
+  - same-data-exploratory-fits.jsonl.gz
+  - same-data-exploratory.json
+  limits:
+    total: 2019441
+    within: true
+    above: []
+- part: same-data-confirmatory
+  step: 5
+  started: '2026-12-04T19:31:02Z'
+  status: completed
+  seconds: 1840.5
+  code: 5109db21b78bf450ca8c714166391ce050bb188a3b50e36caa3407d467a448f5
+  commit: 10cd867bc548116c8c2a19abfa33b3ec800824de
+  platform:
+    python: 3.14.7 (main, Aug  5 2026, 10:29:49) [Clang 17.0.0 (clang-1700.6.4.2)]
+    machine: arm64
+    platform: macOS-15.7.7-arm64-arm-64bit-Mach-O
+    processor: arm
+    numpy: 2.5.5
+    scipy: 1.18.1
+  configuration:
+    registered: true
+    exploratory: 1 to 40
+    confirmatory: 41 to 80
+    coverage_exploratory: 1001 to 1200
+    coverage_confirmatory: 1201 to 1400
+    keys: null
+    calibration_runs: null
+    ci_seeds:
+    - 1
+    - 2
+  calibration_digests:
+    products/discovery-lab/results/registered/calibration.json: 15e6c00804b53eab39b505300fa5c5594871760c49c53628388e26b1bd180799
+    calibration-ms5.json: ac7d913f38df7f712e35da3be2e3ea01043fff5cd266008c5e03392533c0179d
+  part1_before:
+    products/discovery-lab/registration.md: 06c629fe52ea082442c77064ee43a1337819e5850606082fcd173ab01aa8f2a0
+    products/discovery-lab/registration-addendum-14.md: fd50648fd5fb7d709eb0b739c56181b77a1290e7b72416e659ce64cb99df6660
+    products/discovery-lab/registration-addendum-5.md: 47e9c0896ea7986db5761761bedf45d7f2f7ba4c29482965523d6a5aa701235d
+    products/discovery-lab/registration-addendum-8-2.md: ba839e77afc7b3441da83013befd5df642fda966fc09b21e6c60def63abaa786
+    products/discovery-lab/results/registered/calibration.json: 15e6c00804b53eab39b505300fa5c5594871760c49c53628388e26b1bd180799
+    products/discovery-lab/results/registered/controls.json: 20722a172929e1a2d7a0466d54de8a75a3fb0b5f46f340465cdd1ddfe5ebdb12
+    products/discovery-lab/results/registered/comparison.json: 1d30c6115047fc00ff8de78c12c74df89aca43c2ce62d9d6616c1c6bfc6cd04f
+    products/discovery-lab/results/registered/manifest.yaml: 8fd88cc27036f4cc1f042e159c90256f2efbba978f32ea9a172dcb3f4c622eb3
+  part1_after:
+    products/discovery-lab/registration.md: 06c629fe52ea082442c77064ee43a1337819e5850606082fcd173ab01aa8f2a0
+    products/discovery-lab/registration-addendum-14.md: fd50648fd5fb7d709eb0b739c56181b77a1290e7b72416e659ce64cb99df6660
+    products/discovery-lab/registration-addendum-5.md: 47e9c0896ea7986db5761761bedf45d7f2f7ba4c29482965523d6a5aa701235d
+    products/discovery-lab/registration-addendum-8-2.md: ba839e77afc7b3441da83013befd5df642fda966fc09b21e6c60def63abaa786
+    products/discovery-lab/results/registered/calibration.json: 15e6c00804b53eab39b505300fa5c5594871760c49c53628388e26b1bd180799
+    products/discovery-lab/results/registered/controls.json: 20722a172929e1a2d7a0466d54de8a75a3fb0b5f46f340465cdd1ddfe5ebdb12
+    products/discovery-lab/results/registered/comparison.json: 1d30c6115047fc00ff8de78c12c74df89aca43c2ce62d9d6616c1c6bfc6cd04f
+    products/discovery-lab/results/registered/manifest.yaml: 8fd88cc27036f4cc1f042e159c90256f2efbba978f32ea9a172dcb3f4c622eb3
+  part1_unchanged: true
+  files:
+  - same-data-confirmatory-fits.jsonl.gz
+  - same-data-confirmatory.json
+  limits:
+    total: 2515597
+    within: true
+    above: []
+- part: runs-ss-confirmatory
+  step: 6
+  started: '2026-12-04T20:01:54Z'
+  status: completed
+  seconds: 1411.8
+  code: 5109db21b78bf450ca8c714166391ce050bb188a3b50e36caa3407d467a448f5
+  commit: 10cd867bc548116c8c2a19abfa33b3ec800824de
+  platform:
+    python: 3.14.7 (main, Aug  5 2026, 10:29:49) [Clang 17.0.0 (clang-1700.6.4.2)]
+    machine: arm64
+    platform: macOS-15.7.7-arm64-arm-64bit-Mach-O
+    processor: arm
+    numpy: 2.5.5
+    scipy: 1.18.1
+  configuration:
+    registered: true
+    exploratory: 1 to 40
+    confirmatory: 41 to 80
+    coverage_exploratory: 1001 to 1200
+    coverage_confirmatory: 1201 to 1400
+    keys: null
+    calibration_runs: null
+    ci_seeds:
+    - 1
+    - 2
+  calibration_digests:
+    products/discovery-lab/results/registered/calibration.json: 15e6c00804b53eab39b505300fa5c5594871760c49c53628388e26b1bd180799
+  part1_before:
+    products/discovery-lab/registration.md: 06c629fe52ea082442c77064ee43a1337819e5850606082fcd173ab01aa8f2a0
+    products/discovery-lab/registration-addendum-14.md: fd50648fd5fb7d709eb0b739c56181b77a1290e7b72416e659ce64cb99df6660
+    products/discovery-lab/registration-addendum-5.md: 47e9c0896ea7986db5761761bedf45d7f2f7ba4c29482965523d6a5aa701235d
+    products/discovery-lab/registration-addendum-8-2.md: ba839e77afc7b3441da83013befd5df642fda966fc09b21e6c60def63abaa786
+    products/discovery-lab/results/registered/calibration.json: 15e6c00804b53eab39b505300fa5c5594871760c49c53628388e26b1bd180799
+    products/discovery-lab/results/registered/controls.json: 20722a172929e1a2d7a0466d54de8a75a3fb0b5f46f340465cdd1ddfe5ebdb12
+    products/discovery-lab/results/registered/comparison.json: 1d30c6115047fc00ff8de78c12c74df89aca43c2ce62d9d6616c1c6bfc6cd04f
+    products/discovery-lab/results/registered/manifest.yaml: 8fd88cc27036f4cc1f042e159c90256f2efbba978f32ea9a172dcb3f4c622eb3
+  part1_after:
+    products/discovery-lab/registration.md: 06c629fe52ea082442c77064ee43a1337819e5850606082fcd173ab01aa8f2a0
+    products/discovery-lab/registration-addendum-14.md: fd50648fd5fb7d709eb0b739c56181b77a1290e7b72416e659ce64cb99df6660
+    products/discovery-lab/registration-addendum-5.md: 47e9c0896ea7986db5761761bedf45d7f2f7ba4c29482965523d6a5aa701235d
+    products/discovery-lab/registration-addendum-8-2.md: ba839e77afc7b3441da83013befd5df642fda966fc09b21e6c60def63abaa786
+    products/discovery-lab/results/registered/calibration.json: 15e6c00804b53eab39b505300fa5c5594871760c49c53628388e26b1bd180799
+    products/discovery-lab/results/registered/controls.json: 20722a172929e1a2d7a0466d54de8a75a3fb0b5f46f340465cdd1ddfe5ebdb12
+    products/discovery-lab/results/registered/comparison.json: 1d30c6115047fc00ff8de78c12c74df89aca43c2ce62d9d6616c1c6bfc6cd04f
+    products/discovery-lab/results/registered/manifest.yaml: 8fd88cc27036f4cc1f042e159c90256f2efbba978f32ea9a172dcb3f4c622eb3
+  part1_unchanged: true
+  files:
+  - comparison-ss-confirmatory.json.gz
+  - controls-ss-confirmatory.json.gz
+  limits:
+    total: 2589805
+    within: true
+    above: []
+- part: runs-ms5-exploratory
+  step: 6
+  started: '2026-12-04T20:25:40Z'
+  status: completed
+  seconds: 1961.0
+  code: 5109db21b78bf450ca8c714166391ce050bb188a3b50e36caa3407d467a448f5
+  commit: 10cd867bc548116c8c2a19abfa33b3ec800824de
+  platform:
+    python: 3.14.7 (main, Aug  5 2026, 10:29:49) [Clang 17.0.0 (clang-1700.6.4.2)]
+    machine: arm64
+    platform: macOS-15.7.7-arm64-arm-64bit-Mach-O
+    processor: arm
+    numpy: 2.5.5
+    scipy: 1.18.1
+  configuration:
+    registered: true
+    exploratory: 1 to 40
+    confirmatory: 41 to 80
+    coverage_exploratory: 1001 to 1200
+    coverage_confirmatory: 1201 to 1400
+    keys: null
+    calibration_runs: null
+    ci_seeds:
+    - 1
+    - 2
+  calibration_digests:
+    products/discovery-lab/results/registered/calibration.json: 15e6c00804b53eab39b505300fa5c5594871760c49c53628388e26b1bd180799
+    calibration-ms5.json: ac7d913f38df7f712e35da3be2e3ea01043fff5cd266008c5e03392533c0179d
+  part1_before:
+    products/discovery-lab/registration.md: 06c629fe52ea082442c77064ee43a1337819e5850606082fcd173ab01aa8f2a0
+    products/discovery-lab/registration-addendum-14.md: fd50648fd5fb7d709eb0b739c56181b77a1290e7b72416e659ce64cb99df6660
+    products/discovery-lab/registration-addendum-5.md: 47e9c0896ea7986db5761761bedf45d7f2f7ba4c29482965523d6a5aa701235d
+    products/discovery-lab/registration-addendum-8-2.md: ba839e77afc7b3441da83013befd5df642fda966fc09b21e6c60def63abaa786
+    products/discovery-lab/results/registered/calibration.json: 15e6c00804b53eab39b505300fa5c5594871760c49c53628388e26b1bd180799
+    products/discovery-lab/results/registered/controls.json: 20722a172929e1a2d7a0466d54de8a75a3fb0b5f46f340465cdd1ddfe5ebdb12
+    products/discovery-lab/results/registered/comparison.json: 1d30c6115047fc00ff8de78c12c74df89aca43c2ce62d9d6616c1c6bfc6cd04f
+    products/discovery-lab/results/registered/manifest.yaml: 8fd88cc27036f4cc1f042e159c90256f2efbba978f32ea9a172dcb3f4c622eb3
+  part1_after:
+    products/discovery-lab/registration.md: 06c629fe52ea082442c77064ee43a1337819e5850606082fcd173ab01aa8f2a0
+    products/discovery-lab/registration-addendum-14.md: fd50648fd5fb7d709eb0b739c56181b77a1290e7b72416e659ce64cb99df6660
+    products/discovery-lab/registration-addendum-5.md: 47e9c0896ea7986db5761761bedf45d7f2f7ba4c29482965523d6a5aa701235d
+    products/discovery-lab/registration-addendum-8-2.md: ba839e77afc7b3441da83013befd5df642fda966fc09b21e6c60def63abaa786
+    products/discovery-lab/results/registered/calibration.json: 15e6c00804b53eab39b505300fa5c5594871760c49c53628388e26b1bd180799
+    products/discovery-lab/results/registered/controls.json: 20722a172929e1a2d7a0466d54de8a75a3fb0b5f46f340465cdd1ddfe5ebdb12
+    products/discovery-lab/results/registered/comparison.json: 1d30c6115047fc00ff8de78c12c74df89aca43c2ce62d9d6616c1c6bfc6cd04f
+    products/discovery-lab/results/registered/manifest.yaml: 8fd88cc27036f4cc1f042e159c90256f2efbba978f32ea9a172dcb3f4c622eb3
+  part1_unchanged: true
+  files:
+  - comparison-ms5-exploratory.json.gz
+  - controls-ms5-exploratory.json.gz
+  - fits-ms5-exploratory.jsonl.gz
+  limits:
+    total: 2667037
+    within: true
+    above: []
+- part: runs-ms5-confirmatory
+  step: 6
+  started: '2026-12-04T20:58:33Z'
+  status: completed
+  seconds: 1912.9
+  code: 5109db21b78bf450ca8c714166391ce050bb188a3b50e36caa3407d467a448f5
+  commit: 10cd867bc548116c8c2a19abfa33b3ec800824de
+  platform:
+    python: 3.14.7 (main, Aug  5 2026, 10:29:49) [Clang 17.0.0 (clang-1700.6.4.2)]
+    machine: arm64
+    platform: macOS-15.7.7-arm64-arm-64bit-Mach-O
+    processor: arm
+    numpy: 2.5.5
+    scipy: 1.18.1
+  configuration:
+    registered: true
+    exploratory: 1 to 40
+    confirmatory: 41 to 80
+    coverage_exploratory: 1001 to 1200
+    coverage_confirmatory: 1201 to 1400
+    keys: null
+    calibration_runs: null
+    ci_seeds:
+    - 1
+    - 2
+  calibration_digests:
+    products/discovery-lab/results/registered/calibration.json: 15e6c00804b53eab39b505300fa5c5594871760c49c53628388e26b1bd180799
+    calibration-ms5.json: ac7d913f38df7f712e35da3be2e3ea01043fff5cd266008c5e03392533c0179d
+  part1_before:
+    products/discovery-lab/registration.md: 06c629fe52ea082442c77064ee43a1337819e5850606082fcd173ab01aa8f2a0
+    products/discovery-lab/registration-addendum-14.md: fd50648fd5fb7d709eb0b739c56181b77a1290e7b72416e659ce64cb99df6660
+    products/discovery-lab/registration-addendum-5.md: 47e9c0896ea7986db5761761bedf45d7f2f7ba4c29482965523d6a5aa701235d
+    products/discovery-lab/registration-addendum-8-2.md: ba839e77afc7b3441da83013befd5df642fda966fc09b21e6c60def63abaa786
+    products/discovery-lab/results/registered/calibration.json: 15e6c00804b53eab39b505300fa5c5594871760c49c53628388e26b1bd180799
+    products/discovery-lab/results/registered/controls.json: 20722a172929e1a2d7a0466d54de8a75a3fb0b5f46f340465cdd1ddfe5ebdb12
+    products/discovery-lab/results/registered/comparison.json: 1d30c6115047fc00ff8de78c12c74df89aca43c2ce62d9d6616c1c6bfc6cd04f
+    products/discovery-lab/results/registered/manifest.yaml: 8fd88cc27036f4cc1f042e159c90256f2efbba978f32ea9a172dcb3f4c622eb3
+  part1_after:
+    products/discovery-lab/registration.md: 06c629fe52ea082442c77064ee43a1337819e5850606082fcd173ab01aa8f2a0
+    products/discovery-lab/registration-addendum-14.md: fd50648fd5fb7d709eb0b739c56181b77a1290e7b72416e659ce64cb99df6660
+    products/discovery-lab/registration-addendum-5.md: 47e9c0896ea7986db5761761bedf45d7f2f7ba4c29482965523d6a5aa701235d
+    products/discovery-lab/registration-addendum-8-2.md: ba839e77afc7b3441da83013befd5df642fda966fc09b21e6c60def63abaa786
+    products/discovery-lab/results/registered/calibration.json: 15e6c00804b53eab39b505300fa5c5594871760c49c53628388e26b1bd180799
+    products/discovery-lab/results/registered/controls.json: 20722a172929e1a2d7a0466d54de8a75a3fb0b5f46f340465cdd1ddfe5ebdb12
+    products/discovery-lab/results/registered/comparison.json: 1d30c6115047fc00ff8de78c12c74df89aca43c2ce62d9d6616c1c6bfc6cd04f
+    products/discovery-lab/results/registered/manifest.yaml: 8fd88cc27036f4cc1f042e159c90256f2efbba978f32ea9a172dcb3f4c622eb3
+  part1_unchanged: true
+  files:
+  - comparison-ms5-confirmatory.json.gz
+  - controls-ms5-confirmatory.json.gz
+  - fits-ms5-confirmatory.jsonl.gz
+  limits:
+    total: 2745689
+    within: true
+    above: []
+- part: primary
+  step: 7
+  started: '2026-12-04T21:30:39Z'
+  status: completed
+  summary:
+    confirmatory:
+      n_plus: 25
+      n_minus: 9
+      n_0: 6
+      p: 0.004520592745393515
+      verdict: supported
+    exploratory:
+      n_plus: 20
+      n_minus: 15
+      n_0: 5
+      p: 0.2497799166012556
+      verdict: not supported at the registered level
+  seconds: 0.1
+  code: 5109db21b78bf450ca8c714166391ce050bb188a3b50e36caa3407d467a448f5
+  commit: 10cd867bc548116c8c2a19abfa33b3ec800824de
+  platform:
+    python: 3.14.7 (main, Aug  5 2026, 10:29:49) [Clang 17.0.0 (clang-1700.6.4.2)]
+    machine: arm64
+    platform: macOS-15.7.7-arm64-arm-64bit-Mach-O
+    processor: arm
+    numpy: 2.5.5
+    scipy: 1.18.1
+  configuration:
+    registered: true
+    exploratory: 1 to 40
+    confirmatory: 41 to 80
+    coverage_exploratory: 1001 to 1200
+    coverage_confirmatory: 1201 to 1400
+    keys: null
+    calibration_runs: null
+    ci_seeds:
+    - 1
+    - 2
+  calibration_digests:
+    products/discovery-lab/results/registered/calibration.json: 15e6c00804b53eab39b505300fa5c5594871760c49c53628388e26b1bd180799
+    calibration-ms5.json: ac7d913f38df7f712e35da3be2e3ea01043fff5cd266008c5e03392533c0179d
+  part1_before:
+    products/discovery-lab/registration.md: 06c629fe52ea082442c77064ee43a1337819e5850606082fcd173ab01aa8f2a0
+    products/discovery-lab/registration-addendum-14.md: fd50648fd5fb7d709eb0b739c56181b77a1290e7b72416e659ce64cb99df6660
+    products/discovery-lab/registration-addendum-5.md: 47e9c0896ea7986db5761761bedf45d7f2f7ba4c29482965523d6a5aa701235d
+    products/discovery-lab/registration-addendum-8-2.md: ba839e77afc7b3441da83013befd5df642fda966fc09b21e6c60def63abaa786
+    products/discovery-lab/results/registered/calibration.json: 15e6c00804b53eab39b505300fa5c5594871760c49c53628388e26b1bd180799
+    products/discovery-lab/results/registered/controls.json: 20722a172929e1a2d7a0466d54de8a75a3fb0b5f46f340465cdd1ddfe5ebdb12
+    products/discovery-lab/results/registered/comparison.json: 1d30c6115047fc00ff8de78c12c74df89aca43c2ce62d9d6616c1c6bfc6cd04f
+    products/discovery-lab/results/registered/manifest.yaml: 8fd88cc27036f4cc1f042e159c90256f2efbba978f32ea9a172dcb3f4c622eb3
+  part1_after:
+    products/discovery-lab/registration.md: 06c629fe52ea082442c77064ee43a1337819e5850606082fcd173ab01aa8f2a0
+    products/discovery-lab/registration-addendum-14.md: fd50648fd5fb7d709eb0b739c56181b77a1290e7b72416e659ce64cb99df6660
+    products/discovery-lab/registration-addendum-5.md: 47e9c0896ea7986db5761761bedf45d7f2f7ba4c29482965523d6a5aa701235d
+    products/discovery-lab/registration-addendum-8-2.md: ba839e77afc7b3441da83013befd5df642fda966fc09b21e6c60def63abaa786
+    products/discovery-lab/results/registered/calibration.json: 15e6c00804b53eab39b505300fa5c5594871760c49c53628388e26b1bd180799
+    products/discovery-lab/results/registered/controls.json: 20722a172929e1a2d7a0466d54de8a75a3fb0b5f46f340465cdd1ddfe5ebdb12
+    products/discovery-lab/results/registered/comparison.json: 1d30c6115047fc00ff8de78c12c74df89aca43c2ce62d9d6616c1c6bfc6cd04f
+    products/discovery-lab/results/registered/manifest.yaml: 8fd88cc27036f4cc1f042e159c90256f2efbba978f32ea9a172dcb3f4c622eb3
+  part1_unchanged: true
+  files:
+  - primary.json
+  limits:
+    total: 2754217
+    within: true
+    above: []
+- part: secondary
+  step: 8
+  started: '2026-12-04T21:30:55Z'
+  status: completed
+  summary: {}
+  seconds: 0.1
+  code: 5109db21b78bf450ca8c714166391ce050bb188a3b50e36caa3407d467a448f5
+  commit: 10cd867bc548116c8c2a19abfa33b3ec800824de
+  platform:
+    python: 3.14.7 (main, Aug  5 2026, 10:29:49) [Clang 17.0.0 (clang-1700.6.4.2)]
+    machine: arm64
+    platform: macOS-15.7.7-arm64-arm-64bit-Mach-O
+    processor: arm
+    numpy: 2.5.5
+    scipy: 1.18.1
+  configuration:
+    registered: true
+    exploratory: 1 to 40
+    confirmatory: 41 to 80
+    coverage_exploratory: 1001 to 1200
+    coverage_confirmatory: 1201 to 1400
+    keys: null
+    calibration_runs: null
+    ci_seeds:
+    - 1
+    - 2
+  calibration_digests:
+    products/discovery-lab/results/registered/calibration.json: 15e6c00804b53eab39b505300fa5c5594871760c49c53628388e26b1bd180799
+    calibration-ms5.json: ac7d913f38df7f712e35da3be2e3ea01043fff5cd266008c5e03392533c0179d
+  part1_before:
+    products/discovery-lab/registration.md: 06c629fe52ea082442c77064ee43a1337819e5850606082fcd173ab01aa8f2a0
+    products/discovery-lab/registration-addendum-14.md: fd50648fd5fb7d709eb0b739c56181b77a1290e7b72416e659ce64cb99df6660
+    products/discovery-lab/registration-addendum-5.md: 47e9c0896ea7986db5761761bedf45d7f2f7ba4c29482965523d6a5aa701235d
+    products/discovery-lab/registration-addendum-8-2.md: ba839e77afc7b3441da83013befd5df642fda966fc09b21e6c60def63abaa786
+    products/discovery-lab/results/registered/calibration.json: 15e6c00804b53eab39b505300fa5c5594871760c49c53628388e26b1bd180799
+    products/discovery-lab/results/registered/controls.json: 20722a172929e1a2d7a0466d54de8a75a3fb0b5f46f340465cdd1ddfe5ebdb12
+    products/discovery-lab/results/registered/comparison.json: 1d30c6115047fc00ff8de78c12c74df89aca43c2ce62d9d6616c1c6bfc6cd04f
+    products/discovery-lab/results/registered/manifest.yaml: 8fd88cc27036f4cc1f042e159c90256f2efbba978f32ea9a172dcb3f4c622eb3
+  part1_after:
+    products/discovery-lab/registration.md: 06c629fe52ea082442c77064ee43a1337819e5850606082fcd173ab01aa8f2a0
+    products/discovery-lab/registration-addendum-14.md: fd50648fd5fb7d709eb0b739c56181b77a1290e7b72416e659ce64cb99df6660
+    products/discovery-lab/registration-addendum-5.md: 47e9c0896ea7986db5761761bedf45d7f2f7ba4c29482965523d6a5aa701235d
+    products/discovery-lab/registration-addendum-8-2.md: ba839e77afc7b3441da83013befd5df642fda966fc09b21e6c60def63abaa786
+    products/discovery-lab/results/registered/calibration.json: 15e6c00804b53eab39b505300fa5c5594871760c49c53628388e26b1bd180799
+    products/discovery-lab/results/registered/controls.json: 20722a172929e1a2d7a0466d54de8a75a3fb0b5f46f340465cdd1ddfe5ebdb12
+    products/discovery-lab/results/registered/comparison.json: 1d30c6115047fc00ff8de78c12c74df89aca43c2ce62d9d6616c1c6bfc6cd04f
+    products/discovery-lab/results/registered/manifest.yaml: 8fd88cc27036f4cc1f042e159c90256f2efbba978f32ea9a172dcb3f4c622eb3
+  part1_unchanged: true
+  files:
+  - secondary.json
+  limits:
+    total: 2773147
+    within: true
+    above: []
+- part: environment
+  step: 9
+  started: '2026-12-04T21:31:17Z'
+  status: completed
+  group: null
+  seconds: 2889.8
+  code: 5109db21b78bf450ca8c714166391ce050bb188a3b50e36caa3407d467a448f5
+  commit: 10cd867bc548116c8c2a19abfa33b3ec800824de
+  platform:
+    python: 3.14.7 (main, Aug  5 2026, 10:29:49) [Clang 17.0.0 (clang-1700.6.4.2)]
+    machine: arm64
+    platform: macOS-15.7.7-arm64-arm-64bit-Mach-O
+    processor: arm
+    numpy: 2.5.5
+    scipy: 1.18.1
+  configuration:
+    registered: true
+    exploratory: 1 to 40
+    confirmatory: 41 to 80
+    coverage_exploratory: 1001 to 1200
+    coverage_confirmatory: 1201 to 1400
+    keys: null
+    calibration_runs: null
+    ci_seeds:
+    - 1
+    - 2
+  calibration_digests:
+    products/discovery-lab/results/registered/calibration.json: 15e6c00804b53eab39b505300fa5c5594871760c49c53628388e26b1bd180799
+    calibration-ms5.json: ac7d913f38df7f712e35da3be2e3ea01043fff5cd266008c5e03392533c0179d
+  part1_before:
+    products/discovery-lab/registration.md: 06c629fe52ea082442c77064ee43a1337819e5850606082fcd173ab01aa8f2a0
+    products/discovery-lab/registration-addendum-14.md: fd50648fd5fb7d709eb0b739c56181b77a1290e7b72416e659ce64cb99df6660
+    products/discovery-lab/registration-addendum-5.md: 47e9c0896ea7986db5761761bedf45d7f2f7ba4c29482965523d6a5aa701235d
+    products/discovery-lab/registration-addendum-8-2.md: ba839e77afc7b3441da83013befd5df642fda966fc09b21e6c60def63abaa786
+    products/discovery-lab/results/registered/calibration.json: 15e6c00804b53eab39b505300fa5c5594871760c49c53628388e26b1bd180799
+    products/discovery-lab/results/registered/controls.json: 20722a172929e1a2d7a0466d54de8a75a3fb0b5f46f340465cdd1ddfe5ebdb12
+    products/discovery-lab/results/registered/comparison.json: 1d30c6115047fc00ff8de78c12c74df89aca43c2ce62d9d6616c1c6bfc6cd04f
+    products/discovery-lab/results/registered/manifest.yaml: 8fd88cc27036f4cc1f042e159c90256f2efbba978f32ea9a172dcb3f4c622eb3
+  part1_after:
+    products/discovery-lab/registration.md: 06c629fe52ea082442c77064ee43a1337819e5850606082fcd173ab01aa8f2a0
+    products/discovery-lab/registration-addendum-14.md: fd50648fd5fb7d709eb0b739c56181b77a1290e7b72416e659ce64cb99df6660
+    products/discovery-lab/registration-addendum-5.md: 47e9c0896ea7986db5761761bedf45d7f2f7ba4c29482965523d6a5aa701235d
+    products/discovery-lab/registration-addendum-8-2.md: ba839e77afc7b3441da83013befd5df642fda966fc09b21e6c60def63abaa786
+    products/discovery-lab/results/registered/calibration.json: 15e6c00804b53eab39b505300fa5c5594871760c49c53628388e26b1bd180799
+    products/discovery-lab/results/registered/controls.json: 20722a172929e1a2d7a0466d54de8a75a3fb0b5f46f340465cdd1ddfe5ebdb12
+    products/discovery-lab/results/registered/comparison.json: 1d30c6115047fc00ff8de78c12c74df89aca43c2ce62d9d6616c1c6bfc6cd04f
+    products/discovery-lab/results/registered/manifest.yaml: 8fd88cc27036f4cc1f042e159c90256f2efbba978f32ea9a172dcb3f4c622eb3
+  part1_unchanged: true
+  files:
+  - recording-environment.jsonl.gz
+  - recording-platform.json
+  limits:
+    total: 2778250
+    within: true
+    above: []
+- part: divergence
+  step: 9
+  started: '2026-12-04T22:19:40Z'
+  status: completed
+  summary:
+    listed: 38
+    registered: 38
+  seconds: 17.1
+  code: 5109db21b78bf450ca8c714166391ce050bb188a3b50e36caa3407d467a448f5
+  commit: 10cd867bc548116c8c2a19abfa33b3ec800824de
+  platform:
+    python: 3.14.7 (main, Aug  5 2026, 10:29:49) [Clang 17.0.0 (clang-1700.6.4.2)]
+    machine: arm64
+    platform: macOS-15.7.7-arm64-arm-64bit-Mach-O
+    processor: arm
+    numpy: 2.5.5
+    scipy: 1.18.1
+  configuration:
+    registered: true
+    exploratory: 1 to 40
+    confirmatory: 41 to 80
+    coverage_exploratory: 1001 to 1200
+    coverage_confirmatory: 1201 to 1400
+    keys: null
+    calibration_runs: null
+    ci_seeds:
+    - 1
+    - 2
+  calibration_digests:
+    products/discovery-lab/results/registered/calibration.json: 15e6c00804b53eab39b505300fa5c5594871760c49c53628388e26b1bd180799
+  part1_before:
+    products/discovery-lab/registration.md: 06c629fe52ea082442c77064ee43a1337819e5850606082fcd173ab01aa8f2a0
+    products/discovery-lab/registration-addendum-14.md: fd50648fd5fb7d709eb0b739c56181b77a1290e7b72416e659ce64cb99df6660
+    products/discovery-lab/registration-addendum-5.md: 47e9c0896ea7986db5761761bedf45d7f2f7ba4c29482965523d6a5aa701235d
+    products/discovery-lab/registration-addendum-8-2.md: ba839e77afc7b3441da83013befd5df642fda966fc09b21e6c60def63abaa786
+    products/discovery-lab/results/registered/calibration.json: 15e6c00804b53eab39b505300fa5c5594871760c49c53628388e26b1bd180799
+    products/discovery-lab/results/registered/controls.json: 20722a172929e1a2d7a0466d54de8a75a3fb0b5f46f340465cdd1ddfe5ebdb12
+    products/discovery-lab/results/registered/comparison.json: 1d30c6115047fc00ff8de78c12c74df89aca43c2ce62d9d6616c1c6bfc6cd04f
+    products/discovery-lab/results/registered/manifest.yaml: 8fd88cc27036f4cc1f042e159c90256f2efbba978f32ea9a172dcb3f4c622eb3
+  part1_after:
+    products/discovery-lab/registration.md: 06c629fe52ea082442c77064ee43a1337819e5850606082fcd173ab01aa8f2a0
+    products/discovery-lab/registration-addendum-14.md: fd50648fd5fb7d709eb0b739c56181b77a1290e7b72416e659ce64cb99df6660
+    products/discovery-lab/registration-addendum-5.md: 47e9c0896ea7986db5761761bedf45d7f2f7ba4c29482965523d6a5aa701235d
+    products/discovery-lab/registration-addendum-8-2.md: ba839e77afc7b3441da83013befd5df642fda966fc09b21e6c60def63abaa786
+    products/discovery-lab/results/registered/calibration.json: 15e6c00804b53eab39b505300fa5c5594871760c49c53628388e26b1bd180799
+    products/discovery-lab/results/registered/controls.json: 20722a172929e1a2d7a0466d54de8a75a3fb0b5f46f340465cdd1ddfe5ebdb12
+    products/discovery-lab/results/registered/comparison.json: 1d30c6115047fc00ff8de78c12c74df89aca43c2ce62d9d6616c1c6bfc6cd04f
+    products/discovery-lab/results/registered/manifest.yaml: 8fd88cc27036f4cc1f042e159c90256f2efbba978f32ea9a172dcb3f4c622eb3
+  part1_unchanged: true
+  files:
+  - divergence-mac.json
+  limits:
+    total: 2923152
+    within: true
+    above: []
+- part: environments
+  step: 9
+  started: '2026-12-05T01:55:37Z'
+  status: completed
+  seconds: 4.1
+  code: 5109db21b78bf450ca8c714166391ce050bb188a3b50e36caa3407d467a448f5
+  commit: 10cd867bc548116c8c2a19abfa33b3ec800824de
+  platform:
+    python: 3.14.7 (main, Aug  5 2026, 10:29:49) [Clang 17.0.0 (clang-1700.6.4.2)]
+    machine: arm64
+    platform: macOS-15.7.7-arm64-arm-64bit-Mach-O
+    processor: arm
+    numpy: 2.5.5
+    scipy: 1.18.1
+  configuration:
+    registered: true
+    exploratory: 1 to 40
+    confirmatory: 41 to 80
+    coverage_exploratory: 1001 to 1200
+    coverage_confirmatory: 1201 to 1400
+    keys: null
+    calibration_runs: null
+    ci_seeds:
+    - 1
+    - 2
+  calibration_digests:
+    products/discovery-lab/results/registered/calibration.json: 15e6c00804b53eab39b505300fa5c5594871760c49c53628388e26b1bd180799
+    calibration-ms5.json: ac7d913f38df7f712e35da3be2e3ea01043fff5cd266008c5e03392533c0179d
+  part1_before:
+    products/discovery-lab/registration.md: 06c629fe52ea082442c77064ee43a1337819e5850606082fcd173ab01aa8f2a0
+    products/discovery-lab/registration-addendum-14.md: fd50648fd5fb7d709eb0b739c56181b77a1290e7b72416e659ce64cb99df6660
+    products/discovery-lab/registration-addendum-5.md: 47e9c0896ea7986db5761761bedf45d7f2f7ba4c29482965523d6a5aa701235d
+    products/discovery-lab/registration-addendum-8-2.md: ba839e77afc7b3441da83013befd5df642fda966fc09b21e6c60def63abaa786
+    products/discovery-lab/results/registered/calibration.json: 15e6c00804b53eab39b505300fa5c5594871760c49c53628388e26b1bd180799
+    products/discovery-lab/results/registered/controls.json: 20722a172929e1a2d7a0466d54de8a75a3fb0b5f46f340465cdd1ddfe5ebdb12
+    products/discovery-lab/results/registered/comparison.json: 1d30c6115047fc00ff8de78c12c74df89aca43c2ce62d9d6616c1c6bfc6cd04f
+    products/discovery-lab/results/registered/manifest.yaml: 8fd88cc27036f4cc1f042e159c90256f2efbba978f32ea9a172dcb3f4c622eb3
+  part1_after:
+    products/discovery-lab/registration.md: 06c629fe52ea082442c77064ee43a1337819e5850606082fcd173ab01aa8f2a0
+    products/discovery-lab/registration-addendum-14.md: fd50648fd5fb7d709eb0b739c56181b77a1290e7b72416e659ce64cb99df6660
+    products/discovery-lab/registration-addendum-5.md: 47e9c0896ea7986db5761761bedf45d7f2f7ba4c29482965523d6a5aa701235d
+    products/discovery-lab/registration-addendum-8-2.md: ba839e77afc7b3441da83013befd5df642fda966fc09b21e6c60def63abaa786
+    products/discovery-lab/results/registered/calibration.json: 15e6c00804b53eab39b505300fa5c5594871760c49c53628388e26b1bd180799
+    products/discovery-lab/results/registered/controls.json: 20722a172929e1a2d7a0466d54de8a75a3fb0b5f46f340465cdd1ddfe5ebdb12
+    products/discovery-lab/results/registered/comparison.json: 1d30c6115047fc00ff8de78c12c74df89aca43c2ce62d9d6616c1c6bfc6cd04f
+    products/discovery-lab/results/registered/manifest.yaml: 8fd88cc27036f4cc1f042e159c90256f2efbba978f32ea9a172dcb3f4c622eb3
+  part1_unchanged: true
+  files:
+  - environments.json
+  - linux-arm64-environment.jsonl.gz
+  - linux-arm64-platform.json
+  - linux-x86-64-avx512-environment.jsonl.gz
+  - linux-x86-64-avx512-platform.json
+  - linux-x86-64-epyc-7763-environment.jsonl.gz
+  - linux-x86-64-epyc-7763-platform.json
+  limits:
+    total: 3184193
+    within: true
+    above: []
+- part: divergences
+  step: 9
+  started: '2026-12-05T01:55:44Z'
+  status: completed
+  summary:
+    a: 0
+    b: 38
+    c: 0
+  seconds: 0.0
+  code: 5109db21b78bf450ca8c714166391ce050bb188a3b50e36caa3407d467a448f5
+  commit: 10cd867bc548116c8c2a19abfa33b3ec800824de
+  platform:
+    python: 3.14.7 (main, Aug  5 2026, 10:29:49) [Clang 17.0.0 (clang-1700.6.4.2)]
+    machine: arm64
+    platform: macOS-15.7.7-arm64-arm-64bit-Mach-O
+    processor: arm
+    numpy: 2.5.5
+    scipy: 1.18.1
+  configuration:
+    registered: true
+    exploratory: 1 to 40
+    confirmatory: 41 to 80
+    coverage_exploratory: 1001 to 1200
+    coverage_confirmatory: 1201 to 1400
+    keys: null
+    calibration_runs: null
+    ci_seeds:
+    - 1
+    - 2
+  calibration_digests:
+    products/discovery-lab/results/registered/calibration.json: 15e6c00804b53eab39b505300fa5c5594871760c49c53628388e26b1bd180799
+  part1_before:
+    products/discovery-lab/registration.md: 06c629fe52ea082442c77064ee43a1337819e5850606082fcd173ab01aa8f2a0
+    products/discovery-lab/registration-addendum-14.md: fd50648fd5fb7d709eb0b739c56181b77a1290e7b72416e659ce64cb99df6660
+    products/discovery-lab/registration-addendum-5.md: 47e9c0896ea7986db5761761bedf45d7f2f7ba4c29482965523d6a5aa701235d
+    products/discovery-lab/registration-addendum-8-2.md: ba839e77afc7b3441da83013befd5df642fda966fc09b21e6c60def63abaa786
+    products/discovery-lab/results/registered/calibration.json: 15e6c00804b53eab39b505300fa5c5594871760c49c53628388e26b1bd180799
+    products/discovery-lab/results/registered/controls.json: 20722a172929e1a2d7a0466d54de8a75a3fb0b5f46f340465cdd1ddfe5ebdb12
+    products/discovery-lab/results/registered/comparison.json: 1d30c6115047fc00ff8de78c12c74df89aca43c2ce62d9d6616c1c6bfc6cd04f
+    products/discovery-lab/results/registered/manifest.yaml: 8fd88cc27036f4cc1f042e159c90256f2efbba978f32ea9a172dcb3f4c622eb3
+  part1_after:
+    products/discovery-lab/registration.md: 06c629fe52ea082442c77064ee43a1337819e5850606082fcd173ab01aa8f2a0
+    products/discovery-lab/registration-addendum-14.md: fd50648fd5fb7d709eb0b739c56181b77a1290e7b72416e659ce64cb99df6660
+    products/discovery-lab/registration-addendum-5.md: 47e9c0896ea7986db5761761bedf45d7f2f7ba4c29482965523d6a5aa701235d
+    products/discovery-lab/registration-addendum-8-2.md: ba839e77afc7b3441da83013befd5df642fda966fc09b21e6c60def63abaa786
+    products/discovery-lab/results/registered/calibration.json: 15e6c00804b53eab39b505300fa5c5594871760c49c53628388e26b1bd180799
+    products/discovery-lab/results/registered/controls.json: 20722a172929e1a2d7a0466d54de8a75a3fb0b5f46f340465cdd1ddfe5ebdb12
+    products/discovery-lab/results/registered/comparison.json: 1d30c6115047fc00ff8de78c12c74df89aca43c2ce62d9d6616c1c6bfc6cd04f
+    products/discovery-lab/results/registered/manifest.yaml: 8fd88cc27036f4cc1f042e159c90256f2efbba978f32ea9a172dcb3f4c622eb3
+  part1_unchanged: true
+  files:
+  - divergence-x86.json
+  - divergences.json
+  limits:
+    total: 3339422
+    within: true
+    above: []
+files:
+  calibration-ms5.json:
+    sha256: ac7d913f38df7f712e35da3be2e3ea01043fff5cd266008c5e03392533c0179d
+    bytes: 149218
+    part: calibration
+  comparison-identity-ss.json.gz:
+    part: identity
+    sha256: cb4fb2905180982d1a26b3f420655f7bbfe9b8c820d1872fe3f393c8e88e7396
+    bytes: 31018
+    content_sha256: 0c0d643d437cab3342051c42cd38043aac88cf068910c9ed0d00d91ad172b030
+    content_bytes: 2142533
+  controls-identity-ss.json.gz:
+    part: identity
+    sha256: 35e8ba8bacafd303771822ab8171f4814fcd4ddf7db6fe86310655b4970771b4
+    bytes: 42633
+    content_sha256: 2ce80341ea881a03a15a206c2d16a6bb73894a51f36ef8c6cd0263d9f4bdebf6
+    content_bytes: 2784226
+  identity.json:
+    sha256: a5c918caade130c875c3652c14877aef09915f8e78a28a8d4e9a9df8c8940b67
+    bytes: 1301
+    part: identity
+  same-data-exploratory-fits.jsonl.gz:
+    sha256: 6c6bf0be4a3432bd22b93f119ec94fdc2df36c436f91918ecfd91c95773a0d23
+    bytes: 1295162
+    part: same-data-exploratory
+    archived: https://doi.org/10.5281/zenodo.24854562
+  same-data-exploratory.json:
+    sha256: 973ce10b680e2c650ca2f787599d6407036aee809dbf32976e5db8cf548da6fe
+    bytes: 490526
+    part: same-data-exploratory
+  same-data-confirmatory-fits.jsonl.gz:
+    sha256: ea9be69db7956b6b46c2fa1c502663eb09112d233cfcfae5e93ebaed52de3286
+    bytes: 1281081
+    part: same-data-confirmatory
+    archived: https://doi.org/10.5281/zenodo.24854562
+  same-data-confirmatory.json:
+    sha256: 2d2f26ff469db8f288a284e739253d32cd66eb2a077d6ffa83f9f0a45571e148
+    bytes: 496156
+    part: same-data-confirmatory
+  comparison-ss-confirmatory.json.gz:
+    sha256: 209ae445a498f6bbbf0cbf852a1de5350c7be980626a4e2bd394f8685f22ed08
+    bytes: 31255
+    part: runs-ss-confirmatory
+    content_sha256: 5891848702d4d961755868e1b637035e788d2a87b9e183f402b59f454f3035b6
+    content_bytes: 2137527
+  controls-ss-confirmatory.json.gz:
+    sha256: 01fcd459341cc7a3991f9106e768ef9f7e4aaa99a8ec98e48686621160969fea
+    bytes: 42953
+    part: runs-ss-confirmatory
+    content_sha256: 8b78a0c7d54bef0a47b9d19d8d2cd18e1aefa95dec362d5e7975550968273489
+    content_bytes: 2767877
+  comparison-ms5-exploratory.json.gz:
+    sha256: 954ed6f70fb696cee7c06458c796e31adcd4b1fe0d8e35a92e15c19567881a8f
+    bytes: 31641
+    part: runs-ms5-exploratory
+    content_sha256: dfe03426f382870d24511d8ef0515078f50e4fcea29b469a6b4b1858b569a585
+    content_bytes: 2142800
+  controls-ms5-exploratory.json.gz:
+    sha256: d777dd02093498cf108ce105ceb3b7399f4157abd81434d3541232835c83bf9a
+    bytes: 45591
+    part: runs-ms5-exploratory
+    content_sha256: 206dbb6fde44640cde8909d1a84abac04d0666b026f733a64c339d460449320d
+    content_bytes: 2864782
+  fits-ms5-exploratory.jsonl.gz:
+    sha256: bd63003bb2b2ed093dcae818ba9dc9fdc5b8b9f1f034236afc1540128c1c9cf4
+    bytes: 2504475
+    part: runs-ms5-exploratory
+    archived: https://doi.org/10.5281/zenodo.24854562
+  comparison-ms5-confirmatory.json.gz:
+    sha256: e9536bde3a8796ecef65c5fe2c81e3ae1072698b401b273af1bbadbf229e714b
+    bytes: 32014
+    part: runs-ms5-confirmatory
+    content_sha256: 94a097a22a93daad7c9f23b36ae62b71d67ff048ac54aebbff8b2666a8f2ad63
+    content_bytes: 2152663
+  controls-ms5-confirmatory.json.gz:
+    sha256: 62b9d3d32c979d0e5d26d62885cf1f3e318f09726f1ecb9624b3b9fec555b7c1
+    bytes: 46638
+    part: runs-ms5-confirmatory
+    content_sha256: ced932f3e3817760c3dd65d20e84f1c8ff7e74767d020865ae5924b2cb985046
+    content_bytes: 2860191
+  fits-ms5-confirmatory.jsonl.gz:
+    sha256: 0acc2b77c075a91c4416bd95c0a429a4af47581cb0bc927922bf5121ff67d0fe
+    bytes: 2511204
+    part: runs-ms5-confirmatory
+    archived: https://doi.org/10.5281/zenodo.24854562
+  primary.json:
+    sha256: 4d74bfb25d31f627bce8798c95bc7fdeb44a4772db59f9d2d0fadec92801d97b
+    bytes: 8528
+    part: primary
+  secondary.json:
+    sha256: 95cbfeed1d67c80d324bbd539ff5de0eb263f04729256792145bde269afcfbe6
+    bytes: 18930
+    part: secondary
+  recording-environment.jsonl.gz:
+    sha256: 957c88904b6a4d2111f679f40b7041e4ed6ff06621a9883aa4db8714507bc565
+    bytes: 8633341
+    part: environment
+    archived: https://doi.org/10.5281/zenodo.24854562
+  recording-platform.json:
+    sha256: d55b4b8dac91fefa485b5d9c2c4cba779fb547ed0773abf10e343d93f6d5d7ac
+    bytes: 5103
+    part: environment
+  divergence-mac.json:
+    sha256: dd4d3301bc78189ed8bea2c990062969b47901dd69050e2bc1b8547edc3c5b65
+    bytes: 144902
+    part: divergence
+  environments.json:
+    sha256: a8c8ee3d8480acc9f3d359a2c8765c0007c524e99ac52fde18b0d411ba2f1783
+    bytes: 242466
+    part: environments
+  linux-arm64-environment.jsonl.gz:
+    sha256: 195e819e6e04c646479ffc078b1deae654a04d0342ed4eee324f5cf56c1db12f
+    bytes: 8630388
+    part: environments
+    archived: https://doi.org/10.5281/zenodo.24854562
+  linux-arm64-platform.json:
+    sha256: 08a3e284e1e10e5ad328aba8e6190ce5ac6b0432a6cd3b771f080f5080396326
+    bytes: 5974
+    part: environments
+  linux-x86-64-avx512-environment.jsonl.gz:
+    sha256: 75222da4c35b9fba2aa116583d8a389b612e7dd16de420ff93c7b10fd43eff29
+    bytes: 8557341
+    part: environments
+    archived: https://doi.org/10.5281/zenodo.24854562
+  linux-x86-64-avx512-platform.json:
+    sha256: 9e9009f2cc0665a035f3c201872c32e3df73d60196304862e62cdc8269a05088
+    bytes: 6432
+    part: environments
+  linux-x86-64-epyc-7763-environment.jsonl.gz:
+    sha256: 249329933dd8a887406080593066f6df0a6a7d3fec3bfd026b3e3189e1bda6cc
+    bytes: 8549041
+    part: environments
+    archived: https://doi.org/10.5281/zenodo.24854562
+  linux-x86-64-epyc-7763-platform.json:
+    sha256: 02066f35a66d090e148f54b0fb1b2300c62c1e50fc08206f4114693ea1c2bfba
+    bytes: 6169
+    part: environments
+  divergence-x86.json:
+    sha256: dadef613ce27b02e819d7aa1ac415f83bd23dadf3e15676f1f79629874c12f44
+    bytes: 144991
+    part: divergences
+  divergences.json:
+    sha256: e7b3211a48aa0c0b557e937dec07cd9dbed23b836df0e8d556df56feae75bc8f
+    bytes: 10238
+    part: divergences
+conversions:
+- converted:
+  - from: comparison-identity-ss.json
+    to: comparison-identity-ss.json.gz
+    part: identity
+    sha256: cb4fb2905180982d1a26b3f420655f7bbfe9b8c820d1872fe3f393c8e88e7396
+    bytes: 31018
+    content_sha256: 0c0d643d437cab3342051c42cd38043aac88cf068910c9ed0d00d91ad172b030
+    content_bytes: 2142533
+  - from: controls-identity-ss.json
+    to: controls-identity-ss.json.gz
+    part: identity
+    sha256: 35e8ba8bacafd303771822ab8171f4814fcd4ddf7db6fe86310655b4970771b4
+    bytes: 42633
+    content_sha256: 2ce80341ea881a03a15a206c2d16a6bb73894a51f36ef8c6cd0263d9f4bdebf6
+    content_bytes: 2784226
+  at: '2026-12-04T18:56:27Z'
+  code: 5109db21b78bf450ca8c714166391ce050bb188a3b50e36caa3407d467a448f5
+  commit: 10cd867bc548116c8c2a19abfa33b3ec800824de
+  statement: 'A file whose entry holds `content_sha256` is committed gzip-compressed
+    (`<name>.gz`, no file name, modification time 0, level 9; the owner''s decision
+    of 2026-12-04): `sha256` and `bytes` are the committed file''s, `content_sha256`
+    and `content_bytes` those of the JSON it decompresses to, exactly the bytes the
+    part''s writer produced. Converted by `followup compress` from the plain files
+    the part wrote, checked against the manifest; nothing recomputed.'

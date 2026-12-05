@@ -1,0 +1,239 @@
+{
+ "python": "3.14.10 (main, Dec  1 2026, 15:53:52) [Clang 23.1.3 ]",
+ "machine": "x86_64",
+ "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.39",
+ "processor": "x86_64",
+ "cpu_count": 4,
+ "numpy": "2.5.5",
+ "scipy": "1.18.1",
+ "threads_env": {
+  "OMP_NUM_THREADS": null,
+  "OPENBLAS_NUM_THREADS": null,
+  "MKL_NUM_THREADS": null,
+  "VECLIB_MAXIMUM_THREADS": null,
+  "NUMEXPR_NUM_THREADS": null
+ },
+ "numpy_config": {
+  "Compilers": {
+   "c": {
+    "name": "gcc",
+    "linker": "ld.bfd",
+    "version": "14.2.1",
+    "commands": "cc"
+   },
+   "cython": {
+    "name": "cython",
+    "linker": "cython",
+    "version": "3.3.1",
+    "commands": "cython"
+   },
+   "c++": {
+    "name": "gcc",
+    "linker": "ld.bfd",
+    "version": "14.2.1",
+    "commands": "c++"
+   }
+  },
+  "Machine Information": {
+   "host": {
+    "cpu": "x86_64",
+    "family": "x86_64",
+    "endian": "little",
+    "system": "linux"
+   },
+   "build": {
+    "cpu": "x86_64",
+    "family": "x86_64",
+    "endian": "little",
+    "system": "linux"
+   }
+  },
+  "Build Dependencies": {
+   "blas": {
+    "name": "scipy-openblas",
+    "found": true,
+    "version": "0.3.34.237.2",
+    "detection method": "pkgconfig",
+    "include directory": "/opt/_internal/cpython-3.14.10/lib/python3.14/site-packages/scipy_openblas64/include",
+    "lib directory": "/opt/_internal/cpython-3.14.10/lib/python3.14/site-packages/scipy_openblas64/lib",
+    "openblas configuration": "OpenBLAS 0.3.34.237.2  USE64BITINT DYNAMIC_ARCH NO_AFFINITY Haswell MAX_THREADS=64",
+    "pc file directory": "/project/.openblas"
+   },
+   "lapack": {
+    "name": "scipy-openblas",
+    "found": true,
+    "version": "0.3.34.237.2",
+    "detection method": "pkgconfig",
+    "include directory": "/opt/_internal/cpython-3.14.10/lib/python3.14/site-packages/scipy_openblas64/include",
+    "lib directory": "/opt/_internal/cpython-3.14.10/lib/python3.14/site-packages/scipy_openblas64/lib",
+    "openblas configuration": "OpenBLAS 0.3.34.237.2  USE64BITINT DYNAMIC_ARCH NO_AFFINITY Haswell MAX_THREADS=64",
+    "pc file directory": "/project/.openblas"
+   }
+  },
+  "Python Information": {
+   "path": "/tmp/build-env-k5w_ds7z/bin/python",
+   "version": "3.14"
+  },
+  "SIMD Extensions": {
+   "baseline": [
+    "X86_V2"
+   ],
+   "found": [
+    "X86_V3"
+   ],
+   "not found": [
+    "X86_V4",
+    "AVX512_ICL",
+    "AVX512_SPR"
+   ]
+  }
+ },
+ "scipy_config": {
+  "Compilers": {
+   "c": {
+    "name": "gcc",
+    "linker": "ld.bfd",
+    "version": "14.2.1",
+    "commands": "cc"
+   },
+   "cython": {
+    "name": "cython",
+    "linker": "cython",
+    "version": "3.2.9",
+    "commands": "cython"
+   },
+   "c++": {
+    "name": "gcc",
+    "linker": "ld.bfd",
+    "version": "14.2.1",
+    "commands": "c++"
+   },
+   "fortran": {
+    "name": "gcc",
+    "linker": "ld.bfd",
+    "version": "14.2.1",
+    "commands": "gfortran"
+   },
+   "pythran": {
+    "version": "0.19.0",
+    "include directory": "../../../tmp/build-env-i6f9al3g/lib/python3.14/site-packages/pythran"
+   }
+  },
+  "Machine Information": {
+   "host": {
+    "cpu": "x86_64",
+    "family": "x86_64",
+    "endian": "little",
+    "system": "linux"
+   },
+   "build": {
+    "cpu": "x86_64",
+    "family": "x86_64",
+    "endian": "little",
+    "system": "linux"
+   },
+   "cross-compiled": false
+  },
+  "Build Dependencies": {
+   "blas": {
+    "name": "scipy-openblas",
+    "found": true,
+    "version": "0.3.31.dev",
+    "detection method": "pkgconfig",
+    "include directory": "/opt/_internal/cpython-3.14.6/lib/python3.14/site-packages/scipy_openblas32/include",
+    "lib directory": "/opt/_internal/cpython-3.14.6/lib/python3.14/site-packages/scipy_openblas32/lib",
+    "openblas configuration": "OpenBLAS 0.3.31.dev DYNAMIC_ARCH NO_AFFINITY SkylakeX MAX_THREADS=64",
+    "pc file directory": "/project/.openblas",
+    "has ilp64": false,
+    "cython blas ilp64": false
+   },
+   "lapack": {
+    "name": "scipy-openblas",
+    "found": true,
+    "version": "0.3.31.dev",
+    "detection method": "pkgconfig",
+    "include directory": "/opt/_internal/cpython-3.14.6/lib/python3.14/site-packages/scipy_openblas32/include",
+    "lib directory": "/opt/_internal/cpython-3.14.6/lib/python3.14/site-packages/scipy_openblas32/lib",
+    "openblas configuration": "OpenBLAS 0.3.31.dev DYNAMIC_ARCH NO_AFFINITY SkylakeX MAX_THREADS=64",
+    "pc file directory": "/project/.openblas",
+    "has ilp64": false
+   },
+   "pybind11": {
+    "name": "pybind11",
+    "version": "3.0.4",
+    "detection method": "config-tool",
+    "include directory": "unknown"
+   }
+  },
+  "Python Information": {
+   "path": "/tmp/build-env-i6f9al3g/bin/python",
+   "version": "3.14"
+  }
+ },
+ "threadpools": "threadpoolctl not installed",
+ "cpu_features": [
+  "AVX",
+  "AVX2",
+  "BMI",
+  "BMI2",
+  "CX16",
+  "F16C",
+  "FMA3",
+  "LAHF",
+  "LZCNT",
+  "MMX",
+  "MOVBE",
+  "POPCNT",
+  "SSE",
+  "SSE2",
+  "SSE3",
+  "SSE41",
+  "SSE42",
+  "SSSE3",
+  "VAES",
+  "VPCLMULQDQ",
+  "X86_V2",
+  "X86_V3"
+ ],
+ "cpu_model": "AMD EPYC 7763 64-Core Processor",
+ "group": "linux-x86-64-epyc-7763",
+ "job": {
+  "runner": "linux-x86-64",
+  "attempt": 4
+ },
+ "header": {
+  "followup": "e80b1e2f930ff43f06e1ba24608a32030b6db66f3cac80a2999171639d1c50fd",
+  "part": "environment",
+  "code": "5109db21b78bf450ca8c714166391ce050bb188a3b50e36caa3407d467a448f5",
+  "calibration_digests": {
+   "products/discovery-lab/results/registered/calibration.json": "15e6c00804b53eab39b505300fa5c5594871760c49c53628388e26b1bd180799",
+   "calibration-ms5.json": "ac7d913f38df7f712e35da3be2e3ea01043fff5cd266008c5e03392533c0179d"
+  },
+  "platform": {
+   "python": "3.14.10 (main, Dec  1 2026, 15:53:52) [Clang 23.1.3 ]",
+   "machine": "x86_64",
+   "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.39",
+   "processor": "x86_64",
+   "numpy": "2.5.5",
+   "scipy": "1.18.1",
+   "cpu_model": "AMD EPYC 7763 64-Core Processor"
+  },
+  "configuration": {
+   "registered": true,
+   "exploratory": "1 to 40",
+   "confirmatory": "41 to 80",
+   "coverage_exploratory": "1001 to 1200",
+   "coverage_confirmatory": "1201 to 1400",
+   "keys": null,
+   "calibration_runs": null,
+   "ci_seeds": [
+    1,
+    2
+   ]
+  },
+  "job": {
+   "runner": "linux-x86-64",
+   "attempt": 4
+  }
+ }
+}

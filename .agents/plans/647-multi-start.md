@@ -78,8 +78,15 @@ started and stopped at the limits after `identity`; by the owner's decision
 of 2026-12-04 a pull request commits the session files compressed (see
 "Discoveries during the work", "The compressed session files").
 
-Next: step 5b continues after that pull request is merged, with `followup
-compress` for the identity part's two files first.
+That pull request is merged (pull request 668, 2026-12-04). Step 5b is
+computed: the thirteen registered parts ran once each, in the registered
+order, on 2026-12-04 and 2026-12-05, and the owner published the archive
+(https://doi.org/10.5281/zenodo.24854562, 2026-12-05); see "Discoveries
+during the work", "Step 5b".
+
+Next: step 6, the report, and the owner's decision on the method of
+part 2a. The report explains the two points of "Discoveries during the
+work", "Step 6: what the report must explain".
 
 ## Checked before writing
 
@@ -1440,3 +1447,89 @@ the committed-artifact check are unchanged.
   holds, the limits counting the compressed file). Three existing reads
   of the small case changed from the plain file to `located`, so the
   change is Level 3 by the trigger of a changed test assertion.
+
+### Step 5b (2026-12-04 and 2026-12-05, the registered computations)
+
+The supervisor ran the parts with `followup PART` in the registered order
+on the recording platform (macOS 15.7.7, arm64). Every part completed
+once; none was repeated, adjusted, or left out. The results are reported
+here as computed; the report of step 6 reads them from the committed
+files.
+
+- **Two code identities.** `calibration` and `identity` ran before pull
+  request 668 and record the code identity
+  `d9a24c62c9be58064e4853aed0e423f6a793cef2fd52e40ac1f9aea97b24b135`; the
+  eleven parts after it record
+  `5109db21b78bf450ca8c714166391ce050bb188a3b50e36caa3407d467a448f5`.
+  Each file holds its own. Pull request 668 changed how session files are
+  written (compressed), the readers, and the limits stop; the identity
+  part's two session files were converted by `followup compress`, which
+  the manifest records with the content's SHA-256 and size.
+- **Identity.** 1,680 sessions under SS, 0 differences from part 1.
+- **Primary** (one-sided paired sign test, p <= 0.05). Confirmatory seeds
+  41 to 80: 25 better, 9 worse, 6 ties, "outside the family" 120 under SS
+  and 80 under MS5, p = 0.0045, supported. Exploratory seeds 1 to 40: 20
+  better, 15 worse, 5 ties, 88 and 72, p = 0.25, not supported.
+- **Secondary.** Controls passed: SS confirmatory 23 of 24, MS5
+  confirmatory 20 of 24, MS5 exploratory 21 of 24. C3 at k = 0.0064 is
+  passed in none of the three (31, 31, and 26 of 40; 38 needed). Under MS5
+  C3 also fails at k = 0.0087, 0.0119, and (confirmatory only) 0.0162. The
+  cost hypothesis (S3 against S1 at 1.5 T) is not supported in any of the
+  three (p = 0.999, 0.066, 0.155).
+- **Environments** (966 sessions per method against the recording
+  platform). Strictly identical under SS and under MS5: Linux x86-64 with
+  AVX-512 875 and 621; Linux x86-64 EPYC 7763 877 and 639; Linux arm64 867
+  and 627. The strict check is restorable under neither method; the
+  calibration subset is equal on every platform.
+- **The runners.** The jobs ran on GitHub-hosted runners from the branch
+  analysis/647-runners (never merged; workflow runs 47437471667 and
+  47450326780). Of the six x86-64 attempts, 1 to 3 and 6 landed on AVX-512
+  machines and 4 and 5 on EPYC 7763; the first job of each group is used,
+  as registered; no attempt was rejected.
+- **Divergences.** All 38 archived sessions are class (b); (a) 0, (c) 0.
+- **The limits.** `followup limits`: within, 3,339,422 bytes of the 8 MiB
+  in total, no file above 2 MiB.
+- **The archive.** The eight row files (40 MB) are published by the owner
+  at https://doi.org/10.5281/zenodo.24854562 with a README and a checksum
+  file. The supervisor downloaded the published files and found each
+  byte-identical to the local one before `followup record-doi` recorded
+  the DOI in the manifest.
+
+### Step 6: what the report must explain (review round 01 of step 5b, findings S1 and S2)
+
+The report of step 6 reads the committed files as they are; no file is
+changed for these points. Besides every registered quantity, it must
+explain two things a reader would otherwise take for errors:
+
+- **SS's threshold for F2|F4 (S1).** In secondary.json,
+  `thresholds_side_by_side`, the key `F2|F4|transfer|5f872252fbfdcac5`
+  has SS 66,809,070.1 against MS5 17.918. The report states that the SS
+  value is the `threshold` of that key in part 1's calibration file,
+  products/discovery-lab/results/registered/calibration.json (SHA-256
+  `15e6c00804b53eab39b505300fa5c5594871760c49c53628388e26b1bd180799`,
+  unchanged), where it is `t_cal`, the larger of `t_seq` (17.918) and
+  `t_cal`. It comes from the first null point alone: its `q_j` is
+  30,231,398.1 against about 1e-4 for the other two, and its kept Deltas
+  (`deltas_null_point_1_first_200`) are all near 3.02e7. Since Delta =
+  chi^2_B - chi^2_A with B = F4, the null member that generated the
+  data, the single-start fit of F4 ended far from the true minimum at
+  that null point on every dataset. Under MS5 the same null point gives
+  `q_j` = -0.213 (calibration-ms5.json), so the MS5 threshold is `t_seq`,
+  17.918. The report states these facts from the two files and nothing
+  beyond them: no registered analysis establishes the cause, and the
+  report names none as established. The page shows the value with this
+  account, never bare.
+- **Coarse counts below strict counts (S2).** In environments.json the
+  count `identical_coarse` is below `identical_strict` for MS5 on all
+  three platforms (AVX-512 604 against 621, EPYC 7763 614 against 639,
+  arm64 603 against 627) and for SS on EPYC 7763 (871 against 877) and
+  arm64 (862 against 867). The two comparisons are not nested:
+  `compare_environments` (src/pbc/products/discovery_lab/followup_runs.py)
+  compares `strict_fields` (10a) and `coarse_fields` (F.9 (ii), 10b)
+  separately, and the coarse fields include fields the strict set does
+  not hold: `withheld_category` for every session, and for comparison
+  sessions also `decided`, `tie_group`, and `label` (the strict set of a
+  comparison is outcome, readings, category, cost, and the addendum 5
+  case); for C5 the strict set is the coverage alone. A session can thus
+  agree strictly and differ coarsely. The report says so beside the
+  counts.

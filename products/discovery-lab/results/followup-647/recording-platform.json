@@ -1,0 +1,219 @@
+{
+ "python": "3.14.7 (main, Aug  5 2026, 10:29:49) [Clang 17.0.0 (clang-1700.6.4.2)]",
+ "machine": "arm64",
+ "platform": "macOS-15.7.7-arm64-arm-64bit-Mach-O",
+ "processor": "arm",
+ "cpu_count": 10,
+ "numpy": "2.5.5",
+ "scipy": "1.18.1",
+ "threads_env": {
+  "OMP_NUM_THREADS": null,
+  "OPENBLAS_NUM_THREADS": null,
+  "MKL_NUM_THREADS": null,
+  "VECLIB_MAXIMUM_THREADS": null,
+  "NUMEXPR_NUM_THREADS": null
+ },
+ "numpy_config": {
+  "Compilers": {
+   "c": {
+    "name": "clang",
+    "linker": "ld64",
+    "version": "17.0.0",
+    "commands": "cc"
+   },
+   "cython": {
+    "name": "cython",
+    "linker": "cython",
+    "version": "3.3.1",
+    "commands": "cython"
+   },
+   "c++": {
+    "name": "clang",
+    "linker": "ld64",
+    "version": "17.0.0",
+    "commands": "c++"
+   }
+  },
+  "Machine Information": {
+   "host": {
+    "cpu": "aarch64",
+    "family": "aarch64",
+    "endian": "little",
+    "system": "darwin"
+   },
+   "build": {
+    "cpu": "aarch64",
+    "family": "aarch64",
+    "endian": "little",
+    "system": "darwin"
+   }
+  },
+  "Build Dependencies": {
+   "blas": {
+    "name": "accelerate",
+    "found": true,
+    "version": "unknown",
+    "detection method": "system",
+    "include directory": "unknown",
+    "lib directory": "unknown",
+    "openblas configuration": "unknown",
+    "pc file directory": "unknown"
+   },
+   "lapack": {
+    "name": "accelerate",
+    "found": true,
+    "version": "unknown",
+    "detection method": "system",
+    "include directory": "unknown",
+    "lib directory": "unknown",
+    "openblas configuration": "unknown",
+    "pc file directory": "unknown"
+   }
+  },
+  "Python Information": {
+   "path": "/private/var/folders/2s/vty41l455yv698g4xkgfv7z00000gn/T/build-env-joqfagh9/bin/python",
+   "version": "3.14"
+  },
+  "SIMD Extensions": {
+   "baseline": [
+    "NEON",
+    "NEON_FP16",
+    "NEON_VFPV4",
+    "ASIMD"
+   ],
+   "found": [
+    "ASIMDHP",
+    "ASIMDDP"
+   ],
+   "not found": [
+    "ASIMDFHM",
+    "SVE"
+   ]
+  }
+ },
+ "scipy_config": {
+  "Compilers": {
+   "c": {
+    "name": "clang",
+    "linker": "ld64",
+    "version": "15.0.0",
+    "commands": "cc"
+   },
+   "cython": {
+    "name": "cython",
+    "linker": "cython",
+    "version": "3.2.9",
+    "commands": "cython"
+   },
+   "c++": {
+    "name": "clang",
+    "linker": "ld64",
+    "version": "15.0.0",
+    "commands": "c++"
+   },
+   "fortran": {
+    "name": "gcc",
+    "linker": "ld64",
+    "version": "13.4.0",
+    "commands": "gfortran"
+   },
+   "pythran": {
+    "version": "0.19.0",
+    "include directory": "../../../../../../../private/var/folders/g3/pffjr_y96bq06blnkf72x_hw0000gn/T/build-env-als2liy8/lib/python3.14/site-packages/pythran"
+   }
+  },
+  "Machine Information": {
+   "host": {
+    "cpu": "aarch64",
+    "family": "aarch64",
+    "endian": "little",
+    "system": "darwin"
+   },
+   "build": {
+    "cpu": "aarch64",
+    "family": "aarch64",
+    "endian": "little",
+    "system": "darwin"
+   },
+   "cross-compiled": false
+  },
+  "Build Dependencies": {
+   "blas": {
+    "name": "Accelerate",
+    "found": true,
+    "version": "unknown",
+    "detection method": "extraframeworks",
+    "include directory": "unknown",
+    "lib directory": "unknown",
+    "openblas configuration": "unknown",
+    "pc file directory": "unknown",
+    "has ilp64": false,
+    "cython blas ilp64": false
+   },
+   "lapack": {
+    "name": "Accelerate",
+    "found": true,
+    "version": "unknown",
+    "detection method": "extraframeworks",
+    "include directory": "unknown",
+    "lib directory": "unknown",
+    "openblas configuration": "unknown",
+    "pc file directory": "unknown",
+    "has ilp64": false
+   },
+   "pybind11": {
+    "name": "pybind11",
+    "version": "3.0.4",
+    "detection method": "config-tool",
+    "include directory": "unknown"
+   }
+  },
+  "Python Information": {
+   "path": "/private/var/folders/g3/pffjr_y96bq06blnkf72x_hw0000gn/T/build-env-als2liy8/bin/python",
+   "version": "3.14"
+  }
+ },
+ "threadpools": "threadpoolctl not installed",
+ "cpu_features": [
+  "ASIMD",
+  "ASIMDDP",
+  "ASIMDHP",
+  "FPHP",
+  "NEON",
+  "NEON_FP16",
+  "NEON_VFPV4"
+ ],
+ "group": null,
+ "job": null,
+ "header": {
+  "followup": "e80b1e2f930ff43f06e1ba24608a32030b6db66f3cac80a2999171639d1c50fd",
+  "part": "environment",
+  "code": "5109db21b78bf450ca8c714166391ce050bb188a3b50e36caa3407d467a448f5",
+  "calibration_digests": {
+   "products/discovery-lab/results/registered/calibration.json": "15e6c00804b53eab39b505300fa5c5594871760c49c53628388e26b1bd180799",
+   "calibration-ms5.json": "ac7d913f38df7f712e35da3be2e3ea01043fff5cd266008c5e03392533c0179d"
+  },
+  "platform": {
+   "python": "3.14.7 (main, Aug  5 2026, 10:29:49) [Clang 17.0.0 (clang-1700.6.4.2)]",
+   "machine": "arm64",
+   "platform": "macOS-15.7.7-arm64-arm-64bit-Mach-O",
+   "processor": "arm",
+   "numpy": "2.5.5",
+   "scipy": "1.18.1"
+  },
+  "configuration": {
+   "registered": true,
+   "exploratory": "1 to 40",
+   "confirmatory": "41 to 80",
+   "coverage_exploratory": "1001 to 1200",
+   "coverage_confirmatory": "1201 to 1400",
+   "keys": null,
+   "calibration_runs": null,
+   "ci_seeds": [
+    1,
+    2
+   ]
+  },
+  "job": null
+ }
+}

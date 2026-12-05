@@ -1,0 +1,639 @@
+{
+ "followup": "e80b1e2f930ff43f06e1ba24608a32030b6db66f3cac80a2999171639d1c50fd",
+ "part": "divergences",
+ "code": "5109db21b78bf450ca8c714166391ce050bb188a3b50e36caa3407d467a448f5",
+ "calibration_digests": {
+  "products/discovery-lab/results/registered/calibration.json": "15e6c00804b53eab39b505300fa5c5594871760c49c53628388e26b1bd180799"
+ },
+ "platform": {
+  "python": "3.14.7 (main, Aug  5 2026, 10:29:49) [Clang 17.0.0 (clang-1700.6.4.2)]",
+  "machine": "arm64",
+  "platform": "macOS-15.7.7-arm64-arm-64bit-Mach-O",
+  "processor": "arm",
+  "numpy": "2.5.5",
+  "scipy": "1.18.1"
+ },
+ "configuration": {
+  "registered": true,
+  "exploratory": "1 to 40",
+  "confirmatory": "41 to 80",
+  "coverage_exploratory": "1001 to 1200",
+  "coverage_confirmatory": "1201 to 1400",
+  "keys": null,
+  "calibration_runs": null,
+  "ci_seeds": [
+   1,
+   2
+  ]
+ },
+ "attempts": [
+  {
+   "job": "linux-x86-64-1",
+   "attempt": 1,
+   "landed": "linux-x86-64-avx512"
+  },
+  {
+   "job": "linux-x86-64-2",
+   "attempt": 2,
+   "landed": "linux-x86-64-avx512"
+  },
+  {
+   "job": "linux-x86-64-3",
+   "attempt": 3,
+   "landed": "linux-x86-64-avx512"
+  },
+  {
+   "job": "linux-x86-64-4",
+   "attempt": 4,
+   "landed": "linux-x86-64-epyc-7763"
+  },
+  {
+   "job": "linux-x86-64-5",
+   "attempt": 5,
+   "landed": "linux-x86-64-epyc-7763"
+  },
+  {
+   "job": "linux-x86-64-6",
+   "attempt": 6,
+   "landed": "linux-x86-64-avx512"
+  }
+ ],
+ "rejected_jobs": [],
+ "sessions": [
+  {
+   "run": "(b) 0.5 T",
+   "strategy": "S3",
+   "seed": 1,
+   "k": 7,
+   "class": "b",
+   "reproduced": {
+    "mac": true,
+    "x86": true
+   },
+   "same_design": {
+    "registered": true,
+    "five_start": true
+   }
+  },
+  {
+   "run": "(b) 0.5 T",
+   "strategy": "S3",
+   "seed": 11,
+   "k": 7,
+   "class": "b",
+   "reproduced": {
+    "mac": true,
+    "x86": true
+   },
+   "same_design": {
+    "registered": true,
+    "five_start": true
+   }
+  },
+  {
+   "run": "(b) 1.5 T",
+   "strategy": "S3",
+   "seed": 11,
+   "k": 7,
+   "class": "b",
+   "reproduced": {
+    "mac": true,
+    "x86": true
+   },
+   "same_design": {
+    "registered": true,
+    "five_start": true
+   }
+  },
+  {
+   "run": "(b) 1.5 T",
+   "strategy": "S3",
+   "seed": 27,
+   "k": 7,
+   "class": "b",
+   "reproduced": {
+    "mac": true,
+    "x86": true
+   },
+   "same_design": {
+    "registered": true,
+    "five_start": true
+   }
+  },
+  {
+   "run": "(b) 1.5 T",
+   "strategy": "S3",
+   "seed": 7,
+   "k": 7,
+   "class": "b",
+   "reproduced": {
+    "mac": true,
+    "x86": true
+   },
+   "same_design": {
+    "registered": true,
+    "five_start": true
+   }
+  },
+  {
+   "run": "(b) 4 T",
+   "strategy": "S3",
+   "seed": 11,
+   "k": 7,
+   "class": "b",
+   "reproduced": {
+    "mac": true,
+    "x86": true
+   },
+   "same_design": {
+    "registered": true,
+    "five_start": true
+   }
+  },
+  {
+   "run": "(b) 4 T",
+   "strategy": "S3",
+   "seed": 23,
+   "k": 7,
+   "class": "b",
+   "reproduced": {
+    "mac": true,
+    "x86": true
+   },
+   "same_design": {
+    "registered": true,
+    "five_start": true
+   }
+  },
+  {
+   "run": "C3 k=0.001",
+   "strategy": "S3",
+   "seed": 30,
+   "k": 7,
+   "class": "b",
+   "reproduced": {
+    "mac": true,
+    "x86": true
+   },
+   "same_design": {
+    "registered": true,
+    "five_start": true
+   }
+  },
+  {
+   "run": "C3 k=0.00136233",
+   "strategy": "S3",
+   "seed": 11,
+   "k": 7,
+   "class": "b",
+   "reproduced": {
+    "mac": true,
+    "x86": true
+   },
+   "same_design": {
+    "registered": true,
+    "five_start": true
+   }
+  },
+  {
+   "run": "C3 k=0.00136233",
+   "strategy": "S3",
+   "seed": 30,
+   "k": 7,
+   "class": "b",
+   "reproduced": {
+    "mac": true,
+    "x86": true
+   },
+   "same_design": {
+    "registered": true,
+    "five_start": true
+   }
+  },
+  {
+   "run": "C3 k=0.00185596",
+   "strategy": "S3",
+   "seed": 3,
+   "k": 7,
+   "class": "b",
+   "reproduced": {
+    "mac": true,
+    "x86": true
+   },
+   "same_design": {
+    "registered": true,
+    "five_start": true
+   }
+  },
+  {
+   "run": "C3 k=0.00185596",
+   "strategy": "S3",
+   "seed": 30,
+   "k": 7,
+   "class": "b",
+   "reproduced": {
+    "mac": true,
+    "x86": true
+   },
+   "same_design": {
+    "registered": true,
+    "five_start": true
+   }
+  },
+  {
+   "run": "C3 k=0.00252843",
+   "strategy": "S3",
+   "seed": 11,
+   "k": 7,
+   "class": "b",
+   "reproduced": {
+    "mac": true,
+    "x86": true
+   },
+   "same_design": {
+    "registered": true,
+    "five_start": true
+   }
+  },
+  {
+   "run": "C3 k=0.00252843",
+   "strategy": "S3",
+   "seed": 16,
+   "k": 8,
+   "class": "b",
+   "reproduced": {
+    "mac": true,
+    "x86": true
+   },
+   "same_design": {
+    "registered": true,
+    "five_start": true
+   }
+  },
+  {
+   "run": "C3 k=0.00252843",
+   "strategy": "S3",
+   "seed": 3,
+   "k": 7,
+   "class": "b",
+   "reproduced": {
+    "mac": true,
+    "x86": true
+   },
+   "same_design": {
+    "registered": true,
+    "five_start": true
+   }
+  },
+  {
+   "run": "C3 k=0.00344457",
+   "strategy": "S3",
+   "seed": 11,
+   "k": 7,
+   "class": "b",
+   "reproduced": {
+    "mac": true,
+    "x86": true
+   },
+   "same_design": {
+    "registered": true,
+    "five_start": true
+   }
+  },
+  {
+   "run": "C3 k=0.00344457",
+   "strategy": "S3",
+   "seed": 27,
+   "k": 7,
+   "class": "b",
+   "reproduced": {
+    "mac": true,
+    "x86": true
+   },
+   "same_design": {
+    "registered": true,
+    "five_start": true
+   }
+  },
+  {
+   "run": "C3 k=0.00469266",
+   "strategy": "S3",
+   "seed": 11,
+   "k": 7,
+   "class": "b",
+   "reproduced": {
+    "mac": true,
+    "x86": true
+   },
+   "same_design": {
+    "registered": true,
+    "five_start": true
+   }
+  },
+  {
+   "run": "C3 k=0.00469266",
+   "strategy": "S3",
+   "seed": 27,
+   "k": 7,
+   "class": "b",
+   "reproduced": {
+    "mac": true,
+    "x86": true
+   },
+   "same_design": {
+    "registered": true,
+    "five_start": true
+   }
+  },
+  {
+   "run": "C3 k=0.00469266",
+   "strategy": "S3",
+   "seed": 30,
+   "k": 7,
+   "class": "b",
+   "reproduced": {
+    "mac": true,
+    "x86": true
+   },
+   "same_design": {
+    "registered": true,
+    "five_start": true
+   }
+  },
+  {
+   "run": "C3 k=0.00469266",
+   "strategy": "S3",
+   "seed": 37,
+   "k": 7,
+   "class": "b",
+   "reproduced": {
+    "mac": true,
+    "x86": true
+   },
+   "same_design": {
+    "registered": true,
+    "five_start": true
+   }
+  },
+  {
+   "run": "C3 k=0.00639297",
+   "strategy": "S3",
+   "seed": 11,
+   "k": 7,
+   "class": "b",
+   "reproduced": {
+    "mac": true,
+    "x86": true
+   },
+   "same_design": {
+    "registered": true,
+    "five_start": true
+   }
+  },
+  {
+   "run": "C3 k=0.00639297",
+   "strategy": "S3",
+   "seed": 21,
+   "k": 7,
+   "class": "b",
+   "reproduced": {
+    "mac": true,
+    "x86": true
+   },
+   "same_design": {
+    "registered": true,
+    "five_start": true
+   }
+  },
+  {
+   "run": "C3 k=0.00639297",
+   "strategy": "S3",
+   "seed": 27,
+   "k": 7,
+   "class": "b",
+   "reproduced": {
+    "mac": true,
+    "x86": true
+   },
+   "same_design": {
+    "registered": true,
+    "five_start": true
+   }
+  },
+  {
+   "run": "C3 k=0.00639297",
+   "strategy": "S3",
+   "seed": 30,
+   "k": 7,
+   "class": "b",
+   "reproduced": {
+    "mac": true,
+    "x86": true
+   },
+   "same_design": {
+    "registered": true,
+    "five_start": true
+   }
+  },
+  {
+   "run": "C3 k=0.00639297",
+   "strategy": "S3",
+   "seed": 37,
+   "k": 7,
+   "class": "b",
+   "reproduced": {
+    "mac": true,
+    "x86": true
+   },
+   "same_design": {
+    "registered": true,
+    "five_start": true
+   }
+  },
+  {
+   "run": "C3 k=0.00870936",
+   "strategy": "S3",
+   "seed": 14,
+   "k": 7,
+   "class": "b",
+   "reproduced": {
+    "mac": true,
+    "x86": true
+   },
+   "same_design": {
+    "registered": true,
+    "five_start": true
+   }
+  },
+  {
+   "run": "C3 k=0.00870936",
+   "strategy": "S3",
+   "seed": 23,
+   "k": 7,
+   "class": "b",
+   "reproduced": {
+    "mac": true,
+    "x86": true
+   },
+   "same_design": {
+    "registered": true,
+    "five_start": true
+   }
+  },
+  {
+   "run": "C3 k=0.00870936",
+   "strategy": "S3",
+   "seed": 27,
+   "k": 7,
+   "class": "b",
+   "reproduced": {
+    "mac": true,
+    "x86": true
+   },
+   "same_design": {
+    "registered": true,
+    "five_start": true
+   }
+  },
+  {
+   "run": "C3 k=0.00870936",
+   "strategy": "S3",
+   "seed": 30,
+   "k": 7,
+   "class": "b",
+   "reproduced": {
+    "mac": true,
+    "x86": true
+   },
+   "same_design": {
+    "registered": true,
+    "five_start": true
+   }
+  },
+  {
+   "run": "C3 k=0.00870936",
+   "strategy": "S3",
+   "seed": 37,
+   "k": 7,
+   "class": "b",
+   "reproduced": {
+    "mac": true,
+    "x86": true
+   },
+   "same_design": {
+    "registered": true,
+    "five_start": true
+   }
+  },
+  {
+   "run": "C3 k=0.0118651",
+   "strategy": "S3",
+   "seed": 21,
+   "k": 7,
+   "class": "b",
+   "reproduced": {
+    "mac": true,
+    "x86": true
+   },
+   "same_design": {
+    "registered": true,
+    "five_start": true
+   }
+  },
+  {
+   "run": "C3 k=0.0118651",
+   "strategy": "S3",
+   "seed": 27,
+   "k": 7,
+   "class": "b",
+   "reproduced": {
+    "mac": true,
+    "x86": true
+   },
+   "same_design": {
+    "registered": true,
+    "five_start": true
+   }
+  },
+  {
+   "run": "C3 k=0.0118651",
+   "strategy": "S3",
+   "seed": 31,
+   "k": 7,
+   "class": "b",
+   "reproduced": {
+    "mac": true,
+    "x86": true
+   },
+   "same_design": {
+    "registered": true,
+    "five_start": true
+   }
+  },
+  {
+   "run": "C3 k=0.0118651",
+   "strategy": "S3",
+   "seed": 37,
+   "k": 7,
+   "class": "b",
+   "reproduced": {
+    "mac": true,
+    "x86": true
+   },
+   "same_design": {
+    "registered": true,
+    "five_start": true
+   }
+  },
+  {
+   "run": "C3 k=0.0161642",
+   "strategy": "S3",
+   "seed": 12,
+   "k": 7,
+   "class": "b",
+   "reproduced": {
+    "mac": true,
+    "x86": true
+   },
+   "same_design": {
+    "registered": true,
+    "five_start": true
+   }
+  },
+  {
+   "run": "C3 k=0.022021",
+   "strategy": "S3",
+   "seed": 2,
+   "k": 7,
+   "class": "b",
+   "reproduced": {
+    "mac": true,
+    "x86": true
+   },
+   "same_design": {
+    "registered": true,
+    "five_start": true
+   }
+  },
+  {
+   "run": "C7a",
+   "strategy": "S3",
+   "seed": 7,
+   "k": 7,
+   "class": "b",
+   "reproduced": {
+    "mac": true,
+    "x86": true
+   },
+   "same_design": {
+    "registered": true,
+    "five_start": true
+   }
+  }
+ ],
+ "classes": {
+  "a": 0,
+  "b": 38,
+  "c": 0
+ }
+}
