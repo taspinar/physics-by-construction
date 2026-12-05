@@ -126,8 +126,18 @@ the permanent guard).
 never declared by a page. `lesson_header()` already knows the slot's
 kind; for a slot of kind `applied capstone` or `product capstone` it adds
 one class to the header's block (`lesson-header-capstone`, the name fixed
-in part 1) and nothing else: no text, no field, no order of the header
-changes (the header stays F174's). The stylesheet scopes the template to
+in part 1) and one generated paragraph, the kind line (below), as the
+block's first child; no existing text, field, or order of the header
+changes (the header stays F174's). The component that emits both is
+`LessonHeader.markdown()` in `src/pbc/authoring/path.py`, from the slot
+`path.slot_of(lesson)` already gives it; the kind line is not a field of
+the definition list, not a filter's output, and not CSS generated
+content (which a screen reader may skip). For a lesson that fills no
+capstone slot the header's markup is byte-identical to today's, so the
+existing header tests (their fixtures fill no capstone slot) keep every
+assertion; part 1 adds tests for a capstone fixture. Part 1's first step
+confirms that no existing assertion covers a capstone's header; if one
+does and has to change, part 1 is Level 3 by trigger (section "Risk"). The stylesheet scopes the template to
 the page that contains that header. A capstone page therefore takes the
 template by the slot it fills: the five published ones when part 1
 merges, MD10 and AE7 when they are published, and any later capstone slot
@@ -142,7 +152,10 @@ What the template is (specified in `docs/atelier.md` *(a new section,
   (the tokens of ADR 018 decision 5 that exist: `night`, `night-text`,
   `night-muted`, `night-line`), the lesson header below it on the paper as
   in every lesson. The kind line is the only text the template shows that
-  a lesson does not, and it is generated, never written.
+  a lesson does not, and it is generated, never written: it is the first
+  child of the header's block (above), set on the `night` ground so that
+  it continues the title block's opening, with the rest of the header on
+  the paper.
 - **The model and results presentation**: figures and result tables of a
   capstone in the full width of the main column with more space around
   them than a lesson's; a visualization may sit on a navy frame. Captions,
@@ -189,7 +202,19 @@ their links, the search, the licences; the instructor packs untouched,
 F59). The mechanism is the same page class as the lessons, stated in each
 page's front matter (eight pages, no lesson), with page-specific rules
 only where a page needs them (the glossary's term list, the evidence
-map's table). The introductions (`pbc-introduction`) get the reading
+map's table). The column block of `site/assets/site.css` is split in
+two in part 1, so that the choice of Q1 does not decide what reaches a
+supporting page: the shared measure, headings, rules, and surfaces are
+selected by `body.pbc-reading-column` under either option (under option
+a the filter sets that class on a lesson and the front matter on a
+supporting page; under option b the shared rules select
+`body.pbc-reading-column, body:has(.lesson-header)`), and every rule that
+only a lesson needs (the header, the excerpts, the "Run this experiment"
+section, the footer commands) is scoped to a lesson by
+`body:has(.lesson-header)` or by the classes of the lesson's own
+elements, so it never reaches a supporting page. Part 2's
+rendered review confirms on each of the eight pages that no lesson-only
+rule applies. The introductions (`pbc-introduction`) get the reading
 column's measure through the same class or a rule on their own class,
 with no text changed; Home and the atlas keep their templates and are
 looked at in the final acceptance only. No route is added, removed, or
@@ -210,7 +235,7 @@ the acceptance is recorded on the Issue (criterion 6).
 
 | Pull request | What it delivers | Criteria | Verification |
 |---|---|---|---|
-| 0. This plan | `.agents/plans/675-rollout-plan.md` *(this file)* | none | `./scripts/verify.sh --targeted` (Level 1; no site build) |
+| 0. This plan | `.agents/plans/675-rollout-plan.md` *(this file)* | none | `./scripts/verify.sh --targeted` (Level 2 by the paths of the content tree; no site build) |
 | 1. The lesson templates | Every lesson in the reading column (section 1); the capstone template specified, implemented, sampled, and applied to the five published capstones (section 2); `docs/atelier.md`, `docs/authoring.md` | 1, 2 for lessons, 4 for lessons, 5, 7 for its run | **one full run** (shared inputs: `site/assets/site.css`, `src/pbc/authoring/path.py`, `site/_filters/lesson.lua`); in CI, since sessions do not run the complete `./scripts/verify.sh` |
 | 2. The supporting pages and the acceptance | Section 3; the owner's final visual acceptance and what it changes (section 4); the closing of the Issue | 2, 3, 4 for every page, 6, 7 | **one full run** (shared CSS), in CI |
 
@@ -258,7 +283,7 @@ run, so the implementer bundles the fixes of a review round into one push.
 
 | Part | Paths | Path level | Triggers | Level |
 |---|---|---|---|---|
-| 0 | this plan | 1 | none | 1 |
+| 0 | this plan, and the Issue's records (`.agents/completion/675.json` and the others of the content tree) | 2 (the plan file alone is 1; the records are not a Level 1 path) | none | 2 |
 | 1 | `site/assets/site.css`, `site/_filters/lesson.lua` (or only the CSS, option b), `src/pbc/authoring/path.py`, `src/pbc/authoring/design.py`, `site/rendering-check.qmd`, the pilot lesson's front matter, their tests, `docs/atelier.md`, `docs/authoring.md` | 2 | none expected: no published claim changes, no test is weakened, no assertion of an existing test changes; if the implementer has to change one (for example a test of the header's markup), the change is Level 3 by trigger and needs the approval request | 2 (3 if an existing assertion changes) |
 | 2 | the eight supporting pages' sources, `site/assets/site.css`, possibly `site/_quarto.yml` (sensitive; only if the acceptance asks for a format option), their tests, `docs/atelier.md` | 2 | as part 1 | 2 (3 if an existing assertion changes) |
 
