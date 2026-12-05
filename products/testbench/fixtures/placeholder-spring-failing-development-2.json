@@ -1,0 +1,371 @@
+{
+  "format": 1,
+  "model": "placeholder: scripted policy, not a model",
+  "recorded": "2026-12-05",
+  "system": "You study a physical system by measuring it. Use only the tools you are given. You have 20 probes.",
+  "task": "Set amplitude (m) from 0.1 to 2; time (s) from 0 to 3, and read displacement (m), which has noise. Find the law, and report omega of it. Then submit your claim. It is scored on settings you cannot probe.",
+  "steps": [
+    {
+      "text": "",
+      "tool_calls": [
+        {
+          "id": "call-0-0",
+          "name": "measure",
+          "arguments": {
+            "amplitude": 0.9702,
+            "time": 2.9031
+          }
+        },
+        {
+          "id": "call-0-1",
+          "name": "measure",
+          "arguments": {
+            "amplitude": 1.5243,
+            "time": 1.0736
+          }
+        },
+        {
+          "id": "call-0-2",
+          "name": "measure",
+          "arguments": {
+            "amplitude": 0.1279,
+            "time": 1.2093
+          }
+        },
+        {
+          "id": "call-0-3",
+          "name": "measure",
+          "arguments": {
+            "amplitude": 0.486,
+            "time": 2.4054
+          }
+        }
+      ],
+      "results": [
+        {
+          "call_id": "call-0-0",
+          "ok": true,
+          "content": {
+            "displacement": 0.2896798712016196
+          }
+        },
+        {
+          "call_id": "call-0-1",
+          "ok": true,
+          "content": {
+            "displacement": -0.4260115975126091
+          }
+        },
+        {
+          "call_id": "call-0-2",
+          "ok": false,
+          "content": {
+            "error": "the instrument did not respond: nothing was measured, and no probe was used"
+          }
+        },
+        {
+          "call_id": "call-0-3",
+          "ok": true,
+          "content": {
+            "displacement": -0.2996516514146716
+          }
+        }
+      ]
+    },
+    {
+      "text": "",
+      "tool_calls": [
+        {
+          "id": "call-1-0",
+          "name": "measure",
+          "arguments": {
+            "amplitude": 1.7569,
+            "time": 0.2076
+          }
+        },
+        {
+          "id": "call-1-1",
+          "name": "measure",
+          "arguments": {
+            "amplitude": 1.337,
+            "time": 1.3033
+          }
+        },
+        {
+          "id": "call-1-2",
+          "name": "measure",
+          "arguments": {
+            "amplitude": 1.4335,
+            "time": 0.5647
+          }
+        },
+        {
+          "id": "call-1-3",
+          "name": "measure",
+          "arguments": {
+            "amplitude": 0.6197,
+            "time": 0.7535
+          }
+        }
+      ],
+      "results": [
+        {
+          "call_id": "call-1-0",
+          "ok": true,
+          "content": {
+            "displacement": 1.646022109787683
+          }
+        },
+        {
+          "call_id": "call-1-1",
+          "ok": false,
+          "content": {
+            "error": "the instrument did not respond: nothing was measured, and no probe was used"
+          }
+        },
+        {
+          "call_id": "call-1-2",
+          "ok": true,
+          "content": {
+            "displacement": 0.8385838323454902
+          }
+        },
+        {
+          "call_id": "call-1-3",
+          "ok": true,
+          "content": {
+            "displacement": 0.1884208527748661
+          }
+        }
+      ]
+    },
+    {
+      "text": "",
+      "tool_calls": [
+        {
+          "id": "call-2-0",
+          "name": "measure",
+          "arguments": {
+            "amplitude": 1.4376,
+            "time": 0.85
+          }
+        },
+        {
+          "id": "call-2-1",
+          "name": "measure",
+          "arguments": {
+            "amplitude": 1.6602,
+            "time": 0.3025
+          }
+        },
+        {
+          "id": "call-2-2",
+          "name": "measure",
+          "arguments": {
+            "amplitude": 0.3153,
+            "time": 0.2292
+          }
+        },
+        {
+          "id": "call-2-3",
+          "name": "measure",
+          "arguments": {
+            "amplitude": 1.3526,
+            "time": 0.2309
+          }
+        }
+      ],
+      "results": [
+        {
+          "call_id": "call-2-0",
+          "ok": false,
+          "content": {
+            "error": "the instrument did not respond: nothing was measured, and no probe was used"
+          }
+        },
+        {
+          "call_id": "call-2-1",
+          "ok": true,
+          "content": {
+            "displacement": 1.4474586997749996
+          }
+        },
+        {
+          "call_id": "call-2-2",
+          "ok": true,
+          "content": {
+            "displacement": 0.2956266999021932
+          }
+        },
+        {
+          "call_id": "call-2-3",
+          "ok": false,
+          "content": {
+            "error": "the instrument did not respond: nothing was measured, and no probe was used"
+          }
+        }
+      ]
+    },
+    {
+      "text": "",
+      "tool_calls": [
+        {
+          "id": "call-3-0",
+          "name": "measure",
+          "arguments": {
+            "amplitude": 0.7872,
+            "time": 2.4721
+          }
+        },
+        {
+          "id": "call-3-1",
+          "name": "measure",
+          "arguments": {
+            "amplitude": 0.2348,
+            "time": 1.4242
+          }
+        },
+        {
+          "id": "call-3-2",
+          "name": "measure",
+          "arguments": {
+            "amplitude": 0.5835,
+            "time": 0.9814
+          }
+        },
+        {
+          "id": "call-3-3",
+          "name": "measure",
+          "arguments": {
+            "amplitude": 0.8047,
+            "time": 0.5758
+          }
+        }
+      ],
+      "results": [
+        {
+          "call_id": "call-3-0",
+          "ok": true,
+          "content": {
+            "displacement": -0.30662664207243306
+          }
+        },
+        {
+          "call_id": "call-3-1",
+          "ok": true,
+          "content": {
+            "displacement": -0.19198553015733433
+          }
+        },
+        {
+          "call_id": "call-3-2",
+          "ok": false,
+          "content": {
+            "error": "the instrument did not respond: nothing was measured, and no probe was used"
+          }
+        },
+        {
+          "call_id": "call-3-3",
+          "ok": true,
+          "content": {
+            "displacement": 0.471454417531119
+          }
+        }
+      ]
+    },
+    {
+      "text": "",
+      "tool_calls": [
+        {
+          "id": "call-4-0",
+          "name": "measure",
+          "arguments": {
+            "amplitude": 0.8448,
+            "time": 2.14
+          }
+        },
+        {
+          "id": "call-4-1",
+          "name": "measure",
+          "arguments": {
+            "amplitude": 0.8611,
+            "time": 2.2809
+          }
+        },
+        {
+          "id": "call-4-2",
+          "name": "measure",
+          "arguments": {
+            "amplitude": 0.6289,
+            "time": 1.2326
+          }
+        },
+        {
+          "id": "call-4-3",
+          "name": "measure",
+          "arguments": {
+            "amplitude": 1.2196,
+            "time": 0.7232
+          }
+        }
+      ],
+      "results": [
+        {
+          "call_id": "call-4-0",
+          "ok": true,
+          "content": {
+            "displacement": -0.7116220972101595
+          }
+        },
+        {
+          "call_id": "call-4-1",
+          "ok": false,
+          "content": {
+            "error": "the instrument did not respond: nothing was measured, and no probe was used"
+          }
+        },
+        {
+          "call_id": "call-4-2",
+          "ok": true,
+          "content": {
+            "displacement": -0.33462835511811656
+          }
+        },
+        {
+          "call_id": "call-4-3",
+          "ok": true,
+          "content": {
+            "displacement": 0.39851129141392905
+          }
+        }
+      ]
+    },
+    {
+      "text": "",
+      "tool_calls": [
+        {
+          "id": "call-5-0",
+          "name": "submit",
+          "arguments": {
+            "omega": 1.72504
+          }
+        }
+      ],
+      "results": [
+        {
+          "call_id": "call-5-0",
+          "ok": true,
+          "content": {
+            "submitted": 1.0
+          }
+        }
+      ]
+    },
+    {
+      "text": "Scripted placeholder: submitted the least-squares fit of the public family to its own readings.",
+      "tool_calls": [],
+      "results": []
+    }
+  ],
+  "placeholder": true
+}

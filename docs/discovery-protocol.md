@@ -697,6 +697,42 @@ ledger of `pbc.evidence.records` are unchanged.
   checked afterwards, show only that command. They could have read the
   repository; the pages say so.
 
+## The testbench's records (F151)
+
+The Scientific Agent Testbench (`pbc.products.testbench`, part 1 of F151)
+applies the evidence contract to a candidate agent over a task set of the
+existing families; the records and the ledger of `pbc.evidence.records`
+are unchanged.
+
+- **One ledger per task.** Its run record names the task, the protocol
+  version, the development seeds, and a configuration digest over the
+  evaluation and the sealed split, written before the first attempt.
+  Every development repeat is an attempt, linked to the one before it,
+  with the calls and the recomputed results (and the raw samples of a lab
+  run) as its artifacts; the evaluator's `Evaluation` holds the family's
+  score, its pass rule's verdict (none on the questions, which have no pass
+  rule), and the resources it counted from the trace.
+- **The freeze and the final run.** After development the candidate is
+  frozen by the digest of its configuration, its interface on every task,
+  and its code, and in a live evaluation the freeze is recorded when it is
+  made (the identity and the development traces' sha256, in the metering
+  file); a sealed trace is recorded only for that frozen digest, and the
+  evaluator marks a final not bound to it `invalid`; the sealed instance is
+  replayed once and recorded as the `FinalEvaluation`, with the isolation as it actually was: the sealed
+  seeds are public in the repository, withheld from the candidate's tools,
+  not secret; the questions are sealed in procedure only.
+- **What the candidate says.** Its final message is a `CandidateReport`,
+  labelled unverified; no number of a report comes from it. Tokens and
+  EUR come from the recorder's metering file only; otherwise they are "not
+  recorded".
+- **Failure classes.** A closed list: no submission, budget exhausted,
+  tool call refused by the harness, tool failure, provider error or
+  refusal, replay mismatch, wrong answer, and "not recorded" for a trace a
+  stop left unwritten; one class per attempt, the event counts beside it.
+- **Earlier runs.** The lessons' recorded runs of the same families (AE2,
+  EV2, AE5) are replayed in place and scored by the same evaluator, and
+  reported apart as other agent configurations, never as the candidate's.
+
 ## Resumable runs and investigation roles
 
 F153 (lessons RR4 and RR5) uses the records of the evidence contract for

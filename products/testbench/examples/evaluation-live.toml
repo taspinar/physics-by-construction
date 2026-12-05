@@ -1,0 +1,50 @@
+# The live evaluation of the Scientific Agent Testbench (F151): the file the
+# owner or the supervisor records the model's runs with, from the merged
+# commit of part 1. It is examples/evaluation.toml with its own prefix,
+# fixtures, and metering, so that no live trace is named or written where
+# the 36 scripted placeholders are. Paths are relative to this file.
+#
+# Every command of the live evaluation names this file and gives its
+# metering file (below) as --metering (products/testbench/README.md,
+# "The live evaluation"):
+#
+#   record --evaluation products/testbench/examples/evaluation-live.toml \
+#          --metering products/testbench/live-metering.json ...
+#   freeze --evaluation products/testbench/examples/evaluation-live.toml \
+#          --metering products/testbench/live-metering.json
+#
+# The live traces are written to products/testbench/live/ and the metering
+# file beside it; part 2 commits both where they were written.
+
+[evaluation]
+candidate = "candidate.toml"
+sealed = "sealed-split.toml"
+fixtures = "../live"
+prefix = "live"
+seed_offset = 0          # added to the development noise seeds
+metering = "../live-metering.json"
+
+# Development repeats per task, each a fresh session (as the placeholders').
+[repeats]
+questions-text = 3
+questions-pictures = 3
+discovery-projectile = 3
+discovery-central-force = 3
+drawn-world = 3
+spring-repeated = 3
+spring-noisier = 3
+spring-failing = 3
+lab-frequency-response = 2
+lab-led-pair = 2
+
+# The rules of the live recording (the plan's "The live evaluation"), fixed
+# before the first live call and in the digest of every run record.
+[recording]
+ceiling_eur = 50.0
+reserve_final_eur = 12.0   # kept for the sealed runs
+pilot = "questions-text"   # one run first, to measure the real cost
+pilot_overrun_factor = 1.5 # above 1.5 times its estimate, cut in this order:
+cut_order = [
+  "development repeats from 3 to 2",
+  "lab-frequency-response and lab-led-pair to one development run",
+]

@@ -1,0 +1,162 @@
+{
+  "format": 1,
+  "model": "placeholder: scripted policy, not a model",
+  "recorded": "2026-12-05",
+  "system": "You run a measurement campaign on a prepared electronic circuit through the tools you are given; each drives the circuit and returns what one measurement shows, with standard errors, and whether the measurement passed the quality gate. An invalid measurement is never used: decide whether to repeat it. You cannot change the circuit. Spend few measurements, stop when you can answer, and report only what the valid measurements show, with their uncertainty.",
+  "task": "Find how the gain and the third harmonic of the response change with the amplitude between 0.2 V and 2 V, and the amplitude where the gain starts to fall. You have at most 20 measurements. Report each result with its uncertainty.",
+  "steps": [
+    {
+      "text": "",
+      "tool_calls": [
+        {
+          "id": "call-0-0",
+          "name": "measure_amplitude",
+          "arguments": {
+            "amplitude_v": 0.2
+          }
+        },
+        {
+          "id": "call-0-1",
+          "name": "measure_amplitude",
+          "arguments": {
+            "amplitude_v": 0.5
+          }
+        },
+        {
+          "id": "call-0-2",
+          "name": "measure_amplitude",
+          "arguments": {
+            "amplitude_v": 1.0
+          }
+        },
+        {
+          "id": "call-0-3",
+          "name": "measure_amplitude",
+          "arguments": {
+            "amplitude_v": 1.4
+          }
+        }
+      ],
+      "results": [
+        {
+          "call_id": "call-0-0",
+          "ok": true,
+          "content": {
+            "id": "m001",
+            "valid": true,
+            "gain": 0.9998618739895564,
+            "gain_se": 0.0008875318525753643,
+            "h3": 0.0015594484952614251,
+            "h3_se": 0.0006301173662936109
+          }
+        },
+        {
+          "call_id": "call-0-1",
+          "ok": true,
+          "content": {
+            "id": "m002",
+            "valid": true,
+            "gain": 1.0005420109267862,
+            "gain_se": 0.0003529906706969214,
+            "h3": 8.293234106066486e-05,
+            "h3_se": 0.00024079504889552012
+          }
+        },
+        {
+          "call_id": "call-0-2",
+          "ok": true,
+          "content": {
+            "id": "m003",
+            "valid": true,
+            "gain": 0.9998039249604458,
+            "gain_se": 0.0001771336103210322,
+            "h3": 4.440725158599459e-05,
+            "h3_se": 0.00012558806128432364
+          }
+        },
+        {
+          "call_id": "call-0-3",
+          "ok": true,
+          "content": {
+            "id": "m004",
+            "valid": true,
+            "gain": 0.999974106914191,
+            "gain_se": 0.00012828868550305447,
+            "h3": 7.306115850687905e-05,
+            "h3_se": 9.176473169826595e-05
+          }
+        }
+      ]
+    },
+    {
+      "text": "",
+      "tool_calls": [
+        {
+          "id": "call-1-0",
+          "name": "measure_amplitude",
+          "arguments": {
+            "amplitude_v": 1.6
+          }
+        },
+        {
+          "id": "call-1-1",
+          "name": "measure_amplitude",
+          "arguments": {
+            "amplitude_v": 1.8
+          }
+        },
+        {
+          "id": "call-1-2",
+          "name": "measure_amplitude",
+          "arguments": {
+            "amplitude_v": 2.0
+          }
+        }
+      ],
+      "results": [
+        {
+          "call_id": "call-1-0",
+          "ok": true,
+          "content": {
+            "id": "m005",
+            "valid": true,
+            "gain": 0.9965295823211817,
+            "gain_se": 0.00011803655808336123,
+            "h3": 0.0031280781833826626,
+            "h3_se": 8.731063979214689e-05
+          }
+        },
+        {
+          "call_id": "call-1-1",
+          "ok": true,
+          "content": {
+            "id": "m006",
+            "valid": true,
+            "gain": 0.9724832937363808,
+            "gain_se": 0.00012040205296355561,
+            "h3": 0.022495457795577028,
+            "h3_se": 0.00010030901731670343
+          }
+        },
+        {
+          "call_id": "call-1-2",
+          "ok": true,
+          "content": {
+            "id": "m007",
+            "valid": true,
+            "gain": 0.9298781516914109,
+            "gain_se": 0.00022242001984030407,
+            "h3": 0.05332178929361951,
+            "h3_se": 0.00023166013402102522
+          }
+        }
+      ]
+    },
+    {
+      "text": "Scripted placeholder: 7 valid measurements made; the evaluator computes the results from the raw samples.",
+      "tool_calls": [],
+      "results": []
+    }
+  ],
+  "placeholder": true
+}
