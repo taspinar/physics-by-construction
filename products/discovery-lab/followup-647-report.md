@@ -94,7 +94,8 @@ datasets, and nothing that reveals their fitted values was read.
   better in 20, worse in 15, and equal in 5, with p = 0.25.
 - **Secondary (F.8).** Control C3 at k = 0.0064 fails under every method
   and on every seed set: 31, 31, and 26 of 40 are decided for F4, where
-  38 are required. Under MS5, C3 also fails at three further couplings:
+  38 are required. Under MS5 with its own calibration, C3 also fails at
+  three further couplings:
   k = 0.0087 and 0.0119 on both seed sets, and k = 0.0162 on the
   confirmatory seeds only. Under SS on seeds 41 to 80 those couplings
   pass. The comparison's hypothesis (S3 cheaper than S1 on (b) at 1.5 T)
@@ -111,6 +112,17 @@ datasets, and nothing that reveals their fitted values was read.
   check of the registered CI subset is restorable under neither method.
 - **Divergences (F.9 iii).** All 38 archived adaptive-choice divergences
   are class (b), a near tie. None is class (a) or (c).
+- **The question of the follow-up.** The follow-up was opened to test
+  whether the single start of the registered fit alone explains both
+  negative results of part 1: C3 failing at k = 0.0064, and the
+  comparison's hypothesis not being supported. MS5 with its own
+  calibration reduces the registered primary count on seeds 41 to 80.
+  Under MS5, however, neither negative result of part 1 is reversed. C3
+  at k = 0.0064 still fails: 31 and 26 of 40 are decided for F4, against
+  32 under SS in part 1, where 38 are required. The comparison's
+  hypothesis is still not supported: p = 0.066 and 0.155. The follow-up
+  therefore does not support that the start grid alone explains both
+  negative results. This report names no other cause.
 
 ## 1. The identity check (F.9 i)
 
@@ -165,8 +177,17 @@ Both values are in the files as follows:
   (`deltas_null_point_1_first_200`) all lie near 3.02e7.
 - In MS5's calibration, the same null point gives `q_j` = -0.213, so q is
   0.000148, `t_cal` is 0.000326, and the threshold is `t_seq`, 17.918.
-- The data sets and the null points are the same in both files. The
-  difference therefore lies in the fits.
+- The data sets and the null points are the same in both files. The two
+  calibrations differ in two things: the fit method, and the recorded
+  code identity. Part 1's file records the code
+  `28e136eed6f21387b0f646f1af338c1d8143a675505a32c5089d70195107d8fd`
+  (part 1's manifest notes that it predates part 1's commit and was kept
+  across a later code change). MS5's file records
+  `d9a24c62c9be58064e4853aed0e423f6a793cef2fd52e40ac1f9aea97b24b135`.
+- SS's calibration was not recomputed under the follow-up's code. The
+  identity check (section 1) compares five fields of the sessions, not
+  the calibration's Deltas or q_j. The files therefore do not establish
+  whether the difference comes from the fits.
 - **No registered analysis establishes why the SS fits at that null point
   give these Deltas.** This report names no cause, and no investigation
   of the cause is part of this Issue.
@@ -318,7 +339,10 @@ Each run's count of "outside the family" sessions, out of 40:
 | (b) 4 T S3 | 1 | 14 | 1 | 14 |
 | Total | 120 | 80 | 88 | 72 |
 
-At three places MS5 has more "outside the family" outcomes than SS:
+At three places MS5 has more "outside the family" outcomes than SS. Here,
+as in the whole primary, MS5 is the MS5 fit together with its own
+calibration, and the counts do not separate the effect of the fit from
+the effect of the thresholds (F.6):
 
 - C3 at k = 0.0087, 0.0119, and 0.0162;
 - C3 at k = 0.0064 on seeds 1 to 40;
@@ -346,8 +370,28 @@ upper band, lambda_up = 42.42; "decided for F4 in at least 38 of 40"):
 | Part 1: SS, seeds 1 to 40 (registered) | 32 | | | failed |
 
 There is also a diagnostic that decides nothing (F.5). Under MS5's own
-T(F4, F2) = 22.83, lambda_up is 49.26. The coupling k = 0.0064 is still
-in the upper band, and C3 fails there on both seed sets.
+T(F4, F2) = 22.83, lambda_up is 49.26 and T/2 is 11.42. The coupling
+k = 0.0064 is still in the upper band, and C3 fails there on both seed
+sets.
+
+The same diagnostic for every C3 coupling is in the run files,
+`controls-ms5-<label>.json.gz`, field `bands_under_the_sessions_T` of each
+C3 entry (`secondary.json` repeats it for k = 0.0064 only). On both seed
+sets, every coupling lies in the same band under MS5's T as under part
+1's T, and every verdict is the same:
+
+| C3 coupling | Band under part 1's T and under MS5's T | MS5, seeds 41 to 80 | MS5, seeds 1 to 40 |
+|---|---|---|---|
+| k = 0.001 to 0.00344 (five couplings) | lower | passed | passed |
+| k = 0.00469 | between, shown only | – | – |
+| k = 0.0064 | upper | failed | failed |
+| k = 0.0087 | upper | failed | failed |
+| k = 0.0119 | upper | failed | failed |
+| k = 0.0162 | upper | failed | passed |
+| k = 0.022 and 0.03 | upper | passed | passed |
+
+MS5's additional C3 failures at k = 0.0087, 0.0119, and 0.0162 therefore
+lie in the upper band under either T(F4, F2).
 
 **The comparison's hypothesis** is registration 11: on (b) at 1.5 T, S3
 reaches the correct outcome at a lower cost than S1 in more seeds than
@@ -509,11 +553,19 @@ choice at reading k, and this report examines that no further.
 These are reported beside its results, as the owner asked (Issue #642,
 2026-12-05):
 
-- **More C3 failures.** Under SS on seeds 41 to 80, only C3 at
-  k = 0.0064 fails. Under MS5, C3 also fails at k = 0.0087 and 0.0119 on
-  both seed sets, and at k = 0.0162 on seeds 41 to 80 (section 5). In the
-  primary's runs, MS5 has more "outside the family" outcomes than SS at
-  those couplings and at (b) 4 T under S3 (section 4).
+- **More C3 failures under MS5 with its own calibration.** Under SS on
+  seeds 41 to 80, only C3 at k = 0.0064 fails. Under MS5 with its own
+  calibration, C3 also fails at k = 0.0087 and 0.0119 on both seed sets,
+  and at k = 0.0162 on seeds 41 to 80 (section 5). In the primary's runs,
+  MS5 has more "outside the family" outcomes than SS at those couplings
+  and at (b) 4 T under S3 (section 4).
+  - These are results of the MS5 fit tested together with its own
+    calibration (F.6). The primary and the secondary do not separate the
+    effect of the fit from the effect of the thresholds.
+  - The one diagnostic that compares the fits on the same readings
+    (section 3) finds 0 "outside the family" outcomes under MS5 with
+    either calibration, for every C3 coupling.
+  - No cause of these failures is established (section 10).
 - **Lower reproducibility across processor environments.** Of 966
   sessions, the strictly identical counts are 621, 639, and 627 under MS5
   against 875, 877, and 867 under SS. In the CI subset, 17, 17, and 15
@@ -524,10 +576,14 @@ These are reported beside its results, as the owner asked (Issue #642,
     and 4.32 and 4.09 times over all fits of the two seed sets.
   - Per run file of full sessions, it takes about 1.35 to 1.40 times.
   - The calibration takes 2,236.6 s against 477.3 s (sections 2 and 3).
-- **Its own calibration changes T.** T(F4, F2) is 22.83 under MS5 and
-  18.33 under SS. The primary tests MS5 together with its thresholds and
-  does not separate their effects (F.6). Only the same-data diagnostic of
-  section 3 compares the fits under one calibration.
+- **Its own calibration has other thresholds.** Two thresholds differ
+  (section 2). T(F4, F2) is 22.83 under MS5 and 18.33 under SS. T(F2, F4)
+  at the transfer design is 17.918 under MS5 and 66,809,070.1 under SS;
+  section 2 gives the account of that value, and the files do not
+  establish whether the difference comes from the fits. The primary tests
+  MS5 together with its thresholds and does not separate their effects
+  (F.6). Only the same-data diagnostic of section 3 compares the fits
+  under one calibration.
 - **Post hoc, and supported only on the confirmatory seeds.** On the
   seeds whose results led to MS5, the primary is not supported at the
   registered level.
@@ -560,6 +616,13 @@ well: `e80b1e2f930ff43f06e1ba24608a32030b6db66f3cac80a2999171639d1c50fd`.
   (`registration-addendum-12.md`), written after these results and
   before any session of part 2a. That addendum makes SS the primary
   method and MS5 a secondary one.
+- **No answer that the start grid alone explains part 1.** Under MS5
+  with its own calibration, neither negative result of part 1 is
+  reversed: C3 at k = 0.0064 still fails (31 and 26 of 40 decided for F4;
+  38 required), and the comparison's hypothesis is still not supported
+  (p = 0.066 and 0.155). The supported primary on seeds 41 to 80 does not
+  show that the single start explains both negative results, and the
+  follow-up does not support that it does. No other cause is named.
 - **No cause.** No cause of any difference reported here is established:
   not of the F2|F4 threshold, not of the platform dependence, and not of
   MS5's additional C3 failures.

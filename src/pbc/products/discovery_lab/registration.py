@@ -95,7 +95,7 @@ DIVERGENCE_TOLERANCE = 1e-6  # 1e-6 max(1, D), D the smaller value
 # and the four combinations are presented apart. Its own text, a byte copy
 # in products/discovery-lab/, and its own digest. No route computes with it
 # yet; part 2a implements it.
-ADDENDUM_12_DIGEST = "c0404f1ad04a60e40df1db9345c6db2da3d800d519b53e4acf660328da363816"
+ADDENDUM_12_DIGEST = "c764570c49f03a99ccb2ed552a9124a514590bd24e737d381ba9e87479788066"
 ADDENDUM_12_FILE = "products/discovery-lab/registration-addendum-12.md"
 
 # -- 1. Observables and noise ------------------------------------------------

@@ -1518,8 +1518,12 @@ explain two things a reader would otherwise take for errors:
   30,231,398.1 against about 1e-4 for the other two, and its kept Deltas
   (`deltas_null_point_1_first_200`) are all near 3.02e7. Since Delta =
   chi^2_B - chi^2_A with B = F4, the null member that generated the
-  data, the single-start fit of F4 ended far from the true minimum at
-  that null point on every dataset. Under MS5 the same null point gives
+  data, the fit of F4 in part 1's calibration ended far above that of F2
+  at that null point on every kept dataset. (Correction of step 6's
+  review, finding M1: the two calibration files also differ in their
+  recorded code identity, 28e136ee... against d9a24c62..., and SS's
+  calibration was not recomputed under the follow-up's code, so the files
+  do not establish that the single-start fit is the cause.) Under MS5 the same null point gives
   `q_j` = -0.213 (calibration-ms5.json), so the MS5 threshold is `t_seq`,
   17.918. The report states these facts from the two files and nothing
   beyond them: no registered analysis establishes the cause, and the

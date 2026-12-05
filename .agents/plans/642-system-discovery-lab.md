@@ -1627,9 +1627,13 @@ report:
 confirmatory seeds 41 to 80 (p = 0.0045) and not supported at the
 registered level on seeds 1 to 40 (p = 0.25), on simulated sessions
 only;
-(b) under MS5, control C3 fails at k = 0.0087 and 0.0119 on both seed sets
-and at k = 0.0162 on seeds 41 to 80, where it passes under SS; C3 at
-k = 0.0064 fails under both methods;
+(b) under MS5 with its own calibration, control C3 fails at k = 0.0087
+and 0.0119 on both seed sets and at k = 0.0162 on seeds 41 to 80, where
+it passes under SS; C3 at k = 0.0064 fails under both methods; the
+follow-up's primary and secondary test the MS5 fit together with its own
+calibration and do not separate the effect of the fit from the effect of
+the thresholds, and no registered analysis establishes the cause of
+these failures;
 (c) MS5 is less reproducible across processor environments: of 966
 simulated sessions, 621, 639, and 627 are strictly identical to the
 recording platform under MS5 against 875, 877, and 867 under SS; the
@@ -1648,7 +1652,7 @@ separately recognisable. This addendum changes nothing of part 2b
 <!-- addendum-12:end -->
 
 Addendum digest (sha256 of the bytes between the markers, as for the
-registration): `c0404f1ad04a60e40df1db9345c6db2da3d800d519b53e4acf660328da363816`. Recompute it with
+registration): `c764570c49f03a99ccb2ed552a9124a514590bd24e737d381ba9e87479788066`. Recompute it with
 `awk '/^<!-- addendum-12:begin -->$/{f=1;next}/^<!-- addendum-12:end -->$/{f=0}f' .agents/plans/642-system-discovery-lab.md | shasum -a 256`.
 
 ## Open questions for the owner

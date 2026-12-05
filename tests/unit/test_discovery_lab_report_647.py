@@ -232,3 +232,69 @@ def test_the_reports_part_1_digests_are_the_files():
         digest = hashlib.sha256((PRODUCT / name).read_bytes()).hexdigest()
         assert row(text, f"`{name}`") == [f"`{digest}`"], name
     assert rg.FOLLOWUP_647_DIGEST in text
+
+
+def test_the_reports_bands_under_ms5s_T_are_the_run_files():
+    """F.5's diagnostic for every C3 coupling (review 01 of step 6, MIN2):
+    the band under MS5's own T is the band under part 1's T, and so is
+    every verdict, as section 5 says."""
+    text = section("5. The secondary results (F.8)")
+    assert "`bands_under_the_sessions_T`" in text
+    columns = {"confirmatory": 1, "exploratory": 2}
+    short = {
+        0.00639297: "k = 0.0064",
+        0.00870936: "k = 0.0087",
+        0.0118651: "k = 0.0119",
+        0.0161642: "k = 0.0162",
+    }
+    for label, column in columns.items():
+        entries = results(f"controls-ms5-{label}.json.gz")["entries"]
+        c3 = [e for e in entries if e["key"].startswith("C3 ")]
+        assert len(c3) == 12
+        for entry in c3:
+            own = entry["bands_under_the_sessions_T"]
+            assert own["band"] == entry["band"], entry["key"]
+            assert own["passed"] == entry["passed"], entry["key"]
+            assert round(own["lambda_up"], 2) == 49.26
+            assert round(own["T(F4,F2)"] / 2, 2) == 11.42
+            name = short.get(round(entry["k"], 8))
+            if name is not None:
+                cells = row(text, name)
+                assert cells[0] == entry["band"]
+                assert cells[column] == ("passed" if entry["passed"] else "failed")
+
+
+def test_the_report_answers_the_question_of_the_follow_up():
+    """Neither negative result of part 1 is reversed under MS5 (review 01
+    of step 6, M2); the numbers quoted are the files'."""
+    secondary = results("secondary.json")
+    report = REPORT.read_text(encoding="utf-8")
+    readme = (PRODUCT / "README.md").read_text(encoding="utf-8")
+    ms5 = ("MS5 confirmatory", "MS5 exploratory")
+    decided = [secondary[n]["C3 at k = 0.0064"]["counts"]["decided F4"] for n in ms5]
+    p = [secondary[n]["hypothesis"]["p"] for n in ms5]
+    assert decided == [31, 26] and [round(x, 3) for x in p] == [0.066, 0.155]
+    assert not any(
+        secondary[n][k]["supported"] if k == "hypothesis" else secondary[n][k]["passed"]
+        for n in ms5
+        for k in ("hypothesis", "C3 at k = 0.0064")
+    )
+    for text in (report, readme):
+        flat = " ".join(text.split())
+        assert "31 and 26 of 40" in flat
+        assert "p = 0.066 and 0.155" in flat
+        assert "does not support that the start grid alone explains" in flat
+    for heading in ("Summary", "10. What this report does not claim"):
+        assert "neither negative result" in " ".join(section(heading).split())
+
+
+def test_the_report_names_no_cause_of_the_f2_f4_threshold():
+    """The two calibrations differ in fit method and code identity (review
+    01 of step 6, M1); the report says the files do not settle which."""
+    part1 = json.loads((PRODUCT / "results/registered/calibration.json").read_text())
+    ms5 = results("calibration-ms5.json")
+    assert part1["code"] != ms5["code"]
+    text = " ".join(section("2. MS5's calibration (F.3)").split())
+    assert part1["code"] in text and ms5["code"] in text
+    assert "lies in the fits" not in text
+    assert "do not establish whether the difference comes from the fits" in text
