@@ -39,7 +39,9 @@ BATCH_1 = ("thermodynamics", "waves", "electromagnetism")
 BATCH_2 = ("fluids", "quantum")
 # The third batch (F162, Issue #538).
 BATCH_3 = ("astrophysics", "materials")
-INTRODUCED = PILOT + BATCH_1 + BATCH_2 + BATCH_3
+# The fourth batch, part 1 (F163, Issue #674): two of the method paths.
+BATCH_4 = ("reasoning", "autonomous-research")
+INTRODUCED = PILOT + BATCH_1 + BATCH_2 + BATCH_3 + BATCH_4
 AVAILABLE = frozenset(INTRODUCED)
 
 
@@ -419,7 +421,10 @@ def test_a_reference_to_a_planned_slot_in_prose_is_text():
 
 
 def test_a_sequence_reference_links_to_its_introduction_when_it_has_one():
-    content = _content("mechanics")
+    """The set of introductions is given here, without reasoning, so that the
+    case of a path without an introduction holds whichever batch is merged
+    (F163 gives reasoning one; see the test after this one)."""
+    content = _content("mechanics", AVAILABLE - {"reasoning"})
 
     assert content.inline("{sequence:law-discovery}").endswith(
         "(../law-discovery/index.html)"
@@ -428,6 +433,20 @@ def test_a_sequence_reference_links_to_its_introduction_when_it_has_one():
     assert content.inline("{sequence:quantum}").endswith("(../quantum/index.html)")
     assert content.inline("{sequence:reasoning}").endswith(
         "(../../path/index.html#path-reasoning)"
+    )
+
+
+def test_a_reference_to_a_path_of_batch_4_links_to_its_introduction():
+    """F163: once a method path has an introduction, a reference to it
+    leads there and not to its atlas panel."""
+    content = _content("mechanics")
+
+    assert content.inline("{sequence:reasoning}").endswith("(../reasoning/index.html)")
+    assert content.inline("{sequence:autonomous-research}").endswith(
+        "(../autonomous-research/index.html)"
+    )
+    assert content.inline("{sequence:benchmarking}").endswith(
+        "(../../path/index.html#path-benchmarking)"
     )
 
 
@@ -628,6 +647,84 @@ def test_a_batch_3_introduction_says_its_course_has_no_capstone_project(sequence
     assert not any(row.is_capstone for row in _content(sequence_id).sequence.rows)
     assert "no capstone project" in capstone
     assert sequence.title in _content(sequence_id).markdown()
+
+
+@pytest.mark.parametrize(
+    ("lesson_id", "course", "sequence_id", "title"),
+    [
+        (
+            "experiment-specification",
+            "[Classical mechanics](../../../courses/mechanics/index.html)",
+            "reasoning",
+            "Reliable scientific agents and experiment automation",
+        ),
+        (
+            "autonomous-physics-lab",
+            "[Electromagnetism](../../../courses/electromagnetism/index.html)",
+            "reasoning",
+            "Reliable scientific agents and experiment automation",
+        ),
+        (
+            "from-question-to-research-plan",
+            "[Classical mechanics](../../../courses/mechanics/index.html)",
+            "autonomous-research",
+            "Reproducible research with agents",
+        ),
+        (
+            "scientific-research-workspace",
+            "[Electromagnetism](../../../courses/electromagnetism/index.html)",
+            "autonomous-research",
+            "Reproducible research with agents",
+        ),
+    ],
+)
+def test_the_header_of_a_batch_4_lesson_links_to_both_introductions(
+    lesson_id, course, sequence_id, title
+):
+    """F163: a lesson and the product capstone of a path of the fourth batch
+    link their course and their path to the introductions, the course first;
+    without the path's introduction only the course is linked."""
+    path = ATLAS.path
+    header = LessonHeader(path, path.lesson(lesson_id), None, (), AVAILABLE).markdown()
+    without = LessonHeader(
+        path, path.lesson(lesson_id), None, (), AVAILABLE - {sequence_id}
+    ).markdown()
+
+    assert (
+        f"Introduction\n:   {course},"
+        f" [{title}](../../../courses/{sequence_id}/index.html)\n" in header
+    )
+    assert f"Introduction\n:   {course}\n" in without
+
+
+@pytest.mark.parametrize(
+    ("sequence_id", "capstone"), [("reasoning", "SA9"), ("autonomous-research", "RR8")]
+)
+def test_a_batch_4_introduction_names_its_product_capstone_and_no_discovery(
+    sequence_id, capstone
+):
+    """Issue #674: each introduction names its path's product capstone as
+    the culmination, by reference, and says that what an agent or the
+    capstone produces is not a discovery (docs/editorial-voice.md, "An AI
+    result is never a discovery")."""
+    data = _data(sequence_id)
+    rows = [row for row in _content(sequence_id).sequence.rows if row.is_capstone]
+    # The prose without its references ({sequence:law-discovery} is one).
+    text = re.sub(
+        r"\{[a-z]+:[^{}]*\}",
+        "",
+        " ".join(item for key, _, _ in SECTIONS for item in data[key]),
+    )
+
+    assert [row.label for row in rows] == [capstone]
+    assert rows[0].kind == "product capstone" and rows[0].lesson is not None
+    assert data["capstone"][0].startswith(
+        f"The path ends in a product capstone, {{slot:{capstone}}}"
+    )
+    assert "not a discovery" in " ".join(data["capstone"])
+    assert "discovery" not in text.replace("not a discovery", "").replace(
+        "presented as a discovery", ""
+    )
 
 
 def test_the_header_without_introductions_is_what_it_was():
