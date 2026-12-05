@@ -84,9 +84,15 @@ order, on 2026-12-04 and 2026-12-05, and the owner published the archive
 (https://doi.org/10.5281/zenodo.24854562, 2026-12-05); see "Discoveries
 during the work", "Step 5b".
 
-Next: step 6, the report, and the owner's decision on the method of
-part 2a. The report explains the two points of "Discoveries during the
-work", "Step 6: what the report must explain".
+The owner decided the method of part 2a on 2026-12-05 (Issue #642, comment
+7439010461: SS primary, MS5 secondary with its own calibration). Step 6 is
+the report of the follow-up, `products/discovery-lab/followup-647-report.md`,
+and, in the same pull request, the addendum to registration 12 for part
+2a, with its own digest (see "Discoveries during the work", "Step 6"). The
+report explains the two points of "Discoveries during the work", "Step 6:
+what the report must explain". The page that shows both results side by
+side stays part 3 of Issue #642 (criterion 4); this Issue delivers the
+files and the report.
 
 ## Checked before writing
 
@@ -1533,3 +1539,54 @@ explain two things a reader would otherwise take for errors:
   case); for C5 the strict set is the coverage alone. A session can thus
   agree strictly and differ coarsely. The report says so beside the
   counts.
+
+### Step 6 (2026-12-05, the report and the addendum to registration 12)
+
+The owner's task on Issue #647 of 2026-12-05 and the decisions on Issue
+#642 of the same date. The implementer session read the committed results
+files and part 1's files and computed nothing registered; it read no
+recorded data of part 2a and no file of the published datasets.
+
+- **The report** is `products/discovery-lab/followup-647-report.md`, not a
+  file under `results/followup-647/`: the committed-artifact check (ADR 022
+  decision 8) admits there only the files the manifest names, and the
+  manifest is not rewritten. It gives every registered quantity as
+  computed (the identity check, MS5's calibration and every T side by
+  side, F.7, the primary on both seed sets, the secondary, F.9 ii and
+  iii), the two points of the next section, the two code identities, the
+  archive's DOI, the empty summary of the part `secondary` (Issue #672),
+  the disadvantages of MS5 the owner named, part 1's digests unchanged,
+  and what it does not claim. The F2|F4 threshold is named with the facts
+  of the two calibration files and no cause.
+- **A fact of F.9 (iii) the report states without explaining it.** In all
+  38 sessions, `divergence-mac.json` and `divergence-x86.json` record the
+  same archived k-th setting, the replay reproduces it on both
+  environments, the replayed look takes the next setting by the rule
+  `s1-unmeasured`, and the five-start minimisation's design would give
+  another setting. What the archive's script classes as the adaptive
+  choice at reading k is therefore not visible in these two fields; the
+  report says so and examines it no further (the owner's "no explanation
+  that the files do not establish"). Put to the owner in the handoff note.
+- **The addendum to registration 12** is in the plan of Issue #642 between
+  `<!-- addendum-12:begin -->` and `<!-- addendum-12:end -->`, with its
+  byte copy `products/discovery-lab/registration-addendum-12.md` and
+  `registration.ADDENDUM_12_DIGEST`. It names registration 12, the
+  recorded track, because that is the registration it amends: SS stays
+  the primary; MS5 is a labelled secondary with its own calibration of
+  the recorded designs (F.3); the Birge-ratio secondary is computed under
+  each method from that method's fits, and the four combinations are
+  shown side by side with the effect of the fit and the effect of the
+  widening presented only between matching combinations; MS5's limits are
+  shown beside its results; parts 2a and 2b may share a pull request. It
+  states that part 2b (registration 13) keeps SS only, since the owner's
+  decision concerns part 2a. No code computes with it yet; part 2a
+  implements it.
+- **Tests.** `tests/unit/test_discovery_lab_report_647.py`: the
+  addendum's copy against its digest and the plan's markers, its quoted
+  limits against the committed files, and the report's primary,
+  controls, environments, divergences, code identities, DOI, and part 1
+  digests against the committed files.
+- **Risk: Level 3** by assessment: a registration addendum that changes
+  how part 2a is computed and reported (a changed scientific rule), and
+  the README's published statement of the follow-up's result. No
+  protected path is touched.

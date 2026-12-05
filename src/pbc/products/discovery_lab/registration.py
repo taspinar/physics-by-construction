@@ -87,6 +87,17 @@ INTERVAL_CONFIDENCE = 0.95
 # F.9 (iii): classes (a) and (b), in the form of F.1's tie rule.
 DIVERGENCE_TOLERANCE = 1e-6  # 1e-6 max(1, D), D the smaller value
 
+# The addendum to registration 12 (the owner's decisions of 2026-12-05 on
+# part 2a, written after the follow-up of Issue #647 was computed and before
+# any session of part 2a): SS stays the primary method of the recorded
+# track; MS5 is a labelled secondary method with its own calibration of the
+# recorded designs; the Birge-ratio secondary is computed under both methods
+# and the four combinations are presented apart. Its own text, a byte copy
+# in products/discovery-lab/, and its own digest. No route computes with it
+# yet; part 2a implements it.
+ADDENDUM_12_DIGEST = "c0404f1ad04a60e40df1db9345c6db2da3d800d519b53e4acf660328da363816"
+ADDENDUM_12_FILE = "products/discovery-lab/registration-addendum-12.md"
+
 # -- 1. Observables and noise ------------------------------------------------
 PERIODS = 8
 SAMPLES_PER_PERIOD = 64
