@@ -365,6 +365,24 @@ def _cost(metering: dict[str, Any], name: str) -> dict[str, Any] | str:
     }
 
 
+# The tolerance, relative and absolute, within which a recomputed tool result
+# reproduces the recorded one. Recorded and recomputed numbers can differ in
+# their last digits between platforms: the system's sine differs by one unit
+# in the last place between macOS arm64 and Linux x86-64 at some arguments,
+# which moved one committed reading by 1.75e-16 relative (Issue #667, CI of
+# pull request 670). The lab keeps the physics lab's tolerance
+# (``agent_campaign.TOLERANCE``, set for the same effect on its simulator).
+REPLAY_TOLERANCE = 1e-9
+
+
+def replay_tolerance(unit: tasks.Unit) -> float:
+    """The tolerance with which ``unit``'s traces are replayed: the lab's
+    for the lab tasks, ``REPLAY_TOLERANCE`` otherwise."""
+    if isinstance(unit, tasks.LabUnit):
+        return agent_campaign.TOLERANCE
+    return REPLAY_TOLERANCE
+
+
 def replay_attempt(
     unit: tasks.Unit,
     instance: tasks.Instance,
@@ -427,9 +445,7 @@ def replay_attempt(
             session.allowlist,
             system=system,
             task=task,
-            tolerance=agent_campaign.TOLERANCE
-            if isinstance(unit, tasks.LabUnit)
-            else 1e-9,
+            tolerance=replay_tolerance(unit),
             max_steps=unit.max_steps(),
             rerecord="python -m pbc.products.testbench record (the owner or"
             " the supervisor only)",

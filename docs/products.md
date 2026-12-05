@@ -1467,7 +1467,10 @@ committed traces; each says it is not a model, and every report says that
 no model has been evaluated.
 
 **The evaluator** (`evaluate.py`) replays every trace through the ADR 004
-harness and recomputes every score with the family's scorer; the
+harness and recomputes every score with the family's scorer (a recomputed
+tool result reproduces the recorded one within `REPLAY_TOLERANCE`, 1e-9, or
+the physics lab's 1e-6 for T7 and T8: the last digits of a computed reading
+differ between macOS arm64 and Linux x86-64); the
 candidate's final message is a `CandidateReport`, labelled unverified,
 never a score (a test plants a run that claims a perfect score). Each task
 has a ledger of `pbc.evidence`: the run record (whose configuration digest

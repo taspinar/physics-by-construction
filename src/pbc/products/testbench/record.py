@@ -60,7 +60,8 @@ from pbc.products.testbench.evaluate import (
 from pbc.products.testbench.tasks import DEVELOPMENT, SEALED
 
 # The date of the committed placeholder traces: fixed, so that writing them
-# again gives the same bytes.
+# again on the same platform gives the same bytes (on another, the last digits
+# of a computed reading can differ: `evaluate.REPLAY_TOLERANCE`).
 PLACEHOLDER_DATE = "2026-12-05"
 
 

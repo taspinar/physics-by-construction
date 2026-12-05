@@ -11,6 +11,7 @@ traces into a temporary directory; no provider is called."""
 
 import html
 import json
+import math
 import re
 import shutil
 from dataclasses import replace
@@ -194,16 +195,93 @@ def test_the_sealed_split_is_validated_and_in_the_run_records_digest(config, tmp
 # The candidate and the placeholders
 
 
+def _trace_differences(committed, written, tolerance: float, where: str = ""):
+    """Where two traces (parsed JSON) differ: keys, lengths, types, strings,
+    booleans, and integers exactly; floating-point numbers by more than
+    ``tolerance``, relative and absolute (``math.isclose``), the tolerance
+    the evaluator replays with. The last digits of a computed number can
+    differ between platforms (``evaluate.REPLAY_TOLERANCE``)."""
+    if isinstance(committed, float) and isinstance(written, float):
+        close = math.isclose(committed, written, rel_tol=tolerance, abs_tol=tolerance)
+        return [] if close else [f"{where}: {committed!r} != {written!r}"]
+    if type(committed) is not type(written):
+        return [f"{where}: {type(committed).__name__} != {type(written).__name__}"]
+    if isinstance(committed, dict):
+        if committed.keys() != written.keys():
+            return [f"{where}: keys {sorted(committed)} != {sorted(written)}"]
+        return [
+            d
+            for k in committed
+            for d in _trace_differences(
+                committed[k], written[k], tolerance, f"{where}.{k}"
+            )
+        ]
+    if isinstance(committed, list):
+        if len(committed) != len(written):
+            return [f"{where}: {len(committed)} items != {len(written)}"]
+        return [
+            d
+            for n, (a, b) in enumerate(zip(committed, written, strict=True))
+            for d in _trace_differences(a, b, tolerance, f"{where}[{n}]")
+        ]
+    return [] if committed == written else [f"{where}: {committed!r} != {written!r}"]
+
+
 def test_the_committed_placeholders_are_the_scripted_policys_output(config, tmp_path):
+    # Written again by the scripted policy and compared field by field: the
+    # structure, every text, setting, and count exactly, every number within
+    # the tolerance the evaluator replays the unit's traces with. A byte
+    # comparison failed on CI's Linux x86-64 for a reading whose sine differs
+    # by one unit in the last place from macOS arm64, where the placeholders
+    # were written (Issue #667, pull request 670).
     written = record.write_placeholders(config, tmp_path)
     assert sorted(p.name for p in written) == sorted(
         p.name for p in FIXTURES.glob("placeholder-*.json")
     )
+    units = {name: unit for unit, _, name in record.plan(config)}
     for path in written:
-        assert path.read_bytes() == (FIXTURES / path.name).read_bytes(), path.name
+        tolerance = evaluate.replay_tolerance(units[path.name])
+        assert tolerance <= 1e-6
+        committed = json.loads((FIXTURES / path.name).read_text())
+        found = _trace_differences(committed, json.loads(path.read_text()), tolerance)
+        assert not found, f"{path.name}: {found[:3]}"
         recording = load_recording(path)
         assert recording.placeholder
         assert recording.model == candidates.PLACEHOLDER
+
+
+def test_the_trace_comparison_finds_every_change_but_a_last_digit():
+    trace = json.loads(
+        (FIXTURES / "placeholder-discovery-projectile-development-2.json").read_text()
+    )
+    tolerance = evaluate.REPLAY_TOLERANCE
+
+    def changed(change):
+        other = json.loads(json.dumps(trace))
+        change(other)
+        return _trace_differences(trace, other, tolerance)
+
+    reading = trace["steps"][0]["results"][2]["content"]["range"]
+    # Written on macOS arm64; CI's Linux x86-64 computes the second value.
+    assert reading == 5.069496122687161
+    assert not changed(
+        lambda t: t["steps"][0]["results"][2]["content"].update(range=5.06949612268716)
+    )
+    claim = trace["steps"][-2]["tool_calls"][0]["arguments"]
+    assert claim  # the submitted fit, rounded to six digits
+    key = next(iter(claim))
+    assert changed(
+        lambda t: t["steps"][-2]["tool_calls"][0]["arguments"].update(
+            {key: claim[key] * (1 + 1e-6)}
+        )
+    )
+    assert changed(lambda t: t["steps"][0]["tool_calls"][0].update(name="probe"))
+    assert changed(lambda t: t["steps"].pop())
+    assert changed(lambda t: t["steps"][0]["results"][2].update(ok=False))
+    assert changed(lambda t: t.update(placeholder=False))
+    assert changed(
+        lambda t: t["steps"][0]["results"][2]["content"].update(range=reading * 1.01)
+    )
 
 
 def test_the_candidates_digest_covers_its_configuration_interface_and_code(

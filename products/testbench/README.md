@@ -122,5 +122,12 @@ at the ceiling end the run, which is saved and reported with its class.
 - Every trace is a scripted placeholder: the numbers show the evaluator
   working, not a candidate's ability.
 - Tokens and EUR are "not recorded" until the live evaluation's metering.
+- The last digits of a recomputed number depend on the platform (the
+  system's sine differs between macOS arm64 and Linux x86-64 at some
+  arguments): the traces replay within a stated tolerance, the reported
+  scores and verdicts are the same, and the baselines, fitted again on every
+  run, can differ in their unreported digits. One point of a baseline's
+  sample-efficiency curve at its fewest probes is a fit that can land in
+  another minimum (the export's `run.json`, not the report).
 - The lessons' earlier recorded runs (Claude Code sessions of other agent
   configurations) are shown in their own section, never as the candidate's.
