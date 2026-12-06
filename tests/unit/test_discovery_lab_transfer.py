@@ -255,6 +255,29 @@ def test_the_ci_subset_recomputes_and_reports_a_deviation(small_results):
     assert [(d[0], d[1], d[2]) for d in deviations] == [("TH-b", 1, "readings")]
 
 
+def test_the_ci_subset_compares_outcome_level_fields_only(small_results):
+    # Review M2: a last-bit difference of a float (a fitted parameter, a p,
+    # a limit, chi^2, a period, the simulated hours) is a reported value,
+    # never a deviation; a withheld setting's outcome is compared.
+    _, found, calibration, digest = small_results
+    tampered = json.loads(json.dumps(found))
+    session = tampered["entries"][0]["sessions"][0]
+    session["simulated_hours"] += 1e-6
+    session["periods_s"] = [p * (1 + 1e-15) for p in session["periods_s"]]
+    for f in session["final_fits"].values():
+        f["chi2"] += 1e-6
+        f["p"] = None if f["p"] is None else f["p"] * (1 + 1e-15)
+    for f in session["frozen"]:
+        f["parameters"] = {k: v * (1 + 1e-15) for k, v in f["parameters"].items()}
+        for a in f["settings"]:
+            a["limit"] = None if a["limit"] is None else a["limit"] * (1 + 1e-15)
+    assert transfer.ci_subset(tampered, calibration, digest, seeds=(1,)) == []
+    frozen = session["frozen"][0]
+    frozen["settings"][0]["outcome"] = "tampered"
+    deviations = transfer.ci_subset(tampered, calibration, digest, seeds=(1,))
+    assert [(d[0], d[1], d[2]) for d in deviations] == [("TH-a", 1, "frozen")]
+
+
 def test_the_thermal_report_and_its_figure(small_results):
     directory, _, _, _ = small_results
     path = transfer.report(directory)

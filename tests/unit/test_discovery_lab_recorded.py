@@ -117,6 +117,49 @@ def test_the_published_files_have_the_formats_the_readers_take():
     assert recorded.series_resistance(REPO / rg.R1_DIRECTORY) == 100.0
 
 
+def _settings_columns(path: Path, key: str, columns: tuple[str, ...]):
+    """Each record's (or point's) values of the settings ``columns`` of a
+    published raw.csv; no response column is kept."""
+    found: dict[str, set[tuple[float, ...]]] = {}
+    with path.open(encoding="utf-8") as handle:
+        reader = csv.reader(handle)
+        header = next(reader)
+        at = [header.index(c) for c in columns]
+        k = header.index(key)
+        for row in reader:
+            found.setdefault(row[k], set()).add(tuple(float(row[i]) for i in at))
+    return found
+
+
+def test_the_published_files_give_the_registered_splits():
+    """Review S1: the settings columns only (frequency_hz, amplitude_v) of
+    the published R1 and R3 files, never a response value, against
+    registration 12's splits."""
+    points = _settings_columns(
+        REPO / rg.R1_DIRECTORY / "raw.csv", "point", ("frequency_hz",)
+    )
+    assert all(len(v) == 1 for v in points.values())
+    frequencies = sorted(next(iter(v))[0] for v in points.values())
+    below = [f for f in frequencies if f < rg.R1_SPLIT_HZ]
+    above = [f for f in frequencies if f >= rg.R1_SPLIT_HZ]
+    assert len(below) == rg.R1_DEVELOPMENT_COUNT
+    assert len(above) == rg.R1_WITHHELD_COUNT
+    assert [round(f / 1e3, 1) for f in above] == [79.5, 108.1, 147.1, 200.0]
+    withheld = dict(zip(rg.R3_WITHHELD, (1.7, 1.8, 1.9, 2.0, 1.95), strict=True))
+    for directory in rg.R3_DIRECTORIES:
+        records = _settings_columns(
+            REPO / directory / "raw.csv", "record", ("amplitude_v",)
+        )
+        amplitude = {r: [a for (a,) in v] for r, v in records.items()}
+        assert all(len(v) == 1 for v in amplitude.values())
+        for r, a in withheld.items():
+            assert amplitude[r][0] == pytest.approx(a)
+        development = [amplitude[r][0] for r in rg.R3_DEVELOPMENT]
+        assert max(development) <= 1.6 + 1e-9
+        assert min(development) == pytest.approx(0.2)
+        assert amplitude["m012"][0] == pytest.approx(0.35)
+
+
 def test_r1_is_split_at_60_khz(root):
     development, withheld = by_key("R1").split(root)
     assert len(development) == rg.R1_DEVELOPMENT_COUNT
@@ -201,6 +244,19 @@ def test_both_analyses_end_with_their_registered_outcomes(
     assert entry["birge"]["best"] == best
     look = secondary["look"]
     assert all(f["reasons"] == [rule.NOT_APPLIED] for f in look["fits"].values())
+    # Registration 12: the secondary calls no candidate "accepted", in its
+    # look, its ledger, or its fit entries (review M1, MIN3).
+    assert all(f["accepted"] is None for f in look["fits"].values())
+    ledger = json.loads((tmp_path / "secondary/development.json").read_text())
+    assert all(f["accepted"] is None for f in ledger["look"]["fits"].values())
+    assert set(secondary["fits"]) == set(entry["candidates"])
+    for c, f in secondary["fits"].items():
+        assert f["acceptance"]["accepted"] is None
+        assert f["acceptance"]["reasons"] == [rule.NOT_APPLIED]
+        assert set(f["parameters"]) == set(entry["fits"][c]["parameters"])
+    assert all(
+        isinstance(f["accepted"], bool) for f in primary["look"]["fits"].values()
+    )
     for analysis in (primary, secondary):
         m = len(entry["withheld"])
         for f in analysis["frozen"]:

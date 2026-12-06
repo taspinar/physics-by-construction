@@ -2054,6 +2054,62 @@ detail the text leaves open; each is for the owner's review):
   failed for any, and as not evaluable otherwise; "where the
   identification succeeds and fails" is stated from the counts alone.
 
+**Readings put to the owner before any registered run** (review 01 of
+parts 2a and 2b, findings M3, MIN1, MIN2; the owner's decision 2: no
+registered computation runs before the owner agrees to the readings). The
+code keeps the first reading of each until the owner decides:
+
+1. **R3 run 2's calibration** (4.2; M3). (a) As implemented: a design is
+   its (ordered pair, port, settings); run 2 repeats run 1's calibrations
+   when its valid development amplitudes equal run 1's, and its T come
+   from null data sets drawn with run 1's SEs. (b) A design with other
+   SEs is another calibration ("simulate ... with the sigma model
+   (recorded: the record's SEs)"): run 2 gets its own calibrations, drawn
+   with its own SEs. Consequences: (b) can change run 2's T and so its
+   outcome at the one look; (b) consumes more draws of the one generator,
+   which shifts the null points of the thermal calibration that follows.
+   Whether the case arises depends on the gate's validity results on the
+   recorded data.
+2. **G and N of a recorded scenario** (6.2, 5.6; MIN1 (1)). (a) As
+   implemented: G is every setting of the record's scored protocol,
+   development and withheld (R1 also 79.5 to 200 kHz, R3 also 1.7 to
+   2.0 V); N is the number of valid development readings, so n_left = 0.
+   (b) G is the development settings only. The choice can change whether
+   5.4 classes F2 and F4, or F6 and F6', as structural, and so a primary
+   or secondary outcome.
+3. **5.3's goodness-of-fit clause in the secondary** (MIN1 (2)). (a) As
+   implemented: every candidate is in contention, so the clause
+   `fits[other].p < level` is not applied. (b) The clause applies with the
+   Birge-scaled p. The choice can change a secondary outcome.
+4. **The order of 8.3 against the addendum to 8.2** (MIN1 (3)). (a) As
+   implemented: unavailable (item 5 (0)), then 8.3's no-oscillation
+   failure, then checks (1) to (4). (b) Check (1) first. It changes only
+   the reason given for a fit whose Jacobian is not converged, never a
+   count.
+5. **The thermal withheld counts across frozen candidates** (13; MIN2).
+   (a) As implemented: a setting counts as failed in a session when any
+   frozen candidate failed it, as passed when every one passed it (the
+   failure-first rule of addendum 8.2 item 7); when the outcome is
+   inconclusive, a failing Th-res in R marks the setting failed even when
+   the top passes. (b) Per-setting counts for each frozen candidate, or
+   for the top only, reported beside the aggregated count. The counts are
+   what "where the identification succeeds and fails" (criterion 4) is
+   stated from.
+
+The Birge no-refit reading, the 1.96 SE intervals, the candidate's CSV
+reader, and the period held in `frequency_hz` are the only readings
+consistent with the text and change nothing registered (review 01).
+
+Fixed in the same round, before any registered run: the secondary's look,
+ledger (`development.json`), and fit entries record `accepted` as null
+(not applied; S = C only inside `rule.decide`); the secondary reports
+every candidate's fit and parameter intervals from the scaled fits
+(`secondary["fits"]`); the thermal CI subset of registration 14 compares
+the outcome-level fields only (`transfer.ci_fields`: outcome, decided,
+tie group, label, readings, the withheld category, and each frozen
+candidate's name, label, category, and per-setting outcomes), the floats
+being reported values only.
+
 **Open for the owner before the registered results are committed** (see
 the handoff note): ADR 022 admits registered results only in
 `results/registered/` beside its manifest (or a follow-up's location),

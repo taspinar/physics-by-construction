@@ -915,6 +915,10 @@ def analyse(
         ],
     }
     if secondary:
+        # Registration 12: the parameter intervals are recomputed and reported
+        # for every candidate after the primary (from the scaled fits),
+        # acceptance shown as not applied.
+        found["fits"] = {c: _fit_entry(c, fits[c], acceptance[c]) for c in candidates}
         found["note"] = (
             "acceptance not applied; every candidate in contention, S taken as"
             " C for 5.1 to 5.4 only; no candidate is called accepted; the"

@@ -1465,9 +1465,11 @@ protocols' own analysis with the device's rails, so every SE is recomputed
 from raw. Each record makes one look (L = 1, `RecordedScenario`) and the
 rule is `rule.decide` with `recorded=True` (the addendum to registration 5
 ends its case at once). The Birge-ratio secondary is `rule.decide` with
-`secondary=True`: acceptance is not applied, every candidate is in
-contention, 5.1 to 5.4 decide with the same T, and where they do not the
-outcome is "inconclusive (secondary)"; the fits are widened by one common
+`secondary=True`: acceptance is not applied (recorded as null, never
+"accepted", in the look, the ledger, and the fit entries), every candidate
+is in contention, 5.1 to 5.4 decide with the same T, and where they do not
+the outcome is "inconclusive (secondary)"; the secondary reports every
+candidate's fit and parameter intervals from the widened fits; the fits are widened by one common
 factor sqrt(B) (`rule.widened`), the withheld data of the same protocol
 too, R2's ring-down never. The withheld settings are assessed by the
 addendum to registration 8.2; a frozen candidate that predicts no ring-down
@@ -1508,7 +1510,9 @@ reports for TH-a and TH-b over the noise seeds 1 to 40 the counts of each
 outcome and of each withheld setting's outcome, and where the
 identification succeeds and fails, from the counts alone; no count is a
 requirement. `transfer.ci_subset` recomputes the noise seeds 1 and 2 of
-both scenarios against the results file (registration 14).
+both scenarios against the results file (registration 14), comparing the
+outcome-level fields only (`transfer.ci_fields`); the floats of a session
+are reported values, never compared.
 
 **What parts 2a and 2b do not claim.** The recorded track is a replay of
 published data, not a blind test, and makes no claim about selection; no

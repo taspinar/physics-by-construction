@@ -111,7 +111,8 @@ def contention_level(looks: int) -> float:
 
 @dataclass(frozen=True)
 class Acceptance:
-    accepted: bool
+    # None: acceptance not applied (registration 12's secondary).
+    accepted: bool | None
     in_contention: bool
     reasons: tuple[str, ...]
     autocorrelation_assessed: bool
@@ -154,9 +155,10 @@ NOT_APPLIED = "acceptance not applied (registration 12, secondary)"
 
 def not_applied(candidates: Sequence[str]) -> dict[str, Acceptance]:
     """Registration 12's secondary: acceptance is not applied, every
-    candidate is in contention, and S is taken as C for 5.1 to 5.4 only;
-    no candidate is called "accepted" in a report."""
-    return {c: Acceptance(True, True, (NOT_APPLIED,), False) for c in candidates}
+    candidate is in contention, and S is taken as C for 5.1 to 5.4 only,
+    inside ``decide``; no candidate is called "accepted", so ``accepted``
+    is None (not applied) in every look, ledger, and report."""
+    return {c: Acceptance(None, True, (NOT_APPLIED,), False) for c in candidates}
 
 
 # -- 12 the Birge-ratio secondary ----------------------------------------------------
@@ -512,10 +514,15 @@ def decide(
     n_used = len(readings)
     n_left = scenario.budget - n_used
     contention = [c for c in candidates if acceptance[c].in_contention]
-    accepted = [c for c in contention if acceptance[c].accepted]
+    if secondary:
+        # Registration 12: S is taken as C for 5.1 to 5.4 only; no candidate
+        # is called "accepted" (``decision.accepted`` stays empty).
+        accepted = list(contention)
+    else:
+        accepted = [c for c in contention if acceptance[c].accepted]
     decision = Decision(look, n_used, n_left, None)
     decision.contention = tuple(contention)
-    decision.accepted = tuple(accepted)
+    decision.accepted = () if secondary else tuple(accepted)
     x2 = {c: fits[c].chi2 for c in candidates}
     t = thresholds
 

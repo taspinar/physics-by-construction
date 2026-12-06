@@ -411,8 +411,9 @@ class ThermalResult:
         )
 
     def summary(self) -> dict[str, Any]:
-        """The compact record the results file keeps per session (every
-        field the CI subset of registration 14 compares, timing apart)."""
+        """The compact record the results file keeps per session; the CI
+        subset of registration 14 compares only its outcome-level fields
+        (``ci_fields``), the floats are reported values."""
         return {
             "seed": self.seed,
             "strategy": S3,
@@ -909,7 +910,36 @@ def run(
 
 # -- the CI subset of registration 14 --
 
-TIMING = ("seconds",)
+# The outcome-level fields the CI subset compares, fixed before the registered
+# thermal run (as part 1's CI subset and the follow-up's strict fields): the
+# floats of a session's summary (parameters, limits, d2, chi2, p, periods,
+# simulated hours, seconds) are reported values only and are never compared,
+# since fits differ in their last bits between processor environments.
+CI_FIELDS = (
+    "outcome",
+    "decided",
+    "tie_group",
+    "label",
+    "readings",
+    "withheld_category",
+)
+
+
+def ci_fields(summary: Mapping[str, Any]) -> dict[str, Any]:
+    """The fields of a session's summary that registration 14's CI subset
+    compares: ``CI_FIELDS`` and, for each frozen candidate, its name, label,
+    withheld category, and each withheld setting's outcome."""
+    found = {name: summary[name] for name in CI_FIELDS}
+    found["frozen"] = [
+        {
+            "candidate": f["candidate"],
+            "label": f["label"],
+            "withheld_category": f["withheld_category"],
+            "settings": [[a["setting"], a["outcome"]] for a in f["settings"]],
+        }
+        for f in summary["frozen"]
+    ]
+    return found
 
 
 def ci_subset(
@@ -919,20 +949,20 @@ def ci_subset(
     seeds: Sequence[int] = CI_SEEDS,
 ) -> list[tuple[str, int, str, Any, Any]]:
     """Registration 14: recompute the noise seeds 1 and 2 of the thermal
-    scenarios and compare every field of each session's summary with the
-    results file; the deviations (run, seed, field, stored, recomputed)."""
+    scenarios and compare the outcome-level fields (``ci_fields``) of each
+    session with the results file; the deviations (run, seed, field,
+    stored, recomputed)."""
     deviations = []
     by_key = {e["key"]: e for e in results["entries"]}
     for r in thermal_runs():
         stored = {s["seed"]: s for s in by_key[r.key]["sessions"]}
         th = thresholds(r, data)
         for seed in seeds:
-            again = json.loads(json.dumps(run_session(r, seed, th, digest).summary()))
-            for name, value in stored[seed].items():
-                if name in TIMING:
-                    continue
-                if again.get(name) != value:
-                    deviations.append((r.key, seed, name, value, again.get(name)))
+            summary = json.loads(json.dumps(run_session(r, seed, th, digest).summary()))
+            again = ci_fields(summary)
+            for name, value in ci_fields(stored[seed]).items():
+                if again[name] != value:
+                    deviations.append((r.key, seed, name, value, again[name]))
     return deviations
 
 
