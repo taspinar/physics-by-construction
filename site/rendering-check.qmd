@@ -299,3 +299,36 @@ Friction removes energy, and the period depends on the stiffness and the mass.
 </div>
 <p class="footer-attribution">A sample attribution line.</p>
 ```
+
+## Capstone page
+
+A lesson that fills a capstone slot of the curriculum takes the capstone
+template by its slot (docs/atelier.md, "Capstone page"): the title, the
+description, and the generated line that names the capstone's kind open the
+page on the night ground, and each figure's plate stands in a navy frame
+with more room around it. The sample below is a fixed block that shows the
+opening as a capstone page draws it; on a capstone page the opening is the
+page's own title block and the line comes from its lesson header. Captions,
+instructions, and prose stay on the paper.
+
+::: {.capstone-sample}
+```{=html}
+<div class="capstone-sample-opening">
+<p class="capstone-sample-title">A sample capstone: a damped oscillator designed to a brief</p>
+<p>The requirements in words, a model checked against an exact solution, and a qualified decision.</p>
+</div>
+<p class="capstone-kind">Applied capstone of the course Sample course</p>
+```
+
+```{python}
+#| echo: false
+#| label: fig-capstone-sample
+#| fig-cap: "[simulated]{.figure-status data-status='simulated'} The damped oscillation of the sample above, on the plate of a capstone's figure."
+#| fig-alt: "Line plot of position against time from 0 to 5 seconds. The position oscillates once per second with an amplitude that decays towards zero."
+fig, ax = plt.subplots(figsize=(6.4, 3.0))
+ax.plot(t, damped_oscillation(t), color=FIGURE_COLOURS[0])
+ax.set_xlabel("time (s)")
+ax.set_ylabel("position (m)")
+plt.show()
+```
+:::

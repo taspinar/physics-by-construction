@@ -99,3 +99,20 @@ def test_every_page_colour_is_checked_in_a_pair():
 )
 def test_the_atelier_pairs_are_checked(name):
     assert name in {pair[0] for pair in colour_pairs()}
+
+
+@pytest.mark.parametrize(
+    "name",
+    [
+        "text on night",
+        "line on night",
+        "night frame on paper",
+        "night frame on plate",
+    ],
+)
+def test_the_pairs_of_the_capstone_template_are_checked(name):
+    """F127: the opening's text and hairline on night, and the navy frame of
+    a figure against the paper and against its plate."""
+    pair = next(pair for pair in colour_pairs() if pair[0] == name)
+    _, colour, background, minimum = pair
+    assert contrast_ratio(colour, background) >= minimum

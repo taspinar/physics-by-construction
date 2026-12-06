@@ -174,6 +174,10 @@ def colour_pairs() -> list[tuple[str, str, str, float]]:
         ("text on night", PAGE["night-text"], PAGE["night"], TEXT_CONTRAST),
         ("muted text on night", PAGE["night-muted"], PAGE["night"], TEXT_CONTRAST),
         ("line on night", PAGE["night-line"], PAGE["night"], CONTROL_CONTRAST),
+        # The capstone template (F127): the navy frame of a figure's plate
+        # against the paper around it and the plate inside it.
+        ("night frame on paper", PAGE["night"], page, CONTROL_CONTRAST),
+        ("night frame on plate", PAGE["night"], PAGE["plate"], CONTROL_CONTRAST),
         ("copper", PAGE["copper"], page, TEXT_CONTRAST),
         (
             "copper on its surface",
