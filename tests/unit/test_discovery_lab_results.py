@@ -3,7 +3,10 @@ CI recomputes, and compares with the committed results files, the
 calibration of F1 against F2 at the transfer design (the ordered pair with
 the null member F1) on its first 200 data sets of its first null point, and
 the noise seeds 1 and 2 of every control (C5: its first two seeds, 1001
-and 1002) and of the comparison. The thermal scenarios are part 2b's.
+and 1002) and of the comparison; and the noise seeds 1 and 2 of the
+thermal scenarios of part 2b (registration 13), against the committed
+files in ``results/registered-2b/``, comparing the outcome-level fields
+of ``transfer.ci_fields``.
 
 The temporary addendum to registration 14 (``registration-addendum-14.md``,
 its own digest): a run whose registered candidates include F4 is recomputed
@@ -28,11 +31,12 @@ from pathlib import Path
 import numpy as np
 import pytest
 
-from pbc.products.discovery_lab import calibrate, compare, controls, rule
+from pbc.products.discovery_lab import calibrate, compare, controls, rule, transfer
 from pbc.products.discovery_lab import registration as rg
 from pbc.products.discovery_lab.session import run_session
 
 RESULTS = Path(__file__).parents[2] / "products/discovery-lab/results/registered"
+RESULTS_2B = RESULTS.with_name("registered-2b")
 
 
 def _load(name: str) -> dict:
@@ -233,3 +237,15 @@ def test_a_deviation_in_a_run_with_f4_is_reported_not_failed():
     with pytest.warns(RegisteredDeviationWarning, match="C7a S3 seed 1: readings"):
         found = compare_session(run, "S3", 1, {"readings": (10, 11)})
     assert found == [("C7a", "S3", 1, "readings", 10, 11)]
+
+
+# -- part 2b: the thermal scenarios (registrations 13 and 14) -------------------
+
+
+def test_seeds_1_and_2_of_the_thermal_scenarios_are_recomputed():
+    path = RESULTS_2B / transfer.CALIBRATION_FILE
+    data = json.loads(path.read_text(encoding="utf-8"))
+    results = json.loads((RESULTS_2B / transfer.FILE).read_text(encoding="utf-8"))
+    assert results["registration"] == rg.DIGEST
+    assert results["calibration"] == calibrate.digest(path)
+    assert transfer.ci_subset(results, data, results["calibration"]) == []

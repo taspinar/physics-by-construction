@@ -2134,3 +2134,34 @@ thermal scenarios; whether any recorded capture fails the gate; and the
 size of the results files against the 2 MiB and 8 MiB limits. On synthetic
 records a record's analyses take 0.5 to 2.6 s and a thermal session about
 0.2 s with its truth cached.
+
+**Measured by the supervisor's runs** (2026-12-06, once each, in the
+registered order, from the committed code `bb14a06`; the facts from the
+committed manifests and files of `results/registered-2a/` and
+`results/registered-2b/`): run times `recorded-calibrate --method SS`
+1209.1 s, `--method MS5` 4527.7 s, `recorded --method SS` 2.4 s,
+`--method MS5` 2.7 s, `thermal-calibrate` 48.6 s, `thermal` 1.3 s; no
+recorded capture failed the gate (rejected 0 on R1, R2, and both R3 runs);
+the six JSON files are 38 to 186 kB each, 697 kB in all, within the 2 MiB
+and 8 MiB limits.
+
+**The registered outcomes, as computed** (no explanation of any
+difference). Part 2a, the outcome of record ((i), SS unscaled): R1, R2, R3
+run 1, and R3 run 2 each end "outside the family"; the frozen best member
+(F4 on R1 and R2, F0 on both R3 runs) fails its withheld evaluation on
+each. (ii) SS Birge-scaled: "inconclusive (secondary)" with R = {F2, F4}
+on R1 and R2, "decided" (F0) on R3 run 1, "inconclusive (secondary)" with
+R = {F0, F6'} on R3 run 2; withheld: F2 passed and F4 failed on R1, both
+failed on R2, F0 failed on R3 run 1, F0 and F6' passed on R3 run 2.
+(iii) MS5 unscaled: the outcomes and withheld evaluations of (i) on every
+record. (iv) MS5 Birge-scaled: the outcomes of (ii) on every record; the
+withheld evaluations of (ii) except on R1, where F4 passed. MS5's limits
+(item 4 of the addendum to registration 12) stand beside every MS5 result
+in `recorded-report.md`, `docs/products.md`, and the product's README.
+Part 2b (SS): TH-a, 40 of 40 sessions "decided" (Th1); withheld: 120 s,
+7200 s, and the air step passed in 40, 240 s passed in 38 and failed in
+2, the hot start failed in 40. TH-b, 40 of 40 "decided" (Th2); every
+withheld setting passed in 40. Th-res neither decided nor in an
+outcome's group in any session. Registration 14's CI subset of part 2b
+(seeds 1 and 2 of TH-a and TH-b) is
+`tests/unit/test_discovery_lab_results.py::test_seeds_1_and_2_of_the_thermal_scenarios_are_recomputed`.

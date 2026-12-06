@@ -1444,9 +1444,10 @@ at 1.5 T; not supported).
 Parts 2a and 2b are delivered in one pull request (the addendum to
 registration 12, item 5); their modules, results files, criteria, and
 verification stay apart. The code is in `pbc.products.discovery_lab`
-(`recorded.py`, part 2a; `transfer.py`, part 2b); the registered runs are
-computed once by the supervisor from the committed code, in the registered
-order, and nothing registered is computed in the implementing session.
+(`recorded.py`, part 2a; `transfer.py`, part 2b); the registered runs were
+computed once by the supervisor on 2026-12-06 from the committed code
+(`bb14a06`), in the registered order, and nothing registered was computed
+in an implementing session.
 
 **The recorded track (part 2a; registration 12 and the addendum to
 registration 12).** `recorded.records()` holds R1 (the pilot's capacitor
@@ -1545,6 +1546,42 @@ requirement. `transfer.ci_subset` recomputes the noise seeds 1 and 2 of
 both scenarios against the results file (registration 14), comparing the
 outcome-level fields only (`transfer.ci_fields`); the floats of a session
 are reported values, never compared.
+
+**The registered results, as computed (2026-12-06).** Part 2a's files are
+in `products/discovery-lab/results/registered-2a/` and part 2b's in
+`results/registered-2b/`, each with its manifest; every outcome is shown as
+computed, and no statement here explains a difference. Part 2a, the outcome
+of record ((i), SS unscaled), per record: R1, R2, R3 run 1, and R3 run 2
+each end "outside the family"; the frozen best member (F4 on R1 and R2, F0
+on both R3 runs) fails its withheld evaluation on each record. The other
+combinations, registered and labelled, never change the outcome of record:
+(ii) SS Birge-scaled ends "inconclusive (secondary)" with R = {F2, F4} on
+R1 and R2, "decided" (F0) on R3 run 1, and "inconclusive (secondary)" with
+R = {F0, F6'} on R3 run 2; of its frozen candidates' withheld evaluations,
+F2 passes and F4 fails on R1, both fail on R2, F0 fails on R3 run 1, and
+F0 and F6' pass on R3 run 2. (iii) MS5 unscaled, a secondary method, gives
+the outcomes of (i) on every record, each frozen best member failing its
+withheld evaluation. (iv) MS5 Birge-scaled gives the outcomes of (ii) on
+every record; its frozen candidates' withheld evaluations are those of
+(ii) except on R1, where F4 passes. Beside every MS5 result stand MS5's
+limits (item 4 of the addendum to registration 12, given in full in
+`recorded-report`): MS5 is post hoc, and the follow-up's primary is
+supported on seeds 41 to 80 only, on simulated sessions; under MS5 C3
+fails at couplings where it passes under SS, and neither negative result
+of part 1 is reversed; MS5 is less reproducible across processor
+environments (the recorded track's reproducibility was not examined); its
+computing time per fit is 3.7 to 5.1 times SS's; and its own calibration
+differs from SS's (T(F2, F4) 17.918 against 66,809,070.1 at part 1's
+transfer design) with no registered analysis establishing the cause.
+Part 2b (SS): on TH-a all 40 sessions end "decided" (Th1); the withheld
+oscillations of 120 s and 7200 s and the air step pass in 40 of 40, the
+oscillation of 240 s passes in 38 and fails in 2, and the hot start fails
+in 40 of 40. On TH-b all 40 sessions end "decided" (Th2), and every
+withheld setting (the three oscillations and the air step) passes in 40 of
+40. Th-res is neither decided nor in an outcome's group in any session of
+either scenario. Registration 14's CI subset for part 2b, the noise seeds
+1 and 2 of both thermal scenarios, is recomputed against the committed
+files by `tests/unit/test_discovery_lab_results.py` beside part 1's.
 
 **What parts 2a and 2b do not claim.** The recorded track is a replay of
 published data, not a blind test, and makes no claim about selection; no

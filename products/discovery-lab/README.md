@@ -337,6 +337,39 @@ generator of registration 4.2 after part 1's calibrations and the recorded
 designs' (which it reads from the published records: their settings and
 SEs, never a fit).
 
+Parts 2a and 2b were computed once, in the registered order, on 2026-12-06,
+from the committed code `bb14a06`; their files are committed in
+`results/registered-2a/` and `results/registered-2b/` with their
+manifests. To run the commands yourself without touching them, pass
+`--results DIR`. Every outcome is shown as computed; nothing here explains
+a difference.
+
+- **Part 2a, the outcome of record** ((i), SS unscaled): R1, R2, R3 run 1,
+  and R3 run 2 each end "outside the family", and the frozen best member
+  (F4 on R1 and R2, F0 on both R3 runs) fails its withheld evaluation on
+  each record.
+- **Part 2a, the other registered combinations** (labelled; they never
+  change the outcome of record): (ii) SS Birge-scaled ends "inconclusive
+  (secondary)" with R = {F2, F4} on R1 and R2, "decided" (F0) on R3 run 1,
+  and "inconclusive (secondary)" with R = {F0, F6'} on R3 run 2. (iii) MS5
+  unscaled gives the outcomes of (i) on every record; (iv) MS5
+  Birge-scaled gives those of (ii). Beside every MS5 result stand MS5's
+  limits (item 4 of the addendum to registration 12, in full in
+  `recorded-report.md`): MS5 is post hoc and supported on the follow-up's
+  confirmatory seeds only, on simulated sessions; under it C3 fails at
+  couplings where it passes under SS and neither negative result of part 1
+  is reversed; it is less reproducible across processor environments; it
+  costs 3.7 to 5.1 times SS's computing time per fit; and its calibration
+  differs from SS's with no registered analysis establishing the cause.
+  `recorded-report` gives each frozen candidate's withheld evaluation per
+  combination.
+- **Part 2b** (SS): on TH-a all 40 sessions end "decided" (Th1); the
+  withheld oscillations of 120 s and 7200 s and the air step pass in 40 of
+  40, the oscillation of 240 s passes in 38 and fails in 2, and the hot
+  start at 600 °C fails in 40 of 40. On TH-b all 40 sessions end
+  "decided" (Th2) and every withheld setting passes in 40 of 40. Th-res is
+  decided, or in an outcome's group, in no session.
+
 ## Limits
 
 - Every scenario of part 1 is **simulated**: a simulated experiment on a
