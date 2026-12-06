@@ -2613,22 +2613,28 @@ div.not-verified div.sourceCode {
   color: var(--pbc-muted);
 }
 
-/* The lesson reading column (docs/atelier.md, "Lesson reading column"): a
-   page opts in with the front-matter line body-classes: pbc-reading-column.
+/* The reading column (docs/atelier.md, "Lesson reading column"): every
+   lesson reads in it (F127), selected by the header that every lesson page
+   has (body:has(.lesson-header)): a Lua filter cannot set a page class,
+   since Quarto reads body-classes from the front matter before Pandoc. A
+   page that is not a lesson takes the shared rules with the front-matter
+   line body-classes: pbc-reading-column; the rules only a lesson needs (the
+   header's box) select the lesson alone. Both selectors have the same
+   specificity, so either way a rule weighs what it weighed before.
    Prose keeps a real measure; display equations, listings, figures, tables,
    and the widget keep the full width of the main column, wider than the
    prose. The lesson header sits on the surface with a thin rule. */
-body.pbc-reading-column main.content > :is(p, ul, ol, dl, blockquote, h2, h3, h4),
-body.pbc-reading-column main.content section > :is(p, ul, ol, dl, blockquote, h2, h3, h4),
-body.pbc-reading-column main.content :is(.learn-box, .assumptions, .go-deeper, .exercise, details.hint, details.solution) {
+body:is(.pbc-reading-column, :has(.lesson-header)) main.content > :is(p, ul, ol, dl, blockquote, h2, h3, h4),
+body:is(.pbc-reading-column, :has(.lesson-header)) main.content section > :is(p, ul, ol, dl, blockquote, h2, h3, h4),
+body:is(.pbc-reading-column, :has(.lesson-header)) main.content :is(.learn-box, .assumptions, .go-deeper, .exercise, details.hint, details.solution) {
   max-width: var(--pbc-measure);
 }
 
-body.pbc-reading-column #title-block-header {
+body:is(.pbc-reading-column, :has(.lesson-header)) #title-block-header {
   margin-bottom: var(--pbc-space-4);
 }
 
-body.pbc-reading-column #title-block-header :is(p, .description) {
+body:is(.pbc-reading-column, :has(.lesson-header)) #title-block-header :is(p, .description) {
   max-width: var(--pbc-measure);
 }
 
@@ -2649,13 +2655,13 @@ body.pbc-reading-column #title-block-header :is(p, .description) {
 
 @media (max-width: 767.98px) {
   /* A row for the contents above the theme's content row. */
-  body.pbc-reading-column #quarto-content.page-rows-contents {
+  body:is(.pbc-reading-column, :has(.lesson-header)) #quarto-content.page-rows-contents {
     grid-template-rows:
       [contents-top] max-content [content-top] minmax(max-content, 1fr)
       [content-bottom] minmax(60px, max-content) [page-bottom];
   }
 
-  body.pbc-reading-column #quarto-margin-sidebar {
+  body:is(.pbc-reading-column, :has(.lesson-header)) #quarto-margin-sidebar {
     display: block;
     position: static;
     grid-column: body-content-start / body-content-end;
@@ -2668,12 +2674,12 @@ body.pbc-reading-column #title-block-header :is(p, .description) {
 
   /* The contents above the title take a few lines, not a column: the
      sections wrap in a row, so that the title is on the first screen. */
-  body.pbc-reading-column #quarto-margin-sidebar {
+  body:is(.pbc-reading-column, :has(.lesson-header)) #quarto-margin-sidebar {
     margin-top: var(--pbc-space-2);
     padding: var(--pbc-space-2) var(--pbc-space-3);
   }
 
-  body.pbc-reading-column #quarto-margin-sidebar #TOC > ul {
+  body:is(.pbc-reading-column, :has(.lesson-header)) #quarto-margin-sidebar #TOC > ul {
     display: flex;
     flex-wrap: wrap;
     gap: 0 var(--pbc-space-3);
@@ -2681,41 +2687,159 @@ body.pbc-reading-column #title-block-header :is(p, .description) {
     padding-left: 0;
   }
 
-  body.pbc-reading-column #quarto-margin-sidebar #TOC > ul > li {
+  body:is(.pbc-reading-column, :has(.lesson-header)) #quarto-margin-sidebar #TOC > ul > li {
     padding: 0;
   }
 
-  body.pbc-reading-column #quarto-margin-sidebar #TOC > ul > li > a {
+  body:is(.pbc-reading-column, :has(.lesson-header)) #quarto-margin-sidebar #TOC > ul > li > a {
     padding: 0.125rem 0;
     border-left: 0 !important;
   }
 
-  body.pbc-reading-column #quarto-margin-sidebar #toc-title {
+  body:is(.pbc-reading-column, :has(.lesson-header)) #quarto-margin-sidebar #toc-title {
     margin-bottom: 0.25rem;
   }
 
-  body.pbc-reading-column #quarto-margin-sidebar #TOC {
+  body:is(.pbc-reading-column, :has(.lesson-header)) #quarto-margin-sidebar #TOC {
     display: block;
   }
 
   /* Above the body the contents mark no current section: the reader is at
      the top, whatever the scroll script highlights. */
-  body.pbc-reading-column .sidebar nav[role="doc-toc"] ul > li > a.active,
-  body.pbc-reading-column .sidebar nav[role="doc-toc"] ul > li > ul > li > a.active {
+  body:is(.pbc-reading-column, :has(.lesson-header)) .sidebar nav[role="doc-toc"] ul > li > a.active,
+  body:is(.pbc-reading-column, :has(.lesson-header)) .sidebar nav[role="doc-toc"] ul > li > ul > li > a.active {
     color: var(--pbc-text) !important;
     border-left-color: var(--pbc-rule);
   }
 }
 
-body.pbc-reading-column .lesson-header {
+body:has(.lesson-header) .lesson-header {
   max-width: var(--pbc-measure);
   border: var(--pbc-rule-width) solid var(--pbc-rule);
   border-radius: 0;
   background-color: var(--pbc-surface);
 }
 
-body.pbc-reading-column main.content section.level2 {
+body:is(.pbc-reading-column, :has(.lesson-header)) main.content section.level2 {
   margin-top: var(--pbc-space-5);
+}
+
+/* The capstone page (docs/atelier.md, "Capstone page"; F127). A lesson that
+   fills a capstone slot gets, from the curriculum, the class
+   lesson-header-capstone on its header and the kind line (capstone-kind)
+   before it; the page takes the template by that header, never by its front
+   matter. The component sample page shows it in a block of the class
+   capstone-sample. One move, the night ground of ADR 018 decision 5:
+   - The project opening: the title and the description on night, the kind
+     line joined under them below a hairline in night-line, the
+     construction line on the dark ground; the lesson header follows on the
+     paper as in every lesson.
+   - The results: a figure's plate stands in a navy frame, with more room
+     around figures and result tables. The caption, the instructions, the
+     exercises, and the prose stay on the paper: navy frames
+     visualizations, never instructions. */
+body:has(.lesson-header-capstone) #title-block-header,
+.capstone-sample-opening {
+  margin-bottom: 0;
+  padding: var(--pbc-space-5) var(--pbc-space-4) var(--pbc-space-4);
+  background-color: var(--pbc-night);
+  color: var(--pbc-night-text);
+}
+
+body:has(.lesson-header-capstone) #title-block-header h1.title,
+.capstone-sample-title {
+  margin: 0 0 var(--pbc-space-3);
+  color: var(--pbc-night-text);
+  font-family: var(--pbc-font-text);
+  font-size: clamp(2rem, 1.25rem + 2.5vw, 2.75rem);
+  font-weight: 600;
+  line-height: var(--pbc-leading-title);
+  text-wrap: balance;
+}
+
+/* Quarto's title block sets the title's bottom margin and the description's
+   top margin to zero with stronger selectors; the space is the title's. */
+body:has(.lesson-header-capstone) #title-block-header.quarto-title-block .quarto-title h1.title {
+  margin-bottom: var(--pbc-space-3);
+}
+
+body:has(.lesson-header-capstone) #title-block-header :is(p, .description),
+.capstone-sample-opening > p:not(.capstone-sample-title) {
+  margin-bottom: 0;
+  color: var(--pbc-night-text);
+}
+
+body:has(.lesson-header-capstone) #title-block-header .quarto-title-meta:not(:has(*)) {
+  display: none;
+}
+
+/* The kind line continues the opening: no gap between the title block and
+   the cell that holds the header. Its hairline is inset like the text. */
+body:has(.lesson-header-capstone) main.content > .cell:has(> .cell-output > .capstone-kind),
+body:has(.lesson-header-capstone) main.content > .cell > .cell-output:has(> .capstone-kind) {
+  margin-top: 0;
+}
+
+.capstone-kind {
+  max-width: none;
+  margin: 0 0 var(--pbc-space-4);
+  padding: var(--pbc-space-3) var(--pbc-space-4) var(--pbc-space-4);
+  background:
+    linear-gradient(var(--pbc-night-line), var(--pbc-night-line))
+      var(--pbc-space-4) 0 / calc(100% - 2 * var(--pbc-space-4)) var(--pbc-rule-width) no-repeat,
+    var(--pbc-night);
+  color: var(--pbc-night-text);
+  font-size: var(--pbc-text-small);
+  font-weight: 600;
+}
+
+body:has(.lesson-header-capstone) main.content figure.figure > div:has(> img.figure-img, > .widget-drawing),
+.capstone-sample figure.figure > div:has(> img.figure-img, > .widget-drawing) {
+  padding: var(--pbc-space-3);
+  border: var(--pbc-space-2) solid var(--pbc-night);
+}
+
+body:has(.lesson-header-capstone) main.content :is(.cell:has(figure.figure), .table-scroll),
+.capstone-sample :is(.cell:has(figure.figure), .table-scroll) {
+  margin-block: var(--pbc-space-5);
+}
+
+@media (max-width: 575.98px) {
+  body:has(.lesson-header-capstone) #title-block-header,
+  .capstone-sample-opening {
+    padding: var(--pbc-space-4) var(--pbc-space-3) var(--pbc-space-3);
+  }
+
+  /* On a phone the figure keeps its width: a thinner frame, the plate's
+     usual margin. */
+  body:has(.lesson-header-capstone) main.content figure.figure > div:has(> img.figure-img, > .widget-drawing),
+  .capstone-sample figure.figure > div:has(> img.figure-img, > .widget-drawing) {
+    padding: var(--pbc-space-2);
+    border-width: var(--pbc-space-1);
+  }
+
+  .capstone-kind {
+    padding: var(--pbc-space-2) var(--pbc-space-3) var(--pbc-space-3);
+    background-position: var(--pbc-space-3) 0;
+    background-size: calc(100% - 2 * var(--pbc-space-3)) var(--pbc-rule-width);
+  }
+}
+
+/* On paper without backgrounds the opening is ink on white. */
+@media print {
+  body:has(.lesson-header-capstone) #title-block-header,
+  .capstone-sample-opening,
+  .capstone-kind {
+    background: none;
+    color: var(--pbc-text);
+  }
+
+  body:has(.lesson-header-capstone) #title-block-header h1.title,
+  .capstone-sample-title,
+  body:has(.lesson-header-capstone) #title-block-header :is(p, .description),
+  .capstone-sample-opening > p:not(.capstone-sample-title) {
+    color: var(--pbc-text);
+  }
 }
 
 /* The home page (docs/atelier.md, "Home page"): the hero (the owner's

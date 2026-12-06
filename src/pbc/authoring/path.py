@@ -45,6 +45,12 @@ REPRODUCE_ANCHOR = "reproduce-this"
 # The closed disclosure of a lesson header and its summary (F174).
 HEADER_DETAILS_CLASS = "lesson-header-details"
 HEADER_DETAILS_SUMMARY = "Prerequisites, related lessons, and where this lesson fits"
+# The capstone template (F127, docs/atelier.md, "Capstone page"): the class of
+# the header block of a lesson that fills a capstone slot, and of the
+# generated line before it that names the capstone's kind and its sequence.
+# A capstone page takes the template by its slot, never by its front matter.
+CAPSTONE_HEADER_CLASS = "lesson-header-capstone"
+CAPSTONE_KIND_CLASS = "capstone-kind"
 # The previous and next lesson at the end of a lesson page (F174).
 PAGER_CLASS = "lesson-pager"
 PAGER_LABEL = "Previous and next lesson"
@@ -1142,8 +1148,15 @@ class LessonHeader:
             ("Related", related),
             *self._connections(),
         ]
+        # A capstone's kind line, then its header block with the class of
+        # the template (F127); any other lesson's header is what it was.
+        kind = self._capstone_kind()
+        classes = (
+            f".lesson-header .{CAPSTONE_HEADER_CLASS}" if kind else ".lesson-header"
+        )
         header = (
-            "::: {.lesson-header}\n"
+            kind
+            + f"::: {{{classes}}}\n"
             + _terms(shown)
             + "\n"
             + f'<details class="{HEADER_DETAILS_CLASS}">\n'
@@ -1154,6 +1167,22 @@ class LessonHeader:
         )
         # The script that keeps the learner's progress in the browser.
         return header + raw_html(progress_markup(page, lesson, path))
+
+    def _capstone_kind(self) -> str:
+        """For a lesson that fills a capstone slot, the line that names the
+        capstone's kind and its sequence, as a raw HTML paragraph before the
+        header block (F127); for any other lesson nothing, so that its header
+        is what it was. The text is generated from the curriculum, never
+        written by the page."""
+        slot = self.path.slot_of(self.lesson)
+        if slot is None or not slot.is_capstone:
+            return ""
+        if slot.kind == APPLIED_CAPSTONE:
+            text = f"Applied capstone of the course {_COURSE[slot.course].title}"
+        else:
+            title = self.path.curriculum.path(slot.path).title
+            text = f"Product capstone of the method path {title}"
+        return f'<p class="{CAPSTONE_KIND_CLASS}">{escape(text)}</p>\n\n'
 
     def _introductions(self) -> list[tuple[str, str]]:
         """The introductions of the lesson's course and, when it fills a slot

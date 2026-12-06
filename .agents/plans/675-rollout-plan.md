@@ -13,9 +13,10 @@ shared inputs), ADR 016 (the "Run this experiment" section), ADR 018
 the plan session of 2026-12-05, which changed only this file, the handoff
 note, and the completion record.
 
-**This is the plan only.** No page, template, stylesheet, test, script, or
-part of the design specification changes in this pull request. The owner
-reads it, answers the questions at the end, and starts part 1 on the Issue.
+**This was the plan only** (pull request 678, merged as 18b9e4b). The owner
+answered its questions on 2026-12-06 (section "The owner's decisions");
+part 1 (the lesson templates) brings this file in line with them and with
+what its first steps found (section "Discoveries", 4 to 6).
 
 A path in backticks exists on this branch. A path written without backticks
 and marked *(new, part n)* is one that part n creates.
@@ -32,7 +33,7 @@ and marked *(new, part n)* is one that part n creates.
 | The built site of a pull request | CI uploads it as the Pages artifact of every run that built a site (`.github/workflows/ci.yml`, "Upload the built site"), so the built pages of a pull request can be compared with those of `main` without a local full build. |
 | The supporting pages | `site/about.qmd`, `site/glossary.qmd`, `site/evidence.qmd`, `site/reproduce.qmd` (Run the code), `site/verify.qmd` (How we verify the science), `site/contribute.qmd`, `site/educators.qmd`, and `site/rendering-check.qmd` (the component sample page) set no page class. Home (`site/index.qmd`, `pbc-home`), the atlas (`site/path/index.qmd`, `pbc-atlas`), and the nine introductions (`site/courses/<id>/index.qmd`, `pbc-introduction`) have their own templates from F134, F133, F156, and F159 to F162; no rule of `site/assets/site.css` names `pbc-introduction`. |
 | The capstones | Seven capstone slots (`site/curriculum.yaml`). **Five are published:** T11 `thermodynamics/09-thermal-engineering-of-an-ai-accelerator` (applied, F87), EM9 `electromagnetism/07-adaptive-phased-array-beam-steering` (applied, F80), FL10 `fluids/10-reconstructing-the-2025-kamchatka-tsunami` (applied, F88), SA9 `agents-llm/25-autonomous-physics-lab` (product, F145), RR8 `agents-llm/26-scientific-research-workspace` (product, F155). **Two are in flight:** MD10 (F148, Issue #642, the page in part 3, after the follow-up #647 and parts 2a and 2b) and AE7 (F151, Issue #667, the page in part 2, after part 1, pull request #670, and the recorded live evaluation). Both plans classify their page as "Lesson page (capstone archetype)". No other capstone slot exists. |
-| The dependencies | F123, F124, F126, F132 to F135, F174, F175, F165 to F167, F176 closed (the Issue). The owner's rendered pass on F133 and F134 (the preview gate of the `site-navigation-and-atlas` note) is not found under that name on Issues #338 and #339; see question Q6. |
+| The dependencies | F123, F124, F126, F132 to F135, F174, F175, F165 to F167, F176 closed (the Issue). The owner's rendered pass on F133 and F134 (the preview gate of the `site-navigation-and-atlas` note) is not found under that name on Issues #338 and #339; see Q6 (decided 2026-12-06). |
 | Features in flight | F148 (#642, #647; pull request #671), F151 (#667; pull request #670), F163 (#674; part 1 may start), D1 to D3 (#676, a plan first), later F160. F115 and F116 have no Issue. |
 
 **Where the block no longer holds** (recorded here; the block is not
@@ -60,7 +61,8 @@ lesson file (124 rebase conflicts with any lesson feature in flight, and a
 lesson diff that a reviewer must check page by page), and the phase rule
 says F127 changes the template and the CSS, never the lesson.
 
-The mechanism, in order of preference (Q1):
+The mechanism, in order of preference (Q1, decided 2026-12-06: a, with b
+as the fallback; **part 1 took b**, see "Discoveries" 4):
 
 a. **The lesson filter** `site/_filters/lesson.lua`, which already runs on
    every page before Quarto's own processing, adds the page class
@@ -83,8 +85,8 @@ c. **Rejected unless the owner wants it:** site/lessons/_metadata.yml,
 The pilot's own line `body-classes: pbc-reading-column` is removed, so
 that one source states the default. The lesson source check keeps
 admitting the key with exactly that value (its tests unchanged, no
-assertion changes); a lesson that states it changes nothing. Whether the
-check should instead reject the key is Q2.
+assertion changes); a lesson that states it changes nothing (Q2, decided
+2026-12-06: a).
 
 What a lesson's page keeps, unchanged: every executed cell, number,
 figure, claim, section identifier, reference, the header of F174, the
@@ -114,10 +116,13 @@ is none; any difference is a finding. The comparison is a short script
 run once by the implementer or the supervisor from the scratchpad, its
 output (the count of pages compared, zero differences, or the list)
 recorded on the Issue; together with the reproduction and experiment
-checks of the full run it is the evidence. Whether the comparison becomes
-a committed check is Q3 (recommendation: no; it is a one-off proof of a
+checks of the full run it is the evidence. The comparison is not a
+committed check (Q3, decided 2026-12-06: a): it is a one-off proof of a
 presentation-only change, and the reproduction and experiment checks stay
-the permanent guard).
+the permanent guard. Under option b no lesson's `<body>` class changes
+(the pilot's loses `pbc-reading-column`, which the comparison normalises);
+the five capstone pages gain the kind line and the header class, which the
+comparison expects and lists.
 
 ### 2. The capstone template
 
@@ -125,26 +130,50 @@ the permanent guard).
 (the owner's decision): the template is **derived from the curriculum**,
 never declared by a page. `lesson_header()` already knows the slot's
 kind; for a slot of kind `applied capstone` or `product capstone` it adds
-one class to the header's block (`lesson-header-capstone`, the name fixed
-in part 1) and one generated paragraph, the kind line (below), as the
-block's first child; no existing text, field, or order of the header
-changes (the header stays F174's). The component that emits both is
-`LessonHeader.markdown()` in `src/pbc/authoring/path.py`, from the slot
-`path.slot_of(lesson)` already gives it; the kind line is not a field of
-the definition list, not a filter's output, and not CSS generated
-content (which a screen reader may skip). For a lesson that fills no
-capstone slot the header's markup is byte-identical to today's, so the
-existing header tests (their fixtures fill no capstone slot) keep every
-assertion; part 1 adds tests for a capstone fixture. Part 1's first step
-confirms that no existing assertion covers a capstone's header; if one
-does and has to change, part 1 is Level 3 by trigger (section "Risk"). The stylesheet scopes the template to
+one class to the header's block (`lesson-header-capstone`) and one
+generated paragraph, the kind line (`capstone-kind`, below), **directly
+before the block** in the same cell output (part 1 moved it there from
+the block's first child; see "Discoveries" 5); no existing text, field,
+or order of the header changes (the header stays F174's). The component
+that emits both is `LessonHeader.markdown()` in
+`src/pbc/authoring/path.py`, from the slot `path.slot_of(lesson)` already
+gives it; the kind line is not a field of the definition list, not a
+filter's output, and not CSS generated content (which a screen reader may
+skip). For a lesson that fills no capstone slot the header's markup is
+byte-identical to today's; part 1 adds tests for the capstones and for a
+later capstone slot (`tests/unit/test_capstone_template.py`).
+
+**The existing tests that run on the real capstones** (Issue #682, the
+finding of review 02 of the plan): the fixtures of
+`tests/unit/test_learning_path.py` fill no capstone slot, but
+`tests/e2e/test_learning_path.py::test_lesson_header_shows_the_facts_of_the_path_with_links`
+runs once for every published lesson, the five capstones included, and
+`tests/unit/test_curriculum.py::test_the_published_lessons_that_fill_a_slot_carry_it`
+builds the header of every filled slot, the capstone slots included; so
+do `tests/unit/test_lesson_header.py::test_every_header_shows_the_orientation_and_closes_the_rest`
+and the header tests of `tests/unit/test_introductions.py` for the
+lessons they name. Part 1's first step confirms that none of their
+assertions has to change when the kind line and the class are added; if
+one did, part 1 would stop and put it to the owner (Level 3 by trigger,
+section "Risk"). Part 1 found that none has to change ("Discoveries" 6).
+
+The stylesheet scopes the template to
 the page that contains that header. A capstone page therefore takes the
 template by the slot it fills: the five published ones when part 1
 merges, MD10 and AE7 when they are published, and any later capstone slot
 without a change to its page or to F127's work.
 
-What the template is (specified in `docs/atelier.md` *(a new section,
-"Capstone page", part 1)*, with the skills of the section "Skills"):
+**The owner's further points (2026-12-06), binding.** The capstone
+template gets extra attention to visual hierarchy and a recognisable
+product presentation: a capstone must clearly feel different from a
+regular lesson. All scientific content, figures, functionality, URLs, and
+existing verification safeguards are kept. MD10 and AE7 take the template
+automatically, without blocking the progress of F148 (#642) and F151
+(#667). The number of full verification cycles is kept as small as
+possible. No extension of the scope.
+
+What the template is (specified in `docs/atelier.md`, the component
+"Capstone page", by part 1, with the skills of the section "Skills"):
 
 - **The project opening**: the title block (title, description) and the
   capstone's kind ("Applied capstone of …", "Product capstone of …", from
@@ -173,12 +202,12 @@ What the template is (specified in `docs/atelier.md` *(a new section,
   the page, not a second header generator) is part 1's to settle in the
   specification.
 - **Named by the capstone features' definition of done** (criterion 5):
-  `docs/authoring.md` *(part 1)* states under the capstone pages that a
+  `docs/authoring.md`, "The capstone template" (part 1), states that a
   capstone takes the template by its slot and that its feature's rendered
   review looks at the opening and the framed figures at three widths. The
   plans of #642 and #667 already classify their page as "capstone
-  archetype"; a one-line note on each of those Issues points their page
-  part at this rule (Q4).
+  archetype"; a one-line note by the supervisor on each of those Issues
+  points their page part at this rule (Q4, decided 2026-12-06: a).
 
 **If a capstone page is published first.** Nothing is waiting on the
 other side. If MD10 or AE7 merges before part 1, part 1 rebases on it and
@@ -222,6 +251,15 @@ moved (criterion 2).
 
 ### 4. The final visual acceptance and the polish
 
+**The final visual acceptance stays with the owner** (the owner's point of
+2026-12-06), at desktop, tablet, and phone widths; the rendered reviews of
+parts 1 and 2 by the implementer and the reviewer are evidence for the
+review, not the acceptance. The merged Home and atlas stand as the passed
+preview (Q6, decided 2026-12-06: a, the owner's statement on #675);
+the acceptance looks at both pages again. The capstone pages are looked at
+with particular attention to the visual hierarchy of the opening and the
+recognisable product presentation (the owner's point).
+
 The owner looks at the representative pages at 1280, 768, and 375 CSS px
 on the built site of part 2's pull request (the CI artifact, or the
 supervisor's local build): Home, the atlas, one introduction, the pilot
@@ -232,6 +270,8 @@ is applied in part 2 before its merge, in as few pushes as possible, and
 the acceptance is recorded on the Issue (criterion 6).
 
 ## The pull requests (the owner's decision: few full cycles)
+
+Two implementation pull requests (Q7, decided 2026-12-06: a).
 
 | Pull request | What it delivers | Criteria | Verification |
 |---|---|---|---|
@@ -271,7 +311,7 @@ run, so the implementer bundles the fixes of a review round into one push.
   edits two small sections of `docs/atelier.md` and `docs/authoring.md`
   and never the roadmap; whichever merges second rebases. The stale lines
   of the F127 block (above) are D2's to correct when it reduces the block
-  (Q5).
+  (Q5, decided 2026-12-06: a).
 - **F160 (the book review)** depends on F127 and starts after part 2.
 - **F115, F116** have no Issue; nothing to sequence now. A lesson feature
   started later rebases on part 1 and needs no line of its own for the
@@ -337,42 +377,64 @@ but part 2's closes the Issue.
 2. **Five capstones are already published**; the block expected none.
    F127 applies the template to them in part 1 (section 2).
 3. **The preview gate** is not recorded under that name on #338 and
-   #339 (Q6).
+   #339 (Q6; the owner stated on 2026-12-06 that the merged Home and atlas
+   stand as the passed preview).
+4. **Part 1, first step: a filter cannot set the page class** (Q1). Quarto
+   adds the classes of `body-classes` to `<body>` from the format's
+   render options, which it reads from the front matter before Pandoc
+   runs (`htmlFormatPostprocessor` in the Quarto 1.x bundle); a value a
+   pre-ast Lua filter writes into the document's metadata never reaches
+   the body. A fixture project of two pages, one with a `lesson` block,
+   and a filter that sets `body-classes` on it, built with the locked
+   Quarto, gave both pages `<body class="fullcontent quarto-light">`.
+   Part 1 therefore took the fallback b: the rules of the column select
+   `body:is(.pbc-reading-column, :has(.lesson-header))` (shared rules) and
+   `body:has(.lesson-header)` (rules only a lesson needs), each with the
+   specificity the old `body.pbc-reading-column` selector had.
+   `site/_filters/lesson.lua` is not changed.
+5. **The kind line stands before the header block, not as its first
+   child.** The header block is at the measure on the surface, and the
+   opening spans the main column on night; as the block's first child the
+   line could not continue the opening without a box of a different width
+   inside the header. As the paragraph directly before the block, in the
+   same generated output, it joins the title block's ground at its width,
+   and the header block keeps F174's markup apart from its added class.
+   The kind line is still generated by `LessonHeader.markdown()` and read
+   in the same place (after the title and the description, before the
+   header's rows).
+6. **Part 1, first step: no existing assertion changes** (#682). The
+   assertions of the tests named in section 2 select the header's rows by
+   `dt`/`dd` (or `:scope > dl > dt`), find the header in the first child of
+   `main` after the title block, match the source by `^Term\n:   ` lines
+   or substrings, or (for `test_header_renders_the_outcomes_as_a_list_in_its_row`)
+   parse the header of a fixture that fills no slot. A raw `<p>` before
+   the block matches none of these: the unit tests of the header pass
+   unchanged (`tests/unit/test_lesson_header.py`,
+   `tests/unit/test_learning_path.py`, `tests/unit/test_curriculum.py`,
+   `tests/unit/test_introductions.py`,
+   `tests/unit/test_glossary_definitions.py`: 264 passed), and the
+   end-to-end test runs in the full run of the pull request.
 
-## Open questions for the owner
+## The owner's decisions (2026-12-06)
 
-Each with a recommendation; none blocks the plan's merge.
+The questions of the plan, answered by the owner on Issue #675 on
+2026-12-06 (Q1: a, with b as the fallback; Q2 to Q7: a). They are no
+longer open.
 
-- **Q1. How the column becomes the default.** (a) the lesson filter sets
-  the page class for every page with a `lesson` block; (b) the stylesheet
-  selects lessons by their header; (c) a site/lessons/_metadata.yml
-  with `src/pbc/authoring/digest.py` changed (Level 3).
-  **Recommendation: a, with b as the fallback if part 1's first step shows
-  the class does not reach the body.**
-- **Q2. The lesson source check's admission of the key.** (a) keep
-  admitting `body-classes: pbc-reading-column` (redundant, harmless, no
-  test changes, Level 2); (b) reject any `body-classes` in a lesson (one
-  source, but an existing assertion changes: Level 3 by trigger).
-  **Recommendation: a.**
-- **Q3. The comparison of criterion 1.** (a) a one-off script, its result
-  recorded on the Issue; (b) a committed check run in every full run.
-  **Recommendation: a**: the change is presentation only and the
-  reproduction and experiment checks stay the permanent guard.
-- **Q4. The capstone features' definition of done.** (a) the rule in
+- **Q1. How the column becomes the default: a, with b as the fallback.**
+  The lesson filter would set the page class; the stylesheet selects by
+  the header if part 1's first step shows that the class does not reach
+  the body. It did not (Discoveries 4): part 1 took b.
+- **Q2. The lesson source check: a.** It keeps admitting `body-classes:
+  pbc-reading-column`.
+- **Q3. The comparison of criterion 1: a.** A one-off script, its result
+  recorded on the Issue.
+- **Q4. The capstone features' definition of done: a.** The rule in
   `docs/authoring.md` (part 1) plus a one-line note by the supervisor on
-  #642 and #667; (b) the plans of #642 and #667 amended by their own next
-  part. **Recommendation: a**; F127 edits no other Issue's plan.
-- **Q5. The stale lines of the F127 block** (F80, F87, F88 as the first
-  capstone; the old dependencies). (a) left to D2 (#676), which reduces
-  the block; (b) a dated note by F127 (a protected path: Level 3).
-  **Recommendation: a**; this plan records them.
-- **Q6. The preview gate.** The `site-navigation-and-atlas` note makes the
-  owner's rendered pass on F133 and F134 (with F123's lesson) the gate of
-  F127; it is not found under that name on #338 and #339. (a) the owner
-  states on #675 that the merged Home and atlas stand as the passed
-  preview; (b) a rendered pass before part 1 starts. **Recommendation:
-  a**; both Issues are closed after the owner's merges, and part 2's final
-  acceptance looks at both pages again.
-- **Q7. The number of pull requests.** (a) two (lessons and capstone;
-  supporting pages and acceptance); (b) one; (c) three.
-  **Recommendation: a**, for the reasons under "The pull requests".
+  #642 and #667.
+- **Q5. The stale lines of the F127 block: a.** Left to D2 (#676).
+- **Q6. The preview gate: a.** The owner states on #675 that the merged
+  Home and atlas stand as the passed preview; part 2's final acceptance
+  looks at both pages again.
+- **Q7. The number of pull requests: a.** Two: the lessons and the
+  capstone; the supporting pages and the acceptance.
