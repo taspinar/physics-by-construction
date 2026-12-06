@@ -1,4 +1,6 @@
-"""The incompressible Navier-Stokes equations in two dimensions (lesson FL2),
+"""The incompressible Navier-Stokes equations in two dimensions (lesson FL2).
+
+They are
 
     u_t + (u . grad) u = -grad p + nu lap u + f,    div u = 0,
 

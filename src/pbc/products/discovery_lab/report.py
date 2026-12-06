@@ -1,9 +1,10 @@
-"""The export of one discovery session (F145's criterion 3 for this
-product): every capture's raw samples (``raw.csv``), the run with the
+"""The export of one discovery session (F145's criterion 3 for this product).
+
+It holds every capture's raw samples (``raw.csv``), the run with the
 execution mode of every segment and the rule's evidence at every look
 (``run.json``), the ledger of ``pbc.evidence`` (``evidence.json``, written
-by the session), the report (``report.md``) with its figures, and the
-static view (``view.html``, ``view``).
+by the session), the report (``report.md``) with its figures, and the static
+view (``view.html``, ``view``).
 
 The figures are drawn from the export's numbers with a fixed hash salt, so
 the same seed gives the same bytes. ``fig-candidates``: the measured

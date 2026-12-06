@@ -1,9 +1,10 @@
-"""The coil-loss follow-up's bench session of 2026-11-28 (F155 part 2b,
-Issue #619): the registered sweeps M0 to M3 and M5 of the series RLC
-circuit of the F140 pilot, measured with an Analog Discovery 3, the
-readings M4 of a Mastech MAS830BC multimeter, the session's records, the
-evaluation of the frozen registration's rules made the same day, and one
-diagnostic sweep of 2026-11-26 made before the freeze.
+"""The coil-loss follow-up's bench session of 2026-11-28 (F155 part 2b, Issue #619).
+
+It holds the registered sweeps M0 to M3 and M5 of the series RLC circuit of
+the F140 pilot, measured with an Analog Discovery 3, the readings M4 of a
+Mastech MAS830BC multimeter, the session's records, the evaluation of the
+frozen registration's rules made the same day, and one diagnostic sweep of
+2026-11-26 made before the freeze.
 
 Status of the figure: *processed*. The committed part of the dataset is
 every file of the session and of the diagnostic sweep but three: the raw

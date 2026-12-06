@@ -249,94 +249,35 @@ site/                    Quarto project: the website source
                          double-pendulum illustration, registered by its author and date)
   (template partials)    The shared header, footer, and opening templates and includes of the atelier,
                          where Quarto's template partials live (scientific atelier, F123)
-src/pbc/                 Importable Python package with all reusable lesson code
-  mechanics/             Models and integrators used by the mechanics course, including the
-                         double pendulum and Lyapunov estimate (`chaos`), the Euler-Lagrange
-                         operator (`lagrangian`), phase-space and modified-energy checks
-                         (`hamiltonian`), and the verified damped driven oscillator
-                         (`resonance`, F68; the reference solution SA2 reuses, F141)
-  thermodynamics/        Random walks and diffusion, the Maxwell distribution of a simulated gas,
-                         and the entropy of an ensemble (F70)
-  waves/                 The one-dimensional wave equation, interference and standing waves,
-                         and sound with the Doppler effect (F71)
-  electromagnetism/, fluids/, quantum/, astrophysics/, materials/
-                         Models of the other courses, one package each, added by the first
-                         feature of the course (final curriculum); fem/ for the small
-                         triangular finite-element solver shared by T10, T11, and MAT3 (F76),
-                         fluids/ for the conservative finite-volume fluxes shared by FL9, FL5,
-                         and FL10 (F73)
-  discovery/             Physics environments for law discovery with the hidden truth kept
-                         apart from the agent, non-LLM baselines, and the evaluation protocol
-                         (final curriculum, F65); the protocols and frozen runs of the
-                         black-box force-law lessons D1 to D3 (`force_lab`, F66); symbolic
-                         regression and equation discovery from trajectories (`symbolic`,
-                         `equations`, F67); conserved quantities from trajectories and their
-                         verdicts (`invariants`, `invariant_lab`, F82); the towing tank with
-                         its hidden drag law and two conditions of prior knowledge
-                         (`towing_tank`, lesson MD1, F146); a search on a named
-                         state and the state test (`state_selection`, lesson MD4,
-                         F147); a cooling box, its scripted discoverer, and the
-                         held-out worlds of five levels of transfer
-                         (`thermal_transfer`, lesson MD9, F147)
-  verification/          Order estimation, invariant checks, the named checks of the validation
-                         contract, and a gallery of deliberately faulty steppers (F46); the
-                         contract's checks on a model, the damped driven oscillator, as the tests
-                         a coding agent's result must pass, with its faulty simulations
-                         (`driven`, `faulty_driven`, SA2, F141); dimensions, symmetries,
-                         limiting cases, and conservation as hunts for a counterexample to a
-                         closed form, with deliberately wrong closed forms (`constraints`,
-                         `faulty_motion`, SA7, F144)
-  evidence/              The minimal capstone evidence contract: run and attempt records, the
-                         evaluator's recomputed scores apart from candidate diagnostics, claim links
-                         with an evidence status, the frozen candidate and the versioned final
-                         evaluation (Part B products, F137, ADR 022); the sealed split, repeated
-                         trials, and reviewer evaluation of the lessons AE4 to AE6 (`sealed`,
-                         `robustness`, `reviewers`, F150); an experiment report whose
-                         statements are observed, computed, or proposed and traced to the ledger
-                         (`report`, SA8, F144); a pipeline whose stages record states, resume
-                         only from a valid one, and branch with a recorded lineage
-                         (`resumable`, RR4, F153)
-  instruments/           The instrument contract (configuration with units and ranges, excitation,
-                         acquisition, validation, state snapshots, the safety envelope) and its
-                         simulated, recorded, and optional live adapters (Part B products, F138,
-                         F140, ADR 022)
-  products/<product>/    The reference code of each Part B capstone product: the Autonomous Physics
-                         Lab, the System Discovery Lab, the Scientific Agent Testbench, the Scientific
-                         Research Workspace, with its local interface (Part B products, F138, F145,
-                         F148, F151, F155, ADR 022)
-  abm/                   Agent-based models
-  research/              Research with bounded assistance, path 4 of Part B: candidate questions
-                         assessed before any run, the declared rule that selects one, and the idea
-                         archive chained by digest (`ideas`, RR1); the research plan with
-                         baselines, withheld tests, success criteria, and stopping conditions,
-                         executed by the scripted route of SA1 (`plan`, RR2); a local corpus of
-                         passages quoted from the site's own lessons, each checked against its
-                         page, with one annotator's readings, the labels of a claim
-                         against a passage, a lexical retrieval baseline, and the log of proposed
-                         sources (`corpus`, `literature`, RR3), F152; review findings answered
-                         by declared discriminating tests in a log chained by digest, whose
-                         status a revision of the prose never resolves (`followup`, RR6); the
-                         report whose every number and citation resolves to a record or a
-                         quoted passage, the bundle of its records computed again, and the
-                         research memory with its checked reuse (`report`, `memory`, RR7), F154
-  agents/                Agent harness: provider interface, tool allowlist, replay; the lesson
-                         modules (`projectile_lab`, `review_lab`: three reviewers, F18, and the
-                         panel over controlled cases of AE6, F150; `design` and
-                         `design_lab`: the design of measurements that tell two models apart, scored
-                         and judged by the build, F20); the experiment specification, its check,
-                         and the scripted route without a model (`specification`, SA1, F141);
-                         four strategies of design under one budget, scored by the evaluator of
-                         the evidence contract (`strategy_lab`, lesson MD8, F147); the roles of an
-                         investigation with bounded interfaces, the human step, and the vote
-                         against the recomputed checks (`investigation`, RR5, F153)
-  authoring/             Helpers lessons use to display code, proofs, tables, diagrams,
-                         references, and claim labels by reference
-  data/                  The dataset card schema and check; the readers (GWOSC text,
-                         Touchstone, flume CSV) and `adapters.py` that wrap them as `Series`;
-                         `status`, `series`, `uncertainty`, `calibration`, `fit`, and the
-                         science-first `plotting` helpers of measured-data labs (F51); the
-                         reference figures of the F50 spikes, made with those helpers; the flume
-                         analysis as the stages of a resumable pipeline (`flume_stages`, RR4, F153)
+src/pbc/                 Importable Python package with all reusable lesson code; every module is listed,
+                         per package, in docs/modules/<package>.md (generated, Issue #676)
+  experiment.py, figure_language.py, figure_audit.py, sample.py, skills.py
+                         The shared top-level modules (docs/modules/pbc.md)
+  mechanics/, thermodynamics/, waves/, electromagnetism/, fluids/, quantum/, astrophysics/, materials/
+                         One package per course, added by the first feature of the course (final
+                         curriculum); <course>/experiments/ holds the experiment of each lesson
+                         (ADR 016 decision 2) (docs/modules/<course>.md)
+  abm/                   Agent-based models (docs/modules/abm.md)
+  fem/                   The small finite-element solver shared by several lessons (docs/modules/fem.md)
+  verification/          The checks of the validation contract and the faulty code the verification
+                         lessons catch (docs/modules/verification.md)
+  discovery/             Law-discovery environments, with the hidden truth kept apart from the agent,
+                         baselines without an agent, and the evaluation protocol (docs/modules/discovery.md)
+  evidence/              The minimal capstone evidence contract, with the evaluator's recomputed scores
+                         kept apart from candidate diagnostics (ADR 022) (docs/modules/evidence.md)
+  instruments/           The instrument contract and its simulated, recorded, and optional live adapters
+                         (ADR 022) (docs/modules/instruments.md)
+  products/<product>/    The reference code of each Part B capstone product, with its local interface
+                         (ADR 022) (docs/modules/products.md)
+  research/              Research with bounded assistance, path 4 of Part B; the status of a review
+                         finding is resolved only by new evidence, never by a revision of the prose
+                         (docs/modules/research.md)
+  agents/                Agent harness: provider interface, tool allowlist, replay; the lesson modules
+                         of the agent lessons (ADR 004) (docs/modules/agents.md)
+  authoring/             Helpers lessons use to display code, proofs, tables, diagrams, references, and
+                         claim labels by reference, and the page generators (docs/modules/authoring.md)
+  data/                  The dataset card schema and check, the readers, and the analysis core of the
+                         measured-data labs (ADR 007) (docs/modules/data.md)
 data/                    Real datasets as declared inputs (F50, ADR 007)
   registry/<dataset>.yaml   One metadata card per surveyed dataset, including negative findings
   samples/<dataset>/        Small, version-pinned, rights-cleared samples under the size cap
@@ -384,6 +325,12 @@ pyproject.toml, uv.lock, .python-version   Python toolchain pins
 LICENSE, LICENSE-CONTENT MIT for code, CC BY 4.0 for lesson text and figures
 ```
 
+The modules of `src/pbc/` are described in [the module map](modules/README.md),
+one file per package, generated from the module docstrings and checked by
+`tests/unit/test_module_map.py`. The map describes; the boundaries, interfaces,
+and invariants of the packages are stated in this document ("Component
+responsibilities", "Invariants and boundaries") and in the ADRs.
+
 ### Component responsibilities
 
 | Component | Responsibility | Must not |
@@ -422,7 +369,7 @@ facets:
 
 | Facet | What it is | Where it is defined |
 |---|---|---|
-| **Course** | A physics subject. Eight courses with fixed identifiers (final curriculum, ADR 013): `mechanics`, `thermodynamics`, `waves`, `electromagnetism`, `fluids`, `quantum`, `astrophysics`, `materials`; `mechanics`, `thermodynamics`, and `waves` are the ones with lessons today (F68, F70, F71). Every lesson, including an agent, proof, or measured-data lesson, belongs to exactly one primary course. The learning path page is organised by course. | `pbc.authoring.path` (`COURSES`, from the curriculum file after F62); lesson front matter `lesson.course` (F37). |
+| **Course** | A physics subject. Eight courses with fixed identifiers (final curriculum, ADR 013): `mechanics`, `thermodynamics`, `waves`, `electromagnetism`, `fluids`, `quantum`, `astrophysics`, `materials`; every course has lessons. Every lesson, including an agent, proof, or measured-data lesson, belongs to exactly one primary course. The learning path page is organised by course. | `pbc.authoring.path` (`COURSES`, from the curriculum file after F62); lesson front matter `lesson.course` (F37). |
 | **Method** | A cross-cutting way of working: `simulation`, `llm-agents`, `abm`, `lean`, `measured-data`, `coding-agents`. A lesson lists the methods it uses; the path page shows one method path per method across courses, and lesson pages cross-link related lessons. | `pbc.authoring.path` (`METHODS`); `lesson.methods` and `lesson.related` (F37). |
 | **Strand** | The URL group and ordering key a lesson lives in: `mechanics`, `agents-llm`, `agents-abm`, `lean`, unchanged in identifier and address; in the final curriculum every course is a strand with the same identifier, created by the first feature that publishes a lesson of it (ADR 013). Strand order (the eight courses in curriculum order, then the three method strands) and `lesson.order` still define the one linear learning path; previous and next links follow it. That order is a reading route, not the dependency order: a prerequisite may live in a later strand (ADR 013 decision 8). | `pbc.authoring.path` (`STRANDS`); `lesson.strand`, `lesson.order` (existing). |
 | **Slot and method path** (final curriculum, ADR 013) | The place of a lesson in the reference curriculum: a label such as `M17`, `T10`, or `D13` that the curriculum file defines with a working title, a home (a course, or one of the four method paths with a position in it), and a kind (lesson, measured-data lab, applied capstone, and since ADR 022 product capstone, the capstone of a method path); a method-path slot may be an extension slot, optional depth shown after the path's core slots and outside the core counts (ADR 022); the one Lean slot, L1, has the strand `lean` as its home and may be filled by a lesson of any course. A lesson fills at most one slot; a slot is filled by at most one lesson; a lesson without a slot (the Lean lessons beyond the baseline) is allowed. The four method paths (physics reasoning and scientific agents, scientific law discovery, physics agent benchmarking, autonomous scientific research; since ADR 022 and F136, under the same keys, reliable scientific agents and experiment automation, physical model discovery through active experiments, scientific agent evaluation and improvement, and reproducible research with agents) are a view over the lessons whose slots belong to them, never courses, strands, or pages. | site/curriculum.yaml; lesson front matter `lesson.slot` (F62). |
@@ -543,11 +490,11 @@ panel shows the preview of its representative lesson (the first lesson, in
 teaching order, that names its own figure in `preview`, else the first
 lesson) and links its first lesson. A course disclosure cannot open itself
 without a script, so a reader of a lesson who follows the course link lands on
-a closed course; `site/learner/path.js` opens the course the address points
-into. The method paths and the methods list each lesson as one link to its
+a closed course; F64's path script opened the course the address points
+into (removed by F133, see below). The method paths and the methods list each lesson as one link to its
 canonical page, never as a second row. The filters are links to every course,
-path, and method without a script; with `site/learner/path.js` they become a
-form that hides rows and stores nothing. They never change the page the search
+path, and method without a script; with F64's path script they became a
+form that hid rows and stored nothing. They never change the page the search
 index is built from, so the search finds the same text with or without them.
 Each course holds the dependency map of its own lessons in a nested
 disclosure, drawn with ids scoped to the course, besides the whole map at the

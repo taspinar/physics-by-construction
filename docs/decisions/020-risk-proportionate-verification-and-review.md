@@ -19,6 +19,11 @@ span a detected trigger and pins the execution settings.
 The addendum of 2026-11-10 to decision 1 (Issue #465, D1, D2, D4 to D7 of
 #446), proposed with that Issue and accepted by its merge, changes the
 protected and the sensitive lists of `.agents/policies/guardrails.conf`.
+The addendum of 2026-12-06 to decision 1 (Issue #676, D1, the owner's
+decision B3 of 2026-12-05), proposed with that Issue and accepted only by
+the merge of its pull request, keeps the descriptive module documentation
+of `docs/modules/` at Level 1 and keeps every decision, boundary,
+interface, and invariant out of it.
 Superseded in part: the re-assessment points of decisions 6 and 8 (42 and 44
 lessons, a run above 45 minutes) by the notes of 2026-10-21, 2026-10-24, and
 2026-11-04 in ADR 014's status; decision 8's pause of ADR 017 and F113
@@ -726,6 +731,44 @@ reported as sensitive only and Level 2; it and `tests/guardrails-test.sh`
 show `scripts/verify.conf` under the project's configuration read by the
 builtin rule. No check, tier, budget, or trigger changes, and no test is
 removed.
+
+### Addendum to decision 1 (Issue #676, 2026-12-06): descriptive module documentation is Level 1
+
+Status: Proposed with Issue #676 (D1); accepted when its pull request is
+merged with the owner's approval of the exact commit.
+
+On 2026-12-05 the owner decided B3 of Issue #676: plain descriptive module
+documentation may become Level 1, while architecture decisions, module
+boundaries, interfaces, and invariants keep their existing protection. D1
+of that Issue moves the per-module descriptions out of the repository
+layout of `docs/architecture.md` and the product rows of
+`docs/project-map.md` into a module map, one file per package of
+`src/pbc/`, with one line per module generated from its docstring. Decision
+1 stands in everything else; it is read with these rules:
+
+- **`docs/modules/` holds descriptions only and is Level 1 by path**, as
+  `scripts/lib/risk.sh` (`risk_level1_path`) already derives for `docs/*`.
+  No script, list, or level changes.
+- **`docs/modules/` is outside the planning scope** of
+  `scripts/lib/planning.sh`. Its generated lists are checked by
+  `tests/unit/test_module_map.py`, which fails when a list differs from the
+  module docstrings, when a module has no docstring, and when a package has
+  no file; it runs in the check `unit-tests`, so no line of
+  `scripts/verify.conf` changes.
+- **A statement of a decision, a module boundary, an interface, or an
+  invariant is architecture.** It belongs in `docs/architecture.md`
+  (sensitive, Level 2 by path, the addendum of 2026-11-08) or an ADR
+  (Level 3), never in `docs/modules/`. The independent reviewer treats such
+  a statement found in `docs/modules/` as a finding. The repository layout
+  of `docs/architecture.md` keeps one line per package and every boundary
+  statement it held.
+
+What this changes: a feature that adds or redescribes a module edits the
+docstring and the generated line of its package's file, which is Level 1,
+instead of a shared row of `docs/project-map.md` or the layout of
+`docs/architecture.md`; the levels of the code itself do not change. What
+it does not change: no path leaves Level 3 or Level 2, no trigger, tier,
+budget, or check changes, and no test is removed.
 
 ## Alternatives considered
 

@@ -1,8 +1,10 @@
 """Benchmarks of the two-dimensional shallow-water model of the capstone FL10
 (``pbc.fluids.tsunami``) against exact solutions of linear long waves on a
-flat bed: a plane hump, which splits into two waves that keep their shape
-(d'Alembert), and a round hump, which spreads in rings (the Hankel transform
-of the wave equation). They use no data.
+flat bed.
+
+The solutions are a plane hump, which splits into two waves that keep their
+shape (d'Alembert), and a round hump, which spreads in rings (the Hankel
+transform of the wave equation). They use no data.
 """
 
 import matplotlib.pyplot as plt

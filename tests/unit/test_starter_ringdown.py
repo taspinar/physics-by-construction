@@ -1,6 +1,7 @@
 """The ring-down task of the physics-lab starter (F139, Issue #613): the
 skeleton ``my_lab/ringdown.py``, its ``SPECIFICATION.md``, and the provided
-tests ``tests/test_ringdown.py``, the common task of the pilot's routes.
+tests ``products/physics-lab/starter/tests/test_ringdown.py``, the common task
+of the pilot's routes.
 
 The repository's ``starters`` check runs the starter's tests against the
 skeleton, where the provided tests are skipped by the starter's
