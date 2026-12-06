@@ -213,7 +213,28 @@ recorded conversion and the committed files are within both limits at that
 moment; no option overrides it. The code identity recorded by the parts
 before the conversion differs from that of the later parts, by design:
 each part records its own.
-No result of the follow-up is computed yet.
+
+Every part was computed once, in the registered order, on 2026-12-04 and
+2026-12-05; the archive is <https://doi.org/10.5281/zenodo.24854562>. The
+report, `followup-647-report.md`, gives every registered quantity as
+computed, failures included, and what it does not establish. In short,
+on simulated sessions of part 1's scenarios only, with MS5 conceived post
+hoc and tested together with its own calibration (so the fit's effect
+and the thresholds' effect are not separated): the primary (F4-truth
+runs ending "outside the family", paired by seed) is supported on the
+confirmatory seeds 41 to 80 (120 under SS, 80 under MS5, p = 0.0045) and
+not supported at the registered level on seeds 1 to 40 (88 and 72,
+p = 0.25, exploratory); C3 at k = 0.0064 fails under both methods, and
+under MS5 C3 also fails at couplings where it passes under SS; the
+comparison's hypothesis is supported under neither; MS5 is less
+reproducible across processor environments and takes about four times
+SS's computing time per fit; the strict CI check is restorable under
+neither method. The follow-up was opened to test whether the single
+start alone explains both negative results of part 1. Under MS5 neither
+is reversed: C3 at k = 0.0064 still fails (31 and 26 of 40 decided for
+F4, 38 required) and the comparison's hypothesis is still not supported
+(p = 0.066 and 0.155). The follow-up therefore does not support that the
+start grid alone explains them, and it names no other cause.
 
 The files and their fields (a draft for the capstone page, which shows both
 results side by side). Every results file records F.10's fields: the
@@ -308,8 +329,15 @@ result and replaces none.
    multi-start fit MS5 (the five best points of the registered start grid,
    each refined, the smallest chi^2 winning) against the registered fit
    SS. The code holds MS5 as a named variant (`method="MS5"`); SS stays
-   the default of every route, and part 1's results are unchanged. No
-   result of the follow-up is computed yet.
+   the default of every route, and part 1's results are unchanged. The
+   follow-up is computed and reported in `followup-647-report.md`, beside
+   part 1's results and never in their place. For the recorded track of
+   part 2a, the addendum to registration 12
+   (`registration-addendum-12.md`, with its own digest, written after the
+   follow-up and before part 2a) keeps SS as the primary method and adds
+   MS5 as a labelled secondary method with its own calibration; the
+   Birge-ratio secondary is computed under both methods and the four
+   combinations are shown apart.
 2. **The withheld score as computed deviates from registration 8.2 at weak
    directions.** In 2,976 of the 18,416 scores (16 %, all of candidate F4,
    in 372 sessions) a direction of the fit is practically unidentified
