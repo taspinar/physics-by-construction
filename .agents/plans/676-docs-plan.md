@@ -36,9 +36,11 @@ On 2026-12-05, this branch at 86ac4b6 (`main`):
   has 2,754 lines.
 - **Merge pressure on the map.** 22 of the last 40 first-parent commits on
   `main` changed `docs/project-map.md` (the audit counted 12 of 12 at
-  84d1477; the recent F148 follow-ups changed it less). The open pull request
-  #670 (F151 part 1) changes `docs/project-map.md` line 20 and
-  `docs/architecture.md` line 1508.
+  84d1477; the recent F148 follow-ups changed it less). Pull request #670
+  (F151 part 1), open when this tree was read and merged into `main` later
+  on 2026-12-05 (c9298d2), changes `docs/project-map.md` line 20 and
+  `docs/architecture.md` line 1508; all line numbers in this plan were
+  checked at 86ac4b6, before that merge.
 - **What gates a change to the planning documents.** Three mechanisms that
   the audit's proposal did not take into account decide how D2 and parts of
   D3 can be delivered:
@@ -57,20 +59,31 @@ On 2026-12-05, this branch at 86ac4b6 (`main`):
      be changed or removed by an amendment. Everything else needs a change
      cycle, `./scripts/start-planning.sh <name> --change <file>`.
   3. *A change cycle* lets the project planner write only
-     `docs/architecture.md`, `docs/roadmap.md`, ADRs directly under
-     `docs/decisions/`, and the requirements (`scope_planner_allowed` in
-     `scripts/lib/scope.sh`, `scripts/start-planning.sh` line 267): no new
-     directory such as a history directory, no test, no script. And it fails
+     `docs/architecture.md`, `docs/roadmap.md`, and ADRs directly under
+     `docs/decisions/` (`scope_planner_allowed` in `scripts/lib/scope.sh`):
+     no new directory such as a history directory, no test, no script.
+     **The planner may not change the requirements.** `planner_allowed`
+     (`scripts/start-planning.sh` lines 259 to 268) admits the requirements
+     path only so that the check after the planner can compare it with the
+     approved signature, and the cycle fails when the planner changed it
+     (line 584). Only Project Grill changes the requirements, and only when
+     the cycle is started with `--grill` (lines 22 to 26 and 511 to 515:
+     "Without --grill the requirements stay as they are"). Project Grill is
+     an interactive session with the owner; it must leave the requirements
+     at `Status: Draft` and `Approved at: Not approved` (line 436), the
+     script shows the diff, and the owner approves it before the planner
+     phase starts (lines 541 to 569). And it fails
      when a feature ID heading of the roadmap disappears
      (`roadmap_feature_ids`, `scripts/start-planning.sh` lines 637 to 662):
      "Feature IDs are stable; mark a feature as dropped instead of
      removing it". Moving the 177 feature blocks out of the roadmap as the
      audit proposed therefore fails the cycle unless a heading per ID stays.
   4. *The requirements* must keep exactly one line beginning `Status: ` and
-     one `Approved at: `, and every required section exactly once
-     (`scripts/start-planning.sh` lines 357 to 420): a table of open
-     questions or a section of rules in force must not start a line with
-     `Status: `.
+     one `Approved at: `, and each of the thirteen required sections
+     exactly once and not empty (`scripts/start-planning.sh` lines 356 to
+     447): a table of open questions or a section of rules in force must
+     not start a line with `Status: `, and the table of open questions stays
+     under the one heading `## Unresolved questions`.
 - **What reads these documents** (each must keep passing, or change in the
   same feature):
 
@@ -142,7 +155,7 @@ audit stated it. **Dropped** findings are not worked on.
 | A11 | Holds | `docs/products.md` line 56 "EM8's RLC data has no granted dataset gate"; `data/registry/bayreuth-rlc-impedance.yaml` has `go` since 2026-11-08. | D3 |
 | A12 | Holds | `docs/products.md` line 507 "the product's *live* mode has no adapter", against lines 59 to 62 and the F140 adapter. | D3 |
 | A13 | **Dropped** | Both starters are pinned (`products/physics-lab/starter/pyproject.toml` line 22, `products/research-workspace/starter/pyproject.toml` line 17); fixed by #611. | none |
-| A14 | Partly | "is a goal" is gone; line 1469 says "this section is a target"; three products of four exist (`physics_lab`, `discovery_lab`, `research_workspace`), the Testbench is in #670. | D3, after #670 |
+| A14 | Partly | "is a goal" is gone; line 1469 says "this section is a target"; three products of four exist (`physics_lab`, `discovery_lab`, `research_workspace`), the Testbench was in the then open #670 (merged since, c9298d2). | D3, after #670 (merged) |
 | A15 | Holds | The architecture layout (lines 252 to 335) and the map list different packages; neither has `figure_language`, `figure_audit`, or `sample`. | D1 |
 | A17 | Holds | `scripts/check-docs.sh` lines 13 to 14 and 244 check `.md`, `.sh`, `.conf`, `.json`, `.yml`, `.yaml` only. site/learner/path.js does not exist but is named at `docs/architecture.md` lines 546 and 549 and as the constant `PATH_SCRIPT` at `src/pbc/authoring/path.py` line 42. | D1 (the check, and the two sentences); the constant is code: D1 removes it if nothing reads it, else it is reported |
 
@@ -370,11 +383,17 @@ G9, and G13.
    them against a region of the roadmap marked
    `<!-- generated: slot-counts -->`, which a command
    `uv run python -m pbc.authoring.roadmap --write` *(new, D2a)* writes. The
-   test skips while the roadmap has no such region. The cycle adds the
-   region (the planner may run the command; the region is roadmap text).
+   test skips only while the roadmap is still the one before the cycle: it
+   has no such region **and** still has a section "State at the change
+   cycle ...". A roadmap without "State at" sections and without the region
+   fails the test, and so does a region whose counts do not match. The
+   cycle adds the region (the planner may run the command; the region is
+   roadmap text) and removes the "State at" sections, so from D2b's pull
+   request on the test checks and cannot skip; no window of several pull
+   requests is left in which it checks nothing. The planner may not edit a
+   test, so the dead skip branch is removed in D3 (criterion 4 of D3).
    The next feature that fills a slot runs `--write`, so the counts never
-   go stale. The skip is removed in D3 once the region exists (criterion 4
-   of D3).
+   go stale.
 4. **The feature IDs that leave the roadmap.** The cycle check
    (`roadmap_feature_ids`) compares the IDs of the roadmap only. There are
    two ways, question Q3:
@@ -411,9 +430,24 @@ Level of D2a: **3** (the ADRs; option (b) adds a protected script).
 A change request docs/changes/current-state-and-history.md, written by the
 owner or drafted for the owner (question Q5), started with
 `./scripts/start-planning.sh current-state-and-history --change
-docs/changes/current-state-and-history.md`, reviewed by
-`review-planning.sh`, and approved with `finish-planning.sh`. It asks the
-planner for:
+docs/changes/current-state-and-history.md --grill`, reviewed by
+`review-planning.sh`, and approved with `finish-planning.sh`.
+
+`--grill` is required, because point 3 changes the requirements, and
+without it the cycle keeps them as approved (see "Checked before writing",
+item 3). The cycle then has two phases with different writers:
+
+- **Project Grill (phase 1), with the owner:** point 3 only, the
+  requirements. The change request states point 3 as the requirement
+  changes it asks for, so that Grill asks only about those. Grill leaves
+  the requirements at `Status: Draft` and `Approved at: Not approved`; the
+  owner reads the diff the script shows and approves it, and the script
+  sets `Status: Approved` with the time.
+- **The project planner (phase 2):** points 1, 2, 4, and 5, the roadmap,
+  the architecture, and the ADRs. The planner does not touch the approved
+  requirements; the cycle fails if it does.
+
+The request asks for:
 
 1. **`docs/roadmap.md` as the current state only:**
    - A preamble saying the document states the current state, and that its
@@ -444,12 +478,12 @@ planner for:
 2. **The dependencies on F113 (P9)** are dropped from the blocks that stay,
    where the lessons were delivered without it. F140's "waits for the
    device" (P4) is replaced by the go of 2026-11-22.
-3. **`docs/PROJECT_REQUIREMENTS.md`:**
+3. **`docs/PROJECT_REQUIREMENTS.md` (Project Grill, phase 1):**
    - A short section "Rules in force", with a reference per rule to the
      decision or ADR that sets it. No line begins with `Status: `.
    - The open questions as a table with columns Question / Answered by /
-     Date. Q13, Q19, Q20, and Q21 are marked answered with their sources
-     (P6).
+     Date, under the existing heading `## Unresolved questions`. Q13, Q19,
+     Q20, and Q21 are marked answered with their sources (P6).
    - The superseded statements of decision 30 and line 1526 (P5) get a
      superseding sentence.
    - The `complete` definition gains `not_applicable` (G9).
@@ -459,7 +493,7 @@ planner for:
    - The decision log is kept as it is: it is the history of the
      requirements, and its decisions are cited by number throughout the
      repository.
-4. **The roadmap's parts of B1 and B4:**
+4. **The roadmap's parts of B1 and B4 (the planner, phase 2):**
    - The sentences that place Part B lessons in `agents-llm` say "in the
      strand of its primary subject" (B1). No lesson moves, and every URL
      stays.
@@ -483,7 +517,11 @@ cycle, which the owner merges.
 `tests/unit/test_curriculum.py`, tests/unit/test_roadmap_history.py,
 the slot-count test, `scripts/create-feature-issue.sh` for each feature
 whose block stays (dry run: the heading is found once), the cycle's feature
-ID check, the requirements' required sections, and
+ID check, the requirements' checks of the cycle (one `Status: ` and one
+`Approved at: ` line, `Status: Draft` after Grill and `Status: Approved`
+after the owner's approval, each of the thirteen required sections once and
+not empty, and the planner's check that the approved requirements are
+unchanged), and
 `tests/integration/test_content_proposals.py` (the ADR 006 row of the
 README).
 
@@ -500,10 +538,19 @@ README).
    or uncreated Issue, the slot counts in their generated region, the
    open decisions, and the gates in force. Every feature ID of the base
    still has its heading (Q3 (a)), or the extended check passes (Q3 (b)).
-4. (D2b) The requirements have the section of rules in force and the table
-   of open questions, and P5, P6, G9, and B2 are corrected there.
+4. (D2b) The cycle was started with `--grill`. Project Grill wrote the
+   requirements' section of rules in force and the table of open questions
+   and corrected P5, P6, G9, and B2 there; it left `Status: Draft` and
+   `Approved at: Not approved`, and the owner approved the diff, after which
+   the requirements have one `Status: Approved` and one `Approved at: `
+   line with the time, and each required section once and not empty. The
+   planner phase left the approved requirements unchanged.
 5. (D2b) The cycle's review passes and `finish-planning.sh` records the
    approval. `planning-drift` passes on the pull request.
+6. (D2b) The slot-count test runs and passes on the cycle's pull request,
+   not skipped: the roadmap no longer has a section "State at", so the
+   test's skip condition (D2a point 3) no longer holds, and the region the
+   cycle added is checked.
 6. The verification tier passes (`pr_ci` pending in a session).
 
 ## D3 — The corrections
@@ -548,8 +595,9 @@ resolve, and the non-planning parts of B1, B2, and B4.
      owner's setup steps stay.
    - Merging it into `docs/deployment.md` is not proposed: the two have
      different readers.
-4. **The test of the slot counts loses its skip**, now that the region
-   exists (D2b).
+4. **The test of the slot counts loses its skip branch**, which cannot be
+   taken since D2b removed the "State at" sections; the test has checked
+   the region since D2b's pull request.
 5. **Authoring (W1 to W6, W9 to W15, as the revalidation keeps them).**
    - `docs/authoring.md`, `docs/lesson-template.qmd`, and the template
      experiment are brought in line with the checks: `evidence` required;
@@ -619,7 +667,7 @@ document.
    status paragraphs and `docs/operations.md` refer to it.
 3. The decisions B1, B2, and B4 are worked in as described, with the
    addenda to ADR 013 and ADR 020 written `Proposed`.
-4. The slot-count test runs without a skip.
+4. The slot-count test has no skip branch left.
 5. The teaching skill's provenance digest matches (`skills-config`).
 6. The verification tier passes (full, Level 3; `pr_ci` pending in a
    session).
@@ -628,7 +676,7 @@ document.
 
 | In flight | Touches | Order |
 |---|---|---|
-| F151 part 1 (#670, open, Level 3) | `docs/project-map.md` line 20, `docs/architecture.md` line 1508, `docs/products.md`, `docs/discovery-protocol.md`, new package `pbc.products.testbench` | **Before D1.** D1 starts on a `main` that includes #670, so the testbench's modules are generated from the start. If #670 is still open when D1 is ready, D1 merges first and #670 drops its map row on its next merge with `main` (one conflict, the last one). |
+| F151 part 1 (#670, merged 2026-12-05 as c9298d2, Level 3) | `docs/project-map.md` line 20, `docs/architecture.md` line 1508, `docs/products.md`, `docs/discovery-protocol.md`, new package `pbc.products.testbench` (line numbers as at 86ac4b6, before the merge) | **Before D1, done.** D1 starts on a `main` that includes #670, so the testbench's modules are generated from the start. |
 | F148 follow-up #647 (#671, results only), F148 part 3 (MD10) | the plan, results; later a lesson page and possibly `docs/products.md` | Independent of D1. D2b waits until no F148 pull request adds a dated note to the roadmap, because a cycle and an amendment on the same document conflict. |
 | F151 part 2 (AE7) | a lesson page, possibly `docs/products.md`, an amendment | As F148: before or after D2b, never during it. |
 | F163 (#674) | introductions in `site/` | Independent of D1 and D3. Its roadmap block stays in D2b (open Issue). |
@@ -642,8 +690,8 @@ conflicts on the map that the parallel features cause. D2 (D2a and D2b)
 and D3 are carried out after the capstones F148 (#642) and F151 (#667),
 on the owner's word, so that the current state is written once, with
 MD10 and AE7 published. Pull request 670 (F151 part 1) was merged on
-2026-12-05 (c9298d2), so Q10 is settled: D1 starts on a `main` that
-includes it.
+2026-12-05 (c9298d2), so the former question Q10 is settled: D1 starts
+on a `main` that includes it.
 
 The order is **D1 → D2a → D2b → D3**:
 
@@ -669,8 +717,12 @@ its changed paths (`code` for D1 and D2a; `default` and `code` for D3), and
 records the full run as `pr_ci` pending. CI runs the full set on the pull
 request.
 
-This plan's own pull request changes one file in `.agents/plans/` (Level 1)
-and is verified with `./scripts/verify.sh --targeted`.
+This plan's own pull request changes one file, in `.agents/plans/` (Level 1
+by its path). The scripts derive Level 2 for it all the same: the working
+tree's fingerprint leaves out `.agents/reviews/` and `.agents/triage/`, so
+the tracked placeholder files there (.gitkeep) read as deleted against the base, and a
+path outside the Level 1 paths gives Level 2. The completion record states
+Level 2. It is verified with `./scripts/verify.sh --targeted`.
 
 ## Out of scope
 
@@ -728,11 +780,16 @@ recommendation wherever a question is open.
 - **Q5. Who writes D2b's change request.**
   - (a) The owner.
   - (b) A drafting session, from this plan's section D2b, for the owner to
-    read and correct before `start-planning.sh` runs.
+    read and correct before `start-planning.sh ... --grill` runs.
 
   **Recommendation: (b).** The request is the plan's section D2b with the
-  current line numbers, and the owner's reading is the approval to start
-  the cycle.
+  current line numbers, in two parts: the requirement changes of point 3,
+  phrased as changes Project Grill asks the owner about and the owner
+  approves in phase 1, and the roadmap, architecture, and ADR changes of
+  points 1, 2, 4, and 5 for the planner in phase 2. The owner's reading
+  is the approval to start the cycle. Either way the owner takes part in
+  phase 1, because Project Grill is an interactive session and the
+  changed requirements need the owner's approval before phase 2 starts.
 - **Q6. Which feature blocks stay in the roadmap.** The Issue says full
   blocks "only for features not started".
 
@@ -772,11 +829,9 @@ recommendation wherever a question is open.
   recommendation is to correct that comment in D3b, because it is a
   dependency file (an escalation trigger, Level 3). The alternative is to
   leave it.
-- **Q10. The order against F151 part 1 (#670).**
-
-  **Recommendation: D1 starts after #670 merges.** If #670 is not merged
-  when D1 is ready, D1 merges first and #670 drops its row in
-  `docs/project-map.md` on its next merge with `main`.
+The former question Q10, the order of D1 against F151 part 1 (#670), is
+settled: #670 merged on 2026-12-05 (c9298d2), and D1 starts on a `main`
+that includes it (see "Sequencing with the features in flight").
 
 No question blocks the plan itself. D1 can start under the recommendations
 alone. D2a and D2b need Q3, Q5, and Q6 answered; D3 needs Q8 and Q9.
