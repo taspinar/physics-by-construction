@@ -1958,3 +1958,113 @@ are byte-identical (their SHA-256 unchanged); nothing was recomputed into
 them. The CI subset (`tests/unit/test_discovery_lab_results.py`) now checks
 each recomputed session for the case at every look (strict, or reported
 for a run with F4 as addendum 14 requires).
+
+### Parts 2a and 2b (the recorded track and the transfer exercise, 2026-12-06)
+
+The session of 2026-12-06 wrote the code, the commands, and the tests of
+parts 2a and 2b and computed nothing registered (the Issue's instructions
+for parts 2a and 2b). No byte between any pair of markers changed.
+
+**Readings of the registration fixed by the implementation** (none changes
+a registered rule; each is the only reading that defines the step, or a
+detail the text leaves open; each is for the owner's review):
+
+- **The recorded scenario** (registrations 4, 5, 6, 12). G_dev and the
+  calibration's design are the record's development settings whose
+  captures pass the quality gate (with the device's rails,
+  `rails_for(LIVE)`); the budget N is the number of those readings, so
+  n_left = 0 at the one look and 5.6's extrapolation uses that N and
+  designs on G_dev. G of 6.2 is every setting of the record's scored
+  protocol (development and withheld: R1 19 frequencies, R2 31, R3 13
+  amplitudes), the record's allowed space ("The split"). L = 1
+  (`RecordedScenario.looks`), so the contention level is 0.001.
+- **The recorded calibrations** (4.2). A design is its settings (the key
+  of part 1's calibrations), so R3's second run, whose development
+  settings are the first run's when every capture passes the gate, repeats
+  the first run's calibrations and draws nothing; those were computed with
+  the first run's SEs ("the record's SEs" of the first appearance). The
+  null data sets add the record's SEs as the noise (one standard normal
+  array of the design's shape from `default_rng(seed)`, as in part 1).
+  The order continues the one generator after part 1's 22 calibrations:
+  R1, R2, R3 run 1, R3 run 2, then TH-a (TH-b repeats TH-a's design).
+  The thermal calibration therefore reads the recorded designs (settings
+  and gate validity, never a fit) to replay their draws.
+- **The Birge-ratio secondary** (12). The secondary does not refit: every
+  fit is widened by one common factor f = sqrt(B) when B > 1
+  (`rule.widened`: chi^2 / f^2, the covariance times f^2, the information
+  and the Jacobian scaled to match); the minimum and its parameters do not
+  move, since one factor scales every weighted residual. The Jacobian's
+  accuracy (addendum to 8.2, item 3) is recomputed on the widened
+  readings. Acceptance is not applied (`rule.not_applied`), so 5.3's
+  goodness-of-fit clause never holds in the secondary; where 5.1 to 5.4 do
+  not decide (5.4 not reached as "not distinguishable", or the case of
+  the addendum to registration 5), the outcome is "inconclusive
+  (secondary)" and the freeze is 8.1's for an inconclusive outcome (the top
+  of R and each member of R); 5.5 to 5.7 are not applied, so the secondary
+  never ends "outside the family".
+- **R2's ring-down** (12, 8.3). The prediction is the candidate's periodic
+  steady response to the square wave from 0 V to A (the simulator's
+  convention, `networks.square_response`) at the record's plan (A 1 V,
+  1 kHz, 10 MS/s, one and a half periods, 15,001 samples), on the window
+  `transient.ringdown_window` finds (from 50 samples after the first rising
+  edge to the next falling edge, 4,950 samples, the records' count), read
+  by `fit_ringdown`. Its Jacobian is by central differences at the relative
+  step 1e-6 of part 1 (`evaluate.predict` with a pluggable observable); on
+  a synthetic F2 the result is F2's f0 and Q to 1e-6 and the Jacobian
+  diag(f0, Q) to 1e-4. A perturbed point without a ring-down makes the
+  Jacobian non-finite, so the setting is "not computable", reason
+  "non-finite" (`rule._widest` now returns nan for a non-finite matrix,
+  which `numpy.linalg.eigvalsh` would not report). A frozen candidate whose
+  prediction has no ring-down fails the setting with the reason
+  (registration 8.3, `rule.no_oscillation`), after an unavailable
+  measurement (addendum to 8.2, item 5 (0)) and before the addendum's
+  checks (1) to (4): the addendum changes no other rule, and those checks
+  need a prediction. If the owner reads the order otherwise (item 5 (1)
+  first), it changes only a setting of a fit whose Jacobian is not
+  converged.
+- **Parameter intervals** (12): each identifiable parameter's estimate
+  plus or minus 1.96 SE, the SE from the fit's covariance (unscaled in the
+  primary, scaled in the secondary) mapped from the fitted coordinate by
+  its derivative (C5's form for a logarithm).
+- **The candidate's sample** (12). Read by the module's own CSV reader,
+  not `pbc.data.reference`, because its digest covers the bytes of the
+  header and the development rows of `raw.csv` as in the file. The asked
+  sample rate is the export's `asked_rate_hz`, or 64 times the frequency
+  for the pilot (its `samples_per_period`); the realised rate is read from
+  the sample times; the series resistance is the export plan's
+  `series_resistance_ohm` or the pilot's declared circuit. Nothing else of
+  a run record is read; its device fields are never copied.
+- **The thermal setting** (1.4, 13). The period P is held in
+  `Setting.frequency_hz` so that the settings order by period (registration
+  3; 6.3 (c)'s "lowest settings" and 6.4's "lower setting" are the shorter
+  periods). An oscillation is read at 3P + 10 k s while 10 k < 3P
+  (ceil(3P / 10) readings; 180 at 600 s), the air's phasor exact (5 sin =
+  Re(-5j e^(jwt))); the simulation starts at t = 0 with the body and the
+  air at 20 degC. The step and the hot start are read at 30 s to 1800 s
+  (60 readings, t = 0 not read); the hot start's prediction is 600 - 580
+  s(t), the body in equilibrium at 600 degC when the air falls to 20 degC.
+  The noise is drawn in the order of the readings from `default_rng(seed)`
+  (the evaluator's `default_rng(1000000 + seed)`). Th2 is symmetric in its
+  two time constants; a fit may end with them in either order, and the
+  report names the larger tau_a (`family.ordered_time_constants`); the
+  calibration's two draws are sorted so (4.2). The thermal sessions run S3
+  (registration 7: "scenarios run S3 unless stated").
+- **The thermal counts** (13): a withheld setting counts as passed in a
+  session when it passed for every frozen candidate, as failed when it
+  failed for any, and as not evaluable otherwise; "where the
+  identification succeeds and fails" is stated from the counts alone.
+
+**Open for the owner before the registered results are committed** (see
+the handoff note): ADR 022 admits registered results only in
+`results/registered/` beside its manifest (or a follow-up's location),
+while part 1's `manifest.yaml` is pinned by its SHA-256 in three tests and
+in the follow-up's report.
+
+**Left to be measured by the supervisor's runs** (facts, not yet known):
+the run time of each calibration (SS and MS5 of the recorded designs, the
+thermal one), of the recorded track under each method (reported in the
+results, item 4 (d) of the addendum to registration 12), and of the
+thermal scenarios; whether any recorded capture fails the gate; and the
+size of the results files against the 2 MiB and 8 MiB limits. On synthetic
+records a record's analyses take 0.5 to 2.6 s and a thermal session about
+0.2 s with its truth cached.

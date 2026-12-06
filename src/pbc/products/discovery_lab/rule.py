@@ -14,7 +14,7 @@ copy of its own.
 
 import math
 from collections.abc import Callable, Mapping, Sequence
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 
 import numpy as np
 import scipy.linalg
@@ -45,6 +45,11 @@ from pbc.products.discovery_lab.registration import (
     RESOLUTION_LOWER_LIMIT,
     SIGMA_V,
     STRUCTURAL_FRACTION,
+    THERMAL_AIR_AMPLITUDE_K,
+    THERMAL_NOISE_K,
+    THERMAL_PORT,
+    THERMAL_READ_INTERVAL_S,
+    THERMAL_READ_PERIODS,
     Scenario,
     Setting,
     calibration_scale,
@@ -61,6 +66,9 @@ OUTCOMES = (DECIDED, NOT_DISTINGUISHABLE, INCONCLUSIVE, OUTSIDE)
 BEYOND = "beyond 1024 N"
 # The case of the addendum to registration 5, named in the look's notes.
 ALONE = "R holds the top alone and 5.3 is not met (addendum to registration 5)"
+# Registration 12's secondary: when 5.1 to 5.4 do not decide.
+SECONDARY_INCONCLUSIVE = "inconclusive (secondary)"
+SECONDARY_OUTCOMES = (DECIDED, NOT_DISTINGUISHABLE, SECONDARY_INCONCLUSIVE)
 
 
 # -- 1.5 the sigma model --------------------------------------------------------
@@ -74,6 +82,14 @@ def sigma_model(
     root = math.sqrt(2.0 / CAPTURE_SAMPLES)
     o = np.asarray(observables, dtype=float)
     a = np.array([s.amplitude_v for s in settings])
+    if port == THERMAL_PORT:
+        # sigma_ln = sigma_phase = 0.05 K sqrt(2/M) / (5 K |H|), M = 3P/(10 s);
+        # the setting holds the period P.
+        period = np.array([s.frequency_hz for s in settings])
+        m = THERMAL_READ_PERIODS * period / THERMAL_READ_INTERVAL_S
+        gain = np.exp(o[:, 0])
+        s = THERMAL_NOISE_K * np.sqrt(2.0 / m) / (THERMAL_AIR_AMPLITUDE_K * gain)
+        return np.column_stack([s, s])
     if port == AMPLITUDE_PORT:
         g1 = o[:, 0]
         s_g1 = (SIGMA_V / a) * root * np.sqrt(1.0 + g1**2)
@@ -131,6 +147,64 @@ def accept(fit: Fit, readings: Sequence[Reading], looks: int) -> Acceptance:
 
 def aicc(fit: Fit) -> float:
     return fit.aicc
+
+
+NOT_APPLIED = "acceptance not applied (registration 12, secondary)"
+
+
+def not_applied(candidates: Sequence[str]) -> dict[str, Acceptance]:
+    """Registration 12's secondary: acceptance is not applied, every
+    candidate is in contention, and S is taken as C for 5.1 to 5.4 only;
+    no candidate is called "accepted" in a report."""
+    return {c: Acceptance(True, True, (NOT_APPLIED,), False) for c in candidates}
+
+
+# -- 12 the Birge-ratio secondary ----------------------------------------------------
+
+
+def birge_ratio(fits: Mapping[str, Fit]) -> tuple[str, float]:
+    """B = chi^2 / dof of the candidate with the smallest chi^2 of the
+    unscaled analysis (registration 12; the first listed on a tie), with
+    its name."""
+    best = min(fits, key=lambda c: (fits[c].chi2, list(fits).index(c)))
+    return best, fits[best].chi2 / fits[best].dof
+
+
+def widening(b: float) -> float:
+    """The factor every scaled SE is multiplied by: sqrt(B) when B > 1,
+    else 1 (registration 12)."""
+    return math.sqrt(b) if b > 1.0 else 1.0
+
+
+def widened(found: Fit, factor: float) -> Fit:
+    """``found`` with every SE of its data multiplied by ``factor``: chi^2
+    over factor^2, the information and the Jacobian's weights scaled to
+    match, the covariance (and so Sigma_pred) times factor^2. The minimum,
+    its parameters, and the residuals' autocorrelation do not move, since
+    one common factor scales every weighted residual; the fit is not
+    repeated. The accuracy of the Jacobian (the addendum to registration
+    8.2, item 3) is relative and is recomputed on the scaled readings."""
+    if factor == 1.0:
+        return found
+    f2 = factor * factor
+    return replace(
+        found,
+        chi2=found.chi2 / f2,
+        covariance=tuple(tuple(v * f2 for v in row) for row in found.covariance),
+        information=tuple(tuple(v / f2 for v in row) for row in found.information),
+        jacobian=tuple(tuple(v / factor for v in row) for row in found.jacobian),
+        a5=math.nan,
+        a6=math.nan,
+        conv=math.nan,
+    )
+
+
+def widened_readings(readings: Sequence[Reading], factor: float) -> list[Reading]:
+    """The development readings with every SE multiplied by ``factor``."""
+    return [
+        Reading(r.setting, r.values, (r.ses[0] * factor, r.ses[1] * factor))
+        for r in readings
+    ]
 
 
 # -- 4 thresholds -----------------------------------------------------------------
@@ -424,11 +498,16 @@ def decide(
     look: int,
     adaptive: bool,
     recorded: bool = False,
+    secondary: bool = False,
 ) -> Decision:
     """Registration 5 at one look, with the addendum to registration 5.
     ``adaptive`` asks for the maximising design of 6.4 when the session
     continues (strategy S3); ``recorded`` says that no new measurement is
-    available (the recorded track)."""
+    available (the recorded track). ``secondary`` is registration 12's
+    secondary analysis: every candidate is in contention (``not_applied``),
+    so 5.3's goodness-of-fit clause never holds; 5.1 to 5.4 decide as
+    registered, and where they do not decide the outcome is "inconclusive
+    (secondary)" (5.5 to 5.7 are not applied)."""
     candidates = scenario.candidates
     n_used = len(readings)
     n_left = scenario.budget - n_used
@@ -467,7 +546,9 @@ def decide(
         if a in rejected:
             continue
         if all(
-            other == a or fits[other].p < level or a in against[other]
+            other == a
+            or (not secondary and fits[other].p < level)
+            or a in against[other]
             for other in candidates
         ):
             decision.outcome, decision.decided = DECIDED, a
@@ -513,9 +594,16 @@ def decide(
     decision.nested_in_r = tuple(nested_pairs)
     others = [b for b in r if b != top]
     if not others:
-        return _alone(decision, against, candidates, top, adaptive, recorded)
+        found = _alone(decision, against, candidates, top, adaptive, recorded)
+        if secondary:
+            found.outcome, found.tie_group = SECONDARY_INCONCLUSIVE, (top,)
+        return found
     if not nested_pairs and all(structural_of[b] for b in others):
         decision.outcome = NOT_DISTINGUISHABLE
+        decision.tie_group = tuple(r)
+        return decision
+    if secondary:  # 5.1 to 5.4 do not decide (registration 12)
+        decision.outcome = SECONDARY_INCONCLUSIVE
         decision.tie_group = tuple(r)
         return decision
 
@@ -764,9 +852,13 @@ def power_bound(dof: int, m: int) -> float | None:
 
 
 def _widest(a: np.ndarray) -> float:
-    """sqrt of the largest eigenvalue of a a' (0 for no columns)."""
+    """sqrt of the largest eigenvalue of a a' (0 for no columns; nan when an
+    entry is not finite, which ``numpy.linalg.eigvalsh`` would not report:
+    the setting is then not computable, "non-finite", by check (3))."""
     if a.shape[1] == 0:
         return 0.0
+    if not np.all(np.isfinite(a)):
+        return math.nan
     return math.sqrt(max(float(np.linalg.eigvalsh(a @ a.T).max()), 0.0))
 
 
@@ -988,6 +1080,45 @@ def unavailable(label: str, dof: int, found: Fit, m: int) -> Assessment:
         a6=found.a6,
         conv=found.conv,
         n_unresolved=int(res.unresolved.sum()),
+        rho_g=math.nan,
+        rho_f=math.nan,
+        refinement=math.nan,
+        z=(),
+    )
+
+
+NO_OSCILLATION = "predicts no oscillation (registration 8.3)"
+
+
+def no_oscillation(label: str, dof: int, found: Fit, m: int) -> Assessment:
+    """A withheld setting whose scored observable is a ring-down's f0 and
+    Q, where the frozen candidate predicts no oscillation: it fails that
+    setting with the reason (registration 8.3). The addendum to
+    registration 8.2 changes no other rule, so 8.3 stands; it applies to
+    an available measurement (an unavailable one is ``unavailable``'s,
+    item 5 (0)) and before the addendum's checks (1) to (4), which need a
+    prediction. d^2, rho_g, rho_f, and the refinement are not computed;
+    the unresolved-direction flag is the fit's (n_u >= 1), and the
+    low-power flag, which needs the prediction's width, is not set."""
+    found_bound = power_bound(dof, m)
+    res = resolution(found)
+    n_u = int(res.unresolved.sum())
+    return Assessment(
+        setting=label,
+        outcome=FAILED,
+        reason=NO_OSCILLATION,
+        d2=math.nan,
+        dof=dof,
+        limit=chi2_quantile(withheld_level(m), dof),
+        bound=found_bound if found_bound is not None else 0.0,
+        power_reachable=found_bound is not None,
+        low_power=False,
+        unresolved_direction=n_u >= 1,
+        tau=res.tau,
+        a5=found.a5,
+        a6=found.a6,
+        conv=found.conv,
+        n_unresolved=n_u,
         rho_g=math.nan,
         rho_f=math.nan,
         refinement=math.nan,

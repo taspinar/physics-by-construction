@@ -1,0 +1,16 @@
+# The repository files that modules of this package read by paths the input
+# digest of a lesson cannot follow (ADR 014 decision 1, addendum of F155).
+# The digest of a lesson that reaches a module named here covers these
+# paths and this file.
+
+# The recorded track (part 2a, registration 12): the published records R1
+# to R3, read in place through REPOSITORY / Record.directory, and item 4 of
+# the addendum to registration 12 (MS5's limits), read from its byte copy.
+[modules."recorded.py"]
+reads = [
+  "data/samples/ad3-rlc-pilot/capacitor",
+  "data/samples/ad3-bench-2026-11/exports/2026-11-26-series-rlc",
+  "data/samples/ad3-bench-2026-11/exports/2026-11-26-led-pair",
+  "data/samples/ad3-bench-2026-11/exports/2026-11-26-led-pair-run2",
+  "products/discovery-lab/registration-addendum-12.md",
+]
