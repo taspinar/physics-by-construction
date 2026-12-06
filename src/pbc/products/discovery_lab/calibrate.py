@@ -93,9 +93,16 @@ class Calibration:
 
     @property
     def key(self) -> str:
+        """(ordered pair, port, design), and for a recorded design also
+        its record: each record has its own calibration, simulated with its
+        own SEs, even where two records share their settings (the owner's
+        decision of 2026-12-06 on registration 12, R3's two runs). A
+        calibration without recorded SEs keeps the key of registration 4.2,
+        so part 1's and the follow-up's keys and draws are unchanged."""
         sc = self.scenario
         design = rule.design_key(sc.port, sc.nodes, self.settings)
-        return f"{self.a}|{self.b}|{sc.port}|{design}"
+        key = f"{self.a}|{self.b}|{sc.port}|{design}"
+        return key if self.ses is None else f"{key}|{self.run}"
 
 
 def ordered_pairs(candidates: Sequence[str]) -> Iterable[tuple[str, str]]:
@@ -350,16 +357,21 @@ def thresholds(
     scenario: Scenario,
     data: dict[str, Any],
     design: Sequence[Setting] | None = None,
+    record: str | None = None,
 ) -> rule.Thresholds:
     """T(A, B) of ``scenario`` from the calibration file: the q of every
     calibrated ordered pair of its candidates at its port and S1 design, or
-    at the recorded ``design`` (registration 12), with the scenario's L."""
+    at the recorded ``design`` of ``record`` (registration 12; each record
+    its own calibration), with the scenario's L."""
+    if (design is None) != (record is None):
+        raise ValueError("a recorded design needs its record, and only it")
     by_key = {e["key"]: e["q"] for e in data["calibrations"]}
     calibrated = {}
     for a, b in ordered_pairs(scenario.candidates):
-        key = Calibration(
-            a, b, "", scenario, None if design is None else tuple(design)
-        ).key
+        if design is None:
+            key = Calibration(a, b, "", scenario).key
+        else:  # the key of a recorded design: its SEs do not enter it
+            key = Calibration(a, b, record, scenario, tuple(design), ()).key
         if key not in by_key:
             raise KeyError(f"no calibration of {a} against null {b} at this design")
         calibrated[(a, b)] = by_key[key]

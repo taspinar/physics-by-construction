@@ -46,13 +46,16 @@ lean/.lake/
 # (python -m <experiment> results); it is the reader's, never committed.
 results/
 # The exceptions: the registered results of a product's scientific
-# experiment and of a registered follow-up, beside their manifest (ADR 022
-# decision 8 as amended on 2026-11-30 and 2026-12-03, I6); the rest of a
-# product's results/, a follow-up's subdirectories included, stays the
-# reader's.
+# experiment, of its parts 2a and 2b, and of a registered follow-up, beside
+# their manifest (ADR 022 decision 8 as amended on 2026-11-30, 2026-12-03,
+# and 2026-12-06, I6); the rest of a product's results/, the subdirectories
+# of a part's or a follow-up's location included, stays the reader's.
 !/products/*/results/
 /products/*/results/*
 !/products/*/results/registered/
+!/products/*/results/registered-2a/
+!/products/*/results/registered-2b/
+/products/*/results/registered-2[ab]/*/
 !/products/*/results/followup-[1-9]*/
 /products/*/results/followup-[1-9]*/*/
 

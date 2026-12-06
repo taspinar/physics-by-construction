@@ -450,9 +450,35 @@ def test_the_recorded_calibrations_continue_the_generator(root):
         ("F6'", "F0"),
         ("F0", "F6'"),
     ]  # F6 within F6' uncalibrated
-    # R3's second run has the first run's development settings, so its
-    # calibrations repeat the first run's and draw nothing.
-    assert [c.run for c in ordered[len(earlier) :]].count("R3 run 2") == 0
+    # Each record has its own calibrations, R3's second run too (the
+    # owner's decision of 2026-12-06): none is left out as a repeat, and
+    # run 2's are simulated with its own SEs.
+    assert ordered[len(earlier) :] == new
+    run1 = [c for c in new if c.run == "R3 run 1"]
+    run2 = [c for c in new if c.run == "R3 run 2"]
+    assert [(c.a, c.b) for c in run2] == led
+    assert {c.key for c in run1}.isdisjoint(c.key for c in run2)
+    assert [c.ses for c in run2] == [
+        tuple(tuple(r.ses) for r in recorded.design_of(by_key("R3 run 2"), root)[1])
+    ] * len(run2)
+    assert len(points) == len(ordered)
+
+
+def test_part_1s_and_the_followups_calibration_keys_are_unchanged():
+    """A calibration without recorded SEs keeps the key of registration
+    4.2: the keys of part 1's plan are exactly those of the registered
+    calibration file and of the follow-up's MS5 calibration, so their
+    draws and results are those committed (the owner's decision of
+    2026-12-06, R3's two runs)."""
+    keys = [c.key for c in calibrate.plan(calibrate.part1_runs())]
+    results = REPO / "products/discovery-lab/results"
+    for name in ("registered/calibration.json", "followup-647/calibration-ms5.json"):
+        data = json.loads((results / name).read_text())
+        assert [e["key"] for e in data["calibrations"]] == keys, name
+    # And part 1's thresholds read from them as before.
+    run = calibrate.part1_runs()[0]
+    data = json.loads((results / "registered/calibration.json").read_text())
+    assert calibrate.thresholds(run.scenario, data).calibrated
 
 
 def test_a_recorded_data_set_takes_the_records_ses(root):
@@ -469,7 +495,9 @@ def test_a_recorded_data_set_takes_the_records_ses(root):
 def test_the_thresholds_of_a_recorded_scenario_have_one_look(root, unit_calibration):
     record = by_key("R1")
     scenario, _ = recorded.design_of(record, root)
-    th = calibrate.thresholds(scenario, unit_calibration, scenario.development)
+    th = calibrate.thresholds(
+        scenario, unit_calibration, scenario.development, record.key
+    )
     assert th.looks == 1
     assert th("F2", "F1") == pytest.approx(rg.chi2_quantile(1 - rg.ALPHA, 1))
 
@@ -517,6 +545,10 @@ def test_the_report_presents_the_four_combinations_and_the_like_pairs(
     for x, y, what in recorded.PAIRS:
         assert f"- {x} against {y}, {what}:" in text
     assert "## MS5's limits (addendum to registration 12, item 4)" in text
+    # The owner's decision 3a: the disclosure, stated as a limitation.
+    assert "## Limitation: values displayed before the one look" in text
+    assert recorded.DISCLOSURE in text
+    assert "No fit, chi^2, statistic, figure, or outcome was computed" in text
     assert recorded.ms5_limits(root) in text
     assert "outcome of" in text and "record" in text
 

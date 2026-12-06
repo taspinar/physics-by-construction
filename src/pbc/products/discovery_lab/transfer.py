@@ -770,11 +770,36 @@ def thresholds(run: Run, data: dict[str, Any]) -> rule.Thresholds:
     return calibrate.thresholds(run.scenario, data)
 
 
+def _candidate_tally(
+    candidate: str, label: str, sessions: Sequence[Mapping[str, Any]]
+) -> dict[str, int]:
+    """For one candidate and one withheld setting: the sessions in which the
+    candidate was frozen and the setting passed, failed, or was not
+    evaluable for it, and the sessions in which it was not frozen."""
+    tally = {"passed": 0, "failed": 0, "not evaluable": 0, "not frozen": 0}
+    for s in sessions:
+        frozen = [f for f in s["frozen"] if f["candidate"] == candidate]
+        if not frozen:
+            tally["not frozen"] += 1
+            continue
+        found = [a["outcome"] for a in frozen[0]["settings"] if a["setting"] == label]
+        if found == [rule.PASSED]:
+            tally["passed"] += 1
+        elif found == [rule.FAILED]:
+            tally["failed"] += 1
+        else:
+            tally["not evaluable"] += 1
+    return tally
+
+
 def counts(run: Run, sessions: Sequence[Mapping[str, Any]]) -> dict[str, Any]:
     """The counts of each outcome and of each withheld setting's outcome
-    (registration 13), over every session of the run: a setting counts as
-    passed in a session when it passed for every frozen candidate, as
-    failed when it failed for any, and as not evaluable otherwise."""
+    (registration 13), over every session of the run. Aggregated: a setting
+    counts as passed in a session when it passed for every frozen
+    candidate, as failed when it failed for any, and as not evaluable
+    otherwise. Beside it, per frozen candidate: the setting's outcome for
+    that candidate in the sessions in which it was frozen (the owner's
+    decision of 2026-12-06, both counts)."""
     outcomes: dict[str, int] = {}
     for s in sessions:
         name = s["outcome"]
@@ -801,6 +826,11 @@ def counts(run: Run, sessions: Sequence[Mapping[str, Any]]) -> dict[str, Any]:
             else:
                 tally["not evaluable"] += 1
         settings[label] = tally
+    per_candidate = {
+        c: {setting_label(w): _candidate_tally(c, setting_label(w), sessions)
+            for w in run.scenario.withheld}
+        for c in run.scenario.candidates
+    }  # fmt: skip
     categories: dict[str, int] = {}
     for s in sessions:
         key = s["withheld_category"] or "none"
@@ -814,6 +844,7 @@ def counts(run: Run, sessions: Sequence[Mapping[str, Any]]) -> dict[str, Any]:
         "sessions": len(sessions),
         "outcomes": outcomes,
         "withheld_settings": settings,
+        "withheld_settings_per_candidate": per_candidate,
         "withheld_categories": categories,
         "sessions_without_th_res_in_the_outcome": th_res_out,
         "probed_withheld": sum(s["withheld_probed"] for s in sessions),
@@ -839,6 +870,16 @@ def where(run: Run, tally: Mapping[str, Any]) -> list[str]:
             f"{run.key}, {label}: passed in {t['passed']}, failed in {t['failed']},"
             f" not evaluable in {t['not evaluable']} of {n} sessions."
         )
+    for candidate, by_setting in tally["withheld_settings_per_candidate"].items():
+        for label, t in by_setting.items():
+            frozen = n - t["not frozen"]
+            if frozen == 0:
+                continue
+            lines.append(
+                f"{run.key}, {label}, for {candidate} where frozen: passed in"
+                f" {t['passed']}, failed in {t['failed']}, not evaluable in"
+                f" {t['not evaluable']} of {frozen} sessions."
+            )
     lines.append(
         f"{run.key}: Th-res is neither decided nor in the outcome's group in"
         f" {tally['sessions_without_th_res_in_the_outcome']} of {n} sessions."
@@ -1045,9 +1086,14 @@ def write_report(path: Path, results: Mapping[str, Any]) -> None:
     path.write_text("\n".join(lines), encoding="utf-8")
 
 
-def report(results_dir: Path) -> Path:
+def report(results_dir: Path, out: Path | None = None) -> Path:
+    """Write the thermal report and its figure from the results file in
+    ``results_dir`` to ``out`` (beside it by default; the command writes them
+    to the reader's ``results/``, never into a registered location)."""
     results = json.loads((results_dir / FILE).read_text(encoding="utf-8"))
-    path = results_dir / REPORT
+    out = results_dir if out is None else out
+    out.mkdir(parents=True, exist_ok=True)
+    path = out / REPORT
     write_report(path, results)
-    draw(results_dir / FIGURE, results)
+    draw(out / FIGURE, results)
     return path

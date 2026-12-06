@@ -299,11 +299,15 @@ uv run python -m pbc.products.discovery_lab recorded --method MS5
 uv run python -m pbc.products.discovery_lab recorded-report
 ```
 
-They write `results/calibration-recorded-ss.json`,
-`results/calibration-recorded-ms5.json`, `results/recorded-ss.json`,
-`results/recorded-ms5.json`, and `results/recorded-report.md` with one
-figure of the withheld evaluation per record (the ledgers of every analysis
-go to `results/recorded-<method>-ledgers/`). The candidate receives only
+They write `results/registered-2a/calibration-recorded-ss.json`,
+`calibration-recorded-ms5.json`, `recorded-ss.json`, and
+`recorded-ms5.json` there, each named with its SHA-256 in the
+`manifest.yaml` beside them (the ledgers of every analysis go to
+`results/registered-2a/recorded-<method>-ledgers/`, which Git ignores), and
+`recorded-report` writes `results/recorded-report.md` with one figure of
+the withheld evaluation per record. `--results DIR` writes to a directory
+of your own instead, without a manifest. Each record, R3's second run
+included, has its own calibration simulated with its own SEs. The candidate receives only
 the `raw.csv` rows of the development records and each capture's
 frequency, amplitude, sample rate, sample count, and declared series
 resistance; the withheld records are read after the freeze. The published
@@ -323,10 +327,12 @@ uv run python -m pbc.products.discovery_lab thermal
 uv run python -m pbc.products.discovery_lab thermal-report
 ```
 
-They write `results/calibration-thermal.json`, `results/thermal.json` (40
-sessions per scenario with the counts of each outcome and of each withheld
-setting's outcome; no count is a requirement), and `results/thermal-report.md`
-with `fig-thermal-transfer.svg`. The thermal calibration continues the one
+They write `results/registered-2b/calibration-thermal.json` and
+`thermal.json` (40 sessions per scenario with the counts of each outcome
+and of each withheld setting's outcome, aggregated and per frozen
+candidate; no count is a requirement) with their `manifest.yaml`, and
+`thermal-report` writes `results/thermal-report.md` with
+`fig-thermal-transfer.svg`. The thermal calibration continues the one
 generator of registration 4.2 after part 1's calibrations and the recorded
 designs' (which it reads from the published records: their settings and
 SEs, never a fit).
@@ -355,7 +361,11 @@ SEs, never a fit).
   on the family and never changes it, and an MS5 result never does either.
   R2's withheld ring-down is a derived record (f0 and Q from
   `measurements.csv`), not recomputed from raw. The probe's capacitance is
-  absorbed in the identified C and f0.
+  absorbed in the identified C and f0. Before the registered look, while
+  the files' formats were read to write the code, a few published values
+  were displayed (two rows of R2's `measurements.csv`, the G1 column of
+  both R3 runs, about 30 raw sample rows of the pilot); nothing was
+  computed from them, and the report states it as a limitation.
 - The transfer exercise (part 2b) is the exact thermal-electrical RC
   analogy in simulation: it supports no claim about other mathematical
   structures, real thermal data, or physical understanding beyond the

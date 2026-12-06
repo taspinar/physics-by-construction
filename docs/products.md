@@ -1485,11 +1485,41 @@ method, and item 4 of the addendum (MS5's limits) beside every MS5 result.
 The calibration of the recorded designs (`recorded-calibrate`) is
 registration 4.2 at each record's development settings with the record's
 SEs and L = 1, continuing the one generator after part 1's 22
-calibrations (`calibrate.run_continued`); a design is its settings, so
-when R3's second run has the first run's valid development settings, its
-calibrations are the first run's and draw nothing. The repository
+calibrations (`calibrate.run_continued`). Each record has its own
+calibrations, simulated with its own SEs: the key of a recorded
+calibration names its record, so R3's second run is calibrated with its
+own SEs even where its valid development settings equal the first run's
+(the owner's decision of 2026-12-06); a calibration without recorded SEs
+keeps the key of registration 4.2, so part 1's and the follow-up's
+calibrations and draws are unchanged. The repository
 paths `recorded.py` reads are declared in
 `src/pbc/products/discovery_lab/digest-inputs.toml` (ADR 014 addendum).
+
+**The readings the owner decided before the first look (2026-12-06).**
+Where the registered text left room, the owner decided, after review round
+1 of pull request 683 and before any registered computation, recorded in
+the body of Issue #642: (1) each R3 run has its own calibration with its
+own SEs (above); (2) G of a recorded scenario is every sine or amplitude
+setting of the record, development and withheld, as in the simulated
+scenarios, and N is the number of valid development readings; (3) the
+goodness-of-fit clause of 5.3 is not applied in the secondary, so every
+candidate is in contention; (4) on R2's ring-down, registration 8.3's
+no-oscillation check comes first, then checks (1) to (4) of the addendum to
+8.2; (5) the thermal counts of the withheld settings are given both
+aggregated and per frozen candidate (below).
+
+**Where the results are committed.** The commands of part 2a write to
+`products/discovery-lab/results/registered-2a/` and those of part 2b to
+`results/registered-2b/` (ADR 022 decision 8 as amended on 2026-12-06),
+and bring the `manifest.yaml` there up to date after every file they write
+(`pbc.products.discovery_lab.manifest`: the registration digest, the code
+identity, a provenance step per command, and the SHA-256 of every JSON
+file). The ledgers of the recorded track lie in a subdirectory there that
+Git ignores; the reports and figures are regenerated into the reader's
+`results/`. Part 1's `results/registered/` is not touched. Part 2a's
+report states, as a limitation, what a session displayed of the published
+records before the registered look (`recorded.DISCLOSURE`, the owner's
+decision 3a of 2026-12-06).
 
 **The transfer exercise (part 2b; registration 13).** `transfer.py` wraps
 `pbc.discovery.thermal_transfer` (unchanged) in a thermal bench: the air
@@ -1507,7 +1537,9 @@ are predicted from the frozen linear model's step response. Sessions run
 the adaptive strategy S3 under the thermal calibration (`thermal-calibrate`,
 which continues the generator after the recorded designs'); `thermal`
 reports for TH-a and TH-b over the noise seeds 1 to 40 the counts of each
-outcome and of each withheld setting's outcome, and where the
+outcome and of each withheld setting's outcome, aggregated over the
+frozen candidates (failed when any failed) and beside it per frozen
+candidate (`withheld_settings_per_candidate`), and where the
 identification succeeds and fails, from the counts alone; no count is a
 requirement. `transfer.ci_subset` recomputes the noise seeds 1 and 2 of
 both scenarios against the results file (registration 14), comparing the

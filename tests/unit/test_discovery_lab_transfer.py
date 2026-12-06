@@ -7,6 +7,7 @@ uncalibrated thresholds (T_seq) where a session runs, and compute no
 registered result.
 """
 
+import hashlib
 import json
 import math
 import sys
@@ -14,6 +15,7 @@ from pathlib import Path
 
 import numpy as np
 import pytest
+import yaml
 
 from pbc.agents.messages import ToolCall
 from pbc.products.discovery_lab import calibrate, recorded, rule, transfer
@@ -241,9 +243,60 @@ def test_the_results_file_counts_every_withheld_setting(small_results):
             transfer.setting_label(w) for w in run.scenario.withheld
         ]
         assert all(sum(t.values()) == 1 for t in settings.values())
+        per = entry["counts"]["withheld_settings_per_candidate"]
+        assert list(per) == list(run.scenario.candidates)
+        assert all(
+            list(by) == list(settings)
+            and all(sum(t.values()) == 1 for t in by.values())
+            for by in per.values()
+        )
         assert sum(entry["counts"]["outcomes"].values()) == 1
         assert any("Th-res" in line for line in entry["where"])
     assert found["statements"] == list(transfer.STATEMENTS)
+
+
+def test_the_withheld_counts_are_given_per_frozen_candidate_beside_the_aggregate():
+    # The owner's decision of 2026-12-06: the aggregated count (failed when
+    # any frozen candidate failed) and beside it the count per candidate.
+    run = run_of("TH-a")
+    first, second = (transfer.setting_label(w) for w in run.scenario.withheld[:2])
+
+    def frozen(candidate, a, b):
+        return {
+            "candidate": candidate,
+            "settings": [
+                {"setting": first, "outcome": a},
+                {"setting": second, "outcome": b},
+            ],
+        }
+
+    base = {"outcome": "x", "decided": None, "label": None, "tie_group": None,
+            "withheld_category": None, "withheld_probed": 0,
+            "simulated_hours": 1.0}  # fmt: skip
+    sessions = [
+        base | {"frozen": [frozen("Th1", rule.PASSED, rule.FAILED),
+                           frozen("Th2", rule.FAILED, rule.FAILED)]},
+        base | {"frozen": [frozen("Th1", rule.PASSED, rule.NOT_EVALUABLE)]},
+    ]  # fmt: skip
+    tally = transfer.counts(run, sessions)
+    aggregate = tally["withheld_settings"]
+    assert aggregate[first] == {"passed": 1, "failed": 1, "not evaluable": 0}
+    per = tally["withheld_settings_per_candidate"]
+    assert per["Th1"][first] == {
+        "passed": 2, "failed": 0, "not evaluable": 0, "not frozen": 0
+    }  # fmt: skip
+    assert per["Th1"][second] == {
+        "passed": 0, "failed": 1, "not evaluable": 1, "not frozen": 0
+    }  # fmt: skip
+    assert per["Th2"][first] == {
+        "passed": 0, "failed": 1, "not evaluable": 0, "not frozen": 1
+    }  # fmt: skip
+    assert per["Th-res"][first]["not frozen"] == 2
+    lines = transfer.where(run, tally)
+    assert any(f"{first}, for Th1 where frozen: passed in 2" in x for x in lines)
+    assert any(f"{first}, for Th2 where frozen:" in x and "of 1 sessions" in x
+               for x in lines)  # fmt: skip
+    assert not any("for Th-res where frozen" in x for x in lines)
 
 
 def test_the_ci_subset_recomputes_and_reports_a_deviation(small_results):
@@ -287,3 +340,85 @@ def test_the_thermal_report_and_its_figure(small_results):
     figure = (directory / transfer.FIGURE).read_bytes()
     transfer.report(directory)
     assert (directory / transfer.FIGURE).read_bytes() == figure
+
+
+# -- the registered locations of parts 2a and 2b (ADR 022, 2026-12-06) --
+
+
+def test_the_commands_write_to_the_parts_locations_with_a_checked_manifest(
+    tmp_path, monkeypatch
+):
+    """The default ``--results`` of the commands of parts 2a and 2b are
+    ``results/registered-2a/`` and ``results/registered-2b/``; after a file
+    is written, the manifest there names it with its SHA-256 in the form the
+    committed-artifact check admits, and the reports go to the reader's
+    ``results/``."""
+    from support import lesson_checks
+
+    from pbc.products.discovery_lab import __main__ as cli
+    from pbc.products.discovery_lab import manifest
+
+    defaults = {}
+    seen = {}
+
+    def capture(*args, **kwargs):
+        seen["args"] = args
+        raise SystemExit(0)
+
+    for argv in (
+        ["recorded-calibrate", "--method", "SS"],
+        ["recorded", "--method", "MS5"],
+        ["recorded-report"],
+        ["thermal-calibrate"],
+        ["thermal"],
+        ["thermal-report"],
+    ):
+        monkeypatch.setattr(cli.recorded, "run_calibration", capture)
+        monkeypatch.setattr(cli.recorded, "run", capture)
+        monkeypatch.setattr(cli.recorded, "report", capture)
+        monkeypatch.setattr(cli.transfer, "run_calibration", capture)
+        monkeypatch.setattr(cli.transfer, "run", capture)
+        monkeypatch.setattr(cli.transfer, "report", capture)
+        with pytest.raises(SystemExit):
+            cli.main(argv)
+        defaults[argv[0]] = Path(seen["args"][0])
+    assert defaults["recorded-calibrate"].parent == cli.REGISTERED_2A
+    assert defaults["recorded"].parent == cli.REGISTERED_2A
+    assert defaults["recorded-report"] == cli.REGISTERED_2A
+    assert defaults["thermal-calibrate"].parent == cli.REGISTERED_2B
+    assert defaults["thermal"].parent == cli.REGISTERED_2B
+    assert defaults["thermal-report"] == cli.REGISTERED_2B
+    monkeypatch.undo()
+
+    # A file written by a command, and the manifest the command writes.
+    location = tmp_path / "products/discovery-lab/results/registered-2b"
+
+    def calibrate_stub(path, *args, **kwargs):
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text('{"calibrations": []}\n')
+
+    monkeypatch.setattr(cli.transfer, "run_calibration", calibrate_stub)
+    assert cli.main(["thermal-calibrate", "--results", str(location)]) == 0
+    data = yaml.safe_load((location / manifest.NAME).read_text())
+    named = data["files"][transfer.CALIBRATION_FILE]
+    content = (location / transfer.CALIBRATION_FILE).read_bytes()
+    assert named["sha256"] == hashlib.sha256(content).hexdigest()
+    assert data["registration"] == rg.DIGEST
+    assert data["provenance"][-1]["command"].endswith("thermal-calibrate")
+    relative = Path("products/discovery-lab/results/registered-2b") / manifest.NAME
+    problems, names, _ = lesson_checks._manifest_problems(tmp_path, relative)
+    assert problems == [] and names == {transfer.CALIBRATION_FILE: named["sha256"]}
+
+    # Another directory is the reader's: no manifest.
+    other = tmp_path / "mine"
+    assert cli.main(["thermal-calibrate", "--results", str(other)]) == 0
+    assert not (other / manifest.NAME).exists()
+    with pytest.raises(ValueError):
+        manifest.update(other, "thermal-calibrate", 0.0)
+
+
+def test_the_thermal_report_goes_to_the_readers_directory(small_results, tmp_path):
+    directory, _, _, _ = small_results
+    out = tmp_path / "out"
+    path = transfer.report(directory, out=out)
+    assert path == out / transfer.REPORT and (out / transfer.FIGURE).is_file()

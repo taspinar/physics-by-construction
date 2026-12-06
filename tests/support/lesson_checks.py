@@ -1147,14 +1147,18 @@ PRODUCT_FIXTURES = "fixtures"
 _PRODUCT_TRACE = re.compile(r"[a-z0-9]+(?:-[a-z0-9]+)*\.json")
 # The registered results of a product's scientific experiments (ADR 022
 # decision 8 and ADR 002 condition 2 as amended on 2026-11-30, Issue #642,
-# and on 2026-12-03, Issue #662; I6): products/<product>/results/registered/
-# and, for a registered follow-up, products/<product>/results/followup-<issue>/,
-# each file directly beside the manifest there and named in it with its
-# SHA-256, under one storage limit summed over every product and location.
+# on 2026-12-03, Issue #662, and on 2026-12-06, Issue #642; I6):
+# products/<product>/results/registered/, the parts' registered-2a/ and
+# registered-2b/ (the recorded track and the transfer exercise of F148, each
+# with a manifest of the same form), and, for a registered follow-up,
+# products/<product>/results/followup-<issue>/, each file directly beside the
+# manifest there and named in it with its SHA-256, under one storage limit
+# summed over every product and location.
 # Every other file under a product's results/ is the reader's output and
 # never committed.
 PRODUCT_RESULTS = "results"
 REGISTERED_RESULTS = "registered"
+REGISTERED_PART_RESULTS = ("registered-2a", "registered-2b")
 FOLLOWUP_RESULTS = re.compile(r"followup-[1-9][0-9]*")
 RESULTS_MANIFEST = "manifest.yaml"
 REGISTERED_FILE_LIMIT = 2 * 1024 * 1024
@@ -1216,10 +1220,12 @@ def _in_product_results(path: Path) -> bool:
 
 def _results_location(path: Path) -> bool:
     """Whether ``path`` lies directly in an admitted results location of a
-    product: ``results/registered/`` or ``results/followup-<issue>/``."""
+    product: ``results/registered/``, ``results/registered-2a/``,
+    ``results/registered-2b/``, or ``results/followup-<issue>/``."""
     parts = path.parts
     return len(parts) == 5 and (
         parts[3] == REGISTERED_RESULTS
+        or parts[3] in REGISTERED_PART_RESULTS
         or FOLLOWUP_RESULTS.fullmatch(parts[3]) is not None
     )
 
@@ -1229,7 +1235,9 @@ def _registered_results(repository: Path, files: list[Path]) -> list[Violation]:
     ``results/``.
 
     Admitted are, per product, the manifest ``results/registered/manifest.yaml``
-    with its registration digest, code identity, provenance, and files, and
+    with its registration digest, code identity, provenance, and files (and
+    a manifest of the same form in ``results/registered-2a/`` and
+    ``results/registered-2b/``, the parts' own locations), and
     the manifest ``results/followup-<issue>/manifest.yaml`` of a registered
     follow-up with its registration digest, provenance, files, and parts,
     each part with its code identity; and each file directly beside a
@@ -1256,7 +1264,9 @@ def _registered_results(repository: Path, files: list[Path]) -> list[Violation]:
                     path.as_posix(),
                     f"{PRODUCTS}/<product>/{PRODUCT_RESULTS}/ is the reader's"
                     " output and never committed; only the registered results"
-                    f" in {PRODUCT_RESULTS}/{REGISTERED_RESULTS}/ and in"
+                    f" in {PRODUCT_RESULTS}/{REGISTERED_RESULTS}/,"
+                    f" {PRODUCT_RESULTS}/registered-2a/,"
+                    f" {PRODUCT_RESULTS}/registered-2b/, and"
                     f" {PRODUCT_RESULTS}/followup-<issue>/, named in the"
                     f" {RESULTS_MANIFEST} there, are",
                 )
@@ -1264,7 +1274,7 @@ def _registered_results(repository: Path, files: list[Path]) -> list[Violation]:
     total = 0
     for location, paths in sorted(by_location.items()):
         manifest = location / RESULTS_MANIFEST
-        followup = location.name != REGISTERED_RESULTS
+        followup = FOLLOWUP_RESULTS.fullmatch(location.name) is not None
         problems, named, archived = _manifest_problems(repository, manifest, followup)
         violations += [
             Violation("registered-result", manifest.as_posix(), p) for p in problems
@@ -1410,9 +1420,11 @@ def check_committed_files(repository: Path) -> list[Violation]:
     ``products/`` is reported like any other stored output.
 
     And the locations of committed results (ADR 022 decision 8 as amended
-    on 2026-11-30, Issue #642, and on 2026-12-03, Issue #662):
-    ``products/<product>/results/registered/``, the results of a scientific
-    experiment registered beforehand, and
+    on 2026-11-30, Issue #642, on 2026-12-03, Issue #662, and on
+    2026-12-06, Issue #642): ``products/<product>/results/registered/``, the
+    results of a scientific experiment registered beforehand, the parts'
+    ``results/registered-2a/`` and ``results/registered-2b/`` with their own
+    manifests, and
     ``products/<product>/results/followup-<issue>/``, those of a registered
     follow-up, each file named with its SHA-256 in the manifest beside it,
     within the storage limits summed over every product and location

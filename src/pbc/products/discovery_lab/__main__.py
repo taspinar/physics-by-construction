@@ -40,13 +40,20 @@ combinations from both results files. ``thermal-calibrate`` computes the
 thermal calibration (SS), continuing the generator after the recorded
 designs'; ``thermal`` runs TH-a and TH-b; ``thermal-report`` writes their
 report and figure. Each calibration comes before every run that uses it.
-They write to ``--results`` (the reader's ``results/`` by default); the
-published records are read only.
+The commands of part 2a write to ``results/registered-2a/`` and those of
+part 2b to ``results/registered-2b/`` by default (ADR 022 decision 8 as
+amended on 2026-12-06), each bringing the ``manifest.yaml`` there up to
+date after every file (``manifest``); ``--results`` names another
+directory, whose files are the reader's and get no manifest. The reports
+and figures are regenerated from the results files into the reader's
+``results/`` (``--out``), never beside them. The published records are read
+only.
 """
 
 import argparse
 import json
 import sys
+import time
 import tomllib
 from pathlib import Path
 
@@ -56,6 +63,7 @@ from pbc.products.discovery_lab import (
     compare,
     controls,
     followup_runs,
+    manifest,
     recorded,
     report,
     transfer,
@@ -73,6 +81,8 @@ from pbc.products.discovery_lab.session import run_session
 PRODUCT = Path("products/discovery-lab")
 RESULTS = PRODUCT / "results"
 REGISTERED = RESULTS / "registered"
+REGISTERED_2A = RESULTS / "registered-2a"
+REGISTERED_2B = RESULTS / "registered-2b"
 FIXTURE = PRODUCT / "fixtures" / agent.FIXTURE
 
 
@@ -146,13 +156,23 @@ def main(argv: list[str] | None = None) -> int:
     for name in ("recorded-calibrate", "recorded"):
         p = sub.add_parser(name)
         p.add_argument("--method", choices=METHODS, required=True)
-        p.add_argument("--results", type=Path, default=RESULTS)
+        p.add_argument("--results", type=Path, default=REGISTERED_2A)
     for name in ("recorded-report", "thermal-calibrate", "thermal", "thermal-report"):
         p = sub.add_parser(name)
-        p.add_argument("--results", type=Path, default=RESULTS)
+        default = REGISTERED_2A if name == "recorded-report" else REGISTERED_2B
+        p.add_argument("--results", type=Path, default=default)
         if name == "thermal":
             p.add_argument("--only", nargs="*", default=None)
+        if name.endswith("-report"):
+            p.add_argument("--out", type=Path, default=RESULTS)
     args = parser.parse_args(argv)
+    started = time.perf_counter()
+
+    def registered(command: str, produced: dict[str, str]) -> None:
+        """The manifest of a part's registered location, after its files."""
+        if args.results.name in manifest.LOCATIONS:
+            seconds = time.perf_counter() - started
+            manifest.update(args.results, command, seconds, produced)
 
     if args.command == "calibrate":
         calibrate.run(args.results / calibrate.FILE)
@@ -177,26 +197,45 @@ def main(argv: list[str] | None = None) -> int:
     elif args.command == "followup":
         return followup_runs.run_from(args)
     elif args.command == "recorded-calibrate":
-        path = args.results / recorded.CALIBRATION_FILES[args.method]
-        recorded.run_calibration(path, args.method)
+        name = recorded.CALIBRATION_FILES[args.method]
+        recorded.run_calibration(args.results / name, args.method)
+        registered(
+            f"recorded-calibrate --method {args.method}",
+            {name: f"the calibration of the recorded designs under {args.method}"},
+        )
     elif args.command == "recorded":
+        name = recorded.FILES[args.method]
         recorded.run(
-            args.results / recorded.FILES[args.method],
+            args.results / name,
             args.results / recorded.CALIBRATION_FILES[args.method],
             args.method,
+            out_dir=args.results / f"recorded-{args.method.lower()}-ledgers",
+        )
+        registered(
+            f"recorded --method {args.method}",
+            {name: f"the recorded track under {args.method}, one look per record"},
         )
     elif args.command == "recorded-report":
-        print(f"the report is in {recorded.report(args.results)}")
+        path = recorded.report(args.results, out=args.out)
+        print(f"the report is in {path}")
     elif args.command == "thermal-calibrate":
         transfer.run_calibration(args.results / transfer.CALIBRATION_FILE)
+        registered(
+            "thermal-calibrate",
+            {transfer.CALIBRATION_FILE: "the thermal calibration (SS)"},
+        )
     elif args.command == "thermal":
         transfer.run(
             args.results / transfer.FILE,
             args.results / transfer.CALIBRATION_FILE,
             keys=args.only,
         )
+        registered(
+            "thermal" + (f" --only {' '.join(args.only)}" if args.only else ""),
+            {transfer.FILE: "TH-a and TH-b over the noise seeds 1 to 40"},
+        )
     elif args.command == "thermal-report":
-        print(f"the report is in {transfer.report(args.results)}")
+        print(f"the report is in {transfer.report(args.results, out=args.out)}")
     elif args.command == "view":
         data = json.loads((args.directory / "run.json").read_text(encoding="utf-8"))
         view.write_view(args.directory / "view.html", data)

@@ -1978,11 +1978,12 @@ detail the text leaves open; each is for the owner's review):
   protocol (development and withheld: R1 19 frequencies, R2 31, R3 13
   amplitudes), the record's allowed space ("The split"). L = 1
   (`RecordedScenario.looks`), so the contention level is 0.001.
-- **The recorded calibrations** (4.2). A design is its settings (the key
+- **The recorded calibrations** (4.2). *Superseded by the owner's decision
+  of 2026-12-06 (below, reading 1 (b)): each record has its own
+  calibrations.* As first implemented, a design was its settings (the key
   of part 1's calibrations), so R3's second run, whose development
-  settings are the first run's when every capture passes the gate, repeats
-  the first run's calibrations and draws nothing; those were computed with
-  the first run's SEs ("the record's SEs" of the first appearance). The
+  settings are the first run's when every capture passes the gate,
+  repeated the first run's calibrations and drew nothing. The
   null data sets add the record's SEs as the noise (one standard normal
   array of the design's shape from `default_rng(seed)`, as in part 1).
   The order continues the one generator after part 1's 22 calibrations:
@@ -2053,48 +2054,46 @@ detail the text leaves open; each is for the owner's review):
   session when it passed for every frozen candidate, as failed when it
   failed for any, and as not evaluable otherwise; "where the
   identification succeeds and fails" is stated from the counts alone.
+  Since the owner's decision of 2026-12-06 (reading 5 (b) below), the
+  count per frozen candidate is given beside it.
 
-**Readings put to the owner before any registered run** (review 01 of
-parts 2a and 2b, findings M3, MIN1, MIN2; the owner's decision 2: no
-registered computation runs before the owner agrees to the readings). The
-code keeps the first reading of each until the owner decides:
+**Readings decided by the owner before the first look** (2026-12-06,
+recorded in the body of Issue #642, "Owner's decisions on the readings";
+review 01 of parts 2a and 2b, findings M3, MIN1, MIN2, had put them to the
+owner, who agreed with every recommendation before any registered
+computation). They are no longer open:
 
-1. **R3 run 2's calibration** (4.2; M3). (a) As implemented: a design is
-   its (ordered pair, port, settings); run 2 repeats run 1's calibrations
-   when its valid development amplitudes equal run 1's, and its T come
-   from null data sets drawn with run 1's SEs. (b) A design with other
-   SEs is another calibration ("simulate ... with the sigma model
-   (recorded: the record's SEs)"): run 2 gets its own calibrations, drawn
-   with its own SEs. Consequences: (b) can change run 2's T and so its
-   outcome at the one look; (b) consumes more draws of the one generator,
-   which shifts the null points of the thermal calibration that follows.
-   Whether the case arises depends on the gate's validity results on the
-   recorded data.
-2. **G and N of a recorded scenario** (6.2, 5.6; MIN1 (1)). (a) As
-   implemented: G is every setting of the record's scored protocol,
-   development and withheld (R1 also 79.5 to 200 kHz, R3 also 1.7 to
-   2.0 V); N is the number of valid development readings, so n_left = 0.
-   (b) G is the development settings only. The choice can change whether
-   5.4 classes F2 and F4, or F6 and F6', as structural, and so a primary
-   or secondary outcome.
-3. **5.3's goodness-of-fit clause in the secondary** (MIN1 (2)). (a) As
-   implemented: every candidate is in contention, so the clause
-   `fits[other].p < level` is not applied. (b) The clause applies with the
-   Birge-scaled p. The choice can change a secondary outcome.
-4. **The order of 8.3 against the addendum to 8.2** (MIN1 (3)). (a) As
-   implemented: unavailable (item 5 (0)), then 8.3's no-oscillation
-   failure, then checks (1) to (4). (b) Check (1) first. It changes only
-   the reason given for a fit whose Jacobian is not converged, never a
-   count.
-5. **The thermal withheld counts across frozen candidates** (13; MIN2).
-   (a) As implemented: a setting counts as failed in a session when any
-   frozen candidate failed it, as passed when every one passed it (the
-   failure-first rule of addendum 8.2 item 7); when the outcome is
-   inconclusive, a failing Th-res in R marks the setting failed even when
-   the top passes. (b) Per-setting counts for each frozen candidate, or
-   for the top only, reported beside the aggregated count. The counts are
-   what "where the identification succeeds and fails" (criterion 4) is
-   stated from.
+1. **R3 run 2's calibration** (4.2; M3): **(b), its own calibration.**
+   Each recorded run gets its own calibrations, simulated with that
+   record's SEs; run 2 does not reuse run 1's thresholds. Implemented: the
+   key of a recorded calibration (`Calibration.key`, with recorded SEs)
+   names its record, so no recorded calibration repeats another, and
+   `calibrate.thresholds` reads a recorded scenario's T by its record. A
+   calibration without recorded SEs keeps the key of registration 4.2, so
+   part 1's and the follow-up's calibrations, draws, and results are
+   unchanged (test
+   `test_part_1s_and_the_followups_calibration_keys_are_unchanged`: the
+   keys of part 1's plan equal those of `registered/calibration.json` and
+   `followup-647/calibration-ms5.json`). The extra draws of run 2 come
+   before the thermal calibration, whose null points follow them.
+2. **G and N of a recorded scenario** (6.2, 5.6; MIN1 (1)): **(a), as
+   implemented.** G is every sine or amplitude setting of the record,
+   development and withheld; N is the number of valid development
+   readings.
+3. **5.3's goodness-of-fit clause in the secondary** (MIN1 (2)): **(a),
+   not applied, as implemented.** Every candidate is in contention.
+4. **The order of 8.3 against the addendum to 8.2** (MIN1 (3)): **as
+   implemented.** Registration 8.3's no-oscillation check first (after an
+   unavailable measurement), then checks (1) to (4) of the addendum.
+5. **The thermal withheld counts across frozen candidates** (13; MIN2):
+   **(b), both.** The aggregated count as implemented (failed when any
+   frozen candidate failed) and beside it the count per frozen candidate
+   (`counts["withheld_settings_per_candidate"]`: for each candidate and
+   setting, passed, failed, not evaluable in the sessions in which it was
+   frozen, and the sessions in which it was not), stated in `where`. No
+   field is added to a session's summary, so the CI subset's compared
+   fields (`transfer.ci_fields`, which already hold each frozen
+   candidate's per-setting outcomes) are unchanged.
 
 The Birge no-refit reading, the 1.96 SE intervals, the candidate's CSV
 reader, and the period held in `frequency_hz` are the only readings
@@ -2110,11 +2109,22 @@ tie group, label, readings, the withheld category, and each frozen
 candidate's name, label, category, and per-setting outcomes), the floats
 being reported values only.
 
-**Open for the owner before the registered results are committed** (see
-the handoff note): ADR 022 admits registered results only in
-`results/registered/` beside its manifest (or a follow-up's location),
-while part 1's `manifest.yaml` is pinned by its SHA-256 in three tests and
-in the follow-up's report.
+**Where the registered results are committed: decided** (the owner's
+decision 1a of 2026-12-06). The third amendment of ADR 022 decision 8
+admits `products/<product>/results/registered-2a/` and
+`results/registered-2b/`, each with its own manifest of the form of
+`results/registered/`; `tests/support/lesson_checks.py`, `.gitignore`, and
+the follow-up's limits report (`followup_runs.RESULTS_LOCATION`) admit
+them. The commands of part 2a write to `registered-2a/` and those of part
+2b to `registered-2b/` by default and keep the manifest there up to date
+(`pbc.products.discovery_lab.manifest`); the ledgers lie in a subdirectory
+Git ignores, and the reports and figures go to the reader's `results/`.
+Part 1's `results/registered/` and its manifest stay byte-identical. The
+amendment makes the pull request Level 3.
+
+**The disclosure** (the owner's decision 3a of 2026-12-06): part 2a's
+report states it as a limitation (`recorded.DISCLOSURE`, under "Limitation:
+values displayed before the one look").
 
 **Left to be measured by the supervisor's runs** (facts, not yet known):
 the run time of each calibration (SS and MS5 of the recorded designs, the

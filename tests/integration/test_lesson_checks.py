@@ -1568,6 +1568,109 @@ def test_a_nested_or_otherwise_named_followup_directory_is_reported(
     assert [(v.rule, v.page) for v in violations] == [("registered-result", path)]
 
 
+# --- The parts' registered results (ADR 022 decision 8, amended 2026-12-06) --
+
+
+def part_results(location: str, **overrides: Any) -> dict[str, str]:
+    """A part's registered results (registered-2a/ or registered-2b/): one
+    file and its manifest, of the form of results/registered/."""
+    base = f"products/discovery-lab/results/{location}"
+    return {
+        f"{base}/recorded-ss.json": _RESULT,
+        f"{base}/manifest.yaml": results_manifest(
+            {"recorded-ss.json": _sha(_RESULT)}, **overrides
+        ),
+    }
+
+
+def test_the_parts_locations_beside_the_registered_results_are_accepted(
+    make_repository: Repository,
+):
+    files = {
+        **registered(),
+        **part_results("registered-2a"),
+        **part_results("registered-2b"),
+        **followup(),
+    }
+    repository = make_repository(files=files)
+    git(repository, "add", "--all")
+    git(repository, "commit", "--quiet", "--message", "The parts' results")
+
+    assert lesson_checks.check_committed_files(repository) == []
+
+
+def test_a_parts_manifest_needs_the_code_identity_of_the_registered_form(
+    make_repository: Repository,
+):
+    repository = make_repository(files=part_results("registered-2a", code=None))
+
+    violations = lesson_checks.check_committed_files(repository)
+
+    assert [(v.rule, v.page, v.detail) for v in violations] == [
+        (
+            "registered-result",
+            "products/discovery-lab/results/registered-2a/manifest.yaml",
+            "no code",
+        )
+    ]
+
+
+def test_a_changed_file_of_a_parts_location_is_reported(
+    make_repository: Repository,
+):
+    files = part_results("registered-2b")
+    path = "products/discovery-lab/results/registered-2b/recorded-ss.json"
+    files[path] = _RESULT.replace("[]", "[1]")
+    repository = make_repository(files=files)
+
+    violations = lesson_checks.check_committed_files(repository)
+
+    assert [(v.rule, v.page) for v in violations] == [("registered-result", path)]
+
+
+@pytest.mark.parametrize(
+    "path",
+    [
+        "products/discovery-lab/results/registered-2c/recorded-ss.json",
+        "products/discovery-lab/results/registered-3/recorded-ss.json",
+        "products/discovery-lab/results/registered-2a/recorded-ss-ledgers/a.json",
+    ],
+)
+def test_another_parts_location_or_a_subdirectory_of_one_is_reported(
+    make_repository: Repository, path: str
+):
+    repository = make_repository(files={**part_results("registered-2a"), path: _RESULT})
+
+    violations = lesson_checks.check_committed_files(repository)
+
+    assert [(v.rule, v.page) for v in violations] == [("registered-result", path)]
+
+
+def test_the_gitignore_admits_the_parts_locations_and_not_their_subdirectories(
+    make_repository: Repository,
+):
+    gitignore = (Path(__file__).parents[2] / ".gitignore").read_text()
+    base = "products/discovery-lab/results"
+    repository = make_repository(
+        files={
+            ".gitignore": gitignore,
+            **part_results("registered-2a"),
+            **part_results("registered-2b"),
+            f"{base}/registered-2a/recorded-ss-ledgers/R1/evidence.json": _RESULT,
+            f"{base}/registered-2c/a.json": _RESULT,
+        }
+    )
+
+    committed = {p.as_posix() for p in lesson_checks.committed_files(repository)}
+    assert committed >= {
+        f"{base}/registered-2a/recorded-ss.json",
+        f"{base}/registered-2a/manifest.yaml",
+        f"{base}/registered-2b/recorded-ss.json",
+        f"{base}/registered-2b/manifest.yaml",
+    }
+    assert not {p for p in committed if "ledgers" in p or "registered-2c" in p}
+
+
 # --- Interface artwork under site/assets (ADR 018 decision 2) -----------------
 
 _MARK = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 8 8"/>\n'

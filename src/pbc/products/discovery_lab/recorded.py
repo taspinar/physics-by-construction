@@ -1015,7 +1015,9 @@ def design_of(
 def calibrations(root: Path = REPOSITORY) -> list[calibrate.Calibration]:
     """The calibrations of the recorded designs (registration 4.2, 12), in
     the registered order (R1, R2, R3 run 1, R3 run 2; pairs in candidate
-    order), before repeats are left out."""
+    order). Each record has its own calibrations with its own SEs, R3's
+    second run too (the owner's decision of 2026-12-06), so none repeats
+    another."""
     found = []
     for record in records():
         scenario, readings = design_of(record, root)
@@ -1059,7 +1061,7 @@ def run_record(
     sample = record.candidate_sample(root)
     readings, invalid = development(sample, record.port)
     scenario = scenario_of(record, readings, root)
-    thresholds = calibrate.thresholds(scenario, data, scenario.development)
+    thresholds = calibrate.thresholds(scenario, data, scenario.development, record.key)
     started = time.perf_counter()
     fits = {
         c: fit(member(c), readings, record.nodes, record.port, method=method)
@@ -1196,6 +1198,22 @@ def ms5_limits(root: Path = REPOSITORY) -> str:
     return text[start:end].strip()
 
 
+# The owner's decision 3a of 2026-12-06 on Issue #642: the report states,
+# as a limitation, what a session displayed of the published records before
+# the registered look, with the facts of the session's handoff note.
+DISCLOSURE = (
+    "While the formats of the published files were read to write the code"
+    " (the session of 2026-12-06, before the registered look), listings"
+    " displayed values beyond the files' structure: the first two rows of"
+    " R2's `measurements.csv` (gain and phase of m001 and m002), the G1"
+    " column of `measurements.csv` of both R3 runs, and about 30 raw sample"
+    " rows of the pilot's first point. No fit, chi^2, statistic, figure, or"
+    " outcome was computed from them, and no code depends on them. The owner"
+    " decided on 2026-12-06 that the work continues and that this report"
+    " states it; the one look of registration 12 is otherwise as registered."
+)
+
+
 COMBINATIONS = (
     ("(i)", SS, PRIMARY, "SS, unscaled: the primary, the outcome of record"),
     (
@@ -1310,6 +1328,10 @@ def write_report(path: Path, ss: dict[str, Any], ms5: dict[str, Any]) -> None:
             )  # fmt: skip
         lines.append("")
     lines += [
+        "## Limitation: values displayed before the one look",
+        "",
+        DISCLOSURE,
+        "",
         "## MS5's limits (addendum to registration 12, item 4)",
         "",
         "Shown with every MS5 result above, as written:",
@@ -1320,16 +1342,20 @@ def write_report(path: Path, ss: dict[str, Any], ms5: dict[str, Any]) -> None:
     path.write_text("\n".join(lines), encoding="utf-8")
 
 
-def report(results: Path, root: Path = REPOSITORY) -> Path:
+def report(results: Path, root: Path = REPOSITORY, out: Path | None = None) -> Path:
     """Write ``recorded-report.md`` and the figures ``fig-withheld-<record>``
-    of the outcome of record from the two results files in ``results``."""
+    of the outcome of record from the two results files in ``results``, to
+    ``out`` (beside them by default; the command writes them to the
+    reader's ``results/``, never into a registered location)."""
     from pbc.products.discovery_lab.report import draw_withheld
 
     ss = json.loads((results / FILES[SS]).read_text(encoding="utf-8"))
     ms5 = json.loads((results / FILES[MS5]).read_text(encoding="utf-8"))
-    path = results / REPORT
+    out = results if out is None else out
+    out.mkdir(parents=True, exist_ok=True)
+    path = out / REPORT
     write_report(path, ss, ms5)
     for entry in ss["records"]:
         name = entry["record"].replace(" ", "-")
-        draw_withheld(results / f"fig-withheld-{name}.svg", entry[PRIMARY])
+        draw_withheld(out / f"fig-withheld-{name}.svg", entry[PRIMARY])
     return path
