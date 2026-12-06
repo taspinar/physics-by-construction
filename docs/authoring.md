@@ -1229,14 +1229,27 @@ diagrams. The figures that already met the floor
 keep their form. The plan, `.agents/plans/544-figure-language-rollout.md`,
 lists each figure and the reason.
 
-**The reading column.** A lesson reads in the calm column of the specification
-when its front matter has the line `body-classes: pbc-reading-column` (a
-top-level key; the lesson source checks admit that key with exactly that
-value and no other). The prose keeps a measure of about 68 characters, the
-lesson header sits on the surface, and equations, listings, figures, tables,
-and widgets keep the full width of the main column. Nothing of the lesson's
-text or cells changes. "Numerical integrators" uses it; F127 brings it to
-every lesson.
+**The reading column.** Every lesson reads in the calm column of the
+specification (`docs/atelier.md`, "Lesson reading column"), with no line in
+its front matter: since F127 the stylesheet selects a lesson by its header.
+The prose keeps a measure of about 68 characters, the lesson header sits on
+the surface, and equations, listings, figures, tables, and widgets keep the
+full width of the main column. Nothing of the lesson's text or cells
+changes. The lesson source checks still admit the top-level line
+`body-classes: pbc-reading-column`, with exactly that value and no other;
+in a lesson it changes nothing, and a new lesson does not write it.
+
+**The capstone template.** A lesson that fills a capstone slot of the
+curriculum (kind `applied capstone` or `product capstone`) takes the
+capstone template of `docs/atelier.md`, "Capstone page", by its slot: the
+project opening on the night ground with the generated kind line, and its
+figures' plates in a navy frame. The page writes nothing for it, neither a
+front-matter line nor a class, and no text of its own on the navy: captions,
+instructions, and prose stay on the paper. The definition of done of every
+capstone feature (MD10, AE7, and any later capstone slot) includes the
+rendered review of the template on its page: the opening and the framed
+figures looked at in the built page at 1280, 768, and 375 CSS px, and
+recorded with the feature's evidence.
 
 **Interface artwork.** The project mark, `site/assets/mark.svg`, is an
 authored SVG. Every SVG under `site/assets/` has its entry in the provenance

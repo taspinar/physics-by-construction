@@ -192,7 +192,8 @@ kept.
   the source (Run the code, Glossary, Scientific evidence, For educators,
   Contribute, Source). No link is both in the header and in the footer (F132).
   Small text in `muted`, links in cobalt.
-- **Lesson reading column** (opt-in, see below). The title, then the lesson
+- **Lesson reading column** (every lesson since F127; see "The page
+  opt-in"). The title, then the lesson
   header (strand, position, difficulty, prerequisites, previous and next) on
   `surface` with a thin rule, then the body. Prose at the measure; display
   equations, code listings, figures, tables, and the widget take the full
@@ -202,6 +203,52 @@ kept.
   framed box above the title, never hidden; there it marks no current
   section, since the reader is at the top. The
   "Run this experiment" section and its anchor are untouched (ADR 016).
+- **Capstone page** (F127; `.agents/plans/675-rollout-plan.md`, section 2).
+  One template, recognised on every capstone, existing and future: a
+  lesson that fills a slot of the kind `applied capstone` or `product
+  capstone` takes it by its slot, never by its front matter.
+  `pbc.authoring.path.LessonHeader` adds, for such a slot only, the class
+  `lesson-header-capstone` to the header block and, before the block, one
+  generated paragraph `capstone-kind`, the kind line: "Applied capstone of
+  the course …" or "Product capstone of the method path …", from the
+  curriculum's titles. The header itself stays F174's (no text, field, or
+  order changes), and every other lesson's header is byte for byte what it
+  was. The kind line is the one text the template shows that a lesson does
+  not; it is text in the page, never CSS generated content. The stylesheet
+  scopes the template to `body:has(.lesson-header-capstone)`. Its one move
+  is the `night` ground of ADR 018 decision 5:
+  - *The project opening.* The title block (title and description) on
+    `night`, in `night-text`, the title a step larger than a lesson's
+    (2rem on a phone to 2.75rem on a desktop, SemiBold, balanced), with
+    `space-5` above and `space-4` at the sides (`space-4` and `space-3`
+    below 576 CSS px). The kind line joins it without a gap, below an
+    inset 1px hairline in `night-line` (the construction line on the dark
+    ground), in SemiBold at the small size. The opening spans the main
+    column; the lesson header follows on the paper, as in every lesson.
+  - *The results.* A figure's plate (the holder of the image or the
+    widget's drawing) stands in a navy frame of `space-2` with `space-3`
+    of white inside it (`space-1` and `space-2` below 576 CSS px, so that
+    the figure keeps its width on a phone), and figures and result tables have `space-5` above
+    and below. Captions, instructions, exercises, the "Run this experiment"
+    section, and every piece of prose stay on the paper at the measure:
+    navy frames visualizations, never instructions.
+  - *Contrast.* `text on night` (15.0), `line on night` (6.4), and the
+    frame against the paper and against the plate (`night frame on paper`,
+    `night frame on plate`, both above 3:1) are pairs of `design.py`.
+  - *Without styles or on paper.* The title, the description, the kind
+    line, and the header read in that order; in print the opening is ink
+    on white.
+  - *The sample.* `site/rendering-check.qmd`, section "Capstone page": a
+    fixed block of the class `capstone-sample` with a sample opening
+    (`capstone-sample-opening`, its title a paragraph of the class
+    `capstone-sample-title`, so that the sample adds no heading), the kind line, and one framed figure. It is
+    not a second header generator: on a capstone page the opening is the
+    page's own title block and the line comes from its header.
+  - *Applied to* T11, EM9, FL10, SA9, and RR8 when F127's part 1 merged,
+    and to MD10, AE7, and any later capstone slot when its page is
+    published, with no line in the page; the capstone feature's rendered
+    review looks at the opening and the framed figures at 1280, 768, and
+    375 CSS px (`docs/authoring.md`, "The capstone template").
 - **Links.** Cobalt, underlined in running text with an offset of 0.15em;
   the underline thickens on hover. No arrow appended to link text.
 - **Code.** Listings on the plate with a 1px rule, IBM Plex Mono at the code
@@ -396,10 +443,19 @@ pass, and the payload; they test behaviour, never CSS values or pixels
 
 ## The page opt-in
 
-A lesson adopts the reading column with one front-matter line,
-`body-classes: pbc-reading-column`; the lesson-source checks admit that key
-with exactly that value. F123 applies it to "Numerical integrators"; F127
-applies it to every lesson and then makes it the default.
+Since F127 every lesson reads in the column by default, with no line in its
+front matter: the rules select a lesson by the header every lesson page has
+(`body:has(.lesson-header)`). A Lua filter cannot give the page a class,
+since Quarto reads `body-classes` from the front matter before Pandoc runs
+(F127, part 1, checked on a fixture build); so the default is the
+stylesheet's. A page that is not a lesson takes the shared rules (the
+measure, the title block, the contents above the title on a phone, the
+space above a section) with the front-matter line `body-classes:
+pbc-reading-column`, which selects them with the same specificity; the
+rules only a lesson needs (the header's box) select a lesson alone, so they
+never reach such a page. The lesson source checks still admit that line in
+a lesson with exactly that value, where it changes nothing. F123 applied
+the column to "Numerical integrators" by that line, which F127 removed.
 
 ## How a feature applies it
 
@@ -599,3 +655,37 @@ and 375 CSS px:
   and showed a hard rectangle at the drawing's edge; the land is now only
   the coastline.
 
+
+**The reading column on every lesson and the capstone page** (F127, part
+1; impeccable at 08d5b470, frontend-design at dbd4588f), from screenshots
+of the built pages at 1280, 768, and 375 CSS px (the five capstones, the
+pilot, a format-1 lesson, a Lean lesson, the clip viewer, the waveform
+comparator, a measured-data lab, a long agents lesson, a quantum lesson
+with display equations, and the sample page) in Chromium:
+
+- Frontend Design's "spend your boldness in one place" and Impeccable's
+  Read mode ("the world owns the frame and serves the column"): the
+  capstone's one move is the night ground of the frame (the opening, and
+  the frame of a figure's plate); the prose, the captions, the header, and
+  the instructions stay on the paper. No eyebrow above the title: the kind
+  line stands below the description, as a colophon, in sentence case.
+- Impeccable's layout playbook (one continuous reading order): the first
+  design put the kind line inside the header's box, where it would have
+  been a navy strip of the measure's width under an opening of the main
+  column's width; it stands before the box now and joins the opening at
+  its width, with an inset hairline in `night-line` as the construction
+  line on the dark ground.
+- Impeccable's adapt playbook: at 375 px the first render set the title at
+  the desktop's 2.25rem inside the band's padding, six lines for a short
+  title; it scales from 2rem now, and the band's padding steps down below
+  576 px. The figure's navy frame took 48 px of a 318 px column on a phone;
+  below 576 px it is 4 px with the plate's usual margin.
+- Impeccable's craft floor ("read the computed values"): Quarto's title
+  block zeroes the title's bottom margin and the description's top margin
+  with stronger selectors, so the description touched the title; the space
+  is set on the title with a selector that outweighs Quarto's.
+- The sample's title was first an `h3`: it took Quarto's heading opacity
+  and a section anchor in cobalt on the navy; it is a paragraph now, so
+  the sample adds no heading and no link on the dark ground.
+
+The automated detector of Impeccable did not run (ADR 019).
