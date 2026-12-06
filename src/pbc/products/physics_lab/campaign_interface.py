@@ -1,8 +1,9 @@
-"""The campaign section of the local interface (F145): the configuration of
-a campaign (the plan, the route, the confirmation of the declared circuit),
-its progress measurement by measurement, its results with their intervals,
-the consistency verdict, the invalid measurements and failures with what to
-do, the stop, and the export.
+"""The campaign section of the local interface (F145).
+
+It shows the configuration of a campaign (the plan, the route, the
+confirmation of the declared circuit), its progress measurement by
+measurement, its results with their intervals, the consistency verdict, the
+invalid measurements and failures with what to do, the stop, and the export.
 
 It is part of the same server-rendered page as F138's sweep
 (``interface.App``), under the same loopback, Host, Origin, and token rules:

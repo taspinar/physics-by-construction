@@ -1,8 +1,9 @@
 """The orchestration of the follow-up's registered computations (Issue #647,
-the follow-up's registration F.10): one command line that runs one named
-part at a time in the registered order and writes the follow-up's results
-files, with their own manifest, under
-``products/discovery-lab/results/followup-647/``.
+the follow-up's registration F.10).
+
+It is one command line that runs one named part at a time in the registered
+order and writes the follow-up's results files, with their own manifest,
+under ``products/discovery-lab/results/followup-647/``.
 
     python -m pbc.products.discovery_lab followup PART [--results DIR]
     python -m pbc.products.discovery_lab followup environment --out DIR \\
