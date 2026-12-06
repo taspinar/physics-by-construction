@@ -181,10 +181,10 @@ What the template is (specified in `docs/atelier.md`, the component
   (the tokens of ADR 018 decision 5 that exist: `night`, `night-text`,
   `night-muted`, `night-line`), the lesson header below it on the paper as
   in every lesson. The kind line is the only text the template shows that
-  a lesson does not, and it is generated, never written: it is the first
-  child of the header's block (above), set on the `night` ground so that
-  it continues the title block's opening, with the rest of the header on
-  the paper.
+  a lesson does not, and it is generated, never written: it is the
+  generated paragraph directly before the header's block (above), set on
+  the `night` ground so that it joins the title block's opening, with the
+  header's block on the paper (see "Discoveries" 5).
 - **The model and results presentation**: figures and result tables of a
   capstone in the full width of the main column with more space around
   them than a lesson's; a visualization may sit on a navy frame. Captions,
