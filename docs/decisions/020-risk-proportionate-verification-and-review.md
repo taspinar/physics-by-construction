@@ -756,10 +756,14 @@ layout of `docs/architecture.md` and the product rows of
   no file; it runs in the check `unit-tests`, so no line of
   `scripts/verify.conf` changes.
 - **A statement of a decision, a module boundary, an interface, or an
-  invariant is architecture.** It belongs in `docs/architecture.md`
-  (sensitive, Level 2 by path, the addendum of 2026-11-08) or an ADR
-  (Level 3), never in `docs/modules/`. The independent reviewer treats such
-  a statement found in `docs/modules/` as a finding. The repository layout
+  invariant is architecture.** Its authoritative statement belongs in
+  `docs/architecture.md` (sensitive, Level 2 by path, the addendum of
+  2026-11-08) or an ADR (Level 3). The text written by hand in
+  `docs/modules/` states none; the independent reviewer treats one found
+  there as a finding. A generated line may restate the first sentence of a
+  module docstring that cites one (the docstring changes under `src/`, at
+  Level 2, and the unit test keeps the line equal to it); the line is a
+  description of the module, not the statement that governs. The repository layout
   of `docs/architecture.md` keeps one line per package and every boundary
   statement it held.
 

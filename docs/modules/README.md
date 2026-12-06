@@ -20,7 +20,10 @@ redescribes a module runs `--write` and commits the changed lines.
 
 These files describe; they decide nothing. A decision, a module boundary, an
 interface, or an invariant is stated in [the architecture](../architecture.md)
-or an ADR, never here ([ADR 020](../decisions/020-risk-proportionate-verification-and-review.md),
+or an ADR. The text written by hand here states none; a generated line may
+restate the first sentence of a module docstring that cites one, and the
+architecture or the ADR stays the authoritative statement
+([ADR 020](../decisions/020-risk-proportionate-verification-and-review.md),
 the addendum of Issue #676 to decision 1). The repository as a whole is mapped
 in [the project map](../project-map.md).
 

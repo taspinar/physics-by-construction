@@ -291,9 +291,11 @@ conflicts on `docs/project-map.md`.
      are checked by the test of point 2.
    - A statement of a decision, a module boundary, an interface, or an
      invariant is architecture. It belongs in `docs/architecture.md`
-     (sensitive, Level 2) or an ADR (Level 3), never in `docs/modules/`.
-     The reviewer treats such a statement found in `docs/modules/` as a
-     finding.
+     (sensitive, Level 2) or an ADR (Level 3). The text written by hand
+     in `docs/modules/` states none, and the reviewer treats one found
+     there as a finding; a generated line may restate the first sentence
+     of a module docstring that cites one, and the architecture or the ADR
+     stays the authoritative statement (review finding MIN2).
    - Its row in `docs/decisions/README.md` is extended.
 7. **The path check extended to code and page sources (A17).**
    - `scripts/check-docs.sh` also reads backticked paths and relative links

@@ -255,7 +255,8 @@ PIPELINE = (
 
 def _expectations(root: Path, use: str, cell: str = "from pbc.mech import report\n"):
     """A module of ``pbc`` that exports a path below the repository, and a
-    lesson that reaches it through ``src/pbc/mech/report.py``."""
+    lesson that reaches it through the module ``pbc.mech.report`` of the
+    fixture repository."""
     _write(root, "src/pbc/data/pipeline.py", PIPELINE)
     _write(root, "reports/expected/r.txt", "range 1\n")
     _write(root, "reports/expected/other.txt", "other 1\n")

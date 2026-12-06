@@ -210,59 +210,138 @@ link_destinations() {
 
 # python_prose <file>: prints the docstrings and the comments on a line of
 # their own of a Python file. A docstring is a triple-quoted string that begins
-# a statement: it begins a line, and the code line before it, if any, does not
-# end in an open bracket, a comma, '=', '+', or a backslash. A string assigned
-# or passed to a call is what a program uses and is not read, nor is a
-# comment after code.
+# a statement: it begins a line, outside any bracket, the code line before it,
+# if any, does not end in an open bracket, a comma, '=', '+', or a backslash,
+# and it has no f or b prefix. A string assigned or passed to a call is what a
+# program uses and is not read, nor is a comment after code. Each code line is
+# scanned for strings, comments, and brackets, so that a triple-quoted string
+# that opens after code (X = """, dedent(""") is followed to its end and not
+# read, wherever it starts.
 python_prose() {
   awk '
-    function opener(line) {
-      if (match(line, /^[ \t]*[rRuU]?("""|\047\047\047)/)) return substr(line, RSTART + RLENGTH - 3, 3)
-      return ""
+    # scan(line, i): reads a line of code from position i: skips its strings,
+    # stops at a comment, counts the brackets, and enters a string that is not
+    # a docstring when a triple quote opens and does not close on the line.
+    function scan(line, i,    n, c, q, at, j) {
+      n = length(line)
+      while (i <= n) {
+        c = substr(line, i, 1)
+        if (c == "#") return
+        if (c == "\"" || c == "\047") {
+          q = substr(line, i, 3)
+          if (q == "\"\"\"" || q == "\047\047\047") {
+            at = index(substr(line, i + 3), q)
+            if (at) { i += at + 5; continue }
+            quote = q
+            doc = 0
+            return
+          }
+          j = i + 1
+          while (j <= n && substr(line, j, 1) != c) j += (substr(line, j, 1) == "\\") ? 2 : 1
+          i = j + 1
+          continue
+        }
+        if (c == "(" || c == "[" || c == "{") depth++
+        else if ((c == ")" || c == "]" || c == "}") && depth > 0) depth--
+        i++
+      }
     }
     quote != "" {
       at = index($0, quote)
       if (at) {
         if (doc) print substr($0, 1, at - 1)
-        last = "x"
         quote = ""
+        doc = 0
+        last = "x"
+        scan($0, at + 3)
       } else if (doc) print
       next
     }
-    {
-      q = opener($0)
-      if (q != "") {
-        doc = (last !~ /[[({,=+\\]$/)
-        rest = $0
-        sub(/^[ \t]*[rRuU]?("""|\047\047\047)/, "", rest)
-        at = index(rest, q)
-        if (at) { if (doc) print substr(rest, 1, at - 1); last = "x" }
-        else { if (doc) print rest; quote = q }
-        next
+    match($0, /^[ \t]*[rRuUfFbB]?[rRbBfF]?("""|\047\047\047)/) {
+      q = substr($0, RSTART + RLENGTH - 3, 3)
+      prefix = substr($0, RSTART, RLENGTH - 3)
+      isdoc = (depth == 0 && last !~ /[[({,=+\\]$/ && prefix !~ /[fFbB]/)
+      rest = substr($0, RSTART + RLENGTH)
+      at = index(rest, q)
+      if (at) {
+        if (isdoc) print substr(rest, 1, at - 1)
+        last = "x"
+        scan($0, RSTART + RLENGTH + at + 2)
+      } else {
+        if (isdoc) print rest
+        quote = q
+        doc = isdoc
       }
-      if ($0 ~ /^[ \t]*#/) { line = $0; sub(/^[ \t]*#+/, "", line); print line; next }
-      if ($0 ~ /[^ \t]/) { last = $0; sub(/[ \t]*(#.*)?$/, "", last) }
+      next
+    }
+    /^[ \t]*#/ { line = $0; sub(/^[ \t]*#+/, "", line); print line; next }
+    /[^ \t]/ {
+      last = $0
+      sub(/[ \t]*(#.*)?$/, "", last)
+      scan($0, 1)
     }
   ' "$1"
 }
 
 # js_prose <file>: prints the comments of a JavaScript file that begin a line:
-# // comments and /* ... */ blocks.
+# // comments and /* ... */ blocks; a block comment that opens after code is
+# skipped to its end. A template literal (`...`) that spans lines
+# is followed to its end and not read, so a line of it that begins with // or
+# /* is not taken for a comment.
 js_prose() {
   awk '
+    # ticks(line, i): reads a line of code from position i and toggles
+    # "template" at each backtick outside a quoted string and a comment.
+    function ticks(line, i,    n, c, j, at) {
+      n = length(line)
+      while (i <= n) {
+        c = substr(line, i, 1)
+        if (template) {
+          if (c == "\\") { i += 2; continue }
+          if (c == "`") template = 0
+          i++
+          continue
+        }
+        if (substr(line, i, 2) == "//") return
+        if (substr(line, i, 2) == "/*") {
+          at = index(substr(line, i + 2), "*/")
+          if (!at) { skip = 1; return }
+          i += at + 3
+          continue
+        }
+        if (c == "`") { template = 1; i++; continue }
+        if (c == "\"" || c == "\047") {
+          j = i + 1
+          while (j <= n && substr(line, j, 1) != c) j += (substr(line, j, 1) == "\\") ? 2 : 1
+          i = j + 1
+          continue
+        }
+        i++
+      }
+    }
+    template { ticks($0, 1); next }
+    skip {
+      at = index($0, "*/")
+      if (at) { skip = 0; ticks($0, at + 2) }
+      next
+    }
     open {
       at = index($0, "*/")
-      if (at) { print substr($0, 1, at - 1); open = 0 } else print
+      if (at) { print substr($0, 1, at - 1); open = 0; ticks($0, at + 2) } else print
       next
     }
     /^[ \t]*\/\*/ {
       line = $0
       sub(/^[ \t]*\/\*+/, "", line)
       at = index(line, "*/")
-      if (at) print substr(line, 1, at - 1); else { print line; open = 1 }
+      if (at) {
+        print substr(line, 1, at - 1)
+        ticks(line, at + 2)
+      } else { print line; open = 1 }
       next
     }
-    /^[ \t]*\/\// { line = $0; sub(/^[ \t]*\/\/+/, "", line); print line }
+    /^[ \t]*\/\// { line = $0; sub(/^[ \t]*\/\/+/, "", line); print line; next }
+    { ticks($0, 1) }
   ' "$1"
 }
 

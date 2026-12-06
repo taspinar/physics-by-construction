@@ -120,7 +120,7 @@ the website describes the current template.
 | `docs/changes/` | One change request per later change to the approved planning, unchanged | `start-planning.sh <name> --change` |
 | `docs/PROJECT_REQUIREMENTS.md` | The requirements you approved | Project Grill, approved by you |
 | `docs/architecture.md` | The current system design | Project planner |
-| `docs/modules/` | The module map: one file per package of `src/pbc/`, a paragraph by hand and a generated line per module; descriptions only, never a decision (ADR 020, the addendum of Issue #676 to decision 1) | `python -m pbc.authoring.modules --write` and you |
+| `docs/modules/` | The module map: one file per package of `src/pbc/`, a paragraph by hand and a generated line per module; descriptions only: the text by hand states no decision, and a generated line that restates a docstring citing one is not the authoritative statement (ADR 020, the addendum of Issue #676 to decision 1) | `python -m pbc.authoring.modules --write` and you |
 | `docs/roadmap.md` | Roadmap features with stable IDs (F01, F02, …) | Project planner |
 | `docs/decisions/` | Architecture decision records | Project planner |
 | `docs/PLANNING_APPROVAL.md` | Your approval of the reviewed planning, with its fingerprint | `finish-planning.sh` |

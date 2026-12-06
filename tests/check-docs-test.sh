@@ -281,6 +281,49 @@ fi
   fail "more or fewer problems were reported than the eight that are real"
 }
 
+# A string a program uses is not read wherever its triple quote opens: after
+# code on the line (X = """, dedent(f"""), over several lines that start with
+# '#' or with a quote. The docstrings after it are still read. In JavaScript,
+# a template literal over several lines is not taken for comments.
+# (Review finding MIN1 of Issue #676.)
+repo="$(setup_repo mid-line-strings)"
+mkdir -p "$repo/src/pkg" "$repo/site/learner"
+{
+  printf '"""A module."""\n\nimport textwrap\n\n'
+  printf 'SCRIPT = """#!/usr/bin/env bash\n'
+  printf '# a shell comment names `src/pkg/in_a_shell_comment.py`\n'
+  printf 'echo "`docs/in-a-script.md`"\n"""\n\n\n'
+  printf 'def tree():\n    """A docstring after the script names `src/pkg/gone_after.py`."""\n\n\n'
+  printf 'TEXT = textwrap.dedent(f"""\n    # `docs/in-a-dedent.md`\n    """)\n'
+  printf 'PAIR = ("""`docs/in-a-pair.md`"""\n        """`docs/in-the-second.md`""")\n\n\n'
+  printf 'def g():\n    """Names `docs/gone-in-g.md`."""\n'
+} >"$repo/src/pkg/mod.py"
+{
+  printf 'const page = `\n// `site/learner/in-a-template.js`\n/* `docs/in-a-template.md` */\n`;\n'
+  printf '// A comment after it names `site/learner/gone-after.js`.\n'
+} >"$repo/site/learner/app.js"
+git -C "$repo" add .
+git -C "$repo" commit -qm "Strings that open after code"
+check "$repo"
+[[ "$status" -eq 1 ]] || fail "missing paths after a mid-line string were accepted ($status)"
+for expected in \
+  "src/pkg/mod.py names src/pkg/gone_after.py" \
+  "src/pkg/mod.py names docs/gone-in-g.md" \
+  "site/learner/app.js names site/learner/gone-after.js"; do
+  grep -Fq "$expected" "$repo.out" || {
+    cat "$repo.out" >&2
+    fail "not reported: $expected"
+  }
+done
+if grep -Eq "in_a_shell_comment|in-a-script|in-a-dedent|in-a-pair|in-the-second|in-a-template" "$repo.out"; then
+  cat "$repo.out" >&2
+  fail "a string a program uses was read as prose"
+fi
+[[ "$(grep -c "check-docs: [^0-9]" "$repo.out")" -eq 3 ]] || {
+  cat "$repo.out" >&2
+  fail "more or fewer problems were reported than the three that are real"
+}
+
 # A Markdown file keeps its own extensions: a .py path there is not judged.
 repo="$(setup_repo markdown-extensions)"
 printf 'The module `src/pkg/not-judged.py`.\n' >>"$repo/docs/guide.md"
