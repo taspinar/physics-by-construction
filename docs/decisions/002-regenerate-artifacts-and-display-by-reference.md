@@ -59,7 +59,13 @@ decision 8) in the same condition 2: the registered results of a
 registered follow-up are admitted at
 `products/<product>/results/followup-<issue>/` under the same conditions,
 within the same storage limit (8 MiB in all, summed over every product
-and every admitted location, and 2 MiB per file).
+and every admitted location, and 2 MiB per file). Amended again by ADR
+022 (2026-12-06, Issue #642, the third amendment note under its decision
+8) in the same condition 2: the registered results of the later parts of
+a registered experiment are admitted at
+`products/<product>/results/registered-2a/` and
+`products/<product>/results/registered-2b/`, each with its own manifest,
+under the same conditions and within the same storage limit.
 
 Amended by [ADR 020](020-risk-proportionate-verification-and-review.md) (2026-10-19, change cycle
 `risk-proportionate-workflow`, requirements decision 39) in one process

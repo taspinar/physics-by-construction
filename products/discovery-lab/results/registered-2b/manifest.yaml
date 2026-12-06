@@ -1,0 +1,41 @@
+# The registered results of a part of the System Discovery Lab (F148,
+# Issue #642), committed as computed (ADR 022 decision 8 as amended on
+# 2026-12-06). Written by the part's commands
+# (pbc.products.discovery_lab.manifest); positive and negative results
+# alike, nothing recomputed or edited.
+
+experiment: 'F148 part 2b: the transfer exercise on the thermal bench (registration
+  13, SS only): the thermal calibration and TH-a and TH-b over the noise seeds 1
+  to 40.'
+registration: 06c629fe52ea082442c77064ee43a1337819e5850606082fcd173ab01aa8f2a0
+code: &id001
+  package_digest: 4338f0ca6ba07225533cee8ea30338a1298833e619881aad33df5d97144d8b65
+  commit: bb14a061db9959926d340051f50ead18716735a7
+provenance:
+- command: uv run python -m pbc.products.discovery_lab thermal-calibrate
+  finished: '2026-12-06T17:29:39Z'
+  seconds: 48.6
+  code:
+    package_digest: 4338f0ca6ba07225533cee8ea30338a1298833e619881aad33df5d97144d8b65
+    commit: bb14a061db9959926d340051f50ead18716735a7
+  platform:
+    python: 3.14.7
+    machine: arm64
+    system: macOS-15.7.7-arm64-arm-64bit-Mach-O
+- command: uv run python -m pbc.products.discovery_lab thermal
+  finished: '2026-12-06T17:29:43Z'
+  seconds: 1.3
+  code: *id001
+  platform:
+    python: 3.14.7
+    machine: arm64
+    system: macOS-15.7.7-arm64-arm-64bit-Mach-O
+files:
+  calibration-thermal.json:
+    sha256: 0af93d9c6fb6051f8b26ec7c2c246fc2b234ea9a3f117059e5d65da38928a4a3
+    bytes: 38129
+    content: the thermal calibration (SS)
+  thermal.json:
+    sha256: 0b5cc08a2376856ecda12dc4ce218c3bdc7c4e129ac98278a52ce4726fba2a56
+    bytes: 185765
+    content: TH-a and TH-b over the noise seeds 1 to 40

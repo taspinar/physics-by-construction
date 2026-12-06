@@ -177,7 +177,15 @@ AMPLITUDE_PORT = "amplitude"
 class Setting:
     """One setting: the node (its index in the scenario's node list orders
     it first, registration 3), the frequency (Hz) or amplitude (V) it
-    varies, the waveform, and the fixed other quantity."""
+    varies, the waveform, and the fixed other quantity.
+
+    At the thermal port (registration 13, part 2b) the varied quantity is
+    the period of the air's oscillation, and ``frequency_hz`` holds the
+    period P in seconds, so that the settings order by node, then period,
+    as registration 3 orders them; ``amplitude_v`` holds the air's
+    amplitude in kelvin (``THERMAL_AIR_AMPLITUDE_K``). The withheld air step
+    and hot start hold their duration there and name themselves by their
+    waveform (``AIR_STEP``, ``HOT_START``)."""
 
     node: int
     frequency_hz: float
@@ -580,4 +588,129 @@ def calibration_scale(looks: int) -> float:
     """chi^2_1^-1(1 - alpha/L) / chi^2_1^-1(0.99) (2.210 for L = 21)."""
     return chi2_quantile(1.0 - ALPHA / looks, 1) / chi2_quantile(
         CALIBRATION_QUANTILE, 1
+    )
+
+
+# -- 12. The recorded track (part 2a) ---------------------------------------------
+#
+# The published records, read only (ADR 007; CI never depends on Zenodo).
+# One look on the whole development set (L = 1), no selection.
+
+RECORDED_LOOKS = 1
+R1_DIRECTORY = "data/samples/ad3-rlc-pilot/capacitor"
+R2_DIRECTORY = "data/samples/ad3-bench-2026-11/exports/2026-11-26-series-rlc"
+R3_DIRECTORIES = (
+    "data/samples/ad3-bench-2026-11/exports/2026-11-26-led-pair",
+    "data/samples/ad3-bench-2026-11/exports/2026-11-26-led-pair-run2",
+)
+RECORDED_RLC_CANDIDATES = ("F1", "F2", "F4")  # R1 and R2, transfer at the capacitor
+RECORDED_LED_CANDIDATES = ("F0", "F6", "F6'")  # R3, the amplitude port
+# R1: development the frequencies below 60 kHz, withheld those above.
+R1_SPLIT_HZ = 60_000.0
+R1_DEVELOPMENT_COUNT = 15
+R1_WITHHELD_COUNT = 4
+
+
+def _records(first: int, last: int) -> tuple[str, ...]:
+    return tuple(f"m{i:03d}" for i in range(first, last + 1))
+
+
+# R2: development m001 to m031; withheld the ring-down m032 to m036 as one
+# setting (derived record, f0 and Q from measurements.csv).
+R2_DEVELOPMENT = _records(1, 31)
+R2_RINGDOWN = _records(32, 36)
+RINGDOWN_OBSERVABLES = 2  # f0 and Q, d_w = 2
+DERIVED_LABEL = "derived record, not recomputed from raw"
+# R3, each run separately: development m001 to m007 and m012 (0.2 to 1.6 V,
+# and 0.35 V); withheld m008 to m011 and m013 (1.7, 1.8, 1.9, 2.0, 1.95 V).
+R3_DEVELOPMENT = (*_records(1, 7), "m012")
+R3_WITHHELD = (*_records(8, 11), "m013")
+SECONDARY_LABEL = "secondary, conditional on the family"
+MS5_LABEL = "MS5, secondary method (Issue #647)"
+
+
+# -- 13. The thermal scenarios (part 2b) ------------------------------------------
+#
+# The thermal bench over pbc.discovery.thermal_transfer. A thermal setting
+# holds the period P (s) in Setting.frequency_hz (see ``Setting``).
+
+THERMAL_PORT = "thermal"
+THERMAL_NODE = "body"
+THERMAL_AIR_C = 20.0  # degC, the mean of the air and both starts
+THERMAL_AIR_AMPLITUDE_K = 5.0  # 20 + 5 sin(2 pi t / P) degC
+THERMAL_READ_INTERVAL_S = 10.0
+THERMAL_SETTLE_PERIODS = 3
+THERMAL_READ_PERIODS = 3
+THERMAL_NOISE_K = 0.05  # the thermometer's noise, per reading
+THERMAL_CANDIDATES = ("Th1", "Th2", "Th-res")
+THERMAL_BAND_S = (600.0, 3600.0)
+THERMAL_G_DEV = log_spaced(600.0, 3600.0, 13)
+THERMAL_G = log_spaced(120.0, 7200.0, 25)
+THERMAL_OPENING = log_spaced(600.0, 3600.0, 4)  # 600, 1090.3, 1981.2, 3600 s
+THERMAL_S1 = log_spaced(600.0, 3600.0, 12)
+THERMAL_N = 16  # L = 13
+THERMAL_WITHHELD_PERIODS = (120.0, 240.0, 7200.0)
+# The withheld air step: from 20 to 30 degC at t = 0 with the body at 20 degC,
+# read every 30 s for 1800 s (60 observables, sigma 0.05 K each).
+AIR_STEP = "air step"
+AIR_STEP_TO_C = 30.0
+# The withheld hot start (TH-a only): the bare sphere at 600 degC in still
+# air at 20 degC, read every 30 s for 1800 s (60 observables).
+HOT_START = "hot start"
+HOT_START_C = 600.0
+STEP_INTERVAL_S = 30.0
+STEP_DURATION_S = 1800.0
+THERMAL_SEEDS = CONTROL_SEEDS
+
+
+def thermal_scenario(name: str, hot_start: bool) -> Scenario:
+    """TH-a (``hot_start``) or TH-b: the thermal port at the body, the
+    candidates Th1, Th2, Th-res, the registered periods, and the withheld
+    oscillations, the air step, and (TH-a only) the hot start."""
+
+    def at(period: float) -> Setting:
+        return Setting(0, period, THERMAL_AIR_AMPLITUDE_K)
+
+    withheld = (
+        *(at(p) for p in THERMAL_WITHHELD_PERIODS),
+        Setting(0, STEP_DURATION_S, AIR_STEP_TO_C - THERMAL_AIR_C, AIR_STEP),
+    )
+    if hot_start:
+        withheld += (Setting(0, STEP_DURATION_S, HOT_START_C, HOT_START),)
+    return Scenario(
+        name,
+        THERMAL_PORT,
+        (THERMAL_NODE,),
+        THERMAL_CANDIDATES,
+        tuple(at(p) for p in THERMAL_G_DEV),
+        tuple(at(p) for p in THERMAL_G),
+        tuple(at(p) for p in THERMAL_OPENING),
+        tuple(at(p) for p in THERMAL_S1),
+        withheld,
+        THERMAL_N,
+        THERMAL_BAND_S,
+        "period",
+    )
+
+
+def thermal_runs() -> tuple[Run, ...]:
+    """Registration 13, in its order: TH-a the bare sphere, TH-b the
+    sheathed sphere, noise seeds 1 to 40, strategy S3 (registration 7)."""
+    return (
+        Run(
+            "TH-a",
+            "the bare sphere",
+            thermal_scenario("TH-a", hot_start=True),
+            Truth("bare", ()),
+            "no count is a requirement (registration 13)",
+            THERMAL_SEEDS,
+        ),
+        Run(
+            "TH-b",
+            "the sheathed sphere",
+            thermal_scenario("TH-b", hot_start=False),
+            Truth("sheathed", ()),
+            "no count is a requirement (registration 13)",
+            THERMAL_SEEDS,
+        ),
     )

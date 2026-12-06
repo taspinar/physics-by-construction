@@ -27,6 +27,14 @@ and a calibration already in the file is not computed again.
 ``method`` names the fit of every A and B: SS, the registered fit and the
 default, or MS5, whose own calibration (the follow-up's registration, F.3)
 is the same procedure with every fit by MS5, written to its own file.
+
+Parts 2a and 2b continue the same generator (``run_continued``): the draws
+of every earlier calibration are replayed in the registered order, and only
+the new ones are computed. A recorded design (registration 12) is the
+record's development settings, and its null data sets take the record's
+SEs instead of the sigma model (registration 4.2, "recorded: the record's
+SEs"), with L = 1; Th2's two draws of ln tau are ordered so that the larger
+is tau_a.
 """
 
 import json
@@ -54,6 +62,7 @@ from pbc.products.discovery_lab.registration import (
     SS,
     Run,
     Scenario,
+    Setting,
     controls,
     u1,
 )
@@ -66,18 +75,34 @@ CI_PAIR = ("F2", "F1")  # (A, B): F1 the null member, at the transfer design
 @dataclass(frozen=True)
 class Calibration:
     """One calibration to compute: the ordered pair (A, B), the run whose
-    design it uses, and its key."""
+    design it uses, and its key. ``design`` and ``ses`` are a recorded
+    design (registration 12): the record's development settings and their
+    SEs; without them the design is the scenario's S1 design and the SEs
+    are the sigma model's."""
 
     a: str
     b: str
     run: str
     scenario: Scenario
+    design: tuple[Setting, ...] | None = None
+    ses: tuple[tuple[float, float], ...] | None = None
+
+    @property
+    def settings(self) -> tuple[Setting, ...]:
+        return self.scenario.s1_design if self.design is None else self.design
 
     @property
     def key(self) -> str:
+        """(ordered pair, port, design), and for a recorded design also
+        its record: each record has its own calibration, simulated with its
+        own SEs, even where two records share their settings (the owner's
+        decision of 2026-12-06 on registration 12, R3's two runs). A
+        calibration without recorded SEs keeps the key of registration 4.2,
+        so part 1's and the follow-up's keys and draws are unchanged."""
         sc = self.scenario
-        design = rule.design_key(sc.port, sc.nodes, sc.s1_design)
-        return f"{self.a}|{self.b}|{sc.port}|{design}"
+        design = rule.design_key(sc.port, sc.nodes, self.settings)
+        key = f"{self.a}|{self.b}|{sc.port}|{design}"
+        return key if self.ses is None else f"{key}|{self.run}"
 
 
 def ordered_pairs(candidates: Sequence[str]) -> Iterable[tuple[str, str]]:
@@ -112,6 +137,34 @@ def plan(runs: Sequence[Run]) -> list[Calibration]:
     return found
 
 
+def recorded_plan(
+    key: str,
+    scenario: Scenario,
+    design: Sequence[Setting],
+    ses: Sequence[tuple[float, float]],
+) -> list[Calibration]:
+    """The calibrations of one recorded scenario (registration 12) at its
+    recorded design, in candidate-list order, before repeats are left
+    out (``sequence``)."""
+    return [
+        Calibration(a, b, key, scenario, tuple(design), tuple(map(tuple, ses)))
+        for a, b in ordered_pairs(scenario.candidates)
+    ]
+
+
+def sequence(calibrations: Sequence[Calibration]) -> list[Calibration]:
+    """``calibrations`` in their order with every repeat of an earlier
+    (ordered pair, port, design) left out: a repeat is not computed and
+    draws nothing (registration 4.2)."""
+    seen: set[str] = set()
+    found = []
+    for c in calibrations:
+        if c.key not in seen:
+            seen.add(c.key)
+            found.append(c)
+    return found
+
+
 def null_points(calibrations: Sequence[Calibration]) -> list[list[np.ndarray]]:
     """The three null points of each calibration, drawn in order from
     default_rng(7): per calibration, per null point, per parameter in the
@@ -123,11 +176,10 @@ def null_points(calibrations: Sequence[Calibration]) -> list[list[np.ndarray]]:
         low, high = b.box
         points = []
         for _ in range(CALIBRATION_NULL_POINTS):
-            points.append(
-                np.array(
-                    [rng.uniform(lo, hi) for lo, hi in zip(low, high, strict=True)]
-                )
-            )
+            point = [rng.uniform(lo, hi) for lo, hi in zip(low, high, strict=True)]
+            if c.b == "Th2":  # two draws of ln tau, the larger taken as tau_a
+                point = sorted(point, reverse=True)
+            points.append(np.array(point))
         found.append(points)
     return found
 
@@ -136,9 +188,12 @@ def dataset(c: Calibration, u: np.ndarray, seed: int) -> list[Reading]:
     """One null data set: B's noise-free observables at the design plus
     Gaussian noise from the sigma model, from default_rng(seed)."""
     sc = c.scenario
-    design = list(sc.s1_design)
+    design = list(c.settings)
     o = member(c.b).predict(u, design, sc.nodes, sc.port)
-    sigma = rule.sigma_model(sc.port, design, o)
+    if c.ses is None:
+        sigma = rule.sigma_model(sc.port, design, o)
+    else:  # a recorded design: the record's SEs
+        sigma = np.array(c.ses, dtype=float)
     noise = np.random.default_rng(seed).normal(size=o.shape) * sigma
     values = o + noise
     return [
@@ -179,14 +234,19 @@ def compute(
     q = max(quantiles)
     looks = c.scenario.looks
     b = member(c.b)
-    return {
+    extra = (
+        {}
+        if c.ses is None
+        else {"design_kind": "recorded", "ses": [list(e) for e in c.ses]}
+    )
+    return extra | {
         "key": c.key,
         "a": c.a,
         "b": c.b,
         "null_member": c.b,
         "port": c.scenario.port,
         "design_of": c.run,
-        "design": [list(s.key()) for s in c.scenario.s1_design],
+        "design": [list(s.key()) for s in c.settings],
         "looks": looks,
         "null_points": [dict(zip(b.names, b.natural(u), strict=True)) for u in points],
         "null_points_fitted": [list(map(float, u)) for u in points],
@@ -253,13 +313,65 @@ def run(
     return data
 
 
-def thresholds(scenario: Scenario, data: dict[str, Any]) -> rule.Thresholds:
+def run_continued(
+    path: Path,
+    earlier: Sequence[Calibration],
+    new: Sequence[Calibration],
+    log=print,
+    method: str = SS,
+    header: dict[str, Any] | None = None,
+) -> dict[str, Any]:
+    """Compute the calibrations of ``new`` not yet in ``path``, continuing
+    the one generator of registration 4.2 after ``earlier``: the null points
+    of every calibration of ``earlier`` and ``new`` are drawn in that order
+    (a repeat of an earlier key draws nothing), and only those of ``new``
+    that are not repeats are computed, every fit by ``method``, the file
+    written after each; ``header`` adds fields to the file (the digests a
+    part records)."""
+    from pbc.products.discovery_lab.session import _code_identity
+
+    ordered = sequence([*earlier, *new])
+    first_new = {c.key for c in sequence(earlier)}
+    points = null_points(ordered)
+    data = load(path, method) | dict(header or {})
+    done = {e["key"] for e in data["calibrations"]}
+    data["code"] = _code_identity()
+    for c, p in zip(ordered, points, strict=True):
+        if c.key in first_new or c.key in done:
+            continue
+        log(
+            f"calibrating {c.a} against null {c.b} at the {c.scenario.port}"
+            f" design of {c.run}"
+        )
+        entry = compute(c, p, method)
+        data["calibrations"].append(entry)
+        log(
+            f"  q_j = {entry['q_j']}, T = {entry['threshold']:.4g}"
+            f" ({entry['seconds']} s)"
+        )
+        write(path, data)
+    return data
+
+
+def thresholds(
+    scenario: Scenario,
+    data: dict[str, Any],
+    design: Sequence[Setting] | None = None,
+    record: str | None = None,
+) -> rule.Thresholds:
     """T(A, B) of ``scenario`` from the calibration file: the q of every
-    calibrated ordered pair of its candidates at its port and S1 design."""
+    calibrated ordered pair of its candidates at its port and S1 design, or
+    at the recorded ``design`` of ``record`` (registration 12; each record
+    its own calibration), with the scenario's L."""
+    if (design is None) != (record is None):
+        raise ValueError("a recorded design needs its record, and only it")
     by_key = {e["key"]: e["q"] for e in data["calibrations"]}
     calibrated = {}
     for a, b in ordered_pairs(scenario.candidates):
-        key = Calibration(a, b, "", scenario).key
+        if design is None:
+            key = Calibration(a, b, "", scenario).key
+        else:  # the key of a recorded design: its SEs do not enter it
+            key = Calibration(a, b, record, scenario, tuple(design), ()).key
         if key not in by_key:
             raise KeyError(f"no calibration of {a} against null {b} at this design")
         calibrated[(a, b)] = by_key[key]

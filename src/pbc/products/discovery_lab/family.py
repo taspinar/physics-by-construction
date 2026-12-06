@@ -27,6 +27,8 @@ from pbc.products.discovery_lab.registration import (
     MAX_STARTS,
     SERIES_RESISTANCE_OHM,
     START_POINTS,
+    THERMAL_NODE,
+    THERMAL_PORT,
     TRANSFER,
     Setting,
 )
@@ -164,6 +166,8 @@ class Member:
             by_node.setdefault(s.node, []).append(k)
         for node, rows in by_node.items():
             f = np.array([settings[k].frequency_hz for k in rows])
+            if port == THERMAL_PORT:  # the setting holds the period (s)
+                f = 1.0 / f
             values = evaluate(self.response(x, nodes[node]), 2j * np.pi * f)
             out[:, rows, 0] = np.log(np.abs(values))
             out[:, rows, 1] = np.angle(values)
@@ -465,20 +469,90 @@ MEMBERS: dict[str, Member] = {
     )
 }
 
+# -- the thermal members (registration 2 and 13, part 2b) -------------------------
+#
+# The air temperature drives the body through a linear, passive heat flow,
+# H(s) = T_body / T_air, s in rad/s and the time constants in seconds: Th1,
+# first order; Th2, two real poles (the analogue of the RC-RC ladder, an
+# overdamped second-order form); Th-res, the circuit's resonant second-order
+# form with w0 and the circuit's range of Q. They are kept apart from
+# ``MEMBERS`` (the electrical family); ``member`` finds both.
+
+
+def _th1(x, node):
+    _node(node, (THERMAL_NODE,), "Th1")
+    return [_ones(x)], [_ones(x), x[:, 0]]
+
+
+def _th2(x, node):
+    _node(node, (THERMAL_NODE,), "Th2")
+    ta, tb = x[:, 0], x[:, 1]
+    return [_ones(x)], [_ones(x), ta + tb, ta * tb]
+
+
+def _th_res(x, node):
+    _node(node, (THERMAL_NODE,), "Th-res")
+    w0, q = x[:, 0], x[:, 1]
+    return [_ones(x)], [_ones(x), 1.0 / (w0 * q), 1.0 / w0**2]
+
+
+THERMAL_MEMBERS: dict[str, Member] = {
+    m.name: m
+    for m in (
+        Member(
+            "Th1",
+            "first order: one heat capacity behind one conductance (tau)",
+            (THERMAL_PORT,),
+            (Parameter("tau", "s", 30.0, 3000.0),),
+            _th1,
+        ),
+        Member(
+            "Th2",
+            "two real poles (tau_a >= tau_b): two heat capacities in a ladder",
+            (THERMAL_PORT,),
+            (
+                Parameter("tau_a", "s", 10.0, 3000.0),
+                Parameter("tau_b", "s", 10.0, 3000.0),
+            ),
+            _th2,
+        ),
+        Member(
+            "Th-res",
+            "the resonant second-order form of the circuit (w0, Q)",
+            (THERMAL_PORT,),
+            (
+                Parameter("w0", "rad/s", TWO_PI / 7200.0, TWO_PI / 60.0),
+                Parameter("Q", "", 0.5, 10.0),
+            ),
+            _th_res,
+        ),
+    )
+}
+
 # Declared nesting (registration 2): (smaller, larger).
 NESTED = (("F2", "F4"), ("F6", "F6'"))
+THERMAL_NESTED = (("Th1", "Th2"),)  # tau_b -> 0, a limit outside the range
 
 
 def nested(a: str, b: str) -> tuple[str, str] | None:
     """(smaller, larger) when a and b are a declared nested pair."""
-    for small, large in NESTED:
+    for small, large in NESTED + THERMAL_NESTED:
         if {a, b} == {small, large}:
             return small, large
     return None
 
 
 def member(name: str) -> Member:
+    if name in THERMAL_MEMBERS:
+        return THERMAL_MEMBERS[name]
     return MEMBERS[name]
+
+
+def ordered_time_constants(u: Sequence[float]) -> tuple[float, ...]:
+    """Th2's fitted coordinates with tau_a >= tau_b (registration 2): the
+    member is symmetric in its two time constants, so a fit may end with
+    them in either order; the larger is reported as tau_a."""
+    return tuple(sorted((float(x) for x in u), reverse=True))
 
 
 # -- maps between elements and identifiable parameters -------------------------

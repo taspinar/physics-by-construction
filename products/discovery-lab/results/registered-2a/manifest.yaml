@@ -1,0 +1,72 @@
+# The registered results of a part of the System Discovery Lab (F148,
+# Issue #642), committed as computed (ADR 022 decision 8 as amended on
+# 2026-12-06). Written by the part's commands
+# (pbc.products.discovery_lab.manifest); positive and negative results
+# alike, nothing recomputed or edited.
+
+experiment: 'F148 part 2a: the recorded track on R1, R2, and R3''s two runs (registration
+  12 and its addendum): the calibrations of the recorded designs under SS and under
+  MS5, and the track under each method, one look per record. SS unscaled is the outcome
+  of record.'
+registration: 06c629fe52ea082442c77064ee43a1337819e5850606082fcd173ab01aa8f2a0
+code: &id001
+  package_digest: 4338f0ca6ba07225533cee8ea30338a1298833e619881aad33df5d97144d8b65
+  commit: bb14a061db9959926d340051f50ead18716735a7
+provenance:
+- command: uv run python -m pbc.products.discovery_lab recorded-calibrate --method
+    SS
+  finished: '2026-12-06T16:13:05Z'
+  seconds: 1209.1
+  code:
+    package_digest: 4338f0ca6ba07225533cee8ea30338a1298833e619881aad33df5d97144d8b65
+    commit: bb14a061db9959926d340051f50ead18716735a7
+  platform:
+    python: 3.14.7
+    machine: arm64
+    system: macOS-15.7.7-arm64-arm-64bit-Mach-O
+- command: uv run python -m pbc.products.discovery_lab recorded-calibrate --method
+    MS5
+  finished: '2026-12-06T17:28:35Z'
+  seconds: 4527.7
+  code:
+    package_digest: 4338f0ca6ba07225533cee8ea30338a1298833e619881aad33df5d97144d8b65
+    commit: bb14a061db9959926d340051f50ead18716735a7
+  platform:
+    python: 3.14.7
+    machine: arm64
+    system: macOS-15.7.7-arm64-arm-64bit-Mach-O
+- command: uv run python -m pbc.products.discovery_lab recorded --method SS
+  finished: '2026-12-06T17:28:40Z'
+  seconds: 2.4
+  code:
+    package_digest: 4338f0ca6ba07225533cee8ea30338a1298833e619881aad33df5d97144d8b65
+    commit: bb14a061db9959926d340051f50ead18716735a7
+  platform:
+    python: 3.14.7
+    machine: arm64
+    system: macOS-15.7.7-arm64-arm-64bit-Mach-O
+- command: uv run python -m pbc.products.discovery_lab recorded --method MS5
+  finished: '2026-12-06T17:28:45Z'
+  seconds: 2.7
+  code: *id001
+  platform:
+    python: 3.14.7
+    machine: arm64
+    system: macOS-15.7.7-arm64-arm-64bit-Mach-O
+files:
+  calibration-recorded-ms5.json:
+    sha256: 92c6914aff104110b2bda479532a55822b6c6dcb4a8c510fcd94d1cb9557ebae
+    bytes: 150928
+    content: the calibration of the recorded designs under MS5
+  calibration-recorded-ss.json:
+    sha256: 4490412b9462b490df6403c64efeddec3b88fcabe7e0808a86cbe8b8e03a539b
+    bytes: 150821
+    content: the calibration of the recorded designs under SS
+  recorded-ms5.json:
+    sha256: 22371a5dfd2b1fcd0b176a459111c06dc11dd4f8b0378917f4cda9bdf7ce311f
+    bytes: 87068
+    content: the recorded track under MS5, one look per record
+  recorded-ss.json:
+    sha256: 6a32a4525cb5d94dd09eb23d50bde6816be3cc76f566100b3104f184fe2bd593
+    bytes: 84467
+    content: the recorded track under SS, one look per record
