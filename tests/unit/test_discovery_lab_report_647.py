@@ -298,3 +298,28 @@ def test_the_report_names_no_cause_of_the_f2_f4_threshold():
     assert part1["code"] in text and ms5["code"] in text
     assert "lies in the fits" not in text
     assert "do not establish whether the difference comes from the fits" in text
+
+
+def test_addendum_12s_item_4_carries_the_reports_qualifiers():
+    """Item 4 says that MS5 reverses neither negative result of part 1, and
+    that the two calibration files also differ in their recorded code
+    identity, SS's not recomputed (review 02 of step 6, S1); the numbers
+    and identities are the files'."""
+    text = " ".join((ROOT / rg.ADDENDUM_12_FILE).read_text(encoding="utf-8").split())
+    item_4 = text[text.index("4. MS5's limits") : text.index("5. Parts 2a and 2b")]
+    secondary = results("secondary.json")
+    p = {
+        n: secondary[n]["hypothesis"]["p"]
+        for n in ("MS5 confirmatory", "MS5 exploratory")
+    }
+    assert not any(secondary[n]["hypothesis"]["supported"] for n in p)
+    assert (
+        f"is not supported either (p = {p['MS5 confirmatory']:.3f} on seeds 41 to 80 "
+        f"and {p['MS5 exploratory']:.3f} on seeds 1 to 40)"
+    ) in item_4
+    assert "MS5 reverses neither negative result of part 1" in item_4
+    part1 = json.loads((PRODUCT / "results/registered/calibration.json").read_text())
+    ms5 = results("calibration-ms5.json")
+    assert f"SS's records {part1['code']}, MS5's {ms5['code']}" in item_4
+    assert "SS's calibration was not recomputed" in item_4
+    assert item_4.rstrip().endswith("no registered analysis establishes the cause.")

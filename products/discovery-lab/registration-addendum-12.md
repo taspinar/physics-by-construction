@@ -82,7 +82,9 @@ it passes under SS; C3 at k = 0.0064 fails under both methods; the
 follow-up's primary and secondary test the MS5 fit together with its own
 calibration and do not separate the effect of the fit from the effect of
 the thresholds, and no registered analysis establishes the cause of
-these failures;
+these failures; under MS5 the comparison's hypothesis (registration 11)
+is not supported either (p = 0.066 on seeds 41 to 80 and 0.155 on seeds
+1 to 40), so MS5 reverses neither negative result of part 1;
 (c) MS5 is less reproducible across processor environments: of 966
 simulated sessions, 621, 639, and 627 are strictly identical to the
 recording platform under MS5 against 875, 877, and 867 under SS; the
@@ -92,7 +94,12 @@ data; the computing time of both methods on the recorded track is
 reported;
 (e) MS5's own calibration differs from SS's: T(F4, F2) 22.83 against 18.33,
 and T(F2, F4) 17.918 against 66,809,070.1 at the transfer design of part
-1; no registered analysis establishes the cause.
+1; the two calibration files differ in the fit method and also in their
+recorded code identity (SS's records
+28e136eed6f21387b0f646f1af338c1d8143a675505a32c5089d70195107d8fd, MS5's
+d9a24c62c9be58064e4853aed0e423f6a793cef2fd52e40ac1f9aea97b24b135), and
+SS's calibration was not recomputed under the follow-up's code; no
+registered analysis establishes the cause.
 
 5. Parts 2a and 2b may be delivered in one pull request, provided that
 their results, their acceptance criteria, and their verification stay
