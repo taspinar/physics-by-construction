@@ -370,6 +370,44 @@ a difference.
   "decided" (Th2) and every withheld setting passes in 40 of 40. Th-res is
   decided, or in an outcome's group, in no session.
 
+### The live blind run of Issue #644
+
+One live, blind run on the Analog Discovery 3, under its own registration
+(`registration-644.md`, a byte copy of the text between the markers of the
+plan of Issue #644, with the digest `registration.BLIND_644_DIGEST`; it
+uses F148's registration and its addenda by reference and changes none of
+them). The owner builds one of seven configurations, drawn by lot (a series
+RLC with the 1 mH coil and one of four capacitors, two of them also with 47
+ohm in series, or F145's red LED pair), in a box with three terminals, IN,
+OUT, and GND, wired the same way for every configuration. The product runs
+two of F148's registered scenarios on the box, blind-transfer (C2a's public
+part, F1 and F2) and blind-amplitude (C2e's public part, F0 and F6), under
+the live envelope as F145's live bench builds it, with the registered
+calibration of part 1. Neither the product nor whoever runs or analyses the
+session knows the box before both final evaluations are recorded.
+
+```sh
+uv run python -m pbc.products.discovery_lab blind-configurations
+# the owner, at his terminal, with PATH outside any repository; it prints
+# only the note's SHA-256, which is posted on the Issue before the session:
+uv run python -m pbc.products.discovery_lab blind-lot --note PATH
+# the owner or the supervisor, never an implementer, with the box wired:
+uv run python -m pbc.products.discovery_lab blind-session --out DIR \
+  --note-sha256 HASH --box-connected
+# after the outcomes are posted on the Issue:
+uv run python -m pbc.products.discovery_lab blind-reveal --session DIR --note PATH
+```
+
+`blind-session` writes each scenario's export (the raw samples, `run.json`
+with the execution mode, the ledger, `report.md`) and `session.json`, with
+the device named AD3-001; a refusal of the device or the envelope ends the
+attempt, which is kept with its reason. `blind-reveal` refuses before both
+final evaluations are recorded and for a note whose SHA-256 is not the
+posted one; it writes `reveal.json` with the comparison of the
+registration's B.8. One blind run is a demonstration, not an error rate,
+and the recorded track makes "outside the family" in both scenarios the
+expected outcome, which names no type.
+
 ## Limits
 
 - Every scenario of part 1 is **simulated**: a simulated experiment on a

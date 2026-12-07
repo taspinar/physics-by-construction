@@ -16,6 +16,11 @@
     python -m pbc.products.discovery_lab thermal-calibrate [--results DIR]
     python -m pbc.products.discovery_lab thermal [--results DIR] [--only KEY ...]
     python -m pbc.products.discovery_lab thermal-report [--results DIR]
+    python -m pbc.products.discovery_lab blind-configurations
+    python -m pbc.products.discovery_lab blind-lot --note PATH
+    python -m pbc.products.discovery_lab blind-session --out DIR
+        --note-sha256 HASH [--box-connected] [--results DIR]
+    python -m pbc.products.discovery_lab blind-reveal --session DIR --note PATH
 
 The registered order: ``calibrate`` first (every run that uses a threshold
 reads its file and records its digest), then ``controls`` and ``compare``.
@@ -48,6 +53,17 @@ directory, whose files are the reader's and get no manifest. The reports
 and figures are regenerated from the results files into the reader's
 ``results/`` (``--out``), never beside them. The published records are read
 only.
+
+The live blind run of Issue #644 (``blind``; its registration
+``products/discovery-lab/registration-644.md``): ``blind-configurations``
+prints the registered configurations with their current bounds;
+``blind-lot`` draws the lot and writes the sealed note outside any
+repository, printing only its SHA-256 (the owner alone runs it);
+``blind-session`` runs both blind scenarios on the Analog Discovery 3,
+imported lazily here and nowhere else, with the interlock that the box is
+connected as registered (the owner or the supervisor runs it, never an
+implementer); ``blind-reveal`` writes the comparison with the truth after
+both final evaluations are recorded.
 """
 
 import argparse
@@ -59,6 +75,7 @@ from pathlib import Path
 
 from pbc.products.discovery_lab import (
     agent,
+    blind,
     calibrate,
     compare,
     controls,
@@ -131,6 +148,80 @@ def discover(example: Path, out: Path, results: Path) -> int:
     return 0
 
 
+def blind_main(args: argparse.Namespace) -> int:
+    """The commands of the live blind run (Issue #644)."""
+    if args.command == "blind-configurations":
+        for c in blind.CONFIGURATIONS:
+            extra = (
+                f"; f0 {c.f0_hz / 1e3:.2f} kHz, Q_nom {c.q_nominal:.2f}"
+                if c.kind == blind.SERIES_RLC
+                else ""
+            )
+            print(f"{c.key} ({c.kind}): {c.description}{extra}")
+        for b in blind.bounds():
+            print(
+                f"  {b['configuration']} {b['scenario']}: bound"
+                f" {b['bound_a'] * 1e3:.2f} mA (largest amplitude"
+                f" {b['largest_amplitude_v']:g} V), simulated"
+                f" {b['simulated_largest_current_a'] * 1e3:.2f} mA, response at"
+                f" OUT {b['simulated_largest_response_v']:.2f} V"
+            )
+        return 0
+    if args.command == "blind-lot":
+        try:
+            digest = blind.write_note(args.note, blind.draw())
+        except (ValueError, OSError) as reason:
+            print(f"no lot drawn: {reason}", file=sys.stderr)
+            return 1
+        print(digest)
+        return 0
+    if args.command == "blind-reveal":
+        try:
+            found = blind.reveal(args.session, args.note)
+        except (ValueError, OSError) as reason:
+            print(f"no reveal: {reason}", file=sys.stderr)
+            return 1
+        c = found["comparison"]
+        print(
+            f"the box: {found['truth']['configuration']} ({found['truth']['type']});"
+            f" the type named: {c['type_named']}; the blind result:"
+            f" {c['blind_result']}; written to {args.session / blind.REVEAL_FILE}"
+        )
+        return 0
+    # blind-session: the live adapter, imported here only.
+    from pbc.instruments import Refused
+    from pbc.instruments.analog_discovery import AnalogDiscovery3
+
+    print(f"{blind.INTERLOCK}: {blind.CONFIRMATION}")
+    try:
+        driver = AnalogDiscovery3()
+    except Refused as reason:
+        print(f"no live device: {reason}", file=sys.stderr)
+        return 1
+    try:
+        session = blind.run(
+            driver,
+            args.out,
+            args.note_sha256,
+            args.box_connected,
+            args.results / calibrate.FILE,
+        )
+    except Refused as reason:
+        print(f"the attempt ended: {reason}; see {args.out}", file=sys.stderr)
+        return 1
+    finally:
+        driver.output_off()
+        driver.close()
+    for s in session["scenarios"]:
+        print(
+            f"{s['scenario']}: {s['outcome']}"
+            + (f" ({s['decided']})" if s["decided"] else "")
+            + f"; withheld: {s['withheld_category']}"
+        )
+    print(f"the export is in {args.out}; no reveal before the outcomes are posted")
+    return 0
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(prog="python -m pbc.products.discovery_lab")
     sub = parser.add_subparsers(dest="command", required=True)
@@ -165,7 +256,20 @@ def main(argv: list[str] | None = None) -> int:
             p.add_argument("--only", nargs="*", default=None)
         if name.endswith("-report"):
             p.add_argument("--out", type=Path, default=RESULTS)
+    sub.add_parser("blind-configurations")
+    p = sub.add_parser("blind-lot")
+    p.add_argument("--note", type=Path, required=True)
+    p = sub.add_parser("blind-session")
+    p.add_argument("--out", type=Path, required=True)
+    p.add_argument("--note-sha256", required=True)
+    p.add_argument("--box-connected", action="store_true")
+    p.add_argument("--results", type=Path, default=REGISTERED)
+    p = sub.add_parser("blind-reveal")
+    p.add_argument("--session", type=Path, required=True)
+    p.add_argument("--note", type=Path, required=True)
     args = parser.parse_args(argv)
+    if args.command.startswith("blind-"):
+        return blind_main(args)
     started = time.perf_counter()
 
     def registered(command: str, produced: dict[str, str]) -> None:
