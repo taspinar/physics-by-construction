@@ -73,19 +73,22 @@ from pbc.instruments.recorded import (
     RecordedCapture,
     RecordedSample,
 )
-from pbc.instruments.simulated import LED_BENCH_PAIR
+from pbc.instruments.simulated import LED_BENCH_PAIR, SPEAKER_BENCH_SPEAKER
 from pbc.products.physics_lab import (
     agent_campaign,
     led_reference,
     nonlinear,
     resonance,
+    speaker,
     transient,
 )
 from pbc.products.physics_lab.bench import make_instrument
 from pbc.products.physics_lab.campaign import (
     AMPLITUDE_RESPONSE,
     FREQUENCY_RESPONSE,
+    IMPEDANCE_RESPONSE,
     REPEAT,
+    SERIES_SPEAKER,
     SWEEP,
     TRANSIENT,
     Campaign,
@@ -117,6 +120,8 @@ def scripted_policy(plan: CampaignPlan, records: Sequence[Record]) -> Step | Non
     the amplitude response, its sequence without them)."""
     if plan.amplitude_protocol == 2:
         return led_reference.next_step(plan, records, adaptive=False)
+    if plan.circuit == SERIES_SPEAKER:
+        return speaker.next_step(plan, records, adaptive=False)
     done = len(records)
     script: list[Step] = []
     if FREQUENCY_RESPONSE in plan.protocols:
@@ -178,6 +183,26 @@ V2_REQUIRED = (
     "resistance_meter_range",
     "resistance_meter_accuracy_ohm",
 )
+# The fields of the speaker circuit (Issue #691): those of version 2, and the
+# reference resistor that replaces the speaker, measured out of circuit with
+# the same leads and its own stated accuracy (ohm).
+SPEAKER_BENCH_FIELDS = {
+    **V2_BENCH_FIELDS,
+    "reference_measured_ohm": "the reference resistor out of circuit (ohm)",
+    "reference_meter_accuracy_ohm": "the meter's stated accuracy at that reading (ohm)",
+}
+# What a live speaker campaign needs before the device is opened: the two
+# resistors measured; the plug-in time and the room temperature are
+# recorded as given, and no wait is required (the analysis uses ratios of
+# fundamentals, which the channels' offsets do not change).
+SPEAKER_REQUIRED = (
+    "resistance_measured_ohm",
+    "resistance_leads_ohm",
+    "resistance_meter_range",
+    "resistance_meter_accuracy_ohm",
+    "reference_measured_ohm",
+    "reference_meter_accuracy_ohm",
+)
 
 
 def load_bench(path: Path) -> dict[str, Any]:
@@ -187,17 +212,22 @@ def load_bench(path: Path) -> dict[str, Any]:
     table = data.get("bench", {})
     if not isinstance(table, dict):
         raise ValueError(f"{path}: [bench] is not a table")
-    unknown = sorted(set(table) - set(V2_BENCH_FIELDS))
+    unknown = sorted(set(table) - set(SPEAKER_BENCH_FIELDS))
     if unknown:
         raise ValueError(f"{path}: unknown keys of [bench]: {', '.join(unknown)}")
     return dict(table)
 
 
-def bench_conditions(given: dict[str, Any] | None, v2: bool = False) -> dict[str, Any]:
-    """Every bench field, as given or ``NOT_RECORDED``: those of version 2
-    of the amplitude response when ``v2``, the plug-in time and the room
-    temperature otherwise."""
-    fields = V2_BENCH_FIELDS if v2 else BENCH_FIELDS
+def bench_conditions(
+    given: dict[str, Any] | None, v2: bool = False, speaker: bool = False
+) -> dict[str, Any]:
+    """Every bench field, as given or ``NOT_RECORDED``: those of the speaker
+    circuit when ``speaker`` (Issue #691), of version 2 of the amplitude
+    response when ``v2``, the plug-in time and the room temperature
+    otherwise."""
+    fields = (
+        SPEAKER_BENCH_FIELDS if speaker else V2_BENCH_FIELDS if v2 else BENCH_FIELDS
+    )
     given = given or {}
     unknown = sorted(set(given) - set(fields))
     if unknown:
@@ -272,6 +302,54 @@ def check_live_bench(
         "series_resistance_ohm": resistance,
         "lowest_permitted_ohm": lowest,
         "minutes_since_plug_in": waited,
+    }
+
+
+def check_speaker_bench(
+    plan: CampaignPlan, given: dict[str, Any] | None
+) -> dict[str, Any]:
+    """Before a live speaker campaign touches the instrument (Issue #691):
+    the series and the reference resistor measured out of circuit, with the
+    leads' zero, the meter's range, and its stated accuracies; the series
+    resistor not below the declared value by more than the meter's accuracy
+    plus ``RESISTANCE_MARGIN`` of it. Returns what it checked, for the run
+    record; refuses otherwise."""
+    given = given or {}
+    missing = [k for k in SPEAKER_REQUIRED if given.get(k) is None]
+    if missing:
+        raise Refused(
+            f"a live campaign of {speaker.PROTOCOL_VERSION} needs the bench"
+            f" conditions {', '.join(missing)} ([bench] of the plan file)"
+        )
+    numbers = {}
+    for key in SPEAKER_REQUIRED:
+        if key == "resistance_meter_range":
+            continue
+        value = given[key]
+        if isinstance(value, bool) or not isinstance(value, int | float):
+            raise Refused(f"{key} must be a number, not {value!r}")
+        numbers[key] = float(value)
+    resistance = numbers["resistance_measured_ohm"] - numbers["resistance_leads_ohm"]
+    declared = plan.series_resistance_ohm
+    lowest = (
+        declared
+        - numbers["resistance_meter_accuracy_ohm"]
+        - (RESISTANCE_MARGIN * declared)
+    )
+    if not resistance >= lowest:
+        raise Refused(
+            f"the series resistor measures {resistance:g} ohm, below the declared"
+            f" {declared:g} ohm by more than the meter's accuracy"
+            f" ({numbers['resistance_meter_accuracy_ohm']:g} ohm) plus"
+            f" {RESISTANCE_MARGIN:.0%}: check the resistor and the plan"
+        )
+    reference = numbers["reference_measured_ohm"] - numbers["resistance_leads_ohm"]
+    if not reference > 0:
+        raise Refused(f"the reference resistor measures {reference:g} ohm")
+    return {
+        "series_resistance_ohm": resistance,
+        "lowest_permitted_ohm": lowest,
+        "reference_resistance_ohm": reference,
     }
 
 
@@ -358,9 +436,19 @@ def run_campaign(
             f"{led_reference.PROTOCOL_VERSION} runs by the adaptive or the"
             " scripted route; the agent's tools know version 1 only"
         )
+    loudspeaker = plan.circuit == SERIES_SPEAKER
+    if loudspeaker and route == AGENT:
+        raise Refused(
+            f"{speaker.PROTOCOL_VERSION} runs by the adaptive or the scripted"
+            " route; the agent's tools do not know it"
+        )
     checked = None
     if v2 and mode == LIVE:
         checked = check_live_bench(plan, bench, now())
+    if loudspeaker and mode == LIVE:
+        checked = check_speaker_bench(plan, bench)
+    # The two protocols whose learner sets the bench configurations by hand.
+    configured = v2 or loudspeaker
     wrapped: dict[str, Any] = {}
 
     def keep_driver(built: Driver) -> Driver:
@@ -376,10 +464,12 @@ def run_campaign(
         driver=driver,
         sample=sample,
         recorded_live=recorded_live,
-        wrap_driver=keep_driver if mode == SIMULATED and (v2 or wrap_driver) else None,
+        wrap_driver=keep_driver
+        if mode == SIMULATED and (configured or wrap_driver)
+        else None,
         ranges=ranges,
     )
-    if v2 and reconfigure is None and mode == SIMULATED:
+    if configured and reconfigure is None and mode == SIMULATED:
 
         def reconfigure(configuration: str) -> bool:
             # The simulated learner rewires the simulated bench.
@@ -388,15 +478,19 @@ def run_campaign(
                 configure(configuration)
             return True
 
-    elif v2 and reconfigure is None and mode == RECORDED:
+    elif configured and reconfigure is None and mode == RECORDED:
 
         def reconfigure(configuration: str) -> bool:
             return True  # a replay drives nothing and rewires nothing
 
     resistance = None
-    if v2:
+    if configured:
         resistance = led_reference.resistance_of(bench, plan.series_resistance_ohm)[0]
-    options = {"reconfigure": reconfigure, "resistance_ohm": resistance}
+    options: dict[str, Any] = {"reconfigure": reconfigure, "resistance_ohm": resistance}
+    if loudspeaker:
+        options["reference_ohm"] = speaker.reference_of(
+            bench, plan.speaker_reference_ohm
+        )[0]
     checkpoints = out_dir / "checkpoints"
     checkpoints.mkdir(parents=True, exist_ok=True)
     checkpoint, journal = checkpoints / "checkpoint.json", checkpoints / "journal.json"
@@ -414,15 +508,15 @@ def run_campaign(
         on_campaign(campaign)
     operating: dict[str, Any] = {}
     monitor = getattr(driver, "conditions", None) if mode == LIVE else None
-    if mode == LIVE or (v2 and bench):
-        operating["bench"] = bench_conditions(bench, v2)
+    if mode == LIVE or (configured and bench):
+        operating["bench"] = bench_conditions(bench, v2, loudspeaker)
     if checked is not None:
         operating["bench_checks"] = checked
     if mode == LIVE and plan.input_ranges != DEFAULT_RANGES:
         operating["input_ranges"] = plan.input_ranges.to_dict()
     elif mode == RECORDED and ranges is not None:
         operating["input_ranges"] = ranges.to_dict()
-    if v2:
+    if configured:
         read_back = instrument.input_ranges()
         operating["input_ranges_read_back"] = (
             None if read_back is None else read_back.to_dict()
@@ -592,6 +686,10 @@ def excitation(plan: CampaignPlan, step: Step) -> tuple[str, float, float, float
         return SINE, plan.amplitude_v, f, plan.samples_per_period * f
     if step.protocol == TRANSIENT:
         return SQUARE, plan.amplitude_v, plan.square_hz, plan.transient_rate_hz
+    if step.protocol == IMPEDANCE_RESPONSE:
+        f = float(step.setting or 0.0)
+        amplitude = speaker.amplitude_of(plan, step.stage)
+        return SINE, amplitude, f, plan.samples_per_period * f
     f = plan.amplitude_frequency_hz
     if step.stage in (led_reference.ZERO_BEFORE, led_reference.ZERO_AFTER):
         # An instrument zero (Issue #633): the output off.
@@ -764,7 +862,7 @@ def evaluate(
             ringdowns.append(
                 transient.analyse_ringdown(capture, plan.transient_settings, rails)
             )
-        elif plan.amplitude_protocol == 1:
+        elif a["protocol"] == AMPLITUDE_RESPONSE and plan.amplitude_protocol == 1:
             amplitudes.append(
                 nonlinear.analyse_amplitude(
                     capture, a["amplitude_v"], plan.nonlinear_settings, rails
@@ -812,6 +910,19 @@ def evaluate(
             a.to_dict()
             for a in consistency(fit, combined.f0_hz.estimate, combined.q.estimate)
         ]
+    if IMPEDANCE_RESPONSE in plan.protocols:
+        bench = (run_record or {}).get("configuration", {}).get("bench")
+        analysis = speaker.analyse(
+            acquisitions,
+            plan,
+            rails,
+            bench,
+            reference_speaker=SPEAKER_BENCH_SPEAKER if simulated else None,
+        )
+        check = analysis.pop("simulator_check", None)
+        if check is not None:
+            result["simulator_checks"][IMPEDANCE_RESPONSE] = check
+        result[IMPEDANCE_RESPONSE] = analysis
     if AMPLITUDE_RESPONSE in plan.protocols and plan.amplitude_protocol == 2:
         bench = (run_record or {}).get("configuration", {}).get("bench")
         analysis = led_reference.analyse(
@@ -905,6 +1016,10 @@ def _verdict(evaluation: dict[str, Any]) -> bool | None:
         verdicts.append(amplitude["validity"]["valid"])
     elif amplitude.get("held_out") is not None:
         verdicts.append(amplitude["held_out"]["agree"])
+    impedance = evaluation.get(IMPEDANCE_RESPONSE)
+    if impedance is not None:
+        # Issue #691: the linear reference and the model's validity.
+        verdicts.append(impedance.get("verdict", False))
     return None if not verdicts else all(verdicts)
 
 
@@ -1024,13 +1139,29 @@ def _ledger(
     seed,
 ) -> evidence.Ledger:
     configuration = evidence.digest_value(plan.to_dict())
-    task = evidence.RunRecord(
-        task="f0 and Q of the declared series RLC circuit by two protocols, and"
+    task_text = (
+        "f0 and Q of the declared series RLC circuit by two protocols, and"
         " the amplitude-dependent response of the declared LED pair, as the"
-        " plan names them",
-        hypothesis="a driven, damped linear oscillator (one f0 and one Q for the"
+        " plan names them"
+    )
+    hypothesis = (
+        "a driven, damped linear oscillator (one f0 and one Q for the"
         " frequency response and the ring-down); a memoryless, symmetric diode"
-        " characteristic for the LED pair",
+        " characteristic for the LED pair"
+    )
+    if plan.circuit == SERIES_SPEAKER:
+        # Issue #691; every other plan's ledger as before.
+        task_text = (
+            "the electrical impedance of the declared loudspeaker against"
+            " frequency, through a known series resistor, with a linear reference"
+        )
+        hypothesis = (
+            "the lumped model of a moving-coil speaker: R_e and L_e in series"
+            " with one parallel resonant branch (R_es, f_s, Q_ms)"
+        )
+    task = evidence.RunRecord(
+        task=task_text,
+        hypothesis=hypothesis,
         assumptions=(
             "the declared circuit is the one connected; nothing rewires it",
             "the channels are calibrated as the run record declares",

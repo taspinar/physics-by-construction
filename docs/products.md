@@ -722,7 +722,7 @@ needs the owner at the bench and is not run unattended.
 | Quantity or condition | Limit |
 |---|---|
 | Excitation amplitude | 0.01 V to 2 V |
-| Excitation frequency | 1 kHz to 200 kHz |
+| Excitation frequency | 1 kHz to 200 kHz; 50 Hz to 200 kHz for the declared speaker circuit `series-speaker` alone (Issue #691), at the owner's approval of the exact head |
 | Sample rate | 1 kS/s to 20 MS/s; realised as 100 MHz over a whole divider N, within 0.5/N of the rate asked (0.16 % at 5 kHz and 64 samples per period, up to 3.4 % at 147 kHz). The contract test's 1 % tolerance therefore holds only below about 2 MS/s; the protocol's fit does not need it |
 | Samples per acquisition | 16 to 16,384 |
 | Source current | at most 30 mA: amplitude over the declared series resistance at its lower tolerance (99 Ω for the pilot's circuit). Model-based, not measured: it holds for the assumed passive series RLC circuit, not under wrong wiring |
@@ -1065,6 +1065,68 @@ but is blind to a series resistance within the fitted range, which the
 held-out check sees; the agreement at two combined standard errors makes
 a correct model fail the held-out check or the polarities by chance now
 and then.
+
+### The speaker's impedance (Issue #691)
+
+A bonus measurement on the Analog Discovery 3 before 2026-12-15: the
+electrical impedance of the owner's 8 ohm, 1 W, 40 mm speaker against
+frequency, across its mechanical resonance, through a known series
+resistor; a mechanical resonance read electrically. The plan and the
+registration are `.agents/plans/691-speaker-impedance.md`; the protocol
+is `f691-impedance-response-1` (`pbc.products.physics_lab.speaker`), the
+model `pbc.electromagnetism.loudspeaker`.
+
+**The circuit** `series-speaker`: W1 → R_s (100 ohm) → node A → the
+speaker → ground, scope 1+ at W1 and 2+ at node A, both channels on the
+5 V range. The speaker's impedance is Z = R_s H / (1 - H), H the response
+over the source. The reference configuration puts a known resistor
+(22 ohm) in the speaker's place.
+
+**The lower frequency limit, for this circuit only.** A speaker of this
+size resonates below the live envelope's 1 kHz; the registration
+considers resonances from 150 Hz and needs a third of that, 50 Hz. The
+live envelope of `series-speaker` alone goes down to 50 Hz
+(`protocol.SPEAKER_LIVE_LOW_HZ`, passed only by `bench.lab_envelope` for
+this circuit; `live_envelope` takes no other value); every other circuit
+keeps 1 kHz, and its envelope is limit for limit the one of before. The
+amplitude limit, the current bound of 30 mA, the samples, the sample
+rate, the timeout, and the clipping gate do not change. At the plan's 1 V
+the bound computes 10.1 mA (1 V over 99 ohm); the speaker's impedance has
+a positive real part at every frequency, so a lower frequency never draws
+more than the amplitude over R_s. At 50 Hz a capture is 8 periods at 64
+samples per period, 3.2 kS/s over 0.16 s; the live adapter waits 0.2 s
+after each change of the excitation for this circuit (10 ms otherwise),
+for the moving system's ringing to decay.
+
+**The sequence.** The pre-check of the reference at 0.2 V and 1 kHz (the
+ratio within 3 % of R_ref / (R_s + R_ref), the phase within 2 degrees),
+the reference at the 41 sweep frequencies from 50 Hz to 10 kHz, the
+pre-check of the speaker at 0.2 V and 1 kHz (|Z| from 4 to 80 ohm), the
+sweep, and on the adaptive route 8 refinements around the peak of |Z| and
+one retry of an invalid point. A failed pre-check switches the output off
+and ends the campaign; every pre-check is made inside the 1 kHz limit of
+every other circuit. A live campaign refuses to start without the series
+and the reference resistor measured out of circuit; the agent route does
+not run it.
+
+**The report** keeps apart the precision (R_e, L_e, R_es, f_s, Q_ms with
+the fit's standard errors, eight held-out sweep frequencies left out), the
+systematic terms (the series resistance's uncertainty, the channels'
+relative gain and phase from the reference, the converter's step), and the
+model's validity (the held-out frequencies within 5 %, the residuals below
+f_s / 2, around f_s, and above 2 f_s each within 5 % rms); the linear
+reference (within 2 % and 1 degree at every frequency) checks the
+measurement chain. A failed check is kept and reported; the verdict is
+true only when the reference and the model hold. The evaluator recomputes
+everything from `raw.csv` and the run record, and the recorded mode
+replays the export.
+
+**Limits.** Nothing has been measured; the owner measures with the
+supervisor after approving the exact head, before 2026-12-15. The dataset
+(ADR 007, the device as AD3-001, the raw data on Zenodo) follows the
+measurement in a later pull request. The lumped model has one mechanical
+mode and a lossless coil inductance; a cone break-up or the coil's eddy
+currents below 10 kHz show as a failed band, not as a wider interval.
 
 ## Decision record: the guided route pilot (F139, Issue #613, 2026-11-25)
 

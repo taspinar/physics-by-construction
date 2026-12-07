@@ -334,7 +334,9 @@ def _campaign_main(arguments) -> int:
         # (Issue #633); an export made before names no ranges.
         exported = lab.export_run_record(arguments.sample)
         ranges = lab.ranges_of(exported) if recorded_live else None
-        if plan.amplitude_protocol == 2:
+        if plan.amplitude_protocol == 2 or plan.settle_s is not None:
+            # Version 2 and the speaker (Issues #633, #691) read the bench
+            # conditions the export recorded.
             bench_given = dict(exported["configuration"].get("bench") or {})
             bench_given = {
                 k: v for k, v in bench_given.items() if v != lab.NOT_RECORDED
@@ -350,9 +352,18 @@ def _campaign_main(arguments) -> int:
             except Refused as reason:
                 print(f"refused: {reason}", file=sys.stderr)
                 return 1
+        if plan.settle_s is not None:
+            # The speaker (Issue #691): refused before the device is opened.
+            try:
+                lab.check_speaker_bench(plan, bench_given)
+            except Refused as reason:
+                print(f"refused: {reason}", file=sys.stderr)
+                return 1
+        options = {} if plan.settle_s is None else {"settle_s": plan.settle_s}
         try:
-            # The input ranges of the declared circuit (Issue #633).
-            driver = AnalogDiscovery3(ranges=plan.input_ranges)
+            # The input ranges of the declared circuit (Issue #633), and its
+            # wait after a change of the excitation (Issue #691).
+            driver = AnalogDiscovery3(ranges=plan.input_ranges, **options)
         except Refused as reason:
             print(f"no live device: {reason}", file=sys.stderr)
             return 1

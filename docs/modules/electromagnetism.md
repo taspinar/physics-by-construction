@@ -32,6 +32,7 @@ One line per module, from the first sentence of its docstring, written by
 - `pbc.electromagnetism.fields`: The electric field of point charges: Coulomb's law, superposition, the potential, the dipole, and the flux through a sphere.
 - `pbc.electromagnetism.induction`: Magnetic flux through a loop and the electromotive force around it.
 - `pbc.electromagnetism.led_pair`: Two LEDs of one colour in anti-parallel behind a series resistor: the bounded nonlinear circuit of the Autonomous Physics Lab (F145).
+- `pbc.electromagnetism.loudspeaker`: The electrical impedance of a moving-coil loudspeaker near its mechanical resonance: the standard lumped model (Issue #691).
 - `pbc.electromagnetism.measurement`: Measurement quality of a sampled sinusoid (F142, the lesson "Measurement quality and multimodal observations").
 - `pbc.electromagnetism.motion`: A charged particle in given electric and magnetic fields: the Lorentz force, the Boris pusher, and the closed forms it is compared with.
 - `pbc.electromagnetism.needle`: A compass needle in a uniform magnetic field, filmed (F142, the generated clips of the lesson "Measurement quality and multimodal observations").
