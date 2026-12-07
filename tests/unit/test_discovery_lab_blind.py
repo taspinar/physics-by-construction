@@ -448,6 +448,65 @@ def test_a_lost_device_keeps_the_attempt_with_its_reason(tmp_path):
     assert "did not confirm the stop" in stored["output_off_error"]
 
 
+class StopLostBox(LEDBox):
+    """The LED box whose device is lost at the stop of W1 inside a
+    development call (``in_call`` is set by the test while the allowlist
+    runs a tool): that stop fails as the live adapter's does, and every
+    later operation of the device fails too."""
+
+    def __init__(self):
+        super().__init__()
+        self.in_call = False
+        self.lost = False
+        self.excites_after = 0
+
+    def set_output(self, amplitude_v, frequency_hz, waveform=SINE):
+        if self.lost:
+            self.excites_after += 1
+            raise Refused("the device was lost later")
+        super().set_output(amplitude_v, frequency_hz, waveform)
+
+    def capture(self, sample_rate_hz, samples):
+        if self.lost:
+            raise Refused("the device was lost later")
+        return super().capture(sample_rate_hz, samples)
+
+    def output_off(self):
+        if self.lost or self.in_call:
+            self.lost = True
+            raise Refused("the generator did not confirm the stop: lost")
+        super().output_off()
+
+
+def test_a_failed_stop_in_a_development_call_ends_the_attempt(monkeypatch, tmp_path):
+    from pbc.agents import tools
+
+    box = StopLostBox()
+    refused = []
+    dispatch = tools.Allowlist.dispatch
+
+    def watched(self, call):
+        box.in_call = True
+        try:
+            result = dispatch(self, call)
+        finally:
+            box.in_call = False
+        if not result.ok:
+            refused.append(result.content["error"])
+        return result
+
+    monkeypatch.setattr(tools.Allowlist, "dispatch", watched)
+    out = tmp_path / "attempt"
+    with pytest.raises(Refused, match="did not confirm the stop"):
+        blind.run(box, out, HASH, True, CALIBRATION)
+    assert box.lost and box.excites_after == 0  # ended at once, no call more
+    assert refused == []  # the failed stop is not a refused call
+    stored = json.loads((out / blind.SESSION_FILE).read_text())
+    assert stored["status"] == "failed"
+    assert "did not confirm the stop" in stored["reason"]
+    assert "did not confirm the stop" in stored["output_off_error"]
+
+
 def test_any_error_ends_the_attempt_with_its_reason(monkeypatch, tmp_path):
     def broken(*args, **kwargs):
         raise ZeroDivisionError("a fault of the product")

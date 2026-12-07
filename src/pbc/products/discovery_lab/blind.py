@@ -398,6 +398,14 @@ class WatchedInstrument(Instrument):
         except Refused as reason:
             raise AttemptEnded(reason) from reason
 
+    def output_off(self) -> None:
+        # A stop that a lost device does not confirm ends the attempt too,
+        # also inside a development call (DevelopmentBench.measure).
+        try:
+            super().output_off()
+        except Refused as reason:
+            raise AttemptEnded(reason) from reason
+
 
 def _check_hash(note_sha256: str) -> str:
     value = note_sha256.strip().lower()
