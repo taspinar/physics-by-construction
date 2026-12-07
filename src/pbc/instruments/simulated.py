@@ -29,23 +29,27 @@ reached only through ``pbc.instruments.Instrument``.
 """
 
 from collections.abc import Mapping
+from typing import Any
 
 import numpy as np
 
 from pbc.electromagnetism.circuits import SeriesRLC, simulate
-from pbc.electromagnetism.led_pair import LEDPair
+from pbc.electromagnetism.led_pair import LEDPair, RealLEDPair
 from pbc.electromagnetism.networks import (
     Network,
     phase_of,
     sine_response,
     square_response,
 )
-from pbc.instruments.contract import SIMULATED, SINE, SQUARE, Capture
+from pbc.instruments.contract import SIMULATED, SINE, SQUARE, Capture, InputRanges
 
 # The circuit of EM5 ("RLC circuits and resonance"): L = 10 mH, C = 100 nF,
 # with R = 100 ohm, so that f0 is about 5.03 kHz and Q about 3.16.
 BENCH_CIRCUIT = SeriesRLC(resistance=100.0, inductance=10e-3, capacitance=100e-9)
 NOISE_V = 0.002  # V, one standard deviation, on each channel
+# The noise of a channel on the Analog Discovery 3's 5 V range: 0.13 to
+# 0.36 mV rms on the owner's bench (Issue #633), the LED bench of version 2.
+RANGE_5V_NOISE_V = 0.0003
 SETTLE_DECAYS = 12.0  # the transient falls by e^-12 before the record starts
 
 UNITS = {"t": "s", "source": "V", "response": "V"}
@@ -190,34 +194,76 @@ class ResistorProbeBench(SimulatedRLCBench):
 LED_BENCH_PAIR = LEDPair(resistance=100.0, saturation_current=1e-17, ideality=2.0)
 
 
+# The bench configurations of version 2 of the amplitude response (Issue
+# #633): the LEDs in place, both inputs at ground with the output off (the
+# instrument zero), the LEDs removed (channel 2 reads the source through the
+# resistor), and the LEDs replaced by a known resistor to ground (a divider).
+LED, ZERO, OPEN, DIVIDER = "led", "zero", "open", "divider"
+CONFIGURATIONS = (LED, ZERO, OPEN, DIVIDER)
+# The wiring faults a pre-check must see, simulated.
+MISSING_RESISTOR, SHORTED_RESISTOR, SWAPPED_INPUTS = (
+    "missing-resistor",
+    "shorted-resistor",
+    "swapped-inputs",
+)
+FAULTS = (MISSING_RESISTOR, SHORTED_RESISTOR, SWAPPED_INPUTS)
+
+
 class SimulatedLEDBench:
     """A driver over a deterministic model of the LED pair behind its series
     resistor (``pbc.electromagnetism.led_pair``): channel ``source`` reads
     the generator, channel ``response`` the pair's voltage, each with
     Gaussian noise from a seeded generator. The circuit is memoryless, so
-    there is no settling; it takes a sine only."""
+    there is no settling; it takes a sine only.
+
+    For version 2 of the amplitude response (Issue #633) the bench also
+    has: ``configure``, which the simulated learner calls to rewire it
+    (``CONFIGURATIONS``); an instrument offset of each channel
+    (``offsets_v``) and a gain of channel 2 relative to channel 1
+    (``response_gain``); the divider's resistor ``reference_ohm``; a wiring
+    ``fault`` (``FAULTS``); the input ``ranges`` it reports back; and any
+    pair with ``pair_voltage`` and ``resistance``
+    (``led_pair.RealLEDPair``: unequal LEDs, a series resistance of their
+    own). With none of these it is the bench of F145, sample for sample."""
 
     mode = SIMULATED
     waveforms = (SINE,)
 
     def __init__(
-        self, pair: LEDPair = LED_BENCH_PAIR, seed: int = 0, noise_v: float = NOISE_V
+        self,
+        pair: Any = LED_BENCH_PAIR,
+        seed: int = 0,
+        noise_v: float = NOISE_V,
+        *,
+        offsets_v: tuple[float, float] = (0.0, 0.0),
+        response_gain: float = 1.0,
+        reference_ohm: float = 1000.0,
+        fault: str | None = None,
+        ranges: InputRanges | None = None,
     ):
         if noise_v < 0:
             raise ValueError("need noise_v >= 0")
+        if fault is not None and fault not in FAULTS:
+            raise ValueError(f"unknown fault {fault!r}; one of {FAULTS}")
         self.pair = pair
         self.seed = seed
         self.noise_v = noise_v
+        self.offsets_v = offsets_v
+        self.response_gain = response_gain
+        self.reference_ohm = reference_ohm
+        self.fault = fault
+        self.ranges = ranges
+        self.configuration = LED
         self._amplitude = 0.0
         self._frequency = 0.0
         self._captures = 0
 
     def identity(self) -> Mapping[str, str]:
         p = self.pair
-        return {
+        found = {
             "device": "simulated bench: function generator, series resistor and"
             " two LEDs in anti-parallel, two-channel oscilloscope",
-            "model": "pbc.electromagnetism.led_pair.LEDPair",
+            "model": f"pbc.electromagnetism.led_pair.{type(p).__name__}",
             "resistance_ohm": f"{p.resistance:g}",
             "saturation_current_a": f"{p.saturation_current:g}",
             "ideality": f"{p.ideality:g}",
@@ -225,6 +271,32 @@ class SimulatedLEDBench:
             "seed": str(self.seed),
             "calibration": "ideal channels: gain 1, no offset, no delay",
         }
+        if isinstance(p, RealLEDPair):
+            found["reverse_saturation_current_a"] = f"{p.reverse_saturation_current:g}"
+            found["led_resistance_ohm"] = f"{p.led_resistance:g}"
+        if self.offsets_v != (0.0, 0.0) or self.response_gain != 1.0:
+            found["calibration"] = (
+                f"simulated channels: offsets {self.offsets_v[0]:g} V and"
+                f" {self.offsets_v[1]:g} V, gain of channel 2 relative to"
+                f" channel 1 {self.response_gain:g}, no delay"
+            )
+        if self.ranges is not None:
+            found["input_ranges_v"] = (
+                f"{self.ranges.source_v:g} V and {self.ranges.response_v:g} V"
+            )
+        if self.fault is not None:
+            found["fault"] = self.fault
+        return found
+
+    def configure(self, configuration: str) -> None:
+        """Rewire the bench, as the learner does by hand (the simulated
+        learner of Issue #633)."""
+        if configuration not in CONFIGURATIONS:
+            raise ValueError(f"unknown configuration {configuration!r}")
+        self.configuration = configuration
+
+    def input_ranges(self) -> InputRanges | None:
+        return self.ranges
 
     def set_output(self, amplitude_v: float, frequency_hz: float) -> None:
         self._amplitude = float(amplitude_v)
@@ -233,19 +305,42 @@ class SimulatedLEDBench:
     def output_off(self) -> None:
         self._amplitude = 0.0
 
+    def _node(self, source: np.ndarray) -> np.ndarray:
+        """The voltage at channel 2's node for the generator's ``source``."""
+        configuration, fault = self.configuration, self.fault
+        if configuration == ZERO:
+            return np.zeros_like(source)
+        if fault == MISSING_RESISTOR:
+            return np.zeros_like(source)  # the node hangs on its load only
+        if fault == SHORTED_RESISTOR or configuration == OPEN:
+            return source
+        if configuration == DIVIDER:
+            r, rd = self.pair.resistance, self.reference_ohm
+            return source * rd / (rd + r)
+        return self.pair.pair_voltage(source)
+
     def capture(self, sample_rate_hz: float, samples: int) -> Capture:
         t = np.arange(samples) / sample_rate_hz
         rng = np.random.default_rng([self.seed, self._captures])
         self._captures += 1
         source = self._amplitude * np.cos(2.0 * np.pi * self._frequency * t)
-        response = self.pair.pair_voltage(source)
+        response = self._node(source)
+        if self.configuration == ZERO:
+            source = np.zeros_like(source)  # both inputs at ground
+        channels = {
+            "source": source + rng.normal(0.0, self.noise_v, samples),
+            "response": self.response_gain * response
+            + rng.normal(0.0, self.noise_v, samples),
+        }
+        if self.offsets_v != (0.0, 0.0):
+            channels["source"] = channels["source"] + self.offsets_v[0]
+            channels["response"] = channels["response"] + self.offsets_v[1]
+        if self.fault == SWAPPED_INPUTS:
+            channels = {"source": channels["response"], "response": channels["source"]}
         return Capture(
             sample_rate_hz=sample_rate_hz,
             t=t,
-            channels={
-                "source": source + rng.normal(0.0, self.noise_v, samples),
-                "response": response + rng.normal(0.0, self.noise_v, samples),
-            },
+            channels=channels,
             units=UNITS,
         )
 

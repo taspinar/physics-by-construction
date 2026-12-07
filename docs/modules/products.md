@@ -46,6 +46,7 @@ One line per module, from the first sentence of its docstring, written by
 - `pbc.products.physics_lab.estimates`: Estimates with standard errors, the comparison of repetitions, and the consistency check of two protocols (F145).
 - `pbc.products.physics_lab.interface`: The thin local interface of the product (unresolved question 21, settled in F138; `docs/products.md`).
 - `pbc.products.physics_lab.lab`: A campaign of the Autonomous Physics Lab, end to end (F145): the instrument of the execution mode, the route, the checkpoints, the export, and the evaluator's checks recomputed from the exported raw samples.
+- `pbc.products.physics_lab.led_reference`: Version 2 of the LED pair's amplitude response (Issue #633): a verified instrument zero, two linear references, a pre-check, and an analysis that keeps the fit's precision, its systematics, and the model's validity apart.
 - `pbc.products.physics_lab.nonlinear`: The amplitude-dependent response of a bounded nonlinear example (F145): two LEDs of one colour in anti-parallel behind a series resistor (`pbc.electromagnetism.led_pair`), channel `response` across the pair.
 - `pbc.products.physics_lab.protocol`: The frequency-response protocol of the Autonomous Physics Lab slice.
 - `pbc.products.physics_lab.quality`: The measurement-quality gate of the Autonomous Physics Lab (F145): every capture of every protocol passes it before a number is read from it.

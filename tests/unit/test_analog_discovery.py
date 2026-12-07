@@ -133,6 +133,10 @@ class FakeSDK:
         self.ranges[_value(channel)] = _value(span)
         return self._log("FDwfAnalogInChannelRangeSet", handle, channel, span)
 
+    def FDwfAnalogInChannelRangeGet(self, handle, channel, span):
+        _store(span, self.ranges.get(_value(channel), 0.0))
+        return self._log("FDwfAnalogInChannelRangeGet", handle, channel)
+
     def FDwfAnalogInChannelOffsetSet(self, handle, channel, offset):
         return self._log("FDwfAnalogInChannelOffsetSet", handle, channel, offset)
 
@@ -255,6 +259,31 @@ def test_the_input_ranges_hold_the_source_and_the_resonant_capacitor():
     assert sdk.ranges == {ad.SOURCE_CHANNEL: 5.0, ad.RESPONSE_CHANNEL: 50.0}
     assert live_envelope(99.0).amplitude.high < 5.0 / 2
     assert 3.2 * live_envelope(99.0).amplitude.high < 50.0 / 2
+
+
+def test_the_ranges_follow_the_declared_circuit_and_are_read_back():
+    """Issue #633: the LED pair opens channel 2 on the 5 V range, the series
+    RLC circuit on the 50 V range as before, and the device reports the
+    ranges it set; the identity of the default ranges is the text of the
+    live exports made before."""
+    from pbc.data import SAMPLES_DIR
+    from pbc.data.reference import ad3_bench_2026_11 as dataset
+    from pbc.instruments import DEFAULT_RANGES
+    from pbc.products.physics_lab.campaign import CIRCUIT_RANGES, LED_PAIR, SERIES_RLC
+
+    sdk = FakeSDK()
+    led = make(sdk, ranges=CIRCUIT_RANGES[LED_PAIR])
+    assert sdk.ranges == {ad.SOURCE_CHANNEL: 5.0, ad.RESPONSE_CHANNEL: 5.0}
+    assert led.input_ranges() == CIRCUIT_RANGES[LED_PAIR]
+    assert "channel 2 (response) on the 5 V range" in led.identity()["calibration"]
+    sdk = FakeSDK()
+    rlc = make(sdk, ranges=CIRCUIT_RANGES[SERIES_RLC])
+    assert sdk.ranges == {ad.SOURCE_CHANNEL: 5.0, ad.RESPONSE_CHANNEL: 50.0}
+    assert rlc.input_ranges() == DEFAULT_RANGES
+    folder = dataset.export_dirs(SAMPLES_DIR / dataset.DATASET)[0]
+    recorded = dataset.read_run(folder)["run"]["device"]["calibration"]
+    assert make().identity()["calibration"] == recorded
+    assert rlc.identity()["calibration"] == recorded
 
 
 def test_the_identity_comes_from_the_device_and_names_the_calibration():

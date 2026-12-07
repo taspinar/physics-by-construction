@@ -192,6 +192,138 @@ def draw_amplitude_response(path: Path, evaluation: dict[str, Any]) -> None:
     _save(figure, gain_axes, path)
 
 
+def _mv(x: float | None) -> str:
+    return "not measured" if x is None else f"{x * 1e3:.3f} mV"
+
+
+def version_2_lines(am: dict[str, Any]) -> list[str]:
+    """The report of version 2 of the amplitude response (Issue #633): the
+    zero, the pre-checks, the references, and then, each under its own
+    heading, the precision of the fit, the systematic uncertainty, the
+    validity of the model, and the asymmetry."""
+    lines = ["", f"Protocol: {am['protocol_version']}."]
+    r = am["series_resistance"]
+    lines += [
+        "",
+        f"Series resistance: {r['value_ohm']:.3f} ohm ({r['source']}),"
+        f" uncertainty {r['se_ohm']:g} ohm.",
+        "",
+        "### The instrument zero",
+        "",
+        "| Channel | Before the series | After it | Change |",
+        "|---|---|---|---|",
+    ]
+    zero = am["zero"]
+    for channel in ("source", "response"):
+        before = (zero["before"] or {}).get(channel)
+        after = (zero["after"] or {}).get(channel)
+        lines.append(
+            f"| {channel} | {_mv(None if before is None else before['value'])}"
+            f" | {_mv(None if after is None else after['value'])}"
+            f" | {_mv(zero['change_v'][channel])} |"
+        )
+    lines += [
+        "",
+        "The zero before the series is subtracted from every driven capture;"
+        " the mean of a driven capture is never subtracted.",
+        "",
+        "### The pre-checks",
+        "",
+    ]
+    for configuration, check in am["precheck"].items():
+        lines.append(
+            f"- {configuration}: {'passed' if check['passed'] else 'FAILED'}:"
+            f" {check['note']}."
+        )
+    divider = am["references"]["divider"]
+    opened = am["references"]["open"]
+    lines += ["", "### The linear references", ""]
+    worst = max((abs(x["deviation"]) for x in divider["amplitudes"]), default=None)
+    lines.append(
+        f"- (b) divider: expected ratio {divider['expected_ratio']:.5f}; largest"
+        " deviation "
+        + ("none measured" if worst is None else f"{worst:.3%}")
+        + "; the resistor to ground read from the current: "
+        + (
+            "not measured"
+            if "reference_ohm" not in divider
+            else f"{divider['reference_ohm']['value']:.2f}"
+            f" ± {COVERAGE * divider['reference_ohm']['se']:.2f} ohm against"
+            f" {divider['reference_ohm']['expected']:g} ohm"
+        )
+        + "; nonlinearity "
+        + ("found" if divider["nonlinearity"]["found"] else "none beyond the noise")
+        + "."
+    )
+    gain = opened.get("relative_gain")
+    lines.append(
+        "- (a) LEDs removed: the relative gain of the channels "
+        + (
+            "not measured"
+            if gain is None
+            else f"{gain['value']:.5f} ± {COVERAGE * gain['se']:.5f} (expected 1),"
+            f" the fundamentals differ by"
+            f" {_mv(opened.get('fundamental_difference_v'))} (expected 0)"
+        )
+        + "."
+    )
+    precision = am.get("precision")
+    lines += ["", "### Precision of the fit", ""]
+    if precision is None:
+        lines.append("No characteristic could be fitted.")
+    else:
+        lines.append(
+            f"n = {_estimate(precision['n'], 4)}, the voltage at 1 mA"
+            f" {_estimate(precision['v_ref_v'], 5)} V, from {precision['samples']}"
+            " samples (statistical errors of the fit only; ± two standard errors)."
+        )
+    systematics = am.get("systematics")
+    lines += ["", "### Systematic uncertainty", ""]
+    if systematics is None:
+        lines.append("Not estimated without a characteristic.")
+    else:
+        lines += ["| Term | Size | Shift of n | Shift of the voltage at 1 mA |"]
+        lines += ["|---|---|---|---|"]
+        for t in systematics["terms"]:
+            lines.append(
+                f"| {t['term']} | {t['size']} | {t['n']:+.4f} | {_mv(t['v_ref_v'])} |"
+            )
+        total = systematics["total"]
+        lines.append(
+            f"| in quadrature | | {total['n']:.4f} | {_mv(total['v_ref_v'])} |"
+        )
+    validity = am["validity"]
+    lines += ["", "### Validity of the LED model", ""]
+    lines.append(f"**{validity['verdict']}.**")
+    if "checks" in validity:
+        names = {
+            "residuals": "residuals against the current",
+            "polarities": "each polarity fitted apart",
+            "even_harmonics": "even harmonics against the noise",
+            "held_out": "held-out prediction",
+        }
+        lines.append("")
+        for key, passed in validity["checks"].items():
+            lines.append(f"- {names[key]}: {'passed' if passed else 'failed'}.")
+    for reason in validity.get("reasons", []):
+        if "checks" not in validity:
+            lines.append(f"- {reason}.")
+    asymmetry = am.get("asymmetry")
+    lines += ["", "### Asymmetry of the pair", ""]
+    if asymmetry is None or asymmetry["v_ref_difference_v"] is None:
+        lines.append("Not measured.")
+    else:
+        lines.append(
+            f"The voltage at 1 mA differs between the polarities by"
+            f" {_mv(asymmetry['v_ref_difference_v'])}"
+            f" ± {_mv(COVERAGE * asymmetry['v_ref_difference_se_v'])}:"
+            f" {'asymmetric' if asymmetry['asymmetric'] else 'no asymmetry'}"
+            " beyond the combined errors. Reported, not a reason to reject a"
+            " measurement."
+        )
+    return lines
+
+
 def _estimate(e: dict[str, float] | None, digits: int = 1) -> str:
     if e is None:
         return "none"
@@ -333,6 +465,8 @@ def write_report(result, data: dict[str, Any]) -> dict[str, Path]:
                 else f"Held-out check (fitted at {held['fitted_on_v']:g} V): does not"
                 " agree at every other amplitude.",
             ]
+        if "validity" in am:
+            lines += version_2_lines(am)
         if am.get("points"):
             files["amplitude-figure"] = out / "amplitude-response.svg"
             draw_amplitude_response(files["amplitude-figure"], evaluation)

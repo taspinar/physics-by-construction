@@ -963,6 +963,109 @@ LED model has no series resistance of its own and no temperature
 dependence. The coil-resistance measurement that discriminates between the
 explanations of the pilot's discrepancy is reserved for F155.
 
+### The LED measurement, step 1 (Issue #633)
+
+The owner's two runs of the LED pair on 2026-11-26 were valid
+measurements and failed the held-out check; an analysis traced it to a
+zero error of channel 2 on the 50 V range, its noise, an unequal pair, and
+a model without a series resistance of the LEDs. Step 1 adds version 2 of
+the amplitude response, `f633-amplitude-response-2`
+(`pbc.products.physics_lab.led_reference`), beside version 1, which the
+runs of 2026-11-26 keep with their results.
+
+**Ranges by declared circuit.** The input ranges are a property of the
+declared circuit (`campaign.CIRCUIT_RANGES`): the series RLC circuit keeps
+channel 1 on the 5 V range and channel 2 on the 50 V range; the LED pair
+puts channel 2 on the 5 V range too (plus or minus 2.5 V; the pair's
+voltage never exceeds the source's 2 V). The live adapter is opened with
+the ranges of the plan and reads them back; the quality gate's rails are
+made from the same `InputRanges`, so the two cannot differ. An RLC plan
+gives the same ranges, rails, envelope, and run record as before; a replay
+of an export takes the ranges its run record names, and the old ones when
+it names none.
+
+**The sequence of version 2.** The plan (`amplitude_protocol = 2`) runs,
+each configuration set by hand and confirmed with the output off:
+
+1. the instrument zero: both scope inputs at the ground rail, the output
+   off, `zero_captures` captures on the ranges of the series;
+2. reference (b): the LEDs replaced by a known resistor (1 kohm) to
+   ground, a linear divider with a known ratio, at every amplitude of the
+   series: the ratio, the resistor read from the current, and the
+   harmonics against the noise (no nonlinearity where there is none);
+3. reference (a): the LEDs removed, so that channel 2 reads the source
+   through the resistor: the channels' relative gain, the difference of
+   their fundamentals, and the harmonic floor of each channel;
+4. the LED series of version 1, with its refinements and retries;
+5. the instrument zero again.
+
+**The pre-check** opens every driven configuration at the lowest
+amplitudes (0.2 V and 0.5 V): the fundamental of the response over the
+source's must equal the configuration's linear ratio (1, or R_d / (R_d +
+R) for the divider) within 3 %, every capture must pass the quality gate,
+and the ranges read back must be the plan's. A failed pre-check switches
+the output off, is recorded, and ends the segment as failed. The divider
+comes first because it shows what the LED configuration cannot: with the
+LEDs not conducting, a shorted resistor and swapped inputs give the ratio
+1 there; in the divider they give 1 and 1.1, and a missing resistor gives
+0 in every configuration. The current bound of 30 mA stays as it is.
+
+**Before the device opens** a live campaign of version 2 refuses to start
+without the bench conditions of its `[bench]` table: the plug-in time
+with its zone, the room temperature, and the series resistor measured out
+of circuit (the reading, the meter's leads shorted, its range, and its
+stated accuracy). It refuses when the resistor, the leads' reading
+subtracted, is below the declared value by more than the meter's accuracy
+plus 1 %, and before 45 minutes after the plug-in. All of it enters the
+run record with the device's own monitor.
+
+**The zero correction** subtracts the mean of the zero captures before
+the series from every driven capture, never the mean of a driven capture:
+an unequal pair rectifies, and its physical DC component is kept and
+reported.
+
+**The report** states under separate headings the precision of the fit
+(n, I_s, and the voltage at 1 mA with the fit's standard errors); the
+systematic uncertainty (the shift of n and of the voltage at 1 mA under
+the resistor's uncertainty, the zero's change during the series, the
+channels' relative gain of reference (a), and half a step of the range,
+and their sum in quadrature); and the validity of the LED model: the
+residuals of the pair's voltage against the one the fitted LEDs give for
+the measured source, binned by the predicted current from 10 µA up; each
+polarity fitted apart and their voltages at 1 mA compared; the even
+harmonics against the noise; and version 1's held-out check. One failed
+check gives "model not valid for these data", however precise the fit,
+and the campaign's verdict is then false. The asymmetry, the polarities'
+difference with its error, the even harmonics, and the DC component, is
+reported and never rejects a measurement.
+
+**Shown on the simulator.** The simulated LED bench of version 2 has the
+noise of the 5 V range (0.3 mV) and takes an instrument offset, a
+relative gain of channel 2, an unequal pair, a series resistance of the
+LEDs (`led_pair.RealLEDPair`), and the wiring faults; the tests of
+`tests/unit/test_led_reference.py` show that an offset of 44 mV gives the
+fit of no offset, that the references report no nonlinearity and recover
+the divider, that the pre-check refuses each fault, that an unequal pair
+is reported asymmetric and an equal one is not, and that LEDs with 10 ohm
+of series resistance give a precise fit and the verdict "model not
+valid" (the held-out check fails by many standard errors; within the
+fitted range a larger n absorbs the resistance). The agent route runs
+version 1 only.
+
+**Commands.** `products/physics-lab/examples/campaign-led-pair-v2.toml` on
+the simulator; `products/physics-lab/examples/live-campaign-led-pair-v2.toml`
+with `--mode live` at the owner's bench, after the owner's approval of the
+pull request; the program asks for each configuration on the terminal.
+
+**Limits.** Nothing of version 2 has been measured. Whether the device
+reads back its ranges exactly as set is unknown: the pre-check accepts a
+read-back within 10 % of the plan's range, which tells the 5 V range from
+the 50 V range. The residual check tests the model where it extrapolates
+but is blind to a series resistance within the fitted range, which the
+held-out check sees; the agreement at two combined standard errors makes
+a correct model fail the held-out check or the polarities by chance now
+and then.
+
 ## Decision record: the guided route pilot (F139, Issue #613, 2026-11-25)
 
 **A narrower go.** The guided route with Agent Codeyard

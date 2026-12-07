@@ -28,7 +28,10 @@ stop, and your confirmation of the circuit. Three protocols:
   repetitions;
 - **amplitude response** of two LEDs of one colour in anti-parallel behind a
   resistor: the gain at the fundamental and the third harmonic against the
-  amplitude, and the diodes' characteristic.
+  amplitude, and the diodes' characteristic; version 2 (Issue #633, below)
+  adds an instrument zero, two linear references, a pre-check, and a
+  report of the fit's precision, its systematic uncertainty, and the
+  model's validity apart.
 
 A quality gate refuses every capture that is clipped, has lost samples, is
 undersampled, uncalibrated, or does not see the excitation; a refused
@@ -96,7 +99,9 @@ simulated` (the default), `recorded --sample <export>`, or `live`;
 | `examples/campaign-series-rlc.toml` | The campaign on the series RLC circuit of the RLC lesson: frequency response and ring-down, targets of the intervals, the budget, the seed |
 | `examples/campaign-led-pair.toml` | The campaign on the LED pair: the amplitudes, the refinements, the declared resistor |
 | `examples/live-campaign-series-rlc.toml` | The same two protocols on the pilot's breadboard circuit, for the live mode (a bench session of the owner, not yet run) |
-| `examples/live-campaign-led-pair.toml` | The LED pair (two red LEDs behind 100 ohm) for the live mode (not yet run) |
+| `examples/live-campaign-led-pair.toml` | The LED pair (two red LEDs behind 100 ohm) for the live mode, version 1 (run by the owner on 2026-11-26) |
+| `examples/campaign-led-pair-v2.toml` | Version 2 of the LED pair's amplitude response on the simulator |
+| `examples/live-campaign-led-pair-v2.toml` | Version 2 for the live mode, with its `[bench]` table to fill in (not yet run) |
 | `examples/frequency-response.toml` | The first protocol alone, the slice of F138 (below) |
 | `examples/live-pilot.toml` | The input of the physical pilot's live sweep, also for its recorded replay |
 
@@ -288,6 +293,58 @@ the USB cable. The lab refuses to start without a watchdog that reports
 ready, and switches the generator on only while the watchdog runs. The
 watchdog is a protection in software, not an emergency stop: unplugging
 the USB cable is the one that does not depend on the computer.
+
+## The LED pair, version 2 (Issue #633)
+
+`amplitude_protocol = 2` in a plan of the LED pair runs
+`f633-amplitude-response-2`. You set the bench to each configuration by
+hand when the program asks, with the output off, and type `yes`:
+
+1. **zero**: scope 1+ and 2+ on the ground rail, 1- and 2- at ground. Each
+   channel's instrument zero, before the series and again after it.
+2. **divider**: W1 → 100 ohm → node A → 1 kohm → ground, the LEDs
+   removed: reference (b), a linear divider with a known ratio.
+3. **open**: W1 → 100 ohm → node A, nothing to ground: reference (a),
+   channel 2 reads the source; the channels' relative gain and harmonic
+   floor.
+4. **led**: W1 → 100 ohm → the LED pair → ground: the series of version 1.
+
+In each driven configuration scope 1+ is at W1 and 2+ at node A. A
+**pre-check** at 0.2 V and 0.5 V opens each one: the response must be the
+configuration's linear fraction of the source within 3 % (1, or 1000/1100
+for the divider), and the input ranges read back from the device must be
+the plan's; otherwise the output goes off, the failure is recorded, and the
+campaign stops. The divider comes first: it shows a missing or shorted
+resistor and swapped inputs, which do not show while the LEDs do not
+conduct.
+
+**Input ranges by circuit.** The series RLC circuit keeps channel 1 on the
+5 V range and channel 2 on the 50 V range; the LED pair puts channel 2 on
+the 5 V range too, for less noise and a finer step. The quality gate's
+rails come from the same ranges.
+
+**Before the device opens**, fill in the plan's `[bench]` table: the
+plug-in time with its zone, the room temperature, and the series resistor
+measured out of circuit with your meter (the reading, the reading with the
+leads shorted, the range, and the meter's stated accuracy there). The
+program refuses to start without them, when the resistor is below the
+declared value by more than the meter's accuracy plus 1 %, and before
+45 minutes after the plug-in.
+
+**The zero** measured before the series is subtracted from every driven
+capture, never a capture's own mean: an unequal pair has a physical DC
+component, which is kept and reported.
+
+**The report** has three parts under their own headings: the
+**precision** of the fit (its standard errors); the **systematic
+uncertainty** (the series resistor, the zero's change during the series,
+the channels' relative gain, the range's resolution); and the
+**validity** of the LED model (the residuals against the current, each
+polarity fitted apart, the even harmonics, the held-out check). When a
+model check fails the report says "model not valid for these data",
+however precise the fit. The asymmetry of the pair is reported, never a
+reason to reject a measurement. Every number is recomputed from `raw.csv`
+(the zero, reference, and pre-check captures included) and `run.json`.
 
 ## Build a feature of your own
 
