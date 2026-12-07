@@ -192,6 +192,12 @@ def blind_main(args: argparse.Namespace) -> int:
     from pbc.instruments import Refused
     from pbc.instruments.analog_discovery import AnalogDiscovery3
 
+    calibration = args.results / calibrate.FILE
+    try:  # the operator's inputs, before the device is opened
+        blind.check(args.out, args.note_sha256, calibration)
+    except (ValueError, OSError) as reason:
+        print(f"no session: {reason}", file=sys.stderr)
+        return 1
     print(f"{blind.INTERLOCK}: {blind.CONFIRMATION}")
     try:
         driver = AnalogDiscovery3()
@@ -204,14 +210,13 @@ def blind_main(args: argparse.Namespace) -> int:
             args.out,
             args.note_sha256,
             args.box_connected,
-            args.results / calibrate.FILE,
+            calibration,
         )
-    except Refused as reason:
+    except (Refused, ValueError, OSError) as reason:
         print(f"the attempt ended: {reason}; see {args.out}", file=sys.stderr)
         return 1
     finally:
-        driver.output_off()
-        driver.close()
+        driver.close()  # switches W1 off; a lost device counts as closed
     for s in session["scenarios"]:
         print(
             f"{s['scenario']}: {s['outcome']}"

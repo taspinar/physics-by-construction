@@ -5,6 +5,7 @@ on stand-in drivers with no truth in the private part (B.7), and the reveal
 and the comparison (B.8). No test opens a device; the stand-ins are
 simulated and say so."""
 
+import contextlib
 import hashlib
 import json
 import math
@@ -15,23 +16,32 @@ import numpy as np
 import pytest
 
 from pbc.electromagnetism.networks import OUT
-from pbc.instruments import SIMULATED, SINE, SQUARE, Capture, InterlockOpen, Refused
+from pbc.instruments import (
+    LIVE,
+    SIMULATED,
+    SINE,
+    SQUARE,
+    Capture,
+    InterlockOpen,
+    Refused,
+)
 from pbc.instruments.simulated import (
     LED_BENCH_PAIR,
     NOISE_V,
     SimulatedNetworkBench,
 )
-from pbc.products.discovery_lab import blind, calibrate, rule, session
+from pbc.products.discovery_lab import blind, calibrate, controls, rule, session, space
 from pbc.products.discovery_lab import registration as rg
 from pbc.products.discovery_lab.__main__ import main
 from pbc.products.discovery_lab.family import member, truth_network
 from pbc.products.physics_lab.bench import lab_envelope
 from pbc.products.physics_lab.campaign import CampaignPlan
-from pbc.products.physics_lab.quality import IDEAL_RAILS
+from pbc.products.physics_lab.quality import LIVE_RAILS
 
 ROOT = Path(__file__).parents[2]
 PLAN = ROOT / ".agents/plans/644-live-blind-discovery.md"
-CALIBRATION = ROOT / "products/discovery-lab/results/registered/calibration.json"
+REGISTERED = ROOT / "products/discovery-lab/results/registered"
+CALIBRATION = REGISTERED / "calibration.json"
 SECRET = "SERIAL-NEVER-WRITTEN"
 
 
@@ -408,18 +418,143 @@ def test_an_attempt_needs_an_empty_directory_and_a_hash(tmp_path):
         blind.run(LEDBox(), tmp_path / "new", "abc", True, CALIBRATION)
 
 
+class LostBox(FailingBox):
+    """The failing box whose device no longer answers: after the lost
+    capture its stop fails as the live adapter's does ("did not confirm")."""
+
+    def __init__(self):
+        super().__init__()
+        self.closed = 0
+
+    def output_off(self):
+        self.offs += 1
+        if self.captures >= 5:
+            raise Refused("the generator did not confirm the stop: lost")
+        super().output_off()
+
+    def close(self):  # as the live adapter: a lost device counts as closed
+        self.closed += 1
+        with contextlib.suppress(Refused):
+            self.output_off()
+
+
+def test_a_lost_device_keeps_the_attempt_with_its_reason(tmp_path):
+    out = tmp_path / "attempt"
+    box = LostBox()
+    with pytest.raises(Refused, match="the device was lost"):
+        blind.run(box, out, HASH, True, CALIBRATION)
+    stored = json.loads((out / blind.SESSION_FILE).read_text())
+    assert stored["status"] == "failed" and "the device was lost" in stored["reason"]
+    assert "did not confirm the stop" in stored["output_off_error"]
+
+
+def test_any_error_ends_the_attempt_with_its_reason(monkeypatch, tmp_path):
+    def broken(*args, **kwargs):
+        raise ZeroDivisionError("a fault of the product")
+
+    monkeypatch.setattr(blind, "run_session", broken)
+    out = tmp_path / "attempt"
+    box = LEDBox()
+    with pytest.raises(ZeroDivisionError):
+        blind.run(box, out, HASH, True, CALIBRATION)
+    stored = json.loads((out / blind.SESSION_FILE).read_text())
+    assert stored["status"] == "failed" and "a fault of the product" in stored["reason"]
+    assert "output_off_error" not in stored and box._setting.amplitude_v == 0.0
+
+
+def _session_args(out, sha=HASH, results=REGISTERED):
+    return [
+        "blind-session",
+        "--out",
+        str(out),
+        "--note-sha256",
+        sha,
+        "--box-connected",
+        "--results",
+        str(results),
+    ]
+
+
+def test_the_session_command_closes_a_lost_device(monkeypatch, tmp_path, capsys):
+    from pbc.instruments import analog_discovery
+
+    box = LostBox()
+    monkeypatch.setattr(analog_discovery, "AnalogDiscovery3", lambda: box)
+    out = tmp_path / "attempt"
+    assert main(_session_args(out)) == 1
+    assert box.closed == 1
+    assert "the attempt ended: the device was lost" in capsys.readouterr().err
+    stored = json.loads((out / blind.SESSION_FILE).read_text())
+    assert stored["status"] == "failed" and "the device was lost" in stored["reason"]
+
+
+def test_the_session_command_checks_its_inputs_before_the_device(
+    monkeypatch, tmp_path, capsys
+):
+    from pbc.instruments import analog_discovery
+
+    def never():
+        raise AssertionError("the device was opened")
+
+    monkeypatch.setattr(analog_discovery, "AnalogDiscovery3", never)
+    used = tmp_path / "used"
+    used.mkdir()
+    (used / "x").write_text("x")
+    cases = [
+        (_session_args(tmp_path / "a", sha="abc"), "64 hexadecimal"),
+        (_session_args(used), "not empty"),
+        (_session_args(tmp_path / "b", results=tmp_path / "none"), "calibration.json"),
+    ]
+    for argv, message in cases:
+        assert main(argv) == 1
+        err = capsys.readouterr().err
+        assert err.startswith("no session: ") and message in err, err
+    assert not (tmp_path / "a").exists() and not (tmp_path / "b").exists()
+
+
+class LiveLEDBox(LEDBox):
+    """The LED box declared live, so that the session takes the device's
+    rails, the route the Analog Discovery 3 takes."""
+
+    mode = LIVE
+
+
+def test_a_live_driver_is_read_with_the_devices_rails(monkeypatch, tmp_path):
+    seen = {"session": [], "space": []}
+
+    def spy(name, original):
+        def read(capture, setting, port, *rails):
+            seen[name].append(rails)
+            return original(capture, setting, port, *rails)
+
+        return read
+
+    monkeypatch.setattr(session, "read_capture", spy("session", session.read_capture))
+    monkeypatch.setattr(space, "read_capture", spy("space", space.read_capture))
+    out = tmp_path / "attempt"
+    s = blind.run(LiveLEDBox(), out, HASH, True, CALIBRATION)
+    assert s["mode"] == LIVE
+    for name in ("session", "space"):
+        assert seen[name], name  # development and withheld captures were read
+        assert all(r == (LIVE_RAILS,) for r in seen[name]), name
+
+
 def test_the_defaults_of_the_session_keep_the_registered_route():
-    run = {r.key: r for r in rg.controls()}["C2a"]
+    """C2a on the default route (no bench, rails, or assumptions passed)
+    recomputes its committed entry in results/registered/controls.json."""
+    run = {r.key: r for r in controls.all_runs()}["C2a"]
     data = json.loads(CALIBRATION.read_text(encoding="utf-8"))
+    stored_controls = json.loads((REGISTERED / controls.FILE).read_text())
+    entry = next(e for e in stored_controls["entries"] if e["key"] == run.key)
     th = calibrate.thresholds(run.scenario, data)
-    private = rg.Private(run.truth, 1)
-    default = session.run_session(run.scenario, private, "S3", th)
-    named = session.run_session(
-        run.scenario, private, "S3", th, bench=session.instruments, rails=IDEAL_RAILS
-    )
-    assert default.summary() == named.summary()
-    assert default.ledger.record.assumptions == named.ledger.record.assumptions
-    assert "seeded generator" in " ".join(default.ledger.record.assumptions)
+    seed = run.seeds[0]
+    result = controls.session_of(run, seed, th, stored_controls["calibration"])
+    stored = next(x for x in entry["sessions"] if x["seed"] == seed)
+    summary = result.summary()
+    for key in ("outcome", "decided", "tie_group", "label", "readings"):
+        assert summary[key] == stored[key], key
+    assert summary["withheld_passed"] == stored["withheld_passed"]
+    assert "seeded generator" in " ".join(result.ledger.record.assumptions)
 
 
 # -- B.7 (4) and B.8: the reveal and the comparison ------------------------------------

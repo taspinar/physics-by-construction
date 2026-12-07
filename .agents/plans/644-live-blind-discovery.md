@@ -274,8 +274,10 @@ newline): `5c7d90e27561d9ea45b64ace9bdb56bbbdc3b4ab3e0ac8bd47239ee555e93f6d`. Re
   B.8, the refusals before the final evaluations and for a wrong note).
 - `session.run_session(bench=, rails=, assumptions=)` and
   `space.DevelopmentBench(rails=)`: optional, defaults unchanged (a test
-  recomputes registered control sessions and compares them with the
-  committed results).
+  recomputes C2a's first registered session on the default route and
+  compares it with its entry in `results/registered/controls.json`; a
+  stand-in declared live checks that the development and withheld captures
+  are read with the device's rails).
 
 ## Manual steps (part 2, the owner's)
 

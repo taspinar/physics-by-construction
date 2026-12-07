@@ -400,8 +400,11 @@ uv run python -m pbc.products.discovery_lab blind-reveal --session DIR --note PA
 
 `blind-session` writes each scenario's export (the raw samples, `run.json`
 with the execution mode, the ledger, `report.md`) and `session.json`, with
-the device named AD3-001; a refusal of the device or the envelope ends the
-attempt, which is kept with its reason. `blind-reveal` refuses before both
+the device named AD3-001; a refusal of the device or the envelope, or any
+other error, ends the attempt, which is kept with its reason (and a stop
+of W1 that a lost device did not confirm); the command then closes the
+device. It checks the hash, the empty output directory, and the
+calibration file before it opens the device. `blind-reveal` refuses before both
 final evaluations are recorded and for a note whose SHA-256 is not the
 posted one; it writes `reveal.json` with the comparison of the
 registration's B.8. One blind run is a demonstration, not an error rate,

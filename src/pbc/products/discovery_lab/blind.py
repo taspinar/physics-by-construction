@@ -406,6 +406,19 @@ def _check_hash(note_sha256: str) -> str:
     return value
 
 
+def check(out: Path, note_sha256: str, calibration: Path) -> tuple[str, Any]:
+    """The checks of an attempt that need no device: the note's SHA-256,
+    an empty or new output directory, and the readable calibration file of
+    part 1. Returns the hash and the calibration's data; raises
+    ``ValueError`` or ``OSError`` with the reason. The command runs them
+    before it opens the device, and ``run`` again."""
+    sha = _check_hash(note_sha256)
+    if out.exists() and (not out.is_dir() or any(out.iterdir())):
+        raise ValueError(f"{out} is not empty; each attempt has its own directory")
+    data = json.loads(calibration.read_text(encoding="utf-8"))
+    return sha, data
+
+
 def run(
     driver: Driver,
     out: Path,
@@ -418,13 +431,11 @@ def run(
     scenario's export and ``session.json`` into ``out``. ``calibration`` is
     the registered calibration file of part 1. The private part is unknown:
     no truth reaches the product. A refusal of the device or the envelope
-    ends the attempt (``WatchedInstrument``); it is written with its reason
-    and raised again."""
-    sha = _check_hash(note_sha256)
-    if out.exists() and any(out.iterdir()):
-        raise ValueError(f"{out} is not empty; each attempt has its own directory")
+    ends the attempt (``WatchedInstrument``), as does any other error; it
+    is written with its reason (and a failed stop of W1, if any) and raised
+    again."""
+    sha, data = check(out, note_sha256, calibration)
     out.mkdir(parents=True, exist_ok=True)
-    data = json.loads(calibration.read_text(encoding="utf-8"))
     calibration_digest = calibrate.digest(calibration)
     flag = {"confirmed": bool(confirmed)}
     envelope = box_envelope(lambda: flag["confirmed"])
@@ -470,16 +481,26 @@ def run(
             _export(out / scenario.name, result, scenario, calibration_digest, mode,
                     session["device"], started)  # fmt: skip
             session["scenarios"].append(_summary(result, scenario))
-    except (AttemptEnded, Refused) as ended:
+    except BaseException as ended:
+        # Any end before both evaluations is a failed attempt, kept with its
+        # reason (B.7). The stop of W1 may itself fail (a lost device: the
+        # stop is not confirmed); that is recorded too, and neither it nor
+        # anything else keeps session.json from being written.
         reason = ended.reason if isinstance(ended, AttemptEnded) else ended
-        driver.output_off()  # W1 off at once; the caller closes the device
         session |= {
             "status": "failed",
             "reason": f"{type(reason).__name__}: {reason}",
             "finished": utc_now(),
         }
-        _write_session(out, session)
-        raise reason from None
+        try:
+            driver.output_off()  # W1 off at once; the caller closes the device
+        except Exception as stop:
+            session["output_off_error"] = f"{type(stop).__name__}: {stop}"
+        finally:
+            _write_session(out, session)
+        if isinstance(ended, AttemptEnded):
+            raise reason from None
+        raise
     session |= {"status": "completed", "finished": utc_now()}
     _write_session(out, session)
     return session
