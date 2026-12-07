@@ -18,7 +18,7 @@ harmonic fit, so the measurement and the prediction are read alike.
 """
 
 import math
-from collections.abc import Sequence
+from collections.abc import Callable, Sequence
 from dataclasses import dataclass
 
 import numpy as np
@@ -36,7 +36,7 @@ from pbc.products.discovery_lab.registration import (
     Setting,
 )
 from pbc.products.physics_lab.nonlinear import NonlinearSettings, analyse_amplitude
-from pbc.products.physics_lab.quality import gate
+from pbc.products.physics_lab.quality import IDEAL_RAILS, Rails, gate
 from pbc.products.physics_lab.resonance import analyse_point
 
 LED_SETTINGS = NonlinearSettings(frequency_hz=LED_FREQUENCY_HZ)
@@ -58,16 +58,21 @@ def wrap(x: float) -> float:
     return float(np.pi - np.mod(np.pi - x, 2.0 * np.pi))
 
 
-def read_capture(capture: Capture, setting: Setting, port: str) -> Measurement:
+def read_capture(
+    capture: Capture, setting: Setting, port: str, rails: Rails = IDEAL_RAILS
+) -> Measurement:
+    """The capture's observables at ``setting``; ``rails`` are the gate's
+    (the device's for a recorded live capture, part 2a; ideal for the
+    simulated benches, the default)."""
     if setting.waveform == SQUARE:
         return read_square(capture, setting)
     if port == AMPLITUDE_PORT:
-        m = analyse_amplitude(capture, setting.amplitude_v, LED_SETTINGS)
+        m = analyse_amplitude(capture, setting.amplitude_v, LED_SETTINGS, rails)
         if m.point is None:
             return Measurement(setting, None, None, m.note)
         p = m.point
         return Measurement(setting, (p.gain, p.h3), (p.gain_se, p.h3_se), "read")
-    m = analyse_point(capture, setting.frequency_hz, setting.amplitude_v)
+    m = analyse_point(capture, setting.frequency_hz, setting.amplitude_v, rails)
     if m.point is None:
         return Measurement(setting, None, None, m.note)
     p = m.point
@@ -102,6 +107,12 @@ def harmonic_phasors(
         a, b = coefficients[2 * k], coefficients[2 * k + 1]
         found[n] = (complex(a, -b), covariance[2 * k : 2 * k + 2, 2 * k : 2 * k + 2])
     return found
+
+
+def log_and_phase_se(c: complex, block: np.ndarray) -> tuple[float, float]:
+    """The SEs of ln|c| and arg c from the covariance ``block`` of (a, b),
+    c = a - j b."""
+    return _log_and_phase_se(c, block)
 
 
 def _log_and_phase_se(c: complex, block: np.ndarray) -> tuple[float, float]:
@@ -192,11 +203,19 @@ def predict(
     setting: Setting,
     nodes: Sequence[str],
     port: str,
+    observe: Callable[..., np.ndarray] | None = None,
+    wrap_odd: bool | None = None,
 ) -> Prediction:
     """The prediction and its covariance J C J' (J by central differences
-    in the fitted coordinates)."""
+    in the fitted coordinates). ``observe(member, u, setting, nodes, port)``
+    computes the observables (``predicted_observables`` by default: a sine,
+    a square wave, or an amplitude setting); ``wrap_odd`` wraps every second
+    observable's difference as a phase (by default at every port but the
+    amplitude port, as part 1 computed it)."""
+    observe = predicted_observables if observe is None else observe
+    wrap = port != AMPLITUDE_PORT if wrap_odd is None else wrap_odd
     u = np.asarray(u, dtype=float)
-    centre = predicted_observables(member, u, setting, nodes, port)
+    centre = observe(member, u, setting, nodes, port)
     low, high = member.box
     jacobian = np.empty((len(centre), len(u)))
     for k in range(len(u)):
@@ -204,10 +223,10 @@ def predict(
         up, down = u.copy(), u.copy()
         up[k] = min(u[k] + step, high[k])
         down[k] = max(u[k] - step, low[k])
-        diff = predicted_observables(
-            member, up, setting, nodes, port
-        ) - predicted_observables(member, down, setting, nodes, port)
-        if port != AMPLITUDE_PORT:
+        diff = np.asarray(observe(member, up, setting, nodes, port)) - np.asarray(
+            observe(member, down, setting, nodes, port)
+        )
+        if wrap:
             diff[1::2] = np.pi - np.mod(np.pi - diff[1::2], 2.0 * np.pi)
         jacobian[:, k] = diff / (up[k] - down[k])
     sigma = jacobian @ np.asarray(covariance, dtype=float) @ jacobian.T

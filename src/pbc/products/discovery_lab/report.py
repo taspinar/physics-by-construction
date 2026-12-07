@@ -350,7 +350,7 @@ def draw_withheld(path: Path, data: dict[str, Any]) -> None:
 def _withheld_rows(f: dict[str, Any]) -> list[dict[str, Any]]:
     """The scored withheld settings of a frozen candidate: part 1's scores,
     or the assessments under the addendum to registration 8.2."""
-    return f.get("assessments", f["scores"])
+    return f["assessments"] if "assessments" in f else f["scores"]
 
 
 def write_report(path: Path, data: dict[str, Any]) -> None:

@@ -159,13 +159,14 @@ COMPRESSED_KINDS = (
 )
 COMPRESSED_SUFFIX = ".gz"
 GZIP_LEVEL = 9
-# ADR 022 decision 8 as amended on 2026-12-03 (Issue #662): every committed
+# ADR 022 decision 8 as amended on 2026-12-03 (Issue #662) and on 2026-12-06
+# (Issue #642, the parts' registered-2a/ and registered-2b/): every committed
 # file of a results location at most 2 MiB, and at most 8 MiB in all,
 # summed over every product and location (the committed-artifact check,
 # tests/support/lesson_checks.py, holds the same numbers).
 FILE_LIMIT = 2 * 1024 * 1024
 TOTAL_LIMIT = 8 * 1024 * 1024
-RESULTS_LOCATION = re.compile(r"registered|followup-[1-9][0-9]*")
+RESULTS_LOCATION = re.compile(r"registered(?:-2[ab])?|followup-[1-9][0-9]*")
 DOI = re.compile(r"https://doi\.org/10\.[0-9]{4,9}/\S+")
 # The two commands beside the parts: the limits report, and the DOI.
 LIMITS = "limits"

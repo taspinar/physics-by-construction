@@ -82,6 +82,18 @@ storage limit, summed over every product and every location (the second
 amendment note under decision 8). The other decisions of this record,
 ADR 007, and the dataset budget are unchanged.
 
+Amended on 2026-12-06 (Issue #642, F148 parts 2a and 2b, the owner's
+decision 1a of 2026-12-06 recorded on Issue #642) in decision 8, and with
+it once more ADR 002's replay-fixture condition 2: two further locations
+of registered results, `products/<product>/results/registered-2a/` and
+`products/<product>/results/registered-2b/`, for the results of the parts
+of a registered experiment computed after its first results were
+committed (for F148, the recorded track and the transfer exercise), each
+with its own manifest of the form of `results/registered/`, under the same
+rules and within the same storage limit (the third amendment note under
+decision 8). The other decisions of this record, ADR 007, and the dataset
+budget are unchanged.
+
 Date: 2026-11-01
 
 ## Context
@@ -402,6 +414,42 @@ evidence record contains.
    with their own manifest while part 1's manifest stays byte-identical, so
    its files cannot be named in `results/registered/`; one shared budget
    keeps the committed results of all products bounded as before.
+
+   *Amendment (Issue #642, 2026-12-06): the results of the later parts of
+   a registered experiment.* The parts of a registered experiment that
+   compute after its first results were committed under
+   `results/registered/` (for F148, part 2a, the recorded track of
+   registration 12 and its addendum, and part 2b, the transfer exercise of
+   registration 13) have their own locations of registered results,
+   `products/<product>/results/registered-2a/` and
+   `products/<product>/results/registered-2b/`, under the conditions of the
+   first amendment above with these differences:
+   - Each location holds its own `manifest.yaml` of the form of
+     `results/registered/`: the registration digest, the code identity,
+     the provenance, and the SHA-256 of every file, every file directly
+     beside it; the committed-artifact check admits only those files with
+     a matching checksum. The part's commands write their results there
+     and bring the manifest up to date after every file they write.
+   - No file is archived from these locations; only a follow-up's
+     manifest names archived files.
+   - The storage limit is unchanged: at most 2 MiB per file, and 8 MiB in
+     all, summed as before over every product and over every admitted
+     location.
+   - The results already committed under `results/registered/` stay where
+     they are, byte-identical: their manifest names no file of a later
+     part, which is why each part needs a location of its own, and the
+     two parts stay apart, each with its own registration and acceptance
+     criteria.
+   Everything else under a product's `results/` (a subdirectory of a
+   part's location, such as the evidence ledgers of the recorded track,
+   the reports and figures regenerated from the results files, an
+   otherwise named directory) stays the reader's output, is never
+   committed, and is reported when it is. Reason: part 1's manifest, whose
+   SHA-256 the follow-up of Issue #647 and its tests pin, must stay
+   byte-identical, so the results of parts 2a and 2b cannot be named in
+   it; the owner chose two locations with their own manifests over
+   changing the pinned digests or using a follow-up's location for a part
+   that is not a follow-up (decision 1a of 2026-12-06 on Issue #642).
 
 ## Alternatives considered
 

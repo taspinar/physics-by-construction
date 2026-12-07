@@ -1,0 +1,7529 @@
+{
+ "registration": "06c629fe52ea082442c77064ee43a1337819e5850606082fcd173ab01aa8f2a0",
+ "addendum_8_2": "ba839e77afc7b3441da83013befd5df642fda966fc09b21e6c60def63abaa786",
+ "calibration": "0af93d9c6fb6051f8b26ec7c2c246fc2b234ea9a3f117059e5d65da38928a4a3",
+ "method": "SS (registration 2; the addendum to registration 12 changes nothing of part 2b)",
+ "statements": [
+  "The thermal bench is the exact thermal-electrical RC analogy, the same linear real-pole mathematics as the circuits; it supports no claim of generalisation to other mathematical structures, to real thermal data, or to physical understanding beyond the analogy.",
+  "The resonant candidate Th-res is registered with the circuit's range Q 0.5 to 10; a passive system with one kind of storage has real poles only, so where Th-res does not fit, it is a consequence of that range, not a finding that the second-order structure does not transfer.",
+  "The family has no nonlinear thermal member: the hot start, where radiation is not small, is predicted by the linear frozen model from its step response.",
+  "Each development reading costs six periods of simulated time (three of settling, three read); the session's simulated hours are reported.",
+  "Thermal hardware is out of scope. A speaker's impedance, ranked first among non-electronic bench options by a desk study of 2026-11-24, lies below the live envelope's 1 kHz and binds nothing.",
+  "No count of registration 13 is a requirement; the counts are reported as computed."
+ ],
+ "entries": [
+  {
+   "key": "TH-a",
+   "truth": "bare",
+   "thresholds": {
+    "Th1|Th2": 13.760179044843355,
+    "Th1|Th-res": 13.760179044843355,
+    "Th2|Th1": 13.760179044843355,
+    "Th2|Th-res": 13.760179044843355,
+    "Th-res|Th1": 13.760179044843355,
+    "Th-res|Th2": 13.760179044843355
+   },
+   "counts": {
+    "sessions": 40,
+    "outcomes": {
+     "decided (Th1)": 40
+    },
+    "withheld_settings": {
+     "oscillation of period 120 s": {
+      "passed": 40,
+      "failed": 0,
+      "not evaluable": 0
+     },
+     "oscillation of period 240 s": {
+      "passed": 38,
+      "failed": 2,
+      "not evaluable": 0
+     },
+     "oscillation of period 7200 s": {
+      "passed": 40,
+      "failed": 0,
+      "not evaluable": 0
+     },
+     "air step 20 to 30 degC, read every 30 s for 1800 s": {
+      "passed": 40,
+      "failed": 0,
+      "not evaluable": 0
+     },
+     "hot start at 600 degC in air at 20 degC, read every 30 s for 1800 s": {
+      "passed": 0,
+      "failed": 40,
+      "not evaluable": 0
+     }
+    },
+    "withheld_settings_per_candidate": {
+     "Th1": {
+      "oscillation of period 120 s": {
+       "passed": 40,
+       "failed": 0,
+       "not evaluable": 0,
+       "not frozen": 0
+      },
+      "oscillation of period 240 s": {
+       "passed": 38,
+       "failed": 2,
+       "not evaluable": 0,
+       "not frozen": 0
+      },
+      "oscillation of period 7200 s": {
+       "passed": 40,
+       "failed": 0,
+       "not evaluable": 0,
+       "not frozen": 0
+      },
+      "air step 20 to 30 degC, read every 30 s for 1800 s": {
+       "passed": 40,
+       "failed": 0,
+       "not evaluable": 0,
+       "not frozen": 0
+      },
+      "hot start at 600 degC in air at 20 degC, read every 30 s for 1800 s": {
+       "passed": 0,
+       "failed": 40,
+       "not evaluable": 0,
+       "not frozen": 0
+      }
+     },
+     "Th2": {
+      "oscillation of period 120 s": {
+       "passed": 0,
+       "failed": 0,
+       "not evaluable": 0,
+       "not frozen": 40
+      },
+      "oscillation of period 240 s": {
+       "passed": 0,
+       "failed": 0,
+       "not evaluable": 0,
+       "not frozen": 40
+      },
+      "oscillation of period 7200 s": {
+       "passed": 0,
+       "failed": 0,
+       "not evaluable": 0,
+       "not frozen": 40
+      },
+      "air step 20 to 30 degC, read every 30 s for 1800 s": {
+       "passed": 0,
+       "failed": 0,
+       "not evaluable": 0,
+       "not frozen": 40
+      },
+      "hot start at 600 degC in air at 20 degC, read every 30 s for 1800 s": {
+       "passed": 0,
+       "failed": 0,
+       "not evaluable": 0,
+       "not frozen": 40
+      }
+     },
+     "Th-res": {
+      "oscillation of period 120 s": {
+       "passed": 0,
+       "failed": 0,
+       "not evaluable": 0,
+       "not frozen": 40
+      },
+      "oscillation of period 240 s": {
+       "passed": 0,
+       "failed": 0,
+       "not evaluable": 0,
+       "not frozen": 40
+      },
+      "oscillation of period 7200 s": {
+       "passed": 0,
+       "failed": 0,
+       "not evaluable": 0,
+       "not frozen": 40
+      },
+      "air step 20 to 30 degC, read every 30 s for 1800 s": {
+       "passed": 0,
+       "failed": 0,
+       "not evaluable": 0,
+       "not frozen": 40
+      },
+      "hot start at 600 degC in air at 20 degC, read every 30 s for 1800 s": {
+       "passed": 0,
+       "failed": 0,
+       "not evaluable": 0,
+       "not frozen": 40
+      }
+     }
+    },
+    "withheld_categories": {
+     "failed": 40
+    },
+    "sessions_without_th_res_in_the_outcome": 40,
+    "probed_withheld": 0,
+    "simulated_hours_median": 12.119048
+   },
+   "where": [
+    "TH-a (the bare sphere): the rule's outcomes over 40 sessions: decided (Th1): 40.",
+    "TH-a, oscillation of period 120 s: passed in 40, failed in 0, not evaluable in 0 of 40 sessions.",
+    "TH-a, oscillation of period 240 s: passed in 38, failed in 2, not evaluable in 0 of 40 sessions.",
+    "TH-a, oscillation of period 7200 s: passed in 40, failed in 0, not evaluable in 0 of 40 sessions.",
+    "TH-a, air step 20 to 30 degC, read every 30 s for 1800 s: passed in 40, failed in 0, not evaluable in 0 of 40 sessions.",
+    "TH-a, hot start at 600 degC in air at 20 degC, read every 30 s for 1800 s: passed in 0, failed in 40, not evaluable in 0 of 40 sessions.",
+    "TH-a, oscillation of period 120 s, for Th1 where frozen: passed in 40, failed in 0, not evaluable in 0 of 40 sessions.",
+    "TH-a, oscillation of period 240 s, for Th1 where frozen: passed in 38, failed in 2, not evaluable in 0 of 40 sessions.",
+    "TH-a, oscillation of period 7200 s, for Th1 where frozen: passed in 40, failed in 0, not evaluable in 0 of 40 sessions.",
+    "TH-a, air step 20 to 30 degC, read every 30 s for 1800 s, for Th1 where frozen: passed in 40, failed in 0, not evaluable in 0 of 40 sessions.",
+    "TH-a, hot start at 600 degC in air at 20 degC, read every 30 s for 1800 s, for Th1 where frozen: passed in 0, failed in 40, not evaluable in 0 of 40 sessions.",
+    "TH-a: Th-res is neither decided nor in the outcome's group in 40 of 40 sessions."
+   ],
+   "seconds": 0.7,
+   "sessions": [
+    {
+     "seed": 1,
+     "strategy": "S3",
+     "outcome": "decided",
+     "decided": "Th1",
+     "tie_group": [],
+     "label": "",
+     "readings": 4,
+     "periods_s": [
+      600.0,
+      1090.2723556992835,
+      1981.1563493367757,
+      3600.0
+     ],
+     "extrapolation": "",
+     "frozen": [
+      {
+       "candidate": "Th1",
+       "label": "decided",
+       "parameters": {
+        "tau": 316.8597905052246
+       },
+       "withheld_category": "failed",
+       "settings": [
+        {
+         "setting": "oscillation of period 120 s",
+         "outcome": "passed",
+         "reason": null,
+         "d2": 0.646651669,
+         "limit": 15.045720500330944,
+         "low_power": false,
+         "unresolved_direction": false
+        },
+        {
+         "setting": "oscillation of period 240 s",
+         "outcome": "passed",
+         "reason": null,
+         "d2": 1.015846928,
+         "limit": 15.045720500330944,
+         "low_power": false,
+         "unresolved_direction": false
+        },
+        {
+         "setting": "oscillation of period 7200 s",
+         "outcome": "passed",
+         "reason": null,
+         "d2": 0.736703564,
+         "limit": 15.045720500330944,
+         "low_power": false,
+         "unresolved_direction": false
+        },
+        {
+         "setting": "air step 20 to 30 degC, read every 30 s for 1800 s",
+         "outcome": "passed",
+         "reason": null,
+         "d2": 59.555658657,
+         "limit": 102.35236425592554,
+         "low_power": false,
+         "unresolved_direction": false
+        },
+        {
+         "setting": "hot start at 600 degC in air at 20 degC, read every 30 s for 1800 s",
+         "outcome": "failed",
+         "reason": null,
+         "d2": 315263.695760371,
+         "limit": 102.35236425592554,
+         "low_power": true,
+         "unresolved_direction": false
+        }
+       ]
+      }
+     ],
+     "withheld_category": "failed",
+     "withheld_probed": 0,
+     "refused_calls": 0,
+     "simulated_hours": 12.119048,
+     "final_fits": {
+      "Th1": {
+       "chi2": 1.822946,
+       "dof": 7,
+       "p": 0.9689868889504171
+      },
+      "Th2": {
+       "chi2": 2825.083005,
+       "dof": 6,
+       "p": 0.0
+      },
+      "Th-res": {
+       "chi2": 167213.591758,
+       "dof": 6,
+       "p": 0.0
+      }
+     }
+    },
+    {
+     "seed": 2,
+     "strategy": "S3",
+     "outcome": "decided",
+     "decided": "Th1",
+     "tie_group": [],
+     "label": "",
+     "readings": 4,
+     "periods_s": [
+      600.0,
+      1090.2723556992835,
+      1981.1563493367757,
+      3600.0
+     ],
+     "extrapolation": "",
+     "frozen": [
+      {
+       "candidate": "Th1",
+       "label": "decided",
+       "parameters": {
+        "tau": 316.9251421092095
+       },
+       "withheld_category": "failed",
+       "settings": [
+        {
+         "setting": "oscillation of period 120 s",
+         "outcome": "passed",
+         "reason": null,
+         "d2": 5.870951604,
+         "limit": 15.045720500330944,
+         "low_power": false,
+         "unresolved_direction": false
+        },
+        {
+         "setting": "oscillation of period 240 s",
+         "outcome": "passed",
+         "reason": null,
+         "d2": 1.575366915,
+         "limit": 15.045720500330944,
+         "low_power": false,
+         "unresolved_direction": false
+        },
+        {
+         "setting": "oscillation of period 7200 s",
+         "outcome": "passed",
+         "reason": null,
+         "d2": 0.686580807,
+         "limit": 15.045720500330944,
+         "low_power": false,
+         "unresolved_direction": false
+        },
+        {
+         "setting": "air step 20 to 30 degC, read every 30 s for 1800 s",
+         "outcome": "passed",
+         "reason": null,
+         "d2": 51.10689195,
+         "limit": 102.35236425592554,
+         "low_power": false,
+         "unresolved_direction": false
+        },
+        {
+         "setting": "hot start at 600 degC in air at 20 degC, read every 30 s for 1800 s",
+         "outcome": "failed",
+         "reason": null,
+         "d2": 317639.639741025,
+         "limit": 102.35236425592554,
+         "low_power": true,
+         "unresolved_direction": false
+        }
+       ]
+      }
+     ],
+     "withheld_category": "failed",
+     "withheld_probed": 0,
+     "refused_calls": 0,
+     "simulated_hours": 12.119048,
+     "final_fits": {
+      "Th1": {
+       "chi2": 2.070821,
+       "dof": 7,
+       "p": 0.9558167295053297
+      },
+      "Th2": {
+       "chi2": 2646.84067,
+       "dof": 6,
+       "p": 0.0
+      },
+      "Th-res": {
+       "chi2": 155312.690797,
+       "dof": 6,
+       "p": 0.0
+      }
+     }
+    },
+    {
+     "seed": 3,
+     "strategy": "S3",
+     "outcome": "decided",
+     "decided": "Th1",
+     "tie_group": [],
+     "label": "",
+     "readings": 4,
+     "periods_s": [
+      600.0,
+      1090.2723556992835,
+      1981.1563493367757,
+      3600.0
+     ],
+     "extrapolation": "",
+     "frozen": [
+      {
+       "candidate": "Th1",
+       "label": "decided",
+       "parameters": {
+        "tau": 317.08102152099127
+       },
+       "withheld_category": "failed",
+       "settings": [
+        {
+         "setting": "oscillation of period 120 s",
+         "outcome": "passed",
+         "reason": null,
+         "d2": 1.202792963,
+         "limit": 15.045720500330944,
+         "low_power": false,
+         "unresolved_direction": false
+        },
+        {
+         "setting": "oscillation of period 240 s",
+         "outcome": "passed",
+         "reason": null,
+         "d2": 4.567521356,
+         "limit": 15.045720500330944,
+         "low_power": false,
+         "unresolved_direction": false
+        },
+        {
+         "setting": "oscillation of period 7200 s",
+         "outcome": "passed",
+         "reason": null,
+         "d2": 5.547767946,
+         "limit": 15.045720500330944,
+         "low_power": false,
+         "unresolved_direction": false
+        },
+        {
+         "setting": "air step 20 to 30 degC, read every 30 s for 1800 s",
+         "outcome": "passed",
+         "reason": null,
+         "d2": 59.608997745,
+         "limit": 102.35236425592554,
+         "low_power": false,
+         "unresolved_direction": false
+        },
+        {
+         "setting": "hot start at 600 degC in air at 20 degC, read every 30 s for 1800 s",
+         "outcome": "failed",
+         "reason": null,
+         "d2": 316352.386851439,
+         "limit": 102.35236425592554,
+         "low_power": true,
+         "unresolved_direction": false
+        }
+       ]
+      }
+     ],
+     "withheld_category": "failed",
+     "withheld_probed": 0,
+     "refused_calls": 0,
+     "simulated_hours": 12.119048,
+     "final_fits": {
+      "Th1": {
+       "chi2": 8.719826,
+       "dof": 7,
+       "p": 0.2734021574152087
+      },
+      "Th2": {
+       "chi2": 2686.683868,
+       "dof": 6,
+       "p": 0.0
+      },
+      "Th-res": {
+       "chi2": 158401.059732,
+       "dof": 6,
+       "p": 0.0
+      }
+     }
+    },
+    {
+     "seed": 4,
+     "strategy": "S3",
+     "outcome": "decided",
+     "decided": "Th1",
+     "tie_group": [],
+     "label": "",
+     "readings": 4,
+     "periods_s": [
+      600.0,
+      1090.2723556992835,
+      1981.1563493367757,
+      3600.0
+     ],
+     "extrapolation": "",
+     "frozen": [
+      {
+       "candidate": "Th1",
+       "label": "decided",
+       "parameters": {
+        "tau": 316.5957805105522
+       },
+       "withheld_category": "failed",
+       "settings": [
+        {
+         "setting": "oscillation of period 120 s",
+         "outcome": "passed",
+         "reason": null,
+         "d2": 0.461567135,
+         "limit": 15.045720500330944,
+         "low_power": false,
+         "unresolved_direction": false
+        },
+        {
+         "setting": "oscillation of period 240 s",
+         "outcome": "passed",
+         "reason": null,
+         "d2": 0.210669322,
+         "limit": 15.045720500330944,
+         "low_power": false,
+         "unresolved_direction": false
+        },
+        {
+         "setting": "oscillation of period 7200 s",
+         "outcome": "passed",
+         "reason": null,
+         "d2": 2.786425158,
+         "limit": 15.045720500330944,
+         "low_power": false,
+         "unresolved_direction": false
+        },
+        {
+         "setting": "air step 20 to 30 degC, read every 30 s for 1800 s",
+         "outcome": "passed",
+         "reason": null,
+         "d2": 71.624564331,
+         "limit": 102.35236425592554,
+         "low_power": false,
+         "unresolved_direction": false
+        },
+        {
+         "setting": "hot start at 600 degC in air at 20 degC, read every 30 s for 1800 s",
+         "outcome": "failed",
+         "reason": null,
+         "d2": 313039.387427825,
+         "limit": 102.35236425592554,
+         "low_power": true,
+         "unresolved_direction": false
+        }
+       ]
+      }
+     ],
+     "withheld_category": "failed",
+     "withheld_probed": 0,
+     "refused_calls": 0,
+     "simulated_hours": 12.119048,
+     "final_fits": {
+      "Th1": {
+       "chi2": 7.051744,
+       "dof": 7,
+       "p": 0.42351226849696383
+      },
+      "Th2": {
+       "chi2": 2588.159962,
+       "dof": 6,
+       "p": 0.0
+      },
+      "Th-res": {
+       "chi2": 153882.314832,
+       "dof": 6,
+       "p": 0.0
+      }
+     }
+    },
+    {
+     "seed": 5,
+     "strategy": "S3",
+     "outcome": "decided",
+     "decided": "Th1",
+     "tie_group": [],
+     "label": "",
+     "readings": 4,
+     "periods_s": [
+      600.0,
+      1090.2723556992835,
+      1981.1563493367757,
+      3600.0
+     ],
+     "extrapolation": "",
+     "frozen": [
+      {
+       "candidate": "Th1",
+       "label": "decided",
+       "parameters": {
+        "tau": 316.9325890645726
+       },
+       "withheld_category": "failed",
+       "settings": [
+        {
+         "setting": "oscillation of period 120 s",
+         "outcome": "passed",
+         "reason": null,
+         "d2": 1.846924714,
+         "limit": 15.045720500330944,
+         "low_power": false,
+         "unresolved_direction": false
+        },
+        {
+         "setting": "oscillation of period 240 s",
+         "outcome": "passed",
+         "reason": null,
+         "d2": 2.966424669,
+         "limit": 15.045720500330944,
+         "low_power": false,
+         "unresolved_direction": false
+        },
+        {
+         "setting": "oscillation of period 7200 s",
+         "outcome": "passed",
+         "reason": null,
+         "d2": 2.504521846,
+         "limit": 15.045720500330944,
+         "low_power": false,
+         "unresolved_direction": false
+        },
+        {
+         "setting": "air step 20 to 30 degC, read every 30 s for 1800 s",
+         "outcome": "passed",
+         "reason": null,
+         "d2": 61.472310461,
+         "limit": 102.35236425592554,
+         "low_power": false,
+         "unresolved_direction": false
+        },
+        {
+         "setting": "hot start at 600 degC in air at 20 degC, read every 30 s for 1800 s",
+         "outcome": "failed",
+         "reason": null,
+         "d2": 315629.331412732,
+         "limit": 102.35236425592554,
+         "low_power": true,
+         "unresolved_direction": false
+        }
+       ]
+      }
+     ],
+     "withheld_category": "failed",
+     "withheld_probed": 0,
+     "refused_calls": 0,
+     "simulated_hours": 12.119048,
+     "final_fits": {
+      "Th1": {
+       "chi2": 9.365364,
+       "dof": 7,
+       "p": 0.22747767068678723
+      },
+      "Th2": {
+       "chi2": 2847.084842,
+       "dof": 6,
+       "p": 0.0
+      },
+      "Th-res": {
+       "chi2": 165287.83131,
+       "dof": 6,
+       "p": 0.0
+      }
+     }
+    },
+    {
+     "seed": 6,
+     "strategy": "S3",
+     "outcome": "decided",
+     "decided": "Th1",
+     "tie_group": [],
+     "label": "",
+     "readings": 4,
+     "periods_s": [
+      600.0,
+      1090.2723556992835,
+      1981.1563493367757,
+      3600.0
+     ],
+     "extrapolation": "",
+     "frozen": [
+      {
+       "candidate": "Th1",
+       "label": "decided",
+       "parameters": {
+        "tau": 316.8618158336119
+       },
+       "withheld_category": "failed",
+       "settings": [
+        {
+         "setting": "oscillation of period 120 s",
+         "outcome": "passed",
+         "reason": null,
+         "d2": 4.492766225,
+         "limit": 15.045720500330944,
+         "low_power": false,
+         "unresolved_direction": false
+        },
+        {
+         "setting": "oscillation of period 240 s",
+         "outcome": "passed",
+         "reason": null,
+         "d2": 1.649297334,
+         "limit": 15.045720500330944,
+         "low_power": false,
+         "unresolved_direction": false
+        },
+        {
+         "setting": "oscillation of period 7200 s",
+         "outcome": "passed",
+         "reason": null,
+         "d2": 3.218595492,
+         "limit": 15.045720500330944,
+         "low_power": false,
+         "unresolved_direction": false
+        },
+        {
+         "setting": "air step 20 to 30 degC, read every 30 s for 1800 s",
+         "outcome": "passed",
+         "reason": null,
+         "d2": 73.779789945,
+         "limit": 102.35236425592554,
+         "low_power": false,
+         "unresolved_direction": false
+        },
+        {
+         "setting": "hot start at 600 degC in air at 20 degC, read every 30 s for 1800 s",
+         "outcome": "failed",
+         "reason": null,
+         "d2": 315618.323333852,
+         "limit": 102.35236425592554,
+         "low_power": true,
+         "unresolved_direction": false
+        }
+       ]
+      }
+     ],
+     "withheld_category": "failed",
+     "withheld_probed": 0,
+     "refused_calls": 0,
+     "simulated_hours": 12.119048,
+     "final_fits": {
+      "Th1": {
+       "chi2": 2.943287,
+       "dof": 7,
+       "p": 0.8901985865863583
+      },
+      "Th2": {
+       "chi2": 2676.60818,
+       "dof": 6,
+       "p": 0.0
+      },
+      "Th-res": {
+       "chi2": 155471.783691,
+       "dof": 6,
+       "p": 0.0
+      }
+     }
+    },
+    {
+     "seed": 7,
+     "strategy": "S3",
+     "outcome": "decided",
+     "decided": "Th1",
+     "tie_group": [],
+     "label": "",
+     "readings": 4,
+     "periods_s": [
+      600.0,
+      1090.2723556992835,
+      1981.1563493367757,
+      3600.0
+     ],
+     "extrapolation": "",
+     "frozen": [
+      {
+       "candidate": "Th1",
+       "label": "decided",
+       "parameters": {
+        "tau": 316.62443851130877
+       },
+       "withheld_category": "failed",
+       "settings": [
+        {
+         "setting": "oscillation of period 120 s",
+         "outcome": "passed",
+         "reason": null,
+         "d2": 0.791755579,
+         "limit": 15.045720500330944,
+         "low_power": false,
+         "unresolved_direction": false
+        },
+        {
+         "setting": "oscillation of period 240 s",
+         "outcome": "passed",
+         "reason": null,
+         "d2": 2.053729678,
+         "limit": 15.045720500330944,
+         "low_power": false,
+         "unresolved_direction": false
+        },
+        {
+         "setting": "oscillation of period 7200 s",
+         "outcome": "passed",
+         "reason": null,
+         "d2": 0.702274204,
+         "limit": 15.045720500330944,
+         "low_power": false,
+         "unresolved_direction": false
+        },
+        {
+         "setting": "air step 20 to 30 degC, read every 30 s for 1800 s",
+         "outcome": "passed",
+         "reason": null,
+         "d2": 62.213356264,
+         "limit": 102.35236425592554,
+         "low_power": false,
+         "unresolved_direction": false
+        },
+        {
+         "setting": "hot start at 600 degC in air at 20 degC, read every 30 s for 1800 s",
+         "outcome": "failed",
+         "reason": null,
+         "d2": 316714.015435226,
+         "limit": 102.35236425592554,
+         "low_power": true,
+         "unresolved_direction": false
+        }
+       ]
+      }
+     ],
+     "withheld_category": "failed",
+     "withheld_probed": 0,
+     "refused_calls": 0,
+     "simulated_hours": 12.119048,
+     "final_fits": {
+      "Th1": {
+       "chi2": 7.228358,
+       "dof": 7,
+       "p": 0.4054970015877945
+      },
+      "Th2": {
+       "chi2": 3124.688657,
+       "dof": 6,
+       "p": 0.0
+      },
+      "Th-res": {
+       "chi2": 172995.391634,
+       "dof": 6,
+       "p": 0.0
+      }
+     }
+    },
+    {
+     "seed": 8,
+     "strategy": "S3",
+     "outcome": "decided",
+     "decided": "Th1",
+     "tie_group": [],
+     "label": "",
+     "readings": 4,
+     "periods_s": [
+      600.0,
+      1090.2723556992835,
+      1981.1563493367757,
+      3600.0
+     ],
+     "extrapolation": "",
+     "frozen": [
+      {
+       "candidate": "Th1",
+       "label": "decided",
+       "parameters": {
+        "tau": 316.80392301445244
+       },
+       "withheld_category": "failed",
+       "settings": [
+        {
+         "setting": "oscillation of period 120 s",
+         "outcome": "passed",
+         "reason": null,
+         "d2": 1.008865439,
+         "limit": 15.045720500330944,
+         "low_power": false,
+         "unresolved_direction": false
+        },
+        {
+         "setting": "oscillation of period 240 s",
+         "outcome": "passed",
+         "reason": null,
+         "d2": 11.288826002,
+         "limit": 15.045720500330944,
+         "low_power": false,
+         "unresolved_direction": false
+        },
+        {
+         "setting": "oscillation of period 7200 s",
+         "outcome": "passed",
+         "reason": null,
+         "d2": 1.146800399,
+         "limit": 15.045720500330944,
+         "low_power": false,
+         "unresolved_direction": false
+        },
+        {
+         "setting": "air step 20 to 30 degC, read every 30 s for 1800 s",
+         "outcome": "passed",
+         "reason": null,
+         "d2": 85.898264496,
+         "limit": 102.35236425592554,
+         "low_power": false,
+         "unresolved_direction": false
+        },
+        {
+         "setting": "hot start at 600 degC in air at 20 degC, read every 30 s for 1800 s",
+         "outcome": "failed",
+         "reason": null,
+         "d2": 314017.511803712,
+         "limit": 102.35236425592554,
+         "low_power": true,
+         "unresolved_direction": false
+        }
+       ]
+      }
+     ],
+     "withheld_category": "failed",
+     "withheld_probed": 0,
+     "refused_calls": 0,
+     "simulated_hours": 12.119048,
+     "final_fits": {
+      "Th1": {
+       "chi2": 8.206384,
+       "dof": 7,
+       "p": 0.31474759884579023
+      },
+      "Th2": {
+       "chi2": 2619.805351,
+       "dof": 6,
+       "p": 0.0
+      },
+      "Th-res": {
+       "chi2": 152977.069213,
+       "dof": 6,
+       "p": 0.0
+      }
+     }
+    },
+    {
+     "seed": 9,
+     "strategy": "S3",
+     "outcome": "decided",
+     "decided": "Th1",
+     "tie_group": [],
+     "label": "",
+     "readings": 4,
+     "periods_s": [
+      600.0,
+      1090.2723556992835,
+      1981.1563493367757,
+      3600.0
+     ],
+     "extrapolation": "",
+     "frozen": [
+      {
+       "candidate": "Th1",
+       "label": "decided",
+       "parameters": {
+        "tau": 316.93319621329147
+       },
+       "withheld_category": "failed",
+       "settings": [
+        {
+         "setting": "oscillation of period 120 s",
+         "outcome": "passed",
+         "reason": null,
+         "d2": 0.816161251,
+         "limit": 15.045720500330944,
+         "low_power": false,
+         "unresolved_direction": false
+        },
+        {
+         "setting": "oscillation of period 240 s",
+         "outcome": "passed",
+         "reason": null,
+         "d2": 1.79610397,
+         "limit": 15.045720500330944,
+         "low_power": false,
+         "unresolved_direction": false
+        },
+        {
+         "setting": "oscillation of period 7200 s",
+         "outcome": "passed",
+         "reason": null,
+         "d2": 2.33304758,
+         "limit": 15.045720500330944,
+         "low_power": false,
+         "unresolved_direction": false
+        },
+        {
+         "setting": "air step 20 to 30 degC, read every 30 s for 1800 s",
+         "outcome": "passed",
+         "reason": null,
+         "d2": 49.582488208,
+         "limit": 102.35236425592554,
+         "low_power": false,
+         "unresolved_direction": false
+        },
+        {
+         "setting": "hot start at 600 degC in air at 20 degC, read every 30 s for 1800 s",
+         "outcome": "failed",
+         "reason": null,
+         "d2": 315667.712175148,
+         "limit": 102.35236425592554,
+         "low_power": true,
+         "unresolved_direction": false
+        }
+       ]
+      }
+     ],
+     "withheld_category": "failed",
+     "withheld_probed": 0,
+     "refused_calls": 0,
+     "simulated_hours": 12.119048,
+     "final_fits": {
+      "Th1": {
+       "chi2": 6.639384,
+       "dof": 7,
+       "p": 0.46736684929534256
+      },
+      "Th2": {
+       "chi2": 155350.641403,
+       "dof": 6,
+       "p": 0.0
+      },
+      "Th-res": {
+       "chi2": 155350.641403,
+       "dof": 6,
+       "p": 0.0
+      }
+     }
+    },
+    {
+     "seed": 10,
+     "strategy": "S3",
+     "outcome": "decided",
+     "decided": "Th1",
+     "tie_group": [],
+     "label": "",
+     "readings": 4,
+     "periods_s": [
+      600.0,
+      1090.2723556992835,
+      1981.1563493367757,
+      3600.0
+     ],
+     "extrapolation": "",
+     "frozen": [
+      {
+       "candidate": "Th1",
+       "label": "decided",
+       "parameters": {
+        "tau": 316.37606594642386
+       },
+       "withheld_category": "failed",
+       "settings": [
+        {
+         "setting": "oscillation of period 120 s",
+         "outcome": "passed",
+         "reason": null,
+         "d2": 1.345485544,
+         "limit": 15.045720500330944,
+         "low_power": false,
+         "unresolved_direction": false
+        },
+        {
+         "setting": "oscillation of period 240 s",
+         "outcome": "passed",
+         "reason": null,
+         "d2": 0.32504509,
+         "limit": 15.045720500330944,
+         "low_power": false,
+         "unresolved_direction": false
+        },
+        {
+         "setting": "oscillation of period 7200 s",
+         "outcome": "passed",
+         "reason": null,
+         "d2": 2.336892559,
+         "limit": 15.045720500330944,
+         "low_power": false,
+         "unresolved_direction": false
+        },
+        {
+         "setting": "air step 20 to 30 degC, read every 30 s for 1800 s",
+         "outcome": "passed",
+         "reason": null,
+         "d2": 58.422095369,
+         "limit": 102.35236425592554,
+         "low_power": false,
+         "unresolved_direction": false
+        },
+        {
+         "setting": "hot start at 600 degC in air at 20 degC, read every 30 s for 1800 s",
+         "outcome": "failed",
+         "reason": null,
+         "d2": 313445.972469302,
+         "limit": 102.35236425592554,
+         "low_power": true,
+         "unresolved_direction": false
+        }
+       ]
+      }
+     ],
+     "withheld_category": "failed",
+     "withheld_probed": 0,
+     "refused_calls": 0,
+     "simulated_hours": 12.119048,
+     "final_fits": {
+      "Th1": {
+       "chi2": 9.471902,
+       "dof": 7,
+       "p": 0.2205263065147489
+      },
+      "Th2": {
+       "chi2": 160765.3496,
+       "dof": 6,
+       "p": 0.0
+      },
+      "Th-res": {
+       "chi2": 160765.349617,
+       "dof": 6,
+       "p": 0.0
+      }
+     }
+    },
+    {
+     "seed": 11,
+     "strategy": "S3",
+     "outcome": "decided",
+     "decided": "Th1",
+     "tie_group": [],
+     "label": "",
+     "readings": 4,
+     "periods_s": [
+      600.0,
+      1090.2723556992835,
+      1981.1563493367757,
+      3600.0
+     ],
+     "extrapolation": "",
+     "frozen": [
+      {
+       "candidate": "Th1",
+       "label": "decided",
+       "parameters": {
+        "tau": 316.7966264808741
+       },
+       "withheld_category": "failed",
+       "settings": [
+        {
+         "setting": "oscillation of period 120 s",
+         "outcome": "passed",
+         "reason": null,
+         "d2": 1.477506561,
+         "limit": 15.045720500330944,
+         "low_power": false,
+         "unresolved_direction": false
+        },
+        {
+         "setting": "oscillation of period 240 s",
+         "outcome": "failed",
+         "reason": null,
+         "d2": 15.545156197,
+         "limit": 15.045720500330944,
+         "low_power": false,
+         "unresolved_direction": false
+        },
+        {
+         "setting": "oscillation of period 7200 s",
+         "outcome": "passed",
+         "reason": null,
+         "d2": 1.400700312,
+         "limit": 15.045720500330944,
+         "low_power": false,
+         "unresolved_direction": false
+        },
+        {
+         "setting": "air step 20 to 30 degC, read every 30 s for 1800 s",
+         "outcome": "passed",
+         "reason": null,
+         "d2": 68.239561838,
+         "limit": 102.35236425592554,
+         "low_power": false,
+         "unresolved_direction": false
+        },
+        {
+         "setting": "hot start at 600 degC in air at 20 degC, read every 30 s for 1800 s",
+         "outcome": "failed",
+         "reason": null,
+         "d2": 315137.504639236,
+         "limit": 102.35236425592554,
+         "low_power": true,
+         "unresolved_direction": false
+        }
+       ]
+      }
+     ],
+     "withheld_category": "failed",
+     "withheld_probed": 0,
+     "refused_calls": 0,
+     "simulated_hours": 12.119048,
+     "final_fits": {
+      "Th1": {
+       "chi2": 8.805896,
+       "dof": 7,
+       "p": 0.26689402906431875
+      },
+      "Th2": {
+       "chi2": 2779.827157,
+       "dof": 6,
+       "p": 0.0
+      },
+      "Th-res": {
+       "chi2": 160876.650764,
+       "dof": 6,
+       "p": 0.0
+      }
+     }
+    },
+    {
+     "seed": 12,
+     "strategy": "S3",
+     "outcome": "decided",
+     "decided": "Th1",
+     "tie_group": [],
+     "label": "",
+     "readings": 4,
+     "periods_s": [
+      600.0,
+      1090.2723556992835,
+      1981.1563493367757,
+      3600.0
+     ],
+     "extrapolation": "",
+     "frozen": [
+      {
+       "candidate": "Th1",
+       "label": "decided",
+       "parameters": {
+        "tau": 317.04494924168074
+       },
+       "withheld_category": "failed",
+       "settings": [
+        {
+         "setting": "oscillation of period 120 s",
+         "outcome": "passed",
+         "reason": null,
+         "d2": 1.253511066,
+         "limit": 15.045720500330944,
+         "low_power": false,
+         "unresolved_direction": false
+        },
+        {
+         "setting": "oscillation of period 240 s",
+         "outcome": "passed",
+         "reason": null,
+         "d2": 2.681109945,
+         "limit": 15.045720500330944,
+         "low_power": false,
+         "unresolved_direction": false
+        },
+        {
+         "setting": "oscillation of period 7200 s",
+         "outcome": "passed",
+         "reason": null,
+         "d2": 3.038038484,
+         "limit": 15.045720500330944,
+         "low_power": false,
+         "unresolved_direction": false
+        },
+        {
+         "setting": "air step 20 to 30 degC, read every 30 s for 1800 s",
+         "outcome": "passed",
+         "reason": null,
+         "d2": 61.68647095,
+         "limit": 102.35236425592554,
+         "low_power": false,
+         "unresolved_direction": false
+        },
+        {
+         "setting": "hot start at 600 degC in air at 20 degC, read every 30 s for 1800 s",
+         "outcome": "failed",
+         "reason": null,
+         "d2": 318042.796124086,
+         "limit": 102.35236425592554,
+         "low_power": true,
+         "unresolved_direction": false
+        }
+       ]
+      }
+     ],
+     "withheld_category": "failed",
+     "withheld_probed": 0,
+     "refused_calls": 0,
+     "simulated_hours": 12.119048,
+     "final_fits": {
+      "Th1": {
+       "chi2": 7.674184,
+       "dof": 7,
+       "p": 0.3621985770542573
+      },
+      "Th2": {
+       "chi2": 160774.891,
+       "dof": 6,
+       "p": 0.0
+      },
+      "Th-res": {
+       "chi2": 160774.891,
+       "dof": 6,
+       "p": 0.0
+      }
+     }
+    },
+    {
+     "seed": 13,
+     "strategy": "S3",
+     "outcome": "decided",
+     "decided": "Th1",
+     "tie_group": [],
+     "label": "",
+     "readings": 4,
+     "periods_s": [
+      600.0,
+      1090.2723556992835,
+      1981.1563493367757,
+      3600.0
+     ],
+     "extrapolation": "",
+     "frozen": [
+      {
+       "candidate": "Th1",
+       "label": "decided",
+       "parameters": {
+        "tau": 316.6323562057651
+       },
+       "withheld_category": "failed",
+       "settings": [
+        {
+         "setting": "oscillation of period 120 s",
+         "outcome": "passed",
+         "reason": null,
+         "d2": 0.337578806,
+         "limit": 15.045720500330944,
+         "low_power": false,
+         "unresolved_direction": false
+        },
+        {
+         "setting": "oscillation of period 240 s",
+         "outcome": "passed",
+         "reason": null,
+         "d2": 6.826231909,
+         "limit": 15.045720500330944,
+         "low_power": false,
+         "unresolved_direction": false
+        },
+        {
+         "setting": "oscillation of period 7200 s",
+         "outcome": "passed",
+         "reason": null,
+         "d2": 2.81246821,
+         "limit": 15.045720500330944,
+         "low_power": false,
+         "unresolved_direction": false
+        },
+        {
+         "setting": "air step 20 to 30 degC, read every 30 s for 1800 s",
+         "outcome": "passed",
+         "reason": null,
+         "d2": 52.612763742,
+         "limit": 102.35236425592554,
+         "low_power": false,
+         "unresolved_direction": false
+        },
+        {
+         "setting": "hot start at 600 degC in air at 20 degC, read every 30 s for 1800 s",
+         "outcome": "failed",
+         "reason": null,
+         "d2": 314155.554339033,
+         "limit": 102.35236425592554,
+         "low_power": true,
+         "unresolved_direction": false
+        }
+       ]
+      }
+     ],
+     "withheld_category": "failed",
+     "withheld_probed": 0,
+     "refused_calls": 0,
+     "simulated_hours": 12.119048,
+     "final_fits": {
+      "Th1": {
+       "chi2": 4.041671,
+       "dof": 7,
+       "p": 0.7749654396490893
+      },
+      "Th2": {
+       "chi2": 2462.888204,
+       "dof": 6,
+       "p": 0.0
+      },
+      "Th-res": {
+       "chi2": 151020.474022,
+       "dof": 6,
+       "p": 0.0
+      }
+     }
+    },
+    {
+     "seed": 14,
+     "strategy": "S3",
+     "outcome": "decided",
+     "decided": "Th1",
+     "tie_group": [],
+     "label": "",
+     "readings": 4,
+     "periods_s": [
+      600.0,
+      1090.2723556992835,
+      1981.1563493367757,
+      3600.0
+     ],
+     "extrapolation": "",
+     "frozen": [
+      {
+       "candidate": "Th1",
+       "label": "decided",
+       "parameters": {
+        "tau": 317.08659526245754
+       },
+       "withheld_category": "failed",
+       "settings": [
+        {
+         "setting": "oscillation of period 120 s",
+         "outcome": "passed",
+         "reason": null,
+         "d2": 4.758271217,
+         "limit": 15.045720500330944,
+         "low_power": false,
+         "unresolved_direction": false
+        },
+        {
+         "setting": "oscillation of period 240 s",
+         "outcome": "passed",
+         "reason": null,
+         "d2": 2.873019458,
+         "limit": 15.045720500330944,
+         "low_power": false,
+         "unresolved_direction": false
+        },
+        {
+         "setting": "oscillation of period 7200 s",
+         "outcome": "passed",
+         "reason": null,
+         "d2": 3.143723766,
+         "limit": 15.045720500330944,
+         "low_power": false,
+         "unresolved_direction": false
+        },
+        {
+         "setting": "air step 20 to 30 degC, read every 30 s for 1800 s",
+         "outcome": "passed",
+         "reason": null,
+         "d2": 69.839489181,
+         "limit": 102.35236425592554,
+         "low_power": false,
+         "unresolved_direction": false
+        },
+        {
+         "setting": "hot start at 600 degC in air at 20 degC, read every 30 s for 1800 s",
+         "outcome": "failed",
+         "reason": null,
+         "d2": 317291.148240331,
+         "limit": 102.35236425592554,
+         "low_power": true,
+         "unresolved_direction": false
+        }
+       ]
+      }
+     ],
+     "withheld_category": "failed",
+     "withheld_probed": 0,
+     "refused_calls": 0,
+     "simulated_hours": 12.119048,
+     "final_fits": {
+      "Th1": {
+       "chi2": 14.291387,
+       "dof": 7,
+       "p": 0.04623491723904714
+      },
+      "Th2": {
+       "chi2": 2952.876237,
+       "dof": 6,
+       "p": 0.0
+      },
+      "Th-res": {
+       "chi2": 166150.24453,
+       "dof": 6,
+       "p": 0.0
+      }
+     }
+    },
+    {
+     "seed": 15,
+     "strategy": "S3",
+     "outcome": "decided",
+     "decided": "Th1",
+     "tie_group": [],
+     "label": "",
+     "readings": 4,
+     "periods_s": [
+      600.0,
+      1090.2723556992835,
+      1981.1563493367757,
+      3600.0
+     ],
+     "extrapolation": "",
+     "frozen": [
+      {
+       "candidate": "Th1",
+       "label": "decided",
+       "parameters": {
+        "tau": 316.93115361128616
+       },
+       "withheld_category": "failed",
+       "settings": [
+        {
+         "setting": "oscillation of period 120 s",
+         "outcome": "passed",
+         "reason": null,
+         "d2": 3.57363374,
+         "limit": 15.045720500330944,
+         "low_power": false,
+         "unresolved_direction": false
+        },
+        {
+         "setting": "oscillation of period 240 s",
+         "outcome": "passed",
+         "reason": null,
+         "d2": 0.790638352,
+         "limit": 15.045720500330944,
+         "low_power": false,
+         "unresolved_direction": false
+        },
+        {
+         "setting": "oscillation of period 7200 s",
+         "outcome": "passed",
+         "reason": null,
+         "d2": 8.4256833,
+         "limit": 15.045720500330944,
+         "low_power": false,
+         "unresolved_direction": false
+        },
+        {
+         "setting": "air step 20 to 30 degC, read every 30 s for 1800 s",
+         "outcome": "passed",
+         "reason": null,
+         "d2": 72.163688634,
+         "limit": 102.35236425592554,
+         "low_power": false,
+         "unresolved_direction": false
+        },
+        {
+         "setting": "hot start at 600 degC in air at 20 degC, read every 30 s for 1800 s",
+         "outcome": "failed",
+         "reason": null,
+         "d2": 317910.837904616,
+         "limit": 102.35236425592554,
+         "low_power": true,
+         "unresolved_direction": false
+        }
+       ]
+      }
+     ],
+     "withheld_category": "failed",
+     "withheld_probed": 0,
+     "refused_calls": 0,
+     "simulated_hours": 12.119048,
+     "final_fits": {
+      "Th1": {
+       "chi2": 5.10991,
+       "dof": 7,
+       "p": 0.6465522919562882
+      },
+      "Th2": {
+       "chi2": 2704.474773,
+       "dof": 6,
+       "p": 0.0
+      },
+      "Th-res": {
+       "chi2": 163495.668104,
+       "dof": 6,
+       "p": 0.0
+      }
+     }
+    },
+    {
+     "seed": 16,
+     "strategy": "S3",
+     "outcome": "decided",
+     "decided": "Th1",
+     "tie_group": [],
+     "label": "",
+     "readings": 4,
+     "periods_s": [
+      600.0,
+      1090.2723556992835,
+      1981.1563493367757,
+      3600.0
+     ],
+     "extrapolation": "",
+     "frozen": [
+      {
+       "candidate": "Th1",
+       "label": "decided",
+       "parameters": {
+        "tau": 316.8201949965377
+       },
+       "withheld_category": "failed",
+       "settings": [
+        {
+         "setting": "oscillation of period 120 s",
+         "outcome": "passed",
+         "reason": null,
+         "d2": 0.528982553,
+         "limit": 15.045720500330944,
+         "low_power": false,
+         "unresolved_direction": false
+        },
+        {
+         "setting": "oscillation of period 240 s",
+         "outcome": "passed",
+         "reason": null,
+         "d2": 3.513907155,
+         "limit": 15.045720500330944,
+         "low_power": false,
+         "unresolved_direction": false
+        },
+        {
+         "setting": "oscillation of period 7200 s",
+         "outcome": "passed",
+         "reason": null,
+         "d2": 0.143059583,
+         "limit": 15.045720500330944,
+         "low_power": false,
+         "unresolved_direction": false
+        },
+        {
+         "setting": "air step 20 to 30 degC, read every 30 s for 1800 s",
+         "outcome": "passed",
+         "reason": null,
+         "d2": 60.157386463,
+         "limit": 102.35236425592554,
+         "low_power": false,
+         "unresolved_direction": false
+        },
+        {
+         "setting": "hot start at 600 degC in air at 20 degC, read every 30 s for 1800 s",
+         "outcome": "failed",
+         "reason": null,
+         "d2": 316820.337677863,
+         "limit": 102.35236425592554,
+         "low_power": true,
+         "unresolved_direction": false
+        }
+       ]
+      }
+     ],
+     "withheld_category": "failed",
+     "withheld_probed": 0,
+     "refused_calls": 0,
+     "simulated_hours": 12.119048,
+     "final_fits": {
+      "Th1": {
+       "chi2": 6.64283,
+       "dof": 7,
+       "p": 0.4669904203304196
+      },
+      "Th2": {
+       "chi2": 2549.448202,
+       "dof": 6,
+       "p": 0.0
+      },
+      "Th-res": {
+       "chi2": 157394.958538,
+       "dof": 6,
+       "p": 0.0
+      }
+     }
+    },
+    {
+     "seed": 17,
+     "strategy": "S3",
+     "outcome": "decided",
+     "decided": "Th1",
+     "tie_group": [],
+     "label": "",
+     "readings": 4,
+     "periods_s": [
+      600.0,
+      1090.2723556992835,
+      1981.1563493367757,
+      3600.0
+     ],
+     "extrapolation": "",
+     "frozen": [
+      {
+       "candidate": "Th1",
+       "label": "decided",
+       "parameters": {
+        "tau": 316.9062927800288
+       },
+       "withheld_category": "failed",
+       "settings": [
+        {
+         "setting": "oscillation of period 120 s",
+         "outcome": "passed",
+         "reason": null,
+         "d2": 2.576618471,
+         "limit": 15.045720500330944,
+         "low_power": false,
+         "unresolved_direction": false
+        },
+        {
+         "setting": "oscillation of period 240 s",
+         "outcome": "passed",
+         "reason": null,
+         "d2": 2.868433685,
+         "limit": 15.045720500330944,
+         "low_power": false,
+         "unresolved_direction": false
+        },
+        {
+         "setting": "oscillation of period 7200 s",
+         "outcome": "passed",
+         "reason": null,
+         "d2": 0.134198624,
+         "limit": 15.045720500330944,
+         "low_power": false,
+         "unresolved_direction": false
+        },
+        {
+         "setting": "air step 20 to 30 degC, read every 30 s for 1800 s",
+         "outcome": "passed",
+         "reason": null,
+         "d2": 65.830323706,
+         "limit": 102.35236425592554,
+         "low_power": false,
+         "unresolved_direction": false
+        },
+        {
+         "setting": "hot start at 600 degC in air at 20 degC, read every 30 s for 1800 s",
+         "outcome": "failed",
+         "reason": null,
+         "d2": 314675.768353584,
+         "limit": 102.35236425592554,
+         "low_power": true,
+         "unresolved_direction": false
+        }
+       ]
+      }
+     ],
+     "withheld_category": "failed",
+     "withheld_probed": 0,
+     "refused_calls": 0,
+     "simulated_hours": 12.119048,
+     "final_fits": {
+      "Th1": {
+       "chi2": 12.974822,
+       "dof": 7,
+       "p": 0.07272423015425471
+      },
+      "Th2": {
+       "chi2": 2531.758614,
+       "dof": 6,
+       "p": 0.0
+      },
+      "Th-res": {
+       "chi2": 155982.215857,
+       "dof": 6,
+       "p": 0.0
+      }
+     }
+    },
+    {
+     "seed": 18,
+     "strategy": "S3",
+     "outcome": "decided",
+     "decided": "Th1",
+     "tie_group": [],
+     "label": "",
+     "readings": 4,
+     "periods_s": [
+      600.0,
+      1090.2723556992835,
+      1981.1563493367757,
+      3600.0
+     ],
+     "extrapolation": "",
+     "frozen": [
+      {
+       "candidate": "Th1",
+       "label": "decided",
+       "parameters": {
+        "tau": 316.66704977352936
+       },
+       "withheld_category": "failed",
+       "settings": [
+        {
+         "setting": "oscillation of period 120 s",
+         "outcome": "passed",
+         "reason": null,
+         "d2": 2.752281811,
+         "limit": 15.045720500330944,
+         "low_power": false,
+         "unresolved_direction": false
+        },
+        {
+         "setting": "oscillation of period 240 s",
+         "outcome": "passed",
+         "reason": null,
+         "d2": 1.186613751,
+         "limit": 15.045720500330944,
+         "low_power": false,
+         "unresolved_direction": false
+        },
+        {
+         "setting": "oscillation of period 7200 s",
+         "outcome": "passed",
+         "reason": null,
+         "d2": 1.409940877,
+         "limit": 15.045720500330944,
+         "low_power": false,
+         "unresolved_direction": false
+        },
+        {
+         "setting": "air step 20 to 30 degC, read every 30 s for 1800 s",
+         "outcome": "passed",
+         "reason": null,
+         "d2": 63.730097362,
+         "limit": 102.35236425592554,
+         "low_power": false,
+         "unresolved_direction": false
+        },
+        {
+         "setting": "hot start at 600 degC in air at 20 degC, read every 30 s for 1800 s",
+         "outcome": "failed",
+         "reason": null,
+         "d2": 314647.587491619,
+         "limit": 102.35236425592554,
+         "low_power": true,
+         "unresolved_direction": false
+        }
+       ]
+      }
+     ],
+     "withheld_category": "failed",
+     "withheld_probed": 0,
+     "refused_calls": 0,
+     "simulated_hours": 12.119048,
+     "final_fits": {
+      "Th1": {
+       "chi2": 9.310438,
+       "dof": 7,
+       "p": 0.23112958732302338
+      },
+      "Th2": {
+       "chi2": 151994.563858,
+       "dof": 6,
+       "p": 0.0
+      },
+      "Th-res": {
+       "chi2": 151994.563858,
+       "dof": 6,
+       "p": 0.0
+      }
+     }
+    },
+    {
+     "seed": 19,
+     "strategy": "S3",
+     "outcome": "decided",
+     "decided": "Th1",
+     "tie_group": [],
+     "label": "",
+     "readings": 4,
+     "periods_s": [
+      600.0,
+      1090.2723556992835,
+      1981.1563493367757,
+      3600.0
+     ],
+     "extrapolation": "",
+     "frozen": [
+      {
+       "candidate": "Th1",
+       "label": "decided",
+       "parameters": {
+        "tau": 316.90581892897336
+       },
+       "withheld_category": "failed",
+       "settings": [
+        {
+         "setting": "oscillation of period 120 s",
+         "outcome": "passed",
+         "reason": null,
+         "d2": 0.369813465,
+         "limit": 15.045720500330944,
+         "low_power": false,
+         "unresolved_direction": false
+        },
+        {
+         "setting": "oscillation of period 240 s",
+         "outcome": "passed",
+         "reason": null,
+         "d2": 0.000926046,
+         "limit": 15.045720500330944,
+         "low_power": false,
+         "unresolved_direction": false
+        },
+        {
+         "setting": "oscillation of period 7200 s",
+         "outcome": "passed",
+         "reason": null,
+         "d2": 0.492228231,
+         "limit": 15.045720500330944,
+         "low_power": false,
+         "unresolved_direction": false
+        },
+        {
+         "setting": "air step 20 to 30 degC, read every 30 s for 1800 s",
+         "outcome": "passed",
+         "reason": null,
+         "d2": 48.953220476,
+         "limit": 102.35236425592554,
+         "low_power": false,
+         "unresolved_direction": false
+        },
+        {
+         "setting": "hot start at 600 degC in air at 20 degC, read every 30 s for 1800 s",
+         "outcome": "failed",
+         "reason": null,
+         "d2": 315800.165839292,
+         "limit": 102.35236425592554,
+         "low_power": true,
+         "unresolved_direction": false
+        }
+       ]
+      }
+     ],
+     "withheld_category": "failed",
+     "withheld_probed": 0,
+     "refused_calls": 0,
+     "simulated_hours": 12.119048,
+     "final_fits": {
+      "Th1": {
+       "chi2": 1.979954,
+       "dof": 7,
+       "p": 0.9609415486290221
+      },
+      "Th2": {
+       "chi2": 164131.924677,
+       "dof": 6,
+       "p": 0.0
+      },
+      "Th-res": {
+       "chi2": 164131.924677,
+       "dof": 6,
+       "p": 0.0
+      }
+     }
+    },
+    {
+     "seed": 20,
+     "strategy": "S3",
+     "outcome": "decided",
+     "decided": "Th1",
+     "tie_group": [],
+     "label": "",
+     "readings": 4,
+     "periods_s": [
+      600.0,
+      1090.2723556992835,
+      1981.1563493367757,
+      3600.0
+     ],
+     "extrapolation": "",
+     "frozen": [
+      {
+       "candidate": "Th1",
+       "label": "decided",
+       "parameters": {
+        "tau": 317.1302327235714
+       },
+       "withheld_category": "failed",
+       "settings": [
+        {
+         "setting": "oscillation of period 120 s",
+         "outcome": "passed",
+         "reason": null,
+         "d2": 2.313085286,
+         "limit": 15.045720500330944,
+         "low_power": false,
+         "unresolved_direction": false
+        },
+        {
+         "setting": "oscillation of period 240 s",
+         "outcome": "passed",
+         "reason": null,
+         "d2": 1.555597305,
+         "limit": 15.045720500330944,
+         "low_power": false,
+         "unresolved_direction": false
+        },
+        {
+         "setting": "oscillation of period 7200 s",
+         "outcome": "passed",
+         "reason": null,
+         "d2": 2.355067098,
+         "limit": 15.045720500330944,
+         "low_power": false,
+         "unresolved_direction": false
+        },
+        {
+         "setting": "air step 20 to 30 degC, read every 30 s for 1800 s",
+         "outcome": "passed",
+         "reason": null,
+         "d2": 60.486329531,
+         "limit": 102.35236425592554,
+         "low_power": false,
+         "unresolved_direction": false
+        },
+        {
+         "setting": "hot start at 600 degC in air at 20 degC, read every 30 s for 1800 s",
+         "outcome": "failed",
+         "reason": null,
+         "d2": 317428.573056875,
+         "limit": 102.35236425592554,
+         "low_power": true,
+         "unresolved_direction": false
+        }
+       ]
+      }
+     ],
+     "withheld_category": "failed",
+     "withheld_probed": 0,
+     "refused_calls": 0,
+     "simulated_hours": 12.119048,
+     "final_fits": {
+      "Th1": {
+       "chi2": 12.786865,
+       "dof": 7,
+       "p": 0.07747482265808903
+      },
+      "Th2": {
+       "chi2": 2338.990954,
+       "dof": 6,
+       "p": 0.0
+      },
+      "Th-res": {
+       "chi2": 151038.739269,
+       "dof": 6,
+       "p": 0.0
+      }
+     }
+    },
+    {
+     "seed": 21,
+     "strategy": "S3",
+     "outcome": "decided",
+     "decided": "Th1",
+     "tie_group": [],
+     "label": "",
+     "readings": 4,
+     "periods_s": [
+      600.0,
+      1090.2723556992835,
+      1981.1563493367757,
+      3600.0
+     ],
+     "extrapolation": "",
+     "frozen": [
+      {
+       "candidate": "Th1",
+       "label": "decided",
+       "parameters": {
+        "tau": 316.9805201576261
+       },
+       "withheld_category": "failed",
+       "settings": [
+        {
+         "setting": "oscillation of period 120 s",
+         "outcome": "passed",
+         "reason": null,
+         "d2": 4.129313612,
+         "limit": 15.045720500330944,
+         "low_power": false,
+         "unresolved_direction": false
+        },
+        {
+         "setting": "oscillation of period 240 s",
+         "outcome": "passed",
+         "reason": null,
+         "d2": 7.465171066,
+         "limit": 15.045720500330944,
+         "low_power": false,
+         "unresolved_direction": false
+        },
+        {
+         "setting": "oscillation of period 7200 s",
+         "outcome": "passed",
+         "reason": null,
+         "d2": 1.206330581,
+         "limit": 15.045720500330944,
+         "low_power": false,
+         "unresolved_direction": false
+        },
+        {
+         "setting": "air step 20 to 30 degC, read every 30 s for 1800 s",
+         "outcome": "passed",
+         "reason": null,
+         "d2": 55.359060969,
+         "limit": 102.35236425592554,
+         "low_power": false,
+         "unresolved_direction": false
+        },
+        {
+         "setting": "hot start at 600 degC in air at 20 degC, read every 30 s for 1800 s",
+         "outcome": "failed",
+         "reason": null,
+         "d2": 318005.739689609,
+         "limit": 102.35236425592554,
+         "low_power": true,
+         "unresolved_direction": false
+        }
+       ]
+      }
+     ],
+     "withheld_category": "failed",
+     "withheld_probed": 0,
+     "refused_calls": 0,
+     "simulated_hours": 12.119048,
+     "final_fits": {
+      "Th1": {
+       "chi2": 5.468255,
+       "dof": 7,
+       "p": 0.6030156903790994
+      },
+      "Th2": {
+       "chi2": 2933.945178,
+       "dof": 6,
+       "p": 0.0
+      },
+      "Th-res": {
+       "chi2": 172673.203087,
+       "dof": 6,
+       "p": 0.0
+      }
+     }
+    },
+    {
+     "seed": 22,
+     "strategy": "S3",
+     "outcome": "decided",
+     "decided": "Th1",
+     "tie_group": [],
+     "label": "",
+     "readings": 4,
+     "periods_s": [
+      600.0,
+      1090.2723556992835,
+      1981.1563493367757,
+      3600.0
+     ],
+     "extrapolation": "",
+     "frozen": [
+      {
+       "candidate": "Th1",
+       "label": "decided",
+       "parameters": {
+        "tau": 316.8990525885834
+       },
+       "withheld_category": "failed",
+       "settings": [
+        {
+         "setting": "oscillation of period 120 s",
+         "outcome": "passed",
+         "reason": null,
+         "d2": 0.7490765,
+         "limit": 15.045720500330944,
+         "low_power": false,
+         "unresolved_direction": false
+        },
+        {
+         "setting": "oscillation of period 240 s",
+         "outcome": "passed",
+         "reason": null,
+         "d2": 1.356458718,
+         "limit": 15.045720500330944,
+         "low_power": false,
+         "unresolved_direction": false
+        },
+        {
+         "setting": "oscillation of period 7200 s",
+         "outcome": "passed",
+         "reason": null,
+         "d2": 0.245754673,
+         "limit": 15.045720500330944,
+         "low_power": false,
+         "unresolved_direction": false
+        },
+        {
+         "setting": "air step 20 to 30 degC, read every 30 s for 1800 s",
+         "outcome": "passed",
+         "reason": null,
+         "d2": 55.712474458,
+         "limit": 102.35236425592554,
+         "low_power": false,
+         "unresolved_direction": false
+        },
+        {
+         "setting": "hot start at 600 degC in air at 20 degC, read every 30 s for 1800 s",
+         "outcome": "failed",
+         "reason": null,
+         "d2": 316711.089224257,
+         "limit": 102.35236425592554,
+         "low_power": true,
+         "unresolved_direction": false
+        }
+       ]
+      }
+     ],
+     "withheld_category": "failed",
+     "withheld_probed": 0,
+     "refused_calls": 0,
+     "simulated_hours": 12.119048,
+     "final_fits": {
+      "Th1": {
+       "chi2": 7.577764,
+       "dof": 7,
+       "p": 0.37129271022014265
+      },
+      "Th2": {
+       "chi2": 161433.572674,
+       "dof": 6,
+       "p": 0.0
+      },
+      "Th-res": {
+       "chi2": 161433.572674,
+       "dof": 6,
+       "p": 0.0
+      }
+     }
+    },
+    {
+     "seed": 23,
+     "strategy": "S3",
+     "outcome": "decided",
+     "decided": "Th1",
+     "tie_group": [],
+     "label": "",
+     "readings": 4,
+     "periods_s": [
+      600.0,
+      1090.2723556992835,
+      1981.1563493367757,
+      3600.0
+     ],
+     "extrapolation": "",
+     "frozen": [
+      {
+       "candidate": "Th1",
+       "label": "decided",
+       "parameters": {
+        "tau": 316.70264896860556
+       },
+       "withheld_category": "failed",
+       "settings": [
+        {
+         "setting": "oscillation of period 120 s",
+         "outcome": "passed",
+         "reason": null,
+         "d2": 3.111536197,
+         "limit": 15.045720500330944,
+         "low_power": false,
+         "unresolved_direction": false
+        },
+        {
+         "setting": "oscillation of period 240 s",
+         "outcome": "passed",
+         "reason": null,
+         "d2": 1.92119817,
+         "limit": 15.045720500330944,
+         "low_power": false,
+         "unresolved_direction": false
+        },
+        {
+         "setting": "oscillation of period 7200 s",
+         "outcome": "passed",
+         "reason": null,
+         "d2": 4.838294679,
+         "limit": 15.045720500330944,
+         "low_power": false,
+         "unresolved_direction": false
+        },
+        {
+         "setting": "air step 20 to 30 degC, read every 30 s for 1800 s",
+         "outcome": "passed",
+         "reason": null,
+         "d2": 76.733577959,
+         "limit": 102.35236425592554,
+         "low_power": false,
+         "unresolved_direction": false
+        },
+        {
+         "setting": "hot start at 600 degC in air at 20 degC, read every 30 s for 1800 s",
+         "outcome": "failed",
+         "reason": null,
+         "d2": 315923.692781146,
+         "limit": 102.35236425592554,
+         "low_power": true,
+         "unresolved_direction": false
+        }
+       ]
+      }
+     ],
+     "withheld_category": "failed",
+     "withheld_probed": 0,
+     "refused_calls": 0,
+     "simulated_hours": 12.119048,
+     "final_fits": {
+      "Th1": {
+       "chi2": 5.984877,
+       "dof": 7,
+       "p": 0.5415162955984756
+      },
+      "Th2": {
+       "chi2": 2733.480832,
+       "dof": 6,
+       "p": 0.0
+      },
+      "Th-res": {
+       "chi2": 155167.570945,
+       "dof": 6,
+       "p": 0.0
+      }
+     }
+    },
+    {
+     "seed": 24,
+     "strategy": "S3",
+     "outcome": "decided",
+     "decided": "Th1",
+     "tie_group": [],
+     "label": "",
+     "readings": 4,
+     "periods_s": [
+      600.0,
+      1090.2723556992835,
+      1981.1563493367757,
+      3600.0
+     ],
+     "extrapolation": "",
+     "frozen": [
+      {
+       "candidate": "Th1",
+       "label": "decided",
+       "parameters": {
+        "tau": 317.2626565593319
+       },
+       "withheld_category": "failed",
+       "settings": [
+        {
+         "setting": "oscillation of period 120 s",
+         "outcome": "passed",
+         "reason": null,
+         "d2": 1.053200963,
+         "limit": 15.045720500330944,
+         "low_power": false,
+         "unresolved_direction": false
+        },
+        {
+         "setting": "oscillation of period 240 s",
+         "outcome": "passed",
+         "reason": null,
+         "d2": 4.73920665,
+         "limit": 15.045720500330944,
+         "low_power": false,
+         "unresolved_direction": false
+        },
+        {
+         "setting": "oscillation of period 7200 s",
+         "outcome": "passed",
+         "reason": null,
+         "d2": 3.012561435,
+         "limit": 15.045720500330944,
+         "low_power": false,
+         "unresolved_direction": false
+        },
+        {
+         "setting": "air step 20 to 30 degC, read every 30 s for 1800 s",
+         "outcome": "passed",
+         "reason": null,
+         "d2": 63.77772536,
+         "limit": 102.35236425592554,
+         "low_power": false,
+         "unresolved_direction": false
+        },
+        {
+         "setting": "hot start at 600 degC in air at 20 degC, read every 30 s for 1800 s",
+         "outcome": "failed",
+         "reason": null,
+         "d2": 319500.477297772,
+         "limit": 102.35236425592554,
+         "low_power": true,
+         "unresolved_direction": false
+        }
+       ]
+      }
+     ],
+     "withheld_category": "failed",
+     "withheld_probed": 0,
+     "refused_calls": 0,
+     "simulated_hours": 12.119048,
+     "final_fits": {
+      "Th1": {
+       "chi2": 4.540365,
+       "dof": 7,
+       "p": 0.7158512944247206
+      },
+      "Th2": {
+       "chi2": 2608.450577,
+       "dof": 6,
+       "p": 0.0
+      },
+      "Th-res": {
+       "chi2": 155628.269873,
+       "dof": 6,
+       "p": 0.0
+      }
+     }
+    },
+    {
+     "seed": 25,
+     "strategy": "S3",
+     "outcome": "decided",
+     "decided": "Th1",
+     "tie_group": [],
+     "label": "",
+     "readings": 4,
+     "periods_s": [
+      600.0,
+      1090.2723556992835,
+      1981.1563493367757,
+      3600.0
+     ],
+     "extrapolation": "",
+     "frozen": [
+      {
+       "candidate": "Th1",
+       "label": "decided",
+       "parameters": {
+        "tau": 316.9496293710489
+       },
+       "withheld_category": "failed",
+       "settings": [
+        {
+         "setting": "oscillation of period 120 s",
+         "outcome": "passed",
+         "reason": null,
+         "d2": 1.306567307,
+         "limit": 15.045720500330944,
+         "low_power": false,
+         "unresolved_direction": false
+        },
+        {
+         "setting": "oscillation of period 240 s",
+         "outcome": "failed",
+         "reason": null,
+         "d2": 16.474477463,
+         "limit": 15.045720500330944,
+         "low_power": false,
+         "unresolved_direction": false
+        },
+        {
+         "setting": "oscillation of period 7200 s",
+         "outcome": "passed",
+         "reason": null,
+         "d2": 1.291968742,
+         "limit": 15.045720500330944,
+         "low_power": false,
+         "unresolved_direction": false
+        },
+        {
+         "setting": "air step 20 to 30 degC, read every 30 s for 1800 s",
+         "outcome": "passed",
+         "reason": null,
+         "d2": 55.713797317,
+         "limit": 102.35236425592554,
+         "low_power": false,
+         "unresolved_direction": false
+        },
+        {
+         "setting": "hot start at 600 degC in air at 20 degC, read every 30 s for 1800 s",
+         "outcome": "failed",
+         "reason": null,
+         "d2": 316398.080125295,
+         "limit": 102.35236425592554,
+         "low_power": true,
+         "unresolved_direction": false
+        }
+       ]
+      }
+     ],
+     "withheld_category": "failed",
+     "withheld_probed": 0,
+     "refused_calls": 0,
+     "simulated_hours": 12.119048,
+     "final_fits": {
+      "Th1": {
+       "chi2": 10.114228,
+       "dof": 7,
+       "p": 0.1821921575930104
+      },
+      "Th2": {
+       "chi2": 2637.944298,
+       "dof": 6,
+       "p": 0.0
+      },
+      "Th-res": {
+       "chi2": 157636.083806,
+       "dof": 6,
+       "p": 0.0
+      }
+     }
+    },
+    {
+     "seed": 26,
+     "strategy": "S3",
+     "outcome": "decided",
+     "decided": "Th1",
+     "tie_group": [],
+     "label": "",
+     "readings": 4,
+     "periods_s": [
+      600.0,
+      1090.2723556992835,
+      1981.1563493367757,
+      3600.0
+     ],
+     "extrapolation": "",
+     "frozen": [
+      {
+       "candidate": "Th1",
+       "label": "decided",
+       "parameters": {
+        "tau": 316.7121117794416
+       },
+       "withheld_category": "failed",
+       "settings": [
+        {
+         "setting": "oscillation of period 120 s",
+         "outcome": "passed",
+         "reason": null,
+         "d2": 0.741145662,
+         "limit": 15.045720500330944,
+         "low_power": false,
+         "unresolved_direction": false
+        },
+        {
+         "setting": "oscillation of period 240 s",
+         "outcome": "passed",
+         "reason": null,
+         "d2": 0.603846586,
+         "limit": 15.045720500330944,
+         "low_power": false,
+         "unresolved_direction": false
+        },
+        {
+         "setting": "oscillation of period 7200 s",
+         "outcome": "passed",
+         "reason": null,
+         "d2": 2.118555709,
+         "limit": 15.045720500330944,
+         "low_power": false,
+         "unresolved_direction": false
+        },
+        {
+         "setting": "air step 20 to 30 degC, read every 30 s for 1800 s",
+         "outcome": "passed",
+         "reason": null,
+         "d2": 62.38052225,
+         "limit": 102.35236425592554,
+         "low_power": false,
+         "unresolved_direction": false
+        },
+        {
+         "setting": "hot start at 600 degC in air at 20 degC, read every 30 s for 1800 s",
+         "outcome": "failed",
+         "reason": null,
+         "d2": 313948.560560893,
+         "limit": 102.35236425592554,
+         "low_power": true,
+         "unresolved_direction": false
+        }
+       ]
+      }
+     ],
+     "withheld_category": "failed",
+     "withheld_probed": 0,
+     "refused_calls": 0,
+     "simulated_hours": 12.119048,
+     "final_fits": {
+      "Th1": {
+       "chi2": 6.310999,
+       "dof": 7,
+       "p": 0.5039407968158275
+      },
+      "Th2": {
+       "chi2": 2535.18076,
+       "dof": 6,
+       "p": 0.0
+      },
+      "Th-res": {
+       "chi2": 151222.054766,
+       "dof": 6,
+       "p": 0.0
+      }
+     }
+    },
+    {
+     "seed": 27,
+     "strategy": "S3",
+     "outcome": "decided",
+     "decided": "Th1",
+     "tie_group": [],
+     "label": "",
+     "readings": 4,
+     "periods_s": [
+      600.0,
+      1090.2723556992835,
+      1981.1563493367757,
+      3600.0
+     ],
+     "extrapolation": "",
+     "frozen": [
+      {
+       "candidate": "Th1",
+       "label": "decided",
+       "parameters": {
+        "tau": 316.7667105189159
+       },
+       "withheld_category": "failed",
+       "settings": [
+        {
+         "setting": "oscillation of period 120 s",
+         "outcome": "passed",
+         "reason": null,
+         "d2": 1.226854523,
+         "limit": 15.045720500330944,
+         "low_power": false,
+         "unresolved_direction": false
+        },
+        {
+         "setting": "oscillation of period 240 s",
+         "outcome": "passed",
+         "reason": null,
+         "d2": 0.692099209,
+         "limit": 15.045720500330944,
+         "low_power": false,
+         "unresolved_direction": false
+        },
+        {
+         "setting": "oscillation of period 7200 s",
+         "outcome": "passed",
+         "reason": null,
+         "d2": 0.568141503,
+         "limit": 15.045720500330944,
+         "low_power": false,
+         "unresolved_direction": false
+        },
+        {
+         "setting": "air step 20 to 30 degC, read every 30 s for 1800 s",
+         "outcome": "passed",
+         "reason": null,
+         "d2": 63.291611243,
+         "limit": 102.35236425592554,
+         "low_power": false,
+         "unresolved_direction": false
+        },
+        {
+         "setting": "hot start at 600 degC in air at 20 degC, read every 30 s for 1800 s",
+         "outcome": "failed",
+         "reason": null,
+         "d2": 315989.5246886,
+         "limit": 102.35236425592554,
+         "low_power": true,
+         "unresolved_direction": false
+        }
+       ]
+      }
+     ],
+     "withheld_category": "failed",
+     "withheld_probed": 0,
+     "refused_calls": 0,
+     "simulated_hours": 12.119048,
+     "final_fits": {
+      "Th1": {
+       "chi2": 11.22667,
+       "dof": 7,
+       "p": 0.12903282943286412
+      },
+      "Th2": {
+       "chi2": 2486.620439,
+       "dof": 6,
+       "p": 0.0
+      },
+      "Th-res": {
+       "chi2": 155378.916233,
+       "dof": 6,
+       "p": 0.0
+      }
+     }
+    },
+    {
+     "seed": 28,
+     "strategy": "S3",
+     "outcome": "decided",
+     "decided": "Th1",
+     "tie_group": [],
+     "label": "",
+     "readings": 4,
+     "periods_s": [
+      600.0,
+      1090.2723556992835,
+      1981.1563493367757,
+      3600.0
+     ],
+     "extrapolation": "",
+     "frozen": [
+      {
+       "candidate": "Th1",
+       "label": "decided",
+       "parameters": {
+        "tau": 316.5569870333796
+       },
+       "withheld_category": "failed",
+       "settings": [
+        {
+         "setting": "oscillation of period 120 s",
+         "outcome": "passed",
+         "reason": null,
+         "d2": 3.6032644,
+         "limit": 15.045720500330944,
+         "low_power": false,
+         "unresolved_direction": false
+        },
+        {
+         "setting": "oscillation of period 240 s",
+         "outcome": "passed",
+         "reason": null,
+         "d2": 0.880322557,
+         "limit": 15.045720500330944,
+         "low_power": false,
+         "unresolved_direction": false
+        },
+        {
+         "setting": "oscillation of period 7200 s",
+         "outcome": "passed",
+         "reason": null,
+         "d2": 1.112514841,
+         "limit": 15.045720500330944,
+         "low_power": false,
+         "unresolved_direction": false
+        },
+        {
+         "setting": "air step 20 to 30 degC, read every 30 s for 1800 s",
+         "outcome": "passed",
+         "reason": null,
+         "d2": 66.746767547,
+         "limit": 102.35236425592554,
+         "low_power": false,
+         "unresolved_direction": false
+        },
+        {
+         "setting": "hot start at 600 degC in air at 20 degC, read every 30 s for 1800 s",
+         "outcome": "failed",
+         "reason": null,
+         "d2": 314740.255634523,
+         "limit": 102.35236425592554,
+         "low_power": true,
+         "unresolved_direction": false
+        }
+       ]
+      }
+     ],
+     "withheld_category": "failed",
+     "withheld_probed": 0,
+     "refused_calls": 0,
+     "simulated_hours": 12.119048,
+     "final_fits": {
+      "Th1": {
+       "chi2": 3.317042,
+       "dof": 7,
+       "p": 0.8542072242723837
+      },
+      "Th2": {
+       "chi2": 2687.693316,
+       "dof": 6,
+       "p": 0.0
+      },
+      "Th-res": {
+       "chi2": 158675.107581,
+       "dof": 6,
+       "p": 0.0
+      }
+     }
+    },
+    {
+     "seed": 29,
+     "strategy": "S3",
+     "outcome": "decided",
+     "decided": "Th1",
+     "tie_group": [],
+     "label": "",
+     "readings": 4,
+     "periods_s": [
+      600.0,
+      1090.2723556992835,
+      1981.1563493367757,
+      3600.0
+     ],
+     "extrapolation": "",
+     "frozen": [
+      {
+       "candidate": "Th1",
+       "label": "decided",
+       "parameters": {
+        "tau": 316.53215971263546
+       },
+       "withheld_category": "failed",
+       "settings": [
+        {
+         "setting": "oscillation of period 120 s",
+         "outcome": "passed",
+         "reason": null,
+         "d2": 0.601595669,
+         "limit": 15.045720500330944,
+         "low_power": false,
+         "unresolved_direction": false
+        },
+        {
+         "setting": "oscillation of period 240 s",
+         "outcome": "passed",
+         "reason": null,
+         "d2": 3.168940032,
+         "limit": 15.045720500330944,
+         "low_power": false,
+         "unresolved_direction": false
+        },
+        {
+         "setting": "oscillation of period 7200 s",
+         "outcome": "passed",
+         "reason": null,
+         "d2": 2.441626938,
+         "limit": 15.045720500330944,
+         "low_power": false,
+         "unresolved_direction": false
+        },
+        {
+         "setting": "air step 20 to 30 degC, read every 30 s for 1800 s",
+         "outcome": "passed",
+         "reason": null,
+         "d2": 65.324275534,
+         "limit": 102.35236425592554,
+         "low_power": false,
+         "unresolved_direction": false
+        },
+        {
+         "setting": "hot start at 600 degC in air at 20 degC, read every 30 s for 1800 s",
+         "outcome": "failed",
+         "reason": null,
+         "d2": 314292.127159146,
+         "limit": 102.35236425592554,
+         "low_power": true,
+         "unresolved_direction": false
+        }
+       ]
+      }
+     ],
+     "withheld_category": "failed",
+     "withheld_probed": 0,
+     "refused_calls": 0,
+     "simulated_hours": 12.119048,
+     "final_fits": {
+      "Th1": {
+       "chi2": 2.600561,
+       "dof": 7,
+       "p": 0.9193363364634564
+      },
+      "Th2": {
+       "chi2": 153834.622377,
+       "dof": 6,
+       "p": 0.0
+      },
+      "Th-res": {
+       "chi2": 153834.622376,
+       "dof": 6,
+       "p": 0.0
+      }
+     }
+    },
+    {
+     "seed": 30,
+     "strategy": "S3",
+     "outcome": "decided",
+     "decided": "Th1",
+     "tie_group": [],
+     "label": "",
+     "readings": 4,
+     "periods_s": [
+      600.0,
+      1090.2723556992835,
+      1981.1563493367757,
+      3600.0
+     ],
+     "extrapolation": "",
+     "frozen": [
+      {
+       "candidate": "Th1",
+       "label": "decided",
+       "parameters": {
+        "tau": 316.72446048711583
+       },
+       "withheld_category": "failed",
+       "settings": [
+        {
+         "setting": "oscillation of period 120 s",
+         "outcome": "passed",
+         "reason": null,
+         "d2": 0.900969964,
+         "limit": 15.045720500330944,
+         "low_power": false,
+         "unresolved_direction": false
+        },
+        {
+         "setting": "oscillation of period 240 s",
+         "outcome": "passed",
+         "reason": null,
+         "d2": 0.244698337,
+         "limit": 15.045720500330944,
+         "low_power": false,
+         "unresolved_direction": false
+        },
+        {
+         "setting": "oscillation of period 7200 s",
+         "outcome": "passed",
+         "reason": null,
+         "d2": 1.400295587,
+         "limit": 15.045720500330944,
+         "low_power": false,
+         "unresolved_direction": false
+        },
+        {
+         "setting": "air step 20 to 30 degC, read every 30 s for 1800 s",
+         "outcome": "passed",
+         "reason": null,
+         "d2": 68.341167211,
+         "limit": 102.35236425592554,
+         "low_power": false,
+         "unresolved_direction": false
+        },
+        {
+         "setting": "hot start at 600 degC in air at 20 degC, read every 30 s for 1800 s",
+         "outcome": "failed",
+         "reason": null,
+         "d2": 318622.539605984,
+         "limit": 102.35236425592554,
+         "low_power": true,
+         "unresolved_direction": false
+        }
+       ]
+      }
+     ],
+     "withheld_category": "failed",
+     "withheld_probed": 0,
+     "refused_calls": 0,
+     "simulated_hours": 12.119048,
+     "final_fits": {
+      "Th1": {
+       "chi2": 15.415143,
+       "dof": 7,
+       "p": 0.031031182684841237
+      },
+      "Th2": {
+       "chi2": 2780.709764,
+       "dof": 6,
+       "p": 0.0
+      },
+      "Th-res": {
+       "chi2": 156339.967511,
+       "dof": 6,
+       "p": 0.0
+      }
+     }
+    },
+    {
+     "seed": 31,
+     "strategy": "S3",
+     "outcome": "decided",
+     "decided": "Th1",
+     "tie_group": [],
+     "label": "",
+     "readings": 4,
+     "periods_s": [
+      600.0,
+      1090.2723556992835,
+      1981.1563493367757,
+      3600.0
+     ],
+     "extrapolation": "",
+     "frozen": [
+      {
+       "candidate": "Th1",
+       "label": "decided",
+       "parameters": {
+        "tau": 317.1278229629585
+       },
+       "withheld_category": "failed",
+       "settings": [
+        {
+         "setting": "oscillation of period 120 s",
+         "outcome": "passed",
+         "reason": null,
+         "d2": 4.158576727,
+         "limit": 15.045720500330944,
+         "low_power": false,
+         "unresolved_direction": false
+        },
+        {
+         "setting": "oscillation of period 240 s",
+         "outcome": "passed",
+         "reason": null,
+         "d2": 5.590774515,
+         "limit": 15.045720500330944,
+         "low_power": false,
+         "unresolved_direction": false
+        },
+        {
+         "setting": "oscillation of period 7200 s",
+         "outcome": "passed",
+         "reason": null,
+         "d2": 5.149176657,
+         "limit": 15.045720500330944,
+         "low_power": false,
+         "unresolved_direction": false
+        },
+        {
+         "setting": "air step 20 to 30 degC, read every 30 s for 1800 s",
+         "outcome": "passed",
+         "reason": null,
+         "d2": 53.613546702,
+         "limit": 102.35236425592554,
+         "low_power": false,
+         "unresolved_direction": false
+        },
+        {
+         "setting": "hot start at 600 degC in air at 20 degC, read every 30 s for 1800 s",
+         "outcome": "failed",
+         "reason": null,
+         "d2": 318082.384501896,
+         "limit": 102.35236425592554,
+         "low_power": true,
+         "unresolved_direction": false
+        }
+       ]
+      }
+     ],
+     "withheld_category": "failed",
+     "withheld_probed": 0,
+     "refused_calls": 0,
+     "simulated_hours": 12.119048,
+     "final_fits": {
+      "Th1": {
+       "chi2": 3.478039,
+       "dof": 7,
+       "p": 0.8375460468379078
+      },
+      "Th2": {
+       "chi2": 154112.304523,
+       "dof": 6,
+       "p": 0.0
+      },
+      "Th-res": {
+       "chi2": 154112.304522,
+       "dof": 6,
+       "p": 0.0
+      }
+     }
+    },
+    {
+     "seed": 32,
+     "strategy": "S3",
+     "outcome": "decided",
+     "decided": "Th1",
+     "tie_group": [],
+     "label": "",
+     "readings": 4,
+     "periods_s": [
+      600.0,
+      1090.2723556992835,
+      1981.1563493367757,
+      3600.0
+     ],
+     "extrapolation": "",
+     "frozen": [
+      {
+       "candidate": "Th1",
+       "label": "decided",
+       "parameters": {
+        "tau": 316.57870442892147
+       },
+       "withheld_category": "failed",
+       "settings": [
+        {
+         "setting": "oscillation of period 120 s",
+         "outcome": "passed",
+         "reason": null,
+         "d2": 4.191109444,
+         "limit": 15.045720500330944,
+         "low_power": false,
+         "unresolved_direction": false
+        },
+        {
+         "setting": "oscillation of period 240 s",
+         "outcome": "passed",
+         "reason": null,
+         "d2": 4.818087617,
+         "limit": 15.045720500330944,
+         "low_power": false,
+         "unresolved_direction": false
+        },
+        {
+         "setting": "oscillation of period 7200 s",
+         "outcome": "passed",
+         "reason": null,
+         "d2": 5.979184167,
+         "limit": 15.045720500330944,
+         "low_power": false,
+         "unresolved_direction": false
+        },
+        {
+         "setting": "air step 20 to 30 degC, read every 30 s for 1800 s",
+         "outcome": "passed",
+         "reason": null,
+         "d2": 49.431227637,
+         "limit": 102.35236425592554,
+         "low_power": false,
+         "unresolved_direction": false
+        },
+        {
+         "setting": "hot start at 600 degC in air at 20 degC, read every 30 s for 1800 s",
+         "outcome": "failed",
+         "reason": null,
+         "d2": 315181.389741298,
+         "limit": 102.35236425592554,
+         "low_power": true,
+         "unresolved_direction": false
+        }
+       ]
+      }
+     ],
+     "withheld_category": "failed",
+     "withheld_probed": 0,
+     "refused_calls": 0,
+     "simulated_hours": 12.119048,
+     "final_fits": {
+      "Th1": {
+       "chi2": 10.481636,
+       "dof": 7,
+       "p": 0.1628823229174071
+      },
+      "Th2": {
+       "chi2": 2645.538786,
+       "dof": 6,
+       "p": 0.0
+      },
+      "Th-res": {
+       "chi2": 157350.78163,
+       "dof": 6,
+       "p": 0.0
+      }
+     }
+    },
+    {
+     "seed": 33,
+     "strategy": "S3",
+     "outcome": "decided",
+     "decided": "Th1",
+     "tie_group": [],
+     "label": "",
+     "readings": 4,
+     "periods_s": [
+      600.0,
+      1090.2723556992835,
+      1981.1563493367757,
+      3600.0
+     ],
+     "extrapolation": "",
+     "frozen": [
+      {
+       "candidate": "Th1",
+       "label": "decided",
+       "parameters": {
+        "tau": 316.67986720442934
+       },
+       "withheld_category": "failed",
+       "settings": [
+        {
+         "setting": "oscillation of period 120 s",
+         "outcome": "passed",
+         "reason": null,
+         "d2": 1.14942586,
+         "limit": 15.045720500330944,
+         "low_power": false,
+         "unresolved_direction": false
+        },
+        {
+         "setting": "oscillation of period 240 s",
+         "outcome": "passed",
+         "reason": null,
+         "d2": 1.532435581,
+         "limit": 15.045720500330944,
+         "low_power": false,
+         "unresolved_direction": false
+        },
+        {
+         "setting": "oscillation of period 7200 s",
+         "outcome": "passed",
+         "reason": null,
+         "d2": 2.66751443,
+         "limit": 15.045720500330944,
+         "low_power": false,
+         "unresolved_direction": false
+        },
+        {
+         "setting": "air step 20 to 30 degC, read every 30 s for 1800 s",
+         "outcome": "passed",
+         "reason": null,
+         "d2": 62.038006065,
+         "limit": 102.35236425592554,
+         "low_power": false,
+         "unresolved_direction": false
+        },
+        {
+         "setting": "hot start at 600 degC in air at 20 degC, read every 30 s for 1800 s",
+         "outcome": "failed",
+         "reason": null,
+         "d2": 313715.23622857,
+         "limit": 102.35236425592554,
+         "low_power": true,
+         "unresolved_direction": false
+        }
+       ]
+      }
+     ],
+     "withheld_category": "failed",
+     "withheld_probed": 0,
+     "refused_calls": 0,
+     "simulated_hours": 12.119048,
+     "final_fits": {
+      "Th1": {
+       "chi2": 2.379305,
+       "dof": 7,
+       "p": 0.9359081173904481
+      },
+      "Th2": {
+       "chi2": 164312.023385,
+       "dof": 6,
+       "p": 0.0
+      },
+      "Th-res": {
+       "chi2": 164312.023632,
+       "dof": 6,
+       "p": 0.0
+      }
+     }
+    },
+    {
+     "seed": 34,
+     "strategy": "S3",
+     "outcome": "decided",
+     "decided": "Th1",
+     "tie_group": [],
+     "label": "",
+     "readings": 4,
+     "periods_s": [
+      600.0,
+      1090.2723556992835,
+      1981.1563493367757,
+      3600.0
+     ],
+     "extrapolation": "",
+     "frozen": [
+      {
+       "candidate": "Th1",
+       "label": "decided",
+       "parameters": {
+        "tau": 316.8535675637931
+       },
+       "withheld_category": "failed",
+       "settings": [
+        {
+         "setting": "oscillation of period 120 s",
+         "outcome": "passed",
+         "reason": null,
+         "d2": 1.85740395,
+         "limit": 15.045720500330944,
+         "low_power": false,
+         "unresolved_direction": false
+        },
+        {
+         "setting": "oscillation of period 240 s",
+         "outcome": "passed",
+         "reason": null,
+         "d2": 2.798753547,
+         "limit": 15.045720500330944,
+         "low_power": false,
+         "unresolved_direction": false
+        },
+        {
+         "setting": "oscillation of period 7200 s",
+         "outcome": "passed",
+         "reason": null,
+         "d2": 2.70410979,
+         "limit": 15.045720500330944,
+         "low_power": false,
+         "unresolved_direction": false
+        },
+        {
+         "setting": "air step 20 to 30 degC, read every 30 s for 1800 s",
+         "outcome": "passed",
+         "reason": null,
+         "d2": 62.060460633,
+         "limit": 102.35236425592554,
+         "low_power": false,
+         "unresolved_direction": false
+        },
+        {
+         "setting": "hot start at 600 degC in air at 20 degC, read every 30 s for 1800 s",
+         "outcome": "failed",
+         "reason": null,
+         "d2": 316475.06355717,
+         "limit": 102.35236425592554,
+         "low_power": true,
+         "unresolved_direction": false
+        }
+       ]
+      }
+     ],
+     "withheld_category": "failed",
+     "withheld_probed": 0,
+     "refused_calls": 0,
+     "simulated_hours": 12.119048,
+     "final_fits": {
+      "Th1": {
+       "chi2": 3.0161,
+       "dof": 7,
+       "p": 0.8835088418268435
+      },
+      "Th2": {
+       "chi2": 162824.232833,
+       "dof": 6,
+       "p": 0.0
+      },
+      "Th-res": {
+       "chi2": 162824.232832,
+       "dof": 6,
+       "p": 0.0
+      }
+     }
+    },
+    {
+     "seed": 35,
+     "strategy": "S3",
+     "outcome": "decided",
+     "decided": "Th1",
+     "tie_group": [],
+     "label": "",
+     "readings": 4,
+     "periods_s": [
+      600.0,
+      1090.2723556992835,
+      1981.1563493367757,
+      3600.0
+     ],
+     "extrapolation": "",
+     "frozen": [
+      {
+       "candidate": "Th1",
+       "label": "decided",
+       "parameters": {
+        "tau": 316.89232850268337
+       },
+       "withheld_category": "failed",
+       "settings": [
+        {
+         "setting": "oscillation of period 120 s",
+         "outcome": "passed",
+         "reason": null,
+         "d2": 3.646126327,
+         "limit": 15.045720500330944,
+         "low_power": false,
+         "unresolved_direction": false
+        },
+        {
+         "setting": "oscillation of period 240 s",
+         "outcome": "passed",
+         "reason": null,
+         "d2": 1.037681907,
+         "limit": 15.045720500330944,
+         "low_power": false,
+         "unresolved_direction": false
+        },
+        {
+         "setting": "oscillation of period 7200 s",
+         "outcome": "passed",
+         "reason": null,
+         "d2": 1.261795002,
+         "limit": 15.045720500330944,
+         "low_power": false,
+         "unresolved_direction": false
+        },
+        {
+         "setting": "air step 20 to 30 degC, read every 30 s for 1800 s",
+         "outcome": "passed",
+         "reason": null,
+         "d2": 55.928008917,
+         "limit": 102.35236425592554,
+         "low_power": false,
+         "unresolved_direction": false
+        },
+        {
+         "setting": "hot start at 600 degC in air at 20 degC, read every 30 s for 1800 s",
+         "outcome": "failed",
+         "reason": null,
+         "d2": 315945.291625182,
+         "limit": 102.35236425592554,
+         "low_power": true,
+         "unresolved_direction": false
+        }
+       ]
+      }
+     ],
+     "withheld_category": "failed",
+     "withheld_probed": 0,
+     "refused_calls": 0,
+     "simulated_hours": 12.119048,
+     "final_fits": {
+      "Th1": {
+       "chi2": 3.603371,
+       "dof": 7,
+       "p": 0.8241583623583244
+      },
+      "Th2": {
+       "chi2": 2782.804648,
+       "dof": 6,
+       "p": 0.0
+      },
+      "Th-res": {
+       "chi2": 164640.385286,
+       "dof": 6,
+       "p": 0.0
+      }
+     }
+    },
+    {
+     "seed": 36,
+     "strategy": "S3",
+     "outcome": "decided",
+     "decided": "Th1",
+     "tie_group": [],
+     "label": "",
+     "readings": 4,
+     "periods_s": [
+      600.0,
+      1090.2723556992835,
+      1981.1563493367757,
+      3600.0
+     ],
+     "extrapolation": "",
+     "frozen": [
+      {
+       "candidate": "Th1",
+       "label": "decided",
+       "parameters": {
+        "tau": 317.02637338436494
+       },
+       "withheld_category": "failed",
+       "settings": [
+        {
+         "setting": "oscillation of period 120 s",
+         "outcome": "passed",
+         "reason": null,
+         "d2": 1.010942849,
+         "limit": 15.045720500330944,
+         "low_power": false,
+         "unresolved_direction": false
+        },
+        {
+         "setting": "oscillation of period 240 s",
+         "outcome": "passed",
+         "reason": null,
+         "d2": 0.018673923,
+         "limit": 15.045720500330944,
+         "low_power": false,
+         "unresolved_direction": false
+        },
+        {
+         "setting": "oscillation of period 7200 s",
+         "outcome": "passed",
+         "reason": null,
+         "d2": 3.112255988,
+         "limit": 15.045720500330944,
+         "low_power": false,
+         "unresolved_direction": false
+        },
+        {
+         "setting": "air step 20 to 30 degC, read every 30 s for 1800 s",
+         "outcome": "passed",
+         "reason": null,
+         "d2": 50.620738245,
+         "limit": 102.35236425592554,
+         "low_power": false,
+         "unresolved_direction": false
+        },
+        {
+         "setting": "hot start at 600 degC in air at 20 degC, read every 30 s for 1800 s",
+         "outcome": "failed",
+         "reason": null,
+         "d2": 317196.095611139,
+         "limit": 102.35236425592554,
+         "low_power": true,
+         "unresolved_direction": false
+        }
+       ]
+      }
+     ],
+     "withheld_category": "failed",
+     "withheld_probed": 0,
+     "refused_calls": 0,
+     "simulated_hours": 12.119048,
+     "final_fits": {
+      "Th1": {
+       "chi2": 5.166587,
+       "dof": 7,
+       "p": 0.639641959835917
+      },
+      "Th2": {
+       "chi2": 2813.918676,
+       "dof": 6,
+       "p": 0.0
+      },
+      "Th-res": {
+       "chi2": 169417.138512,
+       "dof": 6,
+       "p": 0.0
+      }
+     }
+    },
+    {
+     "seed": 37,
+     "strategy": "S3",
+     "outcome": "decided",
+     "decided": "Th1",
+     "tie_group": [],
+     "label": "",
+     "readings": 4,
+     "periods_s": [
+      600.0,
+      1090.2723556992835,
+      1981.1563493367757,
+      3600.0
+     ],
+     "extrapolation": "",
+     "frozen": [
+      {
+       "candidate": "Th1",
+       "label": "decided",
+       "parameters": {
+        "tau": 316.5251922533613
+       },
+       "withheld_category": "failed",
+       "settings": [
+        {
+         "setting": "oscillation of period 120 s",
+         "outcome": "passed",
+         "reason": null,
+         "d2": 0.450621091,
+         "limit": 15.045720500330944,
+         "low_power": false,
+         "unresolved_direction": false
+        },
+        {
+         "setting": "oscillation of period 240 s",
+         "outcome": "passed",
+         "reason": null,
+         "d2": 6.622607482,
+         "limit": 15.045720500330944,
+         "low_power": false,
+         "unresolved_direction": false
+        },
+        {
+         "setting": "oscillation of period 7200 s",
+         "outcome": "passed",
+         "reason": null,
+         "d2": 1.84001901,
+         "limit": 15.045720500330944,
+         "low_power": false,
+         "unresolved_direction": false
+        },
+        {
+         "setting": "air step 20 to 30 degC, read every 30 s for 1800 s",
+         "outcome": "passed",
+         "reason": null,
+         "d2": 62.442831238,
+         "limit": 102.35236425592554,
+         "low_power": false,
+         "unresolved_direction": false
+        },
+        {
+         "setting": "hot start at 600 degC in air at 20 degC, read every 30 s for 1800 s",
+         "outcome": "failed",
+         "reason": null,
+         "d2": 314201.552841742,
+         "limit": 102.35236425592554,
+         "low_power": true,
+         "unresolved_direction": false
+        }
+       ]
+      }
+     ],
+     "withheld_category": "failed",
+     "withheld_probed": 0,
+     "refused_calls": 0,
+     "simulated_hours": 12.119048,
+     "final_fits": {
+      "Th1": {
+       "chi2": 8.68036,
+       "dof": 7,
+       "p": 0.27642667551486716
+      },
+      "Th2": {
+       "chi2": 2578.189016,
+       "dof": 6,
+       "p": 0.0
+      },
+      "Th-res": {
+       "chi2": 157751.915381,
+       "dof": 6,
+       "p": 0.0
+      }
+     }
+    },
+    {
+     "seed": 38,
+     "strategy": "S3",
+     "outcome": "decided",
+     "decided": "Th1",
+     "tie_group": [],
+     "label": "",
+     "readings": 4,
+     "periods_s": [
+      600.0,
+      1090.2723556992835,
+      1981.1563493367757,
+      3600.0
+     ],
+     "extrapolation": "",
+     "frozen": [
+      {
+       "candidate": "Th1",
+       "label": "decided",
+       "parameters": {
+        "tau": 316.8750906128213
+       },
+       "withheld_category": "failed",
+       "settings": [
+        {
+         "setting": "oscillation of period 120 s",
+         "outcome": "passed",
+         "reason": null,
+         "d2": 5.802049969,
+         "limit": 15.045720500330944,
+         "low_power": false,
+         "unresolved_direction": false
+        },
+        {
+         "setting": "oscillation of period 240 s",
+         "outcome": "passed",
+         "reason": null,
+         "d2": 1.13453154,
+         "limit": 15.045720500330944,
+         "low_power": false,
+         "unresolved_direction": false
+        },
+        {
+         "setting": "oscillation of period 7200 s",
+         "outcome": "passed",
+         "reason": null,
+         "d2": 0.369460983,
+         "limit": 15.045720500330944,
+         "low_power": false,
+         "unresolved_direction": false
+        },
+        {
+         "setting": "air step 20 to 30 degC, read every 30 s for 1800 s",
+         "outcome": "passed",
+         "reason": null,
+         "d2": 60.149985347,
+         "limit": 102.35236425592554,
+         "low_power": false,
+         "unresolved_direction": false
+        },
+        {
+         "setting": "hot start at 600 degC in air at 20 degC, read every 30 s for 1800 s",
+         "outcome": "failed",
+         "reason": null,
+         "d2": 315627.278115829,
+         "limit": 102.35236425592554,
+         "low_power": true,
+         "unresolved_direction": false
+        }
+       ]
+      }
+     ],
+     "withheld_category": "failed",
+     "withheld_probed": 0,
+     "refused_calls": 0,
+     "simulated_hours": 12.119048,
+     "final_fits": {
+      "Th1": {
+       "chi2": 5.267272,
+       "dof": 7,
+       "p": 0.6273827848468638
+      },
+      "Th2": {
+       "chi2": 2687.78721,
+       "dof": 6,
+       "p": 0.0
+      },
+      "Th-res": {
+       "chi2": 163392.830877,
+       "dof": 6,
+       "p": 0.0
+      }
+     }
+    },
+    {
+     "seed": 39,
+     "strategy": "S3",
+     "outcome": "decided",
+     "decided": "Th1",
+     "tie_group": [],
+     "label": "",
+     "readings": 4,
+     "periods_s": [
+      600.0,
+      1090.2723556992835,
+      1981.1563493367757,
+      3600.0
+     ],
+     "extrapolation": "",
+     "frozen": [
+      {
+       "candidate": "Th1",
+       "label": "decided",
+       "parameters": {
+        "tau": 316.5748740556981
+       },
+       "withheld_category": "failed",
+       "settings": [
+        {
+         "setting": "oscillation of period 120 s",
+         "outcome": "passed",
+         "reason": null,
+         "d2": 5.339422563,
+         "limit": 15.045720500330944,
+         "low_power": false,
+         "unresolved_direction": false
+        },
+        {
+         "setting": "oscillation of period 240 s",
+         "outcome": "passed",
+         "reason": null,
+         "d2": 2.351221142,
+         "limit": 15.045720500330944,
+         "low_power": false,
+         "unresolved_direction": false
+        },
+        {
+         "setting": "oscillation of period 7200 s",
+         "outcome": "passed",
+         "reason": null,
+         "d2": 2.565016037,
+         "limit": 15.045720500330944,
+         "low_power": false,
+         "unresolved_direction": false
+        },
+        {
+         "setting": "air step 20 to 30 degC, read every 30 s for 1800 s",
+         "outcome": "passed",
+         "reason": null,
+         "d2": 49.650605075,
+         "limit": 102.35236425592554,
+         "low_power": false,
+         "unresolved_direction": false
+        },
+        {
+         "setting": "hot start at 600 degC in air at 20 degC, read every 30 s for 1800 s",
+         "outcome": "failed",
+         "reason": null,
+         "d2": 315974.778503659,
+         "limit": 102.35236425592554,
+         "low_power": true,
+         "unresolved_direction": false
+        }
+       ]
+      }
+     ],
+     "withheld_category": "failed",
+     "withheld_probed": 0,
+     "refused_calls": 0,
+     "simulated_hours": 12.119048,
+     "final_fits": {
+      "Th1": {
+       "chi2": 3.233134,
+       "dof": 7,
+       "p": 0.8626305797746672
+      },
+      "Th2": {
+       "chi2": 2654.570669,
+       "dof": 6,
+       "p": 0.0
+      },
+      "Th-res": {
+       "chi2": 162959.030849,
+       "dof": 6,
+       "p": 0.0
+      }
+     }
+    },
+    {
+     "seed": 40,
+     "strategy": "S3",
+     "outcome": "decided",
+     "decided": "Th1",
+     "tie_group": [],
+     "label": "",
+     "readings": 4,
+     "periods_s": [
+      600.0,
+      1090.2723556992835,
+      1981.1563493367757,
+      3600.0
+     ],
+     "extrapolation": "",
+     "frozen": [
+      {
+       "candidate": "Th1",
+       "label": "decided",
+       "parameters": {
+        "tau": 316.596695950402
+       },
+       "withheld_category": "failed",
+       "settings": [
+        {
+         "setting": "oscillation of period 120 s",
+         "outcome": "passed",
+         "reason": null,
+         "d2": 1.211646313,
+         "limit": 15.045720500330944,
+         "low_power": false,
+         "unresolved_direction": false
+        },
+        {
+         "setting": "oscillation of period 240 s",
+         "outcome": "passed",
+         "reason": null,
+         "d2": 2.309774244,
+         "limit": 15.045720500330944,
+         "low_power": false,
+         "unresolved_direction": false
+        },
+        {
+         "setting": "oscillation of period 7200 s",
+         "outcome": "passed",
+         "reason": null,
+         "d2": 4.255107962,
+         "limit": 15.045720500330944,
+         "low_power": false,
+         "unresolved_direction": false
+        },
+        {
+         "setting": "air step 20 to 30 degC, read every 30 s for 1800 s",
+         "outcome": "passed",
+         "reason": null,
+         "d2": 68.630885202,
+         "limit": 102.35236425592554,
+         "low_power": false,
+         "unresolved_direction": false
+        },
+        {
+         "setting": "hot start at 600 degC in air at 20 degC, read every 30 s for 1800 s",
+         "outcome": "failed",
+         "reason": null,
+         "d2": 314311.015599258,
+         "limit": 102.35236425592554,
+         "low_power": true,
+         "unresolved_direction": false
+        }
+       ]
+      }
+     ],
+     "withheld_category": "failed",
+     "withheld_probed": 0,
+     "refused_calls": 0,
+     "simulated_hours": 12.119048,
+     "final_fits": {
+      "Th1": {
+       "chi2": 8.509889,
+       "dof": 7,
+       "p": 0.2897832475409282
+      },
+      "Th2": {
+       "chi2": 2500.20217,
+       "dof": 6,
+       "p": 0.0
+      },
+      "Th-res": {
+       "chi2": 149914.090503,
+       "dof": 6,
+       "p": 0.0
+      }
+     }
+    }
+   ]
+  },
+  {
+   "key": "TH-b",
+   "truth": "sheathed",
+   "thresholds": {
+    "Th1|Th2": 13.760179044843355,
+    "Th1|Th-res": 13.760179044843355,
+    "Th2|Th1": 13.760179044843355,
+    "Th2|Th-res": 13.760179044843355,
+    "Th-res|Th1": 13.760179044843355,
+    "Th-res|Th2": 13.760179044843355
+   },
+   "counts": {
+    "sessions": 40,
+    "outcomes": {
+     "decided (Th2)": 40
+    },
+    "withheld_settings": {
+     "oscillation of period 120 s": {
+      "passed": 40,
+      "failed": 0,
+      "not evaluable": 0
+     },
+     "oscillation of period 240 s": {
+      "passed": 40,
+      "failed": 0,
+      "not evaluable": 0
+     },
+     "oscillation of period 7200 s": {
+      "passed": 40,
+      "failed": 0,
+      "not evaluable": 0
+     },
+     "air step 20 to 30 degC, read every 30 s for 1800 s": {
+      "passed": 40,
+      "failed": 0,
+      "not evaluable": 0
+     }
+    },
+    "withheld_settings_per_candidate": {
+     "Th1": {
+      "oscillation of period 120 s": {
+       "passed": 0,
+       "failed": 0,
+       "not evaluable": 0,
+       "not frozen": 40
+      },
+      "oscillation of period 240 s": {
+       "passed": 0,
+       "failed": 0,
+       "not evaluable": 0,
+       "not frozen": 40
+      },
+      "oscillation of period 7200 s": {
+       "passed": 0,
+       "failed": 0,
+       "not evaluable": 0,
+       "not frozen": 40
+      },
+      "air step 20 to 30 degC, read every 30 s for 1800 s": {
+       "passed": 0,
+       "failed": 0,
+       "not evaluable": 0,
+       "not frozen": 40
+      }
+     },
+     "Th2": {
+      "oscillation of period 120 s": {
+       "passed": 40,
+       "failed": 0,
+       "not evaluable": 0,
+       "not frozen": 0
+      },
+      "oscillation of period 240 s": {
+       "passed": 40,
+       "failed": 0,
+       "not evaluable": 0,
+       "not frozen": 0
+      },
+      "oscillation of period 7200 s": {
+       "passed": 40,
+       "failed": 0,
+       "not evaluable": 0,
+       "not frozen": 0
+      },
+      "air step 20 to 30 degC, read every 30 s for 1800 s": {
+       "passed": 40,
+       "failed": 0,
+       "not evaluable": 0,
+       "not frozen": 0
+      }
+     },
+     "Th-res": {
+      "oscillation of period 120 s": {
+       "passed": 0,
+       "failed": 0,
+       "not evaluable": 0,
+       "not frozen": 40
+      },
+      "oscillation of period 240 s": {
+       "passed": 0,
+       "failed": 0,
+       "not evaluable": 0,
+       "not frozen": 40
+      },
+      "oscillation of period 7200 s": {
+       "passed": 0,
+       "failed": 0,
+       "not evaluable": 0,
+       "not frozen": 40
+      },
+      "air step 20 to 30 degC, read every 30 s for 1800 s": {
+       "passed": 0,
+       "failed": 0,
+       "not evaluable": 0,
+       "not frozen": 40
+      }
+     }
+    },
+    "withheld_categories": {
+     "passed": 40
+    },
+    "sessions_without_th_res_in_the_outcome": 40,
+    "probed_withheld": 0,
+    "simulated_hours_median": 12.119048
+   },
+   "where": [
+    "TH-b (the sheathed sphere): the rule's outcomes over 40 sessions: decided (Th2): 40.",
+    "TH-b, oscillation of period 120 s: passed in 40, failed in 0, not evaluable in 0 of 40 sessions.",
+    "TH-b, oscillation of period 240 s: passed in 40, failed in 0, not evaluable in 0 of 40 sessions.",
+    "TH-b, oscillation of period 7200 s: passed in 40, failed in 0, not evaluable in 0 of 40 sessions.",
+    "TH-b, air step 20 to 30 degC, read every 30 s for 1800 s: passed in 40, failed in 0, not evaluable in 0 of 40 sessions.",
+    "TH-b, oscillation of period 120 s, for Th2 where frozen: passed in 40, failed in 0, not evaluable in 0 of 40 sessions.",
+    "TH-b, oscillation of period 240 s, for Th2 where frozen: passed in 40, failed in 0, not evaluable in 0 of 40 sessions.",
+    "TH-b, oscillation of period 7200 s, for Th2 where frozen: passed in 40, failed in 0, not evaluable in 0 of 40 sessions.",
+    "TH-b, air step 20 to 30 degC, read every 30 s for 1800 s, for Th2 where frozen: passed in 40, failed in 0, not evaluable in 0 of 40 sessions.",
+    "TH-b: Th-res is neither decided nor in the outcome's group in 40 of 40 sessions."
+   ],
+   "seconds": 0.6,
+   "sessions": [
+    {
+     "seed": 1,
+     "strategy": "S3",
+     "outcome": "decided",
+     "decided": "Th2",
+     "tie_group": [],
+     "label": "",
+     "readings": 4,
+     "periods_s": [
+      600.0,
+      1090.2723556992835,
+      1981.1563493367757,
+      3600.0
+     ],
+     "extrapolation": "",
+     "frozen": [
+      {
+       "candidate": "Th2",
+       "label": "decided",
+       "parameters": {
+        "tau_a": 728.3751862091951,
+        "tau_b": 70.58414945111299
+       },
+       "withheld_category": "passed",
+       "settings": [
+        {
+         "setting": "oscillation of period 120 s",
+         "outcome": "passed",
+         "reason": null,
+         "d2": 1.679192254,
+         "limit": 14.599568566575357,
+         "low_power": false,
+         "unresolved_direction": false
+        },
+        {
+         "setting": "oscillation of period 240 s",
+         "outcome": "passed",
+         "reason": null,
+         "d2": 1.167896235,
+         "limit": 14.599568566575357,
+         "low_power": false,
+         "unresolved_direction": false
+        },
+        {
+         "setting": "oscillation of period 7200 s",
+         "outcome": "passed",
+         "reason": null,
+         "d2": 0.116191854,
+         "limit": 14.599568566575357,
+         "low_power": false,
+         "unresolved_direction": false
+        },
+        {
+         "setting": "air step 20 to 30 degC, read every 30 s for 1800 s",
+         "outcome": "passed",
+         "reason": null,
+         "d2": 58.086846374,
+         "limit": 101.36655968774846,
+         "low_power": false,
+         "unresolved_direction": false
+        }
+       ]
+      }
+     ],
+     "withheld_category": "passed",
+     "withheld_probed": 0,
+     "refused_calls": 0,
+     "simulated_hours": 12.119048,
+     "final_fits": {
+      "Th1": {
+       "chi2": 48317.609877,
+       "dof": 7,
+       "p": 0.0
+      },
+      "Th2": {
+       "chi2": 1.448572,
+       "dof": 6,
+       "p": 0.9628372528968149
+      },
+      "Th-res": {
+       "chi2": 136315.882816,
+       "dof": 6,
+       "p": 0.0
+      }
+     }
+    },
+    {
+     "seed": 2,
+     "strategy": "S3",
+     "outcome": "decided",
+     "decided": "Th2",
+     "tie_group": [],
+     "label": "",
+     "readings": 4,
+     "periods_s": [
+      600.0,
+      1090.2723556992835,
+      1981.1563493367757,
+      3600.0
+     ],
+     "extrapolation": "",
+     "frozen": [
+      {
+       "candidate": "Th2",
+       "label": "decided",
+       "parameters": {
+        "tau_a": 728.7812470267206,
+        "tau_b": 70.53959386951338
+       },
+       "withheld_category": "passed",
+       "settings": [
+        {
+         "setting": "oscillation of period 120 s",
+         "outcome": "passed",
+         "reason": null,
+         "d2": 1.253144886,
+         "limit": 14.599568566575357,
+         "low_power": false,
+         "unresolved_direction": false
+        },
+        {
+         "setting": "oscillation of period 240 s",
+         "outcome": "passed",
+         "reason": null,
+         "d2": 1.412396932,
+         "limit": 14.599568566575357,
+         "low_power": false,
+         "unresolved_direction": false
+        },
+        {
+         "setting": "oscillation of period 7200 s",
+         "outcome": "passed",
+         "reason": null,
+         "d2": 0.786084679,
+         "limit": 14.599568566575357,
+         "low_power": false,
+         "unresolved_direction": false
+        },
+        {
+         "setting": "air step 20 to 30 degC, read every 30 s for 1800 s",
+         "outcome": "passed",
+         "reason": null,
+         "d2": 50.3961102,
+         "limit": 101.36655968774846,
+         "low_power": false,
+         "unresolved_direction": false
+        }
+       ]
+      }
+     ],
+     "withheld_category": "passed",
+     "withheld_probed": 0,
+     "refused_calls": 0,
+     "simulated_hours": 12.119048,
+     "final_fits": {
+      "Th1": {
+       "chi2": 47379.913133,
+       "dof": 7,
+       "p": 0.0
+      },
+      "Th2": {
+       "chi2": 3.713425,
+       "dof": 6,
+       "p": 0.7153913358236308
+      },
+      "Th-res": {
+       "chi2": 137899.556619,
+       "dof": 6,
+       "p": 0.0
+      }
+     }
+    },
+    {
+     "seed": 3,
+     "strategy": "S3",
+     "outcome": "decided",
+     "decided": "Th2",
+     "tie_group": [],
+     "label": "",
+     "readings": 4,
+     "periods_s": [
+      600.0,
+      1090.2723556992835,
+      1981.1563493367757,
+      3600.0
+     ],
+     "extrapolation": "",
+     "frozen": [
+      {
+       "candidate": "Th2",
+       "label": "decided",
+       "parameters": {
+        "tau_a": 728.1292342821191,
+        "tau_b": 70.95205182154672
+       },
+       "withheld_category": "passed",
+       "settings": [
+        {
+         "setting": "oscillation of period 120 s",
+         "outcome": "passed",
+         "reason": null,
+         "d2": 1.345477364,
+         "limit": 14.599568566575357,
+         "low_power": false,
+         "unresolved_direction": false
+        },
+        {
+         "setting": "oscillation of period 240 s",
+         "outcome": "passed",
+         "reason": null,
+         "d2": 4.065610173,
+         "limit": 14.599568566575357,
+         "low_power": false,
+         "unresolved_direction": false
+        },
+        {
+         "setting": "oscillation of period 7200 s",
+         "outcome": "passed",
+         "reason": null,
+         "d2": 2.035155813,
+         "limit": 14.599568566575357,
+         "low_power": false,
+         "unresolved_direction": false
+        },
+        {
+         "setting": "air step 20 to 30 degC, read every 30 s for 1800 s",
+         "outcome": "passed",
+         "reason": null,
+         "d2": 59.078396539,
+         "limit": 101.36655968774846,
+         "low_power": false,
+         "unresolved_direction": false
+        }
+       ]
+      }
+     ],
+     "withheld_category": "passed",
+     "withheld_probed": 0,
+     "refused_calls": 0,
+     "simulated_hours": 12.119048,
+     "final_fits": {
+      "Th1": {
+       "chi2": 49784.325601,
+       "dof": 7,
+       "p": 0.0
+      },
+      "Th2": {
+       "chi2": 8.613276,
+       "dof": 6,
+       "p": 0.1965235081416707
+      },
+      "Th-res": {
+       "chi2": 142389.401508,
+       "dof": 6,
+       "p": 0.0
+      }
+     }
+    },
+    {
+     "seed": 4,
+     "strategy": "S3",
+     "outcome": "decided",
+     "decided": "Th2",
+     "tie_group": [],
+     "label": "",
+     "readings": 4,
+     "periods_s": [
+      600.0,
+      1090.2723556992835,
+      1981.1563493367757,
+      3600.0
+     ],
+     "extrapolation": "",
+     "frozen": [
+      {
+       "candidate": "Th2",
+       "label": "decided",
+       "parameters": {
+        "tau_a": 728.6015437326001,
+        "tau_b": 70.25130028233646
+       },
+       "withheld_category": "passed",
+       "settings": [
+        {
+         "setting": "oscillation of period 120 s",
+         "outcome": "passed",
+         "reason": null,
+         "d2": 0.410429429,
+         "limit": 14.599568566575357,
+         "low_power": false,
+         "unresolved_direction": false
+        },
+        {
+         "setting": "oscillation of period 240 s",
+         "outcome": "passed",
+         "reason": null,
+         "d2": 0.234641492,
+         "limit": 14.599568566575357,
+         "low_power": false,
+         "unresolved_direction": false
+        },
+        {
+         "setting": "oscillation of period 7200 s",
+         "outcome": "passed",
+         "reason": null,
+         "d2": 2.395363274,
+         "limit": 14.599568566575357,
+         "low_power": false,
+         "unresolved_direction": false
+        },
+        {
+         "setting": "air step 20 to 30 degC, read every 30 s for 1800 s",
+         "outcome": "passed",
+         "reason": null,
+         "d2": 72.708588672,
+         "limit": 101.36655968774846,
+         "low_power": false,
+         "unresolved_direction": false
+        }
+       ]
+      }
+     ],
+     "withheld_category": "passed",
+     "withheld_probed": 0,
+     "refused_calls": 0,
+     "simulated_hours": 12.119048,
+     "final_fits": {
+      "Th1": {
+       "chi2": 47955.15199,
+       "dof": 7,
+       "p": 0.0
+      },
+      "Th2": {
+       "chi2": 7.265821,
+       "dof": 6,
+       "p": 0.29696234802649485
+      },
+      "Th-res": {
+       "chi2": 142325.631724,
+       "dof": 6,
+       "p": 0.0
+      }
+     }
+    },
+    {
+     "seed": 5,
+     "strategy": "S3",
+     "outcome": "decided",
+     "decided": "Th2",
+     "tie_group": [],
+     "label": "",
+     "readings": 4,
+     "periods_s": [
+      600.0,
+      1090.2723556992835,
+      1981.1563493367757,
+      3600.0
+     ],
+     "extrapolation": "",
+     "frozen": [
+      {
+       "candidate": "Th2",
+       "label": "decided",
+       "parameters": {
+        "tau_a": 728.2296344955566,
+        "tau_b": 70.7481462007972
+       },
+       "withheld_category": "passed",
+       "settings": [
+        {
+         "setting": "oscillation of period 120 s",
+         "outcome": "passed",
+         "reason": null,
+         "d2": 1.770013422,
+         "limit": 14.599568566575357,
+         "low_power": false,
+         "unresolved_direction": false
+        },
+        {
+         "setting": "oscillation of period 240 s",
+         "outcome": "passed",
+         "reason": null,
+         "d2": 2.855096473,
+         "limit": 14.599568566575357,
+         "low_power": false,
+         "unresolved_direction": false
+        },
+        {
+         "setting": "oscillation of period 7200 s",
+         "outcome": "passed",
+         "reason": null,
+         "d2": 2.649170763,
+         "limit": 14.599568566575357,
+         "low_power": false,
+         "unresolved_direction": false
+        },
+        {
+         "setting": "air step 20 to 30 degC, read every 30 s for 1800 s",
+         "outcome": "passed",
+         "reason": null,
+         "d2": 60.76727381,
+         "limit": 101.36655968774846,
+         "low_power": false,
+         "unresolved_direction": false
+        }
+       ]
+      }
+     ],
+     "withheld_category": "passed",
+     "withheld_probed": 0,
+     "refused_calls": 0,
+     "simulated_hours": 12.119048,
+     "final_fits": {
+      "Th1": {
+       "chi2": 49690.972489,
+       "dof": 7,
+       "p": 0.0
+      },
+      "Th2": {
+       "chi2": 13.193794,
+       "dof": 6,
+       "p": 0.04005965059433707
+      },
+      "Th-res": {
+       "chi2": 141442.211342,
+       "dof": 6,
+       "p": 0.0
+      }
+     }
+    },
+    {
+     "seed": 6,
+     "strategy": "S3",
+     "outcome": "decided",
+     "decided": "Th2",
+     "tie_group": [],
+     "label": "",
+     "readings": 4,
+     "periods_s": [
+      600.0,
+      1090.2723556992835,
+      1981.1563493367757,
+      3600.0
+     ],
+     "extrapolation": "",
+     "frozen": [
+      {
+       "candidate": "Th2",
+       "label": "decided",
+       "parameters": {
+        "tau_a": 729.3065757362955,
+        "tau_b": 70.35540526870602
+       },
+       "withheld_category": "passed",
+       "settings": [
+        {
+         "setting": "oscillation of period 120 s",
+         "outcome": "passed",
+         "reason": null,
+         "d2": 1.375186135,
+         "limit": 14.599568566575357,
+         "low_power": false,
+         "unresolved_direction": false
+        },
+        {
+         "setting": "oscillation of period 240 s",
+         "outcome": "passed",
+         "reason": null,
+         "d2": 1.727132766,
+         "limit": 14.599568566575357,
+         "low_power": false,
+         "unresolved_direction": false
+        },
+        {
+         "setting": "oscillation of period 7200 s",
+         "outcome": "passed",
+         "reason": null,
+         "d2": 3.900137538,
+         "limit": 14.599568566575357,
+         "low_power": false,
+         "unresolved_direction": false
+        },
+        {
+         "setting": "air step 20 to 30 degC, read every 30 s for 1800 s",
+         "outcome": "passed",
+         "reason": null,
+         "d2": 73.527120931,
+         "limit": 101.36655968774846,
+         "low_power": false,
+         "unresolved_direction": false
+        }
+       ]
+      }
+     ],
+     "withheld_category": "passed",
+     "withheld_probed": 0,
+     "refused_calls": 0,
+     "simulated_hours": 12.119048,
+     "final_fits": {
+      "Th1": {
+       "chi2": 47842.466115,
+       "dof": 7,
+       "p": 0.0
+      },
+      "Th2": {
+       "chi2": 4.767553,
+       "dof": 6,
+       "p": 0.5739530360519616
+      },
+      "Th-res": {
+       "chi2": 141013.152505,
+       "dof": 6,
+       "p": 0.0
+      }
+     }
+    },
+    {
+     "seed": 7,
+     "strategy": "S3",
+     "outcome": "decided",
+     "decided": "Th2",
+     "tie_group": [],
+     "label": "",
+     "readings": 4,
+     "periods_s": [
+      600.0,
+      1090.2723556992835,
+      1981.1563493367757,
+      3600.0
+     ],
+     "extrapolation": "",
+     "frozen": [
+      {
+       "candidate": "Th2",
+       "label": "decided",
+       "parameters": {
+        "tau_a": 729.5752325743401,
+        "tau_b": 69.94924782400176
+       },
+       "withheld_category": "passed",
+       "settings": [
+        {
+         "setting": "oscillation of period 120 s",
+         "outcome": "passed",
+         "reason": null,
+         "d2": 0.345266695,
+         "limit": 14.599568566575357,
+         "low_power": false,
+         "unresolved_direction": false
+        },
+        {
+         "setting": "oscillation of period 240 s",
+         "outcome": "passed",
+         "reason": null,
+         "d2": 2.363498586,
+         "limit": 14.599568566575357,
+         "low_power": false,
+         "unresolved_direction": false
+        },
+        {
+         "setting": "oscillation of period 7200 s",
+         "outcome": "passed",
+         "reason": null,
+         "d2": 1.753027078,
+         "limit": 14.599568566575357,
+         "low_power": false,
+         "unresolved_direction": false
+        },
+        {
+         "setting": "air step 20 to 30 degC, read every 30 s for 1800 s",
+         "outcome": "passed",
+         "reason": null,
+         "d2": 62.68110349,
+         "limit": 101.36655968774846,
+         "low_power": false,
+         "unresolved_direction": false
+        }
+       ]
+      }
+     ],
+     "withheld_category": "passed",
+     "withheld_probed": 0,
+     "refused_calls": 0,
+     "simulated_hours": 12.119048,
+     "final_fits": {
+      "Th1": {
+       "chi2": 49324.083922,
+       "dof": 7,
+       "p": 0.0
+      },
+      "Th2": {
+       "chi2": 6.845848,
+       "dof": 6,
+       "p": 0.33533876898123244
+      },
+      "Th-res": {
+       "chi2": 143094.68971,
+       "dof": 6,
+       "p": 0.0
+      }
+     }
+    },
+    {
+     "seed": 8,
+     "strategy": "S3",
+     "outcome": "decided",
+     "decided": "Th2",
+     "tie_group": [],
+     "label": "",
+     "readings": 4,
+     "periods_s": [
+      600.0,
+      1090.2723556992835,
+      1981.1563493367757,
+      3600.0
+     ],
+     "extrapolation": "",
+     "frozen": [
+      {
+       "candidate": "Th2",
+       "label": "decided",
+       "parameters": {
+        "tau_a": 728.396854028506,
+        "tau_b": 70.51788212029247
+       },
+       "withheld_category": "passed",
+       "settings": [
+        {
+         "setting": "oscillation of period 120 s",
+         "outcome": "passed",
+         "reason": null,
+         "d2": 0.493884148,
+         "limit": 14.599568566575357,
+         "low_power": false,
+         "unresolved_direction": false
+        },
+        {
+         "setting": "oscillation of period 240 s",
+         "outcome": "passed",
+         "reason": null,
+         "d2": 10.229656804,
+         "limit": 14.599568566575357,
+         "low_power": false,
+         "unresolved_direction": false
+        },
+        {
+         "setting": "oscillation of period 7200 s",
+         "outcome": "passed",
+         "reason": null,
+         "d2": 1.214961493,
+         "limit": 14.599568566575357,
+         "low_power": false,
+         "unresolved_direction": false
+        },
+        {
+         "setting": "air step 20 to 30 degC, read every 30 s for 1800 s",
+         "outcome": "passed",
+         "reason": null,
+         "d2": 86.298719294,
+         "limit": 101.36655968774846,
+         "low_power": false,
+         "unresolved_direction": false
+        }
+       ]
+      }
+     ],
+     "withheld_category": "passed",
+     "withheld_probed": 0,
+     "refused_calls": 0,
+     "simulated_hours": 12.119048,
+     "final_fits": {
+      "Th1": {
+       "chi2": 46866.227377,
+       "dof": 7,
+       "p": 0.0
+      },
+      "Th2": {
+       "chi2": 10.668654,
+       "dof": 6,
+       "p": 0.09917299491273678
+      },
+      "Th-res": {
+       "chi2": 134625.016389,
+       "dof": 6,
+       "p": 0.0
+      }
+     }
+    },
+    {
+     "seed": 9,
+     "strategy": "S3",
+     "outcome": "decided",
+     "decided": "Th2",
+     "tie_group": [],
+     "label": "",
+     "readings": 4,
+     "periods_s": [
+      600.0,
+      1090.2723556992835,
+      1981.1563493367757,
+      3600.0
+     ],
+     "extrapolation": "",
+     "frozen": [
+      {
+       "candidate": "Th2",
+       "label": "decided",
+       "parameters": {
+        "tau_a": 729.2937569357373,
+        "tau_b": 70.38660704360845
+       },
+       "withheld_category": "passed",
+       "settings": [
+        {
+         "setting": "oscillation of period 120 s",
+         "outcome": "passed",
+         "reason": null,
+         "d2": 0.872812156,
+         "limit": 14.599568566575357,
+         "low_power": false,
+         "unresolved_direction": false
+        },
+        {
+         "setting": "oscillation of period 240 s",
+         "outcome": "passed",
+         "reason": null,
+         "d2": 1.739615902,
+         "limit": 14.599568566575357,
+         "low_power": false,
+         "unresolved_direction": false
+        },
+        {
+         "setting": "oscillation of period 7200 s",
+         "outcome": "passed",
+         "reason": null,
+         "d2": 2.631758975,
+         "limit": 14.599568566575357,
+         "low_power": false,
+         "unresolved_direction": false
+        },
+        {
+         "setting": "air step 20 to 30 degC, read every 30 s for 1800 s",
+         "outcome": "passed",
+         "reason": null,
+         "d2": 51.385467132,
+         "limit": 101.36655968774846,
+         "low_power": false,
+         "unresolved_direction": false
+        }
+       ]
+      }
+     ],
+     "withheld_category": "passed",
+     "withheld_probed": 0,
+     "refused_calls": 0,
+     "simulated_hours": 12.119048,
+     "final_fits": {
+      "Th1": {
+       "chi2": 47840.637703,
+       "dof": 7,
+       "p": 0.0
+      },
+      "Th2": {
+       "chi2": 6.982819,
+       "dof": 6,
+       "p": 0.32243896852785264
+      },
+      "Th-res": {
+       "chi2": 139786.280326,
+       "dof": 6,
+       "p": 0.0
+      }
+     }
+    },
+    {
+     "seed": 10,
+     "strategy": "S3",
+     "outcome": "decided",
+     "decided": "Th2",
+     "tie_group": [],
+     "label": "",
+     "readings": 4,
+     "periods_s": [
+      600.0,
+      1090.2723556992835,
+      1981.1563493367757,
+      3600.0
+     ],
+     "extrapolation": "",
+     "frozen": [
+      {
+       "candidate": "Th2",
+       "label": "decided",
+       "parameters": {
+        "tau_a": 728.02713239439,
+        "tau_b": 70.04432141836472
+       },
+       "withheld_category": "passed",
+       "settings": [
+        {
+         "setting": "oscillation of period 120 s",
+         "outcome": "passed",
+         "reason": null,
+         "d2": 1.203480857,
+         "limit": 14.599568566575357,
+         "low_power": false,
+         "unresolved_direction": false
+        },
+        {
+         "setting": "oscillation of period 240 s",
+         "outcome": "passed",
+         "reason": null,
+         "d2": 0.585436355,
+         "limit": 14.599568566575357,
+         "low_power": false,
+         "unresolved_direction": false
+        },
+        {
+         "setting": "oscillation of period 7200 s",
+         "outcome": "passed",
+         "reason": null,
+         "d2": 4.258639896,
+         "limit": 14.599568566575357,
+         "low_power": false,
+         "unresolved_direction": false
+        },
+        {
+         "setting": "air step 20 to 30 degC, read every 30 s for 1800 s",
+         "outcome": "passed",
+         "reason": null,
+         "d2": 58.092790796,
+         "limit": 101.36655968774846,
+         "low_power": false,
+         "unresolved_direction": false
+        }
+       ]
+      }
+     ],
+     "withheld_category": "passed",
+     "withheld_probed": 0,
+     "refused_calls": 0,
+     "simulated_hours": 12.119048,
+     "final_fits": {
+      "Th1": {
+       "chi2": 48921.637095,
+       "dof": 7,
+       "p": 0.0
+      },
+      "Th2": {
+       "chi2": 5.670798,
+       "dof": 6,
+       "p": 0.4610584545199057
+      },
+      "Th-res": {
+       "chi2": 143862.699662,
+       "dof": 6,
+       "p": 0.0
+      }
+     }
+    },
+    {
+     "seed": 11,
+     "strategy": "S3",
+     "outcome": "decided",
+     "decided": "Th2",
+     "tie_group": [],
+     "label": "",
+     "readings": 4,
+     "periods_s": [
+      600.0,
+      1090.2723556992835,
+      1981.1563493367757,
+      3600.0
+     ],
+     "extrapolation": "",
+     "frozen": [
+      {
+       "candidate": "Th2",
+       "label": "decided",
+       "parameters": {
+        "tau_a": 729.1915629684431,
+        "tau_b": 70.29466531443556
+       },
+       "withheld_category": "passed",
+       "settings": [
+        {
+         "setting": "oscillation of period 120 s",
+         "outcome": "passed",
+         "reason": null,
+         "d2": 1.252136269,
+         "limit": 14.599568566575357,
+         "low_power": false,
+         "unresolved_direction": false
+        },
+        {
+         "setting": "oscillation of period 240 s",
+         "outcome": "passed",
+         "reason": null,
+         "d2": 11.929146041,
+         "limit": 14.599568566575357,
+         "low_power": false,
+         "unresolved_direction": false
+        },
+        {
+         "setting": "oscillation of period 7200 s",
+         "outcome": "passed",
+         "reason": null,
+         "d2": 0.163891909,
+         "limit": 14.599568566575357,
+         "low_power": false,
+         "unresolved_direction": false
+        },
+        {
+         "setting": "air step 20 to 30 degC, read every 30 s for 1800 s",
+         "outcome": "passed",
+         "reason": null,
+         "d2": 70.369778986,
+         "limit": 101.36655968774846,
+         "low_power": false,
+         "unresolved_direction": false
+        }
+       ]
+      }
+     ],
+     "withheld_category": "passed",
+     "withheld_probed": 0,
+     "refused_calls": 0,
+     "simulated_hours": 12.119048,
+     "final_fits": {
+      "Th1": {
+       "chi2": 47778.000794,
+       "dof": 7,
+       "p": 0.0
+      },
+      "Th2": {
+       "chi2": 8.325548,
+       "dof": 6,
+       "p": 0.21520970940298143
+      },
+      "Th-res": {
+       "chi2": 138733.981988,
+       "dof": 6,
+       "p": 0.0
+      }
+     }
+    },
+    {
+     "seed": 12,
+     "strategy": "S3",
+     "outcome": "decided",
+     "decided": "Th2",
+     "tie_group": [],
+     "label": "",
+     "readings": 4,
+     "periods_s": [
+      600.0,
+      1090.2723556992835,
+      1981.1563493367757,
+      3600.0
+     ],
+     "extrapolation": "",
+     "frozen": [
+      {
+       "candidate": "Th2",
+       "label": "decided",
+       "parameters": {
+        "tau_a": 728.8485052364183,
+        "tau_b": 70.68392581295781
+       },
+       "withheld_category": "passed",
+       "settings": [
+        {
+         "setting": "oscillation of period 120 s",
+         "outcome": "passed",
+         "reason": null,
+         "d2": 0.832945295,
+         "limit": 14.599568566575357,
+         "low_power": false,
+         "unresolved_direction": false
+        },
+        {
+         "setting": "oscillation of period 240 s",
+         "outcome": "passed",
+         "reason": null,
+         "d2": 2.628649196,
+         "limit": 14.599568566575357,
+         "low_power": false,
+         "unresolved_direction": false
+        },
+        {
+         "setting": "oscillation of period 7200 s",
+         "outcome": "passed",
+         "reason": null,
+         "d2": 2.701763509,
+         "limit": 14.599568566575357,
+         "low_power": false,
+         "unresolved_direction": false
+        },
+        {
+         "setting": "air step 20 to 30 degC, read every 30 s for 1800 s",
+         "outcome": "passed",
+         "reason": null,
+         "d2": 61.683691325,
+         "limit": 101.36655968774846,
+         "low_power": false,
+         "unresolved_direction": false
+        }
+       ]
+      }
+     ],
+     "withheld_category": "passed",
+     "withheld_probed": 0,
+     "refused_calls": 0,
+     "simulated_hours": 12.119048,
+     "final_fits": {
+      "Th1": {
+       "chi2": 47777.126348,
+       "dof": 7,
+       "p": 0.0
+      },
+      "Th2": {
+       "chi2": 8.43344,
+       "dof": 6,
+       "p": 0.20803621833942038
+      },
+      "Th-res": {
+       "chi2": 137309.403164,
+       "dof": 6,
+       "p": 0.0
+      }
+     }
+    },
+    {
+     "seed": 13,
+     "strategy": "S3",
+     "outcome": "decided",
+     "decided": "Th2",
+     "tie_group": [],
+     "label": "",
+     "readings": 4,
+     "periods_s": [
+      600.0,
+      1090.2723556992835,
+      1981.1563493367757,
+      3600.0
+     ],
+     "extrapolation": "",
+     "frozen": [
+      {
+       "candidate": "Th2",
+       "label": "decided",
+       "parameters": {
+        "tau_a": 728.5626555275487,
+        "tau_b": 70.28031630770624
+       },
+       "withheld_category": "passed",
+       "settings": [
+        {
+         "setting": "oscillation of period 120 s",
+         "outcome": "passed",
+         "reason": null,
+         "d2": 0.649307361,
+         "limit": 14.599568566575357,
+         "low_power": false,
+         "unresolved_direction": false
+        },
+        {
+         "setting": "oscillation of period 240 s",
+         "outcome": "passed",
+         "reason": null,
+         "d2": 5.837439127,
+         "limit": 14.599568566575357,
+         "low_power": false,
+         "unresolved_direction": false
+        },
+        {
+         "setting": "oscillation of period 7200 s",
+         "outcome": "passed",
+         "reason": null,
+         "d2": 2.895983674,
+         "limit": 14.599568566575357,
+         "low_power": false,
+         "unresolved_direction": false
+        },
+        {
+         "setting": "air step 20 to 30 degC, read every 30 s for 1800 s",
+         "outcome": "passed",
+         "reason": null,
+         "d2": 52.330847503,
+         "limit": 101.36655968774846,
+         "low_power": false,
+         "unresolved_direction": false
+        }
+       ]
+      }
+     ],
+     "withheld_category": "passed",
+     "withheld_probed": 0,
+     "refused_calls": 0,
+     "simulated_hours": 12.119048,
+     "final_fits": {
+      "Th1": {
+       "chi2": 48215.214615,
+       "dof": 7,
+       "p": 0.0
+      },
+      "Th2": {
+       "chi2": 5.156578,
+       "dof": 6,
+       "p": 0.5238935362454638
+      },
+      "Th-res": {
+       "chi2": 142361.960101,
+       "dof": 6,
+       "p": 0.0
+      }
+     }
+    },
+    {
+     "seed": 14,
+     "strategy": "S3",
+     "outcome": "decided",
+     "decided": "Th2",
+     "tie_group": [],
+     "label": "",
+     "readings": 4,
+     "periods_s": [
+      600.0,
+      1090.2723556992835,
+      1981.1563493367757,
+      3600.0
+     ],
+     "extrapolation": "",
+     "frozen": [
+      {
+       "candidate": "Th2",
+       "label": "decided",
+       "parameters": {
+        "tau_a": 730.4943858297361,
+        "tau_b": 70.28717884935753
+       },
+       "withheld_category": "passed",
+       "settings": [
+        {
+         "setting": "oscillation of period 120 s",
+         "outcome": "passed",
+         "reason": null,
+         "d2": 2.630594301,
+         "limit": 14.599568566575357,
+         "low_power": false,
+         "unresolved_direction": false
+        },
+        {
+         "setting": "oscillation of period 240 s",
+         "outcome": "passed",
+         "reason": null,
+         "d2": 2.843044682,
+         "limit": 14.599568566575357,
+         "low_power": false,
+         "unresolved_direction": false
+        },
+        {
+         "setting": "oscillation of period 7200 s",
+         "outcome": "passed",
+         "reason": null,
+         "d2": 8.82262024,
+         "limit": 14.599568566575357,
+         "low_power": false,
+         "unresolved_direction": false
+        },
+        {
+         "setting": "air step 20 to 30 degC, read every 30 s for 1800 s",
+         "outcome": "passed",
+         "reason": null,
+         "d2": 72.086710438,
+         "limit": 101.36655968774846,
+         "low_power": false,
+         "unresolved_direction": false
+        }
+       ]
+      }
+     ],
+     "withheld_category": "passed",
+     "withheld_probed": 0,
+     "refused_calls": 0,
+     "simulated_hours": 12.119048,
+     "final_fits": {
+      "Th1": {
+       "chi2": 49628.695646,
+       "dof": 7,
+       "p": 0.0
+      },
+      "Th2": {
+       "chi2": 7.389662,
+       "dof": 6,
+       "p": 0.2863089407621897
+      },
+      "Th-res": {
+       "chi2": 144754.057863,
+       "dof": 6,
+       "p": 0.0
+      }
+     }
+    },
+    {
+     "seed": 15,
+     "strategy": "S3",
+     "outcome": "decided",
+     "decided": "Th2",
+     "tie_group": [],
+     "label": "",
+     "readings": 4,
+     "periods_s": [
+      600.0,
+      1090.2723556992835,
+      1981.1563493367757,
+      3600.0
+     ],
+     "extrapolation": "",
+     "frozen": [
+      {
+       "candidate": "Th2",
+       "label": "decided",
+       "parameters": {
+        "tau_a": 728.8564326156803,
+        "tau_b": 70.55069823998518
+       },
+       "withheld_category": "passed",
+       "settings": [
+        {
+         "setting": "oscillation of period 120 s",
+         "outcome": "passed",
+         "reason": null,
+         "d2": 2.917455062,
+         "limit": 14.599568566575357,
+         "low_power": false,
+         "unresolved_direction": false
+        },
+        {
+         "setting": "oscillation of period 240 s",
+         "outcome": "passed",
+         "reason": null,
+         "d2": 0.99669818,
+         "limit": 14.599568566575357,
+         "low_power": false,
+         "unresolved_direction": false
+        },
+        {
+         "setting": "oscillation of period 7200 s",
+         "outcome": "passed",
+         "reason": null,
+         "d2": 7.944810169,
+         "limit": 14.599568566575357,
+         "low_power": false,
+         "unresolved_direction": false
+        },
+        {
+         "setting": "air step 20 to 30 degC, read every 30 s for 1800 s",
+         "outcome": "passed",
+         "reason": null,
+         "d2": 73.188001941,
+         "limit": 101.36655968774846,
+         "low_power": false,
+         "unresolved_direction": false
+        }
+       ]
+      }
+     ],
+     "withheld_category": "passed",
+     "withheld_probed": 0,
+     "refused_calls": 0,
+     "simulated_hours": 12.119048,
+     "final_fits": {
+      "Th1": {
+       "chi2": 50725.265817,
+       "dof": 7,
+       "p": 0.0
+      },
+      "Th2": {
+       "chi2": 6.005339,
+       "dof": 6,
+       "p": 0.42259221916496575
+      },
+      "Th-res": {
+       "chi2": 145930.647431,
+       "dof": 6,
+       "p": 0.0
+      }
+     }
+    },
+    {
+     "seed": 16,
+     "strategy": "S3",
+     "outcome": "decided",
+     "decided": "Th2",
+     "tie_group": [],
+     "label": "",
+     "readings": 4,
+     "periods_s": [
+      600.0,
+      1090.2723556992835,
+      1981.1563493367757,
+      3600.0
+     ],
+     "extrapolation": "",
+     "frozen": [
+      {
+       "candidate": "Th2",
+       "label": "decided",
+       "parameters": {
+        "tau_a": 727.7683770098847,
+        "tau_b": 70.71309067952849
+       },
+       "withheld_category": "passed",
+       "settings": [
+        {
+         "setting": "oscillation of period 120 s",
+         "outcome": "passed",
+         "reason": null,
+         "d2": 0.752066236,
+         "limit": 14.599568566575357,
+         "low_power": false,
+         "unresolved_direction": false
+        },
+        {
+         "setting": "oscillation of period 240 s",
+         "outcome": "passed",
+         "reason": null,
+         "d2": 3.73581436,
+         "limit": 14.599568566575357,
+         "low_power": false,
+         "unresolved_direction": false
+        },
+        {
+         "setting": "oscillation of period 7200 s",
+         "outcome": "passed",
+         "reason": null,
+         "d2": 0.597582875,
+         "limit": 14.599568566575357,
+         "low_power": false,
+         "unresolved_direction": false
+        },
+        {
+         "setting": "air step 20 to 30 degC, read every 30 s for 1800 s",
+         "outcome": "passed",
+         "reason": null,
+         "d2": 59.696666776,
+         "limit": 101.36655968774846,
+         "low_power": false,
+         "unresolved_direction": false
+        }
+       ]
+      }
+     ],
+     "withheld_category": "passed",
+     "withheld_probed": 0,
+     "refused_calls": 0,
+     "simulated_hours": 12.119048,
+     "final_fits": {
+      "Th1": {
+       "chi2": 48525.854353,
+       "dof": 7,
+       "p": 0.0
+      },
+      "Th2": {
+       "chi2": 4.891737,
+       "dof": 6,
+       "p": 0.5577719737387861
+      },
+      "Th-res": {
+       "chi2": 138434.786741,
+       "dof": 6,
+       "p": 0.0
+      }
+     }
+    },
+    {
+     "seed": 17,
+     "strategy": "S3",
+     "outcome": "decided",
+     "decided": "Th2",
+     "tie_group": [],
+     "label": "",
+     "readings": 4,
+     "periods_s": [
+      600.0,
+      1090.2723556992835,
+      1981.1563493367757,
+      3600.0
+     ],
+     "extrapolation": "",
+     "frozen": [
+      {
+       "candidate": "Th2",
+       "label": "decided",
+       "parameters": {
+        "tau_a": 728.3595535107136,
+        "tau_b": 70.65458446559835
+       },
+       "withheld_category": "passed",
+       "settings": [
+        {
+         "setting": "oscillation of period 120 s",
+         "outcome": "passed",
+         "reason": null,
+         "d2": 2.278784138,
+         "limit": 14.599568566575357,
+         "low_power": false,
+         "unresolved_direction": false
+        },
+        {
+         "setting": "oscillation of period 240 s",
+         "outcome": "passed",
+         "reason": null,
+         "d2": 3.015219137,
+         "limit": 14.599568566575357,
+         "low_power": false,
+         "unresolved_direction": false
+        },
+        {
+         "setting": "oscillation of period 7200 s",
+         "outcome": "passed",
+         "reason": null,
+         "d2": 0.363129728,
+         "limit": 14.599568566575357,
+         "low_power": false,
+         "unresolved_direction": false
+        },
+        {
+         "setting": "air step 20 to 30 degC, read every 30 s for 1800 s",
+         "outcome": "passed",
+         "reason": null,
+         "d2": 65.353685249,
+         "limit": 101.36655968774846,
+         "low_power": false,
+         "unresolved_direction": false
+        }
+       ]
+      }
+     ],
+     "withheld_category": "passed",
+     "withheld_probed": 0,
+     "refused_calls": 0,
+     "simulated_hours": 12.119048,
+     "final_fits": {
+      "Th1": {
+       "chi2": 48472.525991,
+       "dof": 7,
+       "p": 0.0
+      },
+      "Th2": {
+       "chi2": 13.114883,
+       "dof": 6,
+       "p": 0.0412474408789328
+      },
+      "Th-res": {
+       "chi2": 138179.130832,
+       "dof": 6,
+       "p": 0.0
+      }
+     }
+    },
+    {
+     "seed": 18,
+     "strategy": "S3",
+     "outcome": "decided",
+     "decided": "Th2",
+     "tie_group": [],
+     "label": "",
+     "readings": 4,
+     "periods_s": [
+      600.0,
+      1090.2723556992835,
+      1981.1563493367757,
+      3600.0
+     ],
+     "extrapolation": "",
+     "frozen": [
+      {
+       "candidate": "Th2",
+       "label": "decided",
+       "parameters": {
+        "tau_a": 729.3081077539632,
+        "tau_b": 70.0356702541985
+       },
+       "withheld_category": "passed",
+       "settings": [
+        {
+         "setting": "oscillation of period 120 s",
+         "outcome": "passed",
+         "reason": null,
+         "d2": 2.153607897,
+         "limit": 14.599568566575357,
+         "low_power": false,
+         "unresolved_direction": false
+        },
+        {
+         "setting": "oscillation of period 240 s",
+         "outcome": "passed",
+         "reason": null,
+         "d2": 1.335363879,
+         "limit": 14.599568566575357,
+         "low_power": false,
+         "unresolved_direction": false
+        },
+        {
+         "setting": "oscillation of period 7200 s",
+         "outcome": "passed",
+         "reason": null,
+         "d2": 1.191356093,
+         "limit": 14.599568566575357,
+         "low_power": false,
+         "unresolved_direction": false
+        },
+        {
+         "setting": "air step 20 to 30 degC, read every 30 s for 1800 s",
+         "outcome": "passed",
+         "reason": null,
+         "d2": 60.971772422,
+         "limit": 101.36655968774846,
+         "low_power": false,
+         "unresolved_direction": false
+        }
+       ]
+      }
+     ],
+     "withheld_category": "passed",
+     "withheld_probed": 0,
+     "refused_calls": 0,
+     "simulated_hours": 12.119048,
+     "final_fits": {
+      "Th1": {
+       "chi2": 46343.216888,
+       "dof": 7,
+       "p": 0.0
+      },
+      "Th2": {
+       "chi2": 10.796919,
+       "dof": 6,
+       "p": 0.0948593482385201
+      },
+      "Th-res": {
+       "chi2": 138303.764132,
+       "dof": 6,
+       "p": 0.0
+      }
+     }
+    },
+    {
+     "seed": 19,
+     "strategy": "S3",
+     "outcome": "decided",
+     "decided": "Th2",
+     "tie_group": [],
+     "label": "",
+     "readings": 4,
+     "periods_s": [
+      600.0,
+      1090.2723556992835,
+      1981.1563493367757,
+      3600.0
+     ],
+     "extrapolation": "",
+     "frozen": [
+      {
+       "candidate": "Th2",
+       "label": "decided",
+       "parameters": {
+        "tau_a": 729.1566993868984,
+        "tau_b": 70.42645296978806
+       },
+       "withheld_category": "passed",
+       "settings": [
+        {
+         "setting": "oscillation of period 120 s",
+         "outcome": "passed",
+         "reason": null,
+         "d2": 1.242305173,
+         "limit": 14.599568566575357,
+         "low_power": false,
+         "unresolved_direction": false
+        },
+        {
+         "setting": "oscillation of period 240 s",
+         "outcome": "passed",
+         "reason": null,
+         "d2": 0.017762247,
+         "limit": 14.599568566575357,
+         "low_power": false,
+         "unresolved_direction": false
+        },
+        {
+         "setting": "oscillation of period 7200 s",
+         "outcome": "passed",
+         "reason": null,
+         "d2": 0.763811533,
+         "limit": 14.599568566575357,
+         "low_power": false,
+         "unresolved_direction": false
+        },
+        {
+         "setting": "air step 20 to 30 degC, read every 30 s for 1800 s",
+         "outcome": "passed",
+         "reason": null,
+         "d2": 48.73708722,
+         "limit": 101.36655968774846,
+         "low_power": false,
+         "unresolved_direction": false
+        }
+       ]
+      }
+     ],
+     "withheld_category": "passed",
+     "withheld_probed": 0,
+     "refused_calls": 0,
+     "simulated_hours": 12.119048,
+     "final_fits": {
+      "Th1": {
+       "chi2": 50199.748996,
+       "dof": 7,
+       "p": 0.0
+      },
+      "Th2": {
+       "chi2": 3.340698,
+       "dof": 6,
+       "p": 0.7650291166733014
+      },
+      "Th-res": {
+       "chi2": 146514.360541,
+       "dof": 6,
+       "p": 0.0
+      }
+     }
+    },
+    {
+     "seed": 20,
+     "strategy": "S3",
+     "outcome": "decided",
+     "decided": "Th2",
+     "tie_group": [],
+     "label": "",
+     "readings": 4,
+     "periods_s": [
+      600.0,
+      1090.2723556992835,
+      1981.1563493367757,
+      3600.0
+     ],
+     "extrapolation": "",
+     "frozen": [
+      {
+       "candidate": "Th2",
+       "label": "decided",
+       "parameters": {
+        "tau_a": 727.6067191195107,
+        "tau_b": 71.13906184449392
+       },
+       "withheld_category": "passed",
+       "settings": [
+        {
+         "setting": "oscillation of period 120 s",
+         "outcome": "passed",
+         "reason": null,
+         "d2": 5.143909835,
+         "limit": 14.599568566575357,
+         "low_power": false,
+         "unresolved_direction": false
+        },
+        {
+         "setting": "oscillation of period 240 s",
+         "outcome": "passed",
+         "reason": null,
+         "d2": 1.697298508,
+         "limit": 14.599568566575357,
+         "low_power": false,
+         "unresolved_direction": false
+        },
+        {
+         "setting": "oscillation of period 7200 s",
+         "outcome": "passed",
+         "reason": null,
+         "d2": 0.240004911,
+         "limit": 14.599568566575357,
+         "low_power": false,
+         "unresolved_direction": false
+        },
+        {
+         "setting": "air step 20 to 30 degC, read every 30 s for 1800 s",
+         "outcome": "passed",
+         "reason": null,
+         "d2": 60.084286082,
+         "limit": 101.36655968774846,
+         "low_power": false,
+         "unresolved_direction": false
+        }
+       ]
+      }
+     ],
+     "withheld_category": "passed",
+     "withheld_probed": 0,
+     "refused_calls": 0,
+     "simulated_hours": 12.119048,
+     "final_fits": {
+      "Th1": {
+       "chi2": 48717.904119,
+       "dof": 7,
+       "p": 0.0
+      },
+      "Th2": {
+       "chi2": 10.867943,
+       "dof": 6,
+       "p": 0.09254455365634215
+      },
+      "Th-res": {
+       "chi2": 138042.602279,
+       "dof": 6,
+       "p": 0.0
+      }
+     }
+    },
+    {
+     "seed": 21,
+     "strategy": "S3",
+     "outcome": "decided",
+     "decided": "Th2",
+     "tie_group": [],
+     "label": "",
+     "readings": 4,
+     "periods_s": [
+      600.0,
+      1090.2723556992835,
+      1981.1563493367757,
+      3600.0
+     ],
+     "extrapolation": "",
+     "frozen": [
+      {
+       "candidate": "Th2",
+       "label": "decided",
+       "parameters": {
+        "tau_a": 729.1507604721083,
+        "tau_b": 70.52329192152065
+       },
+       "withheld_category": "passed",
+       "settings": [
+        {
+         "setting": "oscillation of period 120 s",
+         "outcome": "passed",
+         "reason": null,
+         "d2": 8.460222505,
+         "limit": 14.599568566575357,
+         "low_power": false,
+         "unresolved_direction": false
+        },
+        {
+         "setting": "oscillation of period 240 s",
+         "outcome": "passed",
+         "reason": null,
+         "d2": 6.488884379,
+         "limit": 14.599568566575357,
+         "low_power": false,
+         "unresolved_direction": false
+        },
+        {
+         "setting": "oscillation of period 7200 s",
+         "outcome": "passed",
+         "reason": null,
+         "d2": 0.869422943,
+         "limit": 14.599568566575357,
+         "low_power": false,
+         "unresolved_direction": false
+        },
+        {
+         "setting": "air step 20 to 30 degC, read every 30 s for 1800 s",
+         "outcome": "passed",
+         "reason": null,
+         "d2": 55.1896675,
+         "limit": 101.36655968774846,
+         "low_power": false,
+         "unresolved_direction": false
+        }
+       ]
+      }
+     ],
+     "withheld_category": "passed",
+     "withheld_probed": 0,
+     "refused_calls": 0,
+     "simulated_hours": 12.119048,
+     "final_fits": {
+      "Th1": {
+       "chi2": 51505.921009,
+       "dof": 7,
+       "p": 0.0
+      },
+      "Th2": {
+       "chi2": 6.576495,
+       "dof": 6,
+       "p": 0.3617921514901712
+      },
+      "Th-res": {
+       "chi2": 148304.115072,
+       "dof": 6,
+       "p": 0.0
+      }
+     }
+    },
+    {
+     "seed": 22,
+     "strategy": "S3",
+     "outcome": "decided",
+     "decided": "Th2",
+     "tie_group": [],
+     "label": "",
+     "readings": 4,
+     "periods_s": [
+      600.0,
+      1090.2723556992835,
+      1981.1563493367757,
+      3600.0
+     ],
+     "extrapolation": "",
+     "frozen": [
+      {
+       "candidate": "Th2",
+       "label": "decided",
+       "parameters": {
+        "tau_a": 729.3906105658745,
+        "tau_b": 70.34265684773267
+       },
+       "withheld_category": "passed",
+       "settings": [
+        {
+         "setting": "oscillation of period 120 s",
+         "outcome": "passed",
+         "reason": null,
+         "d2": 1.02049934,
+         "limit": 14.599568566575357,
+         "low_power": false,
+         "unresolved_direction": false
+        },
+        {
+         "setting": "oscillation of period 240 s",
+         "outcome": "passed",
+         "reason": null,
+         "d2": 1.552211515,
+         "limit": 14.599568566575357,
+         "low_power": false,
+         "unresolved_direction": false
+        },
+        {
+         "setting": "oscillation of period 7200 s",
+         "outcome": "passed",
+         "reason": null,
+         "d2": 0.094367645,
+         "limit": 14.599568566575357,
+         "low_power": false,
+         "unresolved_direction": false
+        },
+        {
+         "setting": "air step 20 to 30 degC, read every 30 s for 1800 s",
+         "outcome": "passed",
+         "reason": null,
+         "d2": 56.140938268,
+         "limit": 101.36655968774846,
+         "low_power": false,
+         "unresolved_direction": false
+        }
+       ]
+      }
+     ],
+     "withheld_category": "passed",
+     "withheld_probed": 0,
+     "refused_calls": 0,
+     "simulated_hours": 12.119048,
+     "final_fits": {
+      "Th1": {
+       "chi2": 50227.536757,
+       "dof": 7,
+       "p": 0.0
+      },
+      "Th2": {
+       "chi2": 4.855416,
+       "dof": 6,
+       "p": 0.5624865668197316
+      },
+      "Th-res": {
+       "chi2": 146077.71533,
+       "dof": 6,
+       "p": 0.0
+      }
+     }
+    },
+    {
+     "seed": 23,
+     "strategy": "S3",
+     "outcome": "decided",
+     "decided": "Th2",
+     "tie_group": [],
+     "label": "",
+     "readings": 4,
+     "periods_s": [
+      600.0,
+      1090.2723556992835,
+      1981.1563493367757,
+      3600.0
+     ],
+     "extrapolation": "",
+     "frozen": [
+      {
+       "candidate": "Th2",
+       "label": "decided",
+       "parameters": {
+        "tau_a": 730.1927954453071,
+        "tau_b": 69.87717012629597
+       },
+       "withheld_category": "passed",
+       "settings": [
+        {
+         "setting": "oscillation of period 120 s",
+         "outcome": "passed",
+         "reason": null,
+         "d2": 2.649726083,
+         "limit": 14.599568566575357,
+         "low_power": false,
+         "unresolved_direction": false
+        },
+        {
+         "setting": "oscillation of period 240 s",
+         "outcome": "passed",
+         "reason": null,
+         "d2": 2.172859735,
+         "limit": 14.599568566575357,
+         "low_power": false,
+         "unresolved_direction": false
+        },
+        {
+         "setting": "oscillation of period 7200 s",
+         "outcome": "passed",
+         "reason": null,
+         "d2": 2.371150357,
+         "limit": 14.599568566575357,
+         "low_power": false,
+         "unresolved_direction": false
+        },
+        {
+         "setting": "air step 20 to 30 degC, read every 30 s for 1800 s",
+         "outcome": "passed",
+         "reason": null,
+         "d2": 75.450862875,
+         "limit": 101.36655968774846,
+         "low_power": false,
+         "unresolved_direction": false
+        }
+       ]
+      }
+     ],
+     "withheld_category": "passed",
+     "withheld_probed": 0,
+     "refused_calls": 0,
+     "simulated_hours": 12.119048,
+     "final_fits": {
+      "Th1": {
+       "chi2": 47879.321628,
+       "dof": 7,
+       "p": 0.0
+      },
+      "Th2": {
+       "chi2": 4.548073,
+       "dof": 6,
+       "p": 0.6029353411471086
+      },
+      "Th-res": {
+       "chi2": 143648.327658,
+       "dof": 6,
+       "p": 0.0
+      }
+     }
+    },
+    {
+     "seed": 24,
+     "strategy": "S3",
+     "outcome": "decided",
+     "decided": "Th2",
+     "tie_group": [],
+     "label": "",
+     "readings": 4,
+     "periods_s": [
+      600.0,
+      1090.2723556992835,
+      1981.1563493367757,
+      3600.0
+     ],
+     "extrapolation": "",
+     "frozen": [
+      {
+       "candidate": "Th2",
+       "label": "decided",
+       "parameters": {
+        "tau_a": 728.8370149403708,
+        "tau_b": 70.99794785604522
+       },
+       "withheld_category": "passed",
+       "settings": [
+        {
+         "setting": "oscillation of period 120 s",
+         "outcome": "passed",
+         "reason": null,
+         "d2": 0.452619492,
+         "limit": 14.599568566575357,
+         "low_power": false,
+         "unresolved_direction": false
+        },
+        {
+         "setting": "oscillation of period 240 s",
+         "outcome": "passed",
+         "reason": null,
+         "d2": 3.905257654,
+         "limit": 14.599568566575357,
+         "low_power": false,
+         "unresolved_direction": false
+        },
+        {
+         "setting": "oscillation of period 7200 s",
+         "outcome": "passed",
+         "reason": null,
+         "d2": 2.916358201,
+         "limit": 14.599568566575357,
+         "low_power": false,
+         "unresolved_direction": false
+        },
+        {
+         "setting": "air step 20 to 30 degC, read every 30 s for 1800 s",
+         "outcome": "passed",
+         "reason": null,
+         "d2": 63.928597066,
+         "limit": 101.36655968774846,
+         "low_power": false,
+         "unresolved_direction": false
+        }
+       ]
+      }
+     ],
+     "withheld_category": "passed",
+     "withheld_probed": 0,
+     "refused_calls": 0,
+     "simulated_hours": 12.119048,
+     "final_fits": {
+      "Th1": {
+       "chi2": 49940.325334,
+       "dof": 7,
+       "p": 0.0
+      },
+      "Th2": {
+       "chi2": 3.224611,
+       "dof": 6,
+       "p": 0.7801736265478791
+      },
+      "Th-res": {
+       "chi2": 143832.320836,
+       "dof": 6,
+       "p": 0.0
+      }
+     }
+    },
+    {
+     "seed": 25,
+     "strategy": "S3",
+     "outcome": "decided",
+     "decided": "Th2",
+     "tie_group": [],
+     "label": "",
+     "readings": 4,
+     "periods_s": [
+      600.0,
+      1090.2723556992835,
+      1981.1563493367757,
+      3600.0
+     ],
+     "extrapolation": "",
+     "frozen": [
+      {
+       "candidate": "Th2",
+       "label": "decided",
+       "parameters": {
+        "tau_a": 729.3662596527148,
+        "tau_b": 70.4162901426962
+       },
+       "withheld_category": "passed",
+       "settings": [
+        {
+         "setting": "oscillation of period 120 s",
+         "outcome": "passed",
+         "reason": null,
+         "d2": 0.613804729,
+         "limit": 14.599568566575357,
+         "low_power": false,
+         "unresolved_direction": false
+        },
+        {
+         "setting": "oscillation of period 240 s",
+         "outcome": "passed",
+         "reason": null,
+         "d2": 12.378453459,
+         "limit": 14.599568566575357,
+         "low_power": false,
+         "unresolved_direction": false
+        },
+        {
+         "setting": "oscillation of period 7200 s",
+         "outcome": "passed",
+         "reason": null,
+         "d2": 1.96648382,
+         "limit": 14.599568566575357,
+         "low_power": false,
+         "unresolved_direction": false
+        },
+        {
+         "setting": "air step 20 to 30 degC, read every 30 s for 1800 s",
+         "outcome": "passed",
+         "reason": null,
+         "d2": 55.613043473,
+         "limit": 101.36655968774846,
+         "low_power": false,
+         "unresolved_direction": false
+        }
+       ]
+      }
+     ],
+     "withheld_category": "passed",
+     "withheld_probed": 0,
+     "refused_calls": 0,
+     "simulated_hours": 12.119048,
+     "final_fits": {
+      "Th1": {
+       "chi2": 47772.429906,
+       "dof": 7,
+       "p": 0.0
+      },
+      "Th2": {
+       "chi2": 9.052125,
+       "dof": 6,
+       "p": 0.17066775833840556
+      },
+      "Th-res": {
+       "chi2": 137466.791419,
+       "dof": 6,
+       "p": 0.0
+      }
+     }
+    },
+    {
+     "seed": 26,
+     "strategy": "S3",
+     "outcome": "decided",
+     "decided": "Th2",
+     "tie_group": [],
+     "label": "",
+     "readings": 4,
+     "periods_s": [
+      600.0,
+      1090.2723556992835,
+      1981.1563493367757,
+      3600.0
+     ],
+     "extrapolation": "",
+     "frozen": [
+      {
+       "candidate": "Th2",
+       "label": "decided",
+       "parameters": {
+        "tau_a": 729.3206577222754,
+        "tau_b": 70.1682642322022
+       },
+       "withheld_category": "passed",
+       "settings": [
+        {
+         "setting": "oscillation of period 120 s",
+         "outcome": "passed",
+         "reason": null,
+         "d2": 0.581213726,
+         "limit": 14.599568566575357,
+         "low_power": false,
+         "unresolved_direction": false
+        },
+        {
+         "setting": "oscillation of period 240 s",
+         "outcome": "passed",
+         "reason": null,
+         "d2": 0.394353602,
+         "limit": 14.599568566575357,
+         "low_power": false,
+         "unresolved_direction": false
+        },
+        {
+         "setting": "oscillation of period 7200 s",
+         "outcome": "passed",
+         "reason": null,
+         "d2": 2.009335248,
+         "limit": 14.599568566575357,
+         "low_power": false,
+         "unresolved_direction": false
+        },
+        {
+         "setting": "air step 20 to 30 degC, read every 30 s for 1800 s",
+         "outcome": "passed",
+         "reason": null,
+         "d2": 62.386418913,
+         "limit": 101.36655968774846,
+         "low_power": false,
+         "unresolved_direction": false
+        }
+       ]
+      }
+     ],
+     "withheld_category": "passed",
+     "withheld_probed": 0,
+     "refused_calls": 0,
+     "simulated_hours": 12.119048,
+     "final_fits": {
+      "Th1": {
+       "chi2": 46291.194182,
+       "dof": 7,
+       "p": 0.0
+      },
+      "Th2": {
+       "chi2": 3.896934,
+       "dof": 6,
+       "p": 0.6906217728137893
+      },
+      "Th-res": {
+       "chi2": 134849.567791,
+       "dof": 6,
+       "p": 0.0
+      }
+     }
+    },
+    {
+     "seed": 27,
+     "strategy": "S3",
+     "outcome": "decided",
+     "decided": "Th2",
+     "tie_group": [],
+     "label": "",
+     "readings": 4,
+     "periods_s": [
+      600.0,
+      1090.2723556992835,
+      1981.1563493367757,
+      3600.0
+     ],
+     "extrapolation": "",
+     "frozen": [
+      {
+       "candidate": "Th2",
+       "label": "decided",
+       "parameters": {
+        "tau_a": 727.1930074658451,
+        "tau_b": 70.80114390182685
+       },
+       "withheld_category": "passed",
+       "settings": [
+        {
+         "setting": "oscillation of period 120 s",
+         "outcome": "passed",
+         "reason": null,
+         "d2": 0.566319454,
+         "limit": 14.599568566575357,
+         "low_power": false,
+         "unresolved_direction": false
+        },
+        {
+         "setting": "oscillation of period 240 s",
+         "outcome": "passed",
+         "reason": null,
+         "d2": 0.892962103,
+         "limit": 14.599568566575357,
+         "low_power": false,
+         "unresolved_direction": false
+        },
+        {
+         "setting": "oscillation of period 7200 s",
+         "outcome": "passed",
+         "reason": null,
+         "d2": 2.665936859,
+         "limit": 14.599568566575357,
+         "low_power": false,
+         "unresolved_direction": false
+        },
+        {
+         "setting": "air step 20 to 30 degC, read every 30 s for 1800 s",
+         "outcome": "passed",
+         "reason": null,
+         "d2": 64.237413568,
+         "limit": 101.36655968774846,
+         "low_power": false,
+         "unresolved_direction": false
+        }
+       ]
+      }
+     ],
+     "withheld_category": "passed",
+     "withheld_probed": 0,
+     "refused_calls": 0,
+     "simulated_hours": 12.119048,
+     "final_fits": {
+      "Th1": {
+       "chi2": 49205.341837,
+       "dof": 7,
+       "p": 0.0
+      },
+      "Th2": {
+       "chi2": 3.58934,
+       "dof": 6,
+       "p": 0.7320479187891729
+      },
+      "Th-res": {
+       "chi2": 142431.874581,
+       "dof": 6,
+       "p": 0.0
+      }
+     }
+    },
+    {
+     "seed": 28,
+     "strategy": "S3",
+     "outcome": "decided",
+     "decided": "Th2",
+     "tie_group": [],
+     "label": "",
+     "readings": 4,
+     "periods_s": [
+      600.0,
+      1090.2723556992835,
+      1981.1563493367757,
+      3600.0
+     ],
+     "extrapolation": "",
+     "frozen": [
+      {
+       "candidate": "Th2",
+       "label": "decided",
+       "parameters": {
+        "tau_a": 729.623983332786,
+        "tau_b": 69.86387111428347
+       },
+       "withheld_category": "passed",
+       "settings": [
+        {
+         "setting": "oscillation of period 120 s",
+         "outcome": "passed",
+         "reason": null,
+         "d2": 6.1802249,
+         "limit": 14.599568566575357,
+         "low_power": false,
+         "unresolved_direction": false
+        },
+        {
+         "setting": "oscillation of period 240 s",
+         "outcome": "passed",
+         "reason": null,
+         "d2": 0.947699521,
+         "limit": 14.599568566575357,
+         "low_power": false,
+         "unresolved_direction": false
+        },
+        {
+         "setting": "oscillation of period 7200 s",
+         "outcome": "passed",
+         "reason": null,
+         "d2": 2.298144143,
+         "limit": 14.599568566575357,
+         "low_power": false,
+         "unresolved_direction": false
+        },
+        {
+         "setting": "air step 20 to 30 degC, read every 30 s for 1800 s",
+         "outcome": "passed",
+         "reason": null,
+         "d2": 67.587655574,
+         "limit": 101.36655968774846,
+         "low_power": false,
+         "unresolved_direction": false
+        }
+       ]
+      }
+     ],
+     "withheld_category": "passed",
+     "withheld_probed": 0,
+     "refused_calls": 0,
+     "simulated_hours": 12.119048,
+     "final_fits": {
+      "Th1": {
+       "chi2": 48188.021006,
+       "dof": 7,
+       "p": 0.0
+      },
+      "Th2": {
+       "chi2": 3.368842,
+       "dof": 6,
+       "p": 0.7613299615325752
+      },
+      "Th-res": {
+       "chi2": 144226.332578,
+       "dof": 6,
+       "p": 0.0
+      }
+     }
+    },
+    {
+     "seed": 29,
+     "strategy": "S3",
+     "outcome": "decided",
+     "decided": "Th2",
+     "tie_group": [],
+     "label": "",
+     "readings": 4,
+     "periods_s": [
+      600.0,
+      1090.2723556992835,
+      1981.1563493367757,
+      3600.0
+     ],
+     "extrapolation": "",
+     "frozen": [
+      {
+       "candidate": "Th2",
+       "label": "decided",
+       "parameters": {
+        "tau_a": 729.0012240715906,
+        "tau_b": 70.00079800422684
+       },
+       "withheld_category": "passed",
+       "settings": [
+        {
+         "setting": "oscillation of period 120 s",
+         "outcome": "passed",
+         "reason": null,
+         "d2": 1.045697606,
+         "limit": 14.599568566575357,
+         "low_power": false,
+         "unresolved_direction": false
+        },
+        {
+         "setting": "oscillation of period 240 s",
+         "outcome": "passed",
+         "reason": null,
+         "d2": 3.313904814,
+         "limit": 14.599568566575357,
+         "low_power": false,
+         "unresolved_direction": false
+        },
+        {
+         "setting": "oscillation of period 7200 s",
+         "outcome": "passed",
+         "reason": null,
+         "d2": 2.679990318,
+         "limit": 14.599568566575357,
+         "low_power": false,
+         "unresolved_direction": false
+        },
+        {
+         "setting": "air step 20 to 30 degC, read every 30 s for 1800 s",
+         "outcome": "passed",
+         "reason": null,
+         "d2": 66.02832011,
+         "limit": 101.36655968774846,
+         "low_power": false,
+         "unresolved_direction": false
+        }
+       ]
+      }
+     ],
+     "withheld_category": "passed",
+     "withheld_probed": 0,
+     "refused_calls": 0,
+     "simulated_hours": 12.119048,
+     "final_fits": {
+      "Th1": {
+       "chi2": 47437.753663,
+       "dof": 7,
+       "p": 0.0
+      },
+      "Th2": {
+       "chi2": 1.886848,
+       "dof": 6,
+       "p": 0.9298053432467479
+      },
+      "Th-res": {
+       "chi2": 139405.398342,
+       "dof": 6,
+       "p": 0.0
+      }
+     }
+    },
+    {
+     "seed": 30,
+     "strategy": "S3",
+     "outcome": "decided",
+     "decided": "Th2",
+     "tie_group": [],
+     "label": "",
+     "readings": 4,
+     "periods_s": [
+      600.0,
+      1090.2723556992835,
+      1981.1563493367757,
+      3600.0
+     ],
+     "extrapolation": "",
+     "frozen": [
+      {
+       "candidate": "Th2",
+       "label": "decided",
+       "parameters": {
+        "tau_a": 728.731011820775,
+        "tau_b": 70.31943623856301
+       },
+       "withheld_category": "passed",
+       "settings": [
+        {
+         "setting": "oscillation of period 120 s",
+         "outcome": "passed",
+         "reason": null,
+         "d2": 1.836530272,
+         "limit": 14.599568566575357,
+         "low_power": false,
+         "unresolved_direction": false
+        },
+        {
+         "setting": "oscillation of period 240 s",
+         "outcome": "passed",
+         "reason": null,
+         "d2": 0.366770457,
+         "limit": 14.599568566575357,
+         "low_power": false,
+         "unresolved_direction": false
+        },
+        {
+         "setting": "oscillation of period 7200 s",
+         "outcome": "passed",
+         "reason": null,
+         "d2": 1.513629046,
+         "limit": 14.599568566575357,
+         "low_power": false,
+         "unresolved_direction": false
+        },
+        {
+         "setting": "air step 20 to 30 degC, read every 30 s for 1800 s",
+         "outcome": "passed",
+         "reason": null,
+         "d2": 67.480497547,
+         "limit": 101.36655968774846,
+         "low_power": false,
+         "unresolved_direction": false
+        }
+       ]
+      }
+     ],
+     "withheld_category": "passed",
+     "withheld_probed": 0,
+     "refused_calls": 0,
+     "simulated_hours": 12.119048,
+     "final_fits": {
+      "Th1": {
+       "chi2": 48201.190048,
+       "dof": 7,
+       "p": 0.0
+      },
+      "Th2": {
+       "chi2": 15.848754,
+       "dof": 6,
+       "p": 0.01458920382141492
+      },
+      "Th-res": {
+       "chi2": 142384.041207,
+       "dof": 6,
+       "p": 0.0
+      }
+     }
+    },
+    {
+     "seed": 31,
+     "strategy": "S3",
+     "outcome": "decided",
+     "decided": "Th2",
+     "tie_group": [],
+     "label": "",
+     "readings": 4,
+     "periods_s": [
+      600.0,
+      1090.2723556992835,
+      1981.1563493367757,
+      3600.0
+     ],
+     "extrapolation": "",
+     "frozen": [
+      {
+       "candidate": "Th2",
+       "label": "decided",
+       "parameters": {
+        "tau_a": 728.6291491464998,
+        "tau_b": 70.85833561264971
+       },
+       "withheld_category": "passed",
+       "settings": [
+        {
+         "setting": "oscillation of period 120 s",
+         "outcome": "passed",
+         "reason": null,
+         "d2": 1.844462061,
+         "limit": 14.599568566575357,
+         "low_power": false,
+         "unresolved_direction": false
+        },
+        {
+         "setting": "oscillation of period 240 s",
+         "outcome": "passed",
+         "reason": null,
+         "d2": 4.778908702,
+         "limit": 14.599568566575357,
+         "low_power": false,
+         "unresolved_direction": false
+        },
+        {
+         "setting": "oscillation of period 7200 s",
+         "outcome": "passed",
+         "reason": null,
+         "d2": 2.840230009,
+         "limit": 14.599568566575357,
+         "low_power": false,
+         "unresolved_direction": false
+        },
+        {
+         "setting": "air step 20 to 30 degC, read every 30 s for 1800 s",
+         "outcome": "passed",
+         "reason": null,
+         "d2": 53.893867564,
+         "limit": 101.36655968774846,
+         "low_power": false,
+         "unresolved_direction": false
+        }
+       ]
+      }
+     ],
+     "withheld_category": "passed",
+     "withheld_probed": 0,
+     "refused_calls": 0,
+     "simulated_hours": 12.119048,
+     "final_fits": {
+      "Th1": {
+       "chi2": 46883.26408,
+       "dof": 7,
+       "p": 0.0
+      },
+      "Th2": {
+       "chi2": 5.394712,
+       "dof": 6,
+       "p": 0.49427245006551457
+      },
+      "Th-res": {
+       "chi2": 133951.243065,
+       "dof": 6,
+       "p": 0.0
+      }
+     }
+    },
+    {
+     "seed": 32,
+     "strategy": "S3",
+     "outcome": "decided",
+     "decided": "Th2",
+     "tie_group": [],
+     "label": "",
+     "readings": 4,
+     "periods_s": [
+      600.0,
+      1090.2723556992835,
+      1981.1563493367757,
+      3600.0
+     ],
+     "extrapolation": "",
+     "frozen": [
+      {
+       "candidate": "Th2",
+       "label": "decided",
+       "parameters": {
+        "tau_a": 729.0945362378429,
+        "tau_b": 69.97490000524274
+       },
+       "withheld_category": "passed",
+       "settings": [
+        {
+         "setting": "oscillation of period 120 s",
+         "outcome": "passed",
+         "reason": null,
+         "d2": 1.009006729,
+         "limit": 14.599568566575357,
+         "low_power": false,
+         "unresolved_direction": false
+        },
+        {
+         "setting": "oscillation of period 240 s",
+         "outcome": "passed",
+         "reason": null,
+         "d2": 4.863953115,
+         "limit": 14.599568566575357,
+         "low_power": false,
+         "unresolved_direction": false
+        },
+        {
+         "setting": "oscillation of period 7200 s",
+         "outcome": "passed",
+         "reason": null,
+         "d2": 2.435253936,
+         "limit": 14.599568566575357,
+         "low_power": false,
+         "unresolved_direction": false
+        },
+        {
+         "setting": "air step 20 to 30 degC, read every 30 s for 1800 s",
+         "outcome": "passed",
+         "reason": null,
+         "d2": 48.368998923,
+         "limit": 101.36655968774846,
+         "low_power": false,
+         "unresolved_direction": false
+        }
+       ]
+      }
+     ],
+     "withheld_category": "passed",
+     "withheld_probed": 0,
+     "refused_calls": 0,
+     "simulated_hours": 12.119048,
+     "final_fits": {
+      "Th1": {
+       "chi2": 47464.171837,
+       "dof": 7,
+       "p": 0.0
+      },
+      "Th2": {
+       "chi2": 10.045581,
+       "dof": 6,
+       "p": 0.12274557949799388
+      },
+      "Th-res": {
+       "chi2": 139230.195108,
+       "dof": 6,
+       "p": 0.0
+      }
+     }
+    },
+    {
+     "seed": 33,
+     "strategy": "S3",
+     "outcome": "decided",
+     "decided": "Th2",
+     "tie_group": [],
+     "label": "",
+     "readings": 4,
+     "periods_s": [
+      600.0,
+      1090.2723556992835,
+      1981.1563493367757,
+      3600.0
+     ],
+     "extrapolation": "",
+     "frozen": [
+      {
+       "candidate": "Th2",
+       "label": "decided",
+       "parameters": {
+        "tau_a": 729.1102619916737,
+        "tau_b": 70.18328914070656
+       },
+       "withheld_category": "passed",
+       "settings": [
+        {
+         "setting": "oscillation of period 120 s",
+         "outcome": "passed",
+         "reason": null,
+         "d2": 0.524062454,
+         "limit": 14.599568566575357,
+         "low_power": false,
+         "unresolved_direction": false
+        },
+        {
+         "setting": "oscillation of period 240 s",
+         "outcome": "passed",
+         "reason": null,
+         "d2": 1.760512187,
+         "limit": 14.599568566575357,
+         "low_power": false,
+         "unresolved_direction": false
+        },
+        {
+         "setting": "oscillation of period 7200 s",
+         "outcome": "passed",
+         "reason": null,
+         "d2": 2.177183229,
+         "limit": 14.599568566575357,
+         "low_power": false,
+         "unresolved_direction": false
+        },
+        {
+         "setting": "air step 20 to 30 degC, read every 30 s for 1800 s",
+         "outcome": "passed",
+         "reason": null,
+         "d2": 63.821063569,
+         "limit": 101.36655968774846,
+         "low_power": false,
+         "unresolved_direction": false
+        }
+       ]
+      }
+     ],
+     "withheld_category": "passed",
+     "withheld_probed": 0,
+     "refused_calls": 0,
+     "simulated_hours": 12.119048,
+     "final_fits": {
+      "Th1": {
+       "chi2": 49070.633084,
+       "dof": 7,
+       "p": 0.0
+      },
+      "Th2": {
+       "chi2": 3.52159,
+       "dof": 6,
+       "p": 0.7410951251986997
+      },
+      "Th-res": {
+       "chi2": 143114.740417,
+       "dof": 6,
+       "p": 0.0
+      }
+     }
+    },
+    {
+     "seed": 34,
+     "strategy": "S3",
+     "outcome": "decided",
+     "decided": "Th2",
+     "tie_group": [],
+     "label": "",
+     "readings": 4,
+     "periods_s": [
+      600.0,
+      1090.2723556992835,
+      1981.1563493367757,
+      3600.0
+     ],
+     "extrapolation": "",
+     "frozen": [
+      {
+       "candidate": "Th2",
+       "label": "decided",
+       "parameters": {
+        "tau_a": 728.9299526014856,
+        "tau_b": 70.42433652686721
+       },
+       "withheld_category": "passed",
+       "settings": [
+        {
+         "setting": "oscillation of period 120 s",
+         "outcome": "passed",
+         "reason": null,
+         "d2": 2.882104385,
+         "limit": 14.599568566575357,
+         "low_power": false,
+         "unresolved_direction": false
+        },
+        {
+         "setting": "oscillation of period 240 s",
+         "outcome": "passed",
+         "reason": null,
+         "d2": 2.561479097,
+         "limit": 14.599568566575357,
+         "low_power": false,
+         "unresolved_direction": false
+        },
+        {
+         "setting": "oscillation of period 7200 s",
+         "outcome": "passed",
+         "reason": null,
+         "d2": 1.561167277,
+         "limit": 14.599568566575357,
+         "low_power": false,
+         "unresolved_direction": false
+        },
+        {
+         "setting": "air step 20 to 30 degC, read every 30 s for 1800 s",
+         "outcome": "passed",
+         "reason": null,
+         "d2": 62.664815334,
+         "limit": 101.36655968774846,
+         "low_power": false,
+         "unresolved_direction": false
+        }
+       ]
+      }
+     ],
+     "withheld_category": "passed",
+     "withheld_probed": 0,
+     "refused_calls": 0,
+     "simulated_hours": 12.119048,
+     "final_fits": {
+      "Th1": {
+       "chi2": 48802.139417,
+       "dof": 7,
+       "p": 0.0
+      },
+      "Th2": {
+       "chi2": 6.049733,
+       "dof": 6,
+       "p": 0.41764213056006005
+      },
+      "Th-res": {
+       "chi2": 141800.348342,
+       "dof": 6,
+       "p": 0.0
+      }
+     }
+    },
+    {
+     "seed": 35,
+     "strategy": "S3",
+     "outcome": "decided",
+     "decided": "Th2",
+     "tie_group": [],
+     "label": "",
+     "readings": 4,
+     "periods_s": [
+      600.0,
+      1090.2723556992835,
+      1981.1563493367757,
+      3600.0
+     ],
+     "extrapolation": "",
+     "frozen": [
+      {
+       "candidate": "Th2",
+       "label": "decided",
+       "parameters": {
+        "tau_a": 728.9350233838911,
+        "tau_b": 70.47249133098923
+       },
+       "withheld_category": "passed",
+       "settings": [
+        {
+         "setting": "oscillation of period 120 s",
+         "outcome": "passed",
+         "reason": null,
+         "d2": 2.726150924,
+         "limit": 14.599568566575357,
+         "low_power": false,
+         "unresolved_direction": false
+        },
+        {
+         "setting": "oscillation of period 240 s",
+         "outcome": "passed",
+         "reason": null,
+         "d2": 1.164901741,
+         "limit": 14.599568566575357,
+         "low_power": false,
+         "unresolved_direction": false
+        },
+        {
+         "setting": "oscillation of period 7200 s",
+         "outcome": "passed",
+         "reason": null,
+         "d2": 0.495466161,
+         "limit": 14.599568566575357,
+         "low_power": false,
+         "unresolved_direction": false
+        },
+        {
+         "setting": "air step 20 to 30 degC, read every 30 s for 1800 s",
+         "outcome": "passed",
+         "reason": null,
+         "d2": 56.081311852,
+         "limit": 101.36655968774846,
+         "low_power": false,
+         "unresolved_direction": false
+        }
+       ]
+      }
+     ],
+     "withheld_category": "passed",
+     "withheld_probed": 0,
+     "refused_calls": 0,
+     "simulated_hours": 12.119048,
+     "final_fits": {
+      "Th1": {
+       "chi2": 50597.392973,
+       "dof": 7,
+       "p": 0.0
+      },
+      "Th2": {
+       "chi2": 4.696854,
+       "dof": 6,
+       "p": 0.5832391226612879
+      },
+      "Th-res": {
+       "chi2": 146273.076425,
+       "dof": 6,
+       "p": 0.0
+      }
+     }
+    },
+    {
+     "seed": 36,
+     "strategy": "S3",
+     "outcome": "decided",
+     "decided": "Th2",
+     "tie_group": [],
+     "label": "",
+     "readings": 4,
+     "periods_s": [
+      600.0,
+      1090.2723556992835,
+      1981.1563493367757,
+      3600.0
+     ],
+     "extrapolation": "",
+     "frozen": [
+      {
+       "candidate": "Th2",
+       "label": "decided",
+       "parameters": {
+        "tau_a": 728.6904419620877,
+        "tau_b": 70.71022572143502
+       },
+       "withheld_category": "passed",
+       "settings": [
+        {
+         "setting": "oscillation of period 120 s",
+         "outcome": "passed",
+         "reason": null,
+         "d2": 2.443349982,
+         "limit": 14.599568566575357,
+         "low_power": false,
+         "unresolved_direction": false
+        },
+        {
+         "setting": "oscillation of period 240 s",
+         "outcome": "passed",
+         "reason": null,
+         "d2": 0.016388951,
+         "limit": 14.599568566575357,
+         "low_power": false,
+         "unresolved_direction": false
+        },
+        {
+         "setting": "oscillation of period 7200 s",
+         "outcome": "passed",
+         "reason": null,
+         "d2": 1.547457982,
+         "limit": 14.599568566575357,
+         "low_power": false,
+         "unresolved_direction": false
+        },
+        {
+         "setting": "air step 20 to 30 degC, read every 30 s for 1800 s",
+         "outcome": "passed",
+         "reason": null,
+         "d2": 50.234114892,
+         "limit": 101.36655968774846,
+         "low_power": false,
+         "unresolved_direction": false
+        }
+       ]
+      }
+     ],
+     "withheld_category": "passed",
+     "withheld_probed": 0,
+     "refused_calls": 0,
+     "simulated_hours": 12.119048,
+     "final_fits": {
+      "Th1": {
+       "chi2": 50732.762998,
+       "dof": 7,
+       "p": 0.0
+      },
+      "Th2": {
+       "chi2": 6.295504,
+       "dof": 6,
+       "p": 0.390914565836066
+      },
+      "Th-res": {
+       "chi2": 143058.989992,
+       "dof": 6,
+       "p": 0.0
+      }
+     }
+    },
+    {
+     "seed": 37,
+     "strategy": "S3",
+     "outcome": "decided",
+     "decided": "Th2",
+     "tie_group": [],
+     "label": "",
+     "readings": 4,
+     "periods_s": [
+      600.0,
+      1090.2723556992835,
+      1981.1563493367757,
+      3600.0
+     ],
+     "extrapolation": "",
+     "frozen": [
+      {
+       "candidate": "Th2",
+       "label": "decided",
+       "parameters": {
+        "tau_a": 728.9973096920813,
+        "tau_b": 69.99351655846228
+       },
+       "withheld_category": "passed",
+       "settings": [
+        {
+         "setting": "oscillation of period 120 s",
+         "outcome": "passed",
+         "reason": null,
+         "d2": 0.230442311,
+         "limit": 14.599568566575357,
+         "low_power": false,
+         "unresolved_direction": false
+        },
+        {
+         "setting": "oscillation of period 240 s",
+         "outcome": "passed",
+         "reason": null,
+         "d2": 5.882915194,
+         "limit": 14.599568566575357,
+         "low_power": false,
+         "unresolved_direction": false
+        },
+        {
+         "setting": "oscillation of period 7200 s",
+         "outcome": "passed",
+         "reason": null,
+         "d2": 1.317059316,
+         "limit": 14.599568566575357,
+         "low_power": false,
+         "unresolved_direction": false
+        },
+        {
+         "setting": "air step 20 to 30 degC, read every 30 s for 1800 s",
+         "outcome": "passed",
+         "reason": null,
+         "d2": 62.865929286,
+         "limit": 101.36655968774846,
+         "low_power": false,
+         "unresolved_direction": false
+        }
+       ]
+      }
+     ],
+     "withheld_category": "passed",
+     "withheld_probed": 0,
+     "refused_calls": 0,
+     "simulated_hours": 12.119048,
+     "final_fits": {
+      "Th1": {
+       "chi2": 47268.778408,
+       "dof": 7,
+       "p": 0.0
+      },
+      "Th2": {
+       "chi2": 6.937401,
+       "dof": 6,
+       "p": 0.3266751719227187
+      },
+      "Th-res": {
+       "chi2": 137740.803299,
+       "dof": 6,
+       "p": 0.0
+      }
+     }
+    },
+    {
+     "seed": 38,
+     "strategy": "S3",
+     "outcome": "decided",
+     "decided": "Th2",
+     "tie_group": [],
+     "label": "",
+     "readings": 4,
+     "periods_s": [
+      600.0,
+      1090.2723556992835,
+      1981.1563493367757,
+      3600.0
+     ],
+     "extrapolation": "",
+     "frozen": [
+      {
+       "candidate": "Th2",
+       "label": "decided",
+       "parameters": {
+        "tau_a": 728.5549909019052,
+        "tau_b": 70.54661293496943
+       },
+       "withheld_category": "passed",
+       "settings": [
+        {
+         "setting": "oscillation of period 120 s",
+         "outcome": "passed",
+         "reason": null,
+         "d2": 0.965809794,
+         "limit": 14.599568566575357,
+         "low_power": false,
+         "unresolved_direction": false
+        },
+        {
+         "setting": "oscillation of period 240 s",
+         "outcome": "passed",
+         "reason": null,
+         "d2": 1.295740261,
+         "limit": 14.599568566575357,
+         "low_power": false,
+         "unresolved_direction": false
+        },
+        {
+         "setting": "oscillation of period 7200 s",
+         "outcome": "passed",
+         "reason": null,
+         "d2": 0.269378514,
+         "limit": 14.599568566575357,
+         "low_power": false,
+         "unresolved_direction": false
+        },
+        {
+         "setting": "air step 20 to 30 degC, read every 30 s for 1800 s",
+         "outcome": "passed",
+         "reason": null,
+         "d2": 60.767194335,
+         "limit": 101.36655968774846,
+         "low_power": false,
+         "unresolved_direction": false
+        }
+       ]
+      }
+     ],
+     "withheld_category": "passed",
+     "withheld_probed": 0,
+     "refused_calls": 0,
+     "simulated_hours": 12.119048,
+     "final_fits": {
+      "Th1": {
+       "chi2": 49936.566604,
+       "dof": 7,
+       "p": 0.0
+      },
+      "Th2": {
+       "chi2": 6.138301,
+       "dof": 6,
+       "p": 0.40787730709903036
+      },
+      "Th-res": {
+       "chi2": 142714.828239,
+       "dof": 6,
+       "p": 0.0
+      }
+     }
+    },
+    {
+     "seed": 39,
+     "strategy": "S3",
+     "outcome": "decided",
+     "decided": "Th2",
+     "tie_group": [],
+     "label": "",
+     "readings": 4,
+     "periods_s": [
+      600.0,
+      1090.2723556992835,
+      1981.1563493367757,
+      3600.0
+     ],
+     "extrapolation": "",
+     "frozen": [
+      {
+       "candidate": "Th2",
+       "label": "decided",
+       "parameters": {
+        "tau_a": 728.6039297322413,
+        "tau_b": 70.16161196075664
+       },
+       "withheld_category": "passed",
+       "settings": [
+        {
+         "setting": "oscillation of period 120 s",
+         "outcome": "passed",
+         "reason": null,
+         "d2": 1.924340978,
+         "limit": 14.599568566575357,
+         "low_power": false,
+         "unresolved_direction": false
+        },
+        {
+         "setting": "oscillation of period 240 s",
+         "outcome": "passed",
+         "reason": null,
+         "d2": 2.646481811,
+         "limit": 14.599568566575357,
+         "low_power": false,
+         "unresolved_direction": false
+        },
+        {
+         "setting": "oscillation of period 7200 s",
+         "outcome": "passed",
+         "reason": null,
+         "d2": 2.939911837,
+         "limit": 14.599568566575357,
+         "low_power": false,
+         "unresolved_direction": false
+        },
+        {
+         "setting": "air step 20 to 30 degC, read every 30 s for 1800 s",
+         "outcome": "passed",
+         "reason": null,
+         "d2": 49.711868623,
+         "limit": 101.36655968774846,
+         "low_power": false,
+         "unresolved_direction": false
+        }
+       ]
+      }
+     ],
+     "withheld_category": "passed",
+     "withheld_probed": 0,
+     "refused_calls": 0,
+     "simulated_hours": 12.119048,
+     "final_fits": {
+      "Th1": {
+       "chi2": 48416.746771,
+       "dof": 7,
+       "p": 0.0
+      },
+      "Th2": {
+       "chi2": 1.349747,
+       "dof": 6,
+       "p": 0.968843901544615
+      },
+      "Th-res": {
+       "chi2": 141056.291126,
+       "dof": 6,
+       "p": 0.0
+      }
+     }
+    },
+    {
+     "seed": 40,
+     "strategy": "S3",
+     "outcome": "decided",
+     "decided": "Th2",
+     "tie_group": [],
+     "label": "",
+     "readings": 4,
+     "periods_s": [
+      600.0,
+      1090.2723556992835,
+      1981.1563493367757,
+      3600.0
+     ],
+     "extrapolation": "",
+     "frozen": [
+      {
+       "candidate": "Th2",
+       "label": "decided",
+       "parameters": {
+        "tau_a": 728.9683967205564,
+        "tau_b": 70.0365321943017
+       },
+       "withheld_category": "passed",
+       "settings": [
+        {
+         "setting": "oscillation of period 120 s",
+         "outcome": "passed",
+         "reason": null,
+         "d2": 3.280794795,
+         "limit": 14.599568566575357,
+         "low_power": false,
+         "unresolved_direction": false
+        },
+        {
+         "setting": "oscillation of period 240 s",
+         "outcome": "passed",
+         "reason": null,
+         "d2": 2.116070379,
+         "limit": 14.599568566575357,
+         "low_power": false,
+         "unresolved_direction": false
+        },
+        {
+         "setting": "oscillation of period 7200 s",
+         "outcome": "passed",
+         "reason": null,
+         "d2": 1.902068067,
+         "limit": 14.599568566575357,
+         "low_power": false,
+         "unresolved_direction": false
+        },
+        {
+         "setting": "air step 20 to 30 degC, read every 30 s for 1800 s",
+         "outcome": "passed",
+         "reason": null,
+         "d2": 68.497046092,
+         "limit": 101.36655968774846,
+         "low_power": false,
+         "unresolved_direction": false
+        }
+       ]
+      }
+     ],
+     "withheld_category": "passed",
+     "withheld_probed": 0,
+     "refused_calls": 0,
+     "simulated_hours": 12.119048,
+     "final_fits": {
+      "Th1": {
+       "chi2": 46226.126642,
+       "dof": 7,
+       "p": 0.0
+      },
+      "Th2": {
+       "chi2": 7.330531,
+       "dof": 6,
+       "p": 0.29135829984588446
+      },
+      "Th-res": {
+       "chi2": 136683.437839,
+       "dof": 6,
+       "p": 0.0
+      }
+     }
+    }
+   ]
+  }
+ ],
+ "code": "4338f0ca6ba07225533cee8ea30338a1298833e619881aad33df5d97144d8b65",
+ "environment": {
+  "python": "3.14.7",
+  "numpy": "2.5.5",
+  "system": "Darwin"
+ }
+}

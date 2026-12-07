@@ -681,7 +681,8 @@ def _setting_label(s: Setting, scenario: Scenario) -> str:
 
 
 def _frozen(decision: rule.Decision, fits: Mapping[str, Fit]) -> list[Frozen]:
-    """Registration 8.1."""
+    """Registration 8.1 (and, for registration 12's secondary, its
+    "inconclusive (secondary)" as an inconclusive outcome)."""
     if decision.outcome == rule.DECIDED:
         assert decision.decided is not None
         return [Frozen(decision.decided, "decided", fits[decision.decided])]
@@ -689,7 +690,7 @@ def _frozen(decision: rule.Decision, fits: Mapping[str, Fit]) -> list[Frozen]:
         return [
             Frozen(c, "member of the tie group", fits[c]) for c in decision.tie_group
         ]
-    if decision.outcome == rule.INCONCLUSIVE:
+    if decision.outcome in (rule.INCONCLUSIVE, rule.SECONDARY_INCONCLUSIVE):
         names = list(decision.tie_group)
         if decision.top in names:
             names.remove(decision.top)

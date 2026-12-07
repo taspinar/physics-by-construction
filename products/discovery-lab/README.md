@@ -277,6 +277,99 @@ line, `{"header": ...}`.
   sessions with every fit, `recording-environment.jsonl.gz` and
   `<group>-environment.jsonl.gz`, are archived.
 
+### Parts 2a and 2b: the recorded track and the transfer exercise
+
+**The recorded track** (registration 12 and its addendum,
+`registration-addendum-12.md`) replays the published records R1 (the
+pilot's capacitor sweep), R2 (the series RLC export, its ring-down a
+derived record), and R3 (the two LED runs, each separately) through the
+product: one look on each record's whole development set, no selection,
+and no claim about selection. SS, the registered fit, is the primary
+method and its unscaled analysis is the outcome of record; MS5 (Issue
+#647) is a labelled secondary method with its own calibration. Each method
+also has the Birge-ratio secondary ("secondary, conditional on the
+family"). The calibration of each method comes first, then the track under
+that method, then the report of the four combinations side by side:
+
+```sh
+uv run python -m pbc.products.discovery_lab recorded-calibrate --method SS
+uv run python -m pbc.products.discovery_lab recorded-calibrate --method MS5
+uv run python -m pbc.products.discovery_lab recorded --method SS
+uv run python -m pbc.products.discovery_lab recorded --method MS5
+uv run python -m pbc.products.discovery_lab recorded-report
+```
+
+They write `results/registered-2a/calibration-recorded-ss.json`,
+`calibration-recorded-ms5.json`, `recorded-ss.json`, and
+`recorded-ms5.json` there, each named with its SHA-256 in the
+`manifest.yaml` beside them (the ledgers of every analysis go to
+`results/registered-2a/recorded-<method>-ledgers/`, which Git ignores), and
+`recorded-report` writes `results/recorded-report.md` with one figure of
+the withheld evaluation per record. `--results DIR` writes to a directory
+of your own instead, without a manifest. Each record, R3's second run
+included, has its own calibration simulated with its own SEs. The candidate receives only
+the `raw.csv` rows of the development records and each capture's
+frequency, amplitude, sample rate, sample count, and declared series
+resistance; the withheld records are read after the freeze. The published
+records are read only.
+
+**The transfer exercise** (registration 13) carries the method to a thermal
+system in simulation: TH-a the bare aluminium sphere and TH-b the sphere in
+its sheath, from `pbc.discovery.thermal_transfer`, unchanged; the
+candidates Th1 (first order), Th2 (two real poles), and Th-res (the
+circuit's resonant form, Q 0.5 to 10); the one tool `oscillate_air` bounded
+to periods of 600 to 3600 s; withheld the periods 120, 240, and 7200 s,
+the air step, and (TH-a) the hot start at 600 °C. The fits are SS:
+
+```sh
+uv run python -m pbc.products.discovery_lab thermal-calibrate
+uv run python -m pbc.products.discovery_lab thermal
+uv run python -m pbc.products.discovery_lab thermal-report
+```
+
+They write `results/registered-2b/calibration-thermal.json` and
+`thermal.json` (40 sessions per scenario with the counts of each outcome
+and of each withheld setting's outcome, aggregated and per frozen
+candidate; no count is a requirement) with their `manifest.yaml`, and
+`thermal-report` writes `results/thermal-report.md` with
+`fig-thermal-transfer.svg`. The thermal calibration continues the one
+generator of registration 4.2 after part 1's calibrations and the recorded
+designs' (which it reads from the published records: their settings and
+SEs, never a fit).
+
+Parts 2a and 2b were computed once, in the registered order, on 2026-12-06,
+from the committed code `bb14a06`; their files are committed in
+`results/registered-2a/` and `results/registered-2b/` with their
+manifests. To run the commands yourself without touching them, pass
+`--results DIR`. Every outcome is shown as computed; nothing here explains
+a difference.
+
+- **Part 2a, the outcome of record** ((i), SS unscaled): R1, R2, R3 run 1,
+  and R3 run 2 each end "outside the family", and the frozen best member
+  (F4 on R1 and R2, F0 on both R3 runs) fails its withheld evaluation on
+  each record.
+- **Part 2a, the other registered combinations** (labelled; they never
+  change the outcome of record): (ii) SS Birge-scaled ends "inconclusive
+  (secondary)" with R = {F2, F4} on R1 and R2, "decided" (F0) on R3 run 1,
+  and "inconclusive (secondary)" with R = {F0, F6'} on R3 run 2. (iii) MS5
+  unscaled gives the outcomes of (i) on every record; (iv) MS5
+  Birge-scaled gives those of (ii). Beside every MS5 result stand MS5's
+  limits (item 4 of the addendum to registration 12, in full in
+  `recorded-report.md`): MS5 is post hoc and supported on the follow-up's
+  confirmatory seeds only, on simulated sessions; under it C3 fails at
+  couplings where it passes under SS and neither negative result of part 1
+  is reversed; it is less reproducible across processor environments; it
+  costs 3.7 to 5.1 times SS's computing time per fit; and its calibration
+  differs from SS's with no registered analysis establishing the cause.
+  `recorded-report` gives each frozen candidate's withheld evaluation per
+  combination.
+- **Part 2b** (SS): on TH-a all 40 sessions end "decided" (Th1); the
+  withheld oscillations of 120 s and 7200 s and the air step pass in 40 of
+  40, the oscillation of 240 s passes in 38 and fails in 2, and the hot
+  start at 600 °C fails in 40 of 40. On TH-b all 40 sessions end
+  "decided" (Th2) and every withheld setting passes in 40 of 40. Th-res is
+  decided, or in an outcome's group, in no session.
+
 ## Limits
 
 - Every scenario of part 1 is **simulated**: a simulated experiment on a
@@ -294,6 +387,22 @@ line, `{"header": ...}`.
 - The fits start from the registered start grid; where a fit misses its
   global minimum, the outcome is reported as computed (the plan,
   "Discoveries").
+- The recorded track (part 2a) is a replay of published data with a split
+  fixed after the outcomes of SA9 and RR8 were published: not a blind test.
+  Its outcome of record is the SS primary as computed, whatever it is,
+  "outside the family" included; the Birge-ratio secondary is conditional
+  on the family and never changes it, and an MS5 result never does either.
+  R2's withheld ring-down is a derived record (f0 and Q from
+  `measurements.csv`), not recomputed from raw. The probe's capacitance is
+  absorbed in the identified C and f0. Before the registered look, while
+  the files' formats were read to write the code, a few published values
+  were displayed (two rows of R2's `measurements.csv`, the G1 column of
+  both R3 runs, about 30 raw sample rows of the pilot); nothing was
+  computed from them, and the report states it as a limitation.
+- The transfer exercise (part 2b) is the exact thermal-electrical RC
+  analogy in simulation: it supports no claim about other mathematical
+  structures, real thermal data, or physical understanding beyond the
+  analogy. Thermal hardware is out of scope.
 
 ## Limitations of the registered results of part 1
 
