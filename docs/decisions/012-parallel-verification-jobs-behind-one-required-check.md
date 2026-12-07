@@ -7,7 +7,9 @@
 kept as it was written. In force from this record: decision 1 as ADR 017
 decision 7 and ADR 020 decision 5 amended it, decisions 2, 4, 5, 6, and 7,
 and decision 9 for every job but `build`, which has had 120 minutes since
-2026-11-04 (ADR 014's status; the 60 minutes named below are history).
+2026-11-04 (ADR 014's status; the 60 minutes named below are history), and
+`code`, which has had 60 minutes since the owner's decision of 2026-12-07
+(Issue #695).
 Superseded in part: decision 3's table (the `integration` job is three jobs
 since F119, `e2e` is a matrix of three parts, and a `base` job publishes the
 base of ADR 014 decision 2); decision 8's budget by ADR 015 and ADR 020

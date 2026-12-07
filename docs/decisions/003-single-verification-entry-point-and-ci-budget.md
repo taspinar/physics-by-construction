@@ -11,7 +11,8 @@ decision record (with coverage evidence, ADR 017 decision 8), and decision 7
 as ADR 005 moved the self-tests. Superseded in part: decision 2 (one job) by
 ADR 012; the rows of decision 5 by ADR 015 (the typical pull request), ADR
 012 decision 9 and ADR 014's status (the job timeout, 120 minutes for the
-`build` job since 2026-11-04; the 60 minutes named below are history), and
+`build` job since 2026-11-04; the 60 minutes named below are history; 60
+minutes for the job `code` since 2026-12-07, Issue #695), and
 ADR 020's addendum of 2026-11-05 (the lesson page); the standing obligation
 of decision 6's order of responses by ADR 020 decision 6.
 
