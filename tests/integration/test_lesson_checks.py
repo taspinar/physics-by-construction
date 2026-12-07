@@ -1144,6 +1144,86 @@ def test_a_products_fixture_location_holds_nothing_but_traces(
     assert rules(lesson_checks.check_committed_files(repository)) == {"product-layout"}
 
 
+# The one metering file of a product beside its traces (ADR 022 decision 8
+# as amended on 2026-12-07, Issue #667).
+_METERING = (
+    '{"runs": {"live-task-development-1.json": {"cost_eur": 0.1}},'
+    ' "freeze": {"candidate": "abc"}}'
+)
+_LIVE = "products/testbench/fixtures/live-task-development-1.json"
+
+
+def test_one_metering_file_beside_its_traces_is_accepted(
+    make_repository: Repository,
+):
+    repository = make_repository(
+        files={
+            _LIVE: _TRACE,
+            "products/testbench/fixtures/live-metering.json": _METERING,
+            "products/physics-lab/fixtures/live-task-development-1.json": _TRACE,
+            "products/physics-lab/fixtures/live-metering.json": (
+                '{"runs": {"live-task-development-1.json": {}}}'
+            ),
+        }
+    )
+
+    assert lesson_checks.check_committed_files(repository) == []
+
+
+@pytest.mark.parametrize(
+    "files",
+    [
+        # A second metering file of the same product.
+        {
+            "products/testbench/fixtures/live-metering.json": _METERING,
+            "products/testbench/fixtures/other-metering.json": '{"runs": {}}',
+        },
+        # A run named with no trace beside it.
+        {
+            "products/testbench/fixtures/live-metering.json": (
+                '{"runs": {"live-task-sealed-1.json": {}}}'
+            )
+        },
+        # Another key: an output stored under a metering file's name.
+        {
+            "products/testbench/fixtures/live-metering.json": (
+                '{"runs": {}, "scores": [1, 2]}'
+            )
+        },
+        {"products/testbench/fixtures/live-metering.json": "[1, 2]"},
+        {"products/testbench/fixtures/live-metering.json": "not json"},
+    ],
+    ids=["second", "no-trace", "other-key", "not-an-object", "not-json"],
+)
+def test_a_metering_file_that_is_not_the_one_beside_its_traces_is_reported(
+    make_repository: Repository, files: dict[str, str]
+):
+    repository = make_repository(files={_LIVE: _TRACE, **files})
+
+    violations = lesson_checks.check_committed_files(repository)
+    assert rules(violations) == {"product-layout"}
+    assert len(violations) == 1
+
+
+@pytest.mark.parametrize(
+    "path",
+    [
+        "products/testbench/live-metering.json",
+        "products/testbench/live/live-metering.json",
+        "products/testbench/fixtures/live/live-metering.json",
+    ],
+)
+def test_a_metering_file_away_from_the_traces_is_reported(
+    make_repository: Repository, path: str
+):
+    repository = make_repository(files={_LIVE: _TRACE, path: _METERING})
+
+    assert rules(lesson_checks.check_committed_files(repository)) & {
+        "committed-artifact",
+        "product-layout",
+    }
+
+
 def test_the_learner_material_of_a_product_is_accepted(make_repository: Repository):
     repository = make_repository(
         files={

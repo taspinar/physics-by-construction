@@ -1595,8 +1595,8 @@ scope.
 Part 1 of F151 delivers the product, its fixtures, and its tests, under the
 plan `.agents/plans/667-testbench.md` and the owner's decisions Q1 to Q8 of
 2026-12-04. The live evaluation (recorded by the supervisor, after this part
-merges), the capstone page AE7 with the remaining learner documents and the
-starter (part 2), and the starter's pin follow. The package is
+merged), the capstone page AE7 with the remaining learner documents and the
+starter (part 2, the section after this one), and the starter's pin follow. The package is
 `pbc.products.testbench`; the learner's material is
 `products/testbench/README.md`.
 
@@ -1672,3 +1672,54 @@ binding and marks a final that is not bound `invalid` with the reason; no
 trace is overwritten; a provider's error ends and saves the run with its
 class. The tests exercise it with a client that is not a
 model.
+
+## The Scientific Agent Testbench, part 2: the live evaluation and the capstone page AE7 (F151, Issue #667, 2026-12-07)
+
+Part 2 of F151 commits the live evaluation, the capstone page AE7, the
+learner documents, and the starter, under the plan
+`.agents/plans/667-testbench.md` ("The page AE7 (part 2)" and "Part 2 as
+built") and the owner's decision of 2026-12-07 on Issue #673.
+
+**The live evaluation.** The supervisor session recorded it on 2026-12-07
+from the merged commit of part 1 with
+`products/testbench/examples/evaluation-live.toml` as shipped: 28
+development runs, the freeze (candidate digest `b44a12c369aa…`), and 8
+sealed runs of `claude-opus-5-5` through the Anthropic API, metered at EUR 4
+and EUR 20 per million input and output tokens (the list prices in USD at 1
+USD = 1 EUR, an upper bound), EUR 3.48 in all, with no provider error and
+no stop. Its account, including a first attempt set aside on the owner's
+decision after an empty credit balance, is in
+`products/testbench/README.md`, "The recording of 2026-12-07, as it
+happened". The 36 traces and the metering file were moved unchanged into
+`products/testbench/fixtures/`: the freeze binds the traces by name and
+SHA-256, and `tests/unit/test_testbench.py` shows the sealed runs bound to
+it after the move and pins the metering file's SHA-256.
+
+**The metering file beside the traces** (ADR 022 decision 8, the amendment
+of 2026-12-07, the owner's option a on Issue #673). A product's fixture
+location admits one metering file, `<prefix>-metering.json`: a JSON object
+of `runs` and `freeze` only, every run a trace beside it. The
+committed-artifact check (`tests/support/lesson_checks.py`) admits it on
+these conditions and reports a second metering file, another key, a run
+without a trace, and a metering file anywhere else.
+
+**The page AE7** (`site/lessons/agents-llm/27-scientific-agent-testbench/`,
+its experiment `pbc.mechanics.experiments.scientific_agent_testbench`)
+replays the live evaluation in the build, calls no model, shows one run
+with its recorded messages labelled, the per-task tables, the sealed
+finals with their binding, the earlier recorded runs apart, and a
+regression found between two scripted versions (which are not models). It
+is the third page that runs a product: the products boundary test holds it
+and its experiment to `AE7_PRODUCT_MODULES`, and follows every import of
+those, at any depth, to show that neither command line, no local server, no
+provider client, and no live adapter is reached. Its lesson order in
+`agents-llm` is 27; F148's page MD10, not yet on `main`, also takes 27, and
+whichever of the two merges second takes 28.
+
+**The learner material.** `products/testbench/README.md` (the brief and the
+scientific acceptance criteria), `WORKFLOW.md`, `RUBRIC.md`, `ROUTES.md`,
+and the starter `products/testbench/starter/` with a `pending` pin: one
+marked place, the candidate's client, and five tests that record its runs
+through the harness offline and evaluate them. The `starters` check runs
+them against the current tree and names the skip at the pin; the first pin
+bump follows the merge of this part.

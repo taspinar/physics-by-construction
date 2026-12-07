@@ -8,12 +8,16 @@ classifies the failures, runs one sealed final evaluation of the frozen
 candidate, and finds a regression between two versions of a candidate from
 the records.
 
-**Part 1 of the Issue.** This is the product with its fixtures and tests.
-The traces under `fixtures/` were written by a scripted policy, **not a
-model**: every trace says "placeholder: scripted policy, not a model", and
-every report says that no model has been evaluated. The live evaluation of
-the default candidate, the capstone page, the remaining learner documents,
-and the starter follow in part 2.
+**What is committed.** Two sets of traces in `fixtures/`, each replayed by
+the build and never recorded by it. The 36 runs of the **live evaluation**
+(`live-*.json`) are the default candidate's: the model `claude-opus-5-5`
+through the physics lab's agent route, recorded once on 2026-12-07 by the
+supervisor session, with their metering file `fixtures/live-metering.json` (tokens,
+EUR, and the freeze). The 36 traces of the **scripted placeholder**
+(`placeholder-*.json`) were written by a scripted policy, **not a model**:
+every trace and every report of them says "placeholder: scripted policy,
+not a model". The capstone page AE7 shows the live evaluation; the learner
+material is `WORKFLOW.md`, `RUBRIC.md`, `ROUTES.md`, and the starter.
 
 **What it is not.** Not a benchmark of record and not a leaderboard: one
 candidate, a public task set a model may know, few repeats, wide
@@ -21,12 +25,43 @@ intervals, and no test of a difference between the candidate and a
 baseline. **What is evaluated is the full agent configuration, not the
 model alone.** No report shows a score combined over tasks.
 
+## The brief
+
+An evaluation instrument for agents that a learner runs on their own
+machine: it evaluates a supplied agent configuration on conceptual,
+picture, and experiment tasks of this path, beside non-agent comparisons,
+and reports what the records show per task, with the uncertainty of few
+repeats, the cost, and the failures, and one sealed final evaluation of the
+frozen candidate.
+
+## The scientific acceptance criteria
+
+1. **Per task, never one number.** Every report shows per-task results with
+   both comparisons, an interval, the cost, and the failures; no line, row,
+   or figure combines the scores of different tasks.
+2. **Scores are the evaluator's.** Every score is recomputed from the
+   replayed run; the candidate's claims are shown apart, unverified.
+3. **Invalid attempts detected.** A replay mismatch, a missing trace, and a
+   sealed run not bound to the freeze are reported as such, never scored.
+4. **The sealed run after a recorded freeze.** The freeze is written
+   between the development and the sealed runs, and every final run is
+   checked against it.
+5. **A regression found from the records.** Two versions of a candidate are
+   compared per task, and a comparison that is not meaningful is refused.
+6. **Offline after the recording.** The evaluation, the report, and the
+   tests run from the committed traces without a provider, a key, or a
+   device.
+
 ## Run it
 
     uv run --locked python -m pbc.products.testbench tasks
+    uv run --locked python -m pbc.products.testbench evaluate \
+        --evaluation products/testbench/examples/evaluation-live.toml --out testbench-live
     uv run --locked python -m pbc.products.testbench evaluate --out testbench-run
 
-`evaluate` replays the committed traces through the ADR 004 harness,
+`evaluate` replays the committed traces (with `evaluation-live.toml` the
+live evaluation, by default the scripted placeholder) through the ADR 004
+harness,
 recomputes every score, computes the baselines, and writes the export to
 `testbench-run/`: `report.html` (static, opens from disk, no script),
 `report.md` with the figures, `run.json`, `attempts.csv`, `scores.csv`,
@@ -99,24 +134,21 @@ build, a check, CI, or an implementer session; the provider is imported
 only by the command line's `record`.
 
 The live recording has its own evaluation file,
-`examples/evaluation-live.toml`, recorded from the merged commit of part 1.
-It keeps the candidate, the sealed split, the repeats, and the
-`[recording]` rules of `examples/evaluation.toml`, and differs from it in
-three lines only: the prefix `live`, the fixtures directory live (beside
-fixtures, so that no live trace is named or written where the 36
-placeholder traces are), and under `[evaluation]` the metering file
-live-metering.json beside it. The placeholders' file is not for the live
-recording: `record` would refuse its first run ("exists: a recorded run is
-never re-run silently") and `freeze` would refuse because the placeholder
-sealed traces exist. Every command of the live evaluation names the live
-file with `--evaluation`, and `--metering` is the same file as its
+`examples/evaluation-live.toml`. It keeps the candidate, the sealed split,
+the repeats, and the `[recording]` rules of `examples/evaluation.toml`, and
+differs from it in two lines only: the prefix `live`, so that no live trace
+is named like a placeholder, and under `[evaluation]` the metering file
+`fixtures/live-metering.json`. The traces are in `fixtures/`, the product's
+one replay location, and the metering file beside them (ADR 022 decision 8,
+the amendment of 2026-12-07). Every command of the live evaluation names
+the live file with `--evaluation`, and `--metering` is the same file as its
 `[evaluation]` `metering`: the evaluator reads the cost and the freeze from
 there only, and marks a sealed final it cannot bind to the freeze
 `invalid`. Run from the repository's root:
 
     uv run --locked --extra anthropic python -m pbc.products.testbench record \
         --evaluation products/testbench/examples/evaluation-live.toml \
-        --metering products/testbench/live-metering.json \
+        --metering products/testbench/fixtures/live-metering.json \
         --provider anthropic --split development \
         --price-in <EUR per Mtok> --price-out <EUR per Mtok> \
         --spend-ledger <file outside the repository>
@@ -127,7 +159,7 @@ runs, the freeze is recorded in the metering file:
 
     uv run --locked python -m pbc.products.testbench freeze \
         --evaluation products/testbench/examples/evaluation-live.toml \
-        --metering products/testbench/live-metering.json
+        --metering products/testbench/fixtures/live-metering.json
 
 A sealed run is recorded only after it, with `--frozen-digest` equal to the
 digest recorded under `freeze` in that file, while the candidate and the
@@ -135,23 +167,52 @@ development traces are those the freeze recorded:
 
     uv run --locked --extra anthropic python -m pbc.products.testbench record \
         --evaluation products/testbench/examples/evaluation-live.toml \
-        --metering products/testbench/live-metering.json \
+        --metering products/testbench/fixtures/live-metering.json \
         --provider anthropic --split sealed --frozen-digest <the digest> \
         --price-in <EUR per Mtok> --price-out <EUR per Mtok> \
         --spend-ledger <file outside the repository>
 
-Its metering entry carries the frozen digest, and the evaluator marks a
-final that is not bound to the freeze `invalid`. No trace is overwritten. A
-provider's error and a stop at the ceiling end the run, which is saved and
-reported with its class. The live traces and the metering file stay where
-they were written; part 2 commits them, and the evaluation of the live runs
-is `evaluate --evaluation products/testbench/examples/evaluation-live.toml`.
+Its metering entry carries the frozen digest. No trace is overwritten: with
+the live traces committed, `record` and `freeze` refuse to run again on this
+file. A provider's error and a stop at the ceiling end the run, which is
+saved and reported with its class.
 
-## Limitations of part 1
+### The recording of 2026-12-07, as it happened
 
-- Every trace is a scripted placeholder: the numbers show the evaluator
-  working, not a candidate's ability.
-- Tokens and EUR are "not recorded" until the live evaluation's metering.
+- **What was recorded.** The supervisor session, from the merged commit of
+  part 1 with `examples/evaluation-live.toml` as shipped, recorded 28
+  development runs, then the freeze (candidate digest `b44a12c369aa…`),
+  then 8 sealed runs with `--frozen-digest`. No provider error and no stop.
+  The model was `claude-opus-5-5` through the Anthropic API.
+- **Prices.** EUR 4 and EUR 20 per million input and output tokens: the
+  provider's list prices in USD on the day, taken at 1 USD = 1 EUR. The ECB
+  reference rate of 2026-12-04 was 1.0801 USD per euro, so the metered cost
+  (EUR 3.48 in all) is an upper bound.
+- **A first attempt set aside.** A first attempt met an empty credit
+  balance: three development runs of `questions-text` were saved with a
+  provider error and no model call. On the owner's decision (2026-12-07)
+  they were set aside outside the repository and recorded again; the
+  recorder's spend ledger, outside the repository, keeps their three
+  entries of EUR 0.
+- **The pilot.** The pilot was the first run of `questions-text`, at EUR
+  0.084 against the plan's estimate of EUR 0.3 to 0.6 for such a run, under
+  1.5 times its estimate, so nothing was cut. The command has no single-run
+  pilot: runs 2 and 3 of that task ran before the pilot was assessed.
+- **Where the files were written.** The recording wrote the traces to
+  the directory live of the product and the metering file beside it; part 2
+  moved both unchanged into `fixtures/` (the freeze binds the traces by
+  name and SHA-256, not by path).
+
+## Limitations
+
+- **One candidate, few repeats, public tasks.** Two or three development
+  runs and one sealed run per task; every interval is wide, no difference
+  between the candidate and a comparison is tested, and a model may have
+  seen the public problems before.
+- **The whole configuration.** The results are those of the candidate's
+  configuration (client, harness, prompts, tools), not of the model alone.
+- The scripted placeholder's numbers show the evaluator working, not a
+  candidate's ability.
 - The last digits of a recomputed number depend on the platform (the
   system's sine differs between macOS arm64 and Linux x86-64 at some
   arguments): the traces replay within a stated tolerance, the reported
@@ -161,3 +222,6 @@ is `evaluate --evaluation products/testbench/examples/evaluation-live.toml`.
   another minimum (the export's `run.json`, not the report).
 - The lessons' earlier recorded runs (Claude Code sessions of other agent
   configurations) are shown in their own section, never as the candidate's.
+- The harness refused some of the live candidate's tool calls; the records
+  show which calls and that each run continued, not why the model made
+  them.

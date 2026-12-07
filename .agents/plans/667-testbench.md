@@ -478,10 +478,11 @@ Execution details that part 1 settled, within the decisions above:
 - **Tokens and EUR** come from a metering file the evaluation names
   (`[evaluation] metering`), written by `record`. The live recording has
   its own evaluation file, `products/testbench/examples/evaluation-live.toml`
-  (review 02, MIN1; the owner's decision of 2026-12-05): prefix `live`,
-  traces in the directory live/ of the product and the metering file
-  live-metering.json beside it (both written by the recording, absent
-  until then); part 2 commits both where they were written.
+  (review 02, MIN1; the owner's decision of 2026-12-05): prefix `live`. As
+  shipped in part 1 it wrote the traces to the directory live of the
+  product and the metering file beside it; part 2 moved both unchanged
+  into `products/testbench/fixtures/` and pointed the file there (review
+  03, MIN1, deferred to Issue #673; "Part 2 as built").
 - The command line is `evaluate --evaluation <file> [--tasks ...]`, the
   repeats being part of the evaluation's file.
 - **The freeze is recorded when it is made** (review 01, M2): the command
@@ -492,6 +493,35 @@ Execution details that part 1 settled, within the decisions above:
   writes the frozen digest into the run's metering and spend-ledger
   entries; the evaluator checks the same binding and marks a final that is
   not bound `invalid` (the column Freeze of the report).
+
+### Part 2 as built (2026-12-07)
+
+Execution details that part 2 settled, within the decisions above:
+
+- **The live evaluation** was recorded by the supervisor on 2026-12-07
+  (28 development runs, the freeze, 8 sealed runs; EUR 3.48 metered; the
+  account in `products/testbench/README.md`). Its traces and its metering
+  file are committed in `products/testbench/fixtures/` with the prefix
+  `live`, moved unchanged from where the recording wrote them.
+- **The metering file** is committed beside the traces under the
+  amendment of ADR 022 decision 8 of 2026-12-07 (the owner's option a on
+  Issue #673): one `<prefix>-metering.json` per product, a JSON object of
+  `runs` and `freeze`, every run a trace beside it; the committed-artifact
+  check admits it on these conditions and nothing else changed in the
+  check or the ADR.
+- **The page** is `site/lessons/agents-llm/27-scientific-agent-testbench/`,
+  order 27, course mechanics, methods `simulation` (as SA9 and RR8: the
+  build replays recorded runs and never offers a live run, so no `LIVE`),
+  its experiment `pbc.mechanics.experiments.scientific_agent_testbench`.
+  F148's page MD10 takes order 27 on its own branch; whichever merges
+  second takes 28. The page shows one figure (per task, with the sealed
+  final) and the report's tables; the product's own four figures stay in
+  its HTML report. Its regression section evaluates the scripted versions
+  on three units only (questions-text, discovery-projectile,
+  spring-repeated), to keep the page's render within its budget.
+- **The starter** runs its candidate on `discovery-projectile` (the
+  fastest experiment task to evaluate); its worked example is a policy
+  written by hand, recorded as a scripted placeholder.
 
 ## Acceptance criteria and where they are cleared
 

@@ -7,7 +7,7 @@
     uv run --locked python -m pbc.products.testbench placeholders
     uv run --locked python -m pbc.products.testbench freeze \
         --evaluation products/testbench/examples/evaluation-live.toml \
-        --metering products/testbench/live-metering.json
+        --metering products/testbench/fixtures/live-metering.json
 
 ``evaluate`` replays the committed traces (default: the scripted
 placeholders under ``products/testbench/fixtures/``), computes the
