@@ -2165,3 +2165,41 @@ withheld setting passed in 40. Th-res neither decided nor in an
 outcome's group in any session. Registration 14's CI subset of part 2b
 (seeds 1 and 2 of TH-a and TH-b) is
 `tests/unit/test_discovery_lab_results.py::test_seeds_1_and_2_of_the_thermal_scenarios_are_recomputed`.
+
+### Part 3 (the page MD10 and the learner material, 2026-12-07)
+
+Readings and choices of the implementation (none changes a registered
+rule; nothing registered was computed, and no results file changed):
+
+- **The sessions the page runs** (seed 1, the registered thresholds): C2a
+  (decided), U1 and C1 (the equivalent networks, the internal node), C3 at
+  k = 0.022021 (the coupled pair), R2 under SS (the recorded track, both
+  analyses, with the committed recorded calibration), TH-a and TH-b. About
+  seven seconds with the imports. The page compares C2a, U1, and C1 with
+  their registered session of seed 1 (no F4 among their candidates); the
+  F4 session and the recorded and thermal ones are shown beside the
+  registered values without a claim of agreement, because of limitation 1
+  of the README (the F4 sessions differ across processors).
+- **The figures.** The page draws two simulated figures,
+  `fig-equivalent-networks` and `fig-discriminability` (the preview). The
+  plan's `fig-candidates` and `fig-withheld` are the export's figures
+  (`report.export`), and `fig-thermal-transfer` the thermal report's; the
+  page shows the session, controls, comparison, recorded, and thermal
+  results as tables instead (the visualization skill: a table where it
+  reads better).
+- **Round-off.** U1's structural measure and the terminal difference of
+  F5a and F5b are shown only against stated bounds (1e-15 and 1e-9 of one
+  SE), as `docs/authoring.md`, "Numbers in prose", asks.
+- **The starter.** A learner's candidate is a `family.Member` outside the
+  registered family, so the rule's decision stays over the run's
+  registered candidates (the session with the learner's strategy as its
+  `policy`), and the learner's candidate is held to `rule.accept` on the
+  run's box. The thresholds come from the registered calibration, which a
+  copy takes into its `data/` (as the research workspace's starter takes
+  its data file).
+- **The introduction of the path.** Publishing MD10 makes the capstone
+  paragraph of `site/introductions/law-discovery.yaml` ("still planned")
+  false; it is rewritten for the published capstone, and the test of a
+  planned slot in `tests/unit/test_introductions.py`, which used the
+  unpublished MD10, builds its planned slot by taking the MD10 lesson out
+  of the atlas (a changed existing test, named in the approval request).
