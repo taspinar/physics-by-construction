@@ -124,7 +124,7 @@ written before the parts they govern.
    reads the published datasets read only; its split was fixed after their
    outcomes were published, so it is a replay, not a blind test.
 
-## Understand: three answers and the evidence for each {#explanation}
+## Understand: four outcomes and the evidence for each {#explanation}
 
 A fit always returns numbers. Give a least-squares routine the readings of
 a box and the formula of a circuit, and it returns the element values that
@@ -189,10 +189,11 @@ takes. For the pair of the decided session below, $T$ is
 used: a fixed number knows nothing of the pair, the budget, or how often
 the rule looks.
 
-### The three answers
+### The four outcomes
 
-At every look the registered rule gives one of four
-outcomes:
+The brief asks for three honest answers; the registered rule adds a
+fourth, *inconclusive within the budget*, so that at every look it gives
+one of four outcomes:
 
 1. **Decided:** one accepted candidate, every other rejected against it.
 2. **Not distinguishable by the allowed measurements:** the remaining
@@ -204,8 +205,9 @@ outcomes:
    could separate them.
 3. **Inconclusive within the budget:** the rule cannot decide with the
    readings left. The lab says how many readings would, and for two
-   nested candidates that the smaller one suffices and the larger one is
-   not excluded.
+   nested candidates whose smaller member is not rejected the outcome
+   carries the label "the smaller one suffices for the data; the larger
+   one is not excluded".
 4. **Outside the family:** no candidate is accepted when the budget is
    spent. The best member is still frozen and scored, labelled "not
    accepted".
@@ -449,19 +451,24 @@ of one half.
 
 The control that does not pass is the coupled pair. Two resonators
 coupled with a strength $k$ become the series RLC circuit as $k$ goes to
-zero, so for a weak coupling the right answer is "the smaller member
-suffices", and for a strong one "decided, the coupled resonators". The
-registration put a band on each side: below the threshold the session
-should rarely call them indistinguishable, above the value
-$\lambda_\text{up}$ where the test has a power of ninety-nine percent it
-should decide for the coupled resonators.
+zero, so for a weak coupling the readings cannot tell them apart within
+the budget, and for a strong one the session should decide for the coupled
+resonators. The registration put a band on each side. In the lower band,
+where the noise-free distance is below half the threshold, the session may
+call them "not distinguishable" in at most one of forty sessions; the counts
+of the other outcomes there (decided for the coupled resonators,
+inconclusive with the label "the series RLC circuit suffices", and other
+inconclusive outcomes) are reported, not required. Above the value
+$\lambda_\text{up}$, where the test has a power of ninety-nine percent,
+the session should decide for the coupled resonators in at least
+thirty-eight of forty.
 
 ```{python}
 #| label: fig-discriminability
 #| echo: false
 #| fig-cap: "The coupled pair: how far the coupled resonators are from the series RLC circuit at the full budget, against the coupling, with the threshold and the upper band's lambda_up; below, the outcomes of the sessions at each coupling. The decided count rises where the distance crosses the threshold, and in the upper band it falls short at the first coupling above it."
 #| fig-status: simulated
-#| fig-alt: "Two stacked panels against the coupling on a logarithmic axis. Top, log-log: the noise-free distance rises as a straight line through two horizontal reference lines, a dashed threshold and a dotted upper band above it. Bottom: three outcome counts. The count of 'the smaller member suffices' stays at the top for the weakest couplings and drops to zero; the count of 'decided' rises from zero to the top, crossing it in a steep step; the count of 'outside the family' is zero except for a bump where the two others cross."
+#| fig-alt: "Two stacked panels against the coupling on a logarithmic axis. Top, log-log: the noise-free distance rises as a straight line through two horizontal reference lines, a dashed threshold and a dotted upper band above it. Bottom: three outcome counts. The count of 'inconclusive, F2 suffices' stays at the top for the weakest couplings and drops to zero; the count of 'decided' rises from zero to the top, crossing it in a steep step; the count of 'outside the family' is zero except for a bump where the two others cross."
 result.show("fig-discriminability")
 ```
 
@@ -553,9 +560,12 @@ scores it on the withheld ring-down: $d^2$ =
 
 The registration computes the track four ways: under the registered fit
 (`SS`) and under the multi-start fit of the follow-up (`MS5`), each unscaled
-and with every uncertainty widened by the square root of the Birge ratio
-of the best member, a *secondary analysis conditional on the family*: it
-assumes that the best member is right up to a common error scale.
+and in a *secondary analysis conditional on the family*: the standard
+errors of the development readings and of the withheld readings of the same
+protocol, and the prediction's covariance, are widened by the square root
+of the Birge ratio of the best member. The standard errors of `R2`'s
+withheld ring-down, a derived record, are not scaled. The secondary
+analysis assumes that the best member is right up to a common error scale.
 
 ```{python}
 #| label: recorded
@@ -628,8 +638,9 @@ The brief, requirement by requirement:
    and fits each candidate only in what the port identifies.
 2. *Three honest answers*: each appears above, decided (`C2a`), not
    distinguishable with its structural measure (`U1`), and outside the
-   family (the recorded track); the coupled pair shows the inconclusive
-   answer of a nested pair.
+   family (the recorded track); the coupled pair shows the rule's fourth
+   outcome, inconclusive within the budget, with the label of a nested
+   pair.
 3. *The rule before the result*: the thresholds, the controls, and the
    hypothesis are the registered ones, and the control and the hypothesis
    that failed are shown as they were computed.
@@ -709,7 +720,8 @@ experiment it never had fails. That is a statement about the family and
 the uncertainties together: a real coil with a loss that grows with
 frequency, a probe that loads its node, or standard errors that leave out
 a systematic part would each give the same outcome. The secondary
-analysis that widens every uncertainty by a common factor assumes the
+analysis that widens the readings' uncertainties and the prediction's
+covariance by a common factor (never the derived ring-down's) assumes the
 best member is right, and so cannot test it. To say more, you would need
 a registered experiment that separates those explanations, as the
 research workspace's follow-up tried for the coil, with the family
