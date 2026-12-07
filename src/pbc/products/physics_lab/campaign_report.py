@@ -267,6 +267,13 @@ def version_2_lines(am: dict[str, Any]) -> list[str]:
         )
         + "."
     )
+    floor = opened.get("harmonic_floor")
+    if floor is not None:
+        lines.append(
+            "- (a) LEDs removed: the harmonic floor, the largest second or third"
+            f" harmonic over the fundamental: source {floor['source']:.3%},"
+            f" response {floor['response']:.3%} (expected 0)."
+        )
     precision = am.get("precision")
     lines += ["", "### Precision of the fit", ""]
     if precision is None:

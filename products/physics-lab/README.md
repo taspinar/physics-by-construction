@@ -316,7 +316,15 @@ for the divider), and the input ranges read back from the device must be
 the plan's; otherwise the output goes off, the failure is recorded, and the
 campaign stops. The divider comes first: it shows a missing or shorted
 resistor and swapped inputs, which do not show while the LEDs do not
-conduct.
+conduct. A resumed campaign (`--resume`) repeats the pre-check of the
+configuration it continues before it drives anything higher.
+
+**Check the resistor when you set the led configuration.** A resistor
+shorted, or bypassed by an LED lead, while you rewire from the open
+configuration to the LEDs passes the LED pre-check, and the series then
+goes up to 2 V: no check of the program sees it in time. Before you type
+`yes` for **led**, check that the 100 ohm resistor is in place between W1
+and the LEDs and that nothing bypasses it.
 
 **Input ranges by circuit.** The series RLC circuit keeps channel 1 on the
 5 V range and channel 2 on the 50 V range; the LED pair puts channel 2 on
@@ -337,8 +345,9 @@ component, which is kept and reported.
 
 **The report** has three parts under their own headings: the
 **precision** of the fit (its standard errors); the **systematic
-uncertainty** (the series resistor, the zero's change during the series,
-the channels' relative gain, the range's resolution); and the
+uncertainty** (the series resistor, the zero's standard error and its
+change during the series, the channels' relative gain, the range's
+resolution); and the
 **validity** of the LED model (the residuals against the current, each
 polarity fitted apart, the even harmonics, the held-out check). When a
 model check fails the report says "model not valid for these data",

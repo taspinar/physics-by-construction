@@ -982,7 +982,11 @@ the ranges of the plan and reads them back; the quality gate's rails are
 made from the same `InputRanges`, so the two cannot differ. An RLC plan
 gives the same ranges, rails, envelope, and run record as before; a replay
 of an export takes the ranges its run record names, and the old ones when
-it names none.
+it names none. Version 1 of the LED pair takes the same ranges: a live
+run of `live-campaign-led-pair.toml` (`f145-amplitude-response-1`) now
+opens channel 2 on the 5 V range, where the runs of 2026-11-26 had the
+50 V range; the run record's `input_ranges` tells the two apart (absent
+in the exports of 2026-11-26, which the default ranges then stand for).
 
 **The sequence of version 2.** The plan (`amplitude_protocol = 2`) runs,
 each configuration set by hand and confirmed with the output off:
@@ -994,8 +998,9 @@ each configuration set by hand and confirmed with the output off:
    series: the ratio, the resistor read from the current, and the
    harmonics against the noise (no nonlinearity where there is none);
 3. reference (a): the LEDs removed, so that channel 2 reads the source
-   through the resistor: the channels' relative gain, the difference of
-   their fundamentals, and the harmonic floor of each channel;
+   through the resistor: the channels' relative gain (expected 1), the
+   difference of their fundamentals (expected 0 V), and the harmonic floor
+   of each channel (the largest second or third harmonic, expected 0);
 4. the LED series of version 1, with its refinements and retries;
 5. the instrument zero again.
 
@@ -1009,6 +1014,19 @@ comes first because it shows what the LED configuration cannot: with the
 LEDs not conducting, a shorted resistor and swapped inputs give the ratio
 1 there; in the divider they give 1 and 1.1, and a missing resistor gives
 0 in every configuration. The current bound of 30 mA stays as it is.
+Every segment passes the pre-check of a driven configuration before any
+other step of it: a resumed campaign repeats it, with the ranges read
+back from the reopened device, before it drives a reference or the series
+again. The evaluator recomputes each verdict from the export with the
+ranges read back of the run record.
+
+**The residual risk.** A resistor shorted or bypassed only while the bench
+is rewired to the LED configuration, after the divider has passed, passes
+the LED pre-check, and the series then drives up to 2 V; the series' own
+ratio cannot show it in time (the declared LEDs lower it by 3 % only near
+1.8 V). The safety against it is the learner's: the prompt of the LED
+configuration asks to check that the resistor is in place and that no lead
+bypasses it before confirming.
 
 **Before the device opens** a live campaign of version 2 refuses to start
 without the bench conditions of its `[bench]` table: the plug-in time
@@ -1027,9 +1045,9 @@ reported.
 **The report** states under separate headings the precision of the fit
 (n, I_s, and the voltage at 1 mA with the fit's standard errors); the
 systematic uncertainty (the shift of n and of the voltage at 1 mA under
-the resistor's uncertainty, the zero's change during the series, the
-channels' relative gain of reference (a), and half a step of the range,
-and their sum in quadrature); and the validity of the LED model: the
+the resistor's uncertainty, the zero's own standard error and its change
+during the series, the channels' relative gain of reference (a), and half
+a step of the range, and their sum in quadrature); and the validity of the LED model: the
 residuals of the pair's voltage against the one the fitted LEDs give for
 the measured source, binned by the predicted current from 10 µA up; each
 polarity fitted apart and their voltages at 1 mA compared; the even

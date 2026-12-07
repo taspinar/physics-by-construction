@@ -45,6 +45,7 @@ from pbc.products.physics_lab.campaign import (
     AMPLITUDE_RESPONSE,
     CIRCUIT_RANGES,
     FAILED,
+    INTERRUPTED,
     LED_PAIR,
     SERIES_RLC,
     CampaignPlan,
@@ -329,6 +330,122 @@ def test_the_precheck_refuses_ranges_that_are_not_the_plans(tmp_path):
     result = campaign(tmp_path, ranges=DEFAULT_RANGES)
     assert result.segment.status == FAILED
     assert "50 V range" in result.segment.diagnostics[0]
+    # The evaluator recomputes the live verdict, ranges read back included,
+    # from the export (MIN1); the report does not call it passed.
+    precheck = amplitude(result)["precheck"][DIVIDER]
+    assert precheck["passed"] is False
+    assert "50 V range" in precheck["note"]
+    assert precheck["ranges_read_back"] == DEFAULT_RANGES.to_dict()
+    assert "- divider: FAILED" in result.files["report"].read_text()
+
+
+class RecordingLEDBench(SimulatedLEDBench):
+    """The simulated LED bench that keeps every amplitude it was set to."""
+
+    def __init__(self, **options):
+        super().__init__(**options)
+        self.outputs: list[float] = []
+
+    def set_output(self, amplitude_v, frequency_hz):
+        self.outputs.append(amplitude_v)
+        super().set_output(amplitude_v, frequency_hz)
+
+
+def _interrupted_in_the_series(tmp_path):
+    """A campaign of version 2 stopped after its first capture of the LED
+    series, as a pulled cable or a stop does."""
+    held = {}
+
+    def stop(record):
+        if record.step.stage == "sweep" and "stopped" not in held:
+            held["stopped"] = True
+            held["instrument"].request_stop("the cable was pulled")
+
+    result = lab.run_campaign(
+        V2,
+        tmp_path / "run",
+        confirmed=True,
+        wrap_driver=lambda _: bench_of(),
+        on_record=stop,
+        on_campaign=lambda c: held.__setitem__("instrument", c.instrument),
+    )
+    assert result.segment.status == INTERRUPTED
+    return result
+
+
+def _resumed(tmp_path, fault=None):
+    """The campaign of ``_interrupted_in_the_series`` resumed on a bench
+    that the learner rewires, with ``fault`` made while it was stopped."""
+    driver = RecordingLEDBench(
+        pair=RealLEDPair(), noise_v=0.0003, ranges=V2.input_ranges
+    )
+
+    def reconfigure(configuration):
+        driver.configure(configuration)
+        driver.fault = fault
+        return True
+
+    result = lab.run_campaign(
+        V2,
+        tmp_path / "run",
+        confirmed=True,
+        wrap_driver=lambda _: driver,
+        reconfigure=reconfigure,
+        resume_from_checkpoint=True,
+    )
+    return result, driver
+
+
+def test_a_resumed_campaign_repeats_the_precheck_before_the_series(tmp_path):
+    first = _interrupted_in_the_series(tmp_path)
+    result, driver = _resumed(tmp_path)
+    assert result.segment.status == "complete"
+    made = result.records[len(first.records) :]
+    precheck = [led_reference.PRECHECK["led"]] * len(V2.precheck_amplitudes_v)
+    assert [r.step.stage for r in made][: len(precheck)] == precheck
+    assert driver.outputs[: len(precheck)] == list(V2.precheck_amplitudes_v)
+    assert amplitude(result)["precheck"]["led"]["passed"] is True
+
+
+def test_a_resumed_campaign_stops_on_a_fault_made_while_it_was_stopped(tmp_path):
+    _interrupted_in_the_series(tmp_path)
+    result, driver = _resumed(tmp_path, fault=MISSING_RESISTOR)
+    assert result.segment.status == FAILED
+    assert "pre-check failed" in result.segment.diagnostics[0]
+    assert result.segment.output is None
+    # Nothing above the pre-check's amplitudes was driven in the segment.
+    assert max(driver.outputs) <= max(V2.precheck_amplitudes_v)
+    assert result.records[-1].step.stage == led_reference.PRECHECK["led"]
+
+
+def test_a_resumed_campaign_checks_the_ranges_of_the_reopened_device(tmp_path):
+    _interrupted_in_the_series(tmp_path)
+    driver = RecordingLEDBench(
+        pair=RealLEDPair(), noise_v=0.0003, ranges=V2.input_ranges
+    )
+
+    def reconfigure(configuration):
+        driver.configure(configuration)
+        driver.ranges = DEFAULT_RANGES  # reopened on the old ranges
+        return True
+
+    result = lab.run_campaign(
+        V2,
+        tmp_path / "run",
+        confirmed=True,
+        wrap_driver=lambda _: driver,
+        reconfigure=reconfigure,
+        resume_from_checkpoint=True,
+    )
+    assert result.segment.status == FAILED
+    assert "50 V range" in result.segment.diagnostics[0]
+    assert max(driver.outputs) <= max(V2.precheck_amplitudes_v)
+
+
+def test_the_led_prompt_names_the_residual_risk_of_a_shorted_resistor():
+    prompt = led_reference.WIRING["led"]
+    assert "series resistor is in place" in prompt
+    assert "cannot see a resistor shorted" in prompt
 
 
 def test_a_correct_bench_passes_every_precheck(tmp_path):
@@ -420,11 +537,23 @@ def test_the_report_keeps_precision_systematics_and_validity_apart(tmp_path):
     terms = [t["term"] for t in analysis["systematics"]["terms"]]
     assert terms == [
         "series resistance",
+        "instrument zero, its standard error",
         "instrument zero, its change during the series",
         "relative gain of the channels (open reference)",
         "resolution of the range (half a step)",
     ]
     assert json.loads(result.files["run"].read_text())["verdict"] is True
+    # Reference (a)'s harmonic floor with its expectation, and the zero's
+    # own standard error as a systematic term (MIN4).
+    floor = analysis["references"]["open"]["harmonic_floor"]
+    assert floor["expected"] == 0.0
+    assert 0 <= floor["source"] < 1e-3 and 0 <= floor["response"] < 1e-3
+    assert "the harmonic floor" in report and "(expected 0)." in report
+    zero_term = analysis["systematics"]["terms"][1]
+    se = analysis["zero"]["before"]["response"]["se"]
+    assert 0 < se < 1e-4
+    assert zero_term["size"].endswith(f"{se * 1e3:.3g} mV")
+    assert "instrument zero, its standard error" in report
 
 
 def test_a_precise_fit_of_leds_with_series_resistance_is_not_a_valid_model(tmp_path):

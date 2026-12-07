@@ -34,7 +34,18 @@ inputs and a shorted resistor (the divider's ratio becomes 1.1 and 1);
 with the LEDs in place and not conducting, a shorted resistor and swapped
 inputs give the ratio 1 and do not show: the divider, which comes first,
 shows them, and the learner's confirmation of each configuration stays
-required.
+required. **The residual risk:** a resistor shorted or bypassed only while
+the bench is rewired to the LED configuration, after the divider, passes
+the LED pre-check, and the series then drives up to its highest amplitude;
+the ratio of the series cannot show it in time either (the declared LEDs
+lower it by 3 % only near 1.8 V). The prompt of the LED configuration
+(``WIRING``) asks the learner to check the resistor in place before they
+confirm it.
+
+**Every segment** passes the pre-check of a driven configuration before
+any other step of it (``campaign.Campaign``): a resumed campaign repeats
+it, with the ranges read back from the reopened device, before it drives
+a reference or the series again.
 
 **The zero.** The instrument zero of each channel is the mean of the
 ``zero-before`` captures; it is subtracted from every driven capture,
@@ -48,9 +59,9 @@ record (``analyse``), reports under separate headings:
 - the precision: the fitted n, I_s, and the voltage at 1 mA with the
   standard errors of the fit;
 - the systematic uncertainty: the shift of n and of the voltage at 1 mA
-  under the series resistance's uncertainty, the change of the zero during
-  the series, the channels' relative gain from the open reference, and the
-  range's resolution, each apart and in quadrature;
+  under the series resistance's uncertainty, the zero's own standard error
+  and its change during the series, the channels' relative gain from the
+  open reference, and the range's resolution, each apart and in quadrature;
 - the validity of the model: the residuals of the characteristic against
   the current, binned, against zero; each polarity fitted apart, and their
   agreement; the even harmonics against the noise; and F145's held-out
@@ -101,7 +112,10 @@ WIRING = {
     OPEN: "W1 -> the series resistor -> node A, nothing from node A to ground"
     " (the LEDs removed); scope 1+ at W1, 2+ at node A, both minus at ground",
     LED: "W1 -> the series resistor -> the two LEDs in anti-parallel ->"
-    " ground; scope 1+ at W1, 2+ across the LEDs, both minus at ground",
+    " ground; scope 1+ at W1, 2+ across the LEDs, both minus at ground."
+    " Check that the series resistor is in place and that no lead bypasses"
+    " it: the pre-check cannot see a resistor shorted in this configuration,"
+    " and the series goes up to its highest amplitude",
 }
 # The pre-check: the ratio of the fundamentals within this fraction of the
 # configuration's linear ratio, and a range read back within this fraction
@@ -540,9 +554,11 @@ def systematics(
     zero_change: tuple[float, float],
     relative_gain: float,
     resolution_v: float,
+    zero_se: tuple[float, float] = (0.0, 0.0),
 ) -> dict[str, Any]:
     """The shift of n and of the voltage at 1 mA under each systematic term:
     the series resistance raised by its uncertainty, the zero moved by its
+    own standard error (``zero_se``, of the zero subtracted) and by its
     change during the series, the response divided by the channels'
     relative gain, the response moved by half a step of the range; and
     their sum in quadrature."""
@@ -556,6 +572,11 @@ def systematics(
         "series resistance",
         f"{resistance_se_ohm:g} ohm",
         signed_samples(series, resistance_ohm + resistance_se_ohm),
+    )
+    term(
+        "instrument zero, its standard error",
+        f"{zero_se[0] * 1e3:.3g} mV, {zero_se[1] * 1e3:.3g} mV",
+        signed_samples(series, resistance_ohm, shift_v=zero_se),
     )
     term(
         "instrument zero, its change during the series",
@@ -826,6 +847,16 @@ def reference_open(
         )
     result: dict[str, Any] = {"expected_relative_gain": 1.0, "amplitudes": rows}
     if rows:
+        # The harmonic floor of each channel: the largest second or third
+        # harmonic relative to the fundamental over the amplitudes; a
+        # linear configuration expects 0, so the floor is its deviation.
+        result["harmonic_floor"] = {
+            "expected": 0.0,
+            **{
+                name: max(abs(r[f"{name}_h{n}"]) for r in rows for n in (2, 3))
+                for name in ("source", "response")
+            },
+        }
         gains = np.array([r["relative_gain"] for r in rows])
         se = (
             float(np.std(gains, ddof=1)) / math.sqrt(len(gains))
@@ -867,12 +898,15 @@ def analyse(
     rails: Rails,
     bench: Mapping[str, Any] | None = None,
     reference_pair: Any = None,
+    ranges_read_back: InputRanges | None = None,
 ) -> dict[str, Any]:
     """The evaluator's analysis of version 2, recomputed from the
     acquisitions of ``raw.csv`` (each with its stage, amplitude, and
-    capture), the plan, and the bench conditions of the run record. With
-    ``reference_pair`` (the simulated bench's LEDs) it adds the simulator's
-    check of F145 as ``simulator_check``."""
+    capture), the plan, and the bench conditions and the input ranges read
+    back of the run record (``ranges_read_back``: the pre-check's verdict
+    is the live one's, ranges included). With ``reference_pair`` (the
+    simulated bench's LEDs) it adds the simulator's check of F145 as
+    ``simulator_check``."""
     from pbc.products.physics_lab.campaign import AMPLITUDE_RESPONSE
 
     f = plan.amplitude_frequency_hz
@@ -924,7 +958,7 @@ def analyse(
                 configuration,
                 readings,
                 expected_ratio(configuration, plan, resistance),
-                None,
+                ranges_read_back,
                 plan.input_ranges,
             ).to_dict()
     result["precheck"] = prechecks
@@ -985,8 +1019,9 @@ def analyse(
     }
     gain = opened.get("relative_gain", {}).get("value", 1.0)
     resolution = plan.input_ranges.response_v / 2**CONVERTER_BITS
+    zero_se = (0.0, 0.0) if before is None else (before.source.se, before.response.se)
     result["systematics"] = systematics(
-        valid, base, resistance, resistance_se, change, gain, resolution
+        valid, base, resistance, resistance_se, change, gain, resolution, zero_se
     )
     positive = nonlinear.fit_points(i[i > 0], v[i > 0])
     negative = nonlinear.fit_points(-i[i < 0], -v[i < 0])
