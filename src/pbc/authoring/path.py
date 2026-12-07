@@ -39,7 +39,6 @@ _href = page_href
 # Where the lessons and the learning path page sit in the website project.
 LESSONS_DIRECTORY = "lessons"
 PATH_PAGE = "path/index.qmd"
-PATH_SCRIPT = "learner/path.js"
 # The heading of a lesson page that says how to reproduce it.
 REPRODUCE_ANCHOR = "reproduce-this"
 # The closed disclosure of a lesson header and its summary (F174).

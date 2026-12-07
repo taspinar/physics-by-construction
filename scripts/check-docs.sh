@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 
-# Checks that the Markdown files of the repository name files that exist.
+# Checks that the Markdown files, the code, and the page sources of the
+# repository name files that exist.
 #
 # For every tracked Markdown file:
 #
@@ -13,6 +14,23 @@
 # - a path in backticks that starts with a tracked top-level directory and
 #   names a .md, .sh, .conf, .json, .yml, or .yaml file must exist, seen from
 #   the root of the repository.
+#
+# The same holds for the prose of the tracked code and page sources (Issue
+# #676, finding A17), where a path in backticks may also name a .py, .js, or
+# .qmd file:
+#
+# - a Python file: its docstrings (a triple-quoted string that begins a
+#   statement) and its comments on a line of their own; never a string that
+#   a program uses, and never a comment after code;
+# - a JavaScript file: its comments that begin a line, // and /* ... */;
+# - a page source (.qmd): its text outside fenced code blocks and code cells.
+#   A link of a page is read as the site reads it: a destination that starts
+#   with '/' is seen from site/, and one that ends in .html names the page
+#   source beside it (.qmd) or the directory of its index page.
+#
+# A path that a code file names may also be seen from the root of the nested
+# project the file belongs to: the nearest directory above it with its own
+# pyproject.toml, such as a product's starter.
 #
 # Not read: fenced code blocks, and links inside inline code; they show
 # Markdown, they do not use it. Paths in inline code are read: that is how a
@@ -28,7 +46,8 @@ set -euo pipefail
 usage() {
   echo "Usage: $0 [--later <path>...]"
   echo
-  echo "Checks that the tracked Markdown files name files that exist: relative"
+  echo "Checks that the tracked Markdown files, and the docstrings and comments of"
+  echo "the code and the prose of the page sources, name files that exist: relative"
   echo "links, and paths in backticks into a tracked top-level directory."
   echo
   echo "--later names paths that need not exist yet; a directory covers what is"
@@ -189,6 +208,190 @@ link_destinations() {
   ' "$1"
 }
 
+# python_prose <file>: prints the docstrings and the comments on a line of
+# their own of a Python file. A docstring is a triple-quoted string that begins
+# a statement: it begins a line, outside any bracket, the code line before it,
+# if any, does not end in an open bracket, a comma, '=', '+', or a backslash,
+# and it has no f or b prefix. A string assigned or passed to a call is what a
+# program uses and is not read, nor is a comment after code. Each code line is
+# scanned for strings, comments, and brackets, so that a triple-quoted string
+# that opens after code (X = """, dedent(""") is followed to its end and not
+# read, wherever it starts.
+python_prose() {
+  awk '
+    # scan(line, i): reads a line of code from position i: skips its strings,
+    # stops at a comment, counts the brackets, and enters a string that is not
+    # a docstring when a triple quote opens and does not close on the line.
+    function scan(line, i,    n, c, q, at, j) {
+      n = length(line)
+      while (i <= n) {
+        c = substr(line, i, 1)
+        if (c == "#") return
+        if (c == "\"" || c == "\047") {
+          q = substr(line, i, 3)
+          if (q == "\"\"\"" || q == "\047\047\047") {
+            at = index(substr(line, i + 3), q)
+            if (at) { i += at + 5; continue }
+            quote = q
+            doc = 0
+            return
+          }
+          j = i + 1
+          while (j <= n && substr(line, j, 1) != c) j += (substr(line, j, 1) == "\\") ? 2 : 1
+          i = j + 1
+          continue
+        }
+        if (c == "(" || c == "[" || c == "{") depth++
+        else if ((c == ")" || c == "]" || c == "}") && depth > 0) depth--
+        i++
+      }
+    }
+    quote != "" {
+      at = index($0, quote)
+      if (at) {
+        if (doc) print substr($0, 1, at - 1)
+        quote = ""
+        doc = 0
+        last = "x"
+        scan($0, at + 3)
+      } else if (doc) print
+      next
+    }
+    match($0, /^[ \t]*[rRuUfFbB]?[rRbBfF]?("""|\047\047\047)/) {
+      q = substr($0, RSTART + RLENGTH - 3, 3)
+      prefix = substr($0, RSTART, RLENGTH - 3)
+      isdoc = (depth == 0 && last !~ /[[({,=+\\]$/ && prefix !~ /[fFbB]/)
+      rest = substr($0, RSTART + RLENGTH)
+      at = index(rest, q)
+      if (at) {
+        if (isdoc) print substr(rest, 1, at - 1)
+        last = "x"
+        scan($0, RSTART + RLENGTH + at + 2)
+      } else {
+        if (isdoc) print rest
+        quote = q
+        doc = isdoc
+      }
+      next
+    }
+    /^[ \t]*#/ { line = $0; sub(/^[ \t]*#+/, "", line); print line; next }
+    /[^ \t]/ {
+      last = $0
+      sub(/[ \t]*(#.*)?$/, "", last)
+      scan($0, 1)
+    }
+  ' "$1"
+}
+
+# js_prose <file>: prints the comments of a JavaScript file that begin a line:
+# // comments and /* ... */ blocks; a block comment that opens after code is
+# skipped to its end. A template literal (`...`) that spans lines
+# is followed to its end and not read, so a line of it that begins with // or
+# /* is not taken for a comment.
+js_prose() {
+  awk '
+    # ticks(line, i): reads a line of code from position i and toggles
+    # "template" at each backtick outside a quoted string and a comment.
+    function ticks(line, i,    n, c, j, at) {
+      n = length(line)
+      while (i <= n) {
+        c = substr(line, i, 1)
+        if (template) {
+          if (c == "\\") { i += 2; continue }
+          if (c == "`") template = 0
+          i++
+          continue
+        }
+        if (substr(line, i, 2) == "//") return
+        if (substr(line, i, 2) == "/*") {
+          at = index(substr(line, i + 2), "*/")
+          if (!at) { skip = 1; return }
+          i += at + 3
+          continue
+        }
+        if (c == "`") { template = 1; i++; continue }
+        if (c == "\"" || c == "\047") {
+          j = i + 1
+          while (j <= n && substr(line, j, 1) != c) j += (substr(line, j, 1) == "\\") ? 2 : 1
+          i = j + 1
+          continue
+        }
+        i++
+      }
+    }
+    template { ticks($0, 1); next }
+    skip {
+      at = index($0, "*/")
+      if (at) { skip = 0; ticks($0, at + 2) }
+      next
+    }
+    open {
+      at = index($0, "*/")
+      if (at) { print substr($0, 1, at - 1); open = 0; ticks($0, at + 2) } else print
+      next
+    }
+    /^[ \t]*\/\*/ {
+      line = $0
+      sub(/^[ \t]*\/\*+/, "", line)
+      at = index(line, "*/")
+      if (at) {
+        print substr(line, 1, at - 1)
+        ticks(line, at + 2)
+      } else { print line; open = 1 }
+      next
+    }
+    /^[ \t]*\/\// { line = $0; sub(/^[ \t]*\/\/+/, "", line); print line; next }
+    { ticks($0, 1) }
+  ' "$1"
+}
+
+# without_fences <file>: prints a Markdown or page source without its fenced
+# code blocks and code cells, by the fence rules of link_destinations.
+without_fences() {
+  awk '
+    function run_length(text, at, mark,    count) {
+      count = 0
+      while (substr(text, at + count, 1) == mark) count++
+      return count
+    }
+    /^ ? ? ?(```|~~~)/ {
+      fence = $0
+      sub(/^ +/, "", fence)
+      mark = substr(fence, 1, 1)
+      count = run_length(fence, 1, mark)
+      if (!fenced) { fenced = 1; fence_mark = mark; fence_count = count; next }
+      if (mark == fence_mark && count >= fence_count && substr(fence, count + 1) ~ /^[ \t]*$/) fenced = 0
+      next
+    }
+    !fenced
+  ' "$1"
+}
+
+# prose <file>: prints the text of a file that names other files.
+prose() {
+  case "$1" in
+    *.py) python_prose "$1" ;;
+    *.js) js_prose "$1" ;;
+    *.qmd) without_fences "$1" ;;
+    *) cat "$1" ;;
+  esac
+}
+
+# set_nested <file>: sets 'nested' to the nearest directory above a file,
+# below the root of the repository, that has its own pyproject.toml, or to
+# nothing if there is none. Sets a variable rather than printing, so that it
+# costs no subshell per file.
+set_nested() {
+  local directory="$1"
+
+  nested=""
+  while [[ "$directory" == */* ]]; do
+    directory="${directory%/*}"
+    [[ -f "$directory/pyproject.toml" ]] && { nested="$directory"; return 0; }
+  done
+  return 0
+}
+
 top_levels="$(git ls-files | sed -n 's|/.*||p' | sort -u)"
 problems=0
 
@@ -197,9 +400,37 @@ problem() {
   problems=$((problems + 1))
 }
 
+scratch="$(mktemp "${TMPDIR:-/tmp}/check-docs.XXXXXX")"
+trap 'rm -f "$scratch"' EXIT
+
+# page_target <resolved>: prints the file a link of a page source names: the
+# page source of an .html destination, or the directory of an index page.
+page_target() {
+  local resolved="$1"
+
+  case "$resolved" in
+    index.html | */index.html) printf '%s\n' "${resolved%index.html}." ;;
+    *.html) printf '%s\n' "${resolved%.html}.qmd" ;;
+    *) printf '%s\n' "$resolved" ;;
+  esac
+}
+
 while IFS= read -r file; do
   [[ -f "$file" ]] || continue
   directory="$(dirname "$file")"
+  case "$file" in
+    *.md)
+      text="$file"
+      extensions='md|sh|conf|json|ya?ml'
+      nested=""
+      ;;
+    *)
+      prose "$file" >"$scratch"
+      text="$scratch"
+      extensions='md|sh|conf|json|ya?ml|py|js|qmd'
+      set_nested "$file"
+      ;;
+  esac
 
   while IFS= read -r target; do
     # A destination in angle brackets may hold spaces; otherwise it is the
@@ -217,7 +448,9 @@ while IFS= read -r file; do
     target="${target%%\?*}"
     [[ -n "$target" ]] || continue
     has_placeholder "$target" && continue
-    if [[ "$target" == /* ]]; then
+    if [[ "$file" == *.qmd && "$target" == /* ]]; then
+      resolved="$(normalize "site/$target")" || resolved=""
+    elif [[ "$target" == /* ]]; then
       resolved="$(normalize "$target")" || resolved=""
     else
       resolved="$(normalize "$directory/$target")" || resolved=""
@@ -228,8 +461,9 @@ while IFS= read -r file; do
       [[ -e "$directory/$target" ]] || problem "$file links to $target, which does not exist"
       continue
     fi
+    [[ "$file" == *.qmd ]] && resolved="$(page_target "$resolved")"
     ! missing "$resolved" || problem "$file links to $target, which does not exist"
-  done < <(link_destinations "$file" || true)
+  done < <(grep -q ']' "$text" && link_destinations "$text" || true)
 
   while IFS= read -r path; do
     has_placeholder "$path" && continue
@@ -238,15 +472,16 @@ while IFS= read -r file; do
     esac
     [[ "$path" == */* ]] || continue
     grep -Fxq "${path%%/*}" <<<"$top_levels" || continue
+    [[ -n "$nested" && -e "$nested/$path" ]] && continue
     ! missing "$path" || problem "$file names $path, which does not exist"
   done < <(
-    grep -oE '`[^` ]+`' "$file" | tr -d '`' | sed -E 's/[.,:;]+$//' |
-      grep -E '\.(md|sh|conf|json|ya?ml)$' | sort -u || true
+    grep -oE '`[^` ]+`' "$text" | tr -d '`' | sed -E 's/[.,:;]+$//' |
+      grep -E "\.($extensions)\$" | sort -u || true
   )
-done < <(git ls-files '*.md')
+done < <(git ls-files '*.md' '*.qmd' '*.py' '*.js')
 
 if [[ "$problems" -gt 0 ]]; then
   echo "check-docs: $problems problem(s). Correct the reference, or name the path after --later when the file comes later." >&2
   exit 1
 fi
-echo "check-docs: the Markdown files name only files that exist."
+echo "check-docs: the Markdown files, code, and page sources name only files that exist."

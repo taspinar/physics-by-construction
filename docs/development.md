@@ -573,7 +573,14 @@ a tracked top-level directory and names a `.md`, `.sh`, `.conf`, `.json`,
 `.yml`, or `.yaml` file. It does not check anchors or external links, it
 skips a path with a placeholder and a path that Git ignores, and it does not
 read links that are shown as an example in a fenced code block or in inline
-code. Name the files
+code. It reads the code and the page sources the same way (Issue #676): the
+docstrings and the comments on a line of their own of a Python file, the
+comments of a JavaScript file, and the prose of a page source (`.qmd`)
+outside its code cells, where a path may also name a `.py`, `.js`, or `.qmd`
+file. It never reads a string a program uses. A link of a page is read as the
+site reads it (a leading `/` from `site/`, an `.html` destination as its page
+source), and a code file of a nested project, such as a product's starter,
+may name a path from that project's root. Name the files
 that come later, or a directory that will hold them, after `--later`:
 
 ```text

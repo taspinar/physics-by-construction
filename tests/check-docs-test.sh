@@ -225,6 +225,140 @@ check "$repo"
   fail "an untracked file or a path outside the tracked directories was judged"
 }
 
+# The code and the page sources are read too (Issue #676): the docstrings and
+# the comments on a line of their own of a Python file, the comments of a
+# JavaScript file, and the prose of a page source outside its code cells. A
+# path there may also name a .py, .js, or .qmd file. Strings a program uses,
+# comments after code, and code cells are not read.
+repo="$(setup_repo code)"
+mkdir -p "$repo/src/pkg" "$repo/site/learner" "$repo/site/lessons/a" "$repo/site/lessons/b"
+printf 'X = 1\n' >"$repo/src/pkg/kept.py"
+{
+  printf '"""A module that names `src/pkg/kept.py` and ``src/pkg/gone_doc.py``.\n\n'
+  printf 'It also names ``docs/gone-in-docstring.md``.\n"""\n\n'
+  printf '# A comment on its own line names `src/pkg/gone_comment.py`.\n'
+  printf 'PATTERN = re.compile(\n    r"""`src/pkg/in_a_call.py`"""\n)\n'
+  printf 'TEXT = """`src/pkg/in_an_assignment.py`"""\n'
+  printf 'VALUE = 2  # after code: `src/pkg/after_code.py`\n\n\n'
+  printf 'def f():\n    """A function docstring names `site/learner/gone.js`."""\n'
+} >"$repo/src/pkg/mod.py"
+{
+  printf '// A line comment names `site/learner/gone-line.js`.\n'
+  printf '/* A block comment names\n   `docs/gone-block.md`. */\n'
+  printf 'const s = "`site/learner/in-a-string.js`";\n'
+} >"$repo/site/learner/app.js"
+printf '# A\n' >"$repo/site/lessons/a/index.qmd"
+{
+  printf -- '---\ntitle: B\n---\n\n'
+  printf 'The code is in `src/pkg/kept.py` and `src/pkg/gone_page.py`; see [A](../a/index.qmd),\n'
+  printf '[A as the site has it](../a/index.html), [the root](/lessons/a/), and [gone](../gone/).\n\n'
+  printf '```{python}\n# `src/pkg/in_a_cell.py`\n```\n'
+} >"$repo/site/lessons/b/index.qmd"
+git -C "$repo" add .
+git -C "$repo" commit -qm "Code and pages that name files"
+check "$repo"
+[[ "$status" -eq 1 ]] || fail "missing paths in code and page sources were accepted ($status)"
+for expected in \
+  "src/pkg/mod.py names src/pkg/gone_doc.py" \
+  "src/pkg/mod.py names docs/gone-in-docstring.md" \
+  "src/pkg/mod.py names src/pkg/gone_comment.py" \
+  "src/pkg/mod.py names site/learner/gone.js" \
+  "site/learner/app.js names site/learner/gone-line.js" \
+  "site/learner/app.js names docs/gone-block.md" \
+  "site/lessons/b/index.qmd names src/pkg/gone_page.py" \
+  "site/lessons/b/index.qmd links to ../gone/"; do
+  grep -Fq "$expected" "$repo.out" || {
+    cat "$repo.out" >&2
+    fail "not reported: $expected"
+  }
+done
+if grep -Eq "kept.py|in_a_call|in_an_assignment|after_code|in-a-string|in_a_cell|links to \.\./a/|/lessons/a/" "$repo.out"; then
+  cat "$repo.out" >&2
+  fail "a path that exists, a string a program uses, a comment after code, or a code cell was reported"
+fi
+[[ "$(grep -c "check-docs: [^0-9]" "$repo.out")" -eq 8 ]] || {
+  cat "$repo.out" >&2
+  fail "more or fewer problems were reported than the eight that are real"
+}
+
+# A string a program uses is not read wherever its triple quote opens: after
+# code on the line (X = """, dedent(f"""), over several lines that start with
+# '#' or with a quote. The docstrings after it are still read. In JavaScript,
+# a template literal over several lines is not taken for comments.
+# (Review finding MIN1 of Issue #676.)
+repo="$(setup_repo mid-line-strings)"
+mkdir -p "$repo/src/pkg" "$repo/site/learner"
+{
+  printf '"""A module."""\n\nimport textwrap\n\n'
+  printf 'SCRIPT = """#!/usr/bin/env bash\n'
+  printf '# a shell comment names `src/pkg/in_a_shell_comment.py`\n'
+  printf 'echo "`docs/in-a-script.md`"\n"""\n\n\n'
+  printf 'def tree():\n    """A docstring after the script names `src/pkg/gone_after.py`."""\n\n\n'
+  printf 'TEXT = textwrap.dedent(f"""\n    # `docs/in-a-dedent.md`\n    """)\n'
+  printf 'PAIR = ("""`docs/in-a-pair.md`"""\n        """`docs/in-the-second.md`""")\n\n\n'
+  printf 'def g():\n    """Names `docs/gone-in-g.md`."""\n'
+} >"$repo/src/pkg/mod.py"
+{
+  printf 'const page = `\n// `site/learner/in-a-template.js`\n/* `docs/in-a-template.md` */\n`;\n'
+  printf '// A comment after it names `site/learner/gone-after.js`.\n'
+} >"$repo/site/learner/app.js"
+git -C "$repo" add .
+git -C "$repo" commit -qm "Strings that open after code"
+check "$repo"
+[[ "$status" -eq 1 ]] || fail "missing paths after a mid-line string were accepted ($status)"
+for expected in \
+  "src/pkg/mod.py names src/pkg/gone_after.py" \
+  "src/pkg/mod.py names docs/gone-in-g.md" \
+  "site/learner/app.js names site/learner/gone-after.js"; do
+  grep -Fq "$expected" "$repo.out" || {
+    cat "$repo.out" >&2
+    fail "not reported: $expected"
+  }
+done
+if grep -Eq "in_a_shell_comment|in-a-script|in-a-dedent|in-a-pair|in-the-second|in-a-template" "$repo.out"; then
+  cat "$repo.out" >&2
+  fail "a string a program uses was read as prose"
+fi
+[[ "$(grep -c "check-docs: [^0-9]" "$repo.out")" -eq 3 ]] || {
+  cat "$repo.out" >&2
+  fail "more or fewer problems were reported than the three that are real"
+}
+
+# A Markdown file keeps its own extensions: a .py path there is not judged.
+repo="$(setup_repo markdown-extensions)"
+printf 'The module `src/pkg/not-judged.py`.\n' >>"$repo/docs/guide.md"
+mkdir -p "$repo/src/pkg" && printf 'X = 1\n' >"$repo/src/pkg/kept.py"
+git -C "$repo" add .
+git -C "$repo" commit -qm "A Markdown file names a module"
+check "$repo"
+[[ "$status" -eq 0 ]] || {
+  cat "$repo.out" >&2
+  fail "a .py path in a Markdown file was judged"
+}
+
+# A code file of a nested project (a directory with its own pyproject.toml)
+# may name a path from that project's root.
+repo="$(setup_repo nested)"
+mkdir -p "$repo/products/lab/starter/tests"
+printf '[project]\nname = "starter"\n' >"$repo/products/lab/starter/pyproject.toml"
+printf 'X = 1\n' >"$repo/products/lab/starter/tests/test_task.py"
+{
+  printf '"""Runs `tests/test_task.py`, but not `tests/test_gone.py`."""\n'
+} >"$repo/products/lab/starter/tests/conftest.py"
+mkdir -p "$repo/tests" && printf 'Y = 1\n' >"$repo/tests/keep.py"
+git -C "$repo" add .
+git -C "$repo" commit -qm "A nested project"
+check "$repo"
+[[ "$status" -eq 1 ]] || fail "a missing path of a nested project was accepted ($status)"
+grep -Fq "conftest.py names tests/test_gone.py" "$repo.out" || {
+  cat "$repo.out" >&2
+  fail "the missing path of the nested project was not reported"
+}
+if grep -Fq "test_task.py" "$repo.out"; then
+  cat "$repo.out" >&2
+  fail "a path that exists from the nested project's root was reported"
+fi
+
 # Refusals.
 repo="$(setup_repo refusals)"
 check "$repo" --later

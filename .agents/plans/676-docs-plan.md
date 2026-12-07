@@ -7,9 +7,14 @@ session of 2026-12-05 on `feature/676-docs-plan` at 86ac4b6 (`main`), which
 changed only this file (and the Git-ignored handoff note, completion record,
 and summary), called no provider, and ran no heavy verification.
 
-**This is the plan only.** No document, script, check, test, or ADR is
-changed by this pull request. D1, D2, and D3 start only on the owner's word
-after the owner has read the plan and answered the questions at the end.
+**State of the plan (2026-12-06).** The plan was merged with pull request
+680 (fa8aa57). The owner answered every question on 2026-12-06 (see
+"Decisions of the owner"); the questions are no longer open, and the
+sections below follow the answers. **D1 is carried out** on
+`feature/676-module-map`, in one pull request with this update of the plan
+(see "D1 as delivered"). **D2 (D2a, D2b) and D3 (D3a, D3b) are not
+started**: they follow after F148 (#642) and F151 (#667) are finished, on
+the owner's instruction.
 
 A path in backticks exists on this branch. A path written without backticks
 and marked *(new, Dn)* is one that feature Dn creates.
@@ -151,7 +156,7 @@ audit stated it. **Dropped** findings are not worked on.
 | A7 | Holds | Line 766 describes F117 as future; lines 2040 to 2052 and 3313 describe F170's figure language as a plan, delivered in e4b5b8c. | D3 |
 | A8 | Holds | Lines 735, 2369, 3008, 3151, and 3520: "21 to 31 minutes with thirty-two lessons" in the present tense. | D3 (735, 2369), D2b (the snapshot) |
 | A9 | Partly | `pbc.figure_language` and `pbc.figure_audit` are absent from the architecture and the map, but `docs/authoring.md` line 1095 ("**Figure language.**", a paragraph that the module docstrings cite as a section) covers them. | D1 (generated lines), D3 (the section title) |
-| A10 | Holds | The AD3 driver: `docs/architecture.md` line 184 "optional dependency group"; `docs/products.md` lines 62 to 63 "the learner's own installation", line 421 "`ctypes` or `dwfpy` in the optional group"; `src/pbc/instruments/analog_discovery.py` line 13 "`ctypes` ... never in the lock"; `pyproject.toml` lines 30 to 35 promise a driver in the group `physics-lab`, which holds none. | D3 (the text follows the module; the comment in `pyproject.toml`, sensitive and a dependency file, is left alone unless the owner asks: question Q9) |
+| A10 | Holds | The AD3 driver: `docs/architecture.md` line 184 "optional dependency group"; `docs/products.md` lines 62 to 63 "the learner's own installation", line 421 "`ctypes` or `dwfpy` in the optional group"; `src/pbc/instruments/analog_discovery.py` line 13 "`ctypes` ... never in the lock"; `pyproject.toml` lines 30 to 35 promise a driver in the group `physics-lab`, which holds none. | D3a (the text follows the module); D3b (the comment in `pyproject.toml`, a dependency file and so Level 3, is corrected with no dependency changed: decision Q9 (b), 2026-12-06) |
 | A11 | Holds | `docs/products.md` line 56 "EM8's RLC data has no granted dataset gate"; `data/registry/bayreuth-rlc-impedance.yaml` has `go` since 2026-11-08. | D3 |
 | A12 | Holds | `docs/products.md` line 507 "the product's *live* mode has no adapter", against lines 59 to 62 and the F140 adapter. | D3 |
 | A13 | **Dropped** | Both starters are pinned (`products/physics-lab/starter/pyproject.toml` line 22, `products/research-workspace/starter/pyproject.toml` line 17); fixed by #611. | none |
@@ -203,10 +208,9 @@ in D2:
   D2b's change request, so that D3 touches no planning-product document. It
   may still add dated notes there by `--amend`, but the plan needs none.
 
-So there are **four pull requests**: D1, D2a, D2b (the change cycle's
-planning pull request), and D3, in that order. There are five if D3 is
-split as question Q9 recommends. Each is its own Issue or part
-of #676, as the owner chooses (question Q1).
+So there are **five pull requests**: D1, D2a, D2b (the change cycle's
+planning pull request), D3a, and D3b, in that order (D3 split by the
+owner's decision Q9 (b)). Each is a part of #676 (decision Q1 (b)).
 
 ## D1 — The generated module map
 
@@ -239,9 +243,9 @@ conflicts on `docs/project-map.md`.
    characters, and when a package has no file. It runs in the `unit-tests`
    check (group `code`), so **no line of `scripts/verify.conf` changes**.
    The alternative, a check line of its own beside `dataset-checks`, would
-   be sensitive (an added check). The test is preferred because it needs no
-   change to the gate's configuration and is selected whenever a module
-   changes (question Q2).
+   be sensitive (an added check). The owner chose the test (decision Q2 (a),
+   2026-12-06): it needs no change to the gate's configuration and is
+   selected whenever a module changes.
 3. **No docstring is missing today** (see "Revalidation", A1/A2). The
    test keeps it that way. Some first sentences may be too long or
    generic for a one-line map entry. Rewording them is Level 2 and changes
@@ -287,9 +291,11 @@ conflicts on `docs/project-map.md`.
      are checked by the test of point 2.
    - A statement of a decision, a module boundary, an interface, or an
      invariant is architecture. It belongs in `docs/architecture.md`
-     (sensitive, Level 2) or an ADR (Level 3), never in `docs/modules/`.
-     The reviewer treats such a statement found in `docs/modules/` as a
-     finding.
+     (sensitive, Level 2) or an ADR (Level 3). The text written by hand
+     in `docs/modules/` states none, and the reviewer treats one found
+     there as a finding; a generated line may restate the first sentence
+     of a module docstring that cites one, and the architecture or the ADR
+     stays the authoritative statement (review finding MIN2).
    - Its row in `docs/decisions/README.md` is extended.
 7. **The path check extended to code and page sources (A17).**
    - `scripts/check-docs.sh` also reads backticked paths and relative links
@@ -349,6 +355,80 @@ and the ADRs are outside the product scope.
 7. The verification tier passes (full, Level 3). It is `pr_ci` pending
    when a session cannot run it.
 
+### D1 as delivered (2026-12-06, `feature/676-module-map`)
+
+What the pull request of D1 holds, and where it departs from the text
+above, with the reason:
+
+- **The generator** `src/pbc/authoring/modules.py` and **the test**
+  `tests/unit/test_module_map.py`, as points 1 and 2 say. The first
+  sentence ends at a full stop that follows a word and is followed by
+  whitespace; `et al.`, `e.g.`, and `i.e.` end no sentence (otherwise
+  `pbc.data.reference.xu_pendulum` read "Xu et al."). The map writes
+  Markdown code spans with one backtick where the docstrings have two.
+  484 modules, 20 files (`docs/modules/pbc.md` and one per package), and
+  an index `docs/modules/README.md`.
+- **Twelve first sentences were longer than 300 characters** and were split,
+  with no other change to the docstring (point 3): the package docstrings
+  of `astrophysics`, `fluids`, `materials`, and `quantum`, and
+  `pbc.data.reference.ad3_rlc_coil_followup`, `pbc.fluids.navier_stokes`,
+  `pbc.fluids.tsunami_benchmarks`,
+  `pbc.products.discovery_lab.followup_runs`, `.identify`, `.report`,
+  `.rule`, and `pbc.products.physics_lab.campaign_interface`. No lesson
+  shows one of these docstrings by line range.
+- **The digest.** `src/pbc/authoring` is an input of every lesson's digest
+  (`src/pbc/authoring/digest.py`), so this pull request, and any later
+  change to the generator, selects every lesson. The generator changes
+  rarely; a docstring change elsewhere selects only the lessons that import
+  its module, as before.
+- **`docs/project-map.md`**: one row per package of `src/pbc/` with a link
+  to its module file, no feature tags in the rows of the code directories,
+  `products/<product>/`, `data/registry/`, and `lean/`; added rows for
+  `site/curriculum.yaml`, `data/publish/<dataset>.toml`, `docs/modules/`,
+  and `.agents/skills/`. The script rows are unchanged.
+- **The layout of `docs/architecture.md`**: one line per package of
+  `src/pbc/` (the courses on one line, the shared top-level modules on
+  another), each naming its module file, and a paragraph after the block
+  that links the module map. The statements of a boundary that the layout
+  held stay beside their package line: the hidden truth kept apart from the
+  agent (`discovery/`), the evaluator's recomputed scores kept apart from
+  candidate diagnostics (`evidence/`), the optional live adapter
+  (`instruments/`), and a review finding resolved only by new evidence,
+  never by a revision of the prose (`research/`). The per-module
+  descriptions it held are the generated lines now. A6 is corrected in the
+  table of facets ("every course has lessons").
+- **Point 5, the Part B product detail**: nothing is moved into
+  `docs/products.md` or `docs/discovery-protocol.md`. The layout row of
+  `products/` was already one line, and the detail the map's rows held is
+  per-module description, which the generated lines of
+  `docs/modules/products.md`, `docs/modules/research.md`, and
+  `docs/modules/instruments.md` now carry; the products themselves are
+  specified in those two documents already.
+- **The path check (point 7).** `scripts/check-docs.sh` reads the
+  docstrings and the comments on a line of their own of every tracked
+  Python file (a docstring is a triple-quoted string that begins a
+  statement; a string passed to a call or assigned is not read), the
+  comments of the JavaScript files, and the prose of the page sources
+  outside code cells. There a backticked path may also name a `.py`,
+  `.js`, or `.qmd` file. A page's link is read as the site reads it (a
+  leading `/` from `site/`, an `.html` destination as its page source), and
+  a code file of a nested project (a directory with its own
+  `pyproject.toml`, such as a product's starter) may name a path from that
+  project's root. The command line in `scripts/verify.conf` is unchanged.
+  **The Markdown files keep their extensions** (`.md`, `.sh`, `.conf`,
+  `.json`, `.yml`, `.yaml`): widening them to `.py`, `.js`, and `.qmd`
+  reports about thirty references in `docs/roadmap.md`, ADR 017,
+  `docs/products.md`, and historical plans, of which the roadmap and the
+  ADR belong to D2b and D3b and the plans are history. The dead
+  references the check found are corrected: the docstring of
+  `tests/unit/test_starter_ringdown.py`; site/learner/path.js in the two
+  sentences of `docs/architecture.md` (lines 546 and 549 at 86ac4b6); and
+  the unused constant `PATH_SCRIPT` of `src/pbc/authoring/path.py`, which
+  nothing read, is removed. The check takes about twice as long as before
+  (22 against 10 seconds on the owner's machine).
+- **The ADR 020 addendum** of B3, written `Proposed`, with a line in the
+  ADR's status and its row of `docs/decisions/README.md` extended.
+
 ## D2 — One current state, history apart
 
 **Resolves:** P1, P2, P4 to P9, G3 and G4 (as they stand in the roadmap and
@@ -372,10 +452,10 @@ G9, and G13.
    byte-identical.
 2. **A test of the history, tests/unit/test_roadmap_history.py**
    *(new, D2a)*. It checks that each history file names its commit and
-   range, and that no feature heading ID appears twice in the history.
-   Whether it also recomputes the copy from Git (`git show`) is question
-   Q4: the `code` group of CI checks out the full history, but a fresh
-   shallow clone does not.
+   range, and that no feature heading ID appears twice in the history. It
+   does not recompute the copy from Git (decision Q4 (a), 2026-12-06): CI
+   does not depend on the full Git history, and the commands are in D2a's
+   pull request.
 3. **The test of the slot counts**, prepared so that it passes before and
    after the cycle. It derives from `site/curriculum.yaml` (through
    `pbc.authoring` as `tests/unit/test_curriculum.py` does) the numbers of
@@ -395,20 +475,17 @@ G9, and G13.
    The next feature that fills a slot runs `--write`, so the counts never
    go stale.
 4. **The feature IDs that leave the roadmap.** The cycle check
-   (`roadmap_feature_ids`) compares the IDs of the roadmap only. There are
-   two ways, question Q3:
-   - **(a) Recommended:** the roadmap keeps **one heading line per
+   (`roadmap_feature_ids`) compares the IDs of the roadmap only. Of the two
+   ways, the owner chose (a) (decision Q3, 2026-12-06):
+   - **(a) Chosen:** the roadmap keeps **one heading line per
      delivered feature** in its status section, for example
      `#### F62 — The curriculum file (Issue #210, delivered; block in
      docs/roadmap-history/phase-4.md)`, with no block under it. That is 177
      short lines. No gate script changes. `create-feature-issue.sh` still
      finds every ID once, and a reader finds each feature in one search.
-   - **(b)** A status table, and `roadmap_feature_ids` in
+   - **(b) Not chosen:** a status table, and `roadmap_feature_ids` in
      `scripts/start-planning.sh` extended to the union of `docs/roadmap.md`
-     and docs/roadmap-history/*.md. That is a protected script of the
-     planning workflow: Level 3 and a workflow self-test in D2a. It
-     is cleaner to read, but it changes the gate for a documentation
-     reason.
+     and docs/roadmap-history/*.md. The existing scripts are not changed.
 5. **The ADR status lines** (P7/G4), since the planner may also edit ADRs
    but this needs no planning judgement:
    - one fixed status line per ADR and per addendum, from the four words
@@ -423,12 +500,13 @@ G9, and G13.
 
    The body text of a decision does not change. Level 3.
 
-Level of D2a: **3** (the ADRs; option (b) adds a protected script).
+Level of D2a: **3** (the ADRs).
 
 ### D2b — the change cycle
 
-A change request docs/changes/current-state-and-history.md, written by the
-owner or drafted for the owner (question Q5), started with
+A change request docs/changes/current-state-and-history.md, drafted by a
+drafting session for the owner to assess (decision Q5 (b), 2026-12-06),
+started with
 `./scripts/start-planning.sh current-state-and-history --change
 docs/changes/current-state-and-history.md --grill`, reviewed by
 `review-planning.sh`, and approved with `finish-planning.sh`.
@@ -453,7 +531,7 @@ The request asks for:
    - A preamble saying the document states the current state, and that its
      history is in docs/roadmap-history/.
    - A status section: per phase, one heading per delivered feature
-     (Q3 (a)) or one table row per feature (Q3 (b)), with its Issue, its
+     (decision Q3 (a)), with its Issue, its
      state (delivered, in progress, not started, paused, dropped), and its
      open dependencies.
    - The slot counts in their generated region.
@@ -465,7 +543,7 @@ The request asks for:
      created.** The Issue says "features not started", but F127 (#675),
      F148 (#642), F151 (#667), F163 (#674), F112 (#151), F113 (#150), and
      F160 cite their roadmap block as their specification, so their blocks
-     must stay (question Q6).
+     stay (decision Q6, 2026-12-06).
    - The two slot mappings unchanged, with their headings, because
      `tests/unit/test_curriculum.py` reads them, and P2's status cells
      corrected (32 of 34 Part B core slots filled, MD10 and AE7 open).
@@ -502,11 +580,17 @@ The request asks for:
      source code, and that there is no separate migration (B4).
 5. **`docs/architecture.md`:** its header's list of ADR states becomes a
    reference to `docs/decisions/README.md` (A4). The section "Repository
-   state compared with the requirements" (line 3286) moves to
-   `docs/changes/` as a dated snapshot, or is shortened to a link
-   (question Q7). The planner cannot create a file in `docs/changes/`
-   except the change request itself, so the snapshot is appended to the
-   change request as an annex.
+   state compared with the requirements" (line 3286) is archived as a
+   dated snapshot and the architecture keeps a link (decision Q7 (a)). The
+   planner writes no file under `docs/changes/`: `scope_planner_allowed`
+   (`scripts/lib/scope.sh`) admits only the architecture, the roadmap, and
+   the ADRs, and `start-planning.sh` copies the change request into the
+   worktree before either phase. So **whoever drafts the change request
+   (the drafting session of Q5 (b), assessed by the owner) copies the
+   snapshot into it as an annex before `start-planning.sh ... --grill`
+   runs**; the planner only removes the section from
+   `docs/architecture.md` and leaves the link (Issue #681, finding MIN1 of
+   review round 2).
 
 Level of D2b: **3** (roadmap, requirements, ADRs), approved through the
 planning approval. Its pull request is the planning pull request of the
@@ -537,7 +621,7 @@ README).
    no delivered feature block, the full block of every feature with an open
    or uncreated Issue, the slot counts in their generated region, the
    open decisions, and the gates in force. Every feature ID of the base
-   still has its heading (Q3 (a)), or the extended check passes (Q3 (b)).
+   still has its heading (decision Q3 (a)).
 4. (D2b) The cycle was started with `--grill`. Project Grill wrote the
    requirements' section of rules in force and the table of open questions
    and corrected P5, P6, G9, and B2 there; it left `Status: Draft` and
@@ -551,7 +635,7 @@ README).
    not skipped: the roadmap no longer has a section "State at", so the
    test's skip condition (D2a point 3) no longer holds, and the region the
    cycle added is checked.
-6. The verification tier passes (`pr_ci` pending in a session).
+7. The verification tier passes (`pr_ci` pending in a session).
 
 ## D3 — The corrections
 
@@ -632,9 +716,11 @@ resolve, and the non-planning parts of B1, B2, and B4.
    - `docs/process.md` line 185 ("since no agent merges") and
      `docs/repository-setup.md` line 184 are reworded.
    - The comment of `.agents/policies/guardrails.conf` line 8 ("no script
-     or agent merges it") is part of the gate's file: it is protected and
-     changed only on the owner's explicit approval in D3's pull request
-     (question Q8).
+     or agent merges it") is corrected in D3b to "only the owner initiates
+     and authorises its merge, possibly through `scripts/merge-feature.sh`";
+     the mechanism is not changed (decision Q8, 2026-12-06). It is part of
+     the gate's file, protected, and approved by the owner on the exact
+     commit of D3b.
 9. **Products (A10 to A14, as the revalidation keeps them):** in
    `docs/products.md` and the Part B section of `docs/architecture.md`.
 10. **The small code matters.** The starter pin (A13) and the units parser
@@ -649,8 +735,29 @@ is Level 2, sensitive. The ADRs 003, 012, 013, 014, 015, 017, and 020,
 `.agents/skills/pbc-physics-teaching/`, `AGENTS.md`,
 `.agents/policies/autonomy.md`, and `.agents/policies/guardrails.conf` are
 Level 3, protected. The template experiment and the slot-count test are
-Level 2. Level of D3: **3**. The owner may split off the protected part
-(question Q9).
+Level 2.
+
+**D3 is split in two pull requests (decision Q9 (b), 2026-12-06)**, so that
+the protected changes are reviewed apart:
+
+- **D3a, Level 2:** the Level 1 and 2 documents (points 1 to 3, 5, 9, and
+  the unprotected parts of 2 and 6 to 8: `docs/process.md`,
+  `docs/operations.md`, `docs/development.md`, `docs/release-readiness.md`,
+  `docs/content-proposals.md`, `docs/workflow.md`, `docs/project-map.md`,
+  `README.md`, `docs/repository-setup.md`, `docs/authoring.md`,
+  `docs/lesson-template.qmd`, `docs/teaching-calibration.md`,
+  `docs/products.md`, `docs/architecture.md`), the template experiment
+  (point 10), and the slot-count test (point 4). An ordinary review and a
+  targeted verification.
+- **D3b, Level 3:** the protected part: the addenda of B1 (ADR 013) and B2
+  (ADR 020), the ADR status paragraphs of point 1, the teaching skill and
+  its digest (point 6), `AGENTS.md` and `.agents/policies/autonomy.md`
+  (point 2), the guardrails comment (point 8, decision Q8), and the comment
+  in `pyproject.toml` lines 30 to 31 (A10), corrected with no dependency
+  changed. One small diff for the owner's approval of the exact commit,
+  with the full verification (`pr_ci` pending in a session).
+
+D3a goes first; D3b follows it.
 
 **Checks and tests that must keep passing:** `docs-references` (now also
 over code and pages, from D1), `skills-config`, `lesson-checks` (the
@@ -666,11 +773,14 @@ document.
 2. Each budget and timeout is stated in `docs/process.md` only. The ADR
    status paragraphs and `docs/operations.md` refer to it.
 3. The decisions B1, B2, and B4 are worked in as described, with the
-   addenda to ADR 013 and ADR 020 written `Proposed`.
+   addenda to ADR 013 and ADR 020 written `Proposed` (D3b).
 4. The slot-count test has no skip branch left.
 5. The teaching skill's provenance digest matches (`skills-config`).
-6. The verification tier passes (full, Level 3; `pr_ci` pending in a
-   session).
+6. (D3b) The comment of `.agents/policies/guardrails.conf` line 8 and the
+   comment of `pyproject.toml` lines 30 to 31 are corrected; no mechanism
+   and no dependency changes.
+7. The verification tier passes: targeted for D3a (Level 2); full for D3b
+   (Level 3; `pr_ci` pending in a session).
 
 ## Sequencing with the features in flight
 
@@ -693,14 +803,14 @@ MD10 and AE7 published. Pull request 670 (F151 part 1) was merged on
 2026-12-05 (c9298d2), so the former question Q10 is settled: D1 starts
 on a `main` that includes it.
 
-The order is **D1 → D2a → D2b → D3**:
+The order is **D1 → D2a → D2b → D3a → D3b**:
 
 - D1 first, because it ends the conflicts on the map for every later
   feature.
 - D2a before D2b, because the cycle needs the history and the slot-count
   command.
-- D3 last, because it relies on D1's extended path check and D2b's slot
-  region.
+- D3a and D3b last, because they rely on D1's extended path check and
+  D2b's slot region; D3a before D3b, so that the protected diff is small.
 
 D1 and D2a can be prepared in parallel in separate worktrees. They touch
 different files, except `docs/decisions/README.md`: D1 extends one row, D2a
@@ -709,7 +819,8 @@ time, their full runs are sequential, or `pr_ci` pending.
 
 ## Verification
 
-Each pull request of D1 to D3 is Level 3, so its final tree needs the full
+Each pull request of D1 to D3 is Level 3 except D3a (Level 2, targeted
+verification), so its final tree needs the full
 `./scripts/verify.sh` (ADR 020 decision 5). Sessions do not run the full
 verification (owner's rule of 2026-11-08, restated in the Issue). Each
 session runs `./scripts/verify.sh --targeted` and the `--only` groups of
@@ -717,12 +828,12 @@ its changed paths (`code` for D1 and D2a; `default` and `code` for D3), and
 records the full run as `pr_ci` pending. CI runs the full set on the pull
 request.
 
-This plan's own pull request changes one file, in `.agents/plans/` (Level 1
-by its path). The scripts derive Level 2 for it all the same: the working
+The plan-only pull request (680) changed one file, in `.agents/plans/`
+(Level 1 by its path). The scripts derive Level 2 for it all the same: the working
 tree's fingerprint leaves out `.agents/reviews/` and `.agents/triage/`, so
 the tracked placeholder files there (.gitkeep) read as deleted against the base, and a
-path outside the Level 1 paths gives Level 2. The completion record states
-Level 2. It is verified with `./scripts/verify.sh --targeted`.
+path outside the Level 1 paths gives Level 2. Its completion record stated
+Level 2. It was verified with `./scripts/verify.sh --targeted`.
 
 ## Out of scope
 
@@ -732,111 +843,36 @@ Level 2. It is verified with `./scripts/verify.sh --targeted`.
   Only status lines, addenda, and the references to `docs/process.md`
   change.
 - Any change of behaviour of the site, a check, or the workflow, except
-  D1's new test and the wider reach of the path check. Q3 (b) and Q8, if
-  the owner chooses them, change gate files, but neither changes
-  behaviour: one widens a heading lookup, the other edits a comment.
+  D1's new test and the wider reach of the path check. Decision Q8 edits a
+  comment of a gate file and changes no behaviour; decision Q3 (a) changes
+  no gate script.
 - The low findings beyond the recheck pass of D3.
 
-## Options and open questions for the owner
+## Decisions of the owner
 
-Each question has a recommendation. The plan above assumes the
-recommendation wherever a question is open.
+The owner answered the questions of the plan on 2026-12-06, on Issue #676,
+after the plan was merged (pull request 680, fa8aa57). The decisions are
+binding; none of these questions is open. The decisions B1 to B4 of
+2026-12-05 and every existing architecture and verification safeguard are
+kept, and the scope is not extended.
 
-- **Q1. How the work is tracked.**
-  - (a) One Issue per pull request: D1, D2a, D2b, and D3 as four Issues,
-    each linking #676, with #676 closed by this plan's pull request.
-  - (b) #676 stays open, and each pull request is a part of it.
+| Question | Options | Decision (2026-12-06) |
+|---|---|---|
+| Q1. How the work is tracked | (a) one Issue per pull request; (b) #676 stays open and each pull request is a part of it | **(b).** Every part stays under #676. D2b is a planning cycle on its own branch `planning/current-state-and-history`, which names #676 in its change request. |
+| Q2. The check of the module map | (a) a unit test in `unit-tests`; (b) a new check line in `scripts/verify.conf` | **(a).** A unit test, tests/unit/test_module_map.py; no separate verification mechanism. |
+| Q3. Where the IDs of delivered features stay | (a) one heading line per delivered feature in the roadmap; (b) a status table and an extended `roadmap_feature_ids` | **(a).** One heading per finished feature; the existing scripts are not changed. |
+| Q4. How strictly the history is tested | (a) its form only; (b) also recomputed from `git show` | **(a).** The structure of the history is tested; CI does not depend on the full Git history. |
+| Q5. Who writes D2b's change request | (a) the owner; (b) a drafting session, assessed by the owner | **(b).** A drafting session prepares it, with the snapshot of decision Q7 as an annex (D2b point 5, Issue #681); the owner then assesses it before `start-planning.sh ... --grill` runs. |
+| Q6. Which feature blocks stay in the roadmap | the recommendation: full blocks for every feature whose Issue is open or not yet created | **The recommendation.** |
+| Q7. The section "Repository state compared with the requirements" of `docs/architecture.md` | (a) archived, with a link kept; (b) deleted | **(a).** Archived as an annex of D2b's change request, written in by its drafter (Issue #681); the architecture keeps a link. |
+| Q8. The comment in `.agents/policies/guardrails.conf` line 8 | the recommendation: correct the comment, change no mechanism | **The recommendation**, in D3b. |
+| Q9. Splitting D3 | (a) one pull request at Level 3; (b) D3a and D3b | **(b).** D3a (Level 1 and 2) and D3b (protected), so that the protected changes are reviewed apart. The incorrect comment in `pyproject.toml` (A10) is corrected in D3b as well, with no dependency changed. |
+| Q10. The order of D1 against F151 part 1 (#670) | | **Settled** before the questions were answered: #670 merged on 2026-12-05 (c9298d2), and D1 starts on a `main` that includes it. |
 
-  **Recommendation: (b), parts of #676**, as #647 and #667 do. The audit,
-  the decisions, and the sequencing stay in one place. D2b is a planning
-  cycle with its own branch `planning/current-state-and-history`, which
-  names #676 in its change request.
-- **Q2. The check of the module map.**
-  - (a) A unit test in `unit-tests`.
-  - (b) A new check line beside `dataset-checks` in `scripts/verify.conf`
-    (sensitive: an added check).
+**Timing.** D1 may start now (it is carried out with this update). D2 and
+D3 follow after F148 and F151 are finished, on the owner's instruction.
 
-  **Recommendation: (a).** No change to the gate's configuration, and it
-  runs whenever a module changes.
-- **Q3. Where the IDs of delivered features stay.**
-  - (a) One heading line per delivered feature in the roadmap's status
-    section (177 lines). No gate script changes.
-  - (b) A status table, with the cycle's ID check in
-    `scripts/start-planning.sh` extended to the history (a protected
-    workflow script, Level 3, with a self-test).
-
-  **Recommendation: (a).** It keeps `scripts/create-feature-issue.sh` and
-  the cycle check unchanged. It also keeps every ID that Issues, branches,
-  and commits cite findable in the one document a reader opens first.
-- **Q4. How strictly the history is tested.**
-  - (a) The test checks only the history's form: each file names its
-    commit and line range, and no feature ID appears twice.
-  - (b) The test also recomputes every file from `git show` in CI's `code`
-    group, which has the full history.
-
-  **Recommendation: (a)**, with the commands in D2a's pull request. A test
-  that depends on the depth of the clone fails in a shallow checkout, and
-  the history never changes after D2a.
-- **Q5. Who writes D2b's change request.**
-  - (a) The owner.
-  - (b) A drafting session, from this plan's section D2b, for the owner to
-    read and correct before `start-planning.sh ... --grill` runs.
-
-  **Recommendation: (b).** The request is the plan's section D2b with the
-  current line numbers, in two parts: the requirement changes of point 3,
-  phrased as changes Project Grill asks the owner about and the owner
-  approves in phase 1, and the roadmap, architecture, and ADR changes of
-  points 1, 2, 4, and 5 for the planner in phase 2. The owner's reading
-  is the approval to start the cycle. Either way the owner takes part in
-  phase 1, because Project Grill is an interactive session and the
-  changed requirements need the owner's approval before phase 2 starts.
-- **Q6. Which feature blocks stay in the roadmap.** The Issue says full
-  blocks "only for features not started".
-
-  **Recommendation:** full blocks for every feature whose Issue is open or
-  not yet created. F127, F148, F151, F163, F112, F113, and F160 cite their
-  block as their specification. A block leaves only when its Issue closes,
-  and the next change cycle moves it to the history.
-- **Q7. The section "Repository state compared with the requirements" of
-  `docs/architecture.md`** (line 3286, dated snapshots).
-  - (a) It goes as an annex to D2b's change request, and the architecture
-    keeps a link.
-  - (b) It is deleted, because Git holds it.
-
-  **Recommendation: (a).** It is the evidence of past cycles, and a link
-  costs one line.
-- **Q8. The comment in `.agents/policies/guardrails.conf` line 8** ("no
-  script or agent merges it"). Under B2 it is inaccurate. It is a comment
-  in a protected gate file.
-
-  **Recommendation:** change it in D3 to "only the owner initiates and
-  authorises its merge, possibly through `scripts/merge-feature.sh`", on
-  your approval of that exact line in D3's pull request. Otherwise leave it
-  and let the ADR 020 addendum state the rule.
-- **Q9. Splitting D3.**
-  - (a) One pull request at Level 3.
-  - (b) D3a: the Level 1 and 2 documents, the template, and the test.
-    D3b: the protected part, which is the ADR addenda of B1 and B2, the
-    ADR status paragraphs, the teaching skill, `AGENTS.md`,
-    `.agents/policies/autonomy.md`, and the guardrails comment.
-
-  **Recommendation: (b).** D3a gets an ordinary review and a targeted
-  verification. D3b gathers the lines that need your approval of the
-  exact commit into one small diff.
-
-  Linked to this: the comment in `pyproject.toml` lines 30 to 31 (A10)
-  promises a driver in the optional group that the code never adds. The
-  recommendation is to correct that comment in D3b, because it is a
-  dependency file (an escalation trigger, Level 3). The alternative is to
-  leave it.
-The former question Q10, the order of D1 against F151 part 1 (#670), is
-settled: #670 merged on 2026-12-05 (c9298d2), and D1 starts on a `main`
-that includes it (see "Sequencing with the features in flight").
-
-No question blocks the plan itself. D1 can start under the recommendations
-alone. D2a and D2b need Q3, Q5, and Q6 answered; D3 needs Q8 and Q9.
-
-## Acceptance criteria of this plan's pull request
+## Acceptance criteria of the plan-only pull request (680, merged)
 
 1. The plan revalidates every finding it relies on against the current tree
    and drops what no longer holds (G11, A13, W11; B4 partly), with

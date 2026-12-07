@@ -1,8 +1,10 @@
-"""The fits (registration 2 and 3): each candidate fitted to the development
-readings in its identifiable parameters, from the best point of its
-registered start grid, refined by ``scipy.optimize.least_squares`` within
-its box; and the minimum of a weighted misfit between two members, which
-``rule`` uses for Delta_struct and D(n) (registration 6).
+"""The fits (registration 2 and 3) and the minimum misfit between two members.
+
+Each candidate is fitted to the development readings in its identifiable
+parameters, from the best point of its registered start grid, refined by
+``scipy.optimize.least_squares`` within its box; and the minimum of a
+weighted misfit between two members, which ``rule`` uses for Delta_struct
+and D(n) (registration 6).
 
 A reading is one capture's real observables with their capture SEs. The
 residual of a phase is wrapped into (-pi, pi]. The covariance of a fit is

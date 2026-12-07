@@ -1,10 +1,11 @@
-"""The registered rules, implemented once (the plan's "One source of
-truth"): the sigma model (registration 1.5), acceptance (3), the
-thresholds (4), the decision after every look (5), Delta_struct and D(n)
-(6), the next setting of the adaptive strategy (6.4), the withheld score
-d^2 (8.2) and, from part 2a on, its amended evaluation (the addendum to
-registration 8.2: ``assess`` and ``withheld_category``), and the
-comparison's cost and sign test (11).
+"""The registered rules, implemented once (the plan's "One source of truth").
+
+They are the sigma model (registration 1.5), acceptance (3), the thresholds
+(4), the decision after every look (5), Delta_struct and D(n) (6), the next
+setting of the adaptive strategy (6.4), the withheld score d^2 (8.2) and,
+from part 2a on, its amended evaluation (the addendum to registration 8.2:
+``assess`` and ``withheld_category``), and the comparison's cost and sign
+test (11).
 
 Every route calls these functions: the simulated sessions, the controls,
 the comparison, the calibration (through ``threshold``), the placeholder's
