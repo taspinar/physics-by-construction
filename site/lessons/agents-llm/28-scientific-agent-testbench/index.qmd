@@ -10,7 +10,7 @@ description: >-
 lesson:
   id: scientific-agent-testbench
   strand: agents-llm
-  order: 27
+  order: 28
   difficulty: 3
   course: mechanics
   slot: AE7

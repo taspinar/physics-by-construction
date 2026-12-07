@@ -10,7 +10,7 @@ import pytest
 from support.experiments import assert_the_page_and_the_results_agree, run_entry_point
 
 MODULE = "pbc.mechanics.experiments.scientific_agent_testbench"
-PAGE = "agents-llm/27-scientific-agent-testbench"
+PAGE = "agents-llm/28-scientific-agent-testbench"
 ROOT = Path(__file__).resolve().parents[2]
 METERING = ROOT / "products/testbench/fixtures/live-metering.json"
 

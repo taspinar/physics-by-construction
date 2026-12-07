@@ -1703,7 +1703,7 @@ committed-artifact check (`tests/support/lesson_checks.py`) admits it on
 these conditions and reports a second metering file, another key, a run
 without a trace, and a metering file anywhere else.
 
-**The page AE7** (`site/lessons/agents-llm/27-scientific-agent-testbench/`,
+**The page AE7** (`site/lessons/agents-llm/28-scientific-agent-testbench/`,
 its experiment `pbc.mechanics.experiments.scientific_agent_testbench`)
 replays the live evaluation in the build, calls no model, shows one run
 with its recorded messages labelled, the per-task tables, the sealed

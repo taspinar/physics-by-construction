@@ -359,7 +359,7 @@ def test_the_rr8_product_names_are_read():
 # runs a product, the Scientific Agent Testbench replaying its committed
 # live evaluation and two scripted versions. They may name these modules of
 # it; what those reach is followed below.
-AE7_PAGE = "site/lessons/agents-llm/27-scientific-agent-testbench/index.qmd"
+AE7_PAGE = "site/lessons/agents-llm/28-scientific-agent-testbench/index.qmd"
 AE7_EXPERIMENT = "src/pbc/mechanics/experiments/scientific_agent_testbench.py"
 AE7_FILES = {AE7_PAGE, AE7_EXPERIMENT}
 AE7_PACKAGE = "pbc.products.testbench"

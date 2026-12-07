@@ -509,12 +509,12 @@ Execution details that part 2 settled, within the decisions above:
   `runs` and `freeze`, every run a trace beside it; the committed-artifact
   check admits it on these conditions and nothing else changed in the
   check or the ADR.
-- **The page** is `site/lessons/agents-llm/27-scientific-agent-testbench/`,
-  order 27, course mechanics, methods `simulation` (as SA9 and RR8: the
+- **The page** is `site/lessons/agents-llm/28-scientific-agent-testbench/`,
+  order 28, course mechanics, methods `simulation` (as SA9 and RR8: the
   build replays recorded runs and never offers a live run, so no `LIVE`),
   its experiment `pbc.mechanics.experiments.scientific_agent_testbench`.
-  F148's page MD10 takes order 27 on its own branch; whichever merges
-  second takes 28. The page shows one figure (per task, with the sealed
+  F148's page MD10 (pull request #687) keeps order 27: the owner's
+  decision of 2026-12-07 gives AE7 order 28. The page shows one figure (per task, with the sealed
   final) and the report's tables; the product's own four figures stay in
   its HTML report. Its regression section evaluates the scripted versions
   on three units only (questions-text, discovery-projectile,
