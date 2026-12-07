@@ -725,7 +725,7 @@ needs the owner at the bench and is not run unattended.
 | Excitation frequency | 1 kHz to 200 kHz; 50 Hz to 200 kHz for the declared speaker circuit `series-speaker` alone (Issue #691), at the owner's approval of the exact head |
 | Sample rate | 1 kS/s to 20 MS/s; realised as 100 MHz over a whole divider N, within 0.5/N of the rate asked (0.16 % at 5 kHz and 64 samples per period, up to 3.4 % at 147 kHz). The contract test's 1 % tolerance therefore holds only below about 2 MS/s; the protocol's fit does not need it |
 | Samples per acquisition | 16 to 16,384 |
-| Source current | at most 30 mA: amplitude over the declared series resistance at its lower tolerance (99 Ω for the pilot's circuit). Model-based, not measured: it holds for the assumed passive series RLC circuit, not under wrong wiring |
+| Source current | at most 30 mA: amplitude over the declared series resistance at its lower tolerance (99 Ω for the pilot's circuit). Model-based, not measured: it holds for each declared circuit as wired, not under wrong wiring: the series RLC circuit (`series-rlc`), the LED pair (`led-pair`, whose forward voltage only lowers the current), and the speaker (`series-speaker`, whose impedance has a positive real part at every frequency, so no frequency draws more than the amplitude over R_s) |
 | One device call | at most 10 s (the acquisition's own deadline 5 s) |
 | Input ranges | channel 1 ±2.5 V (the source), channel 2 ±25 V (the capacitor, up to Q times the source) |
 | Power | USB only. With a powered auxiliary supply, a pulled USB cable does not remove the device's power; the run record reports the auxiliary voltage |

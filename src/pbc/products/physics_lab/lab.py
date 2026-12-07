@@ -911,13 +911,17 @@ def evaluate(
             for a in consistency(fit, combined.f0_hz.estimate, combined.q.estimate)
         ]
     if IMPEDANCE_RESPONSE in plan.protocols:
-        bench = (run_record or {}).get("configuration", {}).get("bench")
+        configuration = (run_record or {}).get("configuration", {})
+        read_back = configuration.get("input_ranges_read_back")
         analysis = speaker.analyse(
             acquisitions,
             plan,
             rails,
-            bench,
+            configuration.get("bench"),
             reference_speaker=SPEAKER_BENCH_SPEAKER if simulated else None,
+            ranges_read_back=None
+            if read_back is None
+            else InputRanges.from_dict(read_back),
         )
         check = analysis.pop("simulator_check", None)
         if check is not None:

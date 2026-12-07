@@ -1,7 +1,7 @@
 """The impedance of a small loudspeaker around its mechanical resonance
 (Issue #691): a mechanical resonance read electrically, through a known
-series resistor, with the registration of ``.agents/plans/691-speaker-
-impedance.md`` fixed in the constants below.
+series resistor, with the registration of
+``.agents/plans/691-speaker-impedance.md`` fixed in the constants below.
 
 **The circuit** (``campaign.SERIES_SPEAKER``): W1 -> R_s -> node A -> the
 speaker -> ground, scope 1+ at W1 and 2+ at node A. The response over the
@@ -660,10 +660,13 @@ def analyse(
     rails: Rails,
     bench: Mapping[str, Any] | None = None,
     reference_speaker: LumpedSpeaker | None = None,
+    ranges_read_back: InputRanges | None = None,
 ) -> dict[str, Any]:
     """The evaluator's analysis, recomputed from the acquisitions of
     ``raw.csv`` (each with its stage, excitation, and capture), the plan,
-    and the bench conditions of the run record. With ``reference_speaker``
+    and the bench conditions and the input ranges read back of the run
+    record (``ranges_read_back``: the pre-check's verdict is the live
+    one's, ranges included). With ``reference_speaker``
     (the simulated bench's) it adds the simulator's check as
     ``simulator_check``."""
     from pbc.products.physics_lab.campaign import IMPEDANCE_RESPONSE
@@ -708,7 +711,12 @@ def analyse(
         ]
         if readings:
             prechecks[configuration] = check_precheck(
-                configuration, readings, plan, series_ohm, reference_ohm, None
+                configuration,
+                readings,
+                plan,
+                series_ohm,
+                reference_ohm,
+                ranges_read_back,
             ).to_dict()
     result["precheck"] = prechecks
     reference = reference_check(

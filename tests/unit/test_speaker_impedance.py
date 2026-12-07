@@ -21,7 +21,14 @@ from pbc.electromagnetism.loudspeaker import (
     impedance_from_ratio,
     ratio,
 )
-from pbc.instruments import LIVE, InputRanges, Instrument, OutOfEnvelope, Refused
+from pbc.instruments import (
+    DEFAULT_RANGES,
+    LIVE,
+    InputRanges,
+    Instrument,
+    OutOfEnvelope,
+    Refused,
+)
 from pbc.instruments.simulated import (
     SPEAKER_BENCH_SPEAKER,
     SimulatedSpeakerBench,
@@ -362,6 +369,20 @@ def test_a_resumed_campaign_stops_when_the_speaker_was_removed(tmp_path):
     assert [r.step.stage for r in made] == ["precheck-speaker"]
 
 
+def test_the_precheck_refuses_ranges_that_are_not_the_plans(tmp_path):
+    assert PLAN.input_ranges != DEFAULT_RANGES
+    result = campaign(tmp_path, ranges=DEFAULT_RANGES)
+    assert result.segment.status == FAILED
+    assert "50 V range" in result.segment.diagnostics[0]
+    # The evaluator recomputes the live verdict, ranges read back included,
+    # from the export (review 01, MIN1); the report does not call it passed.
+    precheck = impedance(result)["precheck"][speaker.REFERENCE]
+    assert precheck["passed"] is False
+    assert "50 V range" in precheck["note"]
+    assert precheck["ranges_read_back"] == DEFAULT_RANGES.to_dict()
+    assert "- Pre-check (reference): failed" in result.files["report"].read_text()
+
+
 def test_the_precheck_refuses_a_wrong_reference(tmp_path):
     result = campaign(tmp_path, reference_ohm=47.0)
     assert result.segment.status == FAILED
@@ -459,8 +480,13 @@ def test_a_live_export_replays_and_the_evaluator_recomputes_every_number(tmp_pat
     )
     assert replay.segment.status == "complete"
     a, b = impedance(live), impedance(replay)
-    for key in ("series_resistance", "reference_resistance", "precheck"):
+    for key in ("series_resistance", "reference_resistance"):
         assert a[key] == b[key]
+    # The recorded replay's adapter reads back no ranges; the rest of each
+    # pre-check is the live one's.
+    for name, check in a["precheck"].items():
+        assert check["ranges_read_back"] == configuration["input_ranges"]
+        assert b["precheck"][name] == {**check, "ranges_read_back": None}
     for name, e in a["precision"]["parameters"].items():
         assert b["precision"]["parameters"][name]["value"] == pytest.approx(
             e["value"], rel=1e-8
@@ -469,6 +495,8 @@ def test_a_live_export_replays_and_the_evaluator_recomputes_every_number(tmp_pat
     assert a["verdict"] == b["verdict"] is True
     again = lab.evaluate(live.files["raw"], PLAN, LIVE, run_record=run["run"])
     assert again[IMPEDANCE_RESPONSE]["precision"] == a["precision"]
+    # The evaluator takes the ranges read back from run.json (review 01, MIN1).
+    assert again[IMPEDANCE_RESPONSE]["precheck"] == a["precheck"]
 
 
 # -- the live bench ------------------------------------------------------------------
