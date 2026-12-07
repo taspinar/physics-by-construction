@@ -924,13 +924,17 @@ def evaluate(
             result["simulator_checks"][IMPEDANCE_RESPONSE] = check
         result[IMPEDANCE_RESPONSE] = analysis
     if AMPLITUDE_RESPONSE in plan.protocols and plan.amplitude_protocol == 2:
-        bench = (run_record or {}).get("configuration", {}).get("bench")
+        configuration = (run_record or {}).get("configuration", {})
+        read_back = configuration.get("input_ranges_read_back")
         analysis = led_reference.analyse(
             acquisitions,
             plan,
             rails,
-            bench,
+            configuration.get("bench"),
             reference_pair=LED_BENCH_PAIR if simulated else None,
+            ranges_read_back=None
+            if read_back is None
+            else InputRanges.from_dict(read_back),
         )
         check = analysis.pop("simulator_check", None)
         if check is not None:

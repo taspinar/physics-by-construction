@@ -32,6 +32,7 @@ from pbc.products.physics_lab.campaign import (
     AMPLITUDE_RESPONSE,
     FAILED,
     IMPEDANCE_RESPONSE,
+    INTERRUPTED,
     LED_PAIR,
     SERIES_SPEAKER,
     SPEAKER_FIELDS,
@@ -296,6 +297,69 @@ def test_the_precheck_refuses_a_missing_speaker_and_switches_off(tmp_path):
     assert result.records[-1].step.stage == "precheck-speaker"
     assert result.segment.output is None
     assert "sweep" not in {r.step.stage for r in result.records}
+
+
+def _interrupted_in_the_sweep(tmp_path):
+    """A speaker campaign stopped after its first capture of the sweep, as
+    a pulled cable or a stop does."""
+    held = {}
+
+    def stop(record):
+        if record.step.stage == "sweep" and "stopped" not in held:
+            held["stopped"] = True
+            held["instrument"].request_stop("the cable was pulled")
+
+    result = lab.run_campaign(
+        PLAN,
+        tmp_path / "run",
+        confirmed=True,
+        wrap_driver=lambda _: SimulatedSpeakerBench(ranges=PLAN.input_ranges),
+        on_record=stop,
+        on_campaign=lambda c: held.__setitem__("instrument", c.instrument),
+    )
+    assert result.segment.status == INTERRUPTED
+    return result
+
+
+def _resumed(tmp_path, removed=False):
+    """The campaign of ``_interrupted_in_the_sweep`` resumed on a bench the
+    learner confirms again, with the speaker ``removed`` while it was
+    stopped."""
+    driver = SimulatedSpeakerBench(ranges=PLAN.input_ranges)
+
+    def reconfigure(configuration):
+        driver.configure(configuration)
+        if removed:
+            driver.speaker = MissingSpeaker()
+        return True
+
+    return lab.run_campaign(
+        PLAN,
+        tmp_path / "run",
+        confirmed=True,
+        wrap_driver=lambda _: driver,
+        reconfigure=reconfigure,
+        resume_from_checkpoint=True,
+    )
+
+
+def test_a_resumed_campaign_repeats_the_speakers_precheck_before_the_sweep(tmp_path):
+    first = _interrupted_in_the_sweep(tmp_path)
+    result = _resumed(tmp_path)
+    assert result.segment.status == "complete"
+    made = result.records[len(first.records) :]
+    assert made[0].step.stage == "precheck-speaker"
+    assert made[1].step.stage == "sweep"
+
+
+def test_a_resumed_campaign_stops_when_the_speaker_was_removed(tmp_path):
+    first = _interrupted_in_the_sweep(tmp_path)
+    result = _resumed(tmp_path, removed=True)
+    assert result.segment.status == FAILED
+    assert "pre-check failed" in result.segment.diagnostics[0]
+    assert result.segment.output is None
+    made = result.records[len(first.records) :]
+    assert [r.step.stage for r in made] == ["precheck-speaker"]
 
 
 def test_the_precheck_refuses_a_wrong_reference(tmp_path):

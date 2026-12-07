@@ -410,6 +410,11 @@ class Campaign:
         # The bench configuration confirmed in this segment: none at its
         # start, so that a resumed campaign asks again.
         self.configuration: str | None = None
+        # The driven configurations whose pre-check passed in this segment,
+        # and the records made before it: a resumed segment repeats the
+        # pre-check before it drives a configuration again (Issue #633).
+        self.prechecked: set[str] = set()
+        self.segment_start = len(self.records)
 
     @property
     def remaining(self) -> int:
@@ -481,7 +486,10 @@ class Campaign:
         (``speaker``): a change of the bench configuration first switches
         the output off and waits for the learner's confirmation; the
         measurement is recorded; a failed pre-check switches the output off
-        and is refused after it is recorded."""
+        and is refused after it is recorded. A driven configuration is
+        measured only after its pre-check passed in this segment: a step of
+        it that is not its pre-check (a resumed segment) first repeats the
+        pre-check, with the ranges read back from the device as it is now."""
         if v2 is None:
             from pbc.products.physics_lab import led_reference as v2
 
@@ -495,8 +503,32 @@ class Campaign:
                     f" {v2.WIRING[wanted]}"
                 )
             self.configuration = wanted
+        if (
+            wanted in v2.PRECHECK
+            and step.stage != v2.PRECHECK[wanted]
+            and wanted not in self.prechecked
+        ):
+            if step.protocol == AMPLITUDE_RESPONSE:
+                settings = [float(a) for a in self.plan.precheck_amplitudes_v]
+            else:
+                settings = [float(self.plan.speaker_precheck_hz)]
+            for setting in settings:
+                if self.remaining <= 0:
+                    raise Refused(
+                        f"the budget of {self.plan.budget} measurements is spent"
+                        " before the pre-check of this segment"
+                    )
+                self._measure_v2(Step(step.protocol, setting, v2.PRECHECK[wanted]), v2)
+            self._judge_precheck(wanted, v2)
+        record = self._measure_v2(step, v2)
+        segment = self.records[self.segment_start :]
+        if v2.precheck_complete(self.plan, segment, step):
+            self._judge_precheck(wanted, v2)
+        return record
+
+    def _measure_v2(self, step: Step, v2: Any) -> Record:
         measured = v2.measure(self.instrument, step, self.plan, self.rails)
-        record = self._keep(
+        return self._keep(
             Record(
                 id=f"m{len(self.records) + 1:03d}",
                 step=step,
@@ -507,23 +539,27 @@ class Campaign:
                 gate=measured.verdict.to_dict(),
             )
         )
-        if v2.precheck_complete(self.plan, self.records, step):
-            check = v2.precheck(
-                self.plan,
-                self.records,
-                v2.configuration_of(step.stage),
-                self.instrument.input_ranges(),
-                self.resistance_ohm,
-                **(
-                    {}
-                    if self.reference_ohm is None
-                    else {"reference_ohm": self.reference_ohm}
-                ),
-            )
-            if not check.passed:
-                self.instrument.output_off()
-                raise Refused(f"the pre-check failed: {check.note}")
-        return record
+
+    def _judge_precheck(self, configuration: str, v2: Any) -> None:
+        """The pre-check of ``configuration`` from this segment's records:
+        passed, it is noted; failed, the output goes off and it is
+        refused."""
+        check = v2.precheck(
+            self.plan,
+            self.records[self.segment_start :],
+            configuration,
+            self.instrument.input_ranges(),
+            self.resistance_ohm,
+            **(
+                {}
+                if self.reference_ohm is None
+                else {"reference_ohm": self.reference_ohm}
+            ),
+        )
+        if not check.passed:
+            self.instrument.output_off()
+            raise Refused(f"the pre-check failed: {check.note}")
+        self.prechecked.add(configuration)
 
     def of(self, protocol: str) -> list[Record]:
         return [r for r in self.records if r.step.protocol == protocol]
