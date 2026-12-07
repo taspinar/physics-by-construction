@@ -45,12 +45,14 @@ these tests against its current tree and at the pin (`docs/products.md`,
 ## Copy it
 
 Copy this directory and the registered calibration the rule's thresholds
-come from:
+come from, and set the pin (above) while the `rev` is still `pending`; run
+these lines from the root of a clone of the repository:
 
 ```bash
 cp -R products/discovery-lab/starter my-discovery-lab
 mkdir my-discovery-lab/data
 cp products/discovery-lab/results/registered/calibration.json my-discovery-lab/data/
+sed -i.bak "s/rev = \"pending\"/rev = \"$(git rev-parse origin/main)\"/" my-discovery-lab/pyproject.toml
 cd my-discovery-lab
 uv sync
 uv run pytest

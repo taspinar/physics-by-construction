@@ -646,6 +646,14 @@ def simulated(
     experiment.number("c3-open-k", ", ".join(f"{k:.4f}" for k in open_k))
     at = list(series["k"]).index(failed[0])
     experiment.number("c3-failed-decided", int(series["counts"]["decided F4"][at]), "d")
+    experiment.number(
+        "c3-failed-outside", int(series["counts"]["outside the family"][at]), "d"
+    )
+    experiment.number(
+        "c3-failed-inconclusive",
+        int(series["counts"]["inconclusive, F2 suffices"][at]),
+        "d",
+    )
     experiment.number("c3-threshold", series["threshold"], ".1f")
     experiment.number("c3-lambda-up", series["lambda_up"], ".1f")
     experiment.number("seeds", len(reg.CONTROL_SEEDS), "d")
@@ -755,6 +763,14 @@ def thermal_track(
     a = entry(results, "TH-a")["counts"]
     hot = next(s for s in a["withheld_settings"] if s.startswith("hot start"))
     experiment.number("hot-failed", a["withheld_settings"][hot]["failed"], "d")
+    # The one setting of TH-a, besides the hot start, that failed in a
+    # session: its name and counts as the results file holds them.
+    (failed,) = (
+        s for s, c in a["withheld_settings"].items() if c["failed"] and s != hot
+    )
+    experiment.number("tha-failed-setting", failed)
+    experiment.number("tha-240-passed", a["withheld_settings"][failed]["passed"], "d")
+    experiment.number("tha-240-failed", a["withheld_settings"][failed]["failed"], "d")
     experiment.number("th-a-hours", a["simulated_hours_median"], ".1f")
     for result in sessions:
         name = result.run.lower().replace("th-", "th")

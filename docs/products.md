@@ -1614,8 +1614,9 @@ beside it without a claim of agreement (limitation 1 of the product's
 README). The page states every registered outcome as computed: C3's
 failure at k = 0.0064 (with the follow-up's finding that MS5 does not
 reverse it), the comparison's hypothesis not supported, every recorded
-record outside the family under the outcome of record, and the thermal hot
-start failing in every session; it gives no cause of any misfit. Its two
+record outside the family under the outcome of record, and in the thermal
+transfer TH-a's withheld oscillation of 240 s failing in 2 of 40 sessions
+and its hot start in every session; it gives no cause of any misfit. Its two
 figures are simulated: `fig-equivalent-networks` (the two RC networks at
 the terminal and at the internal node, their difference in units of one
 SE) and `fig-discriminability` (C3's D_truth against k with T and

@@ -170,8 +170,10 @@ $$
 over every observable of every reading, with $\hat y_i$ the candidate's
 prediction. A candidate is **accepted** when the fit converged, the
 probability of a chi-square at least as large is at least one in a
-thousand, and its residuals show no run of the same sign beyond three
-standard deviations. Acceptance asks whether a candidate *could* have
+thousand, and, when there are at least eight settings, the
+autocorrelation of each observable's residuals at a lag of one setting is
+within three standard deviations; with fewer settings that last criterion is not assessed.
+Acceptance asks whether a candidate *could* have
 produced the readings. It does not compare candidates: a straight line
 through three points close together is accepted too.
 
@@ -474,12 +476,11 @@ follow-up, which did not establish it" evidence="controls
 fig-discriminability"} The figure draws the noise-free distance computed
 by the rule itself and the counts of the results file; the threshold
 `{python} result["c3-threshold"]` and $\lambda_\text{up}$ =
-`{python} result["c3-lambda-up"]` are the registered values. Part of the
-shortfall are sessions that end "outside the family" although the truth is
-a member: the fit of the coupled resonators from its start grid does not
-always reach its global minimum. A follow-up tested whether a fit from
-several starts reverses the failure; it did not, and named no other
-cause.
+`{python} result["c3-lambda-up"]` are the registered values. Of the other
+sessions at that coupling, `{python} result["c3-failed-outside"]` ended
+"outside the family" and `{python} result["c3-failed-inconclusive"]`
+inconclusive. A follow-up tested whether a fit from several starts
+reverses the failure; it did not, and it established no cause.
 
 ```{python}
 #| echo: false
@@ -602,8 +603,13 @@ result.table("thermal")
 
 [The identification transfers where the analogy holds: both scenarios are
 decided for the right structure in every session, and the withheld
-oscillations and the air step pass; the hot start of the bare sphere at
-six hundred degrees fails in `{python} result["hot-failed"]` of `{python} result["seeds"]`
+oscillations and the air step pass in every session except one setting
+of the bare sphere, its `{python} result["tha-failed-setting"]`, which
+passes in
+`{python} result["tha-240-passed"]` and fails in
+`{python} result["tha-240-failed"]` of `{python} result["seeds"]` sessions.
+The hot start of the bare sphere at six hundred degrees fails in
+`{python} result["hot-failed"]` of `{python} result["seeds"]`
 sessions.]{.claim type="numerically-verified" scope="the simulated thermal
 scenarios TH-a and TH-b of registration 13, as computed; the exact
 thermal-electrical RC analogy, no thermal measurement" evidence="thermal"}
@@ -630,8 +636,11 @@ The brief, requirement by requirement:
 4. *Withheld means never seen*: no control session probed a withheld
    setting, and the decided session's trace shows it.
 5. *The counts as they are*: one control fails at one coupling, the
-   hypothesis is not supported, and every recorded record is outside the
-   family.
+   hypothesis is not supported, every recorded record is outside the
+   family, and in the thermal transfer the bare sphere's
+   `{python} result["tha-failed-setting"]` fails in
+   `{python} result["tha-240-failed"]` sessions and
+   its hot start in `{python} result["hot-failed"]`.
 6. *Without a device or a model account*: this page is that run.
 
 ## Explore and extend {#extend}
@@ -670,8 +679,8 @@ depends on it.
   the candidate's reach, not secret from a reader of the source.
 - **Fits can miss their minimum.** The fits start from a registered grid;
   where a fit misses its global minimum, the outcome is reported as
-  computed, and on another processor a few sessions of the coupled pair
-  come out differently.
+  computed. Separately, on another processor a few sessions of the coupled
+  pair come out differently; no cause of that difference is established.
 - **The withheld score at weak directions.** Where a direction of the
   coupled resonators' fit is practically unidentified, the registered score of the first part
   drops it and computes another number than the registered formula; the
@@ -719,14 +728,20 @@ route needs no coding agent and no model account:
 ::: {.not-verified}
 ```bash
 cp -R products/discovery-lab/starter my-discovery-lab
+mkdir my-discovery-lab/data
+cp products/discovery-lab/results/registered/calibration.json my-discovery-lab/data/
+sed -i.bak "s/rev = \"pending\"/rev = \"$(git rev-parse origin/main)\"/" my-discovery-lab/pyproject.toml
 cd my-discovery-lab
+uv sync
 uv run pytest
 ```
 :::
 
+The `sed` line sets the pin, the `rev` of `pbc` in the copy's
+`pyproject.toml`, to the latest commit of `main` while the starter's own
+`rev` is still `pending`; `starter/README.md` explains the pin.
 `products/discovery-lab/starter/SPECIFICATION.md` says what your candidate
-and your strategy must satisfy; `starter/README.md` how to set the pin in
-a copy.
+and your strategy must satisfy.
 
 ::: {.solution}
 The worked example of the starter is the series RLC circuit at the

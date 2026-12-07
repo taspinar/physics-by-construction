@@ -119,6 +119,8 @@ def test_c3_fails_in_its_upper_band(results):
     lambda_up."""
     found = numbers(results)
     assert int(found["c3-failed-decided"]) < int(found["correct-at-least"])
+    assert (found["c3-failed-decided"], found["c3-failed-outside"]) == ("32", "6")
+    assert found["c3-failed-inconclusive"] == "2"
     series = md10.c3_series(md10.registered()["controls"])
     at = [f"{k:.4f}" for k in series["k"]].index(found["c3-failed-k"])
     assert series["band"][at] == "upper"
@@ -148,18 +150,38 @@ def test_every_record_is_outside_the_family_under_the_outcome_of_record(results)
     assert float(found["r2-d2"].replace(",", "")) > float(found["r2-limit"])
 
 
-def test_the_thermal_transfer_succeeds_but_for_the_hot_start(results):
-    """Claim 'thermal'."""
+def test_the_thermal_transfer_is_shown_as_computed(results):
+    """Claim 'thermal': both scenarios decided for the right structure in
+    every session; every withheld setting passes in every session except
+    TH-a's oscillation of 240 s (38 passed, 2 failed) and its hot start
+    (40 failed). Every row of the table is asserted."""
     found = numbers(results)
-    assert found["hot-failed"] == found["seeds"] == "40"
+    assert found["seeds"] == "40"
+    assert found["hot-failed"] == "40"
+    assert found["tha-failed-setting"] == "oscillation of period 240 s"
+    assert (found["tha-240-passed"], found["tha-240-failed"]) == ("38", "2")
     assert found["tha-now"] == "decided (Th1)"
     assert found["thb-now"] == "decided (Th2)"
+    expected = {
+        ("TH-a", "oscillation of period 120 s"): ("40", "0"),
+        ("TH-a", "oscillation of period 240 s"): ("38", "2"),
+        ("TH-a", "oscillation of period 7200 s"): ("40", "0"),
+        ("TH-a", "air step"): ("40", "0"),
+        ("TH-a", "hot start"): ("0", "40"),
+        ("TH-b", "oscillation of period 120 s"): ("40", "0"),
+        ("TH-b", "oscillation of period 240 s"): ("40", "0"),
+        ("TH-b", "oscillation of period 7200 s"): ("40", "0"),
+        ("TH-b", "air step"): ("40", "0"),
+    }
+    outcomes = {"TH-a": "decided (Th1): 40", "TH-b": "decided (Th2): 40"}
     table = rows(results, "thermal")
+    seen = set()
     for row in table:
-        if row[2].startswith("hot start"):
-            assert (row[3], row[4]) == ("0", "40")
-        elif row[0] == "TH-b" or "240 s" not in row[2]:
-            assert (row[3], row[4]) == ("40", "0"), row
+        key = next(k for k in expected if k[0] == row[0] and row[2].startswith(k[1]))
+        seen.add(key)
+        assert row[1] == outcomes[row[0]], row
+        assert (row[3], row[4], row[5]) == (*expected[key], "0"), row
+    assert len(table) == len(seen) == len(expected)
 
 
 def test_the_page_draws_no_dataset_figure():
