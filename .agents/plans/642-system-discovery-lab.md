@@ -2203,3 +2203,27 @@ rule; nothing registered was computed, and no results file changed):
   planned slot in `tests/unit/test_introductions.py`, which used the
   unpublished MD10, builds its planned slot by taking the MD10 lesson out
   of the atlas (a changed existing test, named in the approval request).
+- **Repairs after the first full verification of part 3** (four failing
+  checks, no registered code changed):
+  - The lesson had no input digest: the experiment joined a results
+    directory with `recorded.FILES` and `recorded.CALIBRATION_FILES`, maps
+    keyed by registered names that the digest cannot follow. The experiment
+    now names the three files of `results/registered-2a/` it reads with
+    literal parts (`RECORDED_SS`, `RECORDED_MS5`, `RECORDED_CALIBRATION`);
+    a unit test holds them equal to the product's names, and an
+    integration test (as for the research workspace) runs the experiment
+    under an audit hook and finds every repository file it opens among the
+    lesson's inputs. The digest check is unchanged.
+  - `docs/modules/` regenerated (the experiment's line and three
+    `discovery_lab` lines that `main` also lacked).
+  - The excerpt of `session.run_session` now has its interface table:
+    without it, the generated header carries the docstring's units, and
+    the check reads the docstring's parentheses differently from the
+    generator (it takes every ``name`` (...) pair, the last one winning,
+    while `docs/authoring.md` and `excerpt.is_unit` take the first
+    parenthesis that is a unit). Under the documented rule the docstring
+    gives no unit, and `session.py` stays byte-identical to the code of
+    the registered results. The check's deviation from the documented rule
+    is left for a follow-up (a change to a check).
+  - The second outcome is worded without quotation marks, which the header
+    renders as typographic quotes.

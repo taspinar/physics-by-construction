@@ -18,7 +18,7 @@ lesson:
   methods: [simulation, measured-data]
   outcomes:
     - State a system's boundary, its accessible ports, and its candidate structures before probing it, and fit each candidate only in the parameters its port identifies
-    - Decide between candidate structures by a rule registered in advance, and say "not distinguishable" or "outside the family" when the evidence calls for it, never a forced choice
+    - Decide between candidate structures by a rule registered in advance, and report that they are not distinguishable, or that the system lies outside the family, when the evidence calls for it, never a forced choice
     - Tell a structural ambiguity, which no number of readings at the same port resolves, from one that a larger budget would resolve, and name the measurement that separates them
     - Compare measurement strategies under one budget with an independent evaluator, and report a registered hypothesis that is not supported as a result
     - Show from a frozen trace that no withheld experiment was available to the candidate, and report where a frozen model's predictions fail outside its development data
@@ -307,11 +307,12 @@ excerpt(rule.delta_struct)
 ### The freeze before the evaluator
 
 In a session, the frozen candidates enter the ledger, and only then is the
-evaluator's bench built, with its own seed:
+evaluator's bench built, with its own seed. The table lists the session's
+inputs; the listing shows only the freeze and the evaluator's bench:
 
 ```{python}
 #| echo: false
-excerpt(session.run_session, lines=[(119, 120), (140, 146)])
+excerpt(session.run_session, lines=[(119, 120), (140, 146)], interface=True)
 ```
 
 ### The score of a withheld experiment

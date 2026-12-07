@@ -166,3 +166,18 @@ def test_the_page_draws_no_dataset_figure():
     """Both figures are simulated: they draw the networks' formulas and the
     counts of the controls file, no measurement."""
     assert dataset_figures(PAGE) == {}
+
+
+def test_the_recorded_files_are_the_ones_the_product_names():
+    # The experiment names the files with literal parts so that the lesson's
+    # input digest follows them; they must stay the files the product names.
+    from pbc.products.discovery_lab import recorded
+    from pbc.products.discovery_lab import registration as reg
+
+    assert md10.PART_2A / recorded.FILES[reg.SS] == md10.RECORDED_SS
+    assert md10.PART_2A / recorded.FILES[reg.MS5] == md10.RECORDED_MS5
+    assert set(recorded.FILES) == {reg.SS, reg.MS5}
+    calibration = md10.PART_2A / recorded.CALIBRATION_FILES[reg.SS]
+    assert calibration == md10.RECORDED_CALIBRATION
+    for path in (md10.RECORDED_SS, md10.RECORDED_MS5, md10.RECORDED_CALIBRATION):
+        assert path.is_file()

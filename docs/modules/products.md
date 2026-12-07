@@ -24,12 +24,15 @@ One line per module, from the first sentence of its docstring, written by
 - `pbc.products.discovery_lab.followup`: The follow-up of F148 (Issue #647): multi-start least squares against the registered fit, under its own registration (`products/discovery-lab/registration-647.md`, digest `FOLLOWUP_647_DIGEST`).
 - `pbc.products.discovery_lab.followup_runs`: The orchestration of the follow-up's registered computations (Issue #647, the follow-up's registration F.10).
 - `pbc.products.discovery_lab.identify`: The fits (registration 2 and 3) and the minimum misfit between two members.
+- `pbc.products.discovery_lab.manifest`: The manifests of the registered results of parts 2a and 2b (F148).
+- `pbc.products.discovery_lab.recorded`: The recorded track (part 2a): registration 12 and its addendum, the published records R1 to R3 replayed through the product.
 - `pbc.products.discovery_lab.registration`: The registration of F148 as data: every registered constant, setting, scenario, control, and comparison, in one place (the plan's "One source of truth"; the text is `products/discovery-lab/registration.md`, a byte copy of the plan's registration, frozen on `main` with the digest `DIGEST`).
 - `pbc.products.discovery_lab.report`: The export of one discovery session (F145's criterion 3 for this product).
 - `pbc.products.discovery_lab.rule`: The registered rules, implemented once (the plan's "One source of truth").
 - `pbc.products.discovery_lab.select`: Selection (registration 7): every simulated session starts with the same opening of 4 settings, then N - 4 settings by its strategy.
 - `pbc.products.discovery_lab.session`: One discovery session: develop, freeze, evaluate (registrations 5 to 8).
 - `pbc.products.discovery_lab.space`: The split and the development tools (criterion 2; the plan's "The split").
+- `pbc.products.discovery_lab.transfer`: The transfer exercise (part 2b): registration 13, the method carried to a thermal system in simulation.
 - `pbc.products.discovery_lab.view`: The static view of one session (decision 2 a): one HTML file, no server, no JavaScript, written from `run.json` alone.
 - `pbc.products.physics_lab`: The Autonomous Physics Lab, the product of the capstone SA9: the simulator vertical slice of F138 (`docs/products.md`).
 - `pbc.products.physics_lab.__main__`: The command line of the Autonomous Physics Lab slice.

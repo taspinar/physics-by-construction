@@ -49,6 +49,13 @@ RESULTS = REPO_ROOT / "products" / "discovery-lab" / "results"
 PART_1 = RESULTS / "registered"
 PART_2A = RESULTS / "registered-2a"
 PART_2B = RESULTS / "registered-2b"
+# The committed files of the recorded track that the page reads: the files
+# recorded.FILES and recorded.CALIBRATION_FILES name, written here with
+# literal parts so that the lesson's input digest follows them (the test
+# checks that they agree).
+RECORDED_SS = PART_2A / "recorded-ss.json"
+RECORDED_MS5 = PART_2A / "recorded-ms5.json"
+RECORDED_CALIBRATION = PART_2A / "calibration-recorded-ss.json"
 SEED = 1
 # The sessions the page runs now, by the key of their registered run.
 DECIDED = "C2a"
@@ -87,10 +94,8 @@ def registered() -> dict[str, Any]:
         "calibration": read(PART_1 / calibrate.FILE),
         "controls": read(PART_1 / controls.FILE),
         "comparison": read(PART_1 / "comparison.json"),
-        "recorded": {
-            method: read(PART_2A / name) for method, name in recorded.FILES.items()
-        },
-        "recorded_calibration": read(PART_2A / recorded.CALIBRATION_FILES[reg.SS]),
+        "recorded": {reg.SS: read(RECORDED_SS), reg.MS5: read(RECORDED_MS5)},
+        "recorded_calibration": read(RECORDED_CALIBRATION),
         "thermal": read(PART_2B / transfer.FILE),
         "thermal_calibration": read(PART_2B / transfer.CALIBRATION_FILE),
     }
@@ -160,7 +165,7 @@ def recorded_now(data: Mapping[str, Any], scratch: Path) -> dict[str, Any]:
     """The recorded track on R2 under SS, run now with the committed
     calibration of the recorded designs (both analyses)."""
     record = next(r for r in recorded.records() if r.key == RECORD)
-    digest = calibrate.digest(PART_2A / recorded.CALIBRATION_FILES[reg.SS])
+    digest = calibrate.digest(RECORDED_CALIBRATION)
     return recorded.run_record(record, data, digest, reg.SS, scratch)
 
 
