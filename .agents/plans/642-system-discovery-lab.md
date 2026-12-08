@@ -750,7 +750,8 @@ not by what the page shows.
   identifiable parametrisation, and a selection strategy. Its tests hold
   any learner's candidate to the split, the freeze before evaluation, and
   the rule's outcomes through `rule`. Its pin is `pending` in part 3 and
-  set in part 4.
+  set in part 4 (done: 59ef7d7d44b9965ff666a85c081fdb09006c8648, see
+  "Part 4" at the end).
 
 ## Budgets
 
@@ -2227,3 +2228,15 @@ rule; nothing registered was computed, and no results file changed):
     is left for a follow-up (a change to a check).
   - The second outcome is worded without quotation marks, which the header
     renders as typographic quotes.
+
+### Part 4 (the starter's pin bump, 2026-12-08)
+
+Part 3 merged as 59ef7d7 (#687). The pin of
+`products/discovery-lab/starter/pyproject.toml` moved from `pending` to
+59ef7d7d44b9965ff666a85c081fdb09006c8648, which ends the named skip of
+the at-pin check (ADR 022 decision 5). The documents that said `pending`
+say the pin: the starter's README and the product's README,
+`docs/products.md`, and the exercise of the page MD10, whose copy
+commands lose the `sed` line that set a `pending` pin (it would now do
+nothing) and whose sentence about it now names the pin. Nothing else
+changes; no registered rule, result, or test.

@@ -1886,9 +1886,9 @@ the policy of the lab's own session, so the split, the freeze before the
 evaluator's bench, and the registered rule are the product's, and they
 hold the candidate to the lab's acceptance test on the run's box. The
 thresholds come from the registered calibration, which a copy takes into
-its `data/`. Its pin is `pending` until part 4; until then the `starters`
-check runs its tests against the current tree and names the skip at the
-pin.
+its `data/`. Its pin was `pending` until part 4 (2026-12-08), which set it
+to 59ef7d7d44b9965ff666a85c081fdb09006c8648, the commit of part 3 on `main`, and
+ended the skip of the check at the pin.
 
 **The boundary of the products.** The MD10 page is the third page that
 runs a product: `tests/unit/test_products_boundary.py` admits it and its
