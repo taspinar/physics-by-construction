@@ -288,10 +288,13 @@ def test_the_jobs_have_the_agreed_timeouts():
     # full run, 60 minutes from 2026-10-15, 90 minutes from 2026-10-24, 120
     # minutes from 2026-11-04 (Issue #373), and 150 minutes since 2026-11-15
     # (the interim full-run gate of ADR 014, for up to 127 lessons as a
-    # planning boundary; Issue #543, requirements question 23).
+    # planning boundary; Issue #543, requirements question 23). The job
+    # `code` has 60 minutes since 2026-12-07 (Issue #695): the unit suite
+    # outgrew the 45 minutes.
     jobs = load(CI)["jobs"]
+    agreed = {"build": 150, "code": 60}
     for name, job in check_jobs().items():
-        assert job["timeout-minutes"] == (150 if name == "build" else 45), name
+        assert job["timeout-minutes"] == agreed.get(name, 45), name
     assert jobs[AGGREGATE]["timeout-minutes"] == 5
     assert jobs[DEPLOY]["timeout-minutes"] == 10
     assert jobs[BASE_JOB]["timeout-minutes"] == 10

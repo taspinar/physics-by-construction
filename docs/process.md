@@ -85,7 +85,8 @@ The decisions of ADR 017 are not changed.
 below (all except `verify`, `deploy` and `base`) run
 `./scripts/verify.sh --all --only <group>` after `.github/actions/prepare`.
 
-- `code`, `workflow`, the three `integration-*` jobs: one group each, 45 min.
+- `code`, `workflow`, the three `integration-*` jobs: one group each, 45 min;
+  `code` 60 min since 2026-12-07 (Issue #695).
 - `build`: Lean build, site build, determinism build, reproduction; fetches
   the base on a pull request, uploads the site, collects the base on `main`;
   120 min.
@@ -107,9 +108,11 @@ and that every job that runs checks does so only through the entry point.
 - Typical pull request: 20 min warm, 25 cold, 15 a non-blocking target (ADR
   015 decisions 1 and 2, ADR 003 decision 5; `docs/release-readiness.md`);
   unit tests 2 min, Lean and site builds 3 min each. No check enforces them.
-- Job timeout 45 min; `build` 150 min, approved for up to 127 lessons, the
-  complete planned curriculum, as a planning boundary (the owner's decision
-  of 2026-11-15, Issue #543; ADR 012 decision 9; ADR 014 status notes;
+- Job timeout 45 min; `code` 60 min since the owner's decision of
+  2026-12-07 (Issue #695: the unit suite outgrew 45 minutes); `build`
+  150 min, approved for up to 127 lessons, the complete planned
+  curriculum, as a planning boundary (the owner's decision of 2026-11-15,
+  Issue #543; ADR 012 decision 9; ADR 014 status notes;
   `.github/workflows/ci.yml`).
 - One lesson page and its experiment: a warning from 30 s, a failure at 60 s;
   a line of `scripts/lesson-budgets.conf` raises one lesson's limit with a
