@@ -28,6 +28,7 @@ from pbc.products.physics_lab import resonance, transient
 from pbc.products.physics_lab.campaign import (
     AMPLITUDE_RESPONSE,
     FREQUENCY_RESPONSE,
+    IMPEDANCE_RESPONSE,
     TRANSIENT,
 )
 from pbc.products.physics_lab.estimates import COVERAGE
@@ -478,6 +479,10 @@ def write_report(result, data: dict[str, Any]) -> dict[str, Path]:
             files["amplitude-figure"] = out / "amplitude-response.svg"
             draw_amplitude_response(files["amplitude-figure"], evaluation)
             lines += ["", f"![{ALT_AMPLITUDE}](amplitude-response.svg)"]
+    if IMPEDANCE_RESPONSE in plan.protocols and IMPEDANCE_RESPONSE in evaluation:
+        from pbc.products.physics_lab import speaker
+
+        lines += speaker.report_lines(evaluation[IMPEDANCE_RESPONSE])
     checks = evaluation.get("simulator_checks", {})
     if checks:
         lines += ["", "## The simulator's checks against the closed form", ""]
