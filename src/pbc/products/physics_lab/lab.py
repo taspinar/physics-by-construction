@@ -41,6 +41,7 @@ import tempfile
 import tomllib
 from collections.abc import Callable, Sequence
 from dataclasses import dataclass, field
+from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any
 
@@ -52,6 +53,7 @@ from pbc.agents.loop import run as run_agent
 from pbc.agents.messages import ModelClient
 from pbc.agents.replay import ReplayMismatch, load_recording, replay, save_recording
 from pbc.instruments import (
+    DEFAULT_RANGES,
     LIVE,
     RECORDED,
     SIMULATED,
@@ -59,23 +61,30 @@ from pbc.instruments import (
     SQUARE,
     Capture,
     Driver,
+    InputRanges,
     InterlockOpen,
     Refused,
     utc_now,
 )
 from pbc.instruments.recorded import (
     MEASURED,
+    OUTPUT_OFF,
     Declaration,
     RecordedCapture,
     RecordedSample,
 )
 from pbc.instruments.simulated import LED_BENCH_PAIR
-from pbc.products.physics_lab import agent_campaign, nonlinear, resonance, transient
+from pbc.products.physics_lab import (
+    agent_campaign,
+    led_reference,
+    nonlinear,
+    resonance,
+    transient,
+)
 from pbc.products.physics_lab.bench import make_instrument
 from pbc.products.physics_lab.campaign import (
     AMPLITUDE_RESPONSE,
     FREQUENCY_RESPONSE,
-    PROTOCOL_VERSIONS,
     REPEAT,
     SWEEP,
     TRANSIENT,
@@ -104,7 +113,10 @@ EXAMPLES = PRODUCT_DIR / "examples"
 
 def scripted_policy(plan: CampaignPlan, records: Sequence[Record]) -> Step | None:
     """The scripted sweep: the plan's sweep, its ring-downs, and its
-    amplitudes, in order, with no refinement and no retry."""
+    amplitudes, in order, with no refinement and no retry (for version 2 of
+    the amplitude response, its sequence without them)."""
+    if plan.amplitude_protocol == 2:
+        return led_reference.next_step(plan, records, adaptive=False)
     done = len(records)
     script: list[Step] = []
     if FREQUENCY_RESPONSE in plan.protocols:
@@ -139,6 +151,33 @@ BENCH_FIELDS = {
     "plugged_in": "when the device was plugged in, as given (a time with its zone)",
     "room_temperature_c": "the room temperature (degrees C), as given",
 }
+# The fields a campaign of version 2 of the amplitude response records
+# besides them (Issue #633); a run of any other plan records the two above,
+# as before.
+V2_BENCH_FIELDS = {
+    **BENCH_FIELDS,
+    # The series resistor measured out of circuit (Issue #633): the meter's
+    # reading, its reading with the leads shorted, its range, and its stated
+    # accuracy at that reading (ohm).
+    "resistance_measured_ohm": "the series resistor out of circuit (ohm)",
+    "resistance_leads_ohm": "the meter's reading with its leads shorted (ohm)",
+    "resistance_meter_range": "the meter's range, as given",
+    "resistance_meter_accuracy_ohm": "the meter's stated accuracy at the reading (ohm)",
+}
+# Version 2 of the amplitude response (Issue #633) starts the series only
+# this long after the device was plugged in, as F155's registration does.
+WARMUP_MINUTES = 45.0
+# The measured resistor may be below the declared one by the meter's
+# accuracy plus this fraction of the declared value.
+RESISTANCE_MARGIN = 0.01
+V2_REQUIRED = (
+    "plugged_in",
+    "room_temperature_c",
+    "resistance_measured_ohm",
+    "resistance_leads_ohm",
+    "resistance_meter_range",
+    "resistance_meter_accuracy_ohm",
+)
 
 
 def load_bench(path: Path) -> dict[str, Any]:
@@ -148,21 +187,91 @@ def load_bench(path: Path) -> dict[str, Any]:
     table = data.get("bench", {})
     if not isinstance(table, dict):
         raise ValueError(f"{path}: [bench] is not a table")
-    unknown = sorted(set(table) - set(BENCH_FIELDS))
+    unknown = sorted(set(table) - set(V2_BENCH_FIELDS))
     if unknown:
         raise ValueError(f"{path}: unknown keys of [bench]: {', '.join(unknown)}")
     return dict(table)
 
 
-def bench_conditions(given: dict[str, Any] | None) -> dict[str, Any]:
-    """Every bench field, as given or ``NOT_RECORDED``."""
+def bench_conditions(given: dict[str, Any] | None, v2: bool = False) -> dict[str, Any]:
+    """Every bench field, as given or ``NOT_RECORDED``: those of version 2
+    of the amplitude response when ``v2``, the plug-in time and the room
+    temperature otherwise."""
+    fields = V2_BENCH_FIELDS if v2 else BENCH_FIELDS
     given = given or {}
-    unknown = sorted(set(given) - set(BENCH_FIELDS))
+    unknown = sorted(set(given) - set(fields))
     if unknown:
         raise ValueError(f"unknown bench conditions: {', '.join(unknown)}")
     return {
-        key: NOT_RECORDED if given.get(key) is None else given[key]
-        for key in BENCH_FIELDS
+        key: NOT_RECORDED if given.get(key) is None else given[key] for key in fields
+    }
+
+
+def now_utc() -> datetime:
+    return datetime.now(UTC)
+
+
+def check_live_bench(
+    plan: CampaignPlan, given: dict[str, Any] | None, now: datetime
+) -> dict[str, Any]:
+    """Before a live campaign of version 2 touches the instrument (Issue
+    #633): every bench field given; the series resistor measured out of
+    circuit, its leads' zero subtracted, not below the declared value by
+    more than the meter's accuracy plus ``RESISTANCE_MARGIN`` of it; and
+    at least ``WARMUP_MINUTES`` since the plug-in. Returns what it checked,
+    for the run record; refuses otherwise."""
+    given = given or {}
+    missing = [k for k in V2_REQUIRED if given.get(k) is None]
+    if missing:
+        raise Refused(
+            f"a live campaign of {led_reference.PROTOCOL_VERSION} needs the bench"
+            f" conditions {', '.join(missing)} ([bench] of the plan file)"
+        )
+    numbers = {}
+    for key in (
+        "room_temperature_c",
+        "resistance_measured_ohm",
+        "resistance_leads_ohm",
+        "resistance_meter_accuracy_ohm",
+    ):
+        value = given[key]
+        if isinstance(value, bool) or not isinstance(value, int | float):
+            raise Refused(f"{key} must be a number, not {value!r}")
+        numbers[key] = float(value)
+    resistance = numbers["resistance_measured_ohm"] - numbers["resistance_leads_ohm"]
+    declared = plan.series_resistance_ohm
+    lowest = (
+        declared
+        - numbers["resistance_meter_accuracy_ohm"]
+        - (RESISTANCE_MARGIN * declared)
+    )
+    if not resistance >= lowest:
+        raise Refused(
+            f"the series resistor measures {resistance:g} ohm, below the declared"
+            f" {declared:g} ohm by more than the meter's accuracy"
+            f" ({numbers['resistance_meter_accuracy_ohm']:g} ohm) plus"
+            f" {RESISTANCE_MARGIN:.0%}: check the resistor and the plan"
+        )
+    try:
+        plugged = datetime.fromisoformat(str(given["plugged_in"]))
+    except ValueError:
+        raise Refused(
+            f"plugged_in {given['plugged_in']!r} is not a time with its zone"
+            " (ISO 8601, for example 2026-12-08T09:30+01:00)"
+        ) from None
+    if plugged.tzinfo is None:
+        raise Refused(f"plugged_in {given['plugged_in']!r} names no time zone")
+    waited = (now - plugged).total_seconds() / 60.0
+    if waited < WARMUP_MINUTES:
+        raise Refused(
+            f"the device was plugged in {waited:.0f} minutes ago; the series"
+            f" starts {WARMUP_MINUTES:g} minutes after the plug-in: wait"
+            f" {WARMUP_MINUTES - waited:.0f} more minutes"
+        )
+    return {
+        "series_resistance_ohm": resistance,
+        "lowest_permitted_ohm": lowest,
+        "minutes_since_plug_in": waited,
     }
 
 
@@ -213,6 +322,9 @@ def run_campaign(
     clock: Callable[[], str] = utc_now,
     wrap_driver: Callable[[Driver], Driver] | None = None,
     bench: dict[str, Any] | None = None,
+    reconfigure: Callable[[str], bool] | None = None,
+    ranges: InputRanges | None = None,
+    now: Callable[[], datetime] = now_utc,
 ) -> LabResult:
     """Run the campaign of ``plan`` by ``route`` in ``mode`` and export it to
     ``out_dir``. A refusal of the instrument (a stop, a timeout, an open
@@ -227,9 +339,35 @@ def run_campaign(
     configuration: the device's own monitor at the start and the end, where
     the driver reports one (``conditions``), and the ``bench`` conditions
     (the plug-in time and the room temperature), as given or "not
-    recorded" (``bench_conditions``). The other modes record neither."""
+    recorded" (``bench_conditions``). The other modes record neither.
+
+    Version 2 of the amplitude response (Issue #633) also: refuses the
+    agent route; a live campaign of it refuses to start without the bench
+    conditions, the measured series resistor, and the wait after the
+    plug-in (``check_live_bench``), and asks the learner for each bench
+    configuration through ``reconfigure`` (refused without it); the
+    simulated learner rewires the simulated bench, a replay needs no
+    rewiring. Its run record names the input ranges, the ranges read back
+    from the device, and the bench conditions in every mode where they are
+    given. ``ranges`` are the input ranges a replayed export names."""
     if route not in ROUTES:
         raise ValueError(f"unknown route {route!r}; one of {ROUTES}")
+    v2 = plan.amplitude_protocol == 2
+    if v2 and route == AGENT:
+        raise Refused(
+            f"{led_reference.PROTOCOL_VERSION} runs by the adaptive or the"
+            " scripted route; the agent's tools know version 1 only"
+        )
+    checked = None
+    if v2 and mode == LIVE:
+        checked = check_live_bench(plan, bench, now())
+    wrapped: dict[str, Any] = {}
+
+    def keep_driver(built: Driver) -> Driver:
+        final = wrap_driver(built) if wrap_driver is not None else built
+        wrapped["driver"] = final
+        return final
+
     instrument, rails = make_instrument(
         plan,
         mode,
@@ -238,23 +376,57 @@ def run_campaign(
         driver=driver,
         sample=sample,
         recorded_live=recorded_live,
-        wrap_driver=wrap_driver,
+        wrap_driver=keep_driver if mode == SIMULATED and (v2 or wrap_driver) else None,
+        ranges=ranges,
     )
+    if v2 and reconfigure is None and mode == SIMULATED:
+
+        def reconfigure(configuration: str) -> bool:
+            # The simulated learner rewires the simulated bench.
+            configure = getattr(wrapped.get("driver"), "configure", None)
+            if configure is not None:
+                configure(configuration)
+            return True
+
+    elif v2 and reconfigure is None and mode == RECORDED:
+
+        def reconfigure(configuration: str) -> bool:
+            return True  # a replay drives nothing and rewires nothing
+
+    resistance = None
+    if v2:
+        resistance = led_reference.resistance_of(bench, plan.series_resistance_ohm)[0]
+    options = {"reconfigure": reconfigure, "resistance_ohm": resistance}
     checkpoints = out_dir / "checkpoints"
     checkpoints.mkdir(parents=True, exist_ok=True)
     checkpoint, journal = checkpoints / "checkpoint.json", checkpoints / "journal.json"
     if resume_from_checkpoint:
-        campaign = resume(journal, checkpoint, plan, instrument, rails, on_record)
+        campaign = resume(
+            journal, checkpoint, plan, instrument, rails, on_record, **options
+        )
     else:
         for stale in (checkpoint, journal):
             stale.unlink(missing_ok=True)
-        campaign = Campaign(plan, instrument, rails, checkpoint, (), on_record)
+        campaign = Campaign(
+            plan, instrument, rails, checkpoint, (), on_record, **options
+        )
     if on_campaign is not None:
         on_campaign(campaign)
     operating: dict[str, Any] = {}
     monitor = getattr(driver, "conditions", None) if mode == LIVE else None
-    if mode == LIVE:
-        operating["bench"] = bench_conditions(bench)
+    if mode == LIVE or (v2 and bench):
+        operating["bench"] = bench_conditions(bench, v2)
+    if checked is not None:
+        operating["bench_checks"] = checked
+    if mode == LIVE and plan.input_ranges != DEFAULT_RANGES:
+        operating["input_ranges"] = plan.input_ranges.to_dict()
+    elif mode == RECORDED and ranges is not None:
+        operating["input_ranges"] = ranges.to_dict()
+    if v2:
+        read_back = instrument.input_ranges()
+        operating["input_ranges_read_back"] = (
+            None if read_back is None else read_back.to_dict()
+        )
     if monitor is not None:
         operating["conditions_at_start"] = monitor()
     started = clock()
@@ -273,7 +445,7 @@ def run_campaign(
             "plan": plan.to_dict(),
             "route": route,
             "seed": seed,
-            "protocols": {p: PROTOCOL_VERSIONS[p] for p in plan.protocols},
+            "protocols": {p: plan.protocol_version(p) for p in plan.protocols},
             "segment": segment.number,
             **operating,
         },
@@ -421,6 +593,9 @@ def excitation(plan: CampaignPlan, step: Step) -> tuple[str, float, float, float
     if step.protocol == TRANSIENT:
         return SQUARE, plan.amplitude_v, plan.square_hz, plan.transient_rate_hz
     f = plan.amplitude_frequency_hz
+    if step.stage in (led_reference.ZERO_BEFORE, led_reference.ZERO_AFTER):
+        # An instrument zero (Issue #633): the output off.
+        return OUTPUT_OFF, 0.0, f, plan.samples_per_period * f
     return SINE, float(step.setting or 0.0), f, plan.samples_per_period * f
 
 
@@ -544,15 +719,37 @@ def write_measurements(path: Path, plan: CampaignPlan, records: Sequence[Record]
 # -- the evaluator ------------------------------------------------------------------
 
 
+def export_run_record(directory: Path) -> dict[str, Any]:
+    """The run record of the campaign exported to ``directory``."""
+    data = json.loads((directory / "run.json").read_text(encoding="utf-8"))
+    return data["run"]
+
+
+def ranges_of(run_record: dict[str, Any] | None) -> InputRanges:
+    """The input ranges a run record names, the default ranges when it
+    names none (every export made before Issue #633)."""
+    configuration = (run_record or {}).get("configuration", {})
+    named = configuration.get("input_ranges")
+    return DEFAULT_RANGES if named is None else InputRanges.from_dict(named)
+
+
 def evaluate(
-    raw: Path, plan: CampaignPlan, mode: str, recorded_live: bool = False
+    raw: Path,
+    plan: CampaignPlan,
+    mode: str,
+    recorded_live: bool = False,
+    run_record: dict[str, Any] | None = None,
 ) -> dict[str, Any]:
     """The evaluator's results, recomputed from ``raw.csv`` alone with the
     protocols' own analysis: each protocol's estimates with intervals, the
     simulator's checks against the closed forms (simulated mode), the
     consistency of the two protocols of the RLC circuit, and the held-out
-    check of the LED pair."""
-    rails = rails_for(LIVE if mode == LIVE or recorded_live else mode)
+    check of the LED pair; for version 2 of the amplitude response, its
+    whole analysis (``led_reference.analyse``) from ``raw.csv`` and the
+    bench conditions of ``run_record``."""
+    rails = rails_for(
+        LIVE if mode == LIVE or recorded_live else mode, ranges_of(run_record)
+    )
     acquisitions = read_raw(raw)
     points, ringdowns, amplitudes = [], [], []
     for a in acquisitions:
@@ -567,7 +764,7 @@ def evaluate(
             ringdowns.append(
                 transient.analyse_ringdown(capture, plan.transient_settings, rails)
             )
-        else:
+        elif plan.amplitude_protocol == 1:
             amplitudes.append(
                 nonlinear.analyse_amplitude(
                     capture, a["amplitude_v"], plan.nonlinear_settings, rails
@@ -615,7 +812,24 @@ def evaluate(
             a.to_dict()
             for a in consistency(fit, combined.f0_hz.estimate, combined.q.estimate)
         ]
-    if AMPLITUDE_RESPONSE in plan.protocols:
+    if AMPLITUDE_RESPONSE in plan.protocols and plan.amplitude_protocol == 2:
+        configuration = (run_record or {}).get("configuration", {})
+        read_back = configuration.get("input_ranges_read_back")
+        analysis = led_reference.analyse(
+            acquisitions,
+            plan,
+            rails,
+            configuration.get("bench"),
+            reference_pair=LED_BENCH_PAIR if simulated else None,
+            ranges_read_back=None
+            if read_back is None
+            else InputRanges.from_dict(read_back),
+        )
+        check = analysis.pop("simulator_check", None)
+        if check is not None:
+            result["simulator_checks"][AMPLITUDE_RESPONSE] = check
+        result[AMPLITUDE_RESPONSE] = analysis
+    elif AMPLITUDE_RESPONSE in plan.protocols:
         valid = [m for m in amplitudes if m.valid]
         characteristic = nonlinear.fit_characteristic(valid, plan.series_resistance_ohm)
         held = nonlinear.held_out_check(valid, plan.series_resistance_ohm)
@@ -687,9 +901,14 @@ def _verdict(evaluation: dict[str, Any]) -> bool | None:
     """True when every check that ran passed, None when none ran."""
     verdicts = [c["correct"] for c in evaluation["simulator_checks"].values()]
     verdicts += [a["agree"] for a in evaluation["agreements"]]
-    held = evaluation.get(AMPLITUDE_RESPONSE, {}).get("held_out")
-    if held is not None:
-        verdicts.append(held["agree"])
+    amplitude = evaluation.get(AMPLITUDE_RESPONSE, {})
+    if "validity" in amplitude:
+        # Version 2 (Issue #633): the model's validity, of which the
+        # held-out check is one part; a precise fit of a model that fails
+        # its checks is never a successful validation.
+        verdicts.append(amplitude["validity"]["valid"])
+    elif amplitude.get("held_out") is not None:
+        verdicts.append(amplitude["held_out"]["agree"])
     return None if not verdicts else all(verdicts)
 
 
@@ -720,7 +939,7 @@ def export(
         run_record["device"].get("origin", "")
     )
     evaluation = (
-        evaluate(files["raw"], plan, mode, recorded_live)
+        evaluate(files["raw"], plan, mode, recorded_live, run_record)
         if records
         else {
             "acquisitions": 0,
@@ -821,7 +1040,7 @@ def _ledger(
             "the channels are calibrated as the run record declares",
             "an invalid capture carries no number",
         ),
-        protocol_version=",".join(PROTOCOL_VERSIONS[p] for p in plan.protocols),
+        protocol_version=",".join(plan.protocol_version(p) for p in plan.protocols),
         split={
             "probed": "the settings the route chose, within the plan and the envelope",
             "reference": "the closed form of the simulated circuit (simulated"

@@ -36,6 +36,11 @@ SIMULATED_ORIGIN = "simulated"
 ORIGINS = (MEASURED, SIMULATED_ORIGIN)
 
 
+# The waveform column of a capture made with the output off: an instrument
+# zero of Issue #633, replayed when the output is off.
+OUTPUT_OFF = "off"
+
+
 class NotRecorded(Refused):
     """A setting the recorded sample does not hold."""
 
@@ -180,17 +185,46 @@ class RecordedBench:
 
     def capture(self, sample_rate_hz: float, samples: int) -> Capture:
         if self._setting is None:
-            raise NotRecorded(
-                "the recorded sample holds no capture with the output off"
-            )
+            # A capture with the output off (Issue #633: an instrument zero)
+            # is replayed only from one recorded so; any other is refused.
+            off = self._take(OUTPUT_OFF, None, sample_rate_hz, samples)
+            if off is None:
+                raise NotRecorded(
+                    "the recorded sample holds no capture with the output off"
+                )
+            return off
         amplitude, frequency, waveform = self._setting
+        found = self._take(waveform, (amplitude, frequency), sample_rate_hz, samples)
+        if found is not None:
+            return found
+        raise NotRecorded(
+            f"the recorded sample holds no capture at {amplitude:g} V,"
+            f" {frequency:g} Hz, {waveform}, {sample_rate_hz:g} samples/s,"
+            f" {samples} samples;"
+            " a recorded run cannot make a new measurement"
+        )
+
+    def _take(
+        self,
+        waveform: str,
+        setting: tuple[float, float] | None,
+        sample_rate_hz: float,
+        samples: int,
+    ) -> Capture | None:
+        """The first unused capture of ``waveform`` at ``setting`` (none for
+        the output off), the rate, and the length, or None."""
         for index, c in enumerate(self.sample.captures):
             if self.sequential and index in self._used:
                 continue
             if (
                 c.waveform == waveform
-                and _same(c.amplitude_v, amplitude)
-                and _same(c.frequency_hz, frequency)
+                and (
+                    setting is None
+                    or (
+                        _same(c.amplitude_v, setting[0])
+                        and _same(c.frequency_hz, setting[1])
+                    )
+                )
                 and _same(c.sample_rate_hz, sample_rate_hz)
                 and all(len(v) == samples for v in c.channels.values())
             ):
@@ -202,9 +236,4 @@ class RecordedBench:
                     channels={k: np.array(v) for k, v in c.channels.items()},
                     units={"t": "s", **self.sample.declaration.units},
                 )
-        raise NotRecorded(
-            f"the recorded sample holds no capture at {amplitude:g} V,"
-            f" {frequency:g} Hz, {waveform}, {sample_rate_hz:g} samples/s,"
-            f" {samples} samples;"
-            " a recorded run cannot make a new measurement"
-        )
+        return None

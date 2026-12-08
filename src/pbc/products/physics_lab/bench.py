@@ -16,6 +16,7 @@ from collections.abc import Callable
 from typing import Any
 
 from pbc.instruments import (
+    DEFAULT_RANGES,
     LIVE,
     RECORDED,
     SIMULATED,
@@ -23,12 +24,14 @@ from pbc.instruments import (
     SQUARE,
     Driver,
     Envelope,
+    InputRanges,
     Instrument,
     Interlock,
 )
 from pbc.instruments.recorded import RecordedBench, RecordedSample
 from pbc.instruments.simulated import (
     LED_BENCH_PAIR,
+    RANGE_5V_NOISE_V,
     SimulatedLEDBench,
     SimulatedRLCBench,
 )
@@ -67,6 +70,13 @@ def confirmation(plan: CampaignPlan, live: bool) -> str:
             f" {lowest:g} ohm in series; it is computed from the declared circuit,"
             " not measured, and does not hold under other wiring."
         )
+    if plan.amplitude_protocol == 2:
+        text += (
+            " Version 2 of the amplitude response then asks, with the output"
+            " off, for each bench configuration in turn (the inputs at ground,"
+            " the divider, the LEDs removed, the LEDs) and goes on only when"
+            " you confirm it."
+        )
     return text + " The product never rewires a circuit."
 
 
@@ -84,7 +94,17 @@ def lab_envelope(
 
 
 def simulated_driver(plan: CampaignPlan, seed: int) -> Driver:
-    """The simulated bench of the declared topology."""
+    """The simulated bench of the declared topology; for version 2 of the
+    amplitude response, one that the simulated learner rewires, with the
+    plan's ranges and divider (Issue #633)."""
+    if plan.circuit == LED_PAIR and plan.amplitude_protocol == 2:
+        return SimulatedLEDBench(
+            pair=LED_BENCH_PAIR,
+            seed=seed,
+            noise_v=RANGE_5V_NOISE_V,
+            reference_ohm=plan.reference_resistance_ohm,
+            ranges=plan.input_ranges,
+        )
     if plan.circuit == LED_PAIR:
         return SimulatedLEDBench(pair=LED_BENCH_PAIR, seed=seed)
     return SimulatedRLCBench(circuit=plan.declared_circuit, seed=seed)
@@ -100,6 +120,7 @@ def make_instrument(
     sample: RecordedSample | None = None,
     recorded_live: bool = False,
     wrap_driver: Callable[[Driver], Driver] | None = None,
+    ranges: InputRanges | None = None,
 ) -> tuple[Instrument, Rails]:
     """The guarded instrument of ``mode`` and the rails of its channels.
 
@@ -119,7 +140,13 @@ def make_instrument(
     returns; nothing reaches the instrument's driver after it is built. The
     returned driver must keep the simulated mode, so the run record's label
     stays true. A recorded sample is a replay and a live driver is the
-    caller's own, so neither is wrapped."""
+    caller's own, so neither is wrapped.
+
+    The rails of a live run are those of the declared circuit's input
+    ranges (``plan.input_ranges``, Issue #633), with which the caller opens
+    the live adapter; a replay of a live export takes the ``ranges`` its
+    run record names, and the default ranges when it names none (the
+    exports made before Issue #633)."""
     if wrap_driver is not None and mode != SIMULATED:
         raise ValueError("only the simulated driver is wrapped (wrap_driver)")
     flag = {"confirmed": confirmed}
@@ -135,13 +162,15 @@ def make_instrument(
             raise ValueError("the recorded mode needs a sample")
         built = RecordedBench(sample, sequential=True)
         envelope = lab_envelope(plan, recorded_live)
-        rails = rails_for(LIVE if recorded_live else SIMULATED)
+        rails = rails_for(
+            LIVE if recorded_live else SIMULATED, ranges or DEFAULT_RANGES
+        )
     elif mode == LIVE:
         if driver is None or driver.mode != LIVE:
             raise ValueError("the live mode needs an opened live driver")
         built = driver
         envelope = lab_envelope(plan, True, (interlock,))
-        rails = rails_for(LIVE)
+        rails = rails_for(LIVE, plan.input_ranges)
     else:
         raise ValueError(f"unknown execution mode {mode!r}")
     if wrap_driver is not None:

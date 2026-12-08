@@ -257,7 +257,14 @@ def fit_characteristic(
 ) -> Characteristic | None:
     """Fit v = n V_T asinh(i / 2 I_s) to the samples above
     ``MIN_CURRENT_A``, or None with too few of them."""
-    i, v = characteristic_samples(measurements, resistance_ohm)
+    return fit_points(*characteristic_samples(measurements, resistance_ohm))
+
+
+def fit_points(i: np.ndarray, v: np.ndarray) -> Characteristic | None:
+    """Fit v = n V_T asinh(i / 2 I_s) to the points (current ``i`` in A,
+    voltage ``v`` in V) above ``MIN_CURRENT_A``, or None with too few of
+    them or no fit (Issue #633: also each polarity apart)."""
+    i, v = np.asarray(i, dtype=float), np.asarray(v, dtype=float)
     keep = i >= MIN_CURRENT_A
     if keep.sum() < MIN_CHARACTERISTIC_SAMPLES:
         return None

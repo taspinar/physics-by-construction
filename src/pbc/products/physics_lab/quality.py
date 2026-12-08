@@ -21,7 +21,7 @@ from dataclasses import dataclass
 import numpy as np
 
 from pbc.electromagnetism.measurement import quality
-from pbc.instruments import LIVE, SINE, Capture
+from pbc.instruments import DEFAULT_RANGES, LIVE, SINE, Capture, InputRanges
 
 CHANNELS = ("source", "response")
 # The fraction of lost samples a capture may have and still be read; the
@@ -44,18 +44,25 @@ class Rails:
         return self.source_v if channel == "source" else self.response_v
 
 
-# The simulated bench has ideal channels. The Analog Discovery 3 reads the
-# source on its 5 V range and the response on its 50 V range, peak to peak
-# (pbc.instruments.analog_discovery, which the product does not import at
-# module level; a unit test compares the numbers).
+def rails_of(ranges: InputRanges) -> Rails:
+    """The rails of the input ``ranges``: half of each peak-to-peak range.
+    The live adapter is opened with the same ranges (Issue #633), so the
+    gate and the device cannot differ."""
+    return Rails(source_v=ranges.rail("source"), response_v=ranges.rail("response"))
+
+
+# The simulated bench has ideal channels. The Analog Discovery 3 reads, by
+# default, the source on its 5 V range and the response on its 50 V range,
+# peak to peak (``pbc.instruments.DEFAULT_RANGES``, with which the adapter is
+# opened by default).
 IDEAL_RAILS = Rails()
-LIVE_RAILS = Rails(source_v=2.5, response_v=25.0)
+LIVE_RAILS = rails_of(DEFAULT_RANGES)
 
 
-def rails_for(mode: str) -> Rails:
-    """The rails of the execution mode: the device's for a live run and for
-    the replay of its export, ideal otherwise."""
-    return LIVE_RAILS if mode == LIVE else IDEAL_RAILS
+def rails_for(mode: str, ranges: InputRanges = DEFAULT_RANGES) -> Rails:
+    """The rails of the execution mode: those of the device's ``ranges`` for
+    a live run and for the replay of its export, ideal otherwise."""
+    return rails_of(ranges) if mode == LIVE else IDEAL_RAILS
 
 
 @dataclass(frozen=True)
