@@ -280,9 +280,12 @@ The live envelope differs from the simulated bench's:
 | Source current | at most 30 mA: the amplitude over the circuit's declared resistance at its lower tolerance |
 
 The LED pair under version 2 of the amplitude response (below) has a
-limit of its own, 2.3 V, when at least 99 ohm are in series (100 ohm
-declared, at its 1 % tolerance); every other circuit keeps 2 V, in both
-envelopes.
+limit of its own, 2.3 V, when at least 100 ohm are declared in series
+(99 ohm at its 1 % tolerance); every other circuit keeps 2 V, in both
+envelopes. The program checks the declared value; the bench check accepts
+a measured resistor below it by up to the meter's accuracy plus 1 %, about
+95 ohm with a meter accurate to 4 ohm, where 2.3 V drives at most about
+24 mA, still under the 30 mA bound.
 
 The evaluator compares your result with the closed form of the declared
 parts. Real parts differ from their labels, and a coil has losses, so a
@@ -335,7 +338,8 @@ and the LEDs and that nothing bypasses it.
 
 **Up to 2.3 V (step 2).** `examples/live-campaign-led-pair-v2-2v3.toml`
 goes from 2 V to 2.3 V in steps of 0.05 V, which the LED pair alone may
-reach, with at least 99 ohm in series. In each configuration nothing above
+reach, with at least 100 ohm declared in series (99 ohm at its 1 %
+tolerance; the measured resistor as the bench check accepts it). In each configuration nothing above
 2.2 V is driven before a valid capture at 2.2 V with no channel clipped in
 the same run; the program measures it first when it is missing, again
 after a resume, and stops with the output off when it is invalid or

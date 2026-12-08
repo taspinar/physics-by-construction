@@ -46,10 +46,11 @@ from pbc.products.physics_lab.quality import Rails, rails_for
 
 RESISTANCE_TOLERANCE = 0.01  # of the declared series resistor
 # The amplitude limit of the declared LED pair under version 2 of the
-# amplitude response (Issue #633, step 2): 2.3 V with at least 99 ohm in
-# series at its lower tolerance, 23.2 mA under the current bound, which
-# stays. Every other circuit, and the LED pair under version 1 or with less
-# in series, keeps the envelope's 2.0 V.
+# amplitude response (Issue #633, step 2): 2.3 V with the declared series
+# resistance at least 99 ohm at its lower tolerance (100 ohm declared),
+# 23.2 mA under the current bound, which stays. Every other circuit, and
+# the LED pair under version 1 or with less in series, keeps the
+# envelope's 2.0 V.
 LED_PAIR_LIMIT_V = 2.3
 LED_PAIR_LIMIT_MIN_OHM = 99.0
 

@@ -445,6 +445,13 @@ class Campaign:
                 )
             self._judge_precheck(wanted)
         self._step_up(wanted, step)
+        # The pre-check and the capture at 2.2 V above may have spent the
+        # budget: the requested step is refused rather than measured past it.
+        if self.remaining <= 0:
+            raise Refused(
+                f"the budget of {self.plan.budget} measurements is spent"
+                " before this step"
+            )
         record = self._measure_v2(step)
         segment = self.records[self.segment_start :]
         if v2.precheck_complete(self.plan, segment, step):

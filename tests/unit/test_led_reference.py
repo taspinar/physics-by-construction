@@ -543,6 +543,71 @@ def test_a_plan_with_2_2_v_needs_no_extra_capture(tmp_path):
     assert [r.step.setting for r in result.records].count(2.2) == 3
 
 
+def test_a_budget_spent_at_the_inserted_capture_at_2_2_v_drives_nothing_more(
+    tmp_path,
+):
+    """The budget runs out exactly at the capture at 2.2 V the campaign
+    inserts: the step above it is refused, not measured past the budget."""
+    full = lab.run_campaign(STEP_2, tmp_path / "full", confirmed=True)
+    first = next(i for i, r in enumerate(full.records) if r.step.setting == 2.2)
+    plan = dataclasses.replace(STEP_2, budget=first + 1)
+    result = lab.run_campaign(plan, tmp_path / "run", confirmed=True)
+    assert len(result.records) == plan.budget
+    assert result.records[-1].step.setting == 2.2
+    assert max(r.step.setting or 0.0 for r in result.records) == 2.2
+    assert "budget" in result.segment.diagnostics[0]
+
+
+def test_a_budget_spent_at_a_repeated_pre_check_drives_nothing_more(tmp_path):
+    """Resumed with exactly the pre-check's captures left in the budget:
+    the step after the repeated pre-check is refused, not measured past
+    the budget."""
+    plan = dataclasses.replace(V2, amplitudes_v=(0.5, 1.0, 2.0, 2.2, 2.25, 2.3))
+    full = lab.run_campaign(plan, tmp_path / "full", confirmed=True)
+    stop_at = next(
+        i
+        for i, r in enumerate(full.records)
+        if r.step.stage == "sweep" and r.step.setting == 1.0
+    )
+    budget = stop_at + 1 + len(plan.precheck_amplitudes_v)
+    plan = dataclasses.replace(plan, budget=budget)
+    held = {}
+
+    def stop(record):
+        if record.step.stage == "sweep" and record.step.setting == 1.0:
+            held["instrument"].request_stop("the cable was pulled")
+
+    first = lab.run_campaign(
+        plan,
+        tmp_path / "run",
+        confirmed=True,
+        wrap_driver=lambda _: bench_of(plan),
+        on_record=stop,
+        on_campaign=lambda c: held.__setitem__("instrument", c.instrument),
+    )
+    assert first.segment.status == INTERRUPTED
+    assert len(first.records) == stop_at + 1
+    driver = RecordingLEDBench(
+        pair=RealLEDPair(), noise_v=0.0003, ranges=plan.input_ranges
+    )
+
+    def reconfigure(configuration):
+        driver.configure(configuration)
+        return True
+
+    result = lab.run_campaign(
+        plan,
+        tmp_path / "run",
+        confirmed=True,
+        wrap_driver=lambda _: driver,
+        reconfigure=reconfigure,
+        resume_from_checkpoint=True,
+    )
+    assert len(result.records) == budget
+    assert driver.outputs == list(plan.precheck_amplitudes_v)
+    assert "budget" in result.segment.diagnostics[0]
+
+
 class ClippingLEDBench(LiveLEDBench):
     """The live stand-in whose source channel carries 0.32 V of offset and
     is clipped at the 5 V range's rails: a capture at 2.2 V reaches them."""

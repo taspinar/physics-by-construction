@@ -1096,8 +1096,13 @@ amplitude limit of the declared LED pair, and of nothing else.
 amplitude limit of the plan's declared circuit from
 `bench.amplitude_limit_v`: 2.3 V for the LED pair under version 2 of the
 amplitude response when its series resistance at its 1 % lower tolerance,
-the resistance of the current bound, is at least 99 ohm (100 ohm
-declared): 2.3 V / 99 ohm = 23.2 mA, under the 30 mA bound, which stays.
+the resistance of the current bound, is at least 99 ohm (at least
+100 ohm declared): 2.3 V / 99 ohm = 23.2 mA, under the 30 mA bound, which
+stays. The limit is a check of the declared value, not of the physical
+resistor: step 1's bench check accepts a measured resistor below the
+declared one by up to the meter's accuracy plus 1 %, about 95 ohm with a
+meter accurate to 4 ohm, where 2.3 V drives at most about 24 mA, still
+under the bound.
 Every other plan keeps the envelope's 2.0 V: the series RLC circuit with
 any resistance, the LED pair under version 1 (so that F145's protocol
 label keeps one configuration), and an LED pair declared below 100 ohm.
