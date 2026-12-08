@@ -6,10 +6,12 @@ candidates, says which one is in the box, that the allowed measurements
 cannot tell, or that none of them fits, and then scores the frozen answer
 on experiments it never had.
 
-F148 (Issue #642), part 1: the product on the simulator. The recorded track
-(the published bench datasets) and the thermal transfer exercise follow in
-parts 2a and 2b; the capstone page MD10, the reference workflow, the
-rubric, the routes, and the starter in part 3. The rules, every constant,
+F148 (Issue #642): the product on the simulator (part 1), the recorded
+track on the published bench datasets and the thermal transfer exercise
+(parts 2a and 2b), and the capstone page MD10 with the reference workflow
+(`WORKFLOW.md`), the assessment rubric (`RUBRIC.md`), the routes
+(`ROUTES.md`), and the starter (`starter/`, its pin `pending` until part 4)
+(part 3). The rules, every constant,
 scenario, control, and comparison are registered in advance:
 `registration.md` is a byte copy of the plan's registration, frozen on
 `main` by its digest, and a test holds the copy to it.

@@ -27,6 +27,7 @@ One line per module, from the first sentence of its docstring, written by
 - `pbc.electromagnetism.experiments.rlc_circuits_and_resonance`: The experiment of the lesson "RLC circuits and resonance".
 - `pbc.electromagnetism.experiments.scientific_research_workspace`: The experiment of the capstone "Scientific Research Workspace" (RR8, F155).
 - `pbc.electromagnetism.experiments.simulators_and_instruments`: The experiment of the lesson "Connecting simulators and instruments".
+- `pbc.electromagnetism.experiments.system_discovery_lab`: The experiment of the capstone "System Discovery Lab" (MD10, F148).
 - `pbc.electromagnetism.experiments.waveguides_and_antenna_basics`: The experiment of the lesson "Waveguides and antenna basics".
 - `pbc.electromagnetism.fdtd`: Maxwell's equations in time on a grid: the finite-difference time-domain (FDTD) scheme of Yee.
 - `pbc.electromagnetism.fields`: The electric field of point charges: Coulomb's law, superposition, the potential, the dipole, and the flux through a sphere.

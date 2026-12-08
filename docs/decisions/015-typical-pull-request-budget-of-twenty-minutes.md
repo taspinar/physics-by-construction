@@ -29,7 +29,8 @@ recorded as a measurement and decided by the owner at the re-assessment
 points ADR 020 decision 6 names, never as a mandate to optimise; the
 "45-minute timeout per job" it names has been 60 minutes for the one
 `build` job of a full run since the owner's interim gate of the same day
-(ADR 014, status), 45 for every other job.
+(ADR 014, status), 45 for every other job; the job `code` has had 60
+minutes since the owner's decision of 2026-12-07 (Issue #695).
 
 Date: 2026-10-15
 

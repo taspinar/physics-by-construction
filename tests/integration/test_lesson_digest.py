@@ -790,22 +790,22 @@ def hook(event, args):
 
 
 sys.addaudithook(hook)
-from pbc.electromagnetism.experiments import scientific_research_workspace as e
+from pbc.electromagnetism.experiments import {module} as e
 
 e.run()
 json.dump(sorted(opened), sys.stdout)
 """
+MD10 = REPO_ROOT / "site/lessons/agents-llm/27-system-discovery-lab"
 
 
-def test_every_file_the_page_of_the_research_workspace_reads_is_an_input():
-    # The page runs the experiment, which runs the product's tracks on its
-    # examples; every file of the repository it opens is in the digest.
+def _opened_by(module: str) -> set[str]:
+    """The files of the repository that running an experiment opens."""
     import json
     import subprocess
     import sys
 
     run = subprocess.run(
-        [sys.executable, "-c", AUDIT],
+        [sys.executable, "-c", AUDIT.replace("{module}", module)],
         cwd=REPO_ROOT,
         capture_output=True,
         text=True,
@@ -821,6 +821,28 @@ def test_every_file_the_page_of_the_research_workspace_reads_is_an_input():
         if relative.parts[0] == ".venv" or "__pycache__" in relative.parts:
             continue
         opened.add(relative.as_posix())
+    return opened
+
+
+def _inputs(lesson: Path) -> set[str]:
+    return {k.removeprefix("shared:") for k in Digester(REPO_ROOT).lesson_files(lesson)}
+
+
+def test_every_file_the_page_of_the_research_workspace_reads_is_an_input():
+    # The page runs the experiment, which runs the product's tracks on its
+    # examples; every file of the repository it opens is in the digest.
+    opened = _opened_by("scientific_research_workspace")
     assert any(p.startswith("data/samples/ad3-rlc-pilot/") for p in opened)
-    files = {k.removeprefix("shared:") for k in Digester(REPO_ROOT).lesson_files(RR8)}
-    assert sorted(opened - files) == []
+    assert sorted(opened - _inputs(RR8)) == []
+
+
+def test_every_file_the_page_of_the_discovery_lab_reads_is_an_input():
+    # The page MD10 runs the experiment, which reads the committed registered
+    # results and runs sessions of the product, among them the recorded track
+    # on a published record; every file of the repository it opens is in the
+    # digest.
+    opened = _opened_by("system_discovery_lab")
+    results = "products/discovery-lab/results/registered-2a"
+    assert f"{results}/calibration-recorded-ss.json" in opened
+    assert any(p.startswith("data/samples/ad3-bench-2026-11/") for p in opened)
+    assert sorted(opened - _inputs(MD10)) == []

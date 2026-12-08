@@ -102,16 +102,22 @@ method:
 
 capstone:
   - >-
-    The path is to end in a product capstone, still planned: {slot:MD10}. It
-    will be a local application that characterises an unknown system from a
-    bounded family of circuits by choosing its own measurements, and then
-    validates the model it identifies on experiments it withheld from itself,
-    including a case that the measurements cannot decide.
+    The path ends in a product capstone, {slot:MD10}: a local application
+    that characterises an unknown circuit from a bounded family of
+    candidate structures by choosing its own measurements, says which
+    candidate is in the box, that the allowed measurements cannot tell, or
+    that none of them fits, and then scores its frozen answer on
+    experiments it withheld from itself.
   - >-
-    The capstone is meant to gather the path into one tool: fitting and its
-    uncertainty, searching for a form, choosing the next measurement, and the
-    honest answer when the data do not decide. It is not published yet, and
-    this page shows it as planned until it is.
+    The capstone gathers the path into one tool: fitting in the parameters
+    a measurement identifies, a decision rule registered before any result,
+    the choice of the next measurement, and the honest answer when the
+    data do not decide. It runs on simulated boxes, on published bench
+    records that no member of its family fits, and on a thermal system; a
+    registered control that failed and a hypothesis that was not supported
+    are shown as computed. It is an educational and experimental tool, not
+    a certified instrument, and its agent route is the replay of a scripted
+    placeholder, not a language model.
 
 next:
   - >-
