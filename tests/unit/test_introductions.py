@@ -366,7 +366,17 @@ def test_the_lesson_list_and_counts_are_those_of_the_atlas(sequence_id):
 
 
 def test_a_planned_lesson_is_shown_with_label_and_title_but_not_linked_or_counted():
-    content = _content("law-discovery")
+    """A slot no lesson fills: the capstone MD10 with its lesson taken out
+    of the atlas (since F148 part 3 the path has no planned slot), so the
+    case holds whichever slot is published."""
+    path = ATLAS.path
+    lessons = tuple(lesson for lesson in path.lessons if lesson.slot != "MD10")
+    assert len(lessons) == len(path.lessons) - 1
+    altered = Atlas(LearningPath(lessons, CURRICULUM), ATLAS.manifest)
+    introduction = Introduction.parse(
+        _data("law-discovery"), "law-discovery", CURRICULUM, TERMS
+    )
+    content = IntroductionContent(altered, GLOSSARY, introduction, AVAILABLE)
     page = content.markdown()
     planned = [
         item
@@ -381,6 +391,19 @@ def test_a_planned_lesson_is_shown_with_label_and_title_but_not_linked_or_counte
     # In the prose too: the planned capstone is text, never a link.
     assert "Capstone: System Discovery Lab (planned)" in page
     assert not re.search(r"\[Capstone: System Discovery Lab\]\(", page)
+
+
+def test_the_published_capstone_of_the_path_is_linked_and_counted():
+    """F148 part 3: MD10 is published, linked in the list and in the prose,
+    and the path has no planned slot."""
+    content = _content("law-discovery")
+    page = content.markdown()
+
+    assert content.sequence.planned == 0
+    assert 'data-state="planned"' not in page
+    # The link carries the page's own title.
+    assert re.search(r"\[Capstone: the System Discovery Lab\]\(", page)
+    assert "27-system-discovery-lab/index.html" in page
 
 
 def test_a_slot_that_becomes_published_is_linked_and_counted():
