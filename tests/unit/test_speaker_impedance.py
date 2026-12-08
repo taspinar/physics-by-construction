@@ -571,3 +571,58 @@ def test_the_live_example_is_the_simulated_one_with_its_bench():
     assert live == PLAN
     _, rails = make_instrument(PLAN, LIVE, driver=LiveSpeakerBench(), confirmed=True)
     assert rails.response_v == 2.5
+
+
+def test_the_command_line_runs_a_live_speaker_campaign_with_its_wiring(
+    tmp_path, monkeypatch, capsys
+):
+    """C1 of review 02: the live command line prompts with the speaker's
+    wiring (not the LED pair's) and runs the campaign to its end, the
+    learner rewiring the bench at each prompt."""
+    from pbc.instruments import analog_discovery
+    from pbc.products.physics_lab.__main__ import main
+
+    opened = []
+
+    class Device(LiveSpeakerBench):
+        def close(self):
+            self.closed = True
+
+    def fake(**options):
+        options.pop("settle_s")
+        opened.append(Device(**options))
+        return opened[-1]
+
+    asked, printed = [], []
+
+    def answer(_prompt):
+        printed.append(capsys.readouterr().out)
+        wanted = next(c for c, text in speaker.WIRING.items() if text in printed[-1])
+        asked.append(wanted)
+        opened[-1].configure(wanted)
+        return "yes"
+
+    monkeypatch.setattr(analog_discovery, "AnalogDiscovery3", fake)
+    monkeypatch.setattr("builtins.input", answer)
+    plan_file = tmp_path / "plan.toml"
+    text = (EXAMPLES / "live-campaign-series-speaker.toml").read_text()
+    bench = "\n[bench]\n" + "".join(
+        f"{k} = {json.dumps(v)}\n" for k, v in BENCH.items()
+    )
+    plan_file.write_text(text + bench)
+    code = main(
+        [
+            "campaign",
+            "--mode",
+            "live",
+            "--plan",
+            str(plan_file),
+            "--out",
+            str(tmp_path / "out"),
+            "--circuit-confirmed",
+        ]
+    )
+    assert asked == [speaker.REFERENCE, speaker.SPEAKER]
+    assert speaker.WIRING[speaker.REFERENCE] in printed[0]
+    assert code == 0 and opened[0].closed
+    assert any(f > 0 for _, f in opened[0].outputs)

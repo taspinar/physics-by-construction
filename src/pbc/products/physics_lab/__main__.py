@@ -212,18 +212,28 @@ def _print_record(record) -> None:
     )
 
 
-def _ask_learner(configuration: str) -> bool:
-    """Ask the learner, with the output off, to set the bench to
-    ``configuration`` (version 2 of the amplitude response, Issue #633);
+def _ask_learner(plan):
+    """The prompt of a live campaign of ``plan``: it asks the learner, with
+    the output off, to set the bench to a configuration, worded by the
+    wiring table of the plan's protocol module (the speaker's of Issue
+    #691, otherwise version 2 of the amplitude response of Issue #633);
     True only on the answer ``yes``."""
-    from pbc.products.physics_lab.led_reference import WIRING
+    from pbc.products.physics_lab.campaign import SERIES_SPEAKER
 
-    print(f"\nThe output is off. Set the bench to: {WIRING[configuration]}.")
-    try:
-        answer = input("Type yes when it is set, anything else to stop: ")
-    except EOFError:
-        return False
-    return answer.strip().lower() == "yes"
+    if plan.circuit == SERIES_SPEAKER:
+        from pbc.products.physics_lab.speaker import WIRING
+    else:
+        from pbc.products.physics_lab.led_reference import WIRING
+
+    def ask(configuration: str) -> bool:
+        print(f"\nThe output is off. Set the bench to: {WIRING[configuration]}.")
+        try:
+            answer = input("Type yes when it is set, anything else to stop: ")
+        except EOFError:
+            return False
+        return answer.strip().lower() == "yes"
+
+    return ask
 
 
 def _live_client(provider: str):
@@ -382,7 +392,7 @@ def _campaign_main(arguments) -> int:
             resume_from_checkpoint=arguments.resume,
             on_record=_print_record,
             bench=bench_given,
-            reconfigure=_ask_learner if arguments.mode == LIVE else None,
+            reconfigure=_ask_learner(plan) if arguments.mode == LIVE else None,
             ranges=ranges,
         )
     except Refused as reason:
