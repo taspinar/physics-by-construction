@@ -96,10 +96,10 @@ capacitors 2 pF to 100 nF, inductors 1 uH to 1 mH, LEDs in five colours),
 nominal values only:
 RLC-1: the 1 mH coil, 4.7 nF; f0 73.41 kHz, Q_nom 4.61.
 RLC-2: the 1 mH coil, 10 nF; f0 50.33 kHz, Q_nom 3.16.
-RLC-3: the 1 mH coil, 22 nF; f0 33.93 kHz, Q_nom 2.13.
+RLC-3: the 1 mH coil, 15 nF; f0 41.09 kHz, Q_nom 2.58.
 RLC-4: the 1 mH coil, 47 nF; f0 23.22 kHz, Q_nom 1.46.
-RLC-5: 47 ohm, the 1 mH coil, 4.7 nF; f0 73.41 kHz, Q_nom 3.14.
-RLC-6: 47 ohm, the 1 mH coil, 10 nF; f0 50.33 kHz, Q_nom 2.15.
+RLC-5: 51 ohm, the 1 mH coil, 4.7 nF; f0 73.41 kHz, Q_nom 3.05.
+RLC-6: 51 ohm, the 1 mH coil, 10 nF; f0 50.33 kHz, Q_nom 2.09.
 LED-1: two red 5 mm LEDs in anti-parallel (F145's pair).
 f0 = 1/(2 pi sqrt(L C)); Q_nom = sqrt(L/C)/(R_s + R_L) with the coil's
 resistance left out, so the real Q is lower; the coil is not measured
@@ -109,6 +109,12 @@ development band of B.4 (1 to 80 kHz); every Q_nom within F2's box (0.5 to
 measured live, and the other colours have no stated live support. Before the lot the owner confirms on the Issue that every listed
 part is on hand; a part that is not is removed from this list by a revision
 of this registration before the lot, never after.
+Revision of 2026-12-08, before the lot, on the owner's decision of that day:
+the owner's check of the parts found no 22 nF capacitor and no 47 ohm
+resistor. RLC-3 takes 15 nF in place of 22 nF, and RLC-5 and RLC-6 take
+51 ohm in place of 47 ohm, parts that are on hand; the number and the
+kinds of the configurations, the lot, and every rule are unchanged. The
+values above and the currents of B.3 are those of the revised list.
 
 B.3 The envelope and the current bound of each configuration. The live
 envelope as it stands, as F145's live bench builds it: `live_envelope` with
@@ -123,8 +129,8 @@ statement for both circuits). The bound of every configuration is therefore
 in the amplitude scenario, both below 30 mA. The simulated box at its
 nominal values (the coil's resistance left out, which raises the current)
 reaches at most, over every setting of both scenarios (transfer;
-amplitude): RLC-1 8.83 mA; 0.06 mA. RLC-2 9.43; 0.13. RLC-3 9.76; 0.28.
-RLC-4 9.95; 0.59. RLC-5 6.39; 0.06. RLC-6 6.61; 0.13. LED-1 (F145's
+amplitude): RLC-1 8.83 mA; 0.06 mA. RLC-2 9.43; 0.13. RLC-3 9.99; 0.19.
+RLC-4 9.95; 0.59. RLC-5 6.24; 0.06. RLC-6 6.45; 0.13. LED-1 (F145's
 model pair) 0.00; 2.80 mA. The largest response at OUT is 4.32 V (RLC-1),
 within channel 2's 50 V range. These are computed, not measured, and hold
 only for the wiring of B.1.
@@ -249,7 +255,7 @@ failed attempts and checks included; CI does not depend on Zenodo.
 
 Registration digest (sha256 of the bytes from the line after the begin
 marker to the line before the end marker, both included, with their final
-newline): `5c7d90e27561d9ea45b64ace9bdb56bbbdc3b4ab3e0ac8bd47239ee555e93f6d`. Recompute it with
+newline): `d7d5d5563263442a6c4b30fa2f12fc5cc65be06ab9e7e1bd65f2b19c160fd97f`. Recompute it with
 `awk '/^<!-- registration-644:begin -->$/{f=1;next}/^<!-- registration-644:end -->$/{f=0}f' .agents/plans/644-live-blind-discovery.md | shasum -a 256`.
 
 ## What the product gains (part 1)

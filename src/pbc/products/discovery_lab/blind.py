@@ -160,10 +160,10 @@ def _rlc(key: str, c: float, r_l: float, words: str) -> Configuration:
 RLC_CONFIGURATIONS = (
     _rlc("RLC-1", 4.7e-9, 0.0, "the 1 mH coil -> OUT -> 4.7 nF -> GND"),
     _rlc("RLC-2", 10e-9, 0.0, "the 1 mH coil -> OUT -> 10 nF -> GND"),
-    _rlc("RLC-3", 22e-9, 0.0, "the 1 mH coil -> OUT -> 22 nF -> GND"),
+    _rlc("RLC-3", 15e-9, 0.0, "the 1 mH coil -> OUT -> 15 nF -> GND"),
     _rlc("RLC-4", 47e-9, 0.0, "the 1 mH coil -> OUT -> 47 nF -> GND"),
-    _rlc("RLC-5", 4.7e-9, 47.0, "47 ohm -> the 1 mH coil -> OUT -> 4.7 nF -> GND"),
-    _rlc("RLC-6", 10e-9, 47.0, "47 ohm -> the 1 mH coil -> OUT -> 10 nF -> GND"),
+    _rlc("RLC-5", 4.7e-9, 51.0, "51 ohm -> the 1 mH coil -> OUT -> 4.7 nF -> GND"),
+    _rlc("RLC-6", 10e-9, 51.0, "51 ohm -> the 1 mH coil -> OUT -> 10 nF -> GND"),
 )
 LED_CONFIGURATION = Configuration(
     "LED-1",
