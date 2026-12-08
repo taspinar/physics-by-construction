@@ -1,8 +1,10 @@
-"""Version 2 of the LED pair's amplitude response (Issue #633, step 1): the
+"""Version 2 of the LED pair's amplitude response (Issue #633): step 1, the
 input ranges by declared circuit, the instrument zero, the two linear
 references, the pre-check, the check of the series resistor and the wait
 after the plug-in, the analysis in three parts, the asymmetry, the new
-protocol version, and the export that the evaluator recomputes from.
+protocol version, and the export that the evaluator recomputes from; step
+2, the LED pair's limit of 2.3 V with at least 99 ohm, and the valid,
+unclipped capture at 2.2 V before anything above it in each segment.
 
 The simulated benches stand in for the owner's: an instrument offset, an
 unequal pair, a series resistance of the LEDs, and the wiring faults are
@@ -40,7 +42,11 @@ from pbc.instruments.simulated import (
     SimulatedLEDBench,
 )
 from pbc.products.physics_lab import lab, led_reference
-from pbc.products.physics_lab.bench import lab_envelope, make_instrument
+from pbc.products.physics_lab.bench import (
+    amplitude_limit_v,
+    lab_envelope,
+    make_instrument,
+)
 from pbc.products.physics_lab.campaign import (
     AMPLITUDE_RESPONSE,
     CIRCUIT_RANGES,
@@ -51,7 +57,7 @@ from pbc.products.physics_lab.campaign import (
     CampaignPlan,
     Step,
 )
-from pbc.products.physics_lab.protocol import live_envelope
+from pbc.products.physics_lab.protocol import LIVE_CURRENT_LIMIT_A, live_envelope
 from pbc.products.physics_lab.quality import LIVE_RAILS, Rails, gate, rails_for
 
 EXAMPLES = lab.EXAMPLES
@@ -113,7 +119,7 @@ class LiveLEDBench(SimulatedLEDBench):
         super().set_output(amplitude_v, frequency_hz)
 
 
-def live_campaign(tmp_path, driver, bench=BENCH, now=NOW, reconfigure=None):
+def live_campaign(tmp_path, driver, bench=BENCH, now=NOW, reconfigure=None, plan=V2):
     if reconfigure is None:
 
         def reconfigure(configuration):
@@ -121,7 +127,7 @@ def live_campaign(tmp_path, driver, bench=BENCH, now=NOW, reconfigure=None):
             return True
 
     return lab.run_campaign(
-        V2,
+        plan,
         tmp_path / "live",
         mode=LIVE,
         driver=driver,
@@ -200,12 +206,71 @@ def test_a_replay_takes_the_ranges_its_export_names():
 # -- the envelope and the current bound --------------------------------------------
 
 
-@pytest.mark.parametrize("plan", [CampaignPlan(), V2])
-def test_an_amplitude_above_the_circuits_limit_is_refused(plan):
-    instrument, _ = make_instrument(plan, LIVE, driver=LiveLEDBench(), confirmed=True)
-    with pytest.raises(OutOfEnvelope, match="2 V"):
-        instrument.excite(2.01, 1000.0)
-    assert lab_envelope(plan, live=True).amplitude.high == 2.0
+V1_LED = CampaignPlan(circuit=LED_PAIR, protocols=(AMPLITUDE_RESPONSE,))
+
+
+@pytest.mark.parametrize(
+    ("plan", "limit"),
+    [
+        (CampaignPlan(), 2.0),
+        (dataclasses.replace(CampaignPlan(), series_resistance_ohm=1000.0), 2.0),
+        (V1_LED, 2.0),
+        (V2, 2.3),
+    ],
+)
+@pytest.mark.parametrize("mode", [LIVE, SIMULATED])
+def test_an_amplitude_above_the_circuits_limit_is_refused(plan, limit, mode):
+    """Each declared circuit's own limit, in the live and the simulated
+    mode: the RLC circuit 2.0 V also after step 2 and with any resistance,
+    the LED pair 2.3 V under version 2 (Issue #633, step 2), 2.0 V under
+    version 1."""
+    instrument, _ = make_instrument(plan, mode, driver=LiveLEDBench(), confirmed=True)
+    with pytest.raises(OutOfEnvelope, match=f"to {limit:g} V"):
+        instrument.excite(limit + 0.01, 1000.0)
+    instrument.excite(limit, 1000.0)
+    assert lab_envelope(plan, live=mode == LIVE).amplitude.high == limit
+    assert amplitude_limit_v(plan) == (None if limit == 2.0 else limit)
+
+
+def test_nothing_above_2_3_v_is_permitted_for_any_plan():
+    for resistance in (99.0, 100.0, 200.0, 10_000.0):
+        for plan in (V1_LED, V2, CampaignPlan()):
+            plan = dataclasses.replace(plan, series_resistance_ohm=resistance)
+            for live in (True, False):
+                assert lab_envelope(plan, live=live).amplitude.high <= 2.3
+
+
+def test_the_led_pairs_envelope_differs_from_step_1_only_in_its_limit():
+    """Version 2 of the LED pair at 100 ohm: the envelope of step 1 (the
+    frequencies, the sampling, the timeout, the 30 mA bound through 99 ohm)
+    with the amplitude limit 2.3 V instead of 2.0 V."""
+    envelope = lab_envelope(V2, live=True)
+    step_1 = dataclasses.replace(live_envelope(99.0), waveforms=envelope.waveforms)
+    assert envelope.amplitude.high == 2.3 and step_1.amplitude.high == 2.0
+    raised = dataclasses.replace(
+        step_1, amplitude=dataclasses.replace(step_1.amplitude, high=2.3)
+    )
+    assert envelope.describe() == raised.describe()
+    assert envelope.current == step_1.current
+    assert envelope.current.high == LIVE_CURRENT_LIMIT_A == 0.030
+
+
+def test_2_3_v_at_99_ohm_stays_under_the_bound_and_below_99_ohm_is_refused():
+    """The 100 ohm declared is 99 ohm at its 1 % tolerance: 2.3 V drives at
+    most 23.2 mA there. A resistor declared below 100 ohm (below 99 ohm at
+    its tolerance) keeps the limit of 2.0 V, although 2.3 V would still be
+    under the current bound."""
+    envelope = lab_envelope(V2, live=True)
+    assert envelope.series_resistance_ohm == pytest.approx(99.0)
+    assert 2.3 / envelope.series_resistance_ohm == pytest.approx(0.02323, abs=1e-5)
+    Instrument(LiveLEDBench(), envelope).excite(2.3, 1000.0)
+    for declared in (99.9, 99.0, 50.0):
+        below = dataclasses.replace(V2, series_resistance_ohm=declared)
+        for live in (True, False):
+            limited = lab_envelope(below, live=live)
+            assert limited.amplitude.high == 2.0
+            with pytest.raises(OutOfEnvelope, match="to 2 V"):
+                Instrument(LiveLEDBench(), limited).excite(2.3, 1000.0)
 
 
 @pytest.mark.parametrize("resistance", [10.0, 33.0, 50.0, 66.0])
@@ -442,6 +507,160 @@ def test_a_resumed_campaign_checks_the_ranges_of_the_reopened_device(tmp_path):
     assert max(driver.outputs) <= max(V2.precheck_amplitudes_v)
 
 
+# -- step 2: the capture at 2.2 V before anything above it ---------------------------
+
+STEP_2 = dataclasses.replace(V2, amplitudes_v=(0.5, 1.0, 2.0, 2.25, 2.3))
+
+
+def _stepped_up_before(records):
+    """Every capture above 2.2 V follows, in its segment, a valid capture
+    of its configuration at 2.2 V with no channel clipped."""
+    for i, r in enumerate(records):
+        if (r.step.setting or 0.0) > led_reference.STEP_UP_V:
+            configuration = led_reference.configuration_of(r.step.stage)
+            assert led_reference.stepped_up(records[:i], configuration), r
+
+
+@pytest.mark.parametrize("route", [lab.ADAPTIVE, lab.SCRIPTED])
+def test_above_2_2_v_follows_a_valid_capture_at_2_2_v(tmp_path, route):
+    """The plan names no 2.2 V: the campaign measures it first in each
+    driven configuration, with that configuration's stage, whatever the
+    route asks."""
+    result = lab.run_campaign(STEP_2, tmp_path / route, route=route, confirmed=True)
+    assert result.segment.status == "complete"
+    records = result.records
+    _stepped_up_before(records)
+    at_2_2 = [r.step.stage for r in records if r.step.setting == 2.2]
+    assert at_2_2 == ["reference-divider", "reference-open", "sweep"]
+    assert max(r.step.setting or 0.0 for r in records) == 2.3
+
+
+def test_a_plan_with_2_2_v_needs_no_extra_capture(tmp_path):
+    plan = dataclasses.replace(V2, amplitudes_v=(0.5, 1.0, 2.0, 2.2, 2.3))
+    result = lab.run_campaign(plan, tmp_path / "run", confirmed=True)
+    assert result.segment.status == "complete"
+    _stepped_up_before(result.records)
+    assert [r.step.setting for r in result.records].count(2.2) == 3
+
+
+class ClippingLEDBench(LiveLEDBench):
+    """The live stand-in whose source channel carries 0.32 V of offset and
+    is clipped at the 5 V range's rails: a capture at 2.2 V reaches them."""
+
+    def __init__(self, **options):
+        options.setdefault("offsets_v", (0.32, 0.0))
+        super().__init__(**options)
+
+    def capture(self, sample_rate_hz, samples):
+        c = super().capture(sample_rate_hz, samples)
+        channels = {k: np.clip(v, -2.5, 2.5) for k, v in c.channels.items()}
+        return dataclasses.replace(c, channels=channels)
+
+
+def test_a_clipped_capture_at_2_2_v_stops_before_anything_above_it(tmp_path):
+    driver = ClippingLEDBench()
+    result = live_campaign(tmp_path, driver, plan=STEP_2)
+    assert result.segment.status == FAILED
+    assert "2.2 V" in result.segment.diagnostics[0]
+    assert "clipped" in result.segment.diagnostics[0]
+    assert result.segment.output is None
+    # The divider, the first configuration, went to 2.2 V and no higher.
+    assert max(driver.outputs) == 2.2
+    last = result.records[-1]
+    assert last.step.setting == 2.2 and not last.valid
+    assert last.step.stage == "reference-divider"
+
+
+def test_a_resumed_segment_repeats_the_capture_at_2_2_v(tmp_path):
+    """Interrupted after the series' capture at 2.2 V: the resumed segment
+    repeats the pre-check and the capture at 2.2 V before 2.25 V."""
+    plan = dataclasses.replace(V2, amplitudes_v=(0.5, 1.0, 2.0, 2.2, 2.25, 2.3))
+    held = {}
+
+    def stop(record):
+        if record.step.stage == "sweep" and record.step.setting == 2.2:
+            held["instrument"].request_stop("the cable was pulled")
+
+    first = lab.run_campaign(
+        plan,
+        tmp_path / "run",
+        confirmed=True,
+        wrap_driver=lambda _: bench_of(plan),
+        on_record=stop,
+        on_campaign=lambda c: held.__setitem__("instrument", c.instrument),
+    )
+    assert first.segment.status == INTERRUPTED
+    driver = RecordingLEDBench(
+        pair=RealLEDPair(), noise_v=0.0003, ranges=plan.input_ranges
+    )
+
+    def reconfigure(configuration):
+        driver.configure(configuration)
+        return True
+
+    result = lab.run_campaign(
+        plan,
+        tmp_path / "run",
+        confirmed=True,
+        wrap_driver=lambda _: driver,
+        reconfigure=reconfigure,
+        resume_from_checkpoint=True,
+    )
+    assert result.segment.status == "complete"
+    made = result.records[len(first.records) :]
+    precheck = list(plan.precheck_amplitudes_v)
+    assert driver.outputs[: len(precheck) + 2] == [*precheck, 2.2, 2.25]
+    assert [r.step.stage for r in made][len(precheck)] == "sweep"
+    _stepped_up_before(made)
+
+
+def test_a_resumed_segment_stops_when_its_capture_at_2_2_v_is_invalid(tmp_path):
+    plan = dataclasses.replace(V2, amplitudes_v=(0.5, 1.0, 2.0, 2.2, 2.25, 2.3))
+    held = {}
+
+    def stop(record):
+        if record.step.stage == "sweep" and record.step.setting == 2.2:
+            held["instrument"].request_stop("the cable was pulled")
+
+    lab.run_campaign(
+        plan,
+        tmp_path / "run",
+        confirmed=True,
+        wrap_driver=lambda _: bench_of(plan),
+        on_record=stop,
+        on_campaign=lambda c: held.__setitem__("instrument", c.instrument),
+    )
+
+    class Clipping(RecordingLEDBench):
+        def capture(self, sample_rate_hz, samples):
+            c = super().capture(sample_rate_hz, samples)
+            if self.outputs and self.outputs[-1] >= 2.2:
+                # The gate's verdict in the simulated mode has ideal rails;
+                # a lost half of the samples makes the capture invalid.
+                v = np.array(c.channels["source"], dtype=float)
+                v[::2] = np.nan
+                return dataclasses.replace(c, channels={**c.channels, "source": v})
+            return c
+
+    driver = Clipping(pair=RealLEDPair(), noise_v=0.0003, ranges=plan.input_ranges)
+
+    def reconfigure(configuration):
+        driver.configure(configuration)
+        return True
+
+    result = lab.run_campaign(
+        plan,
+        tmp_path / "run",
+        confirmed=True,
+        wrap_driver=lambda _: driver,
+        reconfigure=reconfigure,
+        resume_from_checkpoint=True,
+    )
+    assert result.segment.status == FAILED
+    assert "2.2 V" in result.segment.diagnostics[0]
+    assert max(driver.outputs) == 2.2
+
+
 def test_the_led_prompt_names_the_residual_risk_of_a_shorted_resistor():
     prompt = led_reference.WIRING["led"]
     assert "series resistor is in place" in prompt
@@ -637,6 +856,27 @@ def test_the_example_plans_of_version_2_load_and_run(tmp_path):
     live, _ = lab.load_plan(EXAMPLES / "live-campaign-led-pair-v2.toml")
     assert live.amplitude_protocol == 2 and max(live.amplitudes_v) <= 2.0
     assert lab.load_bench(EXAMPLES / "live-campaign-led-pair-v2.toml") == {}
+    # Step 2's plan beside it: 2.0 V to 2.3 V finely, 2.2 V among them, the
+    # same protocol version, the bench left for the bench.
+    higher, seed = lab.load_plan(EXAMPLES / "live-campaign-led-pair-v2-2v3.toml")
+    assert dataclasses.replace(
+        higher, amplitudes_v=live.amplitudes_v, budget=live.budget
+    ) == dataclasses.replace(live, amplitudes_v=live.amplitudes_v)
+    assert max(higher.amplitudes_v) == 2.3 and 2.2 in higher.amplitudes_v
+    assert [a for a in higher.amplitudes_v if a >= 2.0] == [
+        2.0,
+        2.05,
+        2.1,
+        2.15,
+        2.2,
+        2.25,
+        2.3,
+    ]
+    assert higher.protocol_version(AMPLITUDE_RESPONSE) == led_reference.PROTOCOL_VERSION
+    assert lab.load_bench(EXAMPLES / "live-campaign-led-pair-v2-2v3.toml") == {}
+    result = lab.run_campaign(higher, tmp_path / "2v3", confirmed=True, seed=seed)
+    assert result.segment.status == "complete"
+    assert max(r.step.setting or 0.0 for r in result.records) == 2.3
     # The runs of 2026-11-26 keep their protocol version.
     old, _ = lab.load_plan(EXAMPLES / "live-campaign-led-pair.toml")
     assert old.protocol_version(AMPLITUDE_RESPONSE) == "f145-amplitude-response-1"

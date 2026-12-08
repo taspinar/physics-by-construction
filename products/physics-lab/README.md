@@ -101,7 +101,8 @@ simulated` (the default), `recorded --sample <export>`, or `live`;
 | `examples/live-campaign-series-rlc.toml` | The same two protocols on the pilot's breadboard circuit, for the live mode (a bench session of the owner, not yet run) |
 | `examples/live-campaign-led-pair.toml` | The LED pair (two red LEDs behind 100 ohm) for the live mode, version 1 (run by the owner on 2026-11-26) |
 | `examples/campaign-led-pair-v2.toml` | Version 2 of the LED pair's amplitude response on the simulator |
-| `examples/live-campaign-led-pair-v2.toml` | Version 2 for the live mode, with its `[bench]` table to fill in (not yet run) |
+| `examples/live-campaign-led-pair-v2.toml` | Version 2 for the live mode up to 2 V, with its `[bench]` table to fill in (run by the owner on 2026-12-08) |
+| `examples/live-campaign-led-pair-v2-2v3.toml` | Version 2 for the live mode from 2 V up to the LED pair's limit of 2.3 V, with its `[bench]` table to fill in (not yet run) |
 | `examples/frequency-response.toml` | The first protocol alone, the slice of F138 (below) |
 | `examples/live-pilot.toml` | The input of the physical pilot's live sweep, also for its recorded replay |
 
@@ -278,6 +279,11 @@ The live envelope differs from the simulated bench's:
 | Samples per acquisition | 16 to 16384 |
 | Source current | at most 30 mA: the amplitude over the circuit's declared resistance at its lower tolerance |
 
+The LED pair under version 2 of the amplitude response (below) has a
+limit of its own, 2.3 V, when at least 99 ohm are in series (100 ohm
+declared, at its 1 % tolerance); every other circuit keeps 2 V, in both
+envelopes.
+
 The evaluator compares your result with the closed form of the declared
 parts. Real parts differ from their labels, and a coil has losses, so a
 live run is often "not correct" against the nominal parts. The pilot's
@@ -322,9 +328,18 @@ configuration it continues before it drives anything higher.
 **Check the resistor when you set the led configuration.** A resistor
 shorted, or bypassed by an LED lead, while you rewire from the open
 configuration to the LEDs passes the LED pre-check, and the series then
-goes up to 2 V: no check of the program sees it in time. Before you type
+goes up to its highest amplitude (2.3 V with the plan of step 2): no check
+of the program sees it in time. Before you type
 `yes` for **led**, check that the 100 ohm resistor is in place between W1
 and the LEDs and that nothing bypasses it.
+
+**Up to 2.3 V (step 2).** `examples/live-campaign-led-pair-v2-2v3.toml`
+goes from 2 V to 2.3 V in steps of 0.05 V, which the LED pair alone may
+reach, with at least 99 ohm in series. In each configuration nothing above
+2.2 V is driven before a valid capture at 2.2 V with no channel clipped in
+the same run; the program measures it first when it is missing, again
+after a resume, and stops with the output off when it is invalid or
+clipped. Every check above stays as it is.
 
 **Input ranges by circuit.** The series RLC circuit keeps channel 1 on the
 5 V range and channel 2 on the 50 V range; the LED pair puts channel 2 on

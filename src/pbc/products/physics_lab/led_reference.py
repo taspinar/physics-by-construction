@@ -47,6 +47,15 @@ any other step of it (``campaign.Campaign``): a resumed campaign repeats
 it, with the ranges read back from the reopened device, before it drives
 a reference or the series again.
 
+**The step up** (Issue #633, step 2): the LED pair's limit is 2.3 V
+(``bench.amplitude_limit_v``). An amplitude above ``STEP_UP_V`` (2.2 V)
+is driven in a configuration only after a valid, unclipped capture of
+that configuration at 2.2 V in the same segment; ``campaign.Campaign``
+measures one first when the segment has none (a resumed segment too, after
+its pre-check), and switches the output off and ends the segment when it
+is invalid or clipped. Such a capture has the configuration's own stage
+and is analysed like any other.
+
 **The zero.** The instrument zero of each channel is the mean of the
 ``zero-before`` captures; it is subtracted from every driven capture,
 never the mean of a driven capture: an unequal pair rectifies, and the
@@ -122,6 +131,12 @@ WIRING = {
 # of the plan's (the device's ranges differ by a factor of ten).
 PRECHECK_TOLERANCE = 0.03
 RANGE_TOLERANCE = 0.10
+# The step up (Issue #633, step 2): a driven configuration is driven above
+# this amplitude (V) only after a valid capture of it at this amplitude,
+# with no channel clipped, in the same segment (``campaign.Campaign``); the
+# stage that measures such a capture in each configuration.
+STEP_UP_V = 2.2
+MEASURING = {DIVIDER: "reference-divider", OPEN: "reference-open", LED: "sweep"}
 # The analysis: the harmonics fitted together, the converter's bits for the
 # range's resolution (the Analog Discovery 3's scope), the bins of the
 # residuals, and the probability below which a model check fails.
@@ -319,6 +334,21 @@ class Precheck:
             "tolerance": PRECHECK_TOLERANCE,
             "ranges_read_back": self.ranges_read_back,
         }
+
+
+def stepped_up(records: Sequence[Any], configuration: str) -> bool:
+    """Whether ``records`` (one segment's) hold a valid capture of the
+    driven ``configuration`` at ``STEP_UP_V`` with no channel clipped."""
+    for r in records:
+        if (
+            r.step.setting == STEP_UP_V
+            and r.step.stage not in (ZERO_BEFORE, ZERO_AFTER)
+            and configuration_of(r.step.stage) == configuration
+            and r.valid
+            and not any("clipped" in f for f in r.gate.get("flags", {}).values())
+        ):
+            return True
+    return False
 
 
 def precheck_complete(plan: Any, records: Sequence[Any], step: Any) -> bool:

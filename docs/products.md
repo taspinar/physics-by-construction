@@ -1022,7 +1022,8 @@ ranges read back of the run record.
 
 **The residual risk.** A resistor shorted or bypassed only while the bench
 is rewired to the LED configuration, after the divider has passed, passes
-the LED pre-check, and the series then drives up to 2 V; the series' own
+the LED pre-check, and the series then drives up to its highest
+amplitude (2 V in step 1, 2.3 V with step 2's plan); the series' own
 ratio cannot show it in time (the declared LEDs lower it by 3 % only near
 1.8 V). The safety against it is the learner's: the prompt of the LED
 configuration asks to check that the resistor is in place and that no lead
@@ -1083,6 +1084,66 @@ but is blind to a series resistance within the fitted range, which the
 held-out check sees; the agreement at two combined standard errors makes
 a correct model fail the held-out check or the polarities by chance now
 and then.
+
+### The LED measurement, step 2: the limit at 2.3 V (Issue #633)
+
+Step 1 was measured by the owner on 2026-12-08: within 2.0 V the pair
+conducts little (the response 2.6 % below the source at 2.0 V). Step 2,
+approved for implementation by the owner on 2026-12-08, raises the
+amplitude limit of the declared LED pair, and of nothing else.
+
+**The limit by declared circuit.** `bench.lab_envelope` takes the
+amplitude limit of the plan's declared circuit from
+`bench.amplitude_limit_v`: 2.3 V for the LED pair under version 2 of the
+amplitude response when its series resistance at its 1 % lower tolerance,
+the resistance of the current bound, is at least 99 ohm (100 ohm
+declared): 2.3 V / 99 ohm = 23.2 mA, under the 30 mA bound, which stays.
+Every other plan keeps the envelope's 2.0 V: the series RLC circuit with
+any resistance, the LED pair under version 1 (so that F145's protocol
+label keeps one configuration), and an LED pair declared below 100 ohm.
+`protocol.bench_envelope` and `protocol.live_envelope` are unchanged, so
+the discovery lab's envelope (registration 1.6) is too. The rule is the
+same in the simulated, the recorded, and the live mode; the limit a run
+ran under is in its run record's envelope. Nothing above 2.3 V is
+permitted for any plan.
+
+**The capture at 2.2 V first.** In each driven configuration (the divider,
+the open reference, the LEDs), an amplitude above 2.2 V
+(`led_reference.STEP_UP_V`) is driven only after a valid capture of that
+configuration at 2.2 V with no channel clipped in the same segment.
+`campaign.Campaign` enforces it below every route: when the segment holds
+none, it measures one first, with the configuration's own stage; when
+that capture is invalid or clipped, the output goes off, the capture is
+recorded, and the segment ends as failed. A resumed segment repeats it,
+after its pre-check, before anything above 2.2 V.
+
+**The protocol version stays `f633-amplitude-response-2`.** The sequence,
+the stages, the analysis, the export, and the evaluator are those of
+step 1; the amplitudes are data of the plan (in its digest), and the
+limit is in the run record. The runs at 2.0 V and below replay as before.
+The plan `products/physics-lab/examples/live-campaign-led-pair-v2-2v3.toml`,
+beside step 1's (unchanged), goes from 2.0 V to 2.3 V in steps of 0.05 V.
+
+**Channel 1 at 2.3 V.** The 5 V range reads plus or minus 2.5 V, and the
+gate calls a sample clipped from half a converter step (0.15 mV) below
+it. At 2.3 V the source's peak, with channel 1's instrument zero (within
+3 mV on the owner's device, changing by 1.6 mV during the series of
+2026-12-08) and its noise (rms at most 0.36 mV), stays about 0.19 V (8 %
+of the amplitude) below the rail. Channel 2 reads at most the source.
+
+**Unchanged.** The measured resistor and its refusal, the 45-minute wait,
+the pre-checks, the ranges read back, the prompt of the LED configuration,
+the clipping gate, and the 30 mA bound. The residual risk of step 1
+stands, at a higher amplitude: a resistor shorted or bypassed while the
+bench is rewired to the LEDs is seen by no check, and the series then
+drives up to 2.3 V; the learner's check before confirming the LED
+configuration is the safeguard.
+
+**Limits.** Nothing above 2.0 V has been measured. The agreement checks
+compare at two combined standard errors at every amplitude, so a correct
+model fails one of them by chance more often over a longer series: in
+simulation the ideal pair of the 2.3 V plan gives "model not valid" for
+one seed of three, as step 1's plan does now and then.
 
 ## Decision record: the guided route pilot (F139, Issue #613, 2026-11-25)
 
