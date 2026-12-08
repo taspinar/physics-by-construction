@@ -2,13 +2,14 @@
 execution mode with both waveforms of the contract, the declared circuit,
 and the interlock of the learner's confirmation of that circuit.
 
-The circuit is declared by the plan (``campaign.SERIES_RLC`` or
-``campaign.LED_PAIR``) and confirmed by the learner, never changed by the
-product: a topology change is a new plan and a new confirmation. The
-current bound of the live envelope uses the declared series resistance at
-its lower tolerance; it is model-based and holds for the declared circuit
-as wired (F140), for the sine and for the square wave (a step of height A
-drives at most A / R through either circuit).
+The circuit is declared by the plan (``campaign.SERIES_RLC``,
+``campaign.LED_PAIR``, or ``campaign.SERIES_SPEAKER``) and confirmed by
+the learner, never changed by the product: a topology change is a new
+plan and a new confirmation. The current bound of the live envelope uses
+the declared series resistance at its lower tolerance; it is model-based
+and holds for the declared circuit as wired (F140), for the sine and for
+the square wave (a step of height A drives at most A / R through either
+circuit).
 """
 
 import dataclasses
@@ -35,10 +36,19 @@ from pbc.instruments.simulated import (
     RANGE_5V_NOISE_V,
     SimulatedLEDBench,
     SimulatedRLCBench,
+    SimulatedSpeakerBench,
 )
-from pbc.products.physics_lab.campaign import LED_PAIR, SERIES_RLC, CampaignPlan
+from pbc.products.physics_lab.campaign import (
+    LED_PAIR,
+    SERIES_RLC,
+    SERIES_SPEAKER,
+    CampaignPlan,
+)
 from pbc.products.physics_lab.protocol import (
+    BENCH_LOW_HZ,
     LIVE_CURRENT_LIMIT_A,
+    LIVE_LOW_HZ,
+    SPEAKER_LIVE_LOW_HZ,
     bench_envelope,
     live_envelope,
 )
@@ -63,6 +73,11 @@ def wiring(plan: CampaignPlan) -> str:
             f"W1 -> {r:g} ohm -> the coil -> node A -> the capacitor -> ground;"
             " scope 1+ at W1, 2+ at node A, both minus at ground"
         )
+    if plan.circuit == SERIES_SPEAKER:
+        return (
+            f"W1 -> {r:g} ohm -> node A -> the speaker -> ground;"
+            " scope 1+ at W1, 2+ at node A, both minus at ground"
+        )
     return (
         f"W1 -> {r:g} ohm -> two LEDs of one colour in anti-parallel -> ground;"
         " scope 1+ at W1, 2+ across the LEDs, both minus at ground"
@@ -79,6 +94,13 @@ def confirmation(plan: CampaignPlan, live: bool) -> str:
             f" {lowest:g} ohm in series; it is computed from the declared circuit,"
             " not measured, and does not hold under other wiring."
         )
+    if plan.circuit == SERIES_SPEAKER:
+        text += (
+            " The impedance response then asks, with the output off, for each"
+            " bench configuration in turn (the reference resistor in the"
+            " speaker's place, then the speaker) and goes on only when you"
+            " confirm it."
+        )
     if plan.amplitude_protocol == 2:
         text += (
             " Version 2 of the amplitude response then asks, with the output"
@@ -93,12 +115,17 @@ def lab_envelope(
     plan: CampaignPlan, live: bool, interlocks: tuple[Interlock, ...] = ()
 ) -> Envelope:
     """The envelope of the bench (simulated) or of the live bench, with the
-    sine and the square wave permitted."""
+    sine and the square wave permitted. The declared speaker circuit alone
+    has a lower frequency limit of its own (``SPEAKER_LIVE_LOW_HZ``, Issue
+    #691); every other circuit keeps the envelope's."""
+    speaker = plan.circuit == SERIES_SPEAKER
     if live:
         lowest = plan.series_resistance_ohm * (1.0 - RESISTANCE_TOLERANCE)
-        envelope = live_envelope(lowest, interlocks)
+        low_hz = SPEAKER_LIVE_LOW_HZ if speaker else LIVE_LOW_HZ
+        envelope = live_envelope(lowest, interlocks, low_hz=low_hz)
     else:
-        envelope = bench_envelope(interlocks)
+        low_hz = SPEAKER_LIVE_LOW_HZ if speaker else BENCH_LOW_HZ
+        envelope = bench_envelope(interlocks, low_hz=low_hz)
     return dataclasses.replace(
         envelope,
         waveforms=(SINE, SQUARE),
@@ -132,6 +159,13 @@ def simulated_driver(plan: CampaignPlan, seed: int) -> Driver:
     """The simulated bench of the declared topology; for version 2 of the
     amplitude response, one that the simulated learner rewires, with the
     plan's ranges and divider (Issue #633)."""
+    if plan.circuit == SERIES_SPEAKER:
+        return SimulatedSpeakerBench(
+            series_ohm=plan.series_resistance_ohm,
+            reference_ohm=plan.speaker_reference_ohm,
+            seed=seed,
+            ranges=plan.input_ranges,
+        )
     if plan.circuit == LED_PAIR and plan.amplitude_protocol == 2:
         return SimulatedLEDBench(
             pair=LED_BENCH_PAIR,

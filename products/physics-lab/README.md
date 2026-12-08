@@ -230,7 +230,7 @@ the interface.
 | Quantity | Permitted range |
 |---|---|
 | Excitation amplitude | 0.01 V to 2 V |
-| Excitation frequency | 100 Hz to 50 kHz |
+| Excitation frequency | 100 Hz to 50 kHz; 50 Hz to 50 kHz for the speaker circuit |
 | Sample rate | 1 kHz to 5 MHz |
 | Samples per acquisition | 16 to 16384 |
 | One device call | at most 10 s; then the output goes off and the instrument halts |
@@ -274,7 +274,7 @@ The live envelope differs from the simulated bench's:
 | Quantity | Permitted range |
 |---|---|
 | Excitation amplitude | 0.01 V to 2 V |
-| Excitation frequency | 1 kHz to 200 kHz |
+| Excitation frequency | 1 kHz to 200 kHz; 50 Hz to 200 kHz for the speaker circuit alone (below) |
 | Sample rate | 1 kHz to 20 MHz (the device realises 100 MHz over a whole number) |
 | Samples per acquisition | 16 to 16384 |
 | Source current | at most 30 mA: the amplitude over the circuit's declared resistance at its lower tolerance |
@@ -373,6 +373,35 @@ model check fails the report says "model not valid for these data",
 however precise the fit. The asymmetry of the pair is reported, never a
 reason to reject a measurement. Every number is recomputed from `raw.csv`
 (the zero, reference, and pre-check captures included) and `run.json`.
+
+## The speaker's impedance (Issue #691)
+
+`circuit = "series-speaker"` runs `f691-impedance-response-1`: the
+impedance of a small 8 ohm speaker from 50 Hz to 10 kHz through a 100 ohm
+series resistor, with a 22 ohm resistor in the speaker's place as the
+linear reference. The plan
+`products/physics-lab/examples/campaign-series-speaker.toml` runs it on the
+simulator; `products/physics-lab/examples/live-campaign-series-speaker.toml`
+is the owner's bench, not run before the owner approves the pull request.
+
+You set each configuration by hand when the program asks, with the output
+off, and type `yes`: **reference** (W1 → 100 ohm → node A → 22 ohm →
+ground, no speaker), then **speaker** (W1 → 100 ohm → node A → the speaker
+→ ground); scope 1+ at W1 and 2+ at node A in both. A pre-check at 0.2 V
+and 1 kHz opens each.
+
+**The frequency limit.** This circuit alone may be driven down to 50 Hz;
+every other circuit keeps 1 kHz in the live mode. The amplitude limit and
+the 30 mA current bound are the same (1 V over 99 ohm is 10.1 mA).
+
+**Before the device opens**, fill in the plan's `[bench]` table: the
+series and the reference resistor measured out of circuit, the leads'
+reading, the meter's range and its stated accuracies. The program refuses
+to start without them.
+
+**The report** has the linear reference, the precision of the fit (R_e,
+L_e, R_es, f_s, Q_ms), the systematic terms, and the validity of the
+lumped model under their own headings.
 
 ## Build a feature of your own
 

@@ -4,7 +4,8 @@ checkpoint after every measurement and a resume that accepts only a valid
 checkpoint.
 
 **The plan** (``CampaignPlan``) is fixed before the first measurement: the
-declared circuit (its topology, ``SERIES_RLC`` or ``LED_PAIR``), the
+declared circuit (its topology, ``SERIES_RLC``, ``LED_PAIR``, or
+``SERIES_SPEAKER``, Issue #691), the
 protocols in order, their settings, the target interval widths, the
 repetitions, and the budget of measurements over every segment. The
 circuit is the learner's: the product never rewires it, and another
@@ -66,17 +67,23 @@ FORMAT = 1
 FREQUENCY_RESPONSE = "frequency-response"
 TRANSIENT = "transient"
 AMPLITUDE_RESPONSE = "amplitude-response"
-PROTOCOLS = (FREQUENCY_RESPONSE, TRANSIENT, AMPLITUDE_RESPONSE)
+# The speaker's impedance against frequency (Issue #691).
+IMPEDANCE_RESPONSE = "impedance-response"
+PROTOCOLS = (FREQUENCY_RESPONSE, TRANSIENT, AMPLITUDE_RESPONSE, IMPEDANCE_RESPONSE)
 PROTOCOL_VERSIONS = {
     FREQUENCY_RESPONSE: resonance.PROTOCOL_VERSION,
     TRANSIENT: transient.PROTOCOL_VERSION,
     AMPLITUDE_RESPONSE: nonlinear.PROTOCOL_VERSION,
+    IMPEDANCE_RESPONSE: "f691-impedance-response-1",
 }
 SERIES_RLC = "series-rlc"
 LED_PAIR = "led-pair"
+# A loudspeaker behind the series resistor (Issue #691).
+SERIES_SPEAKER = "series-speaker"
 CIRCUITS = {
     SERIES_RLC: (FREQUENCY_RESPONSE, TRANSIENT),
     LED_PAIR: (AMPLITUDE_RESPONSE,),
+    SERIES_SPEAKER: (IMPEDANCE_RESPONSE,),
 }
 # The input ranges of each declared circuit (Issue #633): the series RLC
 # circuit keeps the ranges it always had, channel 2 on the 50 V range for the
@@ -85,7 +92,15 @@ CIRCUITS = {
 CIRCUIT_RANGES = {
     SERIES_RLC: DEFAULT_RANGES,
     LED_PAIR: InputRanges(source_v=5.0, response_v=5.0),
+    # The speaker's voltage is at most the source's 2 V, and about 0.4 V at
+    # the plan's 1 V (Issue #691).
+    SERIES_SPEAKER: InputRanges(source_v=5.0, response_v=5.0),
 }
+# The live adapter's wait after a change of the excitation, before a record
+# starts (s): the driver's 10 ms for every circuit but the speaker, whose
+# moving system rings for a few of Q_ms / (pi f_s), about 6 ms at 150 Hz
+# and Q_ms = 3 (Issue #691).
+SPEAKER_SETTLE_S = 0.2
 # The protocol versions of the amplitude response (Issue #633): 1, F145's;
 # 2, with the instrument zero, the linear references, and the pre-check.
 AMPLITUDE_PROTOCOLS = (1, 2)
@@ -96,6 +111,18 @@ AMPLITUDE_V2_FIELDS = (
     "precheck_amplitudes_v",
     "zero_captures",
     "reference_resistance_ohm",
+)
+# The fields of a plan that only the speaker circuit reads (Issue #691),
+# left out of every other plan's dictionary, so that its digest and its run
+# record do not change: the reference resistor that replaces the speaker
+# (ohm), the speaker's nominal impedance (ohm), the pre-check's amplitude
+# (V) and frequency (Hz), and the refinement's points around the peak.
+SPEAKER_FIELDS = (
+    "speaker_reference_ohm",
+    "speaker_nominal_ohm",
+    "speaker_precheck_v",
+    "speaker_precheck_hz",
+    "speaker_refine_points",
 )
 SWEEP, REFINE, REPEAT, RETRY = "sweep", "refine", "repeat", "retry"
 # How a segment ended.
@@ -160,6 +187,12 @@ class CampaignPlan:
     precheck_amplitudes_v: tuple[float, ...] = (0.2, 0.5)
     zero_captures: int = 3
     reference_resistance_ohm: float = 1000.0
+    # the speaker circuit (Issue #691): SPEAKER_FIELDS
+    speaker_reference_ohm: float = 22.0
+    speaker_nominal_ohm: float = 8.0
+    speaker_precheck_v: float = 0.2
+    speaker_precheck_hz: float = 1_000.0
+    speaker_refine_points: int = 8
 
     def __post_init__(self):
         if self.circuit not in CIRCUITS:
@@ -205,6 +238,27 @@ class CampaignPlan:
                 )
             if self.zero_captures < 1 or not self.reference_resistance_ohm > 0:
                 raise ValueError("need a zero capture and a positive reference")
+        if self.circuit != SERIES_SPEAKER:
+            changed = [
+                k
+                for k in SPEAKER_FIELDS
+                if getattr(self, k) != CampaignPlan.__dataclass_fields__[k].default
+            ]
+            if changed:
+                raise ValueError(f"{', '.join(changed)} belong to the {SERIES_SPEAKER}")
+        else:
+            if not (
+                self.speaker_reference_ohm > 0
+                and self.speaker_nominal_ohm > 0
+                and 0 < self.speaker_precheck_v <= self.amplitude_v
+                and self.low_hz <= self.speaker_precheck_hz <= self.high_hz
+                and self.speaker_refine_points >= 0
+            ):
+                raise ValueError(
+                    "the speaker needs a positive reference and nominal impedance,"
+                    " a pre-check amplitude at most the plan's, a pre-check"
+                    " frequency within the sweep, and refine points >= 0"
+                )
 
     @property
     def declared_circuit(self) -> SeriesRLC:
@@ -217,6 +271,12 @@ class CampaignPlan:
     def input_ranges(self) -> InputRanges:
         """The input ranges of the declared circuit (Issue #633)."""
         return CIRCUIT_RANGES[self.circuit]
+
+    @property
+    def settle_s(self) -> float | None:
+        """The live adapter's wait after a change of the excitation for this
+        circuit, None for the adapter's own (Issue #691)."""
+        return SPEAKER_SETTLE_S if self.circuit == SERIES_SPEAKER else None
 
     def protocol_version(self, protocol: str) -> str:
         """The version of ``protocol`` this plan runs."""
@@ -237,6 +297,10 @@ class CampaignPlan:
                 del data[key]
         else:
             data["precheck_amplitudes_v"] = list(self.precheck_amplitudes_v)
+        if self.circuit != SERIES_SPEAKER:
+            # Issue #691: every other plan's dictionary as before.
+            for key in SPEAKER_FIELDS:
+                del data[key]
         return data
 
     @classmethod
@@ -326,11 +390,14 @@ class Campaign:
         on_record: Callable[[Record], None] | None = None,
         reconfigure: Callable[[str], bool] | None = None,
         resistance_ohm: float | None = None,
+        reference_ohm: float | None = None,
     ):
         """``reconfigure`` (version 2 of the amplitude response, Issue #633)
         asks the learner to set the bench to a configuration and returns
         whether they confirmed it; ``resistance_ohm`` is the series
-        resistance as measured, the declared one when None."""
+        resistance as measured, the declared one when None;
+        ``reference_ohm`` (the speaker circuit, Issue #691) is the reference
+        resistor as measured, the declared one when None."""
         self.plan = plan
         self.instrument = instrument
         self.rails = rails
@@ -339,6 +406,7 @@ class Campaign:
         self.on_record = on_record
         self.reconfigure = reconfigure
         self.resistance_ohm = resistance_ohm
+        self.reference_ohm = reference_ohm
         # The bench configuration confirmed in this segment: none at its
         # start, so that a resumed campaign asks again.
         self.configuration: str | None = None
@@ -367,6 +435,10 @@ class Campaign:
         plan = self.plan
         if step.protocol == AMPLITUDE_RESPONSE and plan.amplitude_protocol == 2:
             return self._execute_v2(step)
+        if step.protocol == IMPEDANCE_RESPONSE:
+            from pbc.products.physics_lab import speaker
+
+            return self._execute_v2(step, speaker)
         # region: execute
         if step.protocol == FREQUENCY_RESPONSE:
             measured: Any = resonance.measure_point(
@@ -408,16 +480,18 @@ class Campaign:
             self.on_record(record)
         return record
 
-    def _execute_v2(self, step: Step) -> Record:
-        """One step of version 2 of the amplitude response (Issue #633): a
-        change of the bench configuration first switches the output off and
-        waits for the learner's confirmation; the measurement is recorded;
-        a failed pre-check switches the output off and is refused after it
-        is recorded. A driven configuration is measured only after its
-        pre-check passed in this segment: a step of it that is not its
-        pre-check (a resumed segment) first repeats the pre-check, with the
-        ranges read back from the device as it is now."""
-        from pbc.products.physics_lab import led_reference as v2
+    def _execute_v2(self, step: Step, v2: Any = None) -> Record:
+        """One step of version 2 of the amplitude response (Issue #633), or
+        of the speaker's impedance (Issue #691) when ``v2`` is its module
+        (``speaker``): a change of the bench configuration first switches
+        the output off and waits for the learner's confirmation; the
+        measurement is recorded; a failed pre-check switches the output off
+        and is refused after it is recorded. A driven configuration is
+        measured only after its pre-check passed in this segment: a step of
+        it that is not its pre-check (a resumed segment) first repeats the
+        pre-check, with the ranges read back from the device as it is now."""
+        if v2 is None:
+            from pbc.products.physics_lab import led_reference as v2
 
         wanted = v2.configuration_of(step.stage)
         if wanted != self.configuration:
@@ -434,16 +508,18 @@ class Campaign:
             and step.stage != v2.PRECHECK[wanted]
             and wanted not in self.prechecked
         ):
-            for amplitude in self.plan.precheck_amplitudes_v:
+            if step.protocol == AMPLITUDE_RESPONSE:
+                settings = [float(a) for a in self.plan.precheck_amplitudes_v]
+            else:
+                settings = [float(self.plan.speaker_precheck_hz)]
+            for setting in settings:
                 if self.remaining <= 0:
                     raise Refused(
                         f"the budget of {self.plan.budget} measurements is spent"
                         " before the pre-check of this segment"
                     )
-                self._measure_v2(
-                    Step(AMPLITUDE_RESPONSE, float(amplitude), v2.PRECHECK[wanted])
-                )
-            self._judge_precheck(wanted)
+                self._measure_v2(Step(step.protocol, setting, v2.PRECHECK[wanted]), v2)
+            self._judge_precheck(wanted, v2)
         self._step_up(wanted, step)
         # The pre-check and the capture at 2.2 V above may have spent the
         # budget: the requested step is refused rather than measured past it.
@@ -452,15 +528,13 @@ class Campaign:
                 f"the budget of {self.plan.budget} measurements is spent"
                 " before this step"
             )
-        record = self._measure_v2(step)
+        record = self._measure_v2(step, v2)
         segment = self.records[self.segment_start :]
         if v2.precheck_complete(self.plan, segment, step):
-            self._judge_precheck(wanted)
+            self._judge_precheck(wanted, v2)
         return record
 
-    def _measure_v2(self, step: Step) -> Record:
-        from pbc.products.physics_lab import led_reference as v2
-
+    def _measure_v2(self, step: Step, v2: Any) -> Record:
         measured = v2.measure(self.instrument, step, self.plan, self.rails)
         return self._keep(
             Record(
@@ -484,7 +558,8 @@ class Campaign:
         from pbc.products.physics_lab import led_reference as v2
 
         if (
-            configuration not in v2.MEASURING
+            step.protocol != AMPLITUDE_RESPONSE
+            or configuration not in v2.MEASURING
             or (step.setting or 0.0) <= v2.STEP_UP_V
             or v2.stepped_up(self.records[self.segment_start :], configuration)
         ):
@@ -495,7 +570,7 @@ class Campaign:
                 f" before the capture at {v2.STEP_UP_V:g} V of this segment"
             )
         self._measure_v2(
-            Step(AMPLITUDE_RESPONSE, v2.STEP_UP_V, v2.MEASURING[configuration])
+            Step(AMPLITUDE_RESPONSE, v2.STEP_UP_V, v2.MEASURING[configuration]), v2
         )
         if not v2.stepped_up(self.records[self.segment_start :], configuration):
             self.instrument.output_off()
@@ -505,18 +580,21 @@ class Campaign:
                 f" driven ({self.records[-1].note or 'no note'})"
             )
 
-    def _judge_precheck(self, configuration: str) -> None:
+    def _judge_precheck(self, configuration: str, v2: Any) -> None:
         """The pre-check of ``configuration`` from this segment's records:
         passed, it is noted; failed, the output goes off and it is
         refused."""
-        from pbc.products.physics_lab import led_reference as v2
-
         check = v2.precheck(
             self.plan,
             self.records[self.segment_start :],
             configuration,
             self.instrument.input_ranges(),
             self.resistance_ohm,
+            **(
+                {}
+                if self.reference_ohm is None
+                else {"reference_ohm": self.reference_ohm}
+            ),
         )
         if not check.passed:
             self.instrument.output_off()
@@ -664,10 +742,17 @@ def next_amplitude_series(
     return Step(AMPLITUDE_RESPONSE, middle, REFINE, (a.id, b.id))
 
 
+def _next_impedance(plan: CampaignPlan, records: list[Record]) -> Step | None:
+    from pbc.products.physics_lab import speaker
+
+    return speaker.next_step(plan, records)
+
+
 NEXT = {
     FREQUENCY_RESPONSE: _next_frequency_response,
     TRANSIENT: _next_transient,
     AMPLITUDE_RESPONSE: _next_amplitude,
+    IMPEDANCE_RESPONSE: _next_impedance,
 }
 
 

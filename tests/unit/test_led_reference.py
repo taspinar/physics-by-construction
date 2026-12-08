@@ -1017,3 +1017,60 @@ def test_the_simulated_v2_bench_models_the_5_v_range():
     assert instrument.snapshot()["device"]["noise_v"] == "0.0003"
     assert rails == rails_for(SIMULATED)
     assert LED_BENCH_PAIR.ideality == 2.0
+
+
+def test_the_command_line_runs_a_live_v2_campaign_with_its_wiring(
+    tmp_path, monkeypatch, capsys
+):
+    """C1 of review 691-02, the LED's side: the live command line prompts
+    with the LED pair's wiring and runs version 2 to its end, the learner
+    rewiring the bench at each prompt."""
+    from pbc.instruments import analog_discovery
+    from pbc.products.physics_lab.__main__ import main
+
+    opened = []
+
+    class Device(LiveLEDBench):
+        def close(self):
+            self.closed = True
+
+    def fake(**options):
+        opened.append(Device(**options))
+        return opened[-1]
+
+    asked, printed = [], []
+
+    def answer(_prompt):
+        printed.append(capsys.readouterr().out)
+        wanted = next(
+            c for c, text in led_reference.WIRING.items() if text in printed[-1]
+        )
+        asked.append(wanted)
+        opened[-1].configure(wanted)
+        return "yes"
+
+    monkeypatch.setattr(analog_discovery, "AnalogDiscovery3", fake)
+    monkeypatch.setattr("builtins.input", answer)
+    plan_file = tmp_path / "plan.toml"
+    text = (EXAMPLES / "live-campaign-led-pair-v2.toml").read_text()
+    # Plugged in long before any day the test runs: the warm-up has passed.
+    given = {**BENCH, "plugged_in": "2026-01-01T00:00+00:00"}
+    bench = "\n[bench]\n" + "".join(
+        f"{k} = {json.dumps(v)}\n" for k, v in given.items()
+    )
+    plan_file.write_text(text + bench)
+    code = main(
+        [
+            "campaign",
+            "--mode",
+            "live",
+            "--plan",
+            str(plan_file),
+            "--out",
+            str(tmp_path / "out"),
+            "--circuit-confirmed",
+        ]
+    )
+    assert asked and asked[0] == led_reference.ZERO
+    assert led_reference.LED in asked
+    assert code == 0 and opened[0].closed

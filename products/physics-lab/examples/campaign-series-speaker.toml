@@ -1,0 +1,31 @@
+# The impedance of a small loudspeaker around its resonance (Issue #691) on
+# the simulated bench: the linear reference (22 ohm in the speaker's place),
+# the pre-checks, the sweep from 50 Hz to 10 kHz, and the refinement at the
+# peak, analysed into the precision of the fit, the systematic terms, and
+# the validity of the lumped model.
+#
+#   uv run --locked python -m pbc.products.physics_lab campaign \
+#       --plan products/physics-lab/examples/campaign-series-speaker.toml \
+#       --circuit-confirmed --out run-speaker
+#
+# The simulated learner rewires the simulated bench for each configuration.
+
+[campaign]
+circuit = "series-speaker"
+protocols = ["impedance-response"]
+amplitude_v = 1.0
+low_hz = 50.0
+high_hz = 10000.0
+sweep_points = 41
+periods = 8
+samples_per_period = 64
+series_resistance_ohm = 100.0
+speaker_reference_ohm = 22.0
+speaker_nominal_ohm = 8.0
+speaker_precheck_v = 0.2
+speaker_precheck_hz = 1000.0
+speaker_refine_points = 8
+budget = 110
+
+[run]
+seed = 0

@@ -38,12 +38,20 @@ F0_TOLERANCE = 0.01  # relative
 Q_TOLERANCE = 0.03  # relative
 
 
-def bench_envelope(interlocks: tuple[Interlock, ...] = ()) -> Envelope:
+BENCH_LOW_HZ = 100.0
+
+
+def bench_envelope(
+    interlocks: tuple[Interlock, ...] = (), *, low_hz: float = BENCH_LOW_HZ
+) -> Envelope:
     """The safety envelope of the bench: a low-voltage excitation, the
-    frequencies and sampling the protocol needs, and a timeout per call."""
+    frequencies and sampling the protocol needs, and a timeout per call.
+    ``low_hz`` is the lowest excitation frequency: 100 Hz, and the lower
+    limit of the declared circuit where it has one of its own (Issue
+    #691)."""
     return Envelope(
         amplitude=Limit("excitation amplitude", "V", 0.01, 2.0),
-        frequency=Limit("excitation frequency", "Hz", 100.0, 50_000.0),
+        frequency=Limit("excitation frequency", "Hz", low_hz, 50_000.0),
         sample_rate=Limit("sample rate", "samples/s", 1_000.0, 5_000_000.0),
         samples=Limit("samples per acquisition", "samples", 16, 16_384, integer=True),
         timeout_s=10.0,
@@ -57,22 +65,40 @@ def bench_envelope(interlocks: tuple[Interlock, ...] = ()) -> Envelope:
 # 10 nF) resonates near 50 kHz, so the frequencies reach 200 kHz, sampled at
 # 64 samples per period at most.
 LIVE_CURRENT_LIMIT_A = 0.030
+LIVE_LOW_HZ = 1_000.0
 LIVE_HIGH_HZ = 200_000.0
+# The lower frequency limit of the declared speaker circuit alone (Issue
+# #691, approved by the owner with the exact head): a third of the lowest
+# resonance of a 40 mm speaker the registration considers (150 Hz). Every
+# other circuit keeps LIVE_LOW_HZ.
+SPEAKER_LIVE_LOW_HZ = 50.0
 LIVE_SAMPLE_RATE_HZ = 20_000_000.0
 
 
 def live_envelope(
-    series_resistance_ohm: float, interlocks: tuple[Interlock, ...] = ()
+    series_resistance_ohm: float,
+    interlocks: tuple[Interlock, ...] = (),
+    *,
+    low_hz: float = LIVE_LOW_HZ,
 ) -> Envelope:
     """The safety envelope of the live bench: the bench's amplitude, its
     samples per acquisition and timeout, the frequencies of the owner's
     circuit, and the current bound through ``series_resistance_ohm``, the
     circuit's declared series resistance at its lower tolerance. The bound
     is model-based: it assumes the passive series RLC circuit as declared
-    and does not hold under wrong wiring (the owner's review of PR #607)."""
+    and does not hold under wrong wiring (the owner's review of PR #607).
+    ``low_hz`` is the lowest excitation frequency, ``LIVE_LOW_HZ`` for
+    every circuit but the declared speaker (``SPEAKER_LIVE_LOW_HZ``, Issue
+    #691), which ``bench.lab_envelope`` alone passes."""
+    if low_hz not in (LIVE_LOW_HZ, SPEAKER_LIVE_LOW_HZ):
+        raise ValueError(
+            f"the live envelope's lower frequency limit is {LIVE_LOW_HZ:g} Hz,"
+            f" or {SPEAKER_LIVE_LOW_HZ:g} Hz for the declared speaker circuit;"
+            f" not {low_hz:g} Hz"
+        )
     return Envelope(
         amplitude=Limit("excitation amplitude", "V", 0.01, 2.0),
-        frequency=Limit("excitation frequency", "Hz", 1_000.0, LIVE_HIGH_HZ),
+        frequency=Limit("excitation frequency", "Hz", low_hz, LIVE_HIGH_HZ),
         sample_rate=Limit("sample rate", "samples/s", 1_000.0, LIVE_SAMPLE_RATE_HZ),
         samples=Limit("samples per acquisition", "samples", 16, 16_384, integer=True),
         timeout_s=10.0,
