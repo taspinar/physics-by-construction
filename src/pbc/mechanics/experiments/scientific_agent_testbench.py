@@ -479,14 +479,18 @@ def repeats_for(bound: float) -> int:
 
 def exercise(experiment: Experiment, data: Mapping[str, Any]) -> None:
     """The exercise on repeats: how many would make the interval useful,
-    and what they would cost at the metered cost of the task's runs."""
+    and what they would cost at the metered cost of the task's runs. The
+    passes and the interval are the evaluator's, from the task's row."""
     unit = next(u for u in data["units"] if u["unit"] == "discovery-projectile")
     n = repeats_for(EXERCISE_BOUND)
-    low, high = success_interval(2, 3)
+    rate = unit["rate"]
+    low, high = rate["interval"]
     per_run = unit["cost"]["cost_eur"] / unit["cost"]["metered_runs"]
     experiment.number("exercise-bound", EXERCISE_BOUND, "g")
-    experiment.number("two-of-three-low", low, ".3f")
-    experiment.number("two-of-three-high", high, ".3f")
+    experiment.number("projectile-passes", rate["passes"])
+    experiment.number("projectile-runs", rate["n"])
+    experiment.number("projectile-rate-low", low, ".3f")
+    experiment.number("projectile-rate-high", high, ".3f")
     experiment.number("repeats-needed", n)
     experiment.number("repeats-needed-low", success_interval(n, n)[0], ".3f")
     experiment.number("one-fewer-low", success_interval(n - 1, n - 1)[0], ".3f")

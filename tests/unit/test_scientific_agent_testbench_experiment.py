@@ -1,5 +1,5 @@
 """The experiment of the capstone "Scientific Agent Testbench" (agents-llm
-27, AE7): the live evaluation replayed from its committed traces, the
+28, AE7): the live evaluation replayed from its committed traces, the
 sealed finals bound to the recorded freeze, and the regression found from
 the records, as the page states them."""
 
@@ -83,3 +83,45 @@ def test_the_run_shown_is_a_recorded_model_run(results):
     assert "**Recorded run.**" in shown
     assert "claude-opus-5-5" in shown
     assert "placeholder" not in shown.lower()
+
+
+def _row(found: dict, unit: str) -> list[str]:
+    rows = found["tables"]["ae7-development"]["rows"]
+    return next(row for row in rows if row[1] == unit)
+
+
+def test_the_exercise_counts_are_the_development_tables(results):
+    """The exercise's passes, runs, and interval on discovery-projectile are
+    the evaluator's pass rate of that task's development row, not numbers
+    written into the page."""
+    _, found = results
+    numbers = found["numbers"]
+    rate = _row(found, "discovery-projectile")[4]
+    passes, runs = numbers["projectile-passes"], numbers["projectile-runs"]
+    assert rate.startswith(f"{passes} of {runs} [")
+    low, high = (float(x) for x in rate[rate.index("[") + 1 : -1].split(","))
+    assert float(numbers["projectile-rate-low"]) == pytest.approx(low, abs=1e-3)
+    assert float(numbers["projectile-rate-high"]) == pytest.approx(high, abs=1e-3)
+
+
+def test_the_prose_about_the_runs_holds_in_the_records(results):
+    """Sentences of the page that state results in words: the one development
+    run without a submission (the evaluation's coverage list), and the
+    self-check on the pictures (every run correct with them, one or two of
+    nine questions fewer on every run without them)."""
+    _, found = results
+    numbers = found["numbers"]
+    assert numbers["development-failed"] == "1"
+    classes = [
+        (row[1], part)
+        for row in found["tables"]["ae7-cost"]["rows"]
+        for part in row[-1].split("; ")
+        if part.startswith("no submission")
+    ]
+    assert classes == [("discovery-projectile", "no submission: 1")]
+    assert _row(found, "questions-pictures")[3].startswith("1 [1, 1],")
+    text = _row(found, "questions-text")[3]
+    low, high = (
+        float(x) for x in text[text.index("[") + 1 : text.index("]")].split(",")
+    )
+    assert 7 / 9 - 1e-3 <= low <= high <= 8 / 9 + 1e-3

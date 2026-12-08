@@ -397,7 +397,7 @@ The brief, requirement by requirement:
    freeze.
 5. *Failures, cost, and variation exposed*: the cost table holds the
    failure classes and the cost of every task's runs, the one development
-   run that ended without a claim included.
+   run that ended without a submission included.
 6. *Regressions from the records*: the regression table.
 7. *Within a fixed budget, offline afterwards*: EUR
    `{python} result["total-eur"]` of the ceiling was spent, and this page
@@ -499,10 +499,12 @@ tests, and replayed from its traces, as the live evaluation was.
 :::
 
 ::: {.exercise}
-On `discovery-projectile` the candidate passed two of its three development
-runs. Its pass rate's exact [95%]{.given} interval runs from
-`{python} result["two-of-three-low"]` to
-`{python} result["two-of-three-high"]`. How many development runs, all
+On `discovery-projectile` the candidate passed
+`{python} result["projectile-passes"]` of its
+`{python} result["projectile-runs"]` development runs, the evaluator's count
+in the development table. Its pass rate's exact [95%]{.given} interval runs
+from `{python} result["projectile-rate-low"]` to
+`{python} result["projectile-rate-high"]`. How many development runs, all
 passing, would it take for the interval's lower end to exceed
 `{python} result["exercise-bound"]`, and
 what would they cost at the metered cost of this task's runs?
