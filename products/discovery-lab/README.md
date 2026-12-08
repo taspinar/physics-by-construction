@@ -10,8 +10,8 @@ F148 (Issue #642): the product on the simulator (part 1), the recorded
 track on the published bench datasets and the thermal transfer exercise
 (parts 2a and 2b), and the capstone page MD10 with the reference workflow
 (`WORKFLOW.md`), the assessment rubric (`RUBRIC.md`), the routes
-(`ROUTES.md`), and the starter (`starter/`, its pin `pending` until part 4)
-(part 3). The rules, every constant,
+(`ROUTES.md`), and the starter (`starter/`) (part 3), whose pin part 4 set
+to the commit of part 3 on `main`. The rules, every constant,
 scenario, control, and comparison are registered in advance:
 `registration.md` is a byte copy of the plan's registration, frozen on
 `main` by its digest, and a test holds the copy to it.

@@ -36,23 +36,20 @@ Change your files, not the tests.
 
 `pyproject.toml` installs `pbc` from the repository by its Git address, at
 the `rev` it names: a commit of `main` whose verification passed, so a copy
-installs what was verified. Until the starter's first pin bump the `rev` is
-`pending`; set it to a commit of `main` in your copy (the latest one, or
-the one that merged this starter). The repository's `starters` check runs
-these tests against its current tree and at the pin (`docs/products.md`,
-"The starter and its pin").
+installs what was verified. The repository's `starters` check runs these
+tests against its current tree and at the pin (`docs/products.md`, "The
+starter and its pin"). To build on a later commit of `main`, set the `rev`
+to it in your copy.
 
 ## Copy it
 
 Copy this directory and the registered calibration the rule's thresholds
-come from, and set the pin (above) while the `rev` is still `pending`; run
-these lines from the root of a clone of the repository:
+come from; run these lines from the root of a clone of the repository:
 
 ```bash
 cp -R products/discovery-lab/starter my-discovery-lab
 mkdir my-discovery-lab/data
 cp products/discovery-lab/results/registered/calibration.json my-discovery-lab/data/
-sed -i.bak "s/rev = \"pending\"/rev = \"$(git rev-parse origin/main)\"/" my-discovery-lab/pyproject.toml
 cd my-discovery-lab
 uv sync
 uv run pytest
