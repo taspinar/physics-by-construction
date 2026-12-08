@@ -68,7 +68,8 @@ exceeded wall-clock budget is a measurement for the owner's decision at
 the re-assessment points of ADR 020 decision 6, not a failed gate and not
 a mandate; the budgets themselves, the groups, the one required check, and
 decision 9's timeout (60 minutes for the one `build` job of a full run
-since 2026-10-15, 45 for every other job) are unchanged. ADR 017
+since 2026-10-15, 45 for every other job; the job `code` has had 60
+minutes since 2026-12-07, Issue #695) are unchanged. ADR 017
 decisions 1 to 6 and 9 stay proposed and paused by ADR 020 decision 8, so
 the pause of decision 11 of ADR 014 (F113) continues.
 
