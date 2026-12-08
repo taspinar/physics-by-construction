@@ -379,9 +379,9 @@ One live, blind run on the Analog Discovery 3, under its own registration
 plan of Issue #644, with the digest `registration.BLIND_644_DIGEST`; it
 uses F148's registration and its addenda by reference and changes none of
 them). The owner builds one of seven configurations, drawn by lot (a series
-RLC with the 1 mH coil and one of four capacitors, two of them also with 47
-ohm in series, or F145's red LED pair), in a box with three terminals, IN,
-OUT, and GND, wired the same way for every configuration. The product runs
+RLC with the 1 mH coil and one of four capacitors, 4.7, 10, 15, or 47 nF,
+the first two also with 51 ohm in series, or F145's red LED pair), in a
+box with three terminals, IN, OUT, and GND, wired the same way for every configuration. The product runs
 two of F148's registered scenarios on the box, blind-transfer (C2a's public
 part, F1 and F2) and blind-amplitude (C2e's public part, F0 and F6), under
 the live envelope as F145's live bench builds it, with the registered
