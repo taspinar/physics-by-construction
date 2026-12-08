@@ -125,3 +125,30 @@ def test_the_prose_about_the_runs_holds_in_the_records(results):
         float(x) for x in text[text.index("[") + 1 : text.index("]")].split(",")
     )
     assert 7 / 9 - 1e-3 <= low <= high <= 8 / 9 + 1e-3
+
+
+def test_the_zero_error_count_takes_the_hidden_world_experiments_only(results):
+    """The page states the count of zero-error development runs for the
+    two hidden-world experiments it names (S1 of review 02): a zero error on
+    any other unit is not counted, and both named units are tasks of the
+    evaluation. Their sealed finals are not zero and pass, as the page says
+    after the table."""
+    from pbc.mechanics.experiments import scientific_agent_testbench as s
+
+    assert s.HIDDEN_WORLD == ("discovery-projectile", "discovery-central-force")
+    development = [
+        {"id": "p-1", "unit": "discovery-projectile", "score": 0.0},
+        {"id": "p-2", "unit": "discovery-projectile", "score": 0.2},
+        {"id": "c-1", "unit": "discovery-central-force", "score": 0},
+        {"id": "s-1", "unit": "spring-repeated", "score": 0.0},
+        {"id": "w-1", "unit": "discovery-drawn-world", "score": 0},
+        {"id": "x-1", "unit": "discovery-projectile", "score": None},
+    ]
+    assert s.zero_error_runs(development) == ["p-1", "c-1"]
+    _, found = results
+    rows = {row[1]: row for row in found["tables"]["ae7-sealed"]["rows"]}
+    for unit in s.HIDDEN_WORLD:
+        _row(found, unit)
+        assert float(rows[unit][3]) > 0, unit
+        assert rows[unit][4] == "yes", unit
+    assert 0 < int(found["numbers"]["zero-error-runs"]) <= 6

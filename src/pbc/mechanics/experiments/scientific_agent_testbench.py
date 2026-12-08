@@ -57,6 +57,9 @@ SHOWN = ("lab-frequency-response", 1)
 REGRESSION_UNITS = ("questions-text", "discovery-projectile", "spring-repeated")
 # endregion: regression
 
+# The two hidden-world experiments, the units the page's count of
+# zero-error development runs is stated for.
+HIDDEN_WORLD = ("discovery-projectile", "discovery-central-force")
 # The floor of the error axis, where an error of exactly zero is drawn.
 ZERO_FLOOR = 1e-7
 # The exercise: the lowest bound of a pass rate it asks to exceed.
@@ -353,12 +356,16 @@ def numbers(experiment: Experiment, data: Mapping[str, Any]) -> None:
     chance = units["questions-text"]["baselines"]["B"]["score"]["median"]
     experiment.number("questions-floor", floor, ".3f")
     experiment.number("questions-chance", chance, ".3f")
-    zero = [
-        a["id"]
-        for a in development
-        if a["score"] == 0 and units[a["unit"]]["lower_is_better"]
+    experiment.number("zero-error-runs", len(zero_error_runs(development)))
+
+
+def zero_error_runs(development: list[Mapping[str, Any]]) -> list[str]:
+    """The development runs with an error of exactly zero on the two
+    hidden-world experiments, and on no other unit: the page states the
+    count for those two tasks only."""
+    return [
+        a["id"] for a in development if a["unit"] in HIDDEN_WORLD and a["score"] == 0
     ]
-    experiment.number("zero-error-runs", len(zero))
 
 
 # -- the figure ------------------------------------------------------------------
