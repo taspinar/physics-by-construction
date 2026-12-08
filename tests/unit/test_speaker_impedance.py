@@ -148,18 +148,30 @@ def impedance(result):
 def test_every_other_circuit_keeps_its_limits(plan):
     """The live and the simulated envelope of every other declared circuit
     are those of before Issue #691, limit for limit; the live one refuses
-    999 Hz as before."""
+    999 Hz as before. The one limit that differs is not the speaker's: the
+    amplitude limit of the LED pair under version 2, 2.3 V since step 2 of
+    Issue #633, which is stated here and tested in test_led_reference.py."""
+    high = 2.3 if (plan.circuit, plan.amplitude_protocol) == (LED_PAIR, 2) else 2.0
+
+    def with_amplitude(envelope, waveforms):
+        return dataclasses.replace(
+            envelope,
+            waveforms=waveforms,
+            amplitude=dataclasses.replace(envelope.amplitude, high=high),
+        )
+
     live = lab_envelope(plan, live=True)
-    before = dataclasses.replace(live_envelope(99.0), waveforms=live.waveforms)
-    assert live.describe() == before.describe()
+    assert live_envelope(99.0).amplitude.high == 2.0
+    assert (
+        live.describe()
+        == with_amplitude(live_envelope(99.0), live.waveforms).describe()
+    )
     assert live.frequency.low == LIVE_LOW_HZ == 1_000.0
     simulated = lab_envelope(plan, live=False)
     assert simulated.frequency.low == 100.0
     assert (
         simulated.describe()
-        == dataclasses.replace(
-            bench_envelope(), waveforms=simulated.waveforms
-        ).describe()
+        == with_amplitude(bench_envelope(), simulated.waveforms).describe()
     )
     assert plan.settle_s is None
     instrument = Instrument(LiveSpeakerBench(), live)

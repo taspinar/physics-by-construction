@@ -520,6 +520,14 @@ class Campaign:
                     )
                 self._measure_v2(Step(step.protocol, setting, v2.PRECHECK[wanted]), v2)
             self._judge_precheck(wanted, v2)
+        self._step_up(wanted, step)
+        # The pre-check and the capture at 2.2 V above may have spent the
+        # budget: the requested step is refused rather than measured past it.
+        if self.remaining <= 0:
+            raise Refused(
+                f"the budget of {self.plan.budget} measurements is spent"
+                " before this step"
+            )
         record = self._measure_v2(step, v2)
         segment = self.records[self.segment_start :]
         if v2.precheck_complete(self.plan, segment, step):
@@ -539,6 +547,38 @@ class Campaign:
                 gate=measured.verdict.to_dict(),
             )
         )
+
+    def _step_up(self, configuration: str, step: Step) -> None:
+        """Before ``step`` in the driven ``configuration`` of version 2
+        (Issue #633, step 2): an amplitude above ``STEP_UP_V`` follows a
+        valid, unclipped capture of the configuration at ``STEP_UP_V`` in
+        this segment. When the segment has none, it is measured and
+        recorded first; invalid or clipped, the output goes off and
+        ``step`` is refused. Nothing to do for any other step."""
+        from pbc.products.physics_lab import led_reference as v2
+
+        if (
+            step.protocol != AMPLITUDE_RESPONSE
+            or configuration not in v2.MEASURING
+            or (step.setting or 0.0) <= v2.STEP_UP_V
+            or v2.stepped_up(self.records[self.segment_start :], configuration)
+        ):
+            return
+        if self.remaining <= 0:
+            raise Refused(
+                f"the budget of {self.plan.budget} measurements is spent"
+                f" before the capture at {v2.STEP_UP_V:g} V of this segment"
+            )
+        self._measure_v2(
+            Step(AMPLITUDE_RESPONSE, v2.STEP_UP_V, v2.MEASURING[configuration]), v2
+        )
+        if not v2.stepped_up(self.records[self.segment_start :], configuration):
+            self.instrument.output_off()
+            raise Refused(
+                f"the capture at {v2.STEP_UP_V:g} V of the {configuration}"
+                " configuration is invalid or clipped: nothing above it is"
+                f" driven ({self.records[-1].note or 'no note'})"
+            )
 
     def _judge_precheck(self, configuration: str, v2: Any) -> None:
         """The pre-check of ``configuration`` from this segment's records:

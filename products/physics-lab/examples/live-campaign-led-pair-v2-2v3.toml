@@ -1,0 +1,54 @@
+# Version 2 of the amplitude response (Issue #633, step 2) for the owner's
+# bench up to the LED pair's limit of 2.3 V: two red 5 mm LEDs in
+# anti-parallel behind 100 ohm, channel 2 on the 5 V range. Not run before
+# the owner approves the exact head of the pull request of step 2.
+#
+#   uv run --locked python -m pbc.products.physics_lab campaign --mode live \
+#       --plan products/physics-lab/examples/live-campaign-led-pair-v2-2v3.toml \
+#       --circuit-confirmed --out physics-lab-live-led-v2-2v3
+#
+# The sequence, the prompts, the pre-checks, and the bench checks are those
+# of live-campaign-led-pair-v2.toml (step 1):
+#   zero     scope 1+ and 2+ on the ground rail, 1- and 2- at ground;
+#   divider  W1 -> 100 ohm -> node A -> 1 kohm -> ground (the LEDs removed);
+#   open     W1 -> 100 ohm -> node A, nothing to ground (the LEDs removed);
+#   led      W1 -> 100 ohm -> the LED pair -> ground;
+#   zero     again, after the series.
+# The amplitudes go on from 2.0 V to 2.3 V in steps of 0.05 V. In each
+# configuration, an amplitude above 2.2 V is driven only after a valid
+# capture at 2.2 V with no channel clipped in the same segment (again after
+# a resume); a capture at 2.2 V that is invalid or clipped switches the
+# output off and ends the segment. The limit is 2.3 V only with at least
+# 100 ohm declared in series (99 ohm at its 1 % tolerance): at 2.3 V the
+# current through 99 ohm is at most 23.2 mA, under the 30 mA bound. The
+# program checks the declared value; the bench check accepts a measured
+# resistor down to about 95 ohm with the meter accuracy of 4 ohm below,
+# where 2.3 V drives at most about 24 mA, still under the bound.
+
+[campaign]
+circuit = "led-pair"
+protocols = ["amplitude-response"]
+amplitude_protocol = 2
+amplitudes_v = [0.5, 1.0, 1.4, 1.6, 1.8, 1.9, 2.0, 2.05, 2.1, 2.15, 2.2, 2.25, 2.3]
+amplitude_frequency_hz = 1000.0
+amplitude_refinements = 2
+series_resistance_ohm = 100.0
+precheck_amplitudes_v = [0.2, 0.5]
+zero_captures = 3
+reference_resistance_ohm = 1000.0
+budget = 72
+
+[run]
+seed = 0
+
+# Required before the device is opened: fill in at the bench. The program
+# refuses to start without them, when the measured resistor is below 100 ohm
+# by more than the meter's accuracy plus 1 %, and before 45 minutes after
+# the plug-in.
+# [bench]
+# plugged_in = "2026-12-10T09:30+01:00"   # a time with its zone
+# room_temperature_c = 20.0
+# resistance_measured_ohm = 99.0          # the resistor out of circuit
+# resistance_leads_ohm = 0.2              # the meter's leads shorted
+# resistance_meter_range = "200 ohm"
+# resistance_meter_accuracy_ohm = 4.0     # the meter's stated accuracy there

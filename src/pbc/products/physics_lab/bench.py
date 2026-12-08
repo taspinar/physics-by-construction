@@ -28,6 +28,7 @@ from pbc.instruments import (
     InputRanges,
     Instrument,
     Interlock,
+    Limit,
 )
 from pbc.instruments.recorded import RecordedBench, RecordedSample
 from pbc.instruments.simulated import (
@@ -54,6 +55,14 @@ from pbc.products.physics_lab.protocol import (
 from pbc.products.physics_lab.quality import Rails, rails_for
 
 RESISTANCE_TOLERANCE = 0.01  # of the declared series resistor
+# The amplitude limit of the declared LED pair under version 2 of the
+# amplitude response (Issue #633, step 2): 2.3 V with the declared series
+# resistance at least 99 ohm at its lower tolerance (100 ohm declared),
+# 23.2 mA under the current bound, which stays. Every other circuit, and
+# the LED pair under version 1 or with less in series, keeps the
+# envelope's 2.0 V.
+LED_PAIR_LIMIT_V = 2.3
+LED_PAIR_LIMIT_MIN_OHM = 99.0
 
 
 def wiring(plan: CampaignPlan) -> str:
@@ -117,7 +126,33 @@ def lab_envelope(
     else:
         low_hz = SPEAKER_LIVE_LOW_HZ if speaker else BENCH_LOW_HZ
         envelope = bench_envelope(interlocks, low_hz=low_hz)
-    return dataclasses.replace(envelope, waveforms=(SINE, SQUARE))
+    return dataclasses.replace(
+        envelope,
+        waveforms=(SINE, SQUARE),
+        amplitude=_amplitude_limit(envelope.amplitude, plan),
+    )
+
+
+def amplitude_limit_v(plan: CampaignPlan) -> float | None:
+    """The amplitude limit (V) of the declared circuit where it is its own:
+    ``LED_PAIR_LIMIT_V`` for the LED pair under version 2 of the amplitude
+    response with at least ``LED_PAIR_LIMIT_MIN_OHM`` in series at the lower
+    tolerance of the declared resistor; None, the envelope's limit, for
+    every other plan. The rule is the same in every mode, so a simulation
+    shows what the live run does."""
+    lowest = plan.series_resistance_ohm * (1.0 - RESISTANCE_TOLERANCE)
+    if (
+        plan.circuit == LED_PAIR
+        and plan.amplitude_protocol == 2
+        and round(lowest, 9) >= LED_PAIR_LIMIT_MIN_OHM
+    ):
+        return LED_PAIR_LIMIT_V
+    return None
+
+
+def _amplitude_limit(limit: Limit, plan: CampaignPlan) -> Limit:
+    high = amplitude_limit_v(plan)
+    return limit if high is None else dataclasses.replace(limit, high=high)
 
 
 def simulated_driver(plan: CampaignPlan, seed: int) -> Driver:
