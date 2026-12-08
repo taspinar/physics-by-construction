@@ -1,0 +1,845 @@
+---
+title: "Capstone: the System Discovery Lab"
+description: >-
+  A local application that characterises an unknown circuit from a bounded
+  family of candidate structures: it chooses its measurements, fits and ranks
+  the candidates, and says which one is in the box, that the allowed
+  measurements cannot tell, or that none of them fits, and then scores its
+  frozen answer on experiments it never had; run here on simulated boxes, on
+  published bench records that no member fits, and on a thermal system.
+lesson:
+  id: system-discovery-lab
+  strand: agents-llm
+  order: 27
+  difficulty: 3
+  course: electromagnetism
+  slot: MD10
+  experiment: pbc.electromagnetism.experiments.system_discovery_lab
+  methods: [simulation, measured-data]
+  outcomes:
+    - State a system's boundary, its accessible ports, and its candidate structures before probing it, and fit each candidate only in the parameters its port identifies
+    - Decide between candidate structures by a rule registered in advance, and report that they are not distinguishable, or that the system lies outside the family, when the evidence calls for it, never a forced choice
+    - Tell a structural ambiguity, which no number of readings at the same port resolves, from one that a larger budget would resolve, and name the measurement that separates them
+    - Compare measurement strategies under one budget with an independent evaluator, and report a registered hypothesis that is not supported as a result
+    - Show from a frozen trace that no withheld experiment was available to the candidate, and report where a frozen model's predictions fail outside its development data
+  related: []
+  format: 2
+  preview: fig-discriminability
+  prerequisites:
+    lessons: [inverse-physics, discovery-under-noise, experimental-design-agent, generalisation-to-unseen-systems, autonomous-physics-lab]
+    outside:
+      - "Complex numbers: the phasor of a sine, and the transfer function of a passive network with its gain and its phase"
+      - "Statistics: weighted least squares, chi-square and its degrees of freedom, and a hypothesis test at a stated level"
+---
+
+```{python}
+#| echo: false
+from pbc.authoring import data_card, excerpt, lesson_header, reproduce_this, source_link
+from pbc.electromagnetism.experiments import system_discovery_lab as experiment
+from pbc.products.discovery_lab import rule, session, space
+
+result = experiment.run()
+lesson_header()
+```
+
+The lessons of this path built a discovery in parts: a parameter fitted
+with its uncertainty, a form searched for under noise, the next
+measurement chosen by how much it could tell, and a law that had to hold
+on systems it was never fitted to. This capstone puts them into one
+program you can run on your own machine, and asks the question each part
+leaves open: **when may a program say which of several circuits is in a
+box, when must it say that it cannot tell, and when must it say that none
+of them fits?**
+
+The program is the *System Discovery Lab*, the package
+`pbc.products.discovery_lab` with its learner material in
+`products/discovery-lab/`. It is given a box, a short list of candidate
+circuits, and a budget of readings. It chooses where to measure, fits
+every candidate, applies a decision rule written down before any result,
+freezes its answer, and only then meets the experiments it was never
+allowed to run. It is an educational and experimental tool, not a
+certified laboratory instrument.
+
+**What kind of evidence this page shows.** Seven sessions run in the
+build, now: four on simulated boxes with a known truth, one on a
+published bench record, and two on a simulated thermal system. Everything
+else on the page is read from results files that the product's commands
+computed once, in a registered order, and that are committed with a
+checksum each: the controls, the comparison of strategies, the recorded
+track, and the thermal transfer. Nothing is measured here, no model is
+called, and no account is used. The agent route of the product exists
+only as the replay of a scripted placeholder, which this page does not
+show.
+
+## Assumptions
+
+**The brief.** What the lab must do, in words, apart from the choices
+made to meet it.
+
+1. **A bounded question.** The box holds one member of a declared family
+   of passive networks, measured at one declared port. Asking which
+   member it is makes sense; asking for an arbitrary circuit does not.
+2. **Three honest answers.** The lab says which candidate is in the box,
+   or that the allowed measurements cannot tell the remaining candidates
+   apart, or that no candidate fits. It never forces a choice.
+3. **The rule before the result.** The decision rule, every threshold,
+   every scenario, and every control are registered and frozen before the
+   first result; a reading of the rule made later is marked as such.
+4. **Withheld means never seen.** The experiments that score the answer
+   are never available to the program while it develops the answer, and a
+   trace shows it.
+5. **The counts are shown as they are.** A control that fails and a
+   hypothesis that is not supported stay on the record.
+6. **Runs without a device or a model account.** Every route runs from a
+   clone on the simulator and the published records.
+
+**The choices.** The family has a resistor (`F0`), an RC low-pass
+(`F1`), the series RLC circuit (`F2` at its transfer port, `F2dp` at its
+driving point), a lossless parallel tank (`F3`), two coupled resonators
+(`F4`), two RC networks that are equivalent at their terminals (`F5a`,
+`F5b`), and an LED pair with and without a series resistance (`F6`,
+`F6'`). The candidate's one tool measures a sine at a development
+setting; a selection strategy chooses the settings: a fixed list (`S1`),
+a random one (`S2`), or the adaptive design of the rule (`S3`). The
+registration is the text of `products/discovery-lab/registration.md`,
+frozen on `main` by its digest before any result, with dated addenda
+written before the parts they govern.
+
+**The assumptions of the analyses.**
+
+1. **The noise is known.** Each reading's standard error comes from its
+   own capture, and the simulated noise is white with a known level. A
+   larger, unmodelled scatter makes every chi-square larger.
+2. **The port identifies only some parameters.** At the transfer port
+   the series RLC circuit fixes its resonance frequency $f_0$ and its
+   quality factor $Q$, not its resistance, inductance, and capacitance;
+   at the driving point it fixes all three. Each candidate is fitted in
+   the parameters its port identifies.
+3. **The fits start from a registered grid.** A fit can miss its global
+   minimum; where it does, the outcome is reported as computed.
+4. **Linear in the noise.** The prediction of a withheld experiment and
+   its uncertainty come from the fit's covariance, a linearisation around
+   the minimum.
+5. **The recorded records are what was published.** The recorded track
+   reads the published datasets read only; its split was fixed after their
+   outcomes were published, so it is a replay, not a blind test.
+
+## Understand: four outcomes and the evidence for each {#explanation}
+
+A fit always returns numbers. Give a least-squares routine the readings of
+a box and the formula of a circuit, and it returns the element values that
+make the formula closest to the readings, with standard errors, whether or
+not the circuit is the one in the box. A program that discovers a system
+therefore needs more than a fit: a reason to believe one candidate over
+another, a way to see that the readings cannot separate two of them, and
+a test of the answer on experiments it did not use.
+
+### The family and its ports
+
+Every member is a passive network behind a declared series resistor
+$R_s = 100\ \Omega$, driven by a sine of frequency $f$ and read at one
+node. Its response there is a complex transfer function $H(f)$, the ratio
+of the node's voltage phasor to the source's. The lab reads each sine
+capture as two real observables, the logarithm of the gain and the phase,
+
+$$
+y_1 = \ln |H(f)|, \qquad y_2 = \arg H(f),
+$$
+
+each with the standard error the capture gives. The *port* is the node
+the probe may read: the transfer port (across the capacitor), the
+driving point (where the source's resistor feeds the network), or the
+amplitude port of the LED pair. A port decides what can be identified.
+At the transfer port the series RLC circuit has
+
+$$
+H(f) = \frac{1}{1 - (f/f_0)^2 + \mathrm{i}\,(f/f_0)/Q},
+$$
+
+so two circuits with the same $f_0$ and $Q$ give the same readings,
+whatever their element values: only $f_0$ and $Q$ are fitted there.
+
+### Acceptance, rejection, and the threshold
+
+For each candidate the lab computes the weighted residual sum
+
+$$
+\chi^2 = \sum_{i} \frac{\left(y_i - \hat y_i\right)^2}{\sigma_i^2},
+$$
+
+over every observable of every reading, with $\hat y_i$ the candidate's
+prediction. A candidate is **accepted** when the fit converged, the
+probability of a chi-square at least as large is at least one in a
+thousand, and, when there are at least eight settings, the
+autocorrelation of each observable's residuals at a lag of one setting is
+within three standard deviations; with fewer settings that last criterion is not assessed.
+Acceptance asks whether a candidate *could* have
+produced the readings. It does not compare candidates: a straight line
+through three points close together is accepted too.
+
+Candidates are compared by the difference of their chi-squares. A
+candidate $B$ is **rejected against** $A$ when
+$\chi^2_B - \chi^2_A \ge T(A, B)$, with a threshold $T$ calibrated for
+that pair: the lab simulated a thousand data sets for each of three
+points of the null hypothesis, fitted both members to each, and took the
+upper quantile of the difference, scaled for the number of looks it
+takes. For the pair of the decided session below, $T$ is
+`{python} result["threshold-f1-f2"]`, not the fixed value of
+`{python} result["threshold-md8"]` that the experimental-design lesson
+used: a fixed number knows nothing of the pair, the budget, or how often
+the rule looks.
+
+### The four outcomes
+
+The brief asks for three honest answers; the registered rule adds a
+fourth, *inconclusive within the budget*, so that at every look it gives
+one of four outcomes:
+
+1. **Decided:** one accepted candidate, every other rejected against it.
+2. **Not distinguishable by the allowed measurements:** the remaining
+   candidates reproduce each other's fits over the whole allowed space of
+   measurements. The evidence is a number, the structural measure
+   $\Delta_\text{struct}$: the misfit of one candidate's best
+   reproduction of the other's fit, with one reading at every allowed
+   setting. When it is below a millionth of the threshold, no budget
+   could separate them.
+3. **Inconclusive within the budget:** the rule cannot decide with the
+   readings left. The lab says how many readings would, and for two
+   nested candidates whose smaller member is not rejected the outcome
+   carries the label "the smaller one suffices for the data; the larger
+   one is not excluded".
+4. **Outside the family:** no candidate is accepted when the budget is
+   spent. The best member is still frozen and scored, labelled "not
+   accepted".
+
+The second and third answers are different kinds of ignorance. One says
+that the port cannot see the difference; the other that the budget is
+too small to see it. The rule tells them apart by $\Delta_\text{struct}$,
+computed from the fits without new readings.
+
+### The split and the freeze
+
+The settings fall into a development space (sines in a band of
+frequencies, or of amplitudes at the LED port) and a withheld set (sines
+above that band and square waves). The candidate's only tool accepts
+development settings and has no waveform argument; the bench refuses any
+other setting before the instrument moves; and the evaluator's bench,
+with its own noise seed, exists only after the frozen candidates are in
+the evidence ledger. The frozen answer is then scored on each withheld
+setting by
+
+$$
+d^2 = \mathbf r^\top\left(\Sigma_\text{pred} + \Sigma_\text{meas}\right)^{-1}\mathbf r,
+$$
+
+with $\mathbf r$ the measured minus the predicted observables, against a
+chi-square quantile set by the number of withheld settings.
+
+### What each feature exercises
+
+Each feature of the lab is a lesson of this path at work:
+
+- The family's boundary, its ports, and the candidates: stating a
+  system's boundary, its accessible variables, and its candidate
+  structures before probing it.
+- Fits in the parameters a port identifies: *inverse physics*, to say
+  which parameters each measurement determines.
+- The structural measure and "not distinguishable": *discovery under
+  noise*, to recognise two explanations the readings cannot separate.
+- The internal node and "outside the family": comparing extensions on a
+  discriminating experiment, and stating the ambiguity that remains.
+- Fixed, random, and adaptive selection under one budget, scored by the
+  evaluator: *an experimental-design agent*.
+- The withheld split, its trace, and the thermal transfer:
+  *generalisation to unseen systems*, to show that no held-out setting
+  was probed and to report where transfer fails.
+- The instrument contract and its adapters: the *autonomous physics lab*,
+  through the starter's adapters.
+
+## Construct: the essential code {#code}
+
+The excerpts below are the real modules of the lab, read when this page
+was built. The rules are implemented once, in `rule`, and every route of
+the product calls them.
+
+### The development space
+
+The candidate's tool asks the split whether a setting is admitted before
+anything reaches an instrument:
+
+```{python}
+#| echo: false
+excerpt(space.Split)
+```
+
+A square wave is never admitted, and a sine only inside the band. The
+bench that holds this split raises before the instrument is excited, and
+the refusal is recorded in the trace.
+
+### Acceptance
+
+The acceptance test of the registration, as code. The reasons are kept, so that a rejection is
+always explained:
+
+```{python}
+#| echo: false
+excerpt(rule.accept)
+```
+
+### Decided, or not distinguishable
+
+The two steps of the rule that end a session with one candidate or with a
+tie group. A candidate is decided only when every other one is rejected
+against it or fails the contention level; two candidates are not
+distinguishable only when every rival's structural measure is below its
+limit:
+
+```{python}
+#| echo: false
+excerpt(rule.decide, lines=[(58, 69), (115, 118)])
+```
+
+The structural measure itself fits each candidate to the other's
+predictions at every setting of the allowed grid, in both directions, and
+keeps the larger misfit:
+
+```{python}
+#| echo: false
+excerpt(rule.delta_struct)
+```
+
+### The freeze before the evaluator
+
+In a session, the frozen candidates enter the ledger, and only then is the
+evaluator's bench built, with its own seed. The table lists the session's
+inputs; the listing shows only the freeze and the evaluator's bench:
+
+```{python}
+#| echo: false
+excerpt(session.run_session, lines=[(119, 120), (140, 146)], interface=True)
+```
+
+### The score of a withheld experiment
+
+The score $d^2$ of the formula above, with the measurement's and the
+prediction's covariance; the docstring in the source records where its
+computation departs from the registered formula:
+
+```{python}
+#| echo: false
+excerpt(rule.score, docstring=False)
+```
+
+## Experiment: the lab, run now {#worked-examples}
+
+The page now runs the lab as `products/discovery-lab/WORKFLOW.md` gives
+the commands, one session of each kind at the first seed of the
+registered controls:
+
+```{python}
+#| label: sessions-now
+#| echo: false
+result.table("sessions-now")
+```
+
+[The sessions of `C2a`, `U1`, and `C1` give the outcome the registered
+session of the same seed holds: `{python} result["same-as-registered"]`.]{.claim
+type="numerically-verified" scope="simulated boxes with a known truth;
+the first seed of each run, recomputed in the build" evidence="sessions-now"}
+The sessions whose candidates include the coupled resonators are
+reproducible bit for bit only on the machine that computed the registered
+results; on another processor a few of them change, so the table shows
+them beside the registered session without claiming that they agree.
+
+### A decided case
+
+The box holds a series RLC circuit, read at its transfer port; the
+candidates are the RC low-pass and the series RLC circuit. The adaptive
+strategy opens with four readings across the development band, and the
+rule looks:
+
+```{python}
+#| label: decided-fits
+#| echo: false
+result.table("decided-fits")
+```
+
+[The session ends `{python} result["decided-outcome"]` after
+`{python} result["decided-readings"]` of its
+`{python} result["decided-budget"]` readings, and its trace shows that
+`{python} result["withheld-probed"]` of the
+`{python} result["withheld-settings"]` withheld settings were
+probed.]{.claim type="numerically-verified" scope="the simulated box of
+control C2a, the first seed" evidence="sessions-now decided-fits"} The low-pass cannot bend
+its phase past a quarter turn, and the readings above the resonance do:
+its chi-square is in the millions. The rule stops as soon as it can, and
+the unspent budget is not a loss.
+
+### Two networks that no reading at the terminal separates
+
+The box of `U1` holds an RC network, a resistor in series with a resistor
+and a capacitor in parallel, read at its driving point. Among the
+candidates is a second RC network wired differently, whose element values
+can be chosen to give exactly the same impedance at the terminal at every
+frequency. The adaptive strategy has a budget of
+`{python} result["decided-budget"]` readings.
+
+**Predict** before you read on. Will the two networks be told apart if the
+program spends all of its budget at the terminal, or would twice the
+budget do it? Which measurement would separate them?
+
+```{python}
+#| label: fig-equivalent-networks
+#| echo: false
+#| fig-cap: "The two RC networks of the underdetermined case: at the terminal their gains are one curve, at the internal node they differ by a constant factor. Below, the difference in ln gain in units of the standard error of one development reading: at the terminal at the level of rounding, at the internal node about a thousand."
+#| fig-status: simulated
+#| fig-alt: "Two stacked panels against frequency on a logarithmic axis. Top: the log gain of each network at the terminal lies on one nearly flat curve close to zero, solid and dashed with circles on top of each other; at the internal node the two networks give two curves of the same shape that fall with frequency, one shifted below the other. Bottom, on a logarithmic vertical axis: the difference at the internal node is a flat line far above a dashed line at one standard error; the difference at the terminal is a flat line many decades below it, at the floor of the axis."
+result.show("fig-equivalent-networks")
+```
+
+The figure is drawn from the two networks' formulas at the truth of `U1`
+and its equivalent; a difference of exactly zero is drawn at the floor of
+the lower axis. It shows the answer: no number of readings at the
+terminal separates the networks, and a reading at the internal node
+does.
+
+[`U1` ends `{python} result["u1-outcome"]` after
+`{python} result["u1-readings"]` readings, with a structural measure
+`{python} result["u1-delta-struct"]` against its limit of
+`{python} result["u1-structural-limit"]`; given the internal node,
+`C1` ends `{python} result["c1-outcome"]` after
+`{python} result["c1-readings"]`.]{.claim type="numerically-verified"
+scope="simulated boxes, the first seed; the structural measure is computed
+on the registered grid of the driving point" evidence="sessions-now
+fig-equivalent-networks"} The program stopped early because more readings
+at the terminal could not change anything, and it said so with a number
+rather than by naming either network. At the terminal the two formulas
+differ by `{python} result["terminal-difference"]` standard errors, at the
+internal node by about `{python} result["internal-difference"]`.
+
+```{python}
+#| echo: false
+source_link(experiment.draw_equivalent_networks, figure=True)
+```
+
+### The registered controls
+
+The controls are registered scenarios with a known truth, `{python} result["seeds"]` sessions
+each, whose correct outcome was stated before any of them ran. Each passes
+when it is correct in at least `{python} result["correct-at-least"]` and
+wrong in at most `{python} result["wrong-at-most"]` of them:
+
+```{python}
+#| label: controls
+#| echo: false
+result.table("controls")
+```
+
+[Of the `{python} result["controls-entries"]` registered entries,
+`{python} result["controls-passed"]` pass, and no session of any control
+probed a withheld setting (`{python} result["controls-probed"]` in
+all).]{.claim type="numerically-verified" scope="the registered controls of
+part 1 as computed, simulated boxes; the counts are acceptance criteria of
+these scenarios, not estimates of an error rate" evidence="controls"} The
+coverage control `C5` fitted the series RLC circuit in
+`{python} result["c5-trials"]` trials; the intervals of $f_0$ covered the
+truth in `{python} result["c5-f0"]` and those of $Q$ in
+`{python} result["c5-q"]`, inside the registered range. The note of
+`C6b` matters: the ladder of two RC sections is reported outside the
+family only because the series RLC circuit's box stops at a quality factor
+of one half.
+
+The control that does not pass is the coupled pair. Two resonators
+coupled with a strength $k$ become the series RLC circuit as $k$ goes to
+zero, so for a weak coupling the readings cannot tell them apart within
+the budget, and for a strong one the session should decide for the coupled
+resonators. The registration put a band on each side. In the lower band,
+where the noise-free distance is below half the threshold, the session may
+call them "not distinguishable" in at most one of forty sessions; the counts
+of the other outcomes there (decided for the coupled resonators,
+inconclusive with the label "the series RLC circuit suffices", and other
+inconclusive outcomes) are reported, not required. Above the value
+$\lambda_\text{up}$, where the test has a power of ninety-nine percent,
+the session should decide for the coupled resonators in at least
+thirty-eight of forty.
+
+```{python}
+#| label: fig-discriminability
+#| echo: false
+#| fig-cap: "The coupled pair: how far the coupled resonators are from the series RLC circuit at the full budget, against the coupling, with the threshold and the upper band's lambda_up; below, the outcomes of the sessions at each coupling. The decided count rises where the distance crosses the threshold, and in the upper band it falls short at the first coupling above it."
+#| fig-status: simulated
+#| fig-alt: "Two stacked panels against the coupling on a logarithmic axis. Top, log-log: the noise-free distance rises as a straight line through two horizontal reference lines, a dashed threshold and a dotted upper band above it. Bottom: three outcome counts. The count of 'inconclusive, F2 suffices' stays at the top for the weakest couplings and drops to zero; the count of 'decided' rises from zero to the top, crossing it in a steep step; the count of 'outside the family' is zero except for a bump where the two others cross."
+result.show("fig-discriminability")
+```
+
+[At the coupling `{python} result["c3-failed-k"]`, in the upper band, the
+sessions decided for the coupled resonators in
+`{python} result["c3-failed-decided"]` of `{python} result["seeds"]` against the registered
+`{python} result["correct-at-least"]`, so `C3` fails there; at
+`{python} result["c3-open-k"]`, between the two bands, no count is
+required.]{.claim type="numerically-verified" scope="simulated sessions of
+the registered control C3 as computed; the cause was investigated in a
+follow-up, which did not establish it" evidence="controls
+fig-discriminability"} The figure draws the noise-free distance computed
+by the rule itself and the counts of the results file; the threshold
+`{python} result["c3-threshold"]` and $\lambda_\text{up}$ =
+`{python} result["c3-lambda-up"]` are the registered values. Of the other
+sessions at that coupling, `{python} result["c3-failed-outside"]` ended
+"outside the family" and `{python} result["c3-failed-inconclusive"]`
+inconclusive. A follow-up tested whether a fit from several starts
+reverses the failure; it did not, and it established no cause.
+
+```{python}
+#| echo: false
+source_link(experiment.draw_discriminability, figure=True)
+```
+
+### Three strategies under one budget
+
+The registered comparison ran the fixed, random, and adaptive strategies
+on the same boxes and seeds, `{python} result["seeds"]` sessions each, and scored the frozen
+answers with the evaluator:
+
+```{python}
+#| label: comparison
+#| echo: false
+result.table("comparison")
+```
+
+The registered hypothesis, as written before the comparison ran:
+*`{python} result["hypothesis"]`*
+
+[The adaptive strategy reached the correct outcome at a lower cost than
+the fixed list in `{python} result["n-plus"]` seeds, at a higher cost in
+`{python} result["n-minus"]`, with `{python} result["ties"]` ties; the
+one-sided sign test gives $p$ = `{python} result["p"]`, and the hypothesis
+is `{python} result["supported"]`.]{.claim type="numerically-verified"
+scope="the registered comparison on simulated boxes, with the registered fit; a
+result about these scenarios, not about adaptive design in general"
+evidence="comparison"} On the easy boxes, (a), (c), and (d), all three
+strategies give the same answer at the same cost. On the coupled pair the
+adaptive design reaches its decision with fewer readings when it is right,
+and is wrong more often; the cost of a wrong decision is the whole budget
+plus a penalty, and that is where it loses. The page reports the
+hypothesis as computed: not supported.
+
+### The recorded track: published circuits
+
+The recorded track replays three published records through the same
+rule: the pilot's capacitor sweep (`R1`), the series RLC export of the
+bench session (`R2`), and the two runs of the LED pair (`R3`). It makes
+one look on each record's whole development set; it cannot choose a
+setting, so it makes no claim about selection.
+
+```{python}
+#| echo: false
+data_card("ad3-rlc-pilot")
+```
+
+```{python}
+#| echo: false
+data_card("ad3-bench-2026-11")
+```
+
+The look on `R2`, run now under the registered fit on its
+`{python} result["r2-readings"]` development readings:
+
+```{python}
+#| label: recorded-fits
+#| echo: false
+result.table("recorded-fits")
+```
+
+No candidate is accepted: the chi-square of the best one is thousands of
+times its degrees of freedom. The rule therefore ends
+`{python} result["r2-outcome"]`, freezes the best member, the coupled
+resonators (`{python} result["r2-frozen"]`), labelled not accepted, and
+scores it on the withheld ring-down: $d^2$ =
+`{python} result["r2-d2"]` against the limit
+`{python} result["r2-limit"]`.
+
+The registration computes the track four ways: under the registered fit
+(`SS`) and under the multi-start fit of the follow-up (`MS5`), each unscaled
+and in a *secondary analysis conditional on the family*: the standard
+errors of the development readings and of the withheld readings of the same
+protocol, and the prediction's covariance, are widened by the square root
+of the Birge ratio of the best member. The standard errors of `R2`'s
+withheld ring-down, a derived record, are not scaled. The secondary
+analysis assumes that the best member is right up to a common error scale.
+
+```{python}
+#| label: recorded
+#| echo: false
+result.table("recorded")
+```
+
+[Under the outcome of record, all `{python} result["records-outside"]` of
+the `{python} result["records"]` records end outside the family, and the
+frozen best member (`{python} result["records-best"]`) fails its withheld
+evaluation on each.]{.claim type="experimentally-supported" scope="the
+published records, read only, under the registered rule with the
+registered fit, unscaled; a replay with a split fixed after the records'
+outcomes were published, not a blind test" evidence="recorded
+recorded-fits ad3-rlc-pilot ad3-bench-2026-11"} A family is a hypothesis,
+and "outside the family" is a result. The records were measured on a real
+coil, capacitor, and LED with a probe that loads its node; the published
+fits of the autonomous physics lab already left a reduced chi-square of
+thousands on these exports with a free gain that the family lacks. The
+track ranks no explanation of the misfit: the cause of the coil's loss is
+not established, and this page does not establish it either. The
+secondary analysis, with the Birge ratio of `R2` at
+`{python} result["r2-birge"]`, does not decide between the series RLC
+circuit and the coupled resonators on the sweeps, and on the first LED
+run it decides for the plain resistor. It never changes the outcome of
+record. Before the registered look, a few published values were displayed
+while the formats of the files were read; nothing was computed from
+them, and the track's report states it as a limitation.
+
+### The thermal transfer
+
+The last scenario carries the method to heat, in simulation: an aluminium
+sphere in air whose temperature oscillates, read by a thermometer, with
+the candidates a first-order body, a body with two real time constants,
+and the circuit's resonant second-order form. The bare sphere (`TH-a`) is
+first order; the sphere in its sheath (`TH-b`) has two time constants.
+Run now, `TH-a` ends `{python} result["tha-now"]` and `TH-b`
+`{python} result["thb-now"]`. Over the registered `{python} result["seeds"]` sessions each:
+
+```{python}
+#| label: thermal
+#| echo: false
+result.table("thermal")
+```
+
+[The identification transfers where the analogy holds: both scenarios are
+decided for the right structure in every session, and the withheld
+oscillations and the air step pass in every session except one setting
+of the bare sphere, its `{python} result["tha-failed-setting"]`, which
+passes in
+`{python} result["tha-240-passed"]` and fails in
+`{python} result["tha-240-failed"]` of `{python} result["seeds"]` sessions.
+The hot start of the bare sphere at six hundred degrees fails in
+`{python} result["hot-failed"]` of `{python} result["seeds"]`
+sessions.]{.claim type="numerically-verified" scope="the simulated thermal
+scenarios TH-a and TH-b of registration 13, as computed; the exact
+thermal-electrical RC analogy, no thermal measurement" evidence="thermal"}
+At six hundred degrees radiation is no longer small, and the family has
+no nonlinear thermal member: the frozen linear model is honestly wrong
+there. The resonant form transfers as a formula but not in its registered
+range, because a body with one kind of storage has real time constants
+only. A thermal session takes about `{python} result["th-a-hours"]` hours
+of simulated time.
+
+### What the lab shows
+
+The brief, requirement by requirement:
+
+1. *A bounded question*: every session names its candidates and its port,
+   and fits each candidate only in what the port identifies.
+2. *Three honest answers*: each appears above, decided (`C2a`), not
+   distinguishable with its structural measure (`U1`), and outside the
+   family (the recorded track); the coupled pair shows the rule's fourth
+   outcome, inconclusive within the budget, with the label of a nested
+   pair.
+3. *The rule before the result*: the thresholds, the controls, and the
+   hypothesis are the registered ones, and the control and the hypothesis
+   that failed are shown as they were computed.
+4. *Withheld means never seen*: no control session probed a withheld
+   setting, and the decided session's trace shows it.
+5. *The counts as they are*: one control fails at one coupling, the
+   hypothesis is not supported, every recorded record is outside the
+   family, and in the thermal transfer the bare sphere's
+   `{python} result["tha-failed-setting"]` fails in
+   `{python} result["tha-240-failed"]` sessions and
+   its hot start in `{python} result["hot-failed"]`.
+6. *Without a device or a model account*: this page is that run.
+
+## Explore and extend {#extend}
+
+**Run it yourself.** `products/discovery-lab/WORKFLOW.md` gives the
+commands from a clone: one session from an example with its export (raw
+samples, the evidence ledger, a report, and a static view), the replay of
+the scripted placeholder, and the registered commands with a results
+directory of your own.
+
+**Write a candidate of your own.** The starter in
+`products/discovery-lab/starter/` is a project of your own with the lab's
+benches, its split, and its rule, and marked places for a candidate
+within the family's form, its identifiable parametrisation, and a
+selection strategy; its tests hold your candidate to the split, the
+freeze before the evaluation, and the rule's outcomes.
+`products/discovery-lab/ROUTES.md` has the manual route, the default, and
+the optional routes with a coding agent; none of them was piloted on this
+product.
+
+**Another strategy.** The comparison is a registered experiment; a fourth
+strategy of your own, run on the same seeds, would be an additional
+analysis, not a registered result.
+
+**A blind box.** A live session on a hidden circuit, with the hidden
+member sealed before the session, is a follow-up of its own; nothing here
+depends on it.
+
+## Limits {#limits}
+
+- **Simulated boxes.** Every control and the comparison are simulated
+  experiments on a deterministic model. Live support exists only for the
+  series RLC circuit and the LED pair, as the autonomous physics lab
+  measured them; every other member is simulation only.
+- **The split is in the repository.** The withheld experiments are out of
+  the candidate's reach, not secret from a reader of the source.
+- **Fits can miss their minimum.** The fits start from a registered grid;
+  where a fit misses its global minimum, the outcome is reported as
+  computed. Separately, on another processor a few sessions of the coupled
+  pair come out differently; no cause of that difference is established.
+- **The withheld score at weak directions.** Where a direction of the
+  coupled resonators' fit is practically unidentified, the registered score of the first part
+  drops it and computes another number than the registered formula; the
+  registered results keep the score as computed, and the product's README
+  gives the supplementary count.
+- **A replay, not a blind test.** The recorded track's split was fixed
+  after the records' outcomes were published, and its ring-down is a
+  derived record.
+- **An analogy.** The thermal transfer is the exact thermal-electrical
+  analogy in simulation; it supports no claim about real thermal data.
+- **A placeholder agent.** The agent route is the replay of a trace written
+  by a scripted policy; nothing on this page shows what a language model
+  would choose.
+
+::: {.exercise .self-check}
+The recorded track ends "outside the family" on every record, and the
+frozen best member fails its withheld evaluation each time. Does this show
+that the bench circuit is not a series RLC circuit? What does it show, and
+what would you need to say more?
+
+::: {.solution}
+No. It shows that no member of the declared family, fitted in the
+parameters its port identifies, reproduces the published readings within
+their stated standard errors, and that the best member's prediction of an
+experiment it never had fails. That is a statement about the family and
+the uncertainties together: a real coil with a loss that grows with
+frequency, a probe that loads its node, or standard errors that leave out
+a systematic part would each give the same outcome. The secondary
+analysis that widens the readings' uncertainties and the prediction's
+covariance by a common factor (never the derived ring-down's) assumes the
+best member is right, and so cannot test it. To say more, you would need
+a registered experiment that separates those explanations, as the
+research workspace's follow-up tried for the coil, with the family
+extended and the extension registered before the data are seen.
+:::
+:::
+
+## Exercises
+
+::: {.exercise}
+**Your construction: a candidate and a strategy.** Copy the starter, write
+a candidate within the family's form in its identifiable parametrisation
+and a selection strategy of your own, and make its tests pass. The manual
+route needs no coding agent and no model account:
+
+::: {.not-verified}
+```bash
+cp -R products/discovery-lab/starter my-discovery-lab
+mkdir my-discovery-lab/data
+cp products/discovery-lab/results/registered/calibration.json my-discovery-lab/data/
+sed -i.bak "s/rev = \"pending\"/rev = \"$(git rev-parse origin/main)\"/" my-discovery-lab/pyproject.toml
+cd my-discovery-lab
+uv sync
+uv run pytest
+```
+:::
+
+The `sed` line sets the pin, the `rev` of `pbc` in the copy's
+`pyproject.toml`, to the latest commit of `main` while the starter's own
+`rev` is still `pending`; `starter/README.md` explains the pin.
+`products/discovery-lab/starter/SPECIFICATION.md` says what your candidate
+and your strategy must satisfy.
+
+::: {.solution}
+The worked example of the starter is the series RLC circuit at the
+transfer port, fitted in $f_0$ and $Q$, and a strategy that spreads its
+readings evenly over the development band. The tests run your strategy
+through the candidate's one tool, so a withheld setting is refused before
+any instrument moves; they freeze your candidate before the evaluator's
+bench exists; and they read the outcome only from the lab's own rule:
+
+```{python}
+#| echo: false
+excerpt(rule.accept, docstring=False)
+```
+
+A strategy that asks for a setting above the band does not get a reading;
+it gets a refusal in the trace, and the test that counts probed withheld
+settings fails. Whether your candidate is the right structure for a box is
+not what the tests decide: the rule does, from the readings.
+:::
+:::
+
+::: {.exercise}
+Two candidates $A$ and $B$, neither nested in the other, are both
+accepted. The calibrated threshold for the pair is $T(A, B) = 14.7$ in
+both directions. Give the outcome of the rule for
+$\chi^2_A = 30.1$, $\chi^2_B = 52.0$; for $\chi^2_A = 30.1$,
+$\chi^2_B = 40.2$ with readings left in the budget and a discriminability
+above $T$; and for the same chi-squares with no reading left.
+
+::: {.solution}
+In the first case $\chi^2_B - \chi^2_A = 21.9 \ge 14.7$, so $B$ is
+rejected against $A$, and $A$ is decided. In the second the difference is
+$10.1 < 14.7$: neither is rejected, and since more readings could still
+separate them, the session continues with the strategy's next setting. In
+the third the budget is spent and the rule cannot decide: the outcome is
+*inconclusive within the budget*, with the number of readings that would
+decide it, unless the structural measure of the pair is below a millionth
+of $T$, in which case it is *not distinguishable*, however large the
+budget. The difference between the last two is what this lab is about:
+one is a property of the budget, the other of the port.
+:::
+:::
+
+## Run this experiment {#reproduce-this}
+
+```{python}
+#| echo: false
+reproduce_this(
+    code=[
+        "src/pbc/electromagnetism/experiments/system_discovery_lab.py",
+        "src/pbc/products/discovery_lab/registration.py",
+        "src/pbc/products/discovery_lab/family.py",
+        "src/pbc/products/discovery_lab/identify.py",
+        "src/pbc/products/discovery_lab/rule.py",
+        "src/pbc/products/discovery_lab/space.py",
+        "src/pbc/products/discovery_lab/select.py",
+        "src/pbc/products/discovery_lab/session.py",
+        "src/pbc/products/discovery_lab/evaluate.py",
+        "src/pbc/products/discovery_lab/calibrate.py",
+        "src/pbc/products/discovery_lab/controls.py",
+        "src/pbc/products/discovery_lab/compare.py",
+        "src/pbc/products/discovery_lab/recorded.py",
+        "src/pbc/products/discovery_lab/transfer.py",
+        "src/pbc/electromagnetism/networks.py",
+        "src/pbc/experiment.py",
+    ],
+    tests=[
+        "tests/unit/test_system_discovery_lab_experiment.py",
+        "tests/unit/test_discovery_lab.py",
+        "tests/unit/test_discovery_lab_results.py",
+        "tests/unit/test_discovery_lab_recorded.py",
+        "tests/unit/test_discovery_lab_transfer.py",
+    ],
+    data="""
+        The registered results are committed in
+        `products/discovery-lab/results/registered`, `registered-2a`, and
+        `registered-2b`, each with a manifest that names the SHA-256 of
+        every file; the recorded track reads the published records in
+        `data/samples/ad3-rlc-pilot` and `data/samples/ad3-bench-2026-11`.
+        No download, no model, and no account are needed. The product runs
+        from the same clone: `uv run --locked python -m
+        pbc.products.discovery_lab discover
+        products/discovery-lab/examples/u1.toml --out u1`, and the other
+        steps of its reference workflow are in
+        `products/discovery-lab/WORKFLOW.md`; the starter is
+        `products/discovery-lab/starter`, with its own `README.md`.
+    """,
+)
+```
