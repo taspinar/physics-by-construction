@@ -2165,3 +2165,65 @@ withheld setting passed in 40. Th-res neither decided nor in an
 outcome's group in any session. Registration 14's CI subset of part 2b
 (seeds 1 and 2 of TH-a and TH-b) is
 `tests/unit/test_discovery_lab_results.py::test_seeds_1_and_2_of_the_thermal_scenarios_are_recomputed`.
+
+### Part 3 (the page MD10 and the learner material, 2026-12-07)
+
+Readings and choices of the implementation (none changes a registered
+rule; nothing registered was computed, and no results file changed):
+
+- **The sessions the page runs** (seed 1, the registered thresholds): C2a
+  (decided), U1 and C1 (the equivalent networks, the internal node), C3 at
+  k = 0.022021 (the coupled pair), R2 under SS (the recorded track, both
+  analyses, with the committed recorded calibration), TH-a and TH-b. About
+  seven seconds with the imports. The page compares C2a, U1, and C1 with
+  their registered session of seed 1 (no F4 among their candidates); the
+  F4 session and the recorded and thermal ones are shown beside the
+  registered values without a claim of agreement, because of limitation 1
+  of the README (the F4 sessions differ across processors).
+- **The figures.** The page draws two simulated figures,
+  `fig-equivalent-networks` and `fig-discriminability` (the preview). The
+  plan's `fig-candidates` and `fig-withheld` are the export's figures
+  (`report.export`), and `fig-thermal-transfer` the thermal report's; the
+  page shows the session, controls, comparison, recorded, and thermal
+  results as tables instead (the visualization skill: a table where it
+  reads better).
+- **Round-off.** U1's structural measure and the terminal difference of
+  F5a and F5b are shown only against stated bounds (1e-15 and 1e-9 of one
+  SE), as `docs/authoring.md`, "Numbers in prose", asks.
+- **The starter.** A learner's candidate is a `family.Member` outside the
+  registered family, so the rule's decision stays over the run's
+  registered candidates (the session with the learner's strategy as its
+  `policy`), and the learner's candidate is held to `rule.accept` on the
+  run's box. The thresholds come from the registered calibration, which a
+  copy takes into its `data/` (as the research workspace's starter takes
+  its data file).
+- **The introduction of the path.** Publishing MD10 makes the capstone
+  paragraph of `site/introductions/law-discovery.yaml` ("still planned")
+  false; it is rewritten for the published capstone, and the test of a
+  planned slot in `tests/unit/test_introductions.py`, which used the
+  unpublished MD10, builds its planned slot by taking the MD10 lesson out
+  of the atlas (a changed existing test, named in the approval request).
+- **Repairs after the first full verification of part 3** (four failing
+  checks, no registered code changed):
+  - The lesson had no input digest: the experiment joined a results
+    directory with `recorded.FILES` and `recorded.CALIBRATION_FILES`, maps
+    keyed by registered names that the digest cannot follow. The experiment
+    now names the three files of `results/registered-2a/` it reads with
+    literal parts (`RECORDED_SS`, `RECORDED_MS5`, `RECORDED_CALIBRATION`);
+    a unit test holds them equal to the product's names, and an
+    integration test (as for the research workspace) runs the experiment
+    under an audit hook and finds every repository file it opens among the
+    lesson's inputs. The digest check is unchanged.
+  - `docs/modules/` regenerated (the experiment's line and three
+    `discovery_lab` lines that `main` also lacked).
+  - The excerpt of `session.run_session` now has its interface table:
+    without it, the generated header carries the docstring's units, and
+    the check reads the docstring's parentheses differently from the
+    generator (it takes every ``name`` (...) pair, the last one winning,
+    while `docs/authoring.md` and `excerpt.is_unit` take the first
+    parenthesis that is a unit). Under the documented rule the docstring
+    gives no unit, and `session.py` stays byte-identical to the code of
+    the registered results. The check's deviation from the documented rule
+    is left for a follow-up (a change to a check).
+  - The second outcome is worded without quotation marks, which the header
+    renders as typographic quotes.

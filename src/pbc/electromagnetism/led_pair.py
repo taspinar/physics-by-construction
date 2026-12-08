@@ -102,3 +102,84 @@ def harmonics(
     v = pair.pair_voltage(amplitude_v * np.cos(theta))
     spectrum = np.fft.rfft(v) * 2.0 / points
     return {n: float(abs(spectrum[n])) for n in orders}
+
+
+@dataclass(frozen=True)
+class RealLEDPair:
+    """Two LEDs in anti-parallel behind ``resistance`` (ohm) that need not
+    be equal and have a series resistance of their own (Issue #633): the LED
+    that conducts for a positive pair voltage has the saturation current
+    ``saturation_current`` (A), the other ``reverse_saturation_current``
+    (A), both the ideality ``ideality`` and the series resistance
+    ``led_resistance`` (ohm). With equal LEDs and no series resistance it is
+    ``LEDPair``.
+
+    Each branch passes i with v = n V_T ln(1 + i / I_s) + i r_s, so
+    i = (n V_T / r_s) W((I_s r_s / n V_T) e^((v + I_s r_s) / n V_T)) - I_s
+    (``scipy.special.wrightomega`` of the logarithm, without overflow);
+    the pair's voltage solves v + R (i_a(v) - i_b(-v)) = v_s by bisection.
+    An unequal pair passes a different current in each half period, so a
+    sine gives even harmonics and a DC component of the pair's voltage."""
+
+    resistance: float = 100.0
+    saturation_current: float = 1e-17
+    reverse_saturation_current: float = 1e-17
+    ideality: float = 2.0
+    led_resistance: float = 0.0
+    thermal_voltage: float = THERMAL_VOLTAGE_V
+
+    def __post_init__(self):
+        if not (
+            self.resistance > 0
+            and self.saturation_current > 0
+            and self.reverse_saturation_current > 0
+            and self.ideality > 0
+            and self.thermal_voltage > 0
+            and self.led_resistance >= 0
+        ):
+            raise ValueError("the parameters of the LED pair must be positive")
+
+    @property
+    def slope_voltage(self) -> float:
+        return self.ideality * self.thermal_voltage
+
+    def _branch(self, v: NDArray[np.float64], saturation: float) -> NDArray[np.float64]:
+        """The current (A) of one LED with its series resistance at the
+        voltage ``v`` (V) across both."""
+        nvt, rs = self.slope_voltage, self.led_resistance
+        if rs == 0.0:
+            return saturation * np.expm1(v / nvt)
+        from scipy.special import wrightomega
+
+        z = math.log(saturation * rs / nvt) + (v + saturation * rs) / nvt
+        return (nvt / rs) * np.real(wrightomega(z)) - saturation
+
+    def current(self, v: ArrayLike) -> NDArray[np.float64]:
+        """The current (A) through the pair at its voltage ``v`` (V)."""
+        v = np.asarray(v, dtype=float)
+        return self._branch(v, self.saturation_current) - self._branch(
+            -v, self.reverse_saturation_current
+        )
+
+    def pair_voltage(self, source_v: ArrayLike) -> NDArray[np.float64]:
+        """The pair's voltage (V) for the source voltages ``source_v`` (V)."""
+        vs = np.asarray(source_v, dtype=float)
+        low = np.minimum(vs, 0.0)
+        high = np.maximum(vs, 0.0)
+        for _ in range(BISECTIONS):
+            middle = 0.5 * (low + high)
+            above = middle + self.resistance * self.current(middle) > vs
+            high = np.where(above, middle, high)
+            low = np.where(above, low, middle)
+        return 0.5 * (low + high)
+
+    def forward_voltage(self, current_a: float, polarity: int = 1) -> float:
+        """The voltage (V) at which the LED of ``polarity`` (+1 or -1)
+        passes ``current_a`` (A), its series resistance included."""
+        saturation = (
+            self.saturation_current if polarity > 0 else self.reverse_saturation_current
+        )
+        return float(
+            self.slope_voltage * math.log1p(current_a / saturation)
+            + current_a * self.led_resistance
+        )

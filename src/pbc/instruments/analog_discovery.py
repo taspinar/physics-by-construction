@@ -35,9 +35,11 @@ What the adapter does for safety, beyond the envelope:
 - an acquisition polls the device under its own deadline, shorter than the
   envelope's timeout, and a failed SDK call is refused with the SDK's
   message (``DeviceError``);
-- the input ranges are fixed: channel 1 on the 5 V range (plus or minus
-  2.5 V, above the envelope's 2 V), channel 2 on the 50 V range (plus or
-  minus 25 V, above the capacitor's Q times the source);
+- the input ranges are those of the declared circuit (``ranges``, Issue
+  #633), by default channel 1 on the 5 V range (plus or minus 2.5 V, above
+  the envelope's 2 V) and channel 2 on the 50 V range (plus or minus 25 V,
+  above the capacitor's Q times the source); the LED pair puts channel 2
+  on the 5 V range too; ``input_ranges`` reads them back from the device;
 - every opening switches W1 off before anything else, and ``close`` treats
   a device that is lost (a pulled cable) as closed;
 - a watchdog process watches the program that holds the device. The pilot
@@ -78,7 +80,16 @@ from typing import IO, Any
 
 import numpy as np
 
-from pbc.instruments.contract import LIVE, SINE, SQUARE, Capture, Refused, Stopped
+from pbc.instruments.contract import (
+    DEFAULT_RANGES,
+    LIVE,
+    SINE,
+    SQUARE,
+    Capture,
+    InputRanges,
+    Refused,
+    Stopped,
+)
 
 ENVIRONMENT = "PBC_DWF_LIBRARY"
 LIBRARIES = {
@@ -104,10 +115,10 @@ STATE_DONE = 2
 GENERATOR = 0  # W1
 SOURCE_CHANNEL = 0  # scope channel 1
 RESPONSE_CHANNEL = 1  # scope channel 2
-# The input range, peak to peak (V): 5 V is plus or minus 2.5 V, 50 V is
-# plus or minus 25 V.
-SOURCE_RANGE_V = 5.0
-RESPONSE_RANGE_V = 50.0
+# The default input range, peak to peak (V): 5 V is plus or minus 2.5 V, 50 V
+# is plus or minus 25 V (``contract.DEFAULT_RANGES``).
+SOURCE_RANGE_V = DEFAULT_RANGES.source_v
+RESPONSE_RANGE_V = DEFAULT_RANGES.response_v
 WARMUP_S = 2.0  # the vendor's samples wait this long for the input offsets
 SETTLE_S = 0.01  # after a change of the excitation, before a record starts
 POLL_DEADLINE_S = 5.0  # below the bench envelope's 10 s timeout
@@ -356,11 +367,14 @@ class AnalogDiscovery3:
         sleep: Callable[[float], None] = time.sleep,
         clock: Callable[[], float] = time.monotonic,
         watchdog: Callable[[str, str], Any] | bool | None = True,
+        ranges: InputRanges = DEFAULT_RANGES,
     ):
         """``watchdog`` starts the watchdog of the opened device from its
         serial and the library (``Watchdog``); ``True`` means ``Watchdog``
-        when the adapter loads the SDK itself and none on a stand-in."""
+        when the adapter loads the SDK itself and none on a stand-in.
+        ``ranges`` are the input ranges of the declared circuit."""
         self.library = library or library_path()
+        self.ranges = ranges
         if watchdog is True:
             watchdog = Watchdog if sdk is None else None
         self._sdk = sdk if sdk is not None else load_library(self.library)
@@ -457,8 +471,8 @@ class AnalogDiscovery3:
             "sdk": f"WaveForms SDK {_text(version)}",
             "library": self.library,
             "calibration": "the device's factory calibration, not adjusted;"
-            f" channel 1 (source) on the {SOURCE_RANGE_V:g} V range, channel 2"
-            f" (response) on the {RESPONSE_RANGE_V:g} V range, both against"
+            f" channel 1 (source) on the {self.ranges.source_v:g} V range, channel 2"
+            f" (response) on the {self.ranges.response_v:g} V range, both against"
             " ground; the generator W1, a sine with offset 0 V, or a square"
             " wave between 0 V and the amplitude (amplitude and offset each"
             " half of it)",
@@ -468,8 +482,8 @@ class AnalogDiscovery3:
     def _configure_inputs(self) -> None:
         h = self._handle
         for channel, span in (
-            (SOURCE_CHANNEL, SOURCE_RANGE_V),
-            (RESPONSE_CHANNEL, RESPONSE_RANGE_V),
+            (SOURCE_CHANNEL, self.ranges.source_v),
+            (RESPONSE_CHANNEL, self.ranges.response_v),
         ):
             self._sdk_call(
                 "FDwfAnalogInChannelEnableSet",
@@ -613,6 +627,26 @@ class AnalogDiscovery3:
             raise DeviceError(
                 f"the generator did not confirm the stop: {self._last_error()}"
             )
+
+    def input_ranges(self) -> InputRanges:
+        """The input ranges as the device reports them set (peak to peak,
+        V), for the pre-check of Issue #633."""
+        if not self.is_open:
+            raise DeviceError("the device is closed")
+        found = {}
+        for name, channel in (
+            ("source", SOURCE_CHANNEL),
+            ("response", RESPONSE_CHANNEL),
+        ):
+            value = ctypes.c_double(0.0)
+            self._sdk_call(
+                "FDwfAnalogInChannelRangeGet",
+                self._handle,
+                ctypes.c_int(channel),
+                ctypes.byref(value),
+            )
+            found[name] = float(value.value)
+        return InputRanges(found["source"], found["response"])
 
     @property
     def frequency_set_hz(self) -> float:

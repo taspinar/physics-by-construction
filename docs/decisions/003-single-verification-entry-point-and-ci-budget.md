@@ -11,7 +11,8 @@ decision record (with coverage evidence, ADR 017 decision 8), and decision 7
 as ADR 005 moved the self-tests. Superseded in part: decision 2 (one job) by
 ADR 012; the rows of decision 5 by ADR 015 (the typical pull request), ADR
 012 decision 9 and ADR 014's status (the job timeout, 120 minutes for the
-`build` job since 2026-11-04; the 60 minutes named below are history), and
+`build` job since 2026-11-04; the 60 minutes named below are history; 60
+minutes for the job `code` since 2026-12-07, Issue #695), and
 ADR 020's addendum of 2026-11-05 (the lesson page); the standing obligation
 of decision 6's order of responses by ADR 020 decision 6.
 
@@ -25,7 +26,8 @@ Decision 2 is superseded by
 [ADR 012](012-parallel-verification-jobs-behind-one-required-check.md): the
 checks run in parallel jobs behind one aggregate required check that keeps
 the name `verify`. The job timeout of decision 5 is 45 minutes per job, by
-decision 9 of the same ADR.
+decision 9 of the same ADR (except `build` and `code`, as the status line
+above gives them).
 
 [ADR 014](014-verification-proportional-to-the-change.md) is the new
 decision record that decision 6 requires before a check runs less often:
@@ -70,9 +72,10 @@ names (42 lessons measured, 44 decided, or a complete run on `main` above
 chooses from, not a standing obligation, and nothing of it ever changes
 scientific content; a hard check such as the lesson page limit (60 seconds since Issue #383, warning from 30)
 keeps failing, with the documented exception table. The "45 minutes per
-job" above is the timeout of every job but one: the one `build` job of a
+job" above is the timeout of every job but two: the one `build` job of a
 full run has had 60 minutes since the owner's interim full-run gate of
-2026-10-15 (ADR 014, status). Decisions 1, 3, 4, and 7, as amended before,
+2026-10-15 (ADR 014, status), and the job `code` has had 60 minutes since
+the owner's decision of 2026-12-07 (Issue #695). Decisions 1, 3, 4, and 7, as amended before,
 and the invariants they carry are unchanged by ADR 020; decision 1 as ADR
 005 decision 5 restates it reads, since ADR 017 decision 7, as the status
 line above says, and ADR 020 decision 5 adds only that an intermediate

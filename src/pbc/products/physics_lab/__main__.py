@@ -212,6 +212,20 @@ def _print_record(record) -> None:
     )
 
 
+def _ask_learner(configuration: str) -> bool:
+    """Ask the learner, with the output off, to set the bench to
+    ``configuration`` (version 2 of the amplitude response, Issue #633);
+    True only on the answer ``yes``."""
+    from pbc.products.physics_lab.led_reference import WIRING
+
+    print(f"\nThe output is off. Set the bench to: {WIRING[configuration]}.")
+    try:
+        answer = input("Type yes when it is set, anything else to stop: ")
+    except EOFError:
+        return False
+    return answer.strip().lower() == "yes"
+
+
 def _live_client(provider: str):
     """The live client of ``provider``, or None after a one-line message
     when it cannot be set up: an unknown provider, a missing key or SDK, a
@@ -306,7 +320,7 @@ def _campaign_main(arguments) -> int:
         bench_given["plugged_in"] = arguments.plugged_in
     if arguments.room_temperature is not None:
         bench_given["room_temperature_c"] = arguments.room_temperature
-    sample, recorded_live, driver = None, False, None
+    sample, recorded_live, driver, ranges = None, False, None, None
     if arguments.mode == RECORDED:
         if arguments.sample is None:
             print(
@@ -316,12 +330,29 @@ def _campaign_main(arguments) -> int:
             return 2
         sample, sample_plan, sample_mode = lab.read_campaign_export(arguments.sample)
         plan, recorded_live = sample_plan, sample_mode == LIVE
+        # The ranges and the bench conditions the export's run record names
+        # (Issue #633); an export made before names no ranges.
+        exported = lab.export_run_record(arguments.sample)
+        ranges = lab.ranges_of(exported) if recorded_live else None
+        if plan.amplitude_protocol == 2:
+            bench_given = dict(exported["configuration"].get("bench") or {})
+            bench_given = {
+                k: v for k, v in bench_given.items() if v != lab.NOT_RECORDED
+            }
     if arguments.mode == LIVE:
         from pbc.instruments.analog_discovery import AnalogDiscovery3
 
         print(f"circuit-confirmed: {bench.confirmation(plan, live=True)}")
+        if plan.amplitude_protocol == 2:
+            # Refused before the device is opened (Issue #633).
+            try:
+                lab.check_live_bench(plan, bench_given, lab.now_utc())
+            except Refused as reason:
+                print(f"refused: {reason}", file=sys.stderr)
+                return 1
         try:
-            driver = AnalogDiscovery3()
+            # The input ranges of the declared circuit (Issue #633).
+            driver = AnalogDiscovery3(ranges=plan.input_ranges)
         except Refused as reason:
             print(f"no live device: {reason}", file=sys.stderr)
             return 1
@@ -340,6 +371,8 @@ def _campaign_main(arguments) -> int:
             resume_from_checkpoint=arguments.resume,
             on_record=_print_record,
             bench=bench_given,
+            reconfigure=_ask_learner if arguments.mode == LIVE else None,
+            ranges=ranges,
         )
     except Refused as reason:
         print(f"refused: {reason}", file=sys.stderr)

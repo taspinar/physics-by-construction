@@ -13,6 +13,7 @@ amplitude (F145).
 """
 
 from pbc.instruments.contract import (
+    DEFAULT_RANGES,
     LIVE,
     MODES,
     RECORDED,
@@ -23,6 +24,7 @@ from pbc.instruments.contract import (
     Capture,
     Driver,
     Envelope,
+    InputRanges,
     Instrument,
     InstrumentRun,
     InstrumentTimeout,
@@ -37,6 +39,7 @@ from pbc.instruments.contract import (
 )
 
 __all__ = [
+    "DEFAULT_RANGES",
     "LIVE",
     "MODES",
     "RECORDED",
@@ -47,6 +50,7 @@ __all__ = [
     "Capture",
     "Driver",
     "Envelope",
+    "InputRanges",
     "Instrument",
     "InstrumentRun",
     "InstrumentTimeout",

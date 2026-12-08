@@ -963,6 +963,127 @@ LED model has no series resistance of its own and no temperature
 dependence. The coil-resistance measurement that discriminates between the
 explanations of the pilot's discrepancy is reserved for F155.
 
+### The LED measurement, step 1 (Issue #633)
+
+The owner's two runs of the LED pair on 2026-11-26 were valid
+measurements and failed the held-out check; an analysis traced it to a
+zero error of channel 2 on the 50 V range, its noise, an unequal pair, and
+a model without a series resistance of the LEDs. Step 1 adds version 2 of
+the amplitude response, `f633-amplitude-response-2`
+(`pbc.products.physics_lab.led_reference`), beside version 1, which the
+runs of 2026-11-26 keep with their results.
+
+**Ranges by declared circuit.** The input ranges are a property of the
+declared circuit (`campaign.CIRCUIT_RANGES`): the series RLC circuit keeps
+channel 1 on the 5 V range and channel 2 on the 50 V range; the LED pair
+puts channel 2 on the 5 V range too (plus or minus 2.5 V; the pair's
+voltage never exceeds the source's 2 V). The live adapter is opened with
+the ranges of the plan and reads them back; the quality gate's rails are
+made from the same `InputRanges`, so the two cannot differ. An RLC plan
+gives the same ranges, rails, envelope, and run record as before; a replay
+of an export takes the ranges its run record names, and the old ones when
+it names none. Version 1 of the LED pair takes the same ranges: a live
+run of `live-campaign-led-pair.toml` (`f145-amplitude-response-1`) now
+opens channel 2 on the 5 V range, where the runs of 2026-11-26 had the
+50 V range; the run record's `input_ranges` tells the two apart (absent
+in the exports of 2026-11-26, which the default ranges then stand for).
+
+**The sequence of version 2.** The plan (`amplitude_protocol = 2`) runs,
+each configuration set by hand and confirmed with the output off:
+
+1. the instrument zero: both scope inputs at the ground rail, the output
+   off, `zero_captures` captures on the ranges of the series;
+2. reference (b): the LEDs replaced by a known resistor (1 kohm) to
+   ground, a linear divider with a known ratio, at every amplitude of the
+   series: the ratio, the resistor read from the current, and the
+   harmonics against the noise (no nonlinearity where there is none);
+3. reference (a): the LEDs removed, so that channel 2 reads the source
+   through the resistor: the channels' relative gain (expected 1), the
+   difference of their fundamentals (expected 0 V), and the harmonic floor
+   of each channel (the largest second or third harmonic, expected 0);
+4. the LED series of version 1, with its refinements and retries;
+5. the instrument zero again.
+
+**The pre-check** opens every driven configuration at the lowest
+amplitudes (0.2 V and 0.5 V): the fundamental of the response over the
+source's must equal the configuration's linear ratio (1, or R_d / (R_d +
+R) for the divider) within 3 %, every capture must pass the quality gate,
+and the ranges read back must be the plan's. A failed pre-check switches
+the output off, is recorded, and ends the segment as failed. The divider
+comes first because it shows what the LED configuration cannot: with the
+LEDs not conducting, a shorted resistor and swapped inputs give the ratio
+1 there; in the divider they give 1 and 1.1, and a missing resistor gives
+0 in every configuration. The current bound of 30 mA stays as it is.
+Every segment passes the pre-check of a driven configuration before any
+other step of it: a resumed campaign repeats it, with the ranges read
+back from the reopened device, before it drives a reference or the series
+again. The evaluator recomputes each verdict from the export with the
+ranges read back of the run record.
+
+**The residual risk.** A resistor shorted or bypassed only while the bench
+is rewired to the LED configuration, after the divider has passed, passes
+the LED pre-check, and the series then drives up to 2 V; the series' own
+ratio cannot show it in time (the declared LEDs lower it by 3 % only near
+1.8 V). The safety against it is the learner's: the prompt of the LED
+configuration asks to check that the resistor is in place and that no lead
+bypasses it before confirming.
+
+**Before the device opens** a live campaign of version 2 refuses to start
+without the bench conditions of its `[bench]` table: the plug-in time
+with its zone, the room temperature, and the series resistor measured out
+of circuit (the reading, the meter's leads shorted, its range, and its
+stated accuracy). It refuses when the resistor, the leads' reading
+subtracted, is below the declared value by more than the meter's accuracy
+plus 1 %, and before 45 minutes after the plug-in. All of it enters the
+run record with the device's own monitor.
+
+**The zero correction** subtracts the mean of the zero captures before
+the series from every driven capture, never the mean of a driven capture:
+an unequal pair rectifies, and its physical DC component is kept and
+reported.
+
+**The report** states under separate headings the precision of the fit
+(n, I_s, and the voltage at 1 mA with the fit's standard errors); the
+systematic uncertainty (the shift of n and of the voltage at 1 mA under
+the resistor's uncertainty, the zero's own standard error and its change
+during the series, the channels' relative gain of reference (a), and half
+a step of the range, and their sum in quadrature); and the validity of the LED model: the
+residuals of the pair's voltage against the one the fitted LEDs give for
+the measured source, binned by the predicted current from 10 µA up; each
+polarity fitted apart and their voltages at 1 mA compared; the even
+harmonics against the noise; and version 1's held-out check. One failed
+check gives "model not valid for these data", however precise the fit,
+and the campaign's verdict is then false. The asymmetry, the polarities'
+difference with its error, the even harmonics, and the DC component, is
+reported and never rejects a measurement.
+
+**Shown on the simulator.** The simulated LED bench of version 2 has the
+noise of the 5 V range (0.3 mV) and takes an instrument offset, a
+relative gain of channel 2, an unequal pair, a series resistance of the
+LEDs (`led_pair.RealLEDPair`), and the wiring faults; the tests of
+`tests/unit/test_led_reference.py` show that an offset of 44 mV gives the
+fit of no offset, that the references report no nonlinearity and recover
+the divider, that the pre-check refuses each fault, that an unequal pair
+is reported asymmetric and an equal one is not, and that LEDs with 10 ohm
+of series resistance give a precise fit and the verdict "model not
+valid" (the held-out check fails by many standard errors; within the
+fitted range a larger n absorbs the resistance). The agent route runs
+version 1 only.
+
+**Commands.** `products/physics-lab/examples/campaign-led-pair-v2.toml` on
+the simulator; `products/physics-lab/examples/live-campaign-led-pair-v2.toml`
+with `--mode live` at the owner's bench, after the owner's approval of the
+pull request; the program asks for each configuration on the terminal.
+
+**Limits.** Nothing of version 2 has been measured. Whether the device
+reads back its ranges exactly as set is unknown: the pre-check accepts a
+read-back within 10 % of the plan's range, which tells the 5 V range from
+the 50 V range. The residual check tests the model where it extrapolates
+but is blind to a series resistance within the fitted range, which the
+held-out check sees; the agreement at two combined standard errors makes
+a correct model fail the held-out check or the polarities by chance now
+and then.
+
 ## Decision record: the guided route pilot (F139, Issue #613, 2026-11-25)
 
 **A narrower go.** The guided route with Agent Codeyard
@@ -1589,6 +1710,73 @@ statement promises that a fit succeeds on the recorded data, and every
 outcome is kept as computed. The transfer exercise is the exact
 thermal-electrical RC analogy in simulation; thermal hardware is out of
 scope.
+
+## The System Discovery Lab, part 3: the capstone page MD10 and the learner material (F148, Issue #642, 2026-12-07)
+
+Part 3 of F148 delivers the capstone page MD10,
+`site/lessons/agents-llm/27-system-discovery-lab/index.qmd` (id
+`system-discovery-lab`, slot MD10, the last core slot of the path
+`law-discovery`), its experiment
+`pbc.electromagnetism.experiments.system_discovery_lab` with its test, and
+the rest of `products/discovery-lab/`. The starter's pin follows in part 4.
+
+**What the page runs and what it reads.** The experiment runs one session
+of each kind at seed 1 with the registered thresholds: the decided case
+C2a, the underdetermined case U1 and the control C1 with the internal
+node, the coupled pair C3 at its largest coupling but one, the recorded
+track on R2 under SS (both analyses), and the thermal scenarios TH-a and
+TH-b. It reads the counts of the controls, the comparison, the recorded
+track under both fit methods, and the thermal scenarios from the committed
+results files and recomputes none of them; its test checks that every
+committed file is byte-identical after the run and equal to its manifest.
+The sessions of C2a, U1, and C1, whose candidates exclude F4, are compared
+with the registered session of the same seed; those with F4 are shown
+beside it without a claim of agreement (limitation 1 of the product's
+README). The page states every registered outcome as computed: C3's
+failure at k = 0.0064 (with the follow-up's finding that MS5 does not
+reverse it), the comparison's hypothesis not supported, every recorded
+record outside the family under the outcome of record, and in the thermal
+transfer TH-a's withheld oscillation of 240 s failing in 2 of 40 sessions
+and its hot start in every session; it gives no cause of any misfit. Its two
+figures are simulated: `fig-equivalent-networks` (the two RC networks at
+the terminal and at the internal node, their difference in units of one
+SE) and `fig-discriminability` (C3's D_truth against k with T and
+lambda_up, and the outcome counts per k from `controls.json`).
+
+`products/discovery-lab/` is complete: `WORKFLOW.md` (the reference
+workflow: a decided session and its export, the underdetermined case and
+the internal node, the replay of the scripted placeholder, the registered
+commands into a results directory of the reader's own, the starter),
+`RUBRIC.md`, `ROUTES.md` (the manual route, the default; the coding agent
+workflow of `docs/coding-agent-workflow.md`; Agent Codeyard as optional, by
+reference to `products/physics-lab/ROUTES.md`, with no pilot on this
+product), and `starter/`. The starter carries a worked example, the series
+RLC circuit at the transfer port fitted in f0 and Q and a coarse-to-fine
+strategy over the development band, which the learner replaces by a
+candidate and a strategy of their own; its ten tests run the strategy as
+the policy of the lab's own session, so the split, the freeze before the
+evaluator's bench, and the registered rule are the product's, and they
+hold the candidate to the lab's acceptance test on the run's box. The
+thresholds come from the registered calibration, which a copy takes into
+its `data/`. Its pin is `pending` until part 4; until then the `starters`
+check runs its tests against the current tree and names the skip at the
+pin.
+
+**The boundary of the products.** The MD10 page is the third page that
+runs a product: `tests/unit/test_products_boundary.py` admits it and its
+experiment with the named modules of `MD10_PRODUCT_MODULES` (the lab's
+calibration, controls, family, recorded track, registration, rule, session,
+split, and transfer; never its command line), and follows every import of
+those modules, lazy ones included, through the lab and the physics lab's
+modules it uses, to show that none reaches either command line, a local
+server, the physics lab's agent, a provider client, or the live adapter.
+This admission is the Level 3 part of this step (by assessment).
+
+**What the page does not claim.** The agent route is the replay of a
+scripted placeholder and is not run on the page; no route with a coding
+agent was piloted on this product; live support is claimed only for F2 and
+F6; the recorded track is a replay, not a blind test; the thermal transfer
+supports no claim about real thermal data.
 
 ## The System Discovery Lab: the preparation of the live blind run (Issue #644, 2026-12-07)
 

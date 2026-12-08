@@ -203,6 +203,43 @@ class Envelope:
 
 
 @dataclass(frozen=True)
+class InputRanges:
+    """The input range of each scope channel, peak to peak (V): the 5 V
+    range reads plus or minus 2.5 V. ``rail`` is half of it, the full scale
+    at which a sample is clipped. The ranges are a property of the declared
+    circuit (Issue #633), and the quality gate's rails are made from the
+    same object, so the two cannot differ."""
+
+    source_v: float
+    response_v: float
+
+    def __post_init__(self):
+        for value in (self.source_v, self.response_v):
+            if not (math.isfinite(value) and value > 0):
+                raise ValueError("an input range must be positive and finite")
+
+    def of(self, channel: str) -> float:
+        return self.source_v if channel == "source" else self.response_v
+
+    def rail(self, channel: str) -> float:
+        return self.of(channel) / 2.0
+
+    def to_dict(self) -> dict[str, float]:
+        return {"source_v": self.source_v, "response_v": self.response_v}
+
+    @classmethod
+    def from_dict(cls, data: Mapping[str, Any]) -> InputRanges:
+        return cls(float(data["source_v"]), float(data["response_v"]))
+
+
+# The ranges of the Analog Discovery 3 before Issue #633 and of every series
+# RLC plan: channel 1 on the 5 V range (plus or minus 2.5 V, above the
+# envelope's 2 V), channel 2 on the 50 V range (plus or minus 25 V, above the
+# resonant capacitor's Q times the source).
+DEFAULT_RANGES = InputRanges(source_v=5.0, response_v=50.0)
+
+
+@dataclass(frozen=True)
 class Capture:
     """One acquisition: the sample times from its start (s) and one array
     per channel, each with its unit."""
@@ -360,6 +397,13 @@ class Instrument:
     @property
     def stopped(self) -> bool:
         return self._halt is not None
+
+    def input_ranges(self) -> InputRanges | None:
+        """The input ranges the driver reads back from the device, or None
+        when it reports none (a recorded sample). Always permitted: it
+        changes nothing on the device."""
+        read = getattr(self._driver, "input_ranges", None)
+        return None if read is None else read()
 
     def snapshot(self) -> dict[str, Any]:
         """The state of the instrument; always permitted."""

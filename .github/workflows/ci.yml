@@ -26,7 +26,11 @@ jobs:
   # decision 5).
   code:
     runs-on: ubuntu-24.04
-    timeout-minutes: 45
+    # 60 minutes since the owner's decision of 2026-12-07 (Issue #695): the
+    # unit suite took 31 to 37 minutes on main and reached the 45-minute
+    # limit on pull request #692. Splitting the unit tests over several jobs
+    # is a later follow-up.
+    timeout-minutes: 60
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -112,7 +116,8 @@ jobs:
     # to main still runs everything; incremental main (F121, ADR 017) is not
     # approved. The accepted cost: a run on main can last up to about 150
     # minutes, so a merge is published later; pull requests are not affected.
-    # Every other job keeps 45 minutes.
+    # Every other check job keeps 45 minutes, except `code` (60 minutes since
+    # 2026-12-07, Issue #695).
     timeout-minutes: 150
     # The one added scope: reading the runs and artifacts of earlier runs, to
     # find the verified base of a pull request (ADR 014 decision 2).
