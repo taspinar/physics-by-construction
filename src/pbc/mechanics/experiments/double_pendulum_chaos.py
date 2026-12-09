@@ -347,7 +347,10 @@ def run() -> Experiment:
     experiment.number("regular-25", rows[0][1], ".3f")
     experiment.number("regular-100", rows[0][3], ".3f")
     experiment.number("chaotic-25", rows[1][1], ".2f")
+    experiment.number("chaotic-50", rows[1][2], ".2f")
     experiment.number("chaotic-100", rows[1][3], ".2f")
+    chaotic = np.array(rows[1][1:])
+    experiment.number("chaotic-spread", np.ptp(chaotic) / chaotic.mean(), ".0%")
     experiment.number("e-folding", 1.0 / rate, ".2f")
     known_exponent(experiment)
 

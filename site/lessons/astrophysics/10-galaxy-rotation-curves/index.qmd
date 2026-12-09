@@ -511,7 +511,7 @@ from the colours of the stellar populations or from how fast the stars of
 the disk move up and down.
 
 [In [NGC 2841]{.given} the core fit puts $\Upsilon$ at
-`{python} result["n2841-y"]`, at the galaxy's maximum disk of
+`{python} result["n2841-y"]`, just above the galaxy's maximum disk of
 `{python} result["n2841-max-disk"]`.]{.claim
 type="experimentally-supported"
 scope="NGC 2841 at the adopted distance, the core fit"

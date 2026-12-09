@@ -132,3 +132,12 @@ def test_invalid_input_is_rejected():
         half_power_width([1.0, 2.0, 3.0], [1.0, 2.0, 1.9])
     with pytest.raises(ValueError):
         steady_state_amplitude(-1.0, K, B, FORCE, 1.0)
+
+
+def test_the_half_power_width_is_read_off_the_absorbed_power():
+    # The power the drag absorbs, proportional to omega^2 A^2, has the width
+    # b/m exactly at any damping; the amplitude squared alone is wider
+    # (finding M12-7.1).
+    omegas = np.linspace(0.2, 4.0, 40001)
+    amplitudes = steady_state_amplitude(MASS, K, B, FORCE, omegas)
+    assert half_power_width(omegas, amplitudes) == pytest.approx(B / MASS, rel=1e-5)

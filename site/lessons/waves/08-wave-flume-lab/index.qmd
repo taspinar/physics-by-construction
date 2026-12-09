@@ -469,8 +469,10 @@ widget_module("waveform-comparator.js")
 result.table("waveform-table")
 ```
 
-The prediction without dispersion arrives too early, by a quarter of a period:
-its root-mean-square residual is `{python} result["rms-long"]` mm. With the
+The prediction without dispersion arrives too early, by the
+`{python} result["lead-long"]` rad that the two predictions accumulate between
+the gauges, `{python} result["lead-long-time"]` s of the
+`{python} result["period"]` s period: its root-mean-square residual is `{python} result["rms-long"]` mm. With the
 dispersion relation the residual falls to `{python} result["rms-dispersive"]`
 mm, and what is left has the period of the wave and its harmonics. It does not
 come from the propagation alone: the amplitude of the fundamental is not the

@@ -152,6 +152,18 @@ def test_the_same_number_is_two_throws_in_two_units(results):
     assert as_radians > 10.0 * as_degrees
 
 
+def test_the_range_with_drag_is_shorter_than_the_exact_range_without(results):
+    # A throw with drag cannot go further than the exact range without it,
+    # v^2 sin(2 theta) / g; at the old step the Euler error put it above
+    # (finding SA1-7.1).
+    import numpy as np
+    from scipy.constants import g
+
+    _, found = results
+    without_drag = 25.0**2 * np.sin(2 * np.radians(0.7)) / g
+    assert float(found["numbers"]["range-as-degrees"]) < without_drag
+
+
 def test_the_diagram_names_the_seven_parts():
     figure = lab.draw_specification_parts()
     words = " ".join(text.get_text() for text in figure.axes[0].texts).split()

@@ -684,14 +684,18 @@ def draw_rydberg_law(analysis: Analysis) -> Figure:
 # The exercises.
 
 
-def proton_exercise() -> None:
-    """Exercise 1: the electron-proton mass ratio that the measured R implies,
-    if R_inf is known and the velocity offset is ignored."""
-    measured, error = 10968065.0, 41.0
+def proton_exercise(fit) -> None:
+    """Exercise 1: the electron-proton mass ratio that the measured R of the
+    fit ``fit`` implies, if R_inf is known and the velocity offset is
+    ignored."""
+    measured, error = fit.r, fit.r_err
     ratio = R_INF / measured - 1
     print(f"m_e/m_p from R: {ratio:.4e} (CODATA {ME_OVER_MP:.4e})")
     print(f"m_p/m_e from R: {1 / ratio:.0f} (CODATA {1 / ME_OVER_MP:.0f})")
-    print(f"its error from the 41 1/m alone: {R_INF / measured**2 * error / ratio:.1%}")
+    print(
+        f"its error from the {error:.0f} 1/m alone: "
+        f"{R_INF / measured**2 * error / ratio:.1%}"
+    )
 
 
 def deuterium_exercise() -> None:
@@ -824,7 +828,7 @@ def run() -> Experiment:
     )
 
     with experiment.capture("proton-exercise"):
-        proton_exercise()
+        proton_exercise(ryd)
     with experiment.capture("deuterium-exercise"):
         deuterium_exercise()
     return experiment

@@ -231,13 +231,14 @@ result.table("shear-layer-run")
 
 [The circulation of the periodic box stays zero to round-off on every grid,
 the energy lost matches the integrated dissipation more closely on each finer
-grid, and the vorticity converges under refinement at an order near
-two.]{.claim type="numerically-verified"
+grid, and the vorticity converges under refinement, with an observed order of
+`{python} result["shear-order"]` from three grids.]{.claim type="numerically-verified"
 scope="the double shear layer of the example, three grids, up to the last snapshot"
 evidence="shear-layer-run"}
-The largest change of the vorticity between successive grids falls with a
-fitted order of `{python} result["shear-order"]`, and the circulation stays
-below `{python} result["round-off"]`. The coarsest grid puts barely two cells
+The order is one ratio: the largest change of the vorticity between the first
+two grids against that between the last two. Three grids give no second ratio
+to show that the order has settled. The circulation stays below
+`{python} result["round-off"]`. The coarsest grid puts barely two cells
 across a layer: its energy budget is the worst and its vorticity differs
 most, which is what an under-resolved shear layer looks like.
 
@@ -304,7 +305,7 @@ of the window, so the oscillation has saturated. Roshko's regular streets
 begin at about forty; in the model the wake there still settles, but slowly,
 over tens of passage times, which is how a flow behaves close to the onset of
 an instability: the disturbance is barely damped. The computation agrees with
-him in kind, and puts the onset of its own shedding a little above forty.
+him that the onset lies near forty, and puts its own a little above it.
 
 [The computed Strouhal number at a Reynolds number of one hundred lies
 within the span of Roshko's fit over the stable range, and

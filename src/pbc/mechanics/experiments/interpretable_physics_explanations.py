@@ -380,7 +380,7 @@ def report(found) -> tuple[Statement, ...]:
         ),
         Statement(
             "interval",
-            "The model's widest interval for its prediction is on question"
+            "The model's widest interval relative to its prediction is on question"
             f" {widest.asked.number}: {widest.low:g} to {widest.high:g}"
             f" {widest.unit} around {widest.value:g} {widest.unit}.",
             OBSERVED,

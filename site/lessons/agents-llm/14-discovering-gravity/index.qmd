@@ -38,11 +38,12 @@ result = experiment.run()
 lesson_header()
 ```
 
-Cavendish weighed the Earth with two lead balls on a torsion wire. The force
-between them was tiny, a few tenths of a micronewton, and the masses were a
-few kilograms. From that one laboratory number, and Newton's law, follow the
-mass of the Earth and the periods of the planets: an extrapolation over more
-than twenty orders of magnitude in mass. It works because the law found in
+Cavendish weighed the Earth with a torsion balance: small lead balls on its
+beam, pulled by larger ones brought close to them. The force between them was
+tiny, a fraction of a micronewton. From that one laboratory number, and
+Newton's law, follow the mass of the Earth and, with the observed periods of
+the planets, the mass of the Sun: an extrapolation over more than twenty
+orders of magnitude in mass. It works because the law found in
 the laboratory is the same law that holds the planets in their orbits. A law
 that fitted the torsion balance equally well but carried the masses with a
 slightly different power would have failed there.
@@ -63,7 +64,8 @@ made from, not by how well it fits the readings.
    $F = G\,M^{a}\,m^{b}\,r^{-p}$, with source mass $M$, test mass $m$, and
    distance $r$; $G$, $a$, $b$, and $p$ are hidden (`GravityEnvironment` of
    `pbc.discovery.gravity`). The page prints claims and their scores, never the
-   hidden values, and never the masses, distances, or speeds of the orbits.
+   hidden values (though a score of exactly zero, as below, reveals them), and
+   never the masses, distances, or speeds of the orbits.
 2. **The transfer is a different experiment.** Each orbit starts at an apsis
    with the velocity perpendicular to the radius, and the heavy body is held
    fixed: its pull toward the light body is neglected, since the light body
@@ -79,7 +81,8 @@ made from, not by how well it fits the readings.
    and the tolerance were fixed in `pbc.discovery.gravity_lab` before the run
    was recorded. The condition of prior knowledge is
    **`{python} result["condition"]`**: the agent is told the names of the four
-   parameters, not that the law is Newton's.
+   parameters, not that the law is Newton's. The noise of a reading is fixed
+   by the seed and the controls, so the same probe returns the same reading.
 5. **The agent is untrusted and its words are data.** The score is a function
    of its tool calls.
 

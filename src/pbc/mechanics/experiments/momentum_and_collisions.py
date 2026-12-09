@@ -319,11 +319,10 @@ def steps_per_contact(experiment: Experiment):
         )
         drift = np.max(np.abs(total / total[0] - 1))
         band = (np.pi / steps_per_contact) ** 2 / 4
-        kept = (
-            np.max(np.abs(momentum - momentum[0])) < tolerance * abs(momentum[0, 0])
-            if momentum[0, 0]
-            else True
-        )
+        # The bound scales with the sum of the magnitudes of the momenta, not
+        # with the total, which is zero for this collision.
+        scale = m1 * abs(v1) + m2 * abs(v2)
+        kept = np.max(np.abs(momentum - momentum[0])) < tolerance * scale
         rows.append(
             (
                 steps_per_contact,

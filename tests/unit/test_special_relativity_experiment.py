@@ -73,3 +73,27 @@ def test_the_exercises(results):
     ratios = [float(row[3]) for row in found["tables"]["sticking"]["rows"]]
     assert ratios[0] == pytest.approx(1.0, abs=1e-3)  # Newton's limit
     assert ratios == sorted(ratios) and ratios[-1] > 1
+
+
+def test_the_figure_draws_the_computed_relativistic_change_for_every_observer():
+    # The dashed series was a drawn line at zero; it is the boost of the
+    # collision for every observer of the figure (findings AST10-6.1, N1).
+    import matplotlib.pyplot as plt
+
+    from pbc.astrophysics.experiments import special_relativity as lab
+    from pbc.experiment import Experiment
+
+    _, _, before, after = lab.collision(Experiment())
+    change, spread = lab.every_observer(before, after)
+    assert change < 1e-12 and spread < 1e-12
+
+    fig = lab.draw_collision(
+        lambda w: lab.newtonian_change(before, after, w),
+        lambda w: lab.relativistic_change(before, after, w),
+    )
+    dashed = [line for line in fig.axes[0].lines if line.get_linestyle() == "--"]
+    assert len(dashed) == 1
+    x, y = dashed[0].get_data()
+    assert np.array_equal(x, lab.OBSERVERS)
+    assert np.max(np.abs(y)) < 1e-12
+    plt.close(fig)

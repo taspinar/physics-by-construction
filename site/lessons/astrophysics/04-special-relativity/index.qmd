@@ -327,7 +327,7 @@ excerpt(experiment.draw_collision)
 #| label: fig-collision
 #| echo: false
 #| fig-cap: "The relativistic momentum of the collision is conserved for every observer; Newton's momentum of the same collision changes by an amount that depends on who watches."
-#| fig-alt: "Line plot of the change of the total momentum in the collision against the observer's velocity. A dashed horizontal line at zero is the relativistic momentum. A solid curve, Newton's momentum, is a hump that is largest for the lab observer and falls on both sides, crossing zero for two fast observers and turning negative beyond them; open circles mark the observers of the table on the curve."
+#| fig-alt: "Line plot of the change of the total momentum in the collision against the observer's velocity. A dashed line, the computed change of the relativistic momentum, lies on zero across the whole range. A solid curve, Newton's momentum, is a hump that is largest for the lab observer and falls on both sides, crossing zero for two fast observers and turning negative beyond them; open circles mark the observers of the table on the curve."
 #| fig-status: simulated
 result.show("fig-collision")
 ```

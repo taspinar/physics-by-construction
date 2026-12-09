@@ -309,8 +309,9 @@ result.table("sequence")
 ```
 
 [A measurement along $x$ between two measurements along $z$ erases the
-first result: half of the atoms that passed the first $z$ magnet fail the
-last one, while without the $x$ magnet every one of them passes.]{.claim
+first result: half of the atoms that reach the last $z$ magnet fail it,
+although every one of them passed the first, while without the $x$ magnet
+every atom that passed the first passes the last.]{.claim
 type="numerically-verified"
 scope="twenty thousand sampled unpolarised atoms through each row"
 evidence="sequence-run sequence"}

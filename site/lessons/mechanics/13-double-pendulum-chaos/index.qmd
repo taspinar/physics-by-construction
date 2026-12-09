@@ -195,8 +195,9 @@ allowed to grow measures that size after a short while, and gives an exponent
 that falls to zero with the time whatever the motion.
 
 A finite run gives a finite-time estimate. In a regular motion its value falls
-as the run lengthens, roughly as one over the time, towards zero. In a chaotic
-motion it settles near a positive value and varies a little from one
+towards zero as the run lengthens, about as the logarithm of the time over the
+time, with pauses. In a chaotic motion it stays near a positive value and
+varies by some per cent from one length of the run to another and from one
 trajectory to another. Whether a run belongs to one or the other is read from
 that behaviour, not from one number.
 
@@ -406,13 +407,17 @@ result.table("lyapunov-table")
 ```
 
 [The estimate for the regular start falls with the length of the run and ends
-near zero, and the estimate for the chaotic start is positive and
-steady]{.claim type="numerically-verified" scope="the two starts, one hundred
+near zero, and the estimate for the chaotic start stays positive and of the
+same size at every length of the run]{.claim type="numerically-verified" scope="the two starts, one hundred
 seconds, classical Runge-Kutta method, separation one hundred-millionth"
 evidence="lyapunov-table"}: the regular estimate went from
 `{python} result["regular-25"]` to `{python} result["regular-100"]` per second, the
-chaotic one from `{python} result["chaotic-25"]` to
-`{python} result["chaotic-100"]`. So a lone number is not the evidence, the
+chaotic one was `{python} result["chaotic-25"]`,
+`{python} result["chaotic-50"]` and `{python} result["chaotic-100"]` after the
+three lengths, a spread of `{python} result["chaotic-spread"]`. Past about
+thirty seconds the chaotic values depend on the round-off of the machine: a
+change in the last digit of the start grows to the size of the motion by then,
+so another computer prints other values there, of the same size. So a lone number is not the evidence, the
 behaviour with the length of the run is. The chaotic value corresponds to a
 factor of $e$ in the separation every `{python} result["e-folding"]` s.
 
@@ -467,8 +472,9 @@ claim: the first seconds as a trajectory, and the exponent as a statistic.
   from regular to chaotic with the energy, and there is no single exponent for
   the pendulum.
 - The estimate is finite-time and finite-separation. For the chaotic start
-  the estimate settles to a few per cent between runs of different length and
-  between steps, not to the digits shown, and no confidence interval is
+  the estimate varies by about ten per cent between runs of different length
+  and between steps, and past about thirty seconds with the round-off of the
+  machine, not only in the digits shown, and no confidence interval is
   computed here.
 - The estimator follows one direction of the separation, the largest. A
   system has one exponent per direction, and their sum says how a volume of

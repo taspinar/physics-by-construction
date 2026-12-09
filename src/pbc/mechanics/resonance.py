@@ -226,11 +226,12 @@ def measured_resonance_curve(
 
 def half_power_width(omegas: ArrayLike, amplitudes: ArrayLike) -> float:
     """The width in rad/s of a resonance curve at half of its peak power,
-    where the power is proportional to the amplitude squared, by linear
-    interpolation between the samples on either side of the peak. The curve
-    must fall below half power on both sides of the highest sample."""
+    where the power the drag absorbs is proportional to the driving frequency
+    squared times the amplitude squared, by linear interpolation between the
+    samples on either side of the peak. The curve must fall below half power
+    on both sides of the highest sample."""
     omegas = np.asarray(omegas, dtype=np.float64)
-    power = np.asarray(amplitudes, dtype=np.float64) ** 2
+    power = (omegas * np.asarray(amplitudes, dtype=np.float64)) ** 2
     peak = int(np.argmax(power))
     half = power[peak] / 2.0
     below, above = power[: peak + 1], power[peak:]

@@ -322,8 +322,24 @@ excerpt(session.run_session, lines=[(133, 134), (154, 160)], interface=True)
 ### The score of a withheld experiment
 
 The score $d^2$ of the formula above, with the measurement's and the
-prediction's covariance; the docstring in the source records where its
-computation departs from the registered formula:
+prediction's covariance. The code does not form the sum and invert it. With
+$\Sigma_\text{pred} = J C J^\top$, where $J$ is the prediction's Jacobian
+and $C$ the inverse of the fit's information $C^{-1}$, and with
+$M = \Sigma_\text{meas}$, Woodbury's identity
+
+$$
+\begin{aligned}
+\left(M + J C J^\top\right)^{-1} &= M^{-1} \\
+&\quad - M^{-1} J \left(C^{-1} + J^\top M^{-1} J\right)^{-1} J^\top M^{-1}
+\end{aligned}
+$$
+
+gives the two terms the code computes. It needs the information itself, not
+its inverse, so it stays finite where a candidate's unidentified directions
+make the prediction's covariance many orders of magnitude larger than the
+measurement's. Where the fit's information is well conditioned the result is
+the registered formula; the docstring in the source records where the
+computation departs from it:
 
 ```{python}
 #| echo: false
