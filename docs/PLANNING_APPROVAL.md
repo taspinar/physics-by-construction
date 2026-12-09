@@ -5,7 +5,7 @@ Approved at: 2026-11-14T03:20:00Z
 Planning branch: planning/teaching-by-construction
 Change request: docs/changes/teaching-by-construction.md
 Final review: round 6, PASS, by claude (opus)
-Planning fingerprint: 566b050acb2461ed70efe28f75e40ee4bf851f0e
+Planning fingerprint: 6882548ab3a94417eb66a1faf71e16b39278cb6b
 
 Recorded by `scripts/finish-planning.sh`. The approval covers these planning
 documents. A change to the description, the requirements, a change request, or the
@@ -149,3 +149,32 @@ notes of decisions the owner had already taken.
   - Note: docs/roadmap.md:13409: *Note of the owner's decision of 2026-11-15 (https://github.com/taspinar/physics-by-construction/issues/543#issuecomment-6902942907).* The outcome of wave C0 above, "a full run that fits the timeout at 110 lessons (open: F113 paused, ADR 017 proposed, the interim gate under question 10)", is superseded history: the full run fits the one `build` job's timeout of 150 minutes up to 127 lessons, the complete planned curriculum (requirements question 23, Issue #543). F113 stays paused, a possible next step, and ADR 017 is not approved; the waves' order is unchanged.
   - Note: docs/roadmap.md:13512: *Note of the owner's decision of 2026-11-15 (https://github.com/taspinar/physics-by-construction/issues/543#issuecomment-6902942907).* The capacity gate of these
   - Note: docs/roadmap.md:13548: *Note of the owner's decision of 2026-11-15 (https://github.com/taspinar/physics-by-construction/issues/543#issuecomment-6902942907).* Questions 23 and 24 are
+- 2026-12-09T22:31:03Z: before the amendment below, merged work had updated the architecture or the ADRs since the approval, each change under its own review:
+  - 4ae82a3 F171 follow-up: the credit line of a measured figure wraps within the figure width (#557)
+  - 973c687 F141: Path 1 foundations, SA1 the experiment specification and SA2 building and verifying scientific simulation tools (#564)
+  - f28e09d F150: Path 3, AE4 independent scoring and sealed evaluation, AE5 robustness and statistical uncertainty, AE6 failure analysis and reviewer evaluation (#577)
+  - 8f378ac F146: Path 2, unknown systems and competing models, system identification, noise and identifiability (MD1, MD2, MD3, MD5) (#573)
+  - b812666 F142: Path 1, SA3 connecting simulators and instruments, SA4 measurement quality and multimodal observations (#572)
+  - d424a41 F144: Path 1, SA7 counterexamples and physical constraints, SA8 traceable explanations and experiment reports (#576)
+  - d5ee9ec F147: Path 2, MD4 state selection, MD6 hidden variables and failures of known laws, MD8 active experimental design, MD9 generalisation across systems (#583)
+  - 4322d58 F143: Path 1, SA5 a bounded experiment agent, SA6 adaptive and resumable measurement campaigns (#582)
+  - 011522a F153: Path 4, RR4 reproducible and resumable research pipelines, RR5 multi-agent investigation and scientific review (#588)
+  - fa7be81 F152: Path 4, RR1 generating and selecting research ideas, RR2 from a question to a research plan, RR3 literature, novelty, and evidence maps (#587)
+  - 6c6d528 Follow-up bundle: the review follow-ups of F141, F142, F143, F150, F152 and F153 (#600)
+  - dcc9b5f F154: Path 4, RR6 discrepancies, ablations, and follow-up experiments, RR7 independently checkable reports and research memory (#599)
+  - 84d1477 F140: the physical pilot with the Analog Discovery 3: live adapter, current envelope, watchdog, dataset ad3-rlc-pilot, and a go (#607)
+  - b3bf1d7 F22: agent-assisted theorem proving (lean/06, A proof an agent proposed) (#612)
+  - 62ca436 Follow-up bundle 2: RR6 specification identity (#606), live-export replay processing (#608), starter pin, docstring units parser (#611)
+  - 802c4a9 F145 part 1: the Autonomous Physics Lab product (three protocols, campaigns, square wave in the instrument contract) (#616)
+  - f6859ae F155 part 1: the Research Workspace and the COBE-FIRAS reproduction track (#621)
+  - 0e293d6 F155 part 3: the capstone page RR8 and the learner material of the Scientific Research Workspace (#640)
+  - ebd6ee0 F148 part 1: the System Discovery Lab on the simulator, with the registered results as computed (#645)
+  - 30b79fa Issue 662: ADR 022 decision 8 admits a second location for the registered results of a follow-up, with the committed-artifact check, its tests, and the documents (one total of 8 MiB over all products and locations; no results file added) (#665)
+  - c9298d2 Issue 667, part 1: the Scientific Agent Testbench product (Level 3) (#670)
+  - a86c585 Issue 642, part 2: the recorded data sets and the transfer scenario of the Discovery Lab (F148), their registered results, and the ADR 022 amendment (Level 3) (#683)
+  - 2028d7e Issue 676, D1: the descriptive module map docs/modules/, its generator and checks, and the addendum to ADR 020 decision 1 (Level 3) (#685)
+  - 8bd6dcb Issue 695 (early draft): the time limit of CI job code from 45 to 60 minutes (Level 3) (#696)
+  - 3d95963 Issue 667, part 2: the live evaluation, the capstone page AE7 of the Scientific Agent Testbench (F151), the learner documents, and the starter with a pending pin (Level 3) (#688)
+- 2026-12-09T22:31:03Z, feature/708-lesson-order-and-introductions: Issue 708: dated notes of the owner's decisions of 2026-12-09 (slot D14, path order, F163 delivery) and the ADR 013 addendum (changed: docs/architecture.md, docs/decisions/008-courses-and-methods-over-stable-strands.md, docs/decisions/013-eight-courses-and-the-reference-curriculum.md, docs/roadmap.md). Approved by the project owner with `finish-planning.sh --amend`, without an independent planning review.
+  - Note: docs/roadmap.md:11959: *Note of the owner's decision of 2026-12-09 (https://github.com/taspinar/physics-by-construction/issues/708#issuecomment-7565970528).* F163's remaining
+  - Note: docs/roadmap.md:13223: *Note of the owner's decision of 2026-12-09 (https://github.com/taspinar/physics-by-construction/issues/708#issuecomment-7565970528).* The lesson
