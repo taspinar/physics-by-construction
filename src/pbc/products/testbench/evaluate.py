@@ -754,10 +754,59 @@ def baselines_of(
     them."""
     if shared is None:
         return unit.baselines(instance)
-    key = (unit.id, instance.split, instance.repeat, instance.seed, split_digest)
+    key = baseline_key(unit, instance, split_digest)
     if key not in shared:
         shared[key] = unit.baselines(instance)
     return shared[key]
+
+
+def baseline_key(unit: tasks.Unit, instance: tasks.Instance, split_digest: str):
+    """The key of ``instance``'s baselines in the dictionary ``baselines_of``
+    shares."""
+    return (unit.id, instance.split, instance.repeat, instance.seed, split_digest)
+
+
+def baseline_instances(
+    unit: tasks.Unit,
+    development: list[tasks.Instance],
+    sealed_instance: tasks.Instance | None,
+) -> list[tasks.Instance]:
+    """The instances whose baselines the evaluation reports: the
+    development ones and the sealed one. The questions' baselines are the
+    same on every instance, so only their first is reached."""
+    reached = development[:1] if isinstance(unit, tasks.QuestionUnit) else development
+    return [*reached, *([sealed_instance] if sealed_instance else [])]
+
+
+def baseline_jobs(
+    config: EvaluationConfig, units: Sequence[str] | None = None
+) -> list[tuple[tuple, tuple]]:
+    """Every baseline computation that ``evaluate`` of ``units`` makes, as
+    its key in the shared dictionary (``baselines_of``) and the argument of
+    ``baseline_job``, so that a caller can compute them beforehand."""
+    sealed_split = tasks.load_sealed(config.sealed)
+    split_digest = digest_value(sealed_split)
+    found = []
+    for unit_id in tuple(units) if units else config.units:
+        unit = tasks.UNITS[unit_id]
+        for instance in baseline_instances(
+            unit, *instances(config, sealed_split, unit_id)
+        ):
+            job = (config, sealed_split, unit_id, instance.split, instance.repeat)
+            found.append((baseline_key(unit, instance, split_digest), job))
+    return found
+
+
+def baseline_job(job: tuple) -> list[tasks.Baseline]:
+    """The baselines of the instance a job of ``baseline_jobs`` names,
+    computed by its unit as ``evaluate`` computes them."""
+    config, sealed_split, unit_id, split, repeat = job
+    development, sealed_instance = instances(config, sealed_split, unit_id)
+    if split == SEALED:
+        instance = sealed_instance
+    else:
+        instance = next(i for i in development if i.repeat == repeat)
+    return tasks.UNITS[unit_id].baselines(instance)
 
 
 def evaluate(
@@ -767,6 +816,7 @@ def evaluate(
     earlier: bool = True,
     units: Sequence[str] | None = None,
     baselines: dict[tuple, list[tasks.Baseline]] | None = None,
+    with_report: bool = True,
 ) -> dict[str, Any]:
     """Evaluate the candidate of ``config`` from its committed traces and
     write the export to ``out_dir``; returns the content of ``run.json``.
@@ -774,7 +824,9 @@ def evaluate(
     reported apart (``pbc.products.testbench.earlier``). ``baselines``, a
     dictionary the caller keeps, shares the baselines between evaluations
     of the same instances in one process (``baselines_of``); without it
-    every evaluation computes its own."""
+    every evaluation computes its own. ``with_report=False`` leaves out the
+    report and its figures, for a caller that reads only the returned
+    content; nothing else of the export changes."""
     from pbc.products.testbench import report
 
     chosen = tuple(units) if units else config.units
@@ -823,10 +875,7 @@ def evaluate(
             )
             prior = (result.id,)
             results.append(result)
-        # The questions' baselines are the same on every instance.
-        reached = (
-            development[:1] if isinstance(unit, tasks.QuestionUnit) else development
-        )
+        reached = baseline_instances(unit, development, None)
         dev_baselines = [
             b for i in reached for b in baselines_of(unit, i, split_digest, baselines)
         ]
@@ -919,7 +968,8 @@ def evaluate(
         json.dumps(data, indent=1, default=_json) + "\n", encoding="utf-8"
     )
     data = json.loads((out_dir / "run.json").read_text(encoding="utf-8"))
-    report.write_report(data, out_dir)
+    if with_report:
+        report.write_report(data, out_dir)
     return data
 
 

@@ -2092,8 +2092,27 @@ provider client, and no live adapter is reached. Its lesson order in
 
 **The learner material.** `products/testbench/README.md` (the brief and the
 scientific acceptance criteria), `WORKFLOW.md`, `RUBRIC.md`, `ROUTES.md`,
-and the starter `products/testbench/starter/` with a `pending` pin: one
-marked place, the candidate's client, and five tests that record its runs
-through the harness offline and evaluate them. The `starters` check runs
-them against the current tree and names the skip at the pin; the first pin
-bump follows the merge of this part.
+and the starter `products/testbench/starter/`: one marked place, the
+candidate's client, and five tests that record its runs through the
+harness offline and evaluate them. The `starters` check runs them against
+the current tree and at the pin. Its pin was `pending` until the first pin
+bump after part 2 (2026-12-09), which set it to
+3d9596388cc2a7bd017f4cf8643a94e40e58c2bc, the commit of part 2 on `main`,
+and ended the skip of the check at the pin.
+
+**The render time of the page** (the follow-up of part 2, 2026-12-09). The
+CI run of `main` on the commit of part 2 rendered AE7 in 66.9 s against the
+60 s limit of a lesson page. About half of the experiment's time went to
+the baselines: grid and random probing with least-squares fits on every
+discovery instance, and whole scripted campaigns on the lab tasks. They
+are computed by `pbc.products.testbench.tasks`, which is part of the
+frozen candidate's code digest and does not change. The page's experiment
+now computes them in worker processes while the evaluation replays the
+candidate's runs (`BaselinesAhead`). The product only names the
+computations (`evaluate.baseline_jobs`, `evaluate.baseline_job`) and still
+imports no process module (`tests/unit/test_products_boundary.py`). Each
+baseline is a function of its instance alone, so the values are the ones
+computed one after the other, and tests compare the two. The two scripted
+versions of the regression no longer write a report that nothing reads
+(`with_report=False`). No number, table, figure, or sentence of the page
+changed, and the limit, the budget, and the test are unchanged.

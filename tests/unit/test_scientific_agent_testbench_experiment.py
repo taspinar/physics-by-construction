@@ -152,3 +152,49 @@ def test_the_zero_error_count_takes_the_hidden_world_experiments_only(results):
         assert float(rows[unit][3]) > 0, unit
         assert rows[unit][4] == "yes", unit
     assert 0 < int(found["numbers"]["zero-error-runs"]) <= 6
+
+
+def test_the_baselines_computed_ahead_are_those_computed_one_after_the_other(
+    tmp_path,
+):
+    """The baselines the page computes in other processes, while the
+    evaluation replays the runs, give the evaluation every number it
+    computes alone, for a hidden world and a lab task with their sealed
+    instances; after the block nothing is pending."""
+    from pbc.mechanics.experiments.scientific_agent_testbench import (
+        PLACEHOLDER_EVALUATION,
+        BaselinesAhead,
+    )
+    from pbc.products.testbench import evaluate
+
+    config = evaluate.load_config(PLACEHOLDER_EVALUATION)
+    units = ["discovery-projectile", "lab-led-pair"]
+    alone = evaluate.evaluate(
+        config, tmp_path / "alone", earlier=False, units=units, with_report=False
+    )
+    with BaselinesAhead(config, workers=2, units=units) as shared:
+        ahead = evaluate.evaluate(
+            config,
+            tmp_path / "ahead",
+            earlier=False,
+            units=units,
+            baselines=shared,
+            with_report=False,
+        )
+    for part in ("baselines", "units", "finals", "attempts"):
+        assert ahead[part] == alone[part], part
+    assert all(isinstance(found, list) for found in dict.values(shared))
+    assert len(shared) == len(evaluate.baseline_jobs(config, units))
+
+
+def test_an_error_beside_the_baselines_computed_ahead_is_raised():
+    from pbc.mechanics.experiments.scientific_agent_testbench import (
+        PLACEHOLDER_EVALUATION,
+        BaselinesAhead,
+    )
+    from pbc.products.testbench import evaluate
+
+    config = evaluate.load_config(PLACEHOLDER_EVALUATION)
+    ahead = BaselinesAhead(config, workers=2, units=["discovery-projectile"])
+    with pytest.raises(RuntimeError, match="the evaluation failed"), ahead:
+        raise RuntimeError("the evaluation failed")
