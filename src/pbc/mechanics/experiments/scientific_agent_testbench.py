@@ -129,9 +129,85 @@ def versions(
                 earlier=False,
                 units=REGRESSION_UNITS,
                 baselines=baselines,
+                # The comparison reads the returned records; no report.
+                with_report=False,
             )
         )
     return found[0], found[1]
+
+
+# -- the baselines, computed beside the replays --------------------------------
+
+
+class _Ahead(dict):
+    """Baselines by their key in ``evaluate.baselines_of``; one that a
+    worker process is still computing is waited for when it is read."""
+
+    def __getitem__(self, key):
+        from concurrent.futures import Future
+
+        found = super().__getitem__(key)
+        if isinstance(found, Future):
+            found = found.result()
+            self[key] = found
+        return found
+
+
+class BaselinesAhead:
+    """``with BaselinesAhead(config) as shared``: a dictionary of baselines
+    for ``evaluate(..., baselines=shared)``, whose every entry of
+    ``config``'s evaluation (of ``units``, by default all) is computed in
+    ``workers`` other processes (by default as many as this process may
+    use) while the block replays the candidate's runs, so the render of the
+    page waits only for a baseline not yet done. Each is computed by the
+    product's own code from its instance alone (``evaluate.baseline_job``),
+    so the values are those computed one after the other. The product
+    imports no process module (``tests/unit/test_products_boundary.py``);
+    the workers are this page's. After the block every entry is
+    computed."""
+
+    def __init__(self, config, workers: int | None = None, units=None):
+        import os
+
+        self.jobs = evaluate.baseline_jobs(config, units)
+        self.workers = workers or os.process_cpu_count() or 1
+        self.shared = _Ahead()
+        self.pool = None
+
+    def __enter__(self) -> dict:
+        import multiprocessing
+        from concurrent.futures import ProcessPoolExecutor
+
+        if self.workers <= 1 or len(self.jobs) <= 1:
+            return self.shared
+        # The workers are forked from one server that has imported the
+        # evaluator once, instead of each importing it again; where there is
+        # no such server (Windows), each worker imports it.
+        if "forkserver" in multiprocessing.get_all_start_methods():
+            context = multiprocessing.get_context("forkserver")
+            context.set_forkserver_preload([evaluate.__name__])
+        else:
+            context = multiprocessing.get_context("spawn")
+        self.pool = ProcessPoolExecutor(
+            min(self.workers, len(self.jobs)), mp_context=context
+        )
+        # The lab tasks' baselines run whole campaigns, the longest: first.
+        for key, job in sorted(
+            self.jobs,
+            key=lambda j: not isinstance(tasks.UNITS[j[1][2]], tasks.LabUnit),
+        ):
+            self.shared[key] = self.pool.submit(evaluate.baseline_job, job)
+        return self.shared
+
+    def __exit__(self, kind, error, trace) -> None:
+        if self.pool is None:
+            return
+        if error is not None:
+            self.pool.shutdown(cancel_futures=True)
+            return
+        with self.pool:
+            # Reading an entry waits for its worker and keeps its value.
+            self.shared.update({key: self.shared[key] for key in self.shared})
 
 
 # -- tables and numbers --------------------------------------------------------
@@ -510,9 +586,13 @@ def run() -> Experiment:
     experiment = Experiment()
     with tempfile.TemporaryDirectory() as directory:
         base = Path(directory)
-        shared: dict = {}
-        data = live(base / "live", shared)
-        first, second = versions(base / "versions", shared)
+        # The baselines are computed in other processes while the
+        # evaluations replay the runs; both versions run on the live
+        # evaluation's instances, so they find them too.
+        config = evaluate.load_config(LIVE_EVALUATION)
+        with BaselinesAhead(config) as shared:
+            data = live(base / "live", shared)
+            first, second = versions(base / "versions", shared)
     development_table(experiment, data)
     cost_table(experiment, data)
     sealed_table(experiment, data)

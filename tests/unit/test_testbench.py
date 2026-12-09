@@ -1251,3 +1251,24 @@ def test_shared_baselines_are_those_each_evaluation_computes(config, tmp_path):
     other = evaluate.baselines_of(unit, instance, "another sealed split", shared)
     assert len(shared) == len(keys) + 1
     assert other is not None
+
+
+def test_the_baseline_jobs_are_the_computations_of_an_evaluation(config, tmp_path):
+    """``baseline_jobs`` names exactly the baselines an evaluation computes,
+    by their keys in the shared dictionary, and ``baseline_job`` computes
+    each as the evaluation did: a caller may compute them beforehand (the
+    page AE7 does, in other processes) and change no number."""
+    units = ["questions-text", "discovery-projectile", "lab-led-pair"]
+    shared: dict = {}
+    evaluate.evaluate(
+        config,
+        tmp_path / "out",
+        earlier=False,
+        units=units,
+        baselines=shared,
+        with_report=False,
+    )
+    jobs = evaluate.baseline_jobs(config, units)
+    assert [key for key, _ in jobs] == list(shared)
+    for key, job in jobs:
+        assert evaluate.baseline_job(job) == shared[key], key
