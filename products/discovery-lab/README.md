@@ -442,6 +442,25 @@ expected outcome, which names no type.
   were displayed (two rows of R2's `measurements.csv`, the G1 column of
   both R3 runs, about 30 raw sample rows of the pilot); nothing was
   computed from them, and the report states it as a limitation.
+- **Numerical instability of practically unidentifiable fits and
+  candidates** is a known limitation that stays (removing it would change
+  the registered method and is outside the scope of 1.0). Where a fit is
+  near-degenerate or a direction of it is practically unidentified, rounding
+  differences of about 1e-9 between processors can move a refinement to
+  another local minimum or set a withheld score, so a session-level result
+  (an outcome, the number of readings, a withheld category) can differ
+  between platforms; the registered results and the identity of F.9 (i)
+  hold on the recording platform (macOS arm64), and the registered
+  conclusions hold on every platform measured (Issue #702). For the blind
+  runs this means: the withheld category of a frozen candidate that is not
+  identifiable can differ between platforms through numerical instability,
+  as for candidate F6 in the simulated pilot of Issue #699 ("failed" on
+  macOS arm64, "partly not evaluable" on the Linux CI runners), with no
+  change of the registered method. The follow-up's small-case test
+  therefore compares the identity part with sessions computed on the
+  running machine, exactly on the five fields; the link of the Linux
+  deviations with specific processor types is strongly supported by the
+  archived platform analysis, not directly proven.
 - The transfer exercise (part 2b) is the exact thermal-electrical RC
   analogy in simulation: it supports no claim about other mathematical
   structures, real thermal data, or physical understanding beyond the

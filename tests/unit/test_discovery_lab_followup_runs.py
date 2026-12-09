@@ -9,6 +9,7 @@ of the runs in a temporary directory, and the calibration and the
 calibration subset are stood in for by part 1's values.
 """
 
+import copy
 import gzip
 import hashlib
 import json
@@ -470,6 +471,89 @@ def fake_archive(directory: Path, run: rg.Run, seed: int, k: int) -> None:
     )
 
 
+# Issue 702 (the owner's decision of 2026-12-09, option A): F.9 (i)
+# registers the identity with part 1's files on the recording platform
+# (macOS arm64) only, and sessions with F4 differ between Linux processors
+# (the addendum to registration 14). The small case therefore compares the
+# identity part's sessions with reference sessions computed on the running
+# machine, the five fields exactly. The reference is computed here, one
+# session at a time with the session engine and part 1's thresholds and
+# couplings, without ``followup_runs`` (not its parts, its ``run_sessions``,
+# nor the writers ``controls.run`` and ``compare.run`` it calls), so that
+# the orchestration under test is not its own reference.
+IDENTITY_FIELDS = ("outcome", "decided", "tie_group", "label", "readings")
+
+
+def as_stored(summary: dict) -> dict:
+    """A session's five fields as a results file stores them (JSON)."""
+    found = json.loads(json.dumps(summary, default=controls._plain))
+    return {name: found[name] for name in IDENTITY_FIELDS}
+
+
+def reference_sessions(config: Config) -> dict:
+    """The five fields of every session the identity part computes under
+    ``config`` (SS, the exploratory seeds, the withheld route of 9a),
+    computed on this machine, by (kind, run, strategy, seed); the
+    strategy of a control is "", as its entry has none."""
+    calibration = registered("calibration.json")
+    digest = calibrate.digest(REGISTERED / "calibration.json")
+    found = {}
+    for run in controls.all_runs():
+        if not config.wanted(run.key) or run.key == "C5":
+            continue
+        th = calibrate.thresholds(run.scenario, calibration)
+        for seed in config.exploratory:
+            result = controls.session_of(run, seed, th, digest, evaluability=True)
+            found[("controls", run.key, "", seed)] = as_stored(result.summary())
+    couplings = registered("comparison.json")["couplings"]
+    ks = {float(m): v["k"] for m, v in couplings.items()}
+    for run in rg.comparison_runs(ks):
+        if not config.wanted(run.key):
+            continue
+        th = calibrate.thresholds(run.scenario, calibration)
+        for strategy in rg.STRATEGIES:
+            for seed in config.exploratory:
+                result = session.run_session(
+                    run.scenario, rg.Private(run.truth, seed), strategy, th,
+                    digest, evaluability=True,
+                )  # fmt: skip
+                key = ("comparison", run.key, strategy, seed)
+                found[key] = as_stored(result.summary())
+    return found
+
+
+def with_reference(reference: dict) -> tuple[dict, list]:
+    """Part 1's controls and comparison files as registered, except that
+    the five fields of every session in ``reference`` are the reference's;
+    and the sessions whose registered fields differ from the reference
+    (reported, never asserted: a property of the platform)."""
+    files, differing = {}, []
+    for kind, name in (("controls", controls.FILE), ("comparison", compare.FILE)):
+        data = copy.deepcopy(registered(name))
+        for entry in data["entries"]:
+            for stored in entry.get("sessions", []):
+                key = (kind, entry["key"], entry.get("strategy", ""), stored["seed"])
+                if key in reference:
+                    if any(stored[f] != reference[key][f] for f in IDENTITY_FIELDS):
+                        differing.append(key)
+                    stored.update(reference[key])
+        files[name] = data
+    return files, differing
+
+
+def part1_as(monkeypatch, files: dict) -> None:
+    """``Context.part1`` reads ``files`` instead of part 1's files of the
+    same name (the identity part's comparison only)."""
+    original = followup_runs.Context.part1
+
+    def part1(self, name):
+        if name in files:
+            return copy.deepcopy(files[name])
+        return original(self, name)
+
+    monkeypatch.setattr(followup_runs.Context, "part1", part1)
+
+
 def every_part_on_a_small_case(tmp_path, monkeypatch):
     stand_ins(monkeypatch)
     monkeypatch.setattr(followup_runs, "check_archive", lambda archive: None)
@@ -506,7 +590,13 @@ def every_part_on_a_small_case(tmp_path, monkeypatch):
     }
     assert calibrate.method_of(ms5) == rg.MS5
 
-    entry = part("identity")
+    reference = reference_sessions(config)
+    assert len(reference) == 1 + 1 + 3
+    files, differing = with_reference(reference)
+    print(f"small-case sessions of this machine unlike part 1's files: {differing}")
+    with monkeypatch.context() as patched:  # the identity part only
+        part1_as(patched, files)
+        entry = part("identity")
     assert entry["status"] == "completed" and not entry.get("identity_failed")
     identity = json.loads((results / "identity.json").read_text())
     assert identity["identical"] and identity["sessions_compared"] == 1 + 1 + 3
@@ -752,6 +842,57 @@ def every_part_on_a_small_case(tmp_path, monkeypatch):
     }
     assert manifest["compressed"] == followup_runs.COMPRESSED_STATEMENT
     return results, manifest
+
+
+def test_a_difference_from_the_reference_fails_the_identity_and_stops_the_rest(
+    tmp_path, monkeypatch
+):
+    """Issue 702, condition 3: the real identity part, against a reference
+    with one field forced to differ, ends failed with that difference, and
+    F.10 (A) stops every later part."""
+    stand_ins(monkeypatch)
+    config = Config(
+        keys=("C2a",),
+        exploratory=(1,),
+        confirmatory=(41,),
+        calibration_runs=(run_of("C2a"),),
+        ci_seeds=(1,),
+    )
+    reference = reference_sessions(config)
+    key = ("controls", "C2a", "", 1)
+    assert list(reference) == [key]
+    computed = reference[key]["readings"]
+    reference[key] = reference[key] | {"readings": computed + 1}
+    files, _ = with_reference(reference)
+    results = tmp_path / "results"
+    assert run_part("calibration", results, config, quiet)["ms5_usable"] is True
+    with monkeypatch.context() as patched:
+        part1_as(patched, files)
+        entry = run_part("identity", results, config, quiet)
+    assert entry["status"] == "failed" and entry["identity_failed"] is True
+    identity = json.loads((results / "identity.json").read_text())
+    assert identity["identical"] is False and identity["sessions_compared"] == 1
+    assert identity["differences"] == [
+        {
+            "run": ["C2a", ""],
+            "seed": 1,
+            "field": "readings",
+            "part1": computed + 1,
+            "recomputed": computed,
+        }
+    ]
+    for name in NAMES[2:]:
+        with pytest.raises(Refused, match=r"F\.10 \(A\)"):
+            run_part(name, results, config, quiet)
+    with pytest.raises(Refused, match=r"F\.10 \(A\)"):
+        run_part(
+            "environment", results, config, quiet, out=tmp_path / "runner",
+            runner="linux-arm64", attempt=1,
+        )  # fmt: skip
+    assert not (tmp_path / "runner").exists()
+    manifest = manifest_of(results)
+    assert [p["part"] for p in manifest["parts"]] == ["calibration", "identity"]
+    assert followup_runs.remaining_parts(followup_runs.recorded(manifest)) == []
 
 
 @pytest.fixture(scope="module")
