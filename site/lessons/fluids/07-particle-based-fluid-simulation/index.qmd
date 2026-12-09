@@ -259,8 +259,8 @@ neighbours does not reduce.
 ```{python}
 #| label: fig-particle-gradient
 #| echo: false
-#| fig-cap: "On a lattice, particles converge like a grid; on disordered particles they do not converge at all. The plain sum gets worse as the spacing shrinks, and the difference form stalls."
-#| fig-alt: "Log-log plot of the largest gradient error against the spacing. The grid's central difference and the particles on a lattice fall together, parallel to a thin reference line of slope two. The plain sum on disordered particles rises as the spacing shrinks, and the difference form on disordered particles stays nearly flat, far above the lattice."
+#| fig-cap: "On a lattice, particles converge at the order of a grid, with a larger error at the same spacing; on disordered particles they do not converge at all. The plain sum gets worse as the spacing shrinks, and the difference form stalls."
+#| fig-alt: "Log-log plot of the largest gradient error against the spacing. The grid's central difference and the particles on a lattice fall in parallel, the lattice line well above the grid's, both parallel to a thin reference line of slope two. The plain sum on disordered particles rises as the spacing shrinks, and the difference form on disordered particles stays nearly flat, far above the lattice."
 #| fig-status: simulated
 result.show("fig-particle-gradient")
 ```

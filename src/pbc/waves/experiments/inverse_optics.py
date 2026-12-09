@@ -287,7 +287,7 @@ def draw_degeneracy(s, counts, result) -> Figure:
         linestyle="--",
         label="d / lambda as fitted",
     )
-    ax.set_ylim(seps[0], seps[-1])
+    ax.set_ylim(seps[0] * 1e6, seps[-1] * 1e6)
     ax.set_xlabel("assumed wavelength (nm)")
     ax.set_ylabel("separation d (µm)")
     ax.legend(fontsize=7, loc="upper left")

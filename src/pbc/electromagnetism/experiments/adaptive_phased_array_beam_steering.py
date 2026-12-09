@@ -451,7 +451,7 @@ def degradation(experiment: Experiment):
         rows.append(
             (
                 bits,
-                -db(m**2),
+                -db(expected_main / main_power),
                 -db(toward.mean() / main_power),
                 db(expected_null / expected_main),
                 db(away.mean() / toward.mean()),
@@ -523,15 +523,14 @@ def degradation(experiment: Experiment):
         rows,
         [
             ("rms phase error", "deg", ".0f"),
-            ("gain change, expected", "dB", ".4f"),
-            ("gain change, mean", "dB", ".4f"),
+            ("gain loss, expected", "dB", ".4f"),
+            ("gain loss, mean", "dB", ".4f"),
             ("null depth, expected", "dB", ".2f"),
             ("null depth, mean", "dB", ".2f"),
         ],
         f"The design beam with random channel errors, a relative amplitude "
         f"error of rms 0.02 and the phase error of each row, {DRAWS} realised "
-        f"arrays per row, against the exact expectation; a negative change "
-        f"is a loss.",
+        f"arrays per row, against the exact expectation.",
     )
     experiment.number(
         "channel-null-gap", max(abs(row[4] - row[3]) for row in rows), ".2f"

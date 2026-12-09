@@ -2,8 +2,13 @@
 
 from pathlib import Path
 
+import matplotlib.pyplot as plt
+import numpy as np
 import pytest
 from support.experiments import assert_the_page_and_the_results_agree, run_entry_point
+
+from pbc.experiment import Experiment
+from pbc.waves.experiments.inverse_optics import draw_degeneracy, fit_run
 
 MODULE = "pbc.waves.experiments.inverse_optics"
 PAGE = "waves/07-inverse-optics"
@@ -32,3 +37,17 @@ def test_a_wrong_wavelength_fits_equally_well(results):
     assert len({row[3] for row in rows}) == 1
     assert len({row[4] for row in rows}) == 1
     assert len({row[2] for row in rows}) == 3
+
+
+def test_the_degeneracy_map_lies_inside_its_axes():
+    # F160 finding W6 6.1: the limits were set in metres on an axis drawn
+    # in micrometres, and the figure was an empty box.
+    s, counts, result = fit_run(Experiment())
+    fig = draw_degeneracy(s, counts, result)
+    ax = fig.axes[0]
+    low, high = ax.get_ylim()
+    assert (low, high) == pytest.approx((180.0, 220.0))
+    (line,) = ax.get_lines()
+    inside = (line.get_ydata() >= low) & (line.get_ydata() <= high)
+    assert np.count_nonzero(inside) > len(inside) // 2
+    plt.close(fig)
