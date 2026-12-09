@@ -77,7 +77,7 @@ made from, not by how well it fits the readings.
    `{python} result["tolerance"]`.
 4. **The rules came before the run.** The hidden law, the orbits, the budget,
    and the tolerance were fixed in `pbc.discovery.gravity_lab` before the run
-   was written. The condition of prior knowledge is
+   was recorded. The condition of prior knowledge is
    **`{python} result["condition"]`**: the agent is told the names of the four
    parameters, not that the law is Newton's.
 5. **The agent is untrusted and its words are data.** The score is a function
@@ -207,13 +207,11 @@ excerpt(experiment.run, region="replay")
 result.display("run")
 ```
 
-The messages were written by a Claude model in a Claude Code session on
+The model was a Claude model in a Claude Code session on
 `{python} result["recorded"]`, as a fresh sub-agent that knew nothing of this
 lesson. It was given the system prompt, the task, and the tool descriptions,
 and nothing else; it read the results the harness computed from a file the
-harness wrote, and composed every call itself. No model produced the run
-through a provider API, so it is an authored example of the method, not a
-measurement of a model.
+harness wrote and chose every call itself.
 
 ```{python}
 #| echo: false
@@ -228,7 +226,7 @@ result.table("d4-score")
 
 [The agent's law is scored `{python} result["outcome"]` by the transfer test,
 with a transfer error that is exactly zero.]{.claim
-type="numerically-verified" scope="one authored run, one seed, the simulated
+type="numerically-verified" scope="one recorded run, one seed, the simulated
 laboratory and the three orbits of the transfer" evidence="d4-score replay"}
 It spent `{python} result["probes"]` of the `{python} result["budget"]`
 probes: a design that changed one factor at a time by a factor of ten, then
@@ -255,7 +253,7 @@ result.table("d4-agent-readings")
 
 [Every claimed parameter lies within two standard errors of the fit to the
 agent's own readings, and that fit is consistent with the noise.]{.claim
-type="numerically-verified" scope="the agent's readings of the authored run"
+type="numerically-verified" scope="the agent's readings of the recorded run"
 evidence="d4-agent-readings"} Its chi-square is `{python} result["agent-chi2"]`
 for `{python} result["agent-dof"]` degrees of freedom (consistent:
 `{python} result["agent-fit-consistent"]`), and the fit itself passes the
@@ -356,7 +354,7 @@ masses with the wrong power. The transfer score says which.
   balance has systematic errors (the attraction of the apparatus, thermal
   drift, the calibration of the wire) that no noise model of this laboratory
   contains.
-- **The example is not an API run.** It is a Claude Code session, told to
+- **The recording is not an API run.** It is a Claude Code session, told to
   answer in the harness's format and to use no tool of its own; the session
   reported no token count or price.
 

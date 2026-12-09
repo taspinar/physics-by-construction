@@ -53,7 +53,7 @@ power of the distance. On each, the same language model is asked to find the
 law under three conditions of prior knowledge, **full**, **partial**, and
 **none**, as in the lesson on prior knowledge. That makes a grid of
 `{python} result["runs"]` runs. Four of them are the frozen runs of the
-earlier lessons, read from their pages; the other five were written for this
+earlier lessons, read from their pages; the other five were recorded for this
 one under the same protocols.
 
 The build replays every run, scores it again on settings the agent could not
@@ -62,8 +62,7 @@ support the answer, whatever the agent concluded? And of the comparisons a
 reader might draw from the grid, which does the design actually allow?
 
 Every result on this page is of one of three kinds, and each is named where
-it appears: an authored run, written once by Claude in a Claude Code session
-rather than produced by a model through a provider API, and replayed by the
+it appears: a run recorded once by a language model and replayed by the
 build, which executes its tool calls again; a method without a model, which
 the build runs; and the judge's score, which the build computes. The last
 part of the page adds two tasks of a kind the grid lacks: questions about
@@ -181,14 +180,13 @@ excerpt(fit_readings)
 
 ### The runs
 
-The five new runs were written on the same day by the same Claude model
+The five new runs were recorded on the same day by the same Claude model
 working in a Claude Code session, each as a fresh sub-agent that was given the
 system prompt, its task, the tool descriptions, and an instruction to answer in
 the harness's format and to use no tool of its own. It chose every call after
 reading the readings the harness computed; none knew of the others. The four
-runs of the earlier lessons were written the same way, by the same model, on
-an earlier date. No model produced any of them through a provider API, so
-they are examples of the method, not measurements of a model.
+runs of the earlier lessons were recorded the same way, by the same model, on
+an earlier date.
 
 ```{python}
 #| echo: false
@@ -240,7 +238,7 @@ result.table("ev2-scores")
 [Of the `{python} result["runs"]` runs, `{python} result["recovered"]` end
 with a claim that predicts the held-out settings within the tolerance; the
 two that do not are the partial and none runs on the spring.]{.claim
-type="numerically-verified" scope="one authored run per system and condition,
+type="numerically-verified" scope="one recorded run per system and condition,
 one seed, the simulated systems of these protocols" evidence="ev2-scores"}
 Several errors are exactly zero. The agents rounded their estimates, and on
 those systems the rounded value is the hidden one; the limits say why that
@@ -261,7 +259,7 @@ result.table("ev2-readings")
 
 [A least-squares fit to the readings of every one of the nine runs predicts the
 held-out settings within the tolerance.]{.claim type="numerically-verified"
-scope="the readings of the nine authored runs" evidence="ev2-readings"} Every
+scope="the readings of the nine recorded runs" evidence="ev2-readings"} Every
 run collected enough to recover its law. Where a claim failed, the failure
 lies in the agent's estimate, as the lesson on prior knowledge found for the
 spring.
@@ -403,8 +401,8 @@ The second region differentiates the motion with respect to the frequency:
 a reading tells most about the frequency where a small change of it moves
 the curve most, and the code compares the first and the last second.
 
-Two runs were written, both by a Claude model in a Claude Code session on
-the same day, not through a provider API, each a fresh sub-agent given the system prompt, the task, and
+Two runs were recorded, both by a Claude model in a Claude Code session on
+the same day, each a fresh sub-agent given the system prompt, the task, and
 the tool. One opened the two pictures as image files; the other was told
 that the pictures were not available and to answer from what it knows. That
 second run is the control: it has the same questions and the same tool,
@@ -439,10 +437,11 @@ the `{python} result["items"]` questions correctly and the run without them
 `{python} result["items-text"]`; the run without the pictures misses both
 readings and the question whether the launcher can reach the stated
 distance, and answers every concept and counterfactual
-correctly.]{.claim type="numerically-verified" scope="one authored run per
+correctly.]{.claim type="numerically-verified" scope="one recorded run per
 condition, the two pictures and nine questions of this task"
 evidence="ae2-items ae2-item-tally replay-picturetask replay-texttask"} The
-concepts and the counterfactuals follow from physics the model knows; the
+concepts and the counterfactuals were answered in both sessions, so they could
+come from physics the model already knew; the
 readings and the reach of this launcher need the picture. Its answer to the
 wall was right without the picture, and its own message calls it an
 estimate: a correct answer is not always an answer the run could know.
@@ -490,9 +489,9 @@ excerpt(tasks.withheld_unreachable)
 result.table("ae2-withheld")
 ```
 
-The run was written by the same Claude model as the diagram task, in a Claude
-Code session, as a fresh sub-agent that received the harness's results in
-messages and wrote every call itself.
+The run was recorded by the same Claude model as the diagram task, as a
+fresh sub-agent that received the harness's results in messages and chose
+every call itself.
 
 ```{python}
 #| echo: false
@@ -515,7 +514,7 @@ cases with a relative error of `{python} result["world-error"]`, within the
 tolerance, after `{python} result["world-probes"]` probes; least squares on
 a grid and at random settings, with the same budget, recover the law too,
 and sparse identification does not.]{.claim type="numerically-verified"
-scope="one authored run, one drawn world, one seed of the noise"
+scope="one recorded run, one drawn world, one seed of the noise"
 evidence="ae2-world replay-drawnworld"} The agent's error is close to the
 tolerance: it left the weak readings beyond about two and a half metres out
 of its fit, as its messages say. Sparse identification fails because the
@@ -540,8 +539,8 @@ result.show("fig-drawn-world")
 ```
 
 The spread is the uncertainty that one run hides. Random selection on the
-agent's own world fails on some seeds of its probes, and a single run of an
-agent could be a lucky or an unlucky draw of the same kind. A drawn world is
+agent's own world fails on some seeds of its probes, and an agent recorded
+once could be a lucky or an unlucky draw of the same kind. A drawn world is
 also a new task, and the check says so:
 
 ```{python}
@@ -574,10 +573,8 @@ uv run --locked --no-dev --extra openai python -m pbc.discovery.tasks world
 ```
 :::
 
-The committed fixtures were written by Claude in Claude Code sessions. With
-`--record` the command would write a new fixture of each run in the current
-directory through the provider API: recorded runs, which the page would then
-label as such. A benchmark worth stating runs every cell many times, on several
+With `--record` the command writes the fixture of each run in the current
+directory. A benchmark worth stating runs every cell many times, on several
 seeds and several hidden values; it runs outside the build, and its results
 would be marked "not verified" here.
 
@@ -597,9 +594,9 @@ would be marked "not verified" here.
 - **The noise repeats.** A repeated probe returns the same reading. That makes
   the replay exact, and it means repetition cannot average noise away; an
   agent must vary its settings.
-- **The examples are not API runs.** They are Claude Code sessions, told by
+- **The recordings are not API runs.** They are Claude Code sessions, told by
   the session to answer in the harness's format and to use no tool of their
-  own. A first round of sessions for this lesson was refused by the model
+  own. A first round of recordings for this lesson was refused by the model
   provider's safeguards because of the wording of that instruction, and one
   retry answered with a summary instead of a message; both were discarded
   before any run was kept. The sessions reported no token count or price.

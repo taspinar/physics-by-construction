@@ -7,7 +7,7 @@ the committed runs itself, a candidate's report of a score it did not
 achieve fails, an edited fixture is invalid, and the final evaluation is
 bound to the frozen candidate: the cases of the pilot's tests, run here on
 copies of the fixtures in a temporary directory. On the spring of D2
-(``pbc.evidence.sealed``), three authored runs are evaluated in development,
+(``pbc.evidence.sealed``), three recorded runs are evaluated in development,
 the best is selected and frozen, and it is evaluated once on a sealed split
 of later times. Run it as a program to write the figure and numbers of the
 page:
@@ -263,7 +263,7 @@ def sealed_table(experiment: Experiment, ledger: Ledger) -> None:
             ("selected and frozen", "", ""),
             ("error on the sealed split", "", ""),
         ],
-        "D2's three authored runs on the spring: the development evaluation"
+        "D2's three recorded runs on the spring: the development evaluation"
         " decided the selection; the sealed split was scored once, for the"
         " frozen candidate only.",
     )

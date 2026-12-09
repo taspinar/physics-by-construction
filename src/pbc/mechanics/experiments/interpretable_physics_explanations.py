@@ -2,7 +2,7 @@
 
 A model predicts four quantities of a particle falling with linear drag,
 with an interval, a unit, and an explanation chosen from candidate relations
-(``pbc.agents.explanation_lab``). The authored run is replayed; the build
+(``pbc.agents.explanation_lab``). The recorded run is replayed; the build
 tests each prediction against the exact solution and each explanation by its
 unit, its dimensions, its physics, its support of the prediction, and its
 interval. Two baselines without a model: a curve fit to the plotted points
@@ -162,7 +162,7 @@ def draw_intervals(found, fit) -> Figure:
 
 def constructed_examples():
     """Exercise 1: two answers written for the exercise, not by a model,
-    tested like the authored ones."""
+    tested like the recorded ones."""
     q4 = QUESTIONS[3]
     truth = verified()[4]
     answers = (
@@ -269,13 +269,13 @@ def _passes(t) -> bool:
 
 
 def ledger(found, fit, forms) -> Ledger:
-    """The authored run and the two baselines as attempts, each evaluated by
+    """The recorded run and the two baselines as attempts, each evaluated by
     the build, and the claims of the report, each with the outcome it
     asserts for its runs: constants of the claim, never read from the
     evaluations, so that an evaluation can contradict them."""
     record = run_record()
     book = Ledger(record)
-    recording = Artifact.of("authored run", RECORDING, LESSON)
+    recording = Artifact.of("recorded run", RECORDING, LESSON)
 
     def evaluate(attempt, correct, metrics, depends_on=()):
         book.add_evaluation(
@@ -293,20 +293,13 @@ def ledger(found, fit, forms) -> Ledger:
 
     # The recording replayed (``replay_fixture`` raises when it does not).
     book.add_attempt(
-        Attempt("recording", "the model of the example", 1, COMPLETED, (), (recording,))
+        Attempt("recording", "the recorded model", 1, COMPLETED, (), (recording,))
     )
     evaluate("recording", True, {"answers": len(found)}, (recording,))
     for t in found:
         n = t.asked.number
         book.add_attempt(
-            Attempt(
-                f"model Q{n}",
-                "the model of the example",
-                1,
-                COMPLETED,
-                (),
-                (recording,),
-            )
+            Attempt(f"model Q{n}", "the recorded model", 1, COMPLETED, (), (recording,))
         )
         ratio = {"prediction over verified": t.value / t.truth}
         evaluate(f"model Q{n}", _passes(t), ratio, (recording,))
@@ -319,9 +312,9 @@ def ledger(found, fit, forms) -> Ledger:
         evaluate(f"dimensions Q{n}", len(forms[n]) == 1, {"left": len(forms[n])})
 
     numbers = [q.number for q in QUESTIONS]
-    scope = "one authored run, the linear-drag fall of Newton's laws"
+    scope = "one recorded run, the linear-drag fall of Newton's laws"
     for claim in (
-        Claim("recording", "The fixture replays.", scope, {"recording": True}),
+        Claim("recording", "The recording replays.", scope, {"recording": True}),
         Claim(
             "model-answers",
             "Every prediction and every explanation passes.",
@@ -394,7 +387,7 @@ def report(found) -> tuple[Statement, ...]:
             record="recording",
             plots=("ai7-explanations", "fig-explanation-intervals"),
             assumptions=(5,),
-            uncertainty="exact as written; another run gives other intervals",
+            uncertainty="exact as recorded; another run gives other intervals",
         ),
         Statement(
             "harder-scene",
@@ -443,7 +436,7 @@ def trace_rows(traced, book: Ledger):
 
 
 def _edit_an_interval(path: Path) -> None:
-    """Widen the first interval of the fixture by one tenth of its upper end."""
+    """Widen the first recorded interval by one tenth of its upper end."""
     data = json.loads(path.read_text(encoding="utf-8"))
     for step in data["steps"]:
         for call in step["tool_calls"]:
@@ -511,7 +504,7 @@ def report_on_the_page(experiment: Experiment, found, fit, forms) -> None:
             ("status", "", ""),
             ("after the edit", "", ""),
         ],
-        "The evidence status of each statement, traced against the fixture"
+        "The evidence status of each statement, traced against the recording"
         " and against a copy of it with one interval edited.",
     )
 
@@ -556,7 +549,7 @@ def run() -> Experiment:
             ("support", "", ""),
             ("interval", "", ""),
         ],
-        "What the model of the example said (its prediction, interval, unit, and the"
+        "What the recorded model said (its prediction, interval, unit, and the"
         " relation it chose) beside the verified result the build computed from"
         " the exact solution, and each test the build ran on the prediction and"
         " on the explanation.",
@@ -590,7 +583,7 @@ def run() -> Experiment:
             ("support", "", ""),
         ],
         "Three answers to the question of the velocity after four seconds,"
-        " written for the exercise, tested as the authored ones are.",
+        " written for the exercise, tested as the recorded ones are.",
     )
     report_on_the_page(experiment, found, fit, forms)
     return experiment

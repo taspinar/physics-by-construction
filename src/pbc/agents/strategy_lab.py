@@ -472,7 +472,7 @@ def ledger(directory: Path, seeds: Sequence[int] = SEEDS) -> Ledger:
         if seed not in RECORDINGS:
             continue
         artifact = Artifact.of(
-            "authored session", directory / RECORDINGS[seed], directory
+            "recorded session", directory / RECORDINGS[seed], directory
         )
         try:
             _, session, assessment = replay_session(seed, directory)

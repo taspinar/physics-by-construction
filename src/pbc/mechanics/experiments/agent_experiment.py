@@ -389,7 +389,7 @@ def draw_bounded_protocol() -> Figure:
 
 
 def bounded_routes(experiment: Experiment, transcript) -> tuple:
-    """The protocol check of the authored agent run and of the scripted
+    """The protocol check of the bounded model session and of the scripted
     route, each through a fresh allowlist with the same budget and the same
     injected failure; record the tables and return both routes' runs."""
     # region: routes

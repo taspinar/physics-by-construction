@@ -18,7 +18,7 @@ lesson:
     - Set an agent beside a plain model, random selection, and symbolic fitting on the same systems, budgets, and judge
     - Separate what the tools add from what the model already knows, with a plain model as the control
     - Recognise a comparison made unfair by a difference in budget, and say what it measures instead
-    - Explain why a method that can be rerun on many seeds is easier to rank than one authored run
+    - Explain why a method that can be rerun on many seeds is easier to rank than one recorded run
     - Match what each contestant is told of the law, and say what a comparison with unmatched prior knowledge measures
   related: []
   format: 2
@@ -45,11 +45,9 @@ The honest answer depends on what "better" is measured against, and the
 comparisons are easy to rig by accident.
 
 The rows of this lesson are of three kinds, and the difference matters for
-every comparison below. The agent's rows and the plain model's are authored
-runs: Claude wrote each once in a Claude Code session, no model produced them
-through a provider API, and the build replays them, executing their tool
-calls again; one run per system. They are examples of the method, not
-measurements of a model. The baselines are procedures
+every comparison below. The agent's rows and the plain model's are runs a
+language model made once, recorded and replayed by the build, which executes
+their tool calls again; one run per system. The baselines are procedures
 without a model that the build runs itself, on as many seeds as it likes.
 One judge scores both.
 
@@ -76,7 +74,7 @@ agent is one the protocol allows.
    to report, but not the form of the law.
 3. **The plain model gets the same task.** Its task text is the agent's; its
    system prompt says that it cannot measure, and its only tool is `submit`. It
-   was written once on each system, like the agent.
+   was recorded once on each system, like the agent.
 4. **A budget is the number of probes allowed.** The agent and the baselines
    are each allowed `{python} result["budget"]` probes. The baselines spend
    all of them; the agent spends what it chooses. A method allowed a different
@@ -139,7 +137,7 @@ result.display("plain-allowlist")
 
 ## Code
 
-Every row is scored by the judge of its system's protocol. An authored run is
+Every row is scored by the judge of its system's protocol. A recorded run is
 replayed and scored again from its tool calls; a baseline probes a fresh copy
 of the system and fits.
 
@@ -159,8 +157,8 @@ excerpt(random_fit)
 
 ### The plain model's runs
 
-Written on the same day by the same Claude model as the agent's runs of the
-benchmark, in a Claude Code session and not through a provider API, each as a fresh sub-agent given only the
+Recorded on the same day by the same Claude model as the agent's runs of the
+benchmark, in a Claude Code session, each as a fresh sub-agent given only the
 system prompt, the task, and the tool.
 
 ```{python}
@@ -197,15 +195,15 @@ result.table("ev3-entries")
 
 [On each of the three systems, the plain model's claim does not predict the
 held-out settings within the tolerance.]{.claim type="numerically-verified"
-scope="one authored run per system, the simulated systems of the benchmark"
+scope="one recorded run per system, the simulated systems of the benchmark"
 evidence="ev3-entries replay-plainprojectile replay-plainoscillator
-replay-plaincentral"} The model's knowledge gives it the form of
-each law; it cannot give it the hidden value. The experiments are what find
+replay-plaincentral"} In these sessions what the model already knew gave
+its claims the form of each law; it cannot give the hidden value. The experiments are what find
 that value, so on these systems the tools are not optional.
 
 [With the same budget allowed, least squares on a grid and at random settings
 recover the law on all three systems, and the agent on two.]{.claim
-type="numerically-verified" scope="one authored agent run per system and one
+type="numerically-verified" scope="one recorded agent run per system and one
 seed per baseline, the simulated systems of the benchmark"
 evidence="ev3-entries ev3-tally"} The agent's failure is the spring, where its
 readings supported a recovery (the benchmark lesson shows the fit) and its
@@ -288,7 +286,7 @@ result.table("ev3-knowledge")
 on a grid, also told the form, with the same budget, are comparable, and
 both recover the law; the check refuses every pair whose stated prior
 knowledge or budget differs.]{.claim type="numerically-verified"
-scope="one authored agent run per system and condition, one seed per
+scope="one recorded agent run per system and condition, one seed per
 baseline, the simulated systems of the benchmark" evidence="ev3-knowledge"}
 The pair on the spring measures the value of being told the form, not the
 agent against least squares: the agent told the form recovered it as well.
@@ -345,7 +343,7 @@ uv run --locked --no-dev --extra openai python -m pbc.discovery.benchmark plain-
 ## Limits {#limits}
 
 - **One agent run per system.** The baselines can be run on any number of
-  seeds; the agent's run was written once. A ranking of the agent against them needs
+  seeds; the agent was recorded once. A ranking of the agent against them needs
   many agent runs, and the exercise shows what the baselines look like over
   many seeds.
 - **Easy systems favour simple baselines.** Each law has one or two parameters
@@ -362,7 +360,7 @@ uv run --locked --no-dev --extra openai python -m pbc.discovery.benchmark plain-
   reading, which these systems do not have.
 - **The plain model's system prompt differs from the agent's.** It has to,
   because the agent's says how many probes it has. The task text is the same.
-- **The examples are not API runs.** As in the benchmark lesson: Claude Code
+- **The recordings are not API runs.** As in the benchmark lesson: Claude Code
   sessions, no token count or price reported.
 - **Prior knowledge is stated, not measured.** The labels say what each
   contestant was told. What a model already knows from training (Newton's

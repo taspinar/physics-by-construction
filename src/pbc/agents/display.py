@@ -2,8 +2,9 @@
 
 Both are the result of a code cell, so they render as Markdown the build
 produced. A run is shown from a *replay*: the messages are the fixture's,
-labelled by the origin the fixture records (an authored example, or a run
-recorded through a provider API) with the model and the date, and every tool
+labelled by the origin the registry of origins gives it (an authored example,
+a model session, or a run recorded through a provider API) with the model and
+the date, and every tool
 result is the one the build recomputed. The results stored in the fixture are
 never displayed.
 
@@ -18,9 +19,9 @@ from pbc.agents.design import DISCRIMINATED, Assessment
 from pbc.agents.hunter import Experiment, Verdict
 from pbc.agents.loop import Transcript
 from pbc.agents.messages import ToolCall, ToolResult
-from pbc.agents.origin import PROVIDER, SESSION, origin
 from pbc.agents.replay import Recording
 from pbc.agents.tools import Allowlist, Choice, Tool
+from pbc.fixture_origins import PROVIDER, SESSION, Origin, origin
 
 
 def _fence(text: str) -> str:
@@ -64,42 +65,52 @@ def _result(result: ToolResult) -> str:
 class RunDisplay:
     """A replayed run, rendered with its messages labelled by their origin.
 
-    The label comes from the fixture's own record (``pbc.agents.origin.origin``,
-    Issue #707): messages written in a Claude Code session are an authored
-    example, never a recorded model run, and draw no conclusion about how a
-    model behaves on its own; only messages produced through a provider API
-    are a recorded run."""
+    The label comes from the registry of origins (``pbc.fixture_origins``,
+    Issue #707, the owner's decision of 2026-12-09), never from a default:
+    an authored example draws no conclusion about how a model behaves; a
+    model session shows what the model did in that session, under its
+    conditions, and nothing general; a provider run is a recorded run.
+    ``found`` gives the origin directly (a test); a page leaves it out and
+    the registry's entry of its fixture is used."""
 
-    def __init__(self, recording: Recording, transcript: Transcript):
+    def __init__(
+        self, recording: Recording, transcript: Transcript, found: Origin | None = None
+    ):
         self.recording = recording
         self.transcript = transcript
+        self.found = found
 
     def _repr_markdown_(self) -> str:
         recording = self.recording
-        found = origin(recording)
-        if found.kind == PROVIDER:
+        found = self.found or origin(recording)
+        harness = (
+            "This build did not call a model. It ran every tool call again; the"
+            " results shown are the ones it computed."
+        )
+        if found.category == PROVIDER:
             opening = (
                 f"**Recorded run.** The model messages below were recorded from"
                 f" {_inline(found.model)} through its provider's API on"
-                f" {recording.recorded}. This build did not call a model. It ran"
-                " every tool call again; the results shown are the ones it"
-                " computed."
+                f" {recording.recorded}. {found.note} {harness}"
             )
             label = "Model message (recorded)"
             ending = "The model ended the run with a message that requests no tool."
-        else:
-            written = (
-                f"Claude ({_inline(found.model)}) wrote the messages below in a"
-                f" Claude Code session on {recording.recorded}. No model produced"
-                " them through a provider API, so they show how the harness and"
-                " its checks work, not how a model behaves on its own."
-                if found.kind == SESSION
-                else "The messages below were written by hand."
-            )
+        elif found.category == SESSION:
             opening = (
-                f"**Authored example, not a recorded model run.** {written} This"
-                " build did not call a model. It ran every tool call again; the"
-                " results shown are the ones it computed."
+                f"**Model session, not a provider-API run.** Claude"
+                f" ({_inline(found.model)}) generated the messages below on"
+                f" {recording.recorded} in a Claude Code session, led through"
+                f" this lesson's harness. {found.note} What they show holds for"
+                " this session and its conditions, not for the model in"
+                f" general. {harness}"
+            )
+            label = "Model message (session)"
+            ending = "The model ended the session with a message that requests no tool."
+        else:
+            opening = (
+                f"**Authored example, not a model run.** {found.note} It shows"
+                " how the harness and its checks work; no conclusion about a"
+                f" model's behaviour rests on it. {harness}"
             )
             label = "Message (authored example)"
             ending = "The example ends with a message that requests no tool."

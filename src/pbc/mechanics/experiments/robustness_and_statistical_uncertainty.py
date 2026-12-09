@@ -1,13 +1,13 @@
 """The experiment of the lesson "Robustness and statistical uncertainty".
 
-Ten authored trials of one task, the spring of D2 in the partial condition,
+Ten recorded trials of one task, the spring of D2 in the partial condition,
 under three variants (``pbc.evidence.robustness``): the readings as
 published at other noise seeds, readings with five times the noise, and an
 instrument whose every third accepted measurement fails. Every trial is
 replayed and scored by the evaluator and held in a ledger of
 ``pbc.evidence``; the rates carry exact intervals; two baselines without a
 model run over twenty noise seeds of each variant. The costs are those each
-session reported, quoted from the trials' records. Run it as a
+recording session reported, quoted from the trials' records. Run it as a
 program to write the figures and numbers of the page:
 
     uv run --locked --no-dev \\
@@ -96,11 +96,11 @@ def trial_table(experiment: Experiment, ledger: Ledger) -> None:
             ("probes", "", "d"),
             ("failed by the instrument", "", "d"),
             ("refused by the harness", "", "d"),
-            ("model messages, reported", "", "d"),
-            ("tool calls, reported", "", "d"),
+            ("model messages, recorded", "", "d"),
+            ("tool calls, recorded", "", "d"),
         ],
-        "Every authored trial, replayed and scored by the evaluator. The last"
-        " two columns are the cost each session reported; tokens"
+        "Every recorded trial, replayed and scored by the evaluator. The last"
+        " two columns are the cost each recording session reported; tokens"
         " and price were not reported.",
     )
     calls = [t.info.cost.tool_calls for t in TRIALS.values()]
@@ -137,7 +137,7 @@ def rate_table(experiment: Experiment, found) -> None:
     for variant, by in found.items():
         for who, (k, n) in by.items():
             low, high = success_interval(k, n)
-            name = "agent, authored trials" if who == "agent" else METHODS[who]
+            name = "agent, recorded trials" if who == "agent" else METHODS[who]
             rows.append((variant, name, f"{k} of {n}", f"{low:.2f} to {high:.2f}"))
     experiment.table(
         "ae5-rates",
@@ -149,7 +149,7 @@ def rate_table(experiment: Experiment, found) -> None:
             ("95 % interval of the rate", "", ""),
         ],
         "The share of runs that recovered the law, with its exact"
-        " (Clopper-Pearson) interval. The agent's trials are authored; each"
+        " (Clopper-Pearson) interval. The agent's trials are recorded; each"
         " baseline runs over twenty noise seeds. On the failing instrument the"
         " baselines are not run through it: a baseline that retries every"
         " failed call reads what it reads on the published spring, so its"
@@ -252,7 +252,7 @@ def draw_trial_spread(ledger: Ledger) -> Figure:
                 facecolors="none",
                 edgecolors=FIGURE_COLOURS[0],
                 linewidths=1.4,
-                label="agent, authored trials" if i == 0 else None,
+                label="agent, recorded trials" if i == 0 else None,
                 zorder=3,
             )
         ax.axhline(
@@ -296,7 +296,7 @@ def draw_success_intervals(found) -> Figure:
                     else FIGURE_COLOURS[colour],
                     capsize=3,
                     label=(
-                        ("agent, authored trials" if who == "agent" else METHODS[who])
+                        ("agent, recorded trials" if who == "agent" else METHODS[who])
                         if i == 0
                         else None
                     ),

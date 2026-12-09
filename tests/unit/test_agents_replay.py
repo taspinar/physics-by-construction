@@ -151,9 +151,10 @@ def test_a_fixture_with_an_unknown_key_is_refused(tmp_path, recording):
         load_recording(path)
 
 
-# The origin of a fixture's messages, from its own record (Issue #707).
+# The origin of a fixture's messages, from the registry of origins (Issue #707,
+# the owner's decision of 2026-12-09: three categories).
 @pytest.mark.parametrize(
-    ("model", "placeholder", "kind", "name"),
+    ("model", "placeholder", "form", "name"),
     [
         (
             "claude-opus-5-5 in a Claude Code session",
@@ -169,36 +170,157 @@ def test_a_fixture_with_an_unknown_key_is_refused(tmp_path, recording):
             "claude-sonnet-5-5",
         ),
         ("gpt-4o-mini", False, "provider", "gpt-4o-mini"),
-        ("claude-opus-5-5", False, "provider", "claude-opus-5-5"),
         ("placeholder: scripted policy, not a model", True, "placeholder", None),
     ],
 )
-def test_the_origin_is_read_from_the_fixture(model, placeholder, kind, name):
-    from pbc.agents.origin import origin
+def test_the_model_field_names_its_form(model, placeholder, form, name):
     from pbc.agents.replay import Recording
+    from pbc.fixture_origins import model_of
 
-    found = origin(Recording(model, "2026-12-09", "s", "t", (), placeholder))
-    assert found.kind == kind
-    assert found.authored == (kind != "provider")
+    found, kind = model_of(Recording(model, "2026-12-09", "s", "t", (), placeholder))
+    assert kind == form
     if name is not None:
-        assert found.model == name
+        assert found == name
 
 
 def test_a_model_field_without_an_origin_fails():
-    from pbc.agents.origin import origin
     from pbc.agents.replay import Recording
+    from pbc.fixture_origins import model_of
 
-    with pytest.raises(ValueError, match="records no origin"):
-        origin(Recording("a model of some kind", "2026-12-09", "s", "t", ()))
+    with pytest.raises(ValueError, match="names no origin"):
+        model_of(Recording("a model of some kind", "2026-12-09", "s", "t", ()))
 
 
-def test_every_lesson_fixture_records_its_origin():
-    """No fixture of a lesson or a product falls back to a default."""
-    from pbc.agents.origin import origin
-    from pbc.agents.replay import load_recording
+def _lesson_fixtures():
     from pbc.authoring.repository import REPOSITORY_ROOT
 
-    paths = sorted((REPOSITORY_ROOT / "site" / "lessons").glob("*/*/replay*.json"))
-    assert len(paths) > 50
-    kinds = {origin(load_recording(path)).kind for path in paths}
-    assert kinds == {"session"}
+    return sorted((REPOSITORY_ROOT / "site" / "lessons").glob("*/*/replay*.json"))
+
+
+def test_every_lesson_fixture_has_an_entry_that_describes_it():
+    """No fixture of a lesson falls back to a default: each has an entry
+    whose content is the fixture's and whose category its model field allows;
+    every entry names a fixture that exists."""
+    from pbc.agents.replay import load_recording
+    from pbc.authoring.repository import REPOSITORY_ROOT
+    from pbc.fixture_origins import check_entry, entry_for, registry
+
+    paths = _lesson_fixtures()
+    assert len(paths) == 55
+    for path in paths:
+        key = path.relative_to(REPOSITORY_ROOT).as_posix()
+        check_entry(entry_for(key), load_recording(path))
+    for key, entry in registry().items():
+        check_entry(entry, load_recording(REPOSITORY_ROOT / key))
+
+
+def test_the_owner_s_fixed_cases_stay_authored_examples():
+    """RR5's three fixtures and SA5's older one stay authored examples (the
+    owner's decision of 2026-12-09)."""
+    from pbc.fixture_origins import AUTHORED, entry_for
+
+    lessons = "site/lessons/agents-llm"
+    for key in [
+        f"{lessons}/01-an-agent-runs-an-experiment/replay.json",
+        *(
+            f"{lessons}/03-three-reviewers/replay-{n}.json"
+            for n in ("evidence", "numerics", "physics")
+        ),
+    ]:
+        assert entry_for(key).category == AUTHORED
+
+
+def test_a_page_finds_its_fixture_s_origin_by_content():
+    from pbc.agents.replay import Recording, load_recording
+    from pbc.fixture_origins import SESSION, origin
+
+    path = next(p for p in _lesson_fixtures() if "23-robustness" in str(p))
+    found = origin(load_recording(path))
+    assert found.category == SESSION
+    assert found.model == "claude-opus-5-5"
+    assert found.note
+    with pytest.raises(KeyError, match="record its origin"):
+        origin(Recording("claude-opus-5-5 in a Claude Code session", "x", "s", "t", ()))
+
+
+@pytest.mark.parametrize(
+    ("change", "problem"),
+    [
+        ({"category": "recorded"}, "is none of"),
+        ({"model_generated": "unknown"}, "needs model_generated: yes"),
+        ({"responded_to_results": "no"}, "needs responded_to_results"),
+        ({"sources": []}, "sources is not a list"),
+        ({"note": " "}, "note is not a text"),
+    ],
+)
+def test_a_session_entry_must_rest_on_what_the_record_shows(tmp_path, change, problem):
+    """A session needs a model that generated the messages and responded to
+    the results (or had none offered); every entry names its sources."""
+    from pbc.fixture_origins import registry
+
+    entry = {
+        "category": "session",
+        "content": "0" * 16,
+        "environment": "e",
+        "model_generated": "yes",
+        "responded_to_results": "yes",
+        "results_by_harness": "yes",
+        "steering": "s",
+        "limits": "l",
+        "note": "n",
+        "sources": ["a"],
+        **change,
+    }
+    path = tmp_path / "origins.yaml"
+    path.write_text(
+        json.dumps({"format": 1, "fixtures": {"a/replay.json": entry}}),
+        encoding="utf-8",
+    )
+    with pytest.raises(ValueError, match=problem):
+        registry(path)
+
+
+def test_an_entry_must_agree_with_its_fixture():
+    """A fixture written in a Claude Code session is never a provider run,
+    and an entry whose content is not the fixture's fails."""
+    import dataclasses
+
+    from pbc.agents.replay import load_recording
+    from pbc.authoring.repository import REPOSITORY_ROOT
+    from pbc.fixture_origins import PROVIDER, check_entry, entry_for
+
+    path = _lesson_fixtures()[0]
+    key = path.relative_to(REPOSITORY_ROOT).as_posix()
+    entry = entry_for(key)
+    recording = load_recording(path)
+    with pytest.raises(ValueError, match="provider API"):
+        check_entry(dataclasses.replace(entry, category=PROVIDER), recording)
+    with pytest.raises(ValueError, match="content is not the one"):
+        check_entry(dataclasses.replace(entry, content="0" * 16), recording)
+
+
+@pytest.mark.parametrize(
+    ("category", "label", "absent"),
+    [
+        ("authored", "Authored example, not a model run", "Model message"),
+        ("session", "Model session, not a provider-API run", "Authored example"),
+        ("provider", "Recorded run.", "Claude Code session"),
+    ],
+)
+def test_the_display_labels_a_run_by_its_category(category, label, absent):
+    """Each category has its own words, and none borrows another's."""
+    from pbc.agents.display import RunDisplay
+    from pbc.agents.loop import Transcript
+    from pbc.agents.replay import Recording
+    from pbc.fixture_origins import Origin
+
+    recording = Recording("claude-opus-5-5", "2026-12-09", "s", "t", ())
+    found = Origin(category, "claude-opus-5-5", "2026-12-09", "The note.")
+    text = RunDisplay(
+        recording, Transcript("m", "s", "t", (), True), found
+    )._repr_markdown_()
+    assert label in text
+    assert "The note." in text
+    assert absent not in text
+    if category == "session":
+        assert "not for the model in general" in text

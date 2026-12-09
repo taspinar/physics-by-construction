@@ -216,6 +216,108 @@ was the word "recorded", it was changed here.
 | AE5 `agents-llm/23` | 52-55, 188-190, 267, 276 | "they measure how often Claude Opus recovers on this task" (contradicts the origin note); the exercise "The agent recovered the law in four of four" | F160; #706 where a claim |
 | AE6 `agents-llm/24` | 171-182 (claim), 211-212 | repeated sessions read as a reviewer's variability | #706 (claim), F160 |
 
+### C8. Three categories (the owner's decision of 2026-12-09, replacing the two-way rule)
+
+The owner's later comment on Issue #707 replaces C1's rule "session =
+authored example" with three categories: **authored** (written, composed,
+or illustrative, or not established sufficiently as a real model session),
+**session** (real model messages generated in a Claude Code session, the
+model led through the lesson's harness and responding to its intermediate
+results), **provider** (a run through a provider API by the described
+protocol). RR5's three fixtures and SA5's older one stay authored.
+
+- **The registry.** `site/agent-origins.yaml`, one entry per fixture a page
+  shows (the 55 lesson fixtures and the one live testbench run AE7 shows),
+  with the fields the owner listed: `environment`, `model_generated`,
+  `responded_to_results`, `results_by_harness`, `steering`, `limits`,
+  `sources`, the shown `note`, and `content` (the fixture's
+  `content_digest`, by which a page finds its entry). Read by
+  `pbc.fixture_origins` (a module outside `pbc.agents`: the agent package
+  reads no file but a fixture, ADR 004 and `test_agents_boundary`; and
+  `pbc/agents/replay.py` stays unchanged). Under `site/`, it is a shared
+  input: a change runs everything.
+- **The generator.** `RunDisplay` labels each category with its own words
+  ("Authored example, not a model run"; "Model session, not a provider-API
+  run", whose meaning holds for that session and its conditions; "Recorded
+  run"), with the entry's note. The last section's box names the categories
+  of the page's fixtures ("this page's model sessions", "authored
+  examples", "the recorded agent run"), says what each may show, and says
+  the live run is no repeat of them. A fixture without an entry, an entry
+  whose content is not its fixture's, and a category the fixture's `model`
+  field contradicts fail the build.
+- **The origin check.** From the plans, commit messages, Issue and pull
+  request texts, `docs/discovery-protocol.md`, and the owner's local Claude
+  Code transcripts of the implementer sessions (not committed: the
+  step-by-step evidence that each session's messages equal the fixture's
+  rests on them; the committed records state the protocol). No model was
+  called and no fixture changed.
+
+**Overview for the pull request.**
+
+| Category | Fixtures | Lessons |
+|---|---|---|
+| authored | 10 | SA5 (older run), SA7 (2), RR5 (3), MD8 (the two worked runs of F20), Lean 06 (2) |
+| session | 45 | SA5 (bounded run), MD8 (five strategy sessions), D1, MD1 (3), D3, MD7, AE2 (8), AE3 (3), D4, D5, AI6 (2), SA8, MD5, MD6, MD9, AE5 (10), AE6 (4) |
+| provider | 1 | AE7 (the shown run of the testbench's live evaluation; not a lesson fixture) |
+
+The ten authored lesson fixtures: the implementer wrote the messages into a
+scripted client (SA7, RR5, MD8 F20, Lean 06; the records say so), or the
+origin cannot be established (SA5's older run: no transcript survives).
+AE1 and AE4 replay the fixtures of D1, MD1, AE2, AE3 (sessions).
+
+**Doubtful cases, for the owner.**
+
+1. Eight sessions whose tools only acknowledge an answer (AE2's picture and
+   text tasks, AE3's three plain models, AI6's two runs, SA8): real model
+   messages in the harness loop, but no intermediate result to respond to.
+   Recorded as `session` with `responded_to_results: none offered`, and the
+   page says the session shows the answers, not a response to results. If
+   the owner reads "responded to intermediate results" strictly, they move
+   to `authored` by changing one field each.
+2. AE5's first repeated trial ran under other conditions (its messages
+   relayed by the implementer's session after a permission check refused its
+   own command; the four-call limit told in words). Kept as a session; the
+   page now states the difference.
+3. Selection: discarded attempts for process faults are recorded (D1: one
+   reply that was a summary; MD7: a refused request and a result copied
+   wrongly by hand; AE2/AE3: a first round refused by a provider safeguard
+   and one retry that returned a summary). None was discarded for its
+   outcome, as far as the transcripts show.
+4. All session evidence beyond the plans' own statements is in local
+   transcripts, not in the repository. If the owner requires committed
+   evidence, the plans' "Recording" paragraphs are what remains.
+
+**Prose corrected here** (pages that would otherwise contradict their own
+origin note, or conclusions not limited to the sessions run):
+
+- The earlier rewording of this branch, which called the sessions of 18
+  lessons and their experiment modules "authored examples", is undone: those
+  files are back to `main`'s wording, except the selection digests of Part
+  B, `FIXTURE_PAGES`, and `LIVE`.
+- SA5: the bounded run is a model session (the replay paragraph, the
+  provenance sentence, which no longer says the session could not see the
+  page, the limits, the paragraph on the committed fixtures). MD8: the five
+  strategy sessions are model sessions, the two worked runs stay authored.
+- AE5: the ten trials show how often Claude Opus recovered in these ten
+  sessions under their conditions, not a general success rate; assumption
+  2 and a new limit name the relayed first trial, the shared seeds, the
+  simultaneous runs, and that no session was discarded. AE6: the two
+  sessions of a role show that decisions can differ, not how often.
+- AI6, AE3, AE2, AE1, SA8: "the model knows the physics" and like sentences
+  limited to the sessions run.
+
+**Claim texts listed for Issue #709, not changed here.** The `scope` of 41
+claims on session pages names "recorded run(s)", "recorded trials", or
+"recorded sessions" where the origin is a model session (SA5 623, 666; MD8
+378; D1 218, 243; MD1 232, 258; D3 229; MD7 294; AE2 241, 262, 440, 517;
+AE3 198, 206, 289; D4 229, 256; D5 210; AI6 222, 254; SA8 166; MD5 213, 241;
+MD6 301, 327; MD9 209, 234, 274; AE1 197, 209, 265, 305; AE4 227; AE5 159,
+189, 214; AE6 174, 208, 245, 281; line numbers at this change). Proposed
+wording: "model session(s)". MD8's claim counting the sessions as an LLM
+strategy (378) and AE6's reading of two sessions as a reviewer's
+variability (174) stay with #706 as in C7. The rest of C7 was corrected
+here where it is prose, or stays with F160.
+
 ### Deferred, with the reason
 
 - `src/pbc/products/testbench/report.py` ("Earlier recorded runs of the

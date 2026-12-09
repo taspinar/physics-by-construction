@@ -2,7 +2,7 @@
 
 Four verified figures of the site are the pictures of the task
 (``pbc.agents.multimodal_lab``); eleven questions about them are answered by
-a model with the pictures and by the same model without them. The authored
+a model with the pictures and by the same model without them. The recorded
 runs are replayed and scored against a key the build computes from the
 physics code (``pbc.agents.vision``). Run it as a program to write the
 figures and numbers of the page:
@@ -221,7 +221,7 @@ def run() -> Experiment:
             ("correct", "", ""),
             ("recomputed truth", "", ""),
         ],
-        "Every question with the answer of each authored run, whether the"
+        "Every question with the answer of each recorded run, whether the"
         " build scores it correct, and the truth the build computed from the"
         " physics code of the lesson the picture comes from. Numbers are"
         " correct within the tolerance of a reading.",
@@ -234,7 +234,7 @@ def run() -> Experiment:
             *((kind, "correct", "") for kind in KINDS),
             ("all", "correct", ""),
         ],
-        "Correct answers by kind of question for the two authored runs, and"
+        "Correct answers by kind of question for the two recorded runs, and"
         " the expected number for a guesser that picks an option or a number"
         " in the stated range uniformly at random.",
     )
@@ -253,7 +253,7 @@ def run() -> Experiment:
         ],
         "The numeric answers each run gets right if the tolerance of a reading"
         " is made stricter. The score of the lesson uses the first row, fixed"
-        " before the runs were written.",
+        " before the runs were recorded.",
     )
     return experiment
 

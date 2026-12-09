@@ -28,7 +28,6 @@ One line per module, from the first sentence of its docstring, written by
 - `pbc.agents.messages`: The data that crosses the provider interface.
 - `pbc.agents.multimodal_lab`: Lesson AI6: a model answers questions about four still pictures.
 - `pbc.agents.multimodal_questions`: Lesson AI6, the part without measured data: the questions, the prompts, the three simulated pictures, their part of the key, and the replay.
-- `pbc.agents.origin`: The origin of a replay fixture's messages, read from its own record.
 - `pbc.agents.projectile_lab`: Lesson A1: an agent finds the best launch angle of a ball with drag.
 - `pbc.agents.proof_lab`: The search of the lesson "A proof an agent proposed": an agent hunts for a counterexample to a conjecture about the kinetic energy of a collision, before anyone tries to prove it (Issue #609, on the hunter of `pbc.agents.hunter`).
 - `pbc.agents.providers`: Provider selection: the one configuration value, and how to switch it.

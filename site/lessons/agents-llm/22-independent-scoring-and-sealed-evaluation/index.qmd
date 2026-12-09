@@ -46,20 +46,19 @@ several candidates, chosen because it scored best, is it still an honest
 estimate of how that candidate will do on settings nobody has scored it on?
 
 This lesson answers both questions with the evidence contract of the
-project, `pbc.evidence`. Everything on this page is of one kind: authored
-runs, written earlier for other lessons by Claude in Claude Code sessions,
-which the build replays (every tool call executed again) and scores itself.
-No model produced them through a provider API, so they are examples of the
-method, not measurements of a model. No model is called. A run's own statements about itself, its score, its cost, its last
+project, `pbc.evidence`. Everything on this page is of one kind: recorded
+runs of a language model, made earlier for other lessons, which the build
+replays (every tool call executed again) and scores itself. No model is
+called. A run's own statements about itself, its score, its cost, its last
 message, are kept beside the evaluation, labelled unverified, and never
 used to decide anything.
 
 ## Assumptions
 
 1. **The judge is the protocol's.** Each run is scored under the protocol
-   it was written for: the same held-out settings, seed, and tolerance of
+   it was recorded with: the same held-out settings, seed, and tolerance of
    `{python} result["tolerance"]` as in the benchmark lessons.
-2. **Replay is the check of a run.** A fixture whose stored tool results
+2. **Replay is the check of a run.** A fixture whose recorded tool results
    differ from what the current code computes does not replay; its attempt
    is invalid, whatever it claims.
 3. **A digest names bytes, not truth.** The digest of a fixture says that
@@ -156,7 +155,7 @@ The agent's resources are counted from its replay too. The evaluator
 counts `{python} result["agent-calls-counted"]` tool calls in
 `{python} result["agent-messages-counted"]` model messages, and
 `{python} result["agent-refused"]` calls the harness refused. The
-fixture's own cost record says `{python} result["agent-calls-recorded"]`
+recording's own cost record says `{python} result["agent-calls-recorded"]`
 calls; the two agree here, and if they did not, the count would still be
 the evaluator's.
 
@@ -194,7 +193,7 @@ excerpt(experiment.tampering, region="new-cycle")
 
 The spring of the lesson on prior knowledge: find the angular frequency
 from at most twenty noisy displacements read in the first three seconds,
-scored on settings far later. That lesson holds three authored runs: the agent
+scored on settings far later. That lesson recorded three runs: the agent
 told the form of the law, told only the name of the parameter, and told
 nothing. The development evaluation scores all three on the protocol's
 held-out settings; the one with the smallest error among those within the
@@ -225,7 +224,7 @@ error of
 `{python} result["selected-sealed"]` on the sealed split, still within
 the tolerance of `{python} result["sealed-tolerance"]`; the other two runs
 were never scored on the sealed split.]{.claim type="numerically-verified"
-scope="the three authored runs of D2 on the spring, one sealed split"
+scope="the three recorded runs of D2 on the spring, one sealed split"
 evidence="ae4-sealed"} Two effects make it larger, and this one run cannot
 tell them apart. The sealed times are later, and a small error in the
 angular frequency puts the phase further off the longer the spring swings.
@@ -261,7 +260,7 @@ the open square, which is a number the candidate stated.
   split are in the repository. A candidate that could read it could submit
   the hidden value; the contract would score it correct. The tests of the
   contract show this case.
-- **One run per candidate.** The sealed error describes one authored run.
+- **One run per candidate.** The sealed error describes one recorded run.
   How large the gap between development and sealed errors is on average
   needs many runs, which the next lesson begins to collect.
 - **Selection of three.** With three candidates the optimism of selection
@@ -290,7 +289,7 @@ The agent told the form recovers the spring's frequency, because it passed
 two evaluations.
 
 ::: {.feedback}
-Both evaluations are of one authored run. They say that run's claim
+Both evaluations are of one recorded run. They say that run's claim
 predicts both splits within the tolerance, not how often the agent would.
 :::
 :::

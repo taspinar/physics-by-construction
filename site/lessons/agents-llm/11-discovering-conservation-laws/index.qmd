@@ -2,7 +2,7 @@
 title: "Discovering conservation laws and invariants"
 description: >-
   Conserved quantities found from trajectories alone, without an equation of
-  motion: a method without a model and an authored language-model run, each
+  motion: a method without a model and a language model's recorded run, each
   candidate judged by the build on trajectories nobody started and under
   other integrations, so that true invariants are told apart from
   integration artefacts, coincidences, and identities.
@@ -74,7 +74,7 @@ judges its answers by the same test on trajectories it never saw.
 4. **The rules come first.** The library, the tolerance on the conservation
    ratio, the held-out starts, the three integration settings of the test,
    the budget of the agent, and the hidden force were fixed in
-   `pbc.discovery.invariant_lab` before the run was written.
+   `pbc.discovery.invariant_lab` before the run was recorded.
 5. **The agent is untrusted.** It reaches the system through three tools
    with bounded arguments, and its score is a function of its tool calls
    alone.
@@ -250,7 +250,7 @@ read a file of the project, or call the judge. A test of
 `pbc.discovery.invariant_lab` checks that the tools and the prompt are the
 same text whatever the hidden force is.
 
-### The authored run
+### The recorded run
 
 ```{python}
 #| echo: false
@@ -262,13 +262,12 @@ excerpt(experiment.run, region="replay")
 result.display("run")
 ```
 
-The messages were written by a Claude model working in a Claude Code session on
+The model was a Claude model working in a Claude Code session, recorded on
 `{python} result["recorded"]`: a fresh sub-agent that was given the system
 prompt, the task, and the tool descriptions above, and nothing else. It
 chose every call after reading the results the harness computed, from the
 file in which the harness wrote them; the session relayed only the name of
-that file. It was not called through the provider API, so the run is an
-authored example of the method, not a measurement of a model, and the session
+that file. It was not called through the provider API, and the session
 reported no token count or price. Two earlier attempts were discarded before
 this one: one model's session stopped with an error of its provider, and in
 the other the session copied a result wrongly by hand.
@@ -292,7 +291,7 @@ potential with a quartic part, and the angular momentum $x v_y - y v_x$. They
 hold `{python} result["found"]` independent invariants of the
 `{python} result["known"]` that the box has in the library, and the outcome
 is `{python} result["outcome"]`.]{.claim type="numerically-verified"
-scope="the simulated box of this protocol, one authored run"
+scope="the simulated box of this protocol, one recorded run"
 evidence="agent-verdicts replay"} The agent used
 `{python} result["trajectories"]` of its trajectories. It read the angular
 momentum off its first trajectory and fitted the potential to the changes
@@ -467,11 +466,9 @@ uv run --locked --no-dev --extra openai python -m pbc.discovery.invariant_lab
 :::
 
 The program prints each message and result, the verdict on each candidate,
-and the score. The committed `replay.json` was written by Claude in a Claude
-Code session. With `--record` the program would write a new `replay.json` in
-the current directory through the provider API, a recorded run that the page
-would then label as such; the record of the run in
-`pbc.discovery.invariant_lab` then needs the new model, date, and cost.
+and the score. With `--record` it writes `replay.json` in the current
+directory; the record of the run in `pbc.discovery.invariant_lab` then needs
+the new model, date, and cost.
 
 ## Limits {#limits}
 
@@ -486,11 +483,10 @@ would then label as such; the record of the run in
   span, so an energy can be split across rows, and a function of an
   invariant, such as its square, counts as another row. The score counts
   linear independence, not functional independence.
-- **One authored run.** The page shows one example that Claude wrote for this
-  box in a Claude Code session; it does not say how a model behaves or how
-  often it finds both invariants, and a live
+- **One run of one model.** The page shows what one model once did with this
+  box; it does not say how often a model finds both invariants, and a live
   run will choose other starts.
-- **The example is not an API run.** The messages are those of a Claude
+- **The recording is not an API run.** The messages are those of a Claude
   model in a Claude Code session, which read each result from a file and
   used no other tool. A run through the provider API may differ.
 - **The symmetry test is a test.** One start and one angle agree to

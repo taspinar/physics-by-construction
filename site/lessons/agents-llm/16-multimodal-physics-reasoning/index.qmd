@@ -4,7 +4,7 @@ description: >-
   A language model answers questions about four figures of this site, a force
   sketch, a velocity plot, a field image, and a measured spectrum: what an
   object is doing, where things are, and what would change. The build
-  computes every answer from the physics code and scores the authored runs,
+  computes every answer from the physics code and scores the recorded runs,
   with the pictures and without them.
 lesson:
   id: multimodal-physics-reasoning
@@ -64,13 +64,12 @@ right, it did not need the pictures for.
    strain.
 3. **A reading is not a computation.** A numeric answer is correct within
    `{python} result["tolerance"]` per cent of the truth, a tolerance fixed
-   before the runs were written. A choice is correct when it is the true
+   before the runs were recorded. A choice is correct when it is the true
    option.
 4. **The model cannot reach the truth.** Its only tool records an answer and
    says nothing about whether it is right.
-5. **A fixture is a record.** Here it holds answers that Claude wrote for
-   this task in a Claude Code session, as an example; it does not show what a
-   model does on its own. The answers in it are scored; the words are not.
+5. **A recording is a record.** It shows what one model once did with this
+   task. The answers in it are scored; the words are not.
 
 ## Three kinds of question {#explanation}
 
@@ -183,11 +182,9 @@ excerpt(score)
 
 ### The run with the pictures
 
-Written on `{python} result["recorded"]` by a Claude model in a Claude Code
+Recorded on `{python} result["recorded"]` by a Claude model in a Claude Code
 session: a fresh sub-agent given only the system prompt, the task, the tool,
-and the four pictures as images. The harness ran every call. No model
-produced the two runs of this page through a provider API, so they are
-authored examples of the method, not measurements of a model.
+and the four pictures as images. The harness ran every call.
 
 ```{python}
 #| echo: false
@@ -222,10 +219,10 @@ result.table("ai6-tally")
 [With the pictures the model answered `{python} result["correct-pictures"]`
 of `{python} result["questions"]` questions correctly; without them, also
 `{python} result["correct-text"]`.]{.claim type="numerically-verified"
-scope="one authored run per condition, these eleven questions, a reading tolerance fixed before the runs"
+scope="one recorded run per condition, these eleven questions, a reading tolerance fixed before the runs"
 evidence="ai6-answers replay-pictures replay-text"} Uniform guessing would
-get about `{python} result["chance"]` right. So the model knows the physics
-of these pictures well, and the control shows the catch: on this question
+get about `{python} result["chance"]` right. So in these two sessions the
+model answered the physics of these pictures well, and the control shows the catch: on this question
 set, the count does not show that the pictures were read at all. Every
 question of property or relation in the force sketch and the field image is
 also a question about textbook physics, and the run without pictures
@@ -254,11 +251,11 @@ result.show("fig-multimodal-readings")
 
 [On each of the four numeric questions, the answer of the run with the
 pictures is closer to the truth than that of the run without.]{.claim
-type="numerically-verified" scope="one authored run per condition"
+type="numerically-verified" scope="one recorded run per condition"
 evidence="ai6-answers fig-multimodal-readings replay-pictures replay-text"} The run
 without pictures gave round numbers from what such a figure usually shows;
 the run with them read the terminal speed off the dotted line, and the line
-in the spectrum off the axis (the table gives both answers). The figure shows answers of authored runs, scored
+in the spectrum off the axis (the table gives both answers). The figure shows answers of recorded runs, scored
 against the build's key; it says nothing about another model or another
 day.
 
@@ -278,7 +275,7 @@ day.
 - **The pictures are this site's.** They are clean, labelled, and drawn in
   one style. Pictures from elsewhere, with clutter, glare, or no axis labels,
   would be harder, and are not tested here.
-- **The examples are not API runs.** Claude Code sessions, as in the other
+- **The recordings are not API runs.** Claude Code sessions, as in the other
   recent agent lessons; no token count or price reported, and the live command
   below uses another provider's model.
 

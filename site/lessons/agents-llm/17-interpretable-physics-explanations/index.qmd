@@ -71,7 +71,7 @@ uncertainty.
 4. **A prediction is right within `{python} result["prediction-tolerance"]`
    per cent.** A relation agrees with the verified result within a relative
    `{python} result["agreement"]`: both evaluate the same physics.
-5. **The model's words are data.** Its message is shown as written; nothing is
+5. **The model's words are data.** Its message is shown as recorded; nothing is
    scored from it.
 
 ## Five tests of one answer {#explanation}
@@ -105,7 +105,7 @@ from pbc.agents.explanation_lab import dimensionally_consistent, examine
 excerpt(dimensionally_consistent)
 ```
 
-The tests of one answer, built from the call in the fixture and the verified
+The tests of one answer, built from the recorded call and the verified
 result, never from the model's text:
 
 ```{python}
@@ -138,13 +138,11 @@ result.display("allowlist")
 
 ## Worked examples
 
-### The authored run
+### The recorded run
 
-Written on `{python} result["recorded"]` by a Claude model in a Claude Code
+Recorded on `{python} result["recorded"]` by a Claude model in a Claude Code
 session: a fresh sub-agent given only the system prompt, the task, the tool,
-and the picture as an image. The harness ran every call. No model produced
-the run through a provider API, so it is an authored example of the method,
-not a measurement of a model.
+and the picture as an image. The harness ran every call.
 
 ```{python}
 #| echo: false
@@ -165,7 +163,7 @@ build computed and tested. [All `{python} result["predictions-right"]` of
 `{python} result["explanations-right"]` explanations pass the unit, scaling,
 physics, and support tests, with intervals that cover the verified
 results.]{.claim type="numerically-verified"
-scope="one authored run, the linear-drag fall of Newton's laws"
+scope="one recorded run, the linear-drag fall of Newton's laws"
 evidence="ai7-explanations replay"} The model said in its last message which
 answers came from the relation and which from the picture; that statement is
 shown, not tested. What *is* tested is that each relation it named gives its
@@ -221,7 +219,7 @@ say through which function.
 ## The experiment report {#experiment-report}
 
 The page so far holds three kinds of statement side by side: what the
-fixture holds (the model's numbers, intervals, and words), what the build
+recording holds (the model's numbers, intervals, and words), what the build
 computed from it (the verified results and the tests), and what the author
 proposes (a limit, a next experiment). A reader who cannot tell them apart,
 or cannot find what each rests on, cannot check any of them. This section
@@ -230,7 +228,7 @@ writes the findings of the lesson as a report of
 kind and traced to its runs, its data, the tables and figures that show it,
 the assumptions it rests on, and its uncertainty.
 
-No model runs here. The fixture is the authored run of the worked example, and
+No model runs here. The recording is the run of the worked example, and
 every evidence status below is computed by the build from a ledger of
 `pbc.evidence`, the evidence contract of the capstone path.
 
@@ -244,10 +242,10 @@ from pbc.evidence.report import Statement, problems
 excerpt(Statement)
 ```
 
-- **Observed**: what a fixture or a measurement holds, read and not
+- **Observed**: what a recording or a measurement holds, read and not
   computed. The interval the model gave is observed: the build reads it from
-  the fixture and computes nothing.
-- **Computed**: what the build computed from the fixture or from the given
+  the recording and computes nothing.
+- **Computed**: what the build computed from the recording or from the given
   values: a verified result, a test that passed.
 - **Proposed**: an interpretation or a next step that no record supports.
   It belongs in a report when it is marked, and only then.
@@ -255,7 +253,7 @@ excerpt(Statement)
 An observed or a computed statement names a claim of the ledger. The ledger
 holds the run record (the task, the five assumptions of this page in their
 order, the budget of model messages), one attempt for each question of the
-authored run with the fixture as its data, one attempt for each question
+recorded run with the recording as its data, one attempt for each question
 of each baseline, the build's evaluation of every attempt, and the claims.
 Each claim says which outcome it asserts for each of its runs, and its
 evidence status follows from the evaluations; the report has no field for
@@ -281,7 +279,7 @@ record does not hold: each is refused, with every problem at once.
 
 ### The report, traced
 
-Before reading the tables: which statements rest on the fixture, and
+Before reading the tables: which statements rest on the recording, and
 which would still stand if it were lost?
 
 ```{python}
@@ -305,23 +303,23 @@ source_link(experiment.report, text="Source of the statements")
 evidence status is completed, or is marked proposed.]{.claim
 type="numerically-verified" scope="this report and the ledger of this lesson"
 evidence="report-statements report-traces"} The predictions, the
-explanations, and the widest interval rest on the fixture, whose data is
+explanations, and the widest interval rest on the recording, whose data is
 the file `replay.json`; the curve fit and dimensional analysis rest on
 nothing recorded, because the build computes them from the given values and
 the picture. The interval is observed, and its status says only that the
-fixture is the one the build evaluated and that it replays, not that the
+recording is the one the build evaluated and that it replays, not that the
 interval is good: the fifth assumption says the model's words are data. The
 proposed statement has no run, no table, no assumption, and no uncertainty,
 and says so: it is the first limit below, turned into the next experiment.
 
 ## Limits {#limits}
 
-- **One authored run on an easy scene.** The model passed every test on a
-  textbook problem whose given values make every answer a calculation. A
+- **One recorded run on an easy scene.** In this one session the model
+  passed every test on a textbook problem whose given values make every answer a calculation. A
   harder scene, or one where the picture and the given values disagree,
   could separate its predictions from its explanations; this one did not.
 - **A list of candidates is not an explanation in words.** The build can test
-  a relation, not a paragraph. The model's message is shown as written and
+  a relation, not a paragraph. The model's message is shown as recorded and
   not tested; a paragraph that contradicts the relation it chose would not be
   caught here.
 - **The scaling test is about dimensions only.** It cannot see a wrong
@@ -330,7 +328,7 @@ and says so: it is the first limit below, turned into the next experiment.
 - **The verified result is a model's.** The exact solution is the exact
   solution of linear drag; a real falling object with quadratic drag would
   need another verified result.
-- **The example is not an API run.** As in the previous lesson: a Claude
+- **The recording is not an API run.** As in the previous lesson: a Claude
   Code session, no token count or price reported.
 - **A traced statement is as good as its claim.** Its status says that the
   build's evaluations agree with what its claim asserts, on these artifacts.
@@ -422,7 +420,7 @@ supply.
 :::
 
 ::: {.exercise}
-A copy of the fixture has one interval widened by a tenth of its upper
+A copy of the recording has one interval widened by a tenth of its upper
 end. The report is traced again against the copy. Which statements keep
 their status, and why does the build not say whether the edited interval is
 better or worse?
@@ -434,7 +432,7 @@ better or worse?
 result.table("report-changed")
 ```
 
-The digest of the fixture changed, so every evaluation that depended on it
+The digest of the recording changed, so every evaluation that depended on it
 is invalidated, and the statements whose claims rest on those evaluations
 are not evaluated any more: the predictions and explanations, and the
 observed interval. The curve fit and dimensional analysis rest on nothing

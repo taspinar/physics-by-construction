@@ -73,7 +73,7 @@ PANEL_HEIGHT = 1.05
 
 def live(out: Path, baselines: dict | None = None) -> dict[str, Any]:
     """The export of the live evaluation, evaluated now from the committed
-    traces, with the lessons' earlier authored runs."""
+    traces, with the lessons' earlier recorded runs."""
     return evaluate.evaluate(
         evaluate.load_config(LIVE_EVALUATION), out, earlier=True, baselines=baselines
     )
@@ -348,12 +348,11 @@ def earlier_table(experiment: Experiment, data: Mapping[str, Any]) -> None:
             ("task", "", ""),
             ("unit", "", ""),
             ("lesson run", "", ""),
-            ("agent configuration, as its fixture names it", "", ""),
+            ("agent configuration, as recorded", "", ""),
             ("score", "", ""),
         ],
-        "Earlier authored runs of the lessons, written by Claude in Claude Code"
-        " sessions and not through a provider API, read in place and scored by"
-        " the same evaluator: other agent configurations on the lessons' own"
+        "Earlier recorded runs of the lessons, read in place and scored by the"
+        " same evaluator: other agent configurations on the lessons' own"
         " instances, not the candidate.",
     )
 

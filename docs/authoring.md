@@ -2137,8 +2137,8 @@ What a lesson of this kind has:
   go in a `.not-verified` block.
 - **A replay fixture**, `replay.json` next to `index.qmd` (see "What is
   committed"). The page replays it with `replay_fixture()` and shows it with
-  `RunDisplay`, which labels the messages by the origin the fixture records
-  (below), with the model and the date, and shows the recomputed tool results
+  `RunDisplay`, which labels the messages by the origin the registry of
+  origins records for the fixture (below), with the model and the date, and shows the recomputed tool results
   only.
 - **Tests** of the experiment's allowlist in `tests/unit`. The harness tests
   of the boundary already cover every allowlist.
@@ -2225,23 +2225,49 @@ tolerance of the replay before you record, and never change a limit to
 obtain a verdict.
 
 **The origin of a fixture's messages** (Issue #707, the owner's decision of
-2026-12-09) comes from the fixture's own record, never from a default:
-`pbc.agents.origin.origin` reads its `model` field. A run through a provider
-API, which `--record` writes, records the model identifier alone
-(`gpt-4o-mini`): a recorded run. Messages written by Claude in a Claude Code
-session record `<model> in a Claude Code session`: an authored example, as
-are messages written by an author (`"placeholder": true`). Any other text
-fails the build. `RunDisplay` labels authored examples "Authored example, not
-a recorded model run", names their origin, and says that they show how the
-harness and its checks work, not how a model behaves on its own; the last
-section's box names what it replays in the same words, read from the
-fixtures next to the page (or from the pages the experiment module names as
+2026-12-09) is one of three categories, recorded for every fixture a page
+shows in one registry beside them, `site/agent-origins.yaml`, which
+`pbc.fixture_origins` reads; the page never takes it from a default or from
+the wording of the fixture's `model` field alone:
+
+- **authored**: an authored example, written, composed, or illustrative, or
+  one for which it cannot be established sufficiently that it comes from a
+  real model session (with insufficient evidence, the category stays
+  authored). `RunDisplay` labels it "Authored example, not a model run" and
+  says that no conclusion about a model's behaviour rests on it;
+- **session**: real model messages generated during a Claude Code session,
+  in which the model was led through the loop of the lesson or its harness
+  and responded to the intermediate results (a task whose tools only
+  acknowledge an answer records `responded_to_results: none offered`).
+  Labelled "Model session, not a provider-API run": what it shows holds for
+  that session and its conditions, not for the model in general;
+- **provider**: a run through a provider API by the described protocol,
+  which `--record` writes with the model identifier alone: a recorded run.
+
+A provider API is no guarantee of scientific quality by itself: the origin of
+the messages and the quality of the experimental set-up are separate
+properties. An entry records the category, the fixture's `content` (its
+`content_digest`, by which a page finds the entry), where and how it was
+produced (`environment`), whether a model generated the messages
+(`model_generated`), whether it responded to the harness's results
+(`responded_to_results`), whether the harness computed them
+(`results_by_harness`), any known human steering, selection, or rewriting
+(`steering`), the limits and what the record lacks (`limits`), the sources
+the classification rests on (`sources`), and the sentence the page shows
+(`note`). A session or a provider run needs `model_generated: yes`; a session
+needs a fixture whose `model` field says it was made in a Claude Code
+session, a provider run one that records the model identifier alone. A
+fixture a page shows without an entry, and an entry whose content is not its
+fixture's, fail the build; the unit tests (`tests/unit/test_agents_replay.py`)
+check every lesson's fixtures against the registry. The last section's box
+names what it replays in the same categories, read from the fixtures next
+to the page (or from the pages the experiment module names as
 `FIXTURE_PAGES`), and says that the live run is a new run, neither a repeat
-of the examples nor evidence about them. The prose of the page follows the
-same rule: it never calls authored examples a recorded run, and draws no
-conclusion about a model's behaviour from them. Every fixture committed
-before 2026-12-09 was written in a Claude Code session; the owner accepted
-them as authored examples on that date (the three of RR5 included).
+of the examples or sessions nor evidence about them. The prose of the page
+follows the same rule: it never calls an authored example a recorded run or
+a model session, draws no conclusion about a model from an authored example,
+and limits what it concludes from sessions to the sessions run and their
+conditions. A new fixture gets its entry when it is committed.
 
 A physical constraint is a hunt with a known place to look
 (`pbc.verification.constraints`, the section "Physical constraints" of the
@@ -2341,8 +2367,8 @@ does not build its own environment, baselines, or scoring. The rules are in
   benchmark kept outside `site/`. Replay the fixture with `replay()` as in
   "Agent lessons", in the lesson's experiment (see "The experiment of a
   lesson"), whose `LIVE` names the live run with its arguments, and label the
-  messages by the origin the fixture records ("Agent lessons"), with the
-  model and the date. The lessons D1
+  messages by the origin the registry records for the fixture ("Agent
+  lessons"), with the model and the date. The lessons D1
   to D3 (`site/lessons/agents-llm/05-discovering-a-force-law/index.qmd` and
   the two after it, module `pbc.discovery.force_lab`, experiment
   `pbc.mechanics.experiments.black_box_force_law` and the two beside it) are

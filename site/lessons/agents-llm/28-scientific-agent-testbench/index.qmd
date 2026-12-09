@@ -336,11 +336,10 @@ do not show its cause, and the testbench infers none. The questions have no
 sealed variant: their key is public code, and their final run is sealed in
 procedure only.
 
-### Earlier authored runs, not the candidate
+### Earlier recorded runs, not the candidate
 
-The lessons of this path hold authored runs of other agent configurations
-on the same families: Claude wrote them in Claude Code sessions, and no
-model produced them through a provider API. The testbench reads `{python} result["earlier-runs"]` of
+The lessons of this path recorded runs of other agent configurations on
+the same families. The testbench reads `{python} result["earlier-runs"]` of
 them where they are and scores them with the same evaluator, in a section
 of its own:
 
@@ -350,9 +349,8 @@ of its own:
 result.table("ae7-earlier")
 ```
 
-They show the evaluator working on other runs of these tasks, examples of
-the method rather than measurements of a model. They ran on the lessons'
-own instances, in another harness, and are not results
+They show the evaluator working on other model runs of these tasks. They
+ran on the lessons' own instances, in another harness, and are not results
 of the candidate.
 
 ### A regression, found from the records

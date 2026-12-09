@@ -78,7 +78,7 @@ is scored by what it predicts, not by what it fits.
    is **recovered** when it is at most `{python} result["tolerance"]`.
 4. **The rules came before the run.** The world, the starts, the budget, and
    the tolerance were fixed in `pbc.discovery.world_lab` before the run was
-   written. The condition is **`{python} result["condition"]`**: the agent is
+   recorded. The condition is **`{python} result["condition"]`**: the agent is
    told the form of the pair force, not its couplings or exponent.
 5. **The agent is untrusted and its words are data.** The score is a function
    of its tool calls.
@@ -187,13 +187,11 @@ excerpt(experiment.run, region="replay")
 result.display("run")
 ```
 
-The messages were written by a Claude model in a Claude Code session on
+The model was a Claude model in a Claude Code session on
 `{python} result["recorded"]`, as a fresh sub-agent that knew nothing of this
 lesson. It was given the system prompt, the task, and the tool descriptions,
 and nothing else; it read the results the harness computed from a file the
-harness wrote, and composed every call itself. No model produced the run
-through a provider API, so it is an authored example of the method, not a
-measurement of a model.
+harness wrote and chose every call itself.
 
 ```{python}
 #| echo: false
@@ -209,7 +207,7 @@ result.table("d5-score")
 [The agent's claim is scored `{python} result["outcome"]` by the predictive
 test, from `{python} result["probes"]` configurations: it found one repulsive
 pair and an exponent that is not two.]{.claim type="numerically-verified"
-scope="one authored run, one seed, the simulated world and its held-out
+scope="one recorded run, one seed, the simulated world and its held-out
 starts" evidence="d5-score replay"} It used the right-angle design of the
 explanation, with the far bodies at four distances, and solved for each
 coupling and the exponent by hand. Its claim has two or three significant
@@ -294,7 +292,7 @@ predictive test says which.
 
 ## Limits {#limits}
 
-- **One run, one world.** The page shows one authored run, in one world with
+- **One run, one world.** The page shows one agent, once, in one world with
   one repulsive pair. It does not show that agents find unknown couplings in
   general, or with another prompt or condition.
 - **The form was told.** The condition is `full`: the agent knew that the
@@ -307,7 +305,7 @@ predictive test says which.
 - **Simulated, not observed.** Nothing here observes a physical system. Real
   astronomical N-body problems are observed, not probed: no one places stars
   at rest. The lesson isolates the inference from the observation.
-- **The example is not an API run.** It is a Claude Code session, told to
+- **The recording is not an API run.** It is a Claude Code session, told to
   answer in the harness's format and to use no tool of its own; the session
   reported no token count or price.
 

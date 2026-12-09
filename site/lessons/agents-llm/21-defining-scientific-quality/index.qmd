@@ -48,11 +48,9 @@ score cannot tell these apart, and a benchmark that reports one score
 cannot either.
 
 This lesson measures each of these things on its own. Every row below is
-of one of two kinds. Most are authored runs: Claude wrote each once in a
-Claude Code session, no model produced them through a provider API, so they
-are examples of the method, not measurements of a model. The build
-replays them here, executes their tool calls again, and computes every
-measure from the replayed trace; the model's own words are
+of one of two kinds. Most are runs a language model made once, recorded,
+and replayed here by the build, which executes their tool calls again and
+computes every measure from the replayed trace; the model's own words are
 shown on the pages that hold the runs and are never read by a measure. The
 rest are two methods without a model that the build runs itself.
 
@@ -96,7 +94,7 @@ in a few lines and treated in depth there.
    physical-tool use takes the derivatives of the law's public family at
    the fit to the run's readings, never at the hidden value, so it reveals
    nothing the run's readings did not.
-5. **One run per cell.** Each system and condition was written once. A
+5. **One run per cell.** Each system and condition was recorded once. A
    profile describes that run, not the model.
 
 ## Measures of a run {#explanation}
@@ -117,8 +115,8 @@ alone the build computes nine measures, each answering one question:
   law's family on exactly those readings recovers the law, whatever the run
   concluded. Undefined without readings.
 - **Completion.** Did the run submit a claim and end within its limits?
-- **Cost.** The model messages and tool calls the run holds. The tokens
-  and the price are those the run's cost record reported; a Claude Code session
+- **Cost.** The model messages and tool calls the run recorded. The tokens
+  and the price are those the recording reported; a Claude Code session
   reports neither, so the table cannot show them.
 - **Measurement efficiency.** The probes spent of those allowed, and the
   fewest of the run's first readings that already supported a recovery
@@ -173,7 +171,7 @@ excerpt(quality.information)
 
 ### Every run, measured apart
 
-One row of the table is made like this, for an authored run:
+One row of the table is made like this, for a recorded run:
 
 ```{python}
 #| echo: false
@@ -196,7 +194,7 @@ result.table("ae1-profiles")
 correctness and pass reasoning, evidence, and completion: their readings
 supported a recovery, and their claims reproduce those readings within the
 noise, yet predict the held-out settings outside the
-tolerance.]{.claim type="numerically-verified" scope="one authored run per
+tolerance.]{.claim type="numerically-verified" scope="one recorded run per
 system and condition, the simulated systems of the benchmark"
 evidence="ae1-profiles"} The claims fit eight readings taken in the first
 three seconds and drift away from the truth at the held-out times, which
@@ -208,7 +206,7 @@ probes.
 
 [The plain model completes on every system and is correct on none; reasoning
 and evidence are undefined for it, because it collected no
-reading.]{.claim type="numerically-verified" scope="one authored run per
+reading.]{.claim type="numerically-verified" scope="one recorded run per
 system, the simulated systems of the benchmark" evidence="ae1-profiles"} A
 completion rate alone would rank it with every other run.
 
@@ -264,7 +262,7 @@ result.show("fig-probe-information")
 informative than a grid of as many probes: the projectile's full and
 partial runs and the spring's full run; the spring's partial run, with as
 many refused calls as its full run, chose settings far less informative
-than the grid.]{.claim type="numerically-verified" scope="one authored run
+than the grid.]{.claim type="numerically-verified" scope="one recorded run
 per system and condition, information at each run's own fit"
 evidence="ae1-profiles ae1-disagreements"} The refusals were the software
 interface: more calls in one message than the harness runs. They say
@@ -293,7 +291,7 @@ is the launcher:
 result.show("fig-task-launcher")
 ```
 
-Two authored runs answered them, one with the pictures and one told only
+Two recorded runs answered them, one with the pictures and one told only
 their descriptions. Scored by what each question asks for:
 
 ```{python}
@@ -305,17 +303,17 @@ result.table("ae1-items")
 [With the pictures, every question of every kind is answered correctly;
 without them, both readings fail and the concepts and counterfactuals are
 still answered correctly.]{.claim type="numerically-verified" scope="one
-authored run per condition, the nine questions of the benchmark's diagram
+recorded run per condition, the nine questions of the benchmark's diagram
 task" evidence="ae1-items"} A total out of nine would hide that the two
 runs differ in one kind of understanding only. Of the physical-tool
 questions, the run without the pictures missed the one that needs the
 launch speed, which only the picture shows; on the other two it was right
-from general knowledge. The benchmark lesson shows the answers question by
+without the picture, presumably from general knowledge. The benchmark lesson shows the answers question by
 question.
 
 ## Limits {#limits}
 
-- **Few runs.** One authored run per cell: a profile describes that run.
+- **Few runs.** One recorded run per cell: a profile describes that run.
   Rates of any measure over a model need many runs, as the lessons on the
   benchmark and on fair baselines explain.
 - **Reasoning is tested, not read.** The measure asks whether the claim
@@ -328,7 +326,7 @@ question.
   law that is far from linear in its parameters, a design that is good at
   one value can be poor at another. A run with too few readings for a fit
   has no information shown.
-- **Cost is incomplete.** The examples are Claude Code sessions, which
+- **Cost is incomplete.** The recordings are Claude Code sessions, which
   report no tokens or price; only messages and calls are shown.
 - **Simulated, not measured.** Every system is a simulation of this site.
 
