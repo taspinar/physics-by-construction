@@ -741,17 +741,40 @@ def load_freeze(path: Path | None) -> dict[str, Any] | None:
     return _metering_file(path).get("freeze")
 
 
+def baselines_of(
+    unit: tasks.Unit,
+    instance: tasks.Instance,
+    split_digest: str,
+    shared: dict[tuple, list[tasks.Baseline]] | None,
+) -> list[tasks.Baseline]:
+    """The baselines of ``instance``, computed once per key in ``shared``.
+    The key is everything they depend on: the unit, the split, the repeat,
+    the noise seed, and the digest of the sealed split, which fixes the
+    instance's hidden configuration; the candidate's traces do not enter
+    them."""
+    if shared is None:
+        return unit.baselines(instance)
+    key = (unit.id, instance.split, instance.repeat, instance.seed, split_digest)
+    if key not in shared:
+        shared[key] = unit.baselines(instance)
+    return shared[key]
+
+
 def evaluate(
     config: EvaluationConfig,
     out_dir: Path,
     *,
     earlier: bool = True,
     units: Sequence[str] | None = None,
+    baselines: dict[tuple, list[tasks.Baseline]] | None = None,
 ) -> dict[str, Any]:
     """Evaluate the candidate of ``config`` from its committed traces and
     write the export to ``out_dir``; returns the content of ``run.json``.
     ``earlier`` adds the lessons' earlier recorded runs, read in place and
-    reported apart (``pbc.products.testbench.earlier``)."""
+    reported apart (``pbc.products.testbench.earlier``). ``baselines``, a
+    dictionary the caller keeps, shares the baselines between evaluations
+    of the same instances in one process (``baselines_of``); without it
+    every evaluation computes its own."""
     from pbc.products.testbench import report
 
     chosen = tuple(units) if units else config.units
@@ -759,6 +782,7 @@ def evaluate(
     if unknown:
         raise ValueError(f"units not in the evaluation: {unknown}")
     sealed_split = tasks.load_sealed(config.sealed)
+    split_digest = digest_value(sealed_split)
     candidate = candidates.load_candidate(config.candidate)
     identity = candidates.identity(candidate, chosen)
     metering = load_metering(config.metering)
@@ -803,7 +827,9 @@ def evaluate(
         reached = (
             development[:1] if isinstance(unit, tasks.QuestionUnit) else development
         )
-        dev_baselines = [b for i in reached for b in unit.baselines(i)]
+        dev_baselines = [
+            b for i in reached for b in baselines_of(unit, i, split_digest, baselines)
+        ]
         final_row = None
         if sealed_instance is not None:
             ledger.freeze(candidate.name, candidate.version, frozen_by)
@@ -818,7 +844,9 @@ def evaluate(
                 candidate,
                 binding,
             )
-            sealed_baselines = unit.baselines(sealed_instance)
+            sealed_baselines = baselines_of(
+                unit, sealed_instance, split_digest, baselines
+            )
             final_row["baselines"] = {
                 role: _baseline_summary([b for b in sealed_baselines if b.role == role])
                 for role in ("A", "B", "reference", "adaptive")

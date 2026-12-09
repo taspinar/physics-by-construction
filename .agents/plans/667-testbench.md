@@ -151,7 +151,7 @@ results are per task with their uncertainty, never one number.
 | 0 | this file | 1 | none | 1 |
 | 1 | src/pbc/products/testbench/ *(new, part 1)*, its tests, products/testbench/ *(new, part 1)*, `docs/products.md`, `docs/architecture.md` (sensitive), `docs/project-map.md`, `docs/discovery-protocol.md` (a section on the testbench's records) | 2 | **The boundary test**: the new package is added to `PACKAGES` (a stronger test, Level 2); changing an existing assertion is Level 3 and stopped. **Shared code**: the plan changes no module of `pbc.agents`, `pbc.discovery`, `pbc.evidence`, or `pbc.products.physics_lab`; if a picture and a tool cannot be sent together through the existing clients (Q4 "in full"), the change to `pbc.agents.clients` is its own small change first, with the replays of AI6, AI7, and AE2 shown unchanged by their tests. **The lessons' fixtures** are read, never changed (question Q6). No dependency file, tolerance, budget, or test of an experiment changes. | 2 |
 | The live evaluation | none in the repository | — | **External spend** within the owner's ceiling; recorded by the owner or the supervisor only | — |
-| 2 | site/lessons/agents-llm/28-scientific-agent-testbench/index.qmd *(new, part 2)*, an experiment module under `src/pbc/mechanics/experiments/` *(new, part 2)* and its test, products/testbench/ (documents, starter, the live traces), `tests/unit/test_products_boundary.py`, `docs/products.md`, `docs/project-map.md` | 2 by paths | **Level 3 by assessment: the boundary test** admits a third page that imports a product (an `AE7_PRODUCT_MODULES` set; unreachable: the command line, the recording command, the provider clients); approval request .agents/approvals/667.md *(new, part 2)*. **The named skip** of the starter's `pending` pin. **The starter's pyproject.toml** (a dependency manifest), written once with `pending`. **A published claim** of AE1 to AE6 is restated, never changed. | 3 |
+| 2 | site/lessons/agents-llm/28-scientific-agent-testbench/index.qmd *(new, part 2)*, an experiment module under `src/pbc/mechanics/experiments/` *(new, part 2)* and its test, products/testbench/ (documents, starter, the live traces), `tests/unit/test_products_boundary.py`, `docs/products.md`, `docs/project-map.md` | 2 by paths | **Level 3 by assessment: the boundary test** admits a fourth page that imports a product (after SA9, RR8, and MD10) (an `AE7_PRODUCT_MODULES` set; unreachable: the command line, the recording command, the provider clients); approval request .agents/approvals/667.md *(new, part 2)*. **The named skip** of the starter's `pending` pin. **The starter's pyproject.toml** (a dependency manifest), written once with `pending`. **A published claim** of AE1 to AE6 is restated, never changed. | 3 |
 | Pin bump | products/testbench/starter/pyproject.toml *(new, part 2)* | 2 | the pin change of a starter's dependency manifest, assessed Level 3 as F145's and F155's were | 3 |
 
 No part touches a protected path of `.agents/policies/guardrails.conf`.
@@ -478,10 +478,11 @@ Execution details that part 1 settled, within the decisions above:
 - **Tokens and EUR** come from a metering file the evaluation names
   (`[evaluation] metering`), written by `record`. The live recording has
   its own evaluation file, `products/testbench/examples/evaluation-live.toml`
-  (review 02, MIN1; the owner's decision of 2026-12-05): prefix `live`,
-  traces in the directory live/ of the product and the metering file
-  live-metering.json beside it (both written by the recording, absent
-  until then); part 2 commits both where they were written.
+  (review 02, MIN1; the owner's decision of 2026-12-05): prefix `live`. As
+  shipped in part 1 it wrote the traces to the directory live of the
+  product and the metering file beside it; part 2 moved both unchanged
+  into `products/testbench/fixtures/` and pointed the file there (review
+  03, MIN1, deferred to Issue #673; "Part 2 as built").
 - The command line is `evaluate --evaluation <file> [--tasks ...]`, the
   repeats being part of the evaluation's file.
 - **The freeze is recorded when it is made** (review 01, M2): the command
@@ -492,6 +493,35 @@ Execution details that part 1 settled, within the decisions above:
   writes the frozen digest into the run's metering and spend-ledger
   entries; the evaluator checks the same binding and marks a final that is
   not bound `invalid` (the column Freeze of the report).
+
+### Part 2 as built (2026-12-07)
+
+Execution details that part 2 settled, within the decisions above:
+
+- **The live evaluation** was recorded by the supervisor on 2026-12-07
+  (28 development runs, the freeze, 8 sealed runs; EUR 3.48 metered; the
+  account in `products/testbench/README.md`). Its traces and its metering
+  file are committed in `products/testbench/fixtures/` with the prefix
+  `live`, moved unchanged from where the recording wrote them.
+- **The metering file** is committed beside the traces under the
+  amendment of ADR 022 decision 8 of 2026-12-07 (the owner's option a on
+  Issue #673): one `<prefix>-metering.json` per product, a JSON object of
+  `runs` and `freeze`, every run a trace beside it; the committed-artifact
+  check admits it on these conditions and nothing else changed in the
+  check or the ADR.
+- **The page** is `site/lessons/agents-llm/28-scientific-agent-testbench/`,
+  order 28, course mechanics, methods `simulation` (as SA9 and RR8: the
+  build replays recorded runs and never offers a live run, so no `LIVE`),
+  its experiment `pbc.mechanics.experiments.scientific_agent_testbench`.
+  F148's page MD10 (pull request #687) keeps order 27: the owner's
+  decision of 2026-12-07 gives AE7 order 28. The page shows one figure (per task, with the sealed
+  final) and the report's tables; the product's own four figures stay in
+  its HTML report. Its regression section evaluates the scripted versions
+  on three units only (questions-text, discovery-projectile,
+  spring-repeated), to keep the page's render within its budget.
+- **The starter** runs its candidate on `discovery-projectile` (the
+  fastest experiment task to evaluate); its worked example is a policy
+  written by hand, recorded as a scripted placeholder.
 
 ## Acceptance criteria and where they are cleared
 

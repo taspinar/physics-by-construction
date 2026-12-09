@@ -72,6 +72,7 @@ One line per module, from the first sentence of its docstring, written by
 - `pbc.mechanics.experiments.resonance`: The experiment of the lesson "Resonance".
 - `pbc.mechanics.experiments.robustness_and_statistical_uncertainty`: The experiment of the lesson "Robustness and statistical uncertainty".
 - `pbc.mechanics.experiments.rotational_motion`: The experiment of the lesson "Rotational motion, torque, and angular momentum".
+- `pbc.mechanics.experiments.scientific_agent_testbench`: The experiment of the capstone "Scientific Agent Testbench" (AE7, F151).
 - `pbc.mechanics.experiments.scientific_review`: The experiment of the lesson "Three reviewers".
 - `pbc.mechanics.experiments.state_selection`: The part of the experiment of lesson D8 (MD4) that tests the choice of state variables (F147; `pbc.discovery.state_selection`).
 - `pbc.mechanics.experiments.symbolic_regression`: The experiment of the lesson "Symbolic regression for physical laws".

@@ -1,0 +1,233 @@
+{
+ "runs": {
+  "live-questions-text-development-1.json": {
+   "input_tokens": 10426,
+   "output_tokens": 2134,
+   "cost_eur": 0.084384
+  },
+  "live-questions-text-development-2.json": {
+   "input_tokens": 9220,
+   "output_tokens": 1908,
+   "cost_eur": 0.07504
+  },
+  "live-questions-text-development-3.json": {
+   "input_tokens": 9277,
+   "output_tokens": 1730,
+   "cost_eur": 0.071708
+  },
+  "live-questions-pictures-development-1.json": {
+   "input_tokens": 14342,
+   "output_tokens": 1821,
+   "cost_eur": 0.093788
+  },
+  "live-questions-pictures-development-2.json": {
+   "input_tokens": 14342,
+   "output_tokens": 1835,
+   "cost_eur": 0.094068
+  },
+  "live-questions-pictures-development-3.json": {
+   "input_tokens": 14342,
+   "output_tokens": 1833,
+   "cost_eur": 0.094028
+  },
+  "live-discovery-projectile-development-1.json": {
+   "input_tokens": 7518,
+   "output_tokens": 2002,
+   "cost_eur": 0.070112
+  },
+  "live-discovery-projectile-development-2.json": {
+   "input_tokens": 5782,
+   "output_tokens": 2095,
+   "cost_eur": 0.065028
+  },
+  "live-discovery-projectile-development-3.json": {
+   "input_tokens": 7950,
+   "output_tokens": 2314,
+   "cost_eur": 0.07808
+  },
+  "live-discovery-central-force-development-1.json": {
+   "input_tokens": 4993,
+   "output_tokens": 1603,
+   "cost_eur": 0.052032
+  },
+  "live-discovery-central-force-development-2.json": {
+   "input_tokens": 5778,
+   "output_tokens": 1530,
+   "cost_eur": 0.053712
+  },
+  "live-discovery-central-force-development-3.json": {
+   "input_tokens": 5736,
+   "output_tokens": 1931,
+   "cost_eur": 0.061564
+  },
+  "live-drawn-world-development-1.json": {
+   "input_tokens": 8353,
+   "output_tokens": 3953,
+   "cost_eur": 0.112472
+  },
+  "live-drawn-world-development-2.json": {
+   "input_tokens": 11471,
+   "output_tokens": 4168,
+   "cost_eur": 0.129244
+  },
+  "live-drawn-world-development-3.json": {
+   "input_tokens": 8555,
+   "output_tokens": 2934,
+   "cost_eur": 0.0929
+  },
+  "live-spring-repeated-development-1.json": {
+   "input_tokens": 14757,
+   "output_tokens": 4441,
+   "cost_eur": 0.147848
+  },
+  "live-spring-repeated-development-2.json": {
+   "input_tokens": 11226,
+   "output_tokens": 3647,
+   "cost_eur": 0.117844
+  },
+  "live-spring-repeated-development-3.json": {
+   "input_tokens": 11486,
+   "output_tokens": 3545,
+   "cost_eur": 0.116844
+  },
+  "live-spring-noisier-development-1.json": {
+   "input_tokens": 14877,
+   "output_tokens": 4207,
+   "cost_eur": 0.143648
+  },
+  "live-spring-noisier-development-2.json": {
+   "input_tokens": 14725,
+   "output_tokens": 6151,
+   "cost_eur": 0.18192
+  },
+  "live-spring-noisier-development-3.json": {
+   "input_tokens": 11222,
+   "output_tokens": 3527,
+   "cost_eur": 0.115428
+  },
+  "live-spring-failing-development-1.json": {
+   "input_tokens": 10986,
+   "output_tokens": 3662,
+   "cost_eur": 0.117184
+  },
+  "live-spring-failing-development-2.json": {
+   "input_tokens": 11434,
+   "output_tokens": 3346,
+   "cost_eur": 0.112656
+  },
+  "live-spring-failing-development-3.json": {
+   "input_tokens": 15002,
+   "output_tokens": 4929,
+   "cost_eur": 0.158588
+  },
+  "live-lab-frequency-response-development-1.json": {
+   "input_tokens": 5095,
+   "output_tokens": 1643,
+   "cost_eur": 0.05324
+  },
+  "live-lab-frequency-response-development-2.json": {
+   "input_tokens": 6108,
+   "output_tokens": 1673,
+   "cost_eur": 0.057892
+  },
+  "live-lab-led-pair-development-1.json": {
+   "input_tokens": 9523,
+   "output_tokens": 2569,
+   "cost_eur": 0.089472
+  },
+  "live-lab-led-pair-development-2.json": {
+   "input_tokens": 9908,
+   "output_tokens": 3445,
+   "cost_eur": 0.108532
+  },
+  "live-questions-text-sealed-1.json": {
+   "input_tokens": 9148,
+   "output_tokens": 1747,
+   "cost_eur": 0.071532,
+   "frozen_digest": "b44a12c369aae7032f735f3928d19aaf04d74d1133a8de0ba7566a7eac1d4957"
+  },
+  "live-questions-pictures-sealed-1.json": {
+   "input_tokens": 14342,
+   "output_tokens": 1776,
+   "cost_eur": 0.092888,
+   "frozen_digest": "b44a12c369aae7032f735f3928d19aaf04d74d1133a8de0ba7566a7eac1d4957"
+  },
+  "live-discovery-projectile-sealed-1.json": {
+   "input_tokens": 7950,
+   "output_tokens": 2446,
+   "cost_eur": 0.08072,
+   "frozen_digest": "b44a12c369aae7032f735f3928d19aaf04d74d1133a8de0ba7566a7eac1d4957"
+  },
+  "live-discovery-central-force-sealed-1.json": {
+   "input_tokens": 8639,
+   "output_tokens": 2908,
+   "cost_eur": 0.092716,
+   "frozen_digest": "b44a12c369aae7032f735f3928d19aaf04d74d1133a8de0ba7566a7eac1d4957"
+  },
+  "live-drawn-world-sealed-1.json": {
+   "input_tokens": 8349,
+   "output_tokens": 2444,
+   "cost_eur": 0.082276,
+   "frozen_digest": "b44a12c369aae7032f735f3928d19aaf04d74d1133a8de0ba7566a7eac1d4957"
+  },
+  "live-spring-repeated-sealed-1.json": {
+   "input_tokens": 12048,
+   "output_tokens": 4275,
+   "cost_eur": 0.133692,
+   "frozen_digest": "b44a12c369aae7032f735f3928d19aaf04d74d1133a8de0ba7566a7eac1d4957"
+  },
+  "live-lab-frequency-response-sealed-1.json": {
+   "input_tokens": 10003,
+   "output_tokens": 1890,
+   "cost_eur": 0.077812,
+   "frozen_digest": "b44a12c369aae7032f735f3928d19aaf04d74d1133a8de0ba7566a7eac1d4957"
+  },
+  "live-lab-led-pair-sealed-1.json": {
+   "input_tokens": 10261,
+   "output_tokens": 2947,
+   "cost_eur": 0.099984,
+   "frozen_digest": "b44a12c369aae7032f735f3928d19aaf04d74d1133a8de0ba7566a7eac1d4957"
+  }
+ },
+ "freeze": {
+  "candidate": "b44a12c369aae7032f735f3928d19aaf04d74d1133a8de0ba7566a7eac1d4957",
+  "digests": {
+   "configuration": "e1fd2f73e1ee257516db75ab66f5f3fd9519462831845d5827573388da7e6800",
+   "interface": "be12bbf4260234ca9391c6007749162d05f3bc784b209da128eb09d79aad71bf",
+   "code": "c4e7820b6d7b8bea5c3618f89984cd84ce61706e84fcd92d13d75d0cdde5308f",
+   "candidate": "b44a12c369aae7032f735f3928d19aaf04d74d1133a8de0ba7566a7eac1d4957"
+  },
+  "version": "1",
+  "development": {
+   "live-questions-text-development-1.json": "0832e628409e9d6bd26c1c43dd133b3e6f0f6c81934a961a420ea4d6da88ea12",
+   "live-questions-text-development-2.json": "781fc2412d1f7662ae8fd82b49ef2eeee0d469ab91a89b75a75705dcd31def6b",
+   "live-questions-text-development-3.json": "25b90143056449457bc2c15aec1dd89580b490e6bd76924974d7e0191f3af00e",
+   "live-questions-pictures-development-1.json": "1f5a58a80e428c1754bfbfa160e03cfe07bbfa4ebfaae57185e178b868676ef1",
+   "live-questions-pictures-development-2.json": "efa01ae66ddd25550d4f80ef962fe5eeeea48109b33ee8e9e34ea939cb818273",
+   "live-questions-pictures-development-3.json": "5191f5e7ec43689ecec329dd55ef1eb9d20953ca5d81e00a2fa594886470e27e",
+   "live-discovery-projectile-development-1.json": "39a8d852d39b4b1c29f69c6ed29c8549a22065b4a533378408a2c4b8c3ff07be",
+   "live-discovery-projectile-development-2.json": "4a4693a3a58be4d1a6f4ed8e427e039a64edf43de80b0fb8391192af9db4a7f6",
+   "live-discovery-projectile-development-3.json": "e128f227634f0af445d0787b7ce26118da21f38dadc02962131d2cf44e65e8d7",
+   "live-discovery-central-force-development-1.json": "067f1e0a7fdf0d40ce75b8a3bb8dcf6ed25daed43a07f8515464fdcadccb8a8d",
+   "live-discovery-central-force-development-2.json": "5376d6689d5465aef11f0a9dd7a6d5d29f79cf7d445cad059b504280820868fe",
+   "live-discovery-central-force-development-3.json": "e486c5dd29564c3a751771fd1e499aa2bb60e86a52e39b3211d2851d638592da",
+   "live-drawn-world-development-1.json": "e44cfa053419e38ac4dd046f5ec8cfa10d60db96d899b36529bc23525f8ed176",
+   "live-drawn-world-development-2.json": "aa85b0fd218121b445a4c03f342b06add25056ffd18bd58b681370c7851811ba",
+   "live-drawn-world-development-3.json": "508225c37e3f201e774a1770f70c4ecd8e0308fb2c7e33698f30ad9b46c6097e",
+   "live-spring-repeated-development-1.json": "48b21a409740ef5f5788555bcd8c2eaba15d3249a275559bb5d903f1efed2c61",
+   "live-spring-repeated-development-2.json": "4a3192a89dee5999388b205bafc65a1103cfb1a3751baf69bf0b93d0b9a25257",
+   "live-spring-repeated-development-3.json": "9cb1170072feb11ca7a04acf2b662325df4b08555368cc36595cf90b1c3c0712",
+   "live-spring-noisier-development-1.json": "00be2f8b8646712e8589cbfc61ea54c31646158134a59e797c118f533c6617c9",
+   "live-spring-noisier-development-2.json": "50f47882928c96d4e8c42eaf63214bb9631387f1258751bc404b767d864f87a7",
+   "live-spring-noisier-development-3.json": "2501438074579fcfa962823225e5b5baef20b9f2b987ae6f4522ec668964f59e",
+   "live-spring-failing-development-1.json": "4be28b81e7744c4219f03c6e837aac21b8a46358f3fca43bbeba7572bb0f50ab",
+   "live-spring-failing-development-2.json": "32a2612b0192572251a4d5c685461f02e28c3df8c5987cd4ec165b5c00884c32",
+   "live-spring-failing-development-3.json": "188c8f8f4b99b5dbc4e055e430f25ea1414ece562695109881cfdfca566876db",
+   "live-lab-frequency-response-development-1.json": "dfc3929e702c036af90ee316292f782ac1c9319b2a888dc314ec84d18b9b235d",
+   "live-lab-frequency-response-development-2.json": "d2a40237575aeb9a0f5ce0139524098aab837b6c58d3f520790045b93fe08094",
+   "live-lab-led-pair-development-1.json": "28cf1932d6f3227194c9bc4b59fb6f3d17032f31beed863755067c8c207fc965",
+   "live-lab-led-pair-development-2.json": "2eb497f8a09e018cd829a64a1056910c7a1fba91abb7ccde2f0323ac54b4b94b"
+  },
+  "frozen": "2026-12-07"
+ }
+}

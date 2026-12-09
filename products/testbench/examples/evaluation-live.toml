@@ -1,28 +1,32 @@
 # The live evaluation of the Scientific Agent Testbench (F151): the file the
-# owner or the supervisor records the model's runs with, from the merged
-# commit of part 1. It is examples/evaluation.toml with its own prefix,
-# fixtures, and metering, so that no live trace is named or written where
-# the 36 scripted placeholders are. Paths are relative to this file.
+# supervisor recorded the model's runs with (2026-12-07, from the merged
+# commit of part 1). It is examples/evaluation.toml with its own prefix and
+# metering, so that no live trace is named like one of the 36 scripted
+# placeholders. Paths are relative to this file.
 #
 # Every command of the live evaluation names this file and gives its
 # metering file (below) as --metering (products/testbench/README.md,
 # "The live evaluation"):
 #
 #   record --evaluation products/testbench/examples/evaluation-live.toml \
-#          --metering products/testbench/live-metering.json ...
+#          --metering products/testbench/fixtures/live-metering.json ...
 #   freeze --evaluation products/testbench/examples/evaluation-live.toml \
-#          --metering products/testbench/live-metering.json
+#          --metering products/testbench/fixtures/live-metering.json
 #
-# The live traces are written to products/testbench/live/ and the metering
-# file beside it; part 2 commits both where they were written.
+# The live traces, live-*.json, are committed in the product's one replay
+# location, products/testbench/fixtures/, beside the placeholders, and the
+# metering file beside them (ADR 022 decision 8, the amendment of
+# 2026-12-07). The recording wrote them to live/ and live-metering.json; part
+# 2 moved both unchanged: the freeze binds the traces by name and SHA-256,
+# not by path.
 
 [evaluation]
 candidate = "candidate.toml"
 sealed = "sealed-split.toml"
-fixtures = "../live"
+fixtures = "../fixtures"
 prefix = "live"
 seed_offset = 0          # added to the development noise seeds
-metering = "../live-metering.json"
+metering = "../fixtures/live-metering.json"
 
 # Development repeats per task, each a fresh session (as the placeholders').
 [repeats]

@@ -477,6 +477,14 @@ def _published(atlas: Atlas, label: str) -> Atlas:
     return Atlas(path, atlas.manifest)
 
 
+def _planned(atlas: Atlas, label: str) -> Atlas:
+    """The inverse of `_published`: the Atlas without the lesson that fills
+    the slot `label`, so that the slot is planned again."""
+    lessons = tuple(x for x in atlas.path.lessons if x.slot != label)
+    assert len(lessons) == len(atlas.path.lessons) - 1, label
+    return Atlas(replace(atlas.path, lessons=lessons), atlas.manifest)
+
+
 def test_one_exclusive_disclosure_per_sequence_and_none_open(page: str):
     details = re.findall(r"<details [^>]*>", page)
     assert len(details) == len(ATLAS.sequences()) == 13
@@ -658,24 +666,49 @@ def test_a_capstone_is_a_link_when_published_and_else_its_planned_description(
     assert "capstone-description" not in item
 
 
-def test_the_planned_capstones_description_is_only_the_manifests_explanation(
-    page: str,
-):
+def _planned_capstone_descriptions(atlas: Atlas) -> tuple[list[str], list[str]]:
+    """The planned capstones of `atlas` in row order and the descriptions its
+    page shows."""
+    page = str(AtlasSection(atlas))
     descriptions = re.findall(r'<p class="capstone-description">(.*?)</p>', page)
     planned = [
-        s.label
-        for s in (*(row for seq in ATLAS.sequences() for row in seq.rows if row.label),)
-        if s.is_capstone and s.lesson is None
+        row.label
+        for seq in atlas.sequences()
+        for row in seq.rows
+        if row.label and row.is_capstone and row.lesson is None
     ]
-    assert [unescape(text) for text in descriptions] == [
+    return planned, [unescape(text) for text in descriptions]
+
+
+def test_the_planned_capstones_description_is_only_the_manifests_explanation():
+    """Proved on the files and on a synthetic Atlas. The files: the page shows
+    a description for exactly the capstone slots that no lesson fills (read
+    from the files, not from the Atlas under test), and it is the manifest's
+    explanation; since F148 (MD10) and F151 (AE7) the files may leave none.
+    The synthetic Atlas: one capstone of each kind taken out of the published
+    lessons (the inverse of `_published`), so that the description of a
+    planned capstone is proved whether or not the files leave one."""
+    planned, descriptions = _planned_capstone_descriptions(ATLAS)
+    assert descriptions == [
         ATLAS.manifest.capstone(label).explanation for label in planned
     ]
-    # The expectation comes from the files, not from the Atlas under test: the
-    # capstone slots of the curriculum that no lesson's front matter fills.
     expected = [s["label"] for s in unfilled_slots() if "capstone" in s["kind"]]
-    assert expected, "no planned capstone is left to test the description on"
     assert "T11" not in expected
     assert planned == expected
+    # One applied and one product capstone planned again.
+    synthetic = _planned(_planned(ATLAS, "FL10"), "AE7")
+    planned, descriptions = _planned_capstone_descriptions(synthetic)
+    assert sorted(planned) == sorted({"FL10", "AE7", *expected})
+    assert descriptions == [
+        ATLAS.manifest.capstone(label).explanation for label in planned
+    ]
+    page = str(AtlasSection(synthetic))
+    for label in ("FL10", "AE7"):
+        item = re.search(
+            rf'<span class="atlas-label">{label}</span>.*?</li>', page
+        ).group(0)
+        assert "<a " not in item
+        assert ">planned</span>" in item
 
 
 def test_part_b_is_told_apart_in_words_and_its_illustrations_say_toy_model(page: str):

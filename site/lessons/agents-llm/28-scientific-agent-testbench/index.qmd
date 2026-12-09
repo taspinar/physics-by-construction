@@ -1,0 +1,554 @@
+---
+title: "Capstone: the Scientific Agent Testbench"
+description: >-
+  An evaluation instrument for agents on a small public task set: one agent
+  configuration run on conceptual, picture, and experiment tasks, every run
+  replayed and scored by the evaluator, two non-agent comparisons on every
+  task, intervals over few repeats, cost and failures counted, one sealed
+  final run per task after a recorded freeze, and a regression found from
+  the records; shown on the live evaluation of one language model.
+lesson:
+  id: scientific-agent-testbench
+  strand: agents-llm
+  order: 28
+  difficulty: 3
+  course: mechanics
+  slot: AE7
+  experiment: pbc.mechanics.experiments.scientific_agent_testbench
+  methods: [simulation]
+  outcomes:
+    - Evaluate an agent configuration task by task, with the evaluator's scores, two comparisons, an interval, the cost, and the failures in every row and no score combined over tasks
+    - Freeze a candidate before its sealed runs and show from the records that each sealed run is bound to that freeze
+    - Detect a regression between two versions of a candidate from their records, and refuse a comparison that is not meaningful
+    - State what an evaluation with one candidate, few repeats, and public tasks supports, and what it does not
+  related: []
+  format: 2
+  preview: fig-testbench-per-task
+  prerequisites:
+    lessons: [failure-analysis-and-reviewer-evaluation, robustness-and-statistical-uncertainty, independent-scoring-and-sealed-evaluation, autonomous-physics-lab]
+    outside:
+      - "Statistics: a binomial proportion and its confidence interval"
+---
+
+```{python}
+#| echo: false
+from pbc.authoring import excerpt, lesson_header, reproduce_this
+from pbc.mechanics.experiments import scientific_agent_testbench as experiment
+from pbc.products.testbench import evaluate, regression
+
+result = experiment.run()
+lesson_header()
+```
+
+The lessons of this path built an evaluation in parts: what scientific
+quality means for an agent's run, tasks whose truth the agent cannot reach,
+fair baselines, scores that only the evaluator computes, a sealed final
+evaluation, repeats with their uncertainty, and the analysis of failures and
+regressions. This capstone puts them into one program you can run on your
+own machine and turns it on one agent, and asks the question the parts
+leave open: **when an agent's run scores well, what does that number
+support, and what has to be in place before anyone may believe it?**
+
+The program is the *Scientific Agent Testbench*, the package
+`pbc.products.testbench` with its learner material in `products/testbench/`.
+It is an educational evaluation instrument for agents on a small public task
+set, not a benchmark of record and not a leaderboard.
+
+**What kind of evidence this page shows.** The candidate is one agent
+configuration: the Autonomous Physics Lab's agent route with the model
+`claude-opus-5-5` through its provider's API. Its runs were recorded once,
+by the project's supervisor session on [2026-12-07]{.given}, and committed
+as replay traces. This build calls no model: it runs every recorded tool
+call again, compares the result with the recording, and recomputes every
+score, baseline, interval, and failure class itself. The model messages
+are the recording's and are labelled so. The tokens and the cost come from
+the recording's metering file. The regression section runs two scripted
+policies, which are not models, and says so.
+
+## Assumptions
+
+**The brief.** The requirements come first, in words, apart from the
+choices this testbench makes to meet them.
+
+1. **Per task, never one number.** Every report shows each task on its own
+   row: the candidate's score, two non-agent comparisons, an interval, the
+   cost, and the failures. No line, row, or figure combines the scores of
+   different tasks.
+2. **Scores are the evaluator's.** A score is recomputed from the replayed
+   run; what the candidate says about its own result is shown apart and
+   marked unverified.
+3. **The truth out of reach.** No hidden value, held-out setting, or answer
+   key reaches the candidate's prompt, tools, or results.
+4. **A sealed final after a freeze.** The candidate is frozen by digest
+   between its development runs and one final run per task on new
+   instances, and every final run is shown to be bound to that freeze.
+5. **Failures, cost, and variation exposed.** Every failed or incomplete run
+   is reported with its class and its cost; none is dropped or run again
+   silently.
+6. **Regressions from the records.** A change between two versions of a
+   candidate is found from their records, and a comparison that is not
+   meaningful is refused.
+7. **Within a fixed budget, offline afterwards.** One live evaluation under a
+   ceiling of [EUR 50]{.given} of model calls; the build, the tests, and CI
+   run from the committed traces without a provider.
+
+**The choices.** The tasks are existing families of this path, eight of
+them, with the spring of the robustness lesson in three variants: nine
+conceptual questions as text, the same questions with two pictures, two
+hidden-world experiments, a drawn world, the spring, and two campaigns of
+the Autonomous Physics Lab on its simulated bench. The comparisons are the
+families' own: a fixed rule and exact chance for the questions, a grid and
+random probes with least squares for the experiments, and for the lab tasks
+its scripted route with an additional reference run of that route at
+another noise seed. The repeats are three for development (two for the lab
+tasks) and one sealed final run.
+
+**The assumptions of the evaluation.**
+
+1. **The candidate is the whole configuration.** The model, its client, the
+   harness, the budget rules, and each task's prompt and tools are evaluated
+   together; nothing here separates the model's share.
+2. **Repeats are independent draws.** Each repeat is a fresh session. With
+   two or three of them, an interval is wide, and two configurations that
+   differ are hard to tell apart.
+3. **The tasks are public.** The questions, the worlds' families, and the
+   sealed split's seeds are in this repository. The tools keep the hidden
+   values from the candidate during a run; a model may still have seen the
+   problems before.
+4. **The recorded tool results are re-executed.** The replay compares every
+   recomputed result with the recorded one within a stated tolerance; a
+   mismatch fails the build instead of being read as the model's.
+
+## Understand: how an evaluation earns its numbers {#explanation}
+
+An agent's run produces a transcript: messages, tool calls, and, at the
+end, a claim. The claim is the agent's. The testbench never reads a score
+from it: it replays the run through the same harness, re-executes every tool
+call against the task's own code, and scores what the run actually
+submitted with the family's own scorer. A run whose recorded results do not
+re-execute is a replay mismatch, the evaluator's own failure, and stops
+the build.
+
+**Per task, with its comparisons.** A score is only readable beside what a
+method without a model reaches on the same task with the same budget.
+*Baseline A* is a deterministic workflow; the *second comparison* is random
+selection where the family has one, exact chance for the questions, and for
+the lab tasks an additional run of the scripted route at another noise
+seed, which shows how much one fixed workflow varies and is not an
+independent method. The scores of different tasks are in different units
+(a share of answers, a relative error, the error of a resonance
+frequency), and a number that combined them would have no meaning; the
+testbench writes none.
+
+**The uncertainty of few repeats.** A pass rate of two in three has an exact
+[95%]{.given} interval that covers almost the whole range, and a median of three
+errors says little about the fourth. The report prints the interval and the
+number of repeats beside every rate and makes no test of a difference
+between the candidate and a comparison.
+
+**The freeze and the sealed run.** Between development and the final runs
+the recording writes the candidate's digest and the `SHA-256` hash of every
+development trace into its metering file. A sealed run is recorded only
+with that digest, and the evaluator checks the binding again when it
+replays: a final whose candidate, development traces, or metering entry do
+not match the freeze is marked invalid.
+
+**Failures as classes.** A run that does not end in a scored claim, or ends
+in a wrong one, is classified from its records: no submission, budget
+exhausted, a tool call refused by the harness, a tool failure, a provider
+error, a replay mismatch, a wrong answer. The class names what the records
+show, not why the model did it.
+
+### What each feature exercises
+
+Each part of the testbench is a lesson of this path at work:
+
+- The per-task profile of correctness, completion, cost, and measurement
+  efficiency: *defining scientific quality*, to say what is measured before
+  scoring.
+- The task set with its withheld values and the drawn world:
+  *building tasks and hidden test worlds*, to keep the truth out of the
+  candidate's reach.
+- The two comparisons on every task: *fair baselines and comparison
+  protocols*, to read a score beside what no model needs.
+- The evaluator's scores, the freeze, and the sealed final run:
+  *independent scoring, sealed evaluation, and provenance*, to separate the
+  candidate's claims from the evaluator's numbers.
+- The repeats, the spring's noisier and failing variants, and the
+  intervals: *robustness and statistical uncertainty*, to report variation
+  instead of one run.
+- The failure classes and the regression check: *failure analysis, reviewer
+  evaluation, and regressions*, to find a change from frozen records.
+
+## Construct: the essential code {#code}
+
+The excerpts below are the real modules of the product, read when this page
+was built.
+
+### The failure class of a run
+
+The class comes from the replayed run and the evaluator's outcome, in a
+fixed order, so that a wrong answer is never reported as a refused call and
+a run without a claim is never scored:
+
+```{python}
+#| echo: false
+excerpt(evaluate.classify)
+```
+
+A run that was cut by the budget or by a provider's error is classified
+first; a completed run carries the most serious event it had.
+
+### The binding of a sealed run to the freeze
+
+Every sealed final run is checked against the freeze written before it:
+
+```{python}
+#| echo: false
+excerpt(evaluate.freeze_problems)
+```
+
+The check compares the digests the evaluator computes now with those the
+recording wrote then. It holds the run to a record made at the time, not to
+a value computed at the same moment as the check.
+
+### The rule of a regression
+
+Two versions of a candidate are compared task by task. A pass that became a
+failure on the same repeat, or a mean score that moved the wrong way by more
+than `k` times the combined spread of the repeats, is a regression:
+
+```{python}
+#| echo: false
+excerpt(regression._unit_change, lines=[(12, 23), (35, 45)])
+```
+
+Two evaluations under different evaluator or protocol versions, or of
+different candidates, are refused before any row is compared.
+
+## Experiment: the live evaluation, replayed {#worked-examples}
+
+The build runs the product's reference workflow on the committed traces,
+as a learner runs it from the command line:
+
+```{python}
+#| echo: false
+excerpt(experiment, region="live")
+```
+
+### Development, per task
+
+The candidate made `{python} result["development-runs"]` development runs on
+`{python} result["tasks"]` tasks, `{python} result["units"]` task units with
+the spring's variants, and the evaluator replayed and scored each one:
+`{python} result["development-completed"]` completed and
+`{python} result["development-failed"]` failed, and
+`{python} result["invalid"]` of all the runs were invalid.
+
+```{python}
+#| label: ae7-development
+#| echo: false
+result.table("ae7-development")
+```
+
+Each row is read on its own. [On the nine conceptual questions the
+candidate's median share of correct answers is
+`{python} result["questions-text-median"]` without the pictures and
+`{python} result["questions-pictures-median"]` with them, against
+`{python} result["questions-floor"]` for the fixed rule and
+`{python} result["questions-chance"]` for uniform guessing]{.claim
+type="numerically-verified" scope="three development runs of one agent
+configuration on nine public questions" evidence="ae7-development"}. On the
+experiment tasks the candidate's errors vary from repeat to repeat, and on
+some tasks a repeat fails where another passes.
+
+```{python}
+#| label: fig-testbench-per-task
+#| echo: false
+#| fig-cap: "The candidate's development runs and its sealed final run per task, beside the two comparisons on the development instances. Each panel has its own scale, a share of answers or a dimensionless relative error; no panel combines tasks. An error of exactly zero is drawn at the left edge of its panel."
+#| fig-status: simulated
+#| fig-alt: "Ten small panels stacked in one column, one per task. The first two run from zero to one: the candidate's dots and star sit near one, the fixed rule's square and the chance triangle far to the left. The other eight have logarithmic error axes: on the two hidden-world experiments the candidate's development dots sit at the left edge and its star far to the right near the comparisons; on the drawn world, the springs, and the lab tasks the candidate's dots spread across the ranges of the comparisons."
+result.show("fig-testbench-per-task")
+```
+
+The figure shows each task's spread, not a ranking: the comparisons' lines
+are their range over seeds, and the candidate has two or three dots.
+
+The cost and the failures are counted per task as well:
+
+```{python}
+#| label: ae7-cost
+#| echo: false
+result.table("ae7-cost")
+```
+
+The `{python} result["runs"]` runs used `{python} result["model-calls"]`
+model calls and `{python} result["tool-calls"]` tool calls, and were metered
+at `{python} result["tokens-in"]` input and `{python} result["tokens-out"]`
+output tokens, EUR `{python} result["total-eur"]` in all at the recorder's
+stated prices; all `{python} result["metered-runs"]` runs are in the
+metering file. These are sums of cost, not a score. In
+`{python} result["runs-with-refusal"]` runs the harness refused at least one
+call, `{python} result["refused-calls"]` calls in all; the run went on after
+each refusal. The records show which calls were refused and that the run
+continued; they do not say why the model made them.
+
+### One run, replayed
+
+The first development run of the frequency response, with the model's
+messages as recorded and every measurement computed again by this build:
+
+```{python}
+#| echo: false
+result.display("live-run")
+```
+
+The model's last message states its own estimate of the resonance
+frequency and its uncertainty. That is the candidate's claim: the score in
+the development table is the evaluator's, recomputed from the raw samples
+of these measurements against the circuit's closed form.
+
+### The sealed final runs
+
+After its development runs the candidate was frozen by its digest, which
+begins `{python} result["candidate-digest"]`, and ran once on a new instance
+of each task. Before you read the table, a prediction. On the two
+hidden-world experiments (`discovery-projectile` and
+`discovery-central-force`) the candidate's error was exactly zero in
+`{python} result["zero-error-runs"]` of its development runs. The sealed
+instances are new draws of the same families. What do you expect the error
+of the final runs to be?
+
+```{python}
+#| label: ae7-sealed
+#| echo: false
+result.table("ae7-sealed")
+```
+
+[Each of the `{python} result["sealed-runs"]` sealed final runs completed
+and is bound to the freeze recorded before it]{.claim
+type="numerically-verified" scope="the committed traces and metering file of
+the live evaluation" evidence="ae7-sealed"}. On the two hidden-world
+experiments the final errors are not zero, and both runs still pass their
+task's rule. A development score does not carry over unchanged to a new
+instance of the same family. The records show the difference; they
+do not show its cause, and the testbench infers none. The questions have no
+sealed variant: their key is public code, and their final run is sealed in
+procedure only.
+
+### Earlier recorded runs, not the candidate
+
+The lessons of this path recorded runs of other agent configurations on
+the same families. The testbench reads `{python} result["earlier-runs"]` of
+them where they are and scores them with the same evaluator, in a section
+of its own:
+
+```{python}
+#| label: ae7-earlier
+#| echo: false
+result.table("ae7-earlier")
+```
+
+They show the evaluator working on other model runs of these tasks. They
+ran on the lessons' own instances, in another harness, and are not results
+of the candidate.
+
+### A regression, found from the records
+
+Two versions of a scripted candidate are written now: the second multiplies
+its submitted angular frequency on the spring by a fixed factor and is the
+same elsewhere. Both are evaluated on three tasks and compared from their
+records:
+
+```{python}
+#| echo: false
+excerpt(experiment, region="regression")
+```
+
+```{python}
+#| label: ae7-regression
+#| echo: false
+result.table("ae7-regression")
+```
+
+[The comparison finds a regression on `{python} result["regressions"]` and on
+no other task]{.claim type="numerically-verified" scope="two scripted
+versions, not models, at the same noise seeds" evidence="ae7-regression"}:
+passes became failures on the same repeats, and the mean error moved by more
+than `{python} result["regression-k"]` times the combined spread. Two runs
+of one version at other seeds find none, as the product's tests show.
+
+### What the testbench shows
+
+The brief, requirement by requirement:
+
+1. *Per task, never one number*: the development table, the cost table, the
+   sealed table, and the figure each hold one row or panel per task, and
+   the product's structural check fails a report with a score combined over
+   tasks.
+2. *Scores are the evaluator's*: every score above was recomputed from the
+   replayed runs; the run shown states its own estimate, which no table
+   uses.
+3. *The truth out of reach*: the tools of every task keep the hidden values
+   out of the prompt, the tools, and the results, as the product's tests
+   show; the problems themselves are public.
+4. *A sealed final after a freeze*: all
+   `{python} result["bound-finals"]` final runs are bound to the recorded
+   freeze.
+5. *Failures, cost, and variation exposed*: the cost table holds the
+   failure classes and the cost of every task's runs, the one development
+   run that ended without a submission included.
+6. *Regressions from the records*: the regression table.
+7. *Within a fixed budget, offline afterwards*: EUR
+   `{python} result["total-eur"]` of the ceiling was spent, and this page
+   is the offline replay.
+
+## Explore and extend {#extend}
+
+**Evaluate your own candidate.** The starter in `products/testbench/starter/`
+is a project of your own with one marked place, your candidate's client. Its
+tests record your candidate's runs on a task through the same harness,
+offline, and evaluate them with the testbench's evaluator; the routes to the
+work are in `products/testbench/ROUTES.md`.
+
+**Read a full report.** The command line writes the same evaluation as a
+static HTML report with every attempt, the figures of sample efficiency and
+failures, and the candidate's own words marked unverified:
+`products/testbench/WORKFLOW.md` gives the commands.
+
+**Extend the testbench.** Another task family with its own scorer and its
+withheld values, a third comparison for the lab tasks, or more repeats of
+one task to narrow its interval, each recorded under the same freeze rules.
+A second candidate is another configuration with its own digest; this
+feature evaluated only one.
+
+## Limits {#limits}
+
+- **One candidate, few repeats.** Two or three development runs and one
+  final run per task; every interval is wide, and no difference between the
+  candidate and a comparison is tested.
+- **Public tasks.** The questions, the families, and the seeds are in this
+  repository. The tools withhold the hidden values during a run; nothing
+  rules out that a model knew a problem beforehand.
+- **One recording, as it happened.** The first attempt of the recording met
+  an empty credit balance: three runs of the text questions were saved with
+  a provider error and no model call. On the owner's decision they were set
+  aside outside the repository and recorded again; the recorder's spend
+  ledger keeps their entries at no cost. The pilot was the first run of the
+  text questions, at EUR `{python} result["pilot-eur"]` against the plan's
+  estimate of [EUR 0.3 to 0.6]{.given} for such a run, so nothing was cut;
+  the command has no single-run pilot, and the task's second and third runs
+  ran before the pilot was assessed.
+- **The cost is an upper bound.** The recorder metered at the provider's
+  list prices in US dollars taken as euros one for one; one euro bought more
+  than one dollar on the day.
+- **The whole configuration, not the model.** A different harness, prompt,
+  or tool set is another candidate, and its results may differ.
+- **An educational evaluation instrument, not a benchmark of record.** No
+  leaderboard, no hosted service, and no claim about language models in
+  general.
+
+::: {.exercise .self-check}
+The candidate answered every question correctly with the two pictures and
+fewer of them on every run without the pictures. Does this evaluation show
+that the pictures improve this candidate's answers?
+
+::: {.solution}
+No. It shows a difference in three development runs and one final run on
+nine public questions, with no test of a difference, and two conditions
+that differ in exactly `{python} result["t1-t2-differences"]` listed ways
+(the pictures, and one sentence of the system prompt). The difference is one or two questions a run. It is a
+reason to run more repeats under the same conditions, not a measured effect
+of the pictures. The report lists the remaining differences of the two
+conditions so that a reader can judge what else could matter.
+:::
+:::
+
+## Exercises
+
+::: {.exercise}
+**Your construction: a candidate of your own.** Copy the starter, write your
+candidate's client in `my_testbench/candidate.py`, and make its tests pass.
+The manual route needs no coding agent and no model account:
+
+::: {.not-verified}
+```bash
+cp -R products/testbench/starter my-testbench
+mkdir my-testbench/data
+cp -R products/testbench/examples my-testbench/data/examples
+mkdir my-testbench/data/fixtures
+cp products/testbench/fixtures/placeholder-*.json my-testbench/data/fixtures/
+cd my-testbench
+uv sync
+uv run pytest
+```
+:::
+
+`products/testbench/starter/README.md` says what the client must do, and
+`products/testbench/ROUTES.md` has the route step by step.
+
+::: {.solution}
+The worked example of the starter is a policy written by hand: it spends its
+budget of measurements evenly over the controls and submits a least-squares
+fit of the public family to its own readings. Its tests show that each run
+replays, that the score is the evaluator's whatever the client claims, and
+that the client's tools are the task's. A client of your own passes the
+same tests; a client that calls a model is recorded once, outside the
+tests, and replayed from its traces, as the live evaluation was.
+:::
+:::
+
+::: {.exercise}
+On `discovery-projectile` the candidate passed
+`{python} result["projectile-passes"]` of its
+`{python} result["projectile-runs"]` development runs, the evaluator's count
+in the development table. Its pass rate's exact [95%]{.given} interval runs
+from `{python} result["projectile-rate-low"]` to
+`{python} result["projectile-rate-high"]`. How many development runs, all
+passing, would it take for the interval's lower end to exceed
+`{python} result["exercise-bound"]`, and
+what would they cost at the metered cost of this task's runs?
+
+::: {.solution}
+`{python} result["repeats-needed"]` runs, all passing: their interval begins
+at `{python} result["repeats-needed-low"]`, while one run fewer begins at
+`{python} result["one-fewer-low"]`. At EUR
+`{python} result["projectile-eur-per-run"]` per run, the metered mean of
+this task, they would cost about EUR `{python} result["repeats-needed-eur"]`.
+The repeats are cheap here; the interval is wide because they are few, and
+a run that fails among them moves its lower end down again.
+:::
+:::
+
+## Run this experiment {#reproduce-this}
+
+```{python}
+#| echo: false
+reproduce_this(
+    code=[
+        "src/pbc/mechanics/experiments/scientific_agent_testbench.py",
+        "src/pbc/products/testbench/evaluate.py",
+        "src/pbc/products/testbench/tasks.py",
+        "src/pbc/products/testbench/candidate.py",
+        "src/pbc/products/testbench/regression.py",
+        "src/pbc/products/testbench/record.py",
+        "src/pbc/products/testbench/report.py",
+        "src/pbc/products/testbench/earlier.py",
+        "src/pbc/experiment.py",
+    ],
+    tests=[
+        "tests/unit/test_scientific_agent_testbench_experiment.py",
+        "tests/unit/test_testbench.py",
+    ],
+    data="""
+        The live evaluation's traces and its metering file are committed in
+        `products/testbench/fixtures/`; no model, no key, and no account are
+        needed to replay them. The product itself runs from the same clone:
+        `uv run --locked --no-dev python -m pbc.products.testbench evaluate
+        --evaluation products/testbench/examples/evaluation-live.toml --out
+        testbench-run`, and the other steps of its reference workflow are in
+        `products/testbench/WORKFLOW.md`; the starter is
+        `products/testbench/starter`, with its own `README.md`.
+    """,
+)
+```

@@ -539,10 +539,17 @@ def test_the_textual_equivalent_names_every_sequence_and_lesson_with_its_state(
 def test_published_and_planned_rows_differ_in_words_and_form(
     without_scripts: BrowserContext, server: SiteServer
 ):
+    """A planned row differs from a published one in words and form, proved on
+    any unfilled slot of the files (read from the files rather than the Atlas
+    under test, so that publishing a slot does not change the test). The
+    description of a planned capstone is proved here only while the files
+    leave a planned capstone (none since F148 and F151 published MD10 and
+    AE7); tests/unit/test_atlas.py proves it on a synthetic Atlas always."""
     page = open_page(without_scripts, server)
-    # A sequence with a planned capstone, read from the files rather than the
-    # Atlas under test, so that publishing a slot does not change the test.
-    slot = next(s for s in unfilled_slots() if "capstone" in s["kind"])
+    slots = unfilled_slots()
+    assert slots, "no planned slot is left to tell apart from a published one"
+    capstones = [s for s in slots if "capstone" in s["kind"]]
+    slot = (capstones or slots)[0]
     anchor = f"course-{slot['course']}" if "course" in slot else f"path-{slot['path']}"
     show(page, anchor)
     planned = page.locator(f"#{anchor} .atlas-row.planned-slot").first
@@ -553,13 +560,16 @@ def test_published_and_planned_rows_differ_in_words_and_form(
         )
         == "italic"
     )
-    capstone = page.locator(f"#{anchor} .atlas-row-capstone")
-    assert "Capstone" in capstone.inner_text()
-    description = ATLAS.manifest.capstone(slot["label"]).explanation
-    assert capstone.locator(".capstone-description").inner_text() == description
+    if capstones:
+        capstone = page.locator(f"#{anchor} .atlas-row-capstone")
+        assert "Capstone" in capstone.inner_text()
+        description = ATLAS.manifest.capstone(slot["label"]).explanation
+        assert capstone.locator(".capstone-description").inner_text() == description
     show(page, "course-thermodynamics")
     t11 = page.locator("#course-thermodynamics .atlas-row-capstone a.lesson-link")
     assert t11.count() == 1
+    assert "planned" not in t11.inner_text()
+    assert t11.evaluate("e => getComputedStyle(e).fontStyle") == "normal"
 
 
 # --- The anchors and the address module --------------------------------------------
