@@ -1145,6 +1145,14 @@ _SOURCE_TREES = (SITE, "src", PRODUCTS)
 # traces of the product's and its starter's agent route.
 PRODUCT_FIXTURES = "fixtures"
 _PRODUCT_TRACE = re.compile(r"[a-z0-9]+(?:-[a-z0-9]+)*\.json")
+# The one metering file a product may keep beside its traces (ADR 022
+# decision 8 as amended on 2026-12-07, Issue #667):
+# products/<product>/fixtures/<prefix>-metering.json, the tokens and EUR of
+# each live run and the freeze recorded between the development and the
+# sealed runs. At most one per product; a JSON object of these keys only,
+# every run it names a trace beside it.
+_PRODUCT_METERING = re.compile(r"[a-z0-9]+(?:-[a-z0-9]+)*-metering\.json")
+_METERING_KEYS = frozenset({"runs", "freeze"})
 # The registered results of a product's scientific experiments (ADR 022
 # decision 8 and ADR 002 condition 2 as amended on 2026-11-30, Issue #642,
 # on 2026-12-03, Issue #662, and on 2026-12-06, Issue #642; I6):
@@ -1210,6 +1218,33 @@ def _product_trace(path: Path) -> bool:
         and parts[2] == PRODUCT_FIXTURES
         and _PRODUCT_TRACE.fullmatch(parts[3]) is not None
     )
+
+
+def _metering_problem(repository: Path, path: Path, files: set[Path]) -> str | None:
+    """What makes ``path``, a ``<prefix>-metering.json`` at a product's
+    fixture location, other than the product's metering file, or None."""
+    try:
+        content = json.loads((repository / path).read_text(encoding="utf-8"))
+    except (OSError, UnicodeDecodeError, ValueError) as error:
+        return f"a metering file that is not JSON: {error}"
+    if not isinstance(content, dict) or not set(content) <= _METERING_KEYS:
+        return (
+            "a metering file holds one JSON object with the keys"
+            f" {sorted(_METERING_KEYS)} only"
+        )
+    runs = content.get("runs", {})
+    if not isinstance(runs, dict):
+        return "the metering file's runs are not an object keyed by trace"
+    missing = sorted(
+        name
+        for name in runs
+        if not isinstance(name, str)
+        or _PRODUCT_METERING.fullmatch(name) is not None
+        or path.parent / name not in files
+    )
+    if missing:
+        return f"the metering file names runs with no trace beside it: {missing}"
+    return None
 
 
 def _in_product_results(path: Path) -> bool:
@@ -1416,8 +1451,11 @@ def check_committed_files(repository: Path) -> list[Violation]:
     A Part B product has one further fixture location (ADR 022 decision 8):
     ``products/<product>/fixtures/<name>.json``, the replay traces of the
     product's and its starter's agent route, exempt by that location alone;
-    the directory holds nothing else, and a trace anywhere else under
-    ``products/`` is reported like any other stored output.
+    beside them at most one metering file, ``<prefix>-metering.json``, a
+    JSON object of ``runs`` and ``freeze`` whose runs are traces there (the
+    amendment of 2026-12-07, Issue #667); the directory holds nothing else,
+    and a trace anywhere else under ``products/`` is reported like any
+    other stored output.
 
     And the locations of committed results (ADR 022 decision 8 as amended
     on 2026-11-30, Issue #642, on 2026-12-03, Issue #662, and on
@@ -1434,6 +1472,8 @@ def check_committed_files(repository: Path) -> list[Violation]:
     files = committed_files(repository)
     violations = _registered_results(repository, files)
     artwork = _admitted_artwork(repository)
+    present = set(files)
+    metering: dict[str, Path] = {}
     for path in files:
         if path.parts[0] not in _SOURCE_TREES:
             # Outside the source trees nothing is checked but the one rule
@@ -1452,6 +1492,17 @@ def check_committed_files(repository: Path) -> list[Violation]:
         in_lessons = path.parts[:2] == Path(LESSONS).parts
         if in_lessons and _lesson_file(path):
             continue
+        if _product_trace(path) and _PRODUCT_METERING.fullmatch(path.name):
+            problem = _metering_problem(repository, path, present)
+            first = metering.setdefault(path.parts[1], path)
+            if problem is None and first != path:
+                problem = (
+                    f"a second metering file; {first.as_posix()} is the"
+                    " product's one metering file"
+                )
+            if problem is not None:
+                violations.append(Violation("product-layout", path.as_posix(), problem))
+            continue
         if _product_trace(path):
             continue
         if _in_product_results(path):
@@ -1467,7 +1518,8 @@ def check_committed_files(repository: Path) -> list[Violation]:
                     path.as_posix(),
                     f"{PRODUCTS}/<product>/{PRODUCT_FIXTURES}/ holds only the"
                     " replay traces of the product and its starter,"
-                    " <name>.json, and nothing else",
+                    " <name>.json, at most one metering file beside them,"
+                    " <prefix>-metering.json, and nothing else",
                 )
             )
             continue

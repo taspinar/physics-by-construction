@@ -94,6 +94,14 @@ rules and within the same storage limit (the third amendment note under
 decision 8). The other decisions of this record, ADR 007, and the dataset
 budget are unchanged.
 
+Amended on 2026-12-07 (Issue #667, F151 part 2, the owner's decision of
+2026-12-07 recorded on Issues #667 and #673) in decision 8: a product's
+fixture location admits, beside its replay traces, one metering file, the
+record of the tokens, the EUR, and the freeze of a live recording of those
+traces (the fourth amendment note under decision 8). ADR 002's
+replay-fixture conditions, the traces, the registered results, ADR 007,
+and the dataset budget are unchanged.
+
 Date: 2026-11-01
 
 ## Context
@@ -450,6 +458,38 @@ evidence record contains.
    it; the owner chose two locations with their own manifests over
    changing the pinned digests or using a follow-up's location for a part
    that is not a follow-up (decision 1a of 2026-12-06 on Issue #642).
+
+   *Amendment (Issue #667, 2026-12-07): one metering file beside the
+   traces.* A product whose agent route is recorded live with metered
+   provider calls (for F151, the live evaluation of the Scientific Agent
+   Testbench) keeps the record of that metering at its fixture location,
+   beside the traces it describes, as one file,
+   `products/<product>/fixtures/<prefix>-metering.json`, under these
+   conditions:
+   - At most one metering file per product. It is a JSON object with the
+     keys `runs` (per trace: the input and output tokens, the EUR at the
+     recorder's stated prices, and for a sealed run the frozen digest) and
+     `freeze` (the candidate's identity and the SHA-256 of every
+     development trace, written between the development and the sealed
+     runs) and no other key; every run it names is a trace beside it. The
+     committed-artifact check admits it on these conditions and reports a
+     second metering file, another key, or a run with no trace.
+   - It is committed as the recording wrote it and never edited: the
+     evaluator reads the cost and the freeze from it, and the freeze binds
+     the traces by name and SHA-256.
+   - It holds no credential, header, or other provider request data (ADR
+     002 condition 1, as for the traces). It is not a trace: no replay
+     reads a model message or a tool result from it, and conditions 3 and
+     4 do not apply to it.
+   - It adds no storage limit of its own: it is one small file per
+     product, beside traces that have none either.
+   Everything else stays as decided above: nothing else is committed at a
+   fixture location, and a metering file anywhere else is a stored output
+   and reported. Reason: the cost of a live run and the freeze before the
+   sealed runs are facts of the recording that no build can regenerate,
+   and the evaluation reports them from this file; the owner chose to
+   commit it beside the traces it describes over a new location (option
+   a, 2026-12-07).
 
 ## Alternatives considered
 

@@ -24,6 +24,11 @@ generator drives two LEDs in anti-parallel behind a series resistor
 (``pbc.electromagnetism.led_pair``), and channel ``response`` reads the
 pair's voltage.
 
+``SimulatedSpeakerBench`` is the bench of the speaker's impedance (Issue
+#691): the generator drives a loudspeaker (``pbc.electromagnetism.
+loudspeaker``) or the reference resistor that replaces it behind the
+series resistor, and channel ``response`` reads the node between them.
+
 The model is the physics layer; this module is only the adapter, and it is
 reached only through ``pbc.instruments.Instrument``.
 """
@@ -35,6 +40,7 @@ import numpy as np
 
 from pbc.electromagnetism.circuits import SeriesRLC, simulate
 from pbc.electromagnetism.led_pair import LEDPair, RealLEDPair
+from pbc.electromagnetism.loudspeaker import LumpedSpeaker, ratio
 from pbc.electromagnetism.networks import (
     Network,
     phase_of,
@@ -434,6 +440,125 @@ class SimulatedNetworkBench:
         self.largest_current_a = max(
             self.largest_current_a, float(np.max(np.abs(current)))
         )
+        return Capture(
+            sample_rate_hz=sample_rate_hz,
+            t=t,
+            channels={
+                "source": source + rng.normal(0.0, self.noise_v, samples),
+                "response": response + rng.normal(0.0, self.noise_v, samples),
+            },
+            units=UNITS,
+        )
+
+
+# The speaker of the impedance protocol's simulated bench (Issue #691): a
+# small 8 ohm speaker of the kind on the owner's bench, a resonance near
+# 450 Hz; not the measured speaker, whose values the data determine.
+SPEAKER_BENCH_SPEAKER = LumpedSpeaker(
+    re_ohm=7.2, le_h=60e-6, res_ohm=22.0, fs_hz=450.0, qms=3.5
+)
+# Its two configurations: the speaker in place, and the reference resistor
+# in its place.
+SPEAKER, REFERENCE = "speaker", "reference"
+SPEAKER_CONFIGURATIONS = (SPEAKER, REFERENCE)
+
+
+class SimulatedSpeakerBench:
+    """A driver over the series resistor ``series_ohm`` and a load, the
+    ``speaker`` (any object with ``impedance(f)``) or, after
+    ``configure(REFERENCE)``, the resistor ``reference_ohm``: channel
+    ``source`` reads the generator, channel ``response`` the node between
+    the resistor and the load, each with Gaussian noise from a seeded
+    generator. The sine is the steady state in closed form, so there is no
+    settling; channel 2 may have a ``response_gain`` (complex: a gain and a
+    phase) relative to channel 1."""
+
+    mode = SIMULATED
+    waveforms = (SINE,)
+
+    def __init__(
+        self,
+        speaker: Any = SPEAKER_BENCH_SPEAKER,
+        series_ohm: float = 100.0,
+        reference_ohm: float = 22.0,
+        seed: int = 0,
+        noise_v: float = RANGE_5V_NOISE_V,
+        *,
+        response_gain: complex = 1.0,
+        ranges: InputRanges | None = None,
+    ):
+        if noise_v < 0 or not series_ohm > 0 or not reference_ohm > 0:
+            raise ValueError("need noise_v >= 0 and positive resistors")
+        self.speaker = speaker
+        self.series_ohm = series_ohm
+        self.reference_ohm = reference_ohm
+        self.seed = seed
+        self.noise_v = noise_v
+        self.response_gain = complex(response_gain)
+        self.ranges = ranges
+        self.configuration = SPEAKER
+        self._amplitude = 0.0
+        self._frequency = 0.0
+        self._captures = 0
+
+    def identity(self) -> Mapping[str, str]:
+        values = ", ".join(
+            f"{k} = {v:g}" for k, v in getattr(self.speaker, "to_dict", dict)().items()
+        )
+        found = {
+            "device": "simulated bench: function generator, series resistor and"
+            " a loudspeaker or its reference resistor, two-channel oscilloscope",
+            "model": f"pbc.electromagnetism.loudspeaker.{type(self.speaker).__name__}",
+            "speaker": values,
+            "series_resistance_ohm": f"{self.series_ohm:g}",
+            "reference_resistance_ohm": f"{self.reference_ohm:g}",
+            "noise_v": f"{self.noise_v:g}",
+            "seed": str(self.seed),
+            "calibration": "ideal channels: gain 1, no offset, no delay",
+        }
+        if self.response_gain != 1.0:
+            found["calibration"] = (
+                f"simulated channels: gain of channel 2 relative to channel 1"
+                f" {abs(self.response_gain):g} at"
+                f" {np.degrees(np.angle(self.response_gain)):g} degrees"
+            )
+        if self.ranges is not None:
+            found["input_ranges_v"] = (
+                f"{self.ranges.source_v:g} V and {self.ranges.response_v:g} V"
+            )
+        return found
+
+    def configure(self, configuration: str) -> None:
+        """Rewire the bench, as the learner does by hand."""
+        if configuration not in SPEAKER_CONFIGURATIONS:
+            raise ValueError(f"unknown configuration {configuration!r}")
+        self.configuration = configuration
+
+    def input_ranges(self) -> InputRanges | None:
+        return self.ranges
+
+    def set_output(self, amplitude_v: float, frequency_hz: float) -> None:
+        self._amplitude = float(amplitude_v)
+        self._frequency = float(frequency_hz)
+
+    def output_off(self) -> None:
+        self._amplitude = 0.0
+
+    def capture(self, sample_rate_hz: float, samples: int) -> Capture:
+        t = np.arange(samples) / sample_rate_hz
+        rng = np.random.default_rng([self.seed, self._captures])
+        self._captures += 1
+        a, f = self._amplitude, self._frequency
+        source = a * np.cos(2.0 * np.pi * f * t)
+        if a == 0.0:
+            response = np.zeros(samples)
+        else:
+            if self.configuration == REFERENCE:
+                z = complex(self.reference_ohm)
+            else:
+                z = complex(self.speaker.impedance(f))
+            h = complex(ratio(z, self.series_ohm)) * self.response_gain
+            response = a * abs(h) * np.cos(2.0 * np.pi * f * t + np.angle(h))
         return Capture(
             sample_rate_hz=sample_rate_hz,
             t=t,

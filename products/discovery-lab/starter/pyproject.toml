@@ -1,11 +1,11 @@
 # The starter of the System Discovery Lab: the project a learner copies and
 # makes their own (products/discovery-lab/starter/README.md).
 #
-# The pin is the `rev` of pbc below. It is `pending` until the starter's
-# first pin bump, a small change after this starter's feature merged into
-# main (F148 part 4); until then the repository's `starters` check runs the
-# tests against its current tree and names the skip of the check at the pin
-# (ADR 022 decision 5; docs/products.md, "The starter and its pin").
+# The pin is the `rev` of pbc below: the commit of main that merged this
+# starter's feature (F148 part 3), set by the starter's first pin bump
+# (F148 part 4). The repository's `starters` check runs the tests against
+# its current tree and at the pin (ADR 022 decision 5; docs/products.md,
+# "The starter and its pin").
 [project]
 name = "my-discovery-lab"
 version = "0.1.0"
@@ -14,7 +14,7 @@ requires-python = ">=3.14"
 dependencies = ["pbc"]
 
 [tool.uv.sources]
-pbc = { git = "https://github.com/taspinar/physics-by-construction", rev = "pending" }
+pbc = { git = "https://github.com/taspinar/physics-by-construction", rev = "59ef7d7d44b9965ff666a85c081fdb09006c8648" }
 
 [dependency-groups]
 dev = ["pytest>=9.2.0"]

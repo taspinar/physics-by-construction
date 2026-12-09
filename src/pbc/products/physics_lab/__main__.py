@@ -212,18 +212,28 @@ def _print_record(record) -> None:
     )
 
 
-def _ask_learner(configuration: str) -> bool:
-    """Ask the learner, with the output off, to set the bench to
-    ``configuration`` (version 2 of the amplitude response, Issue #633);
+def _ask_learner(plan):
+    """The prompt of a live campaign of ``plan``: it asks the learner, with
+    the output off, to set the bench to a configuration, worded by the
+    wiring table of the plan's protocol module (the speaker's of Issue
+    #691, otherwise version 2 of the amplitude response of Issue #633);
     True only on the answer ``yes``."""
-    from pbc.products.physics_lab.led_reference import WIRING
+    from pbc.products.physics_lab.campaign import SERIES_SPEAKER
 
-    print(f"\nThe output is off. Set the bench to: {WIRING[configuration]}.")
-    try:
-        answer = input("Type yes when it is set, anything else to stop: ")
-    except EOFError:
-        return False
-    return answer.strip().lower() == "yes"
+    if plan.circuit == SERIES_SPEAKER:
+        from pbc.products.physics_lab.speaker import WIRING
+    else:
+        from pbc.products.physics_lab.led_reference import WIRING
+
+    def ask(configuration: str) -> bool:
+        print(f"\nThe output is off. Set the bench to: {WIRING[configuration]}.")
+        try:
+            answer = input("Type yes when it is set, anything else to stop: ")
+        except EOFError:
+            return False
+        return answer.strip().lower() == "yes"
+
+    return ask
 
 
 def _live_client(provider: str):
@@ -334,7 +344,9 @@ def _campaign_main(arguments) -> int:
         # (Issue #633); an export made before names no ranges.
         exported = lab.export_run_record(arguments.sample)
         ranges = lab.ranges_of(exported) if recorded_live else None
-        if plan.amplitude_protocol == 2:
+        if plan.amplitude_protocol == 2 or plan.settle_s is not None:
+            # Version 2 and the speaker (Issues #633, #691) read the bench
+            # conditions the export recorded.
             bench_given = dict(exported["configuration"].get("bench") or {})
             bench_given = {
                 k: v for k, v in bench_given.items() if v != lab.NOT_RECORDED
@@ -350,9 +362,18 @@ def _campaign_main(arguments) -> int:
             except Refused as reason:
                 print(f"refused: {reason}", file=sys.stderr)
                 return 1
+        if plan.settle_s is not None:
+            # The speaker (Issue #691): refused before the device is opened.
+            try:
+                lab.check_speaker_bench(plan, bench_given)
+            except Refused as reason:
+                print(f"refused: {reason}", file=sys.stderr)
+                return 1
+        options = {} if plan.settle_s is None else {"settle_s": plan.settle_s}
         try:
-            # The input ranges of the declared circuit (Issue #633).
-            driver = AnalogDiscovery3(ranges=plan.input_ranges)
+            # The input ranges of the declared circuit (Issue #633), and its
+            # wait after a change of the excitation (Issue #691).
+            driver = AnalogDiscovery3(ranges=plan.input_ranges, **options)
         except Refused as reason:
             print(f"no live device: {reason}", file=sys.stderr)
             return 1
@@ -371,7 +392,7 @@ def _campaign_main(arguments) -> int:
             resume_from_checkpoint=arguments.resume,
             on_record=_print_record,
             bench=bench_given,
-            reconfigure=_ask_learner if arguments.mode == LIVE else None,
+            reconfigure=_ask_learner(plan) if arguments.mode == LIVE else None,
             ranges=ranges,
         )
     except Refused as reason:

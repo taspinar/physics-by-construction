@@ -26,6 +26,12 @@ starts a product, or contacts a model, an instrument, or the network.
   read its committed results, naming only the modules of
   ``MD10_PRODUCT_MODULES``; following every import of those, at any depth
   and through the physics lab's modules they use, reaches neither command
+  line, no local server, no provider client, and no live adapter. The
+  capstone page of F151 (AE7) is the fourth: it and its experiment replay
+  the Scientific Agent Testbench's committed live evaluation and evaluate
+  two scripted versions, naming only the modules of
+  ``AE7_PRODUCT_MODULES``; following every import of those, at any depth
+  and through the physics lab's modules they use, reaches neither command
   line, no local server, no provider client, and no live adapter.
 - A page may run the instrument contract on its simulated and recorded
   adapters (the lessons of slots SA3 and SA4, F142, and the campaign of
@@ -70,8 +76,13 @@ PACKAGES = (
 )
 SOURCES = sorted(p for d in PACKAGES for p in d.rglob("*.py"))
 STARTER = ROOT / "products/physics-lab/starter"
-# The starters held to the same import rule (F148 part 3 adds the lab's).
-STARTERS = (STARTER, ROOT / "products/discovery-lab/starter")
+# The starters held to the same import rule (F148 part 3 adds the lab's,
+# F151 part 2 the testbench's).
+STARTERS = (
+    STARTER,
+    ROOT / "products/discovery-lab/starter",
+    ROOT / "products/testbench/starter",
+)
 
 # What the build, the checks, and CI are made of.
 MACHINERY_GLOBS = (
@@ -227,7 +238,7 @@ def test_no_check_script_workflow_or_page_starts_a_product():
         for p in pages
         if re.search(r"\bpbc\.products\b", p.read_text())
     }
-    assert importing == {CAPSTONE_PAGE, RR8_PAGE, MD10_PAGE}
+    assert importing == {CAPSTONE_PAGE, RR8_PAGE, MD10_PAGE, AE7_PAGE}
 
 
 # The capstone page of F155 (RR8) and its experiment: the second page that
@@ -452,6 +463,107 @@ def test_a_lazy_import_in_an_md10_module_is_followed(planted):
 
     with pytest.raises(AssertionError):
         md10_reach(source_of)
+
+
+# The capstone page of F151 (AE7) and its experiment: the fourth page that
+# runs a product, the Scientific Agent Testbench replaying its committed
+# live evaluation and two scripted versions. They may name these modules of
+# it; what those reach is followed below.
+AE7_PAGE = "site/lessons/agents-llm/28-scientific-agent-testbench/index.qmd"
+AE7_EXPERIMENT = "src/pbc/mechanics/experiments/scientific_agent_testbench.py"
+AE7_FILES = {AE7_PAGE, AE7_EXPERIMENT}
+AE7_PACKAGE = "pbc.products.testbench"
+AE7_PRODUCT_MODULES = {
+    f"{AE7_PACKAGE}.{name}"
+    for name in ("evaluate", "record", "regression", "report", "tasks")
+}
+# Never reached from them, at any depth: the testbench's command line (the
+# only place a provider client is imported, lazily, for the live
+# recording), the physics lab's command line, local servers, and agent with
+# its live recording, a provider client, and the live adapter of F140.
+AE7_UNREACHABLE = {
+    f"{AE7_PACKAGE}.__main__",
+    "pbc.products.physics_lab.__main__",
+    "pbc.products.physics_lab.interface",
+    "pbc.products.physics_lab.campaign_interface",
+    "pbc.products.physics_lab.agent",
+    "pbc.products.research_workspace",
+    "pbc.products.discovery_lab",
+    "pbc.agents.providers",
+    "pbc.agents.clients",
+    "pbc.instruments.analog_discovery",
+}
+AE7_PRODUCT_PACKAGES = (AE7_PACKAGE, "pbc.products.physics_lab")
+
+
+@pytest.mark.parametrize("name", sorted(AE7_FILES))
+def test_the_ae7_capstone_names_only_the_testbenchs_modules(name):
+    """The page and its experiment name the testbench's modules of
+    ``AE7_PRODUCT_MODULES``, nothing of another product by name, and not
+    the live mode."""
+    source = (ROOT / name).read_text()
+    assert research_modules(source) <= AE7_PRODUCT_MODULES, name
+    assert not STARTS.search(source), name
+    assert not re.search(r"\bLIVE\b", source), name
+
+
+def ae7_reach(source_of) -> set[str]:
+    """The product modules reached from ``AE7_PRODUCT_MODULES`` by every
+    import of each, lazy ones included, through the testbench and the
+    physics lab's modules it uses; fails on a module of ``AE7_UNREACHABLE``
+    or a forbidden import."""
+    seen, todo = set(), sorted(AE7_PRODUCT_MODULES)
+    while todo:
+        module = todo.pop()
+        if module in seen:
+            continue
+        seen.add(module)
+        for node in ast.walk(ast.parse(source_of(module))):
+            if isinstance(node, ast.ImportFrom) and node.module in AE7_PRODUCT_PACKAGES:
+                names = [f"{node.module}.{a.name}" for a in node.names]
+            else:
+                names = list(_names(node))
+            for name in names:
+                assert not any(
+                    name == u or name.startswith(u + ".") for u in AE7_UNREACHABLE
+                ), (module, name)
+                assert not forbidden(name), (module, name)
+                if name.startswith(tuple(p + "." for p in AE7_PRODUCT_PACKAGES)):
+                    todo.append(".".join(name.split(".")[:4]))
+    return seen
+
+
+def test_the_ae7_modules_reach_no_command_line_server_provider_or_device():
+    """Following every import of the testbench's modules the page names,
+    lazy ones inside a function included, reaches neither command line, no
+    local server, no provider client, and no live adapter; it does reach the
+    candidate and the physics lab's agent route, whose recordings it
+    replays."""
+    reached = ae7_reach(product_source)
+    assert reached >= AE7_PRODUCT_MODULES
+    assert f"{AE7_PACKAGE}.candidate" in reached
+    assert "pbc.products.physics_lab.agent_campaign" in reached
+
+
+@pytest.mark.parametrize(
+    "planted",
+    [
+        "import pbc.products.testbench.__main__\n",
+        "from pbc.products.testbench import __main__\n",
+        "from pbc.products.physics_lab import interface\n",
+        "from pbc.agents.providers import load_client\n",
+        "from pbc.instruments.analog_discovery import open_device\n",
+    ],
+)
+def test_a_lazy_import_in_an_ae7_module_is_followed(planted):
+    lazy = "def run():\n    " + planted
+
+    def source_of(module):
+        source = product_source(module)
+        return source + lazy if module.endswith(".candidate") else source
+
+    with pytest.raises(AssertionError):
+        ae7_reach(source_of)
 
 
 @pytest.mark.parametrize("name", sorted(CAPSTONE_FILES))

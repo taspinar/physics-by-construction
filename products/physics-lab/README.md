@@ -101,7 +101,8 @@ simulated` (the default), `recorded --sample <export>`, or `live`;
 | `examples/live-campaign-series-rlc.toml` | The same two protocols on the pilot's breadboard circuit, for the live mode (a bench session of the owner, not yet run) |
 | `examples/live-campaign-led-pair.toml` | The LED pair (two red LEDs behind 100 ohm) for the live mode, version 1 (run by the owner on 2026-11-26) |
 | `examples/campaign-led-pair-v2.toml` | Version 2 of the LED pair's amplitude response on the simulator |
-| `examples/live-campaign-led-pair-v2.toml` | Version 2 for the live mode, with its `[bench]` table to fill in (not yet run) |
+| `examples/live-campaign-led-pair-v2.toml` | Version 2 for the live mode up to 2 V, with its `[bench]` table to fill in (run by the owner on 2026-12-08) |
+| `examples/live-campaign-led-pair-v2-2v3.toml` | Version 2 for the live mode from 2 V up to the LED pair's limit of 2.3 V, with its `[bench]` table to fill in (not yet run) |
 | `examples/frequency-response.toml` | The first protocol alone, the slice of F138 (below) |
 | `examples/live-pilot.toml` | The input of the physical pilot's live sweep, also for its recorded replay |
 
@@ -229,7 +230,7 @@ the interface.
 | Quantity | Permitted range |
 |---|---|
 | Excitation amplitude | 0.01 V to 2 V |
-| Excitation frequency | 100 Hz to 50 kHz |
+| Excitation frequency | 100 Hz to 50 kHz; 50 Hz to 50 kHz for the speaker circuit |
 | Sample rate | 1 kHz to 5 MHz |
 | Samples per acquisition | 16 to 16384 |
 | One device call | at most 10 s; then the output goes off and the instrument halts |
@@ -273,10 +274,18 @@ The live envelope differs from the simulated bench's:
 | Quantity | Permitted range |
 |---|---|
 | Excitation amplitude | 0.01 V to 2 V |
-| Excitation frequency | 1 kHz to 200 kHz |
+| Excitation frequency | 1 kHz to 200 kHz; 50 Hz to 200 kHz for the speaker circuit alone (below) |
 | Sample rate | 1 kHz to 20 MHz (the device realises 100 MHz over a whole number) |
 | Samples per acquisition | 16 to 16384 |
 | Source current | at most 30 mA: the amplitude over the circuit's declared resistance at its lower tolerance |
+
+The LED pair under version 2 of the amplitude response (below) has a
+limit of its own, 2.3 V, when at least 100 ohm are declared in series
+(99 ohm at its 1 % tolerance); every other circuit keeps 2 V, in both
+envelopes. The program checks the declared value; the bench check accepts
+a measured resistor below it by up to the meter's accuracy plus 1 %, about
+95 ohm with a meter accurate to 4 ohm, where 2.3 V drives at most about
+24 mA, still under the 30 mA bound.
 
 The evaluator compares your result with the closed form of the declared
 parts. Real parts differ from their labels, and a coil has losses, so a
@@ -322,9 +331,19 @@ configuration it continues before it drives anything higher.
 **Check the resistor when you set the led configuration.** A resistor
 shorted, or bypassed by an LED lead, while you rewire from the open
 configuration to the LEDs passes the LED pre-check, and the series then
-goes up to 2 V: no check of the program sees it in time. Before you type
+goes up to its highest amplitude (2.3 V with the plan of step 2): no check
+of the program sees it in time. Before you type
 `yes` for **led**, check that the 100 ohm resistor is in place between W1
 and the LEDs and that nothing bypasses it.
+
+**Up to 2.3 V (step 2).** `examples/live-campaign-led-pair-v2-2v3.toml`
+goes from 2 V to 2.3 V in steps of 0.05 V, which the LED pair alone may
+reach, with at least 100 ohm declared in series (99 ohm at its 1 %
+tolerance; the measured resistor as the bench check accepts it). In each configuration nothing above
+2.2 V is driven before a valid capture at 2.2 V with no channel clipped in
+the same run; the program measures it first when it is missing, again
+after a resume, and stops with the output off when it is invalid or
+clipped. Every check above stays as it is.
 
 **Input ranges by circuit.** The series RLC circuit keeps channel 1 on the
 5 V range and channel 2 on the 50 V range; the LED pair puts channel 2 on
@@ -354,6 +373,35 @@ model check fails the report says "model not valid for these data",
 however precise the fit. The asymmetry of the pair is reported, never a
 reason to reject a measurement. Every number is recomputed from `raw.csv`
 (the zero, reference, and pre-check captures included) and `run.json`.
+
+## The speaker's impedance (Issue #691)
+
+`circuit = "series-speaker"` runs `f691-impedance-response-1`: the
+impedance of a small 8 ohm speaker from 50 Hz to 10 kHz through a 100 ohm
+series resistor, with a 22 ohm resistor in the speaker's place as the
+linear reference. The plan
+`products/physics-lab/examples/campaign-series-speaker.toml` runs it on the
+simulator; `products/physics-lab/examples/live-campaign-series-speaker.toml`
+is the owner's bench, not run before the owner approves the pull request.
+
+You set each configuration by hand when the program asks, with the output
+off, and type `yes`: **reference** (W1 → 100 ohm → node A → 22 ohm →
+ground, no speaker), then **speaker** (W1 → 100 ohm → node A → the speaker
+→ ground); scope 1+ at W1 and 2+ at node A in both. A pre-check at 0.2 V
+and 1 kHz opens each.
+
+**The frequency limit.** This circuit alone may be driven down to 50 Hz;
+every other circuit keeps 1 kHz in the live mode. The amplitude limit and
+the 30 mA current bound are the same (1 V over 99 ohm is 10.1 mA).
+
+**Before the device opens**, fill in the plan's `[bench]` table: the
+series and the reference resistor measured out of circuit, the leads'
+reading, the meter's range and its stated accuracies. The program refuses
+to start without them.
+
+**The report** has the linear reference, the precision of the fit (R_e,
+L_e, R_es, f_s, Q_ms), the systematic terms, and the validity of the
+lumped model under their own headings.
 
 ## Build a feature of your own
 

@@ -55,6 +55,7 @@ One line per module, from the first sentence of its docstring, written by
 - `pbc.products.physics_lab.report`: The report of a run and its figure, the frequency response.
 - `pbc.products.physics_lab.resonance`: The frequency-response protocol with intervals (F145).
 - `pbc.products.physics_lab.ringdown`: The ring-down fit of the transient-response protocol (F145): the resonance frequency and the quality factor of a series RLC circuit from the capacitor voltage after a step, each with its standard error.
+- `pbc.products.physics_lab.speaker`: The impedance of a small loudspeaker around its mechanical resonance (Issue #691): a mechanical resonance read electrically, through a known series resistor, with the registration of `.agents/plans/691-speaker-impedance.md` fixed in the constants below.
 - `pbc.products.physics_lab.transient`: The transient-response protocol of the Autonomous Physics Lab (F145).
 - `pbc.products.physics_lab.workflow`: One run of the slice, end to end: the instrument of the chosen execution mode behind its envelope, the chosen route, the evaluator's check recomputed from the exported raw samples, the evidence ledger, and the export.
 - `pbc.products.research_workspace`: The Scientific Research Workspace (F155, Issue #619): a local research application with a reproduction track and an original-investigation track.

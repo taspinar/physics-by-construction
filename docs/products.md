@@ -722,10 +722,10 @@ needs the owner at the bench and is not run unattended.
 | Quantity or condition | Limit |
 |---|---|
 | Excitation amplitude | 0.01 V to 2 V |
-| Excitation frequency | 1 kHz to 200 kHz |
+| Excitation frequency | 1 kHz to 200 kHz; 50 Hz to 200 kHz for the declared speaker circuit `series-speaker` alone (Issue #691), at the owner's approval of the exact head |
 | Sample rate | 1 kS/s to 20 MS/s; realised as 100 MHz over a whole divider N, within 0.5/N of the rate asked (0.16 % at 5 kHz and 64 samples per period, up to 3.4 % at 147 kHz). The contract test's 1 % tolerance therefore holds only below about 2 MS/s; the protocol's fit does not need it |
 | Samples per acquisition | 16 to 16,384 |
-| Source current | at most 30 mA: amplitude over the declared series resistance at its lower tolerance (99 Ω for the pilot's circuit). Model-based, not measured: it holds for the assumed passive series RLC circuit, not under wrong wiring |
+| Source current | at most 30 mA: amplitude over the declared series resistance at its lower tolerance (99 Ω for the pilot's circuit). Model-based, not measured: it holds for each declared circuit as wired, not under wrong wiring: the series RLC circuit (`series-rlc`), the LED pair (`led-pair`, whose forward voltage only lowers the current), and the speaker (`series-speaker`, whose impedance has a positive real part at every frequency, so no frequency draws more than the amplitude over R_s) |
 | One device call | at most 10 s (the acquisition's own deadline 5 s) |
 | Input ranges | channel 1 ±2.5 V (the source), channel 2 ±25 V (the capacitor, up to Q times the source) |
 | Power | USB only. With a powered auxiliary supply, a pulled USB cable does not remove the device's power; the run record reports the auxiliary voltage |
@@ -1022,7 +1022,8 @@ ranges read back of the run record.
 
 **The residual risk.** A resistor shorted or bypassed only while the bench
 is rewired to the LED configuration, after the divider has passed, passes
-the LED pre-check, and the series then drives up to 2 V; the series' own
+the LED pre-check, and the series then drives up to its highest
+amplitude (2 V in step 1, 2.3 V with step 2's plan); the series' own
 ratio cannot show it in time (the declared LEDs lower it by 3 % only near
 1.8 V). The safety against it is the learner's: the prompt of the LED
 configuration asks to check that the resistor is in place and that no lead
@@ -1083,6 +1084,133 @@ but is blind to a series resistance within the fitted range, which the
 held-out check sees; the agreement at two combined standard errors makes
 a correct model fail the held-out check or the polarities by chance now
 and then.
+
+### The LED measurement, step 2: the limit at 2.3 V (Issue #633)
+
+Step 1 was measured by the owner on 2026-12-08: within 2.0 V the pair
+conducts little (the response 2.6 % below the source at 2.0 V). Step 2,
+approved for implementation by the owner on 2026-12-08, raises the
+amplitude limit of the declared LED pair, and of nothing else.
+
+**The limit by declared circuit.** `bench.lab_envelope` takes the
+amplitude limit of the plan's declared circuit from
+`bench.amplitude_limit_v`: 2.3 V for the LED pair under version 2 of the
+amplitude response when its series resistance at its 1 % lower tolerance,
+the resistance of the current bound, is at least 99 ohm (at least
+100 ohm declared): 2.3 V / 99 ohm = 23.2 mA, under the 30 mA bound, which
+stays. The limit is a check of the declared value, not of the physical
+resistor: step 1's bench check accepts a measured resistor below the
+declared one by up to the meter's accuracy plus 1 %, about 95 ohm with a
+meter accurate to 4 ohm, where 2.3 V drives at most about 24 mA, still
+under the bound.
+Every other plan keeps the envelope's 2.0 V: the series RLC circuit with
+any resistance, the LED pair under version 1 (so that F145's protocol
+label keeps one configuration), and an LED pair declared below 100 ohm.
+`protocol.bench_envelope` and `protocol.live_envelope` are unchanged, so
+the discovery lab's envelope (registration 1.6) is too. The rule is the
+same in the simulated, the recorded, and the live mode; the limit a run
+ran under is in its run record's envelope. Nothing above 2.3 V is
+permitted for any plan.
+
+**The capture at 2.2 V first.** In each driven configuration (the divider,
+the open reference, the LEDs), an amplitude above 2.2 V
+(`led_reference.STEP_UP_V`) is driven only after a valid capture of that
+configuration at 2.2 V with no channel clipped in the same segment.
+`campaign.Campaign` enforces it below every route: when the segment holds
+none, it measures one first, with the configuration's own stage; when
+that capture is invalid or clipped, the output goes off, the capture is
+recorded, and the segment ends as failed. A resumed segment repeats it,
+after its pre-check, before anything above 2.2 V.
+
+**The protocol version stays `f633-amplitude-response-2`.** The sequence,
+the stages, the analysis, the export, and the evaluator are those of
+step 1; the amplitudes are data of the plan (in its digest), and the
+limit is in the run record. The runs at 2.0 V and below replay as before.
+The plan `products/physics-lab/examples/live-campaign-led-pair-v2-2v3.toml`,
+beside step 1's (unchanged), goes from 2.0 V to 2.3 V in steps of 0.05 V.
+
+**Channel 1 at 2.3 V.** The 5 V range reads plus or minus 2.5 V, and the
+gate calls a sample clipped from half a converter step (0.15 mV) below
+it. At 2.3 V the source's peak, with channel 1's instrument zero (within
+3 mV on the owner's device, changing by 1.6 mV during the series of
+2026-12-08) and its noise (rms at most 0.36 mV), stays about 0.19 V (8 %
+of the amplitude) below the rail. Channel 2 reads at most the source.
+
+**Unchanged.** The measured resistor and its refusal, the 45-minute wait,
+the pre-checks, the ranges read back, the prompt of the LED configuration,
+the clipping gate, and the 30 mA bound. The residual risk of step 1
+stands, at a higher amplitude: a resistor shorted or bypassed while the
+bench is rewired to the LEDs is seen by no check, and the series then
+drives up to 2.3 V; the learner's check before confirming the LED
+configuration is the safeguard.
+
+**Limits.** Nothing above 2.0 V has been measured. The agreement checks
+compare at two combined standard errors at every amplitude, so a correct
+model fails one of them by chance more often over a longer series: in
+simulation the ideal pair of the 2.3 V plan gives "model not valid" for
+one seed of three, as step 1's plan does now and then.
+
+### The speaker's impedance (Issue #691)
+
+A bonus measurement on the Analog Discovery 3 before 2026-12-15: the
+electrical impedance of the owner's 8 ohm, 1 W, 40 mm speaker against
+frequency, across its mechanical resonance, through a known series
+resistor; a mechanical resonance read electrically. The plan and the
+registration are `.agents/plans/691-speaker-impedance.md`; the protocol
+is `f691-impedance-response-1` (`pbc.products.physics_lab.speaker`), the
+model `pbc.electromagnetism.loudspeaker`.
+
+**The circuit** `series-speaker`: W1 → R_s (100 ohm) → node A → the
+speaker → ground, scope 1+ at W1 and 2+ at node A, both channels on the
+5 V range. The speaker's impedance is Z = R_s H / (1 - H), H the response
+over the source. The reference configuration puts a known resistor
+(22 ohm) in the speaker's place.
+
+**The lower frequency limit, for this circuit only.** A speaker of this
+size resonates below the live envelope's 1 kHz; the registration
+considers resonances from 150 Hz and needs a third of that, 50 Hz. The
+live envelope of `series-speaker` alone goes down to 50 Hz
+(`protocol.SPEAKER_LIVE_LOW_HZ`, passed only by `bench.lab_envelope` for
+this circuit; `live_envelope` takes no other value); every other circuit
+keeps 1 kHz, and its envelope is limit for limit the one of before. The
+amplitude limit, the current bound of 30 mA, the samples, the sample
+rate, the timeout, and the clipping gate do not change. At the plan's 1 V
+the bound computes 10.1 mA (1 V over 99 ohm); the speaker's impedance has
+a positive real part at every frequency, so a lower frequency never draws
+more than the amplitude over R_s. At 50 Hz a capture is 8 periods at 64
+samples per period, 3.2 kS/s over 0.16 s; the live adapter waits 0.2 s
+after each change of the excitation for this circuit (10 ms otherwise),
+for the moving system's ringing to decay.
+
+**The sequence.** The pre-check of the reference at 0.2 V and 1 kHz (the
+ratio within 3 % of R_ref / (R_s + R_ref), the phase within 2 degrees),
+the reference at the 41 sweep frequencies from 50 Hz to 10 kHz, the
+pre-check of the speaker at 0.2 V and 1 kHz (|Z| from 4 to 80 ohm), the
+sweep, and on the adaptive route 8 refinements around the peak of |Z| and
+one retry of an invalid point. A failed pre-check switches the output off
+and ends the campaign; every pre-check is made inside the 1 kHz limit of
+every other circuit. A live campaign refuses to start without the series
+and the reference resistor measured out of circuit; the agent route does
+not run it.
+
+**The report** keeps apart the precision (R_e, L_e, R_es, f_s, Q_ms with
+the fit's standard errors, eight held-out sweep frequencies left out), the
+systematic terms (the series resistance's uncertainty, the channels'
+relative gain and phase from the reference, the converter's step), and the
+model's validity (the held-out frequencies within 5 %, the residuals below
+f_s / 2, around f_s, and above 2 f_s each within 5 % rms); the linear
+reference (within 2 % and 1 degree at every frequency) checks the
+measurement chain. A failed check is kept and reported; the verdict is
+true only when the reference and the model hold. The evaluator recomputes
+everything from `raw.csv` and the run record, and the recorded mode
+replays the export.
+
+**Limits.** Nothing has been measured; the owner measures with the
+supervisor after approving the exact head, before 2026-12-15. The dataset
+(ADR 007, the device as AD3-001, the raw data on Zenodo) follows the
+measurement in a later pull request. The lumped model has one mechanical
+mode and a lossless coil inductance; a cone break-up or the coil's eddy
+currents below 10 kHz show as a failed band, not as a wider interval.
 
 ## Decision record: the guided route pilot (F139, Issue #613, 2026-11-25)
 
@@ -1758,9 +1886,9 @@ the policy of the lab's own session, so the split, the freeze before the
 evaluator's bench, and the registered rule are the product's, and they
 hold the candidate to the lab's acceptance test on the run's box. The
 thresholds come from the registered calibration, which a copy takes into
-its `data/`. Its pin is `pending` until part 4; until then the `starters`
-check runs its tests against the current tree and names the skip at the
-pin.
+its `data/`. Its pin was `pending` until part 4 (2026-12-08), which set it
+to 59ef7d7d44b9965ff666a85c081fdb09006c8648, the commit of part 3 on `main`, and
+ended the skip of the check at the pin.
 
 **The boundary of the products.** The MD10 page is the third page that
 runs a product: `tests/unit/test_products_boundary.py` admits it and its
@@ -1832,8 +1960,8 @@ reveal, and the dataset of both runs are later steps.
 Part 1 of F151 delivers the product, its fixtures, and its tests, under the
 plan `.agents/plans/667-testbench.md` and the owner's decisions Q1 to Q8 of
 2026-12-04. The live evaluation (recorded by the supervisor, after this part
-merges), the capstone page AE7 with the remaining learner documents and the
-starter (part 2), and the starter's pin follow. The package is
+merged), the capstone page AE7 with the remaining learner documents and the
+starter (part 2, the section after this one), and the starter's pin follow. The package is
 `pbc.products.testbench`; the learner's material is
 `products/testbench/README.md`.
 
@@ -1909,3 +2037,55 @@ binding and marks a final that is not bound `invalid` with the reason; no
 trace is overwritten; a provider's error ends and saves the run with its
 class. The tests exercise it with a client that is not a
 model.
+
+## The Scientific Agent Testbench, part 2: the live evaluation and the capstone page AE7 (F151, Issue #667, 2026-12-07)
+
+Part 2 of F151 commits the live evaluation, the capstone page AE7, the
+learner documents, and the starter, under the plan
+`.agents/plans/667-testbench.md` ("The page AE7 (part 2)" and "Part 2 as
+built") and the owner's decision of 2026-12-07 on Issue #673.
+
+**The live evaluation.** The supervisor session recorded it on 2026-12-07
+from the merged commit of part 1 with
+`products/testbench/examples/evaluation-live.toml` as shipped: 28
+development runs, the freeze (candidate digest `b44a12c369aa…`), and 8
+sealed runs of `claude-opus-5-5` through the Anthropic API, metered at EUR 4
+and EUR 20 per million input and output tokens (the list prices in USD at 1
+USD = 1 EUR, an upper bound), EUR 3.48 in all, with no provider error and
+no stop. Its account, including a first attempt set aside on the owner's
+decision after an empty credit balance, is in
+`products/testbench/README.md`, "The recording of 2026-12-07, as it
+happened". The 36 traces and the metering file were moved unchanged into
+`products/testbench/fixtures/`: the freeze binds the traces by name and
+SHA-256, and `tests/unit/test_testbench.py` shows the sealed runs bound to
+it after the move and pins the metering file's SHA-256.
+
+**The metering file beside the traces** (ADR 022 decision 8, the amendment
+of 2026-12-07, the owner's option a on Issue #673). A product's fixture
+location admits one metering file, `<prefix>-metering.json`: a JSON object
+of `runs` and `freeze` only, every run a trace beside it. The
+committed-artifact check (`tests/support/lesson_checks.py`) admits it on
+these conditions and reports a second metering file, another key, a run
+without a trace, and a metering file anywhere else.
+
+**The page AE7** (`site/lessons/agents-llm/28-scientific-agent-testbench/`,
+its experiment `pbc.mechanics.experiments.scientific_agent_testbench`)
+replays the live evaluation in the build, calls no model, shows one run
+with its recorded messages labelled, the per-task tables, the sealed
+finals with their binding, the earlier recorded runs apart, and a
+regression found between two scripted versions (which are not models). It
+is the fourth page that runs a product (after SA9, RR8, and MD10): the
+products boundary test holds it
+and its experiment to `AE7_PRODUCT_MODULES`, and follows every import of
+those, at any depth, to show that neither command line, no local server, no
+provider client, and no live adapter is reached. Its lesson order in
+`agents-llm` is 28, after F148's page MD10 at 27 (the owner's decision of
+2026-12-07).
+
+**The learner material.** `products/testbench/README.md` (the brief and the
+scientific acceptance criteria), `WORKFLOW.md`, `RUBRIC.md`, `ROUTES.md`,
+and the starter `products/testbench/starter/` with a `pending` pin: one
+marked place, the candidate's client, and five tests that record its runs
+through the harness offline and evaluate them. The `starters` check runs
+them against the current tree and names the skip at the pin; the first pin
+bump follows the merge of this part.

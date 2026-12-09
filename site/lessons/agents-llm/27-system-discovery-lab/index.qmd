@@ -742,16 +742,15 @@ route needs no coding agent and no model account:
 cp -R products/discovery-lab/starter my-discovery-lab
 mkdir my-discovery-lab/data
 cp products/discovery-lab/results/registered/calibration.json my-discovery-lab/data/
-sed -i.bak "s/rev = \"pending\"/rev = \"$(git rev-parse origin/main)\"/" my-discovery-lab/pyproject.toml
 cd my-discovery-lab
 uv sync
 uv run pytest
 ```
 :::
 
-The `sed` line sets the pin, the `rev` of `pbc` in the copy's
-`pyproject.toml`, to the latest commit of `main` while the starter's own
-`rev` is still `pending`; `starter/README.md` explains the pin.
+The copy installs `pbc` at the starter's pin, the `rev` in its
+`pyproject.toml`: a commit of `main` whose verification passed;
+`starter/README.md` explains the pin.
 `products/discovery-lab/starter/SPECIFICATION.md` says what your candidate
 and your strategy must satisfy.
 

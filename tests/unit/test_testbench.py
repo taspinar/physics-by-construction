@@ -9,6 +9,7 @@ the live recording's rules, exercised with a client that is not a model.
 Everything here replays the committed scripted placeholders or writes
 traces into a temporary directory; no provider is called."""
 
+import hashlib
 import html
 import json
 import math
@@ -999,43 +1000,130 @@ def test_the_command_line_lists_the_tasks_and_evaluates(tmp_path, capsys):
     assert report.check_report((out / "report.html").read_text()) == []
 
 
-def test_the_fixture_directory_holds_only_traces():
+LIVE = EXAMPLES / "evaluation-live.toml"
+LIVE_METERING = FIXTURES / "live-metering.json"
+# The metering file as the supervisor's recording of 2026-12-07 wrote it;
+# committed unchanged (ADR 022 decision 8 as amended on 2026-12-07).
+LIVE_METERING_SHA256 = (
+    "71409eb9f6d655e1716eb2549c7565cbd1096eb732af836bdd0f881813b56e61"
+)
+
+
+def _traces(prefix: str) -> set[str]:
+    return {
+        p.name
+        for p in FIXTURES.iterdir()
+        if p.name.startswith(prefix + "-") and p != LIVE_METERING
+    }
+
+
+def test_the_fixture_directory_holds_only_traces_and_one_metering_file():
     for path in FIXTURES.iterdir():
         assert re.fullmatch(r"[a-z0-9]+(?:-[a-z0-9]+)*\.json", path.name), path.name
-        load_recording(path)
-    assert len(list(FIXTURES.iterdir())) == 36
+        if path != LIVE_METERING:
+            load_recording(path)
+    assert sorted(p.name for p in FIXTURES.glob("*-metering.json")) == [
+        LIVE_METERING.name
+    ]
+    assert len(_traces("placeholder")) == len(_traces("live")) == 36
+    assert len(list(FIXTURES.iterdir())) == 36 + 36 + 1
 
 
-LIVE = EXAMPLES / "evaluation-live.toml"
-
-
-def test_the_live_evaluation_file_differs_only_in_its_prefix_fixtures_and_metering(
-    config,
-):
+def test_the_live_evaluation_file_differs_only_in_its_prefix_and_metering(config):
     live = evaluate.load_config(LIVE)
     assert live.prefix == "live" and live.prefix != config.prefix
-    assert live.fixtures == PRODUCT / "live" and live.fixtures != FIXTURES
-    assert live.metering == PRODUCT / "live-metering.json"
+    assert live.fixtures == FIXTURES == config.fixtures
+    assert live.metering == LIVE_METERING
     assert config.metering is None
     assert replace(
-        live, path=config.path, prefix=config.prefix, fixtures=FIXTURES, metering=None
+        live, path=config.path, prefix=config.prefix, metering=None
     ) == replace(config, path=config.path)
     names = {name for _, _, name in record.plan(live)}
     assert len(names) == len(record.plan(live)) == 36
-    assert not names & {p.name for p in FIXTURES.iterdir()}
-    assert all(name.startswith("live-") for name in names)
+    # Every planned live run is committed, and none is named like a
+    # placeholder.
+    assert names == _traces("live")
+    assert not names & _traces("placeholder")
 
 
-def _live_checkout(tmp_path) -> Path:
-    """A copy of the product's examples and committed fixtures, as a clean
-    checkout of the merged part 1 holds them; returns its live file."""
+def test_the_metering_file_is_committed_as_the_recording_wrote_it():
+    """The metering file is never edited (ADR 022 decision 8, 2026-12-07):
+    its SHA-256 is the recording's, it names exactly the committed live
+    traces, and its freeze holds the SHA-256 of every development trace as
+    committed (the move kept names and content)."""
+    assert hashlib.sha256(LIVE_METERING.read_bytes()).hexdigest() == (
+        LIVE_METERING_SHA256
+    )
+    metering = json.loads(LIVE_METERING.read_text())
+    assert set(metering) == {"runs", "freeze"}
+    assert set(metering["runs"]) == _traces("live")
+    development = metering["freeze"]["development"]
+    assert set(development) == {n for n in _traces("live") if "-development-" in n}
+    for name, digest in development.items():
+        assert hashlib.sha256((FIXTURES / name).read_bytes()).hexdigest() == digest
+    for name, entry in metering["runs"].items():
+        if "-sealed-" in name:
+            assert entry["frozen_digest"] == metering["freeze"]["candidate"]
+
+
+@pytest.fixture(scope="module")
+def live_run(tmp_path_factory):
+    out = tmp_path_factory.mktemp("live")
+    return evaluate.evaluate(evaluate.load_config(LIVE), out, earlier=False)
+
+
+def test_the_sealed_live_runs_pass_the_evaluator_after_the_move(live_run):
+    """The live traces at products/testbench/fixtures/ replay, and every
+    sealed final is bound to the freeze recorded at the recording, by
+    name and SHA-256 (Issue #673)."""
+    assert not live_run["placeholder"]
+    assert len(live_run["attempts"]) == 36
+    assert len(live_run["finals"]) == len([u for u in UNITS if UNITS[u].final])
+    for final in live_run["finals"]:
+        assert final["freeze"] == {
+            "binding": "bound to the recorded freeze",
+            "problems": [],
+        }, final["unit"]
+        assert final["status"] != "invalid", final["unit"]
+    assert all(a["status"] != "invalid" for a in live_run["attempts"])
+    frozen = json.loads(LIVE_METERING.read_text())["freeze"]["candidate"]
+    assert live_run["candidate"]["digest"] == frozen
+
+
+def test_a_moved_live_trace_that_changed_is_not_bound(tmp_path):
+    """The binding is by content: the same name with one byte changed in a
+    development trace leaves every sealed final unbound."""
     product = tmp_path / "products" / "testbench"
     shutil.copytree(EXAMPLES, product / "examples")
     shutil.copytree(FIXTURES, product / "fixtures")
+    changed = product / "fixtures" / "live-drawn-world-development-1.json"
+    changed.write_text(changed.read_text().replace("\n", " \n", 1))
+    live = evaluate.load_config(product / "examples" / "evaluation-live.toml")
+    data = evaluate.evaluate(
+        live, tmp_path / "out", earlier=False, units=["questions-text"]
+    )
+    (final,) = data["finals"]
+    assert final["status"] == "invalid"
+    assert any(
+        "live-drawn-world-development-1.json" in p for p in final["freeze"]["problems"]
+    )
+
+
+def _live_checkout(tmp_path) -> Path:
+    """A copy of the product's examples and its placeholder fixtures, as a
+    clean checkout of the merged part 1 held them before the live
+    recording; returns its live file."""
+    product = tmp_path / "products" / "testbench"
+    shutil.copytree(EXAMPLES, product / "examples")
+    shutil.copytree(
+        FIXTURES,
+        product / "fixtures",
+        ignore=lambda _, names: [n for n in names if n.startswith("live-")],
+    )
     return product / "examples" / "evaluation-live.toml"
 
 
-def test_the_live_evaluation_file_is_not_refused_by_the_committed_fixtures(tmp_path):
+def test_the_live_evaluation_file_was_not_refused_before_the_recording(tmp_path):
     first = evaluate.load_config(_live_checkout(tmp_path / "a"))
     done = record.record_live(
         _Fake("spring-noisier"),
@@ -1054,7 +1142,7 @@ def test_the_live_evaluation_file_is_not_refused_by_the_committed_fixtures(tmp_p
     assert set(json.loads(first.metering.read_text())["runs"]) == {
         d["fixture"] for d in done
     }
-    # The freeze, on a checkout with the committed fixtures only.
+    # The freeze, on a checkout with the placeholder fixtures only.
     second = evaluate.load_config(_live_checkout(tmp_path / "b"))
     frozen = record.freeze(second, metering=second.metering, today="2026-12-05")
     assert json.loads(second.metering.read_text())["freeze"] == frozen
@@ -1075,6 +1163,29 @@ def test_the_live_evaluation_file_is_not_refused_by_the_committed_fixtures(tmp_p
         )
 
 
+def test_the_committed_live_evaluation_is_not_recorded_again(tmp_path):
+    """With the live traces committed, the live file refuses a new run and
+    a second freeze, and changes nothing."""
+    product = tmp_path / "products" / "testbench"
+    shutil.copytree(EXAMPLES, product / "examples")
+    shutil.copytree(FIXTURES, product / "fixtures")
+    live = evaluate.load_config(product / "examples" / "evaluation-live.toml")
+    before = {p.name: p.read_bytes() for p in live.fixtures.iterdir()}
+    with pytest.raises(record.RecordingRefused):
+        record.freeze(live, metering=live.metering)
+    with pytest.raises(record.RecordingRefused, match="no development run follows it"):
+        record.record_live(
+            _Fake("spring-noisier"),
+            live,
+            split=DEVELOPMENT,
+            prices=Prices(4.0, 20.0),
+            spend_ledger=tmp_path / "spend.json",
+            metering=live.metering,
+            units=["spring-noisier"],
+        )
+    assert {p.name: p.read_bytes() for p in live.fixtures.iterdir()} == before
+
+
 def test_the_live_commands_name_the_live_evaluation_file():
     readme = (PRODUCT / "README.md").read_text()
     section = readme.split("## The live evaluation", 1)[1].split("\n## ", 1)[0]
@@ -1087,8 +1198,12 @@ def test_the_live_commands_name_the_live_evaluation_file():
     for command in commands:
         lines = command.split("\n\n", 1)[0]
         assert "--evaluation products/testbench/examples/evaluation-live.toml" in lines
-        assert "--metering products/testbench/live-metering.json" in lines
+        assert "--metering products/testbench/fixtures/live-metering.json" in lines
     assert "<live evaluation file>" not in readme
+    # The header comment of the live file names the same locations.
+    header = LIVE.read_text().split("[evaluation]", 1)[0]
+    assert "products/testbench/fixtures/live-metering.json" in header
+    assert "products/testbench/live/" not in header
 
 
 def test_the_declaration_names_the_lessons_the_earlier_runs_are_read_from():
@@ -1100,3 +1215,39 @@ def test_the_declaration_names_the_lessons_the_earlier_runs_are_read_from():
     assert sorted("/".join(d) for d in declared) == sorted(
         [earlier.AE2_DIRECTORY, earlier.AE5_DIRECTORY]
     )
+
+
+def test_shared_baselines_are_those_each_evaluation_computes(config, tmp_path):
+    """A dictionary of baselines shared between two evaluations of the same
+    instances gives each the run.json it computes alone, computes each key
+    once, and keeps instances of different sealed splits apart."""
+    units = ["questions-text", "discovery-projectile"]
+    alone = evaluate.evaluate(config, tmp_path / "alone", earlier=False, units=units)
+    shared: dict = {}
+    first = evaluate.evaluate(
+        config, tmp_path / "first", earlier=False, units=units, baselines=shared
+    )
+    keys = set(shared)
+    live = evaluate.load_config(LIVE)
+    second = evaluate.evaluate(
+        live, tmp_path / "second", earlier=False, units=units, baselines=shared
+    )
+    assert set(shared) == keys  # the same instances: nothing computed again
+    for data in (first, second):
+        assert data["baselines"] == alone["baselines"]
+        assert [u["baselines"] for u in data["units"]] == [
+            u["baselines"] for u in alone["units"]
+        ]
+        assert [f["baselines"] for f in data["finals"]] == [
+            f["baselines"] for f in alone["finals"]
+        ]
+    unit = UNITS["discovery-projectile"]
+    instance = next(
+        i
+        for i in evaluate.instances(config, tasks.load_sealed(config.sealed), unit.id)[
+            0
+        ]
+    )
+    other = evaluate.baselines_of(unit, instance, "another sealed split", shared)
+    assert len(shared) == len(keys) + 1
+    assert other is not None
