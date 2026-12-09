@@ -257,6 +257,51 @@ def test_the_session_records_both_registrations(pilot_run):
     assert "Issue #699" in json.dumps(evidence)
 
 
+class ClosingBox(NetworkBox):
+    """The pilot's box as the live command opens it, counting its closes."""
+
+    def __init__(self):
+        super().__init__(blind.SERIES_RLC, PILOT)
+        self.closed = 0
+
+    def close(self):
+        self.closed += 1
+
+
+def test_the_session_command_runs_the_second_registration(
+    monkeypatch, tmp_path, capsys
+):
+    """The live command under 699 dispatches to blind_rlc.run, not blind.run:
+    a wrong dispatch would only show at the reveal, after the attempt."""
+    from pbc.instruments import analog_discovery
+
+    box = ClosingBox()
+    monkeypatch.setattr(analog_discovery, "AnalogDiscovery3", lambda: box)
+    out = tmp_path / "attempt"
+    argv = [
+        "blind-session",
+        "--registration",
+        "699",
+        "--out",
+        str(out),
+        "--note-sha256",
+        HASH,
+        "--box-connected",
+        "--results",
+        str(CALIBRATION.parent),
+    ]
+    assert main(argv) == 0
+    assert box.closed == 1
+    assert "under the registration of Issue #699" in capsys.readouterr().out
+    stored = json.loads((out / blind.SESSION_FILE).read_text())
+    assert stored["issue"] == 699 and stored["status"] == "completed"
+    assert stored["registration_699"] == rg.BLIND_699_DIGEST
+    assert [s["scenario"] for s in stored["scenarios"]] == [
+        blind_rlc.TRANSFER,
+        blind_rlc.AMPLITUDE,
+    ]
+
+
 def test_issue_644s_report_line_is_unchanged():
     data = {
         "scenario": {"name": "blind-transfer", "port": "p", "candidates": ["F1"],
