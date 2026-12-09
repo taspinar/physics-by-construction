@@ -232,11 +232,31 @@ def judge(session: Mapping[str, Any], chosen: Configuration) -> dict[str, Any]:
 # -- C.3: the reveal -------------------------------------------------------------------
 
 
+def withheld(session: Mapping[str, Any]) -> dict[str, Any]:
+    """C.5 (d): each scenario's frozen candidates with their withheld
+    evaluation, F2*'s included; reported, not judged."""
+    return {
+        s["scenario"]: {
+            "withheld_category": s["withheld_category"],
+            "frozen": [
+                {
+                    "candidate": f["candidate"],
+                    "label": f["label"],
+                    "withheld_category": f["withheld_category"],
+                }
+                for f in s["frozen"]
+            ],
+        }
+        for s in session["scenarios"]
+    }
+
+
 def reveal(session_dir: Path, note_path: Path) -> dict[str, Any]:
     """Check that the session ran under this registration, that both final
     evaluations are recorded, and that the note is the posted one; then
     write ``reveal.json``: the note, the result of C.5, B.8 of Issue #644 as
-    a whole, and every frozen F2 against the nominal values."""
+    a whole, each frozen candidate's withheld evaluation (C.5 (d)), and every
+    frozen F2 against the nominal values."""
     session = json.loads((session_dir / SESSION_FILE).read_text(encoding="utf-8"))
     if (
         session.get("issue") != ISSUE
@@ -262,6 +282,7 @@ def reveal(session_dir: Path, note_path: Path) -> dict[str, Any]:
         "truth": chosen.record(),
         "judgement": judge(session, chosen),
         "comparison_644": blind.compare(chosen.kind, outcomes),
+        "withheld": withheld(session),
         "f2_against_nominal": blind._f2_against_nominal(session, chosen),
         "revealed": utc_now(),
     }

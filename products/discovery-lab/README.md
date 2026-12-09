@@ -401,6 +401,11 @@ uv run python -m pbc.products.discovery_lab blind-reveal --registration 644 \
   --session DIR --note PATH
 ```
 
+Since Issue #699 every blind command needs `--registration 644` (there is no
+default, see Issue #699's section below). The command lines quoted in
+`registration-644.md` predate that and fail without it. The registered text
+is not changed: add `--registration 644` to reproduce the run it registers.
+
 `blind-session` writes each scenario's export (the raw samples, `run.json`
 with the execution mode, the ledger, `report.md`) and `session.json`, with
 the device named AD3-001; a refusal of the device or the envelope, or any
@@ -449,7 +454,8 @@ so that no lot is drawn under a registration nobody chose. A note of either
 registration is refused under the other, and `blind-reveal --registration
 699` refuses a session not run under Issue #699's registration. Its
 `reveal.json` holds the note, the judgement, B.8 of Issue #644 as a whole,
-and every frozen F2 beside the nominal values. As for the first run,
+each frozen candidate's withheld evaluation per scenario (`withheld`, F2*'s
+included), and every frozen F2 beside the nominal values. As for the first run,
 "outside the family" at the transfer port is a likely outcome (B.10 of
 Issue #644).
 

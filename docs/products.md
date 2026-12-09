@@ -1951,7 +1951,15 @@ in agreement", "wrong", or "no decision", and blind-amplitude is reported
 as B.8 (b) of Issue #644 judges it. `blind.run` takes the registration it
 runs under (`blind.Under`; the default keeps Issue #644's session, export,
 and report unchanged), and every `blind-` command takes `--registration
-644` or `--registration 699`, with no default. No envelope, limit, rule, or
+644` or `--registration 699`, with no default. The command lines quoted in
+`products/discovery-lab/registration-644.md` (`blind-lot --note PATH`,
+`blind-session ...`, `blind-reveal --session DIR --note PATH`) therefore no
+longer run as written: they now need `--registration 644`, and without it
+they exit with a usage error. This is a deviation from the registered text
+of Issue #644, which stays byte-unchanged; the run it registers is
+reproduced with `--registration 644`, under the same rules. There is no
+default so that no lot is drawn, and no session or reveal is run, under a
+registration nobody chose. No envelope, limit, rule, or
 registration of Issue #644, F148, F145, or F155 changes. The run, the
 reveal, and the dataset of both runs are later steps.
 

@@ -310,12 +310,24 @@ def test_an_accepted_f2_with_the_pilots_parts_agrees_with_rlc_2(pilot_run, tmp_p
         "correct"
     )
     assert found["f2_against_nominal"]["frozen_f2"]
-    assert j["amplitude"]["judged"] == blind.judge(
-        blind_rlc.AMPLITUDE,
-        blind.SERIES_RLC,
-        j["amplitude"]["outcome"],
-        j["amplitude"]["decided"],
-    )
+    # C.5 (c): the simulated pilot's amplitude scenario, judged by B.8 (b).
+    assert j["amplitude"] == {
+        "outcome": rule.OUTSIDE,
+        "decided": None,
+        "judged": "correct",
+    }
+    assert found["comparison_644"]["blind_result"] == "correct"
+    # C.5 (d): every frozen candidate's withheld evaluation, F2*'s included.
+    held = found["withheld"]
+    transfer = held[blind_rlc.TRANSFER]["frozen"]
+    assert [(f["candidate"], f["withheld_category"]) for f in transfer] == [
+        ("F2", "passed")
+    ]
+    assert star["withheld_category"] == "passed"
+    assert [
+        (f["candidate"], f["withheld_category"])
+        for f in held[blind_rlc.AMPLITUDE]["frozen"]
+    ] == [("F6", "failed")]
 
 
 def test_an_accepted_f2_under_another_note_is_not_in_agreement(pilot_run, tmp_path):
@@ -326,9 +338,18 @@ def test_an_accepted_f2_under_another_note_is_not_in_agreement(pilot_run, tmp_pa
 
 
 def test_a_decision_for_f1_is_wrong(rc_run, tmp_path):
-    j = _reveal(rc_run, tmp_path, 1)["judgement"]
+    found = _reveal(rc_run, tmp_path, 1)
+    j = found["judgement"]
     assert (j["transfer"]["outcome"], j["transfer"]["decided"]) == (rule.DECIDED, "F1")
     assert j["result"] == blind_rlc.WRONG and "f2_star" not in j
+    # The withheld evaluation of the frozen candidates other than F2.
+    assert {
+        name: [(f["candidate"], f["withheld_category"]) for f in s["frozen"]]
+        for name, s in found["withheld"].items()
+    } == {
+        blind_rlc.TRANSFER: [("F1", "passed")],
+        blind_rlc.AMPLITUDE: [("F0", "passed")],
+    }
 
 
 def test_outside_the_family_is_no_decision(tank_run, tmp_path):
@@ -336,7 +357,16 @@ def test_outside_the_family_is_no_decision(tank_run, tmp_path):
     j = found["judgement"]
     assert j["transfer"]["outcome"] == rule.OUTSIDE
     assert j["result"] == blind_rlc.NO_DECISION and "f2_star" not in j
-    assert found["comparison_644"]["blind_result"] in (blind.NO_TYPE, "wrong")
+    assert found["comparison_644"]["blind_result"] == blind.NO_TYPE
+    assert j["amplitude"] == {
+        "outcome": rule.OUTSIDE,
+        "decided": None,
+        "judged": "correct",
+    }
+    transfer = found["withheld"][blind_rlc.TRANSFER]
+    assert [(f["candidate"], f["withheld_category"]) for f in transfer["frozen"]] == [
+        ("F2", "failed")
+    ]
 
 
 def _synthetic(outcome: str, decided: str | None, f0: float = 0.0, q: float = 0.0):
