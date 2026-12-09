@@ -93,7 +93,7 @@ digests, the deviation reporting of the addendum to registration 14) is
 not touched. The small case's other assertions (the files, digests,
 manifest, compression, DOI, limits) are unchanged. The fixture also still
 reports, without asserting, which small-case sessions of the running
-machine differ from part 1's files (printed as a note), so the
+machine differ from part 1's files (reported as a `SmallCaseDeviationWarning`, which pytest shows in the warnings summary of a passing run), so the
 platform-dependence stays visible in the log.
 
 ## The documentation (condition 7)

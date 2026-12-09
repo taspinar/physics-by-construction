@@ -451,7 +451,9 @@ expected outcome, which names no type.
   (an outcome, the number of readings, a withheld category) can differ
   between platforms; the registered results and the identity of F.9 (i)
   hold on the recording platform (macOS arm64), and the registered
-  conclusions hold on every platform measured (Issue #702). For the blind
+  conclusions hold on every platform measured (the platform analysis of
+  Issue #642; the addendum to registration 14). Issue #702 established which
+  small-case sessions differ between runner groups. For the blind
   runs this means: the withheld category of a frozen candidate that is not
   identifiable can differ between platforms through numerical instability,
   as for candidate F6 in the simulated pilot of Issue #699 ("failed" on

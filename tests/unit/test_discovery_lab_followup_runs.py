@@ -14,6 +14,7 @@ import gzip
 import hashlib
 import json
 import shutil
+import warnings
 from pathlib import Path
 
 import pytest
@@ -35,6 +36,13 @@ from pbc.products.discovery_lab.followup_runs import Config, Refused, run_part
 
 ROOT = Path(__file__).parents[2]
 REGISTERED = ROOT / "products/discovery-lab/results/registered"
+
+
+class SmallCaseDeviationWarning(UserWarning):
+    """A small-case session computed on this machine differs from part 1's
+    registered file (the platform dependence of addendum 14): reported, not
+    enforced, since the identity part is tested against this machine's own
+    reference sessions."""
 
 
 def registered(name: str):
@@ -593,7 +601,12 @@ def every_part_on_a_small_case(tmp_path, monkeypatch):
     reference = reference_sessions(config)
     assert len(reference) == 1 + 1 + 3
     files, differing = with_reference(reference)
-    print(f"small-case sessions of this machine unlike part 1's files: {differing}")
+    if differing:  # shown in pytest's warnings summary, so also in a passing log
+        warnings.warn(
+            f"small-case sessions of this machine unlike part 1's files: {differing}",
+            SmallCaseDeviationWarning,
+            stacklevel=1,
+        )
     with monkeypatch.context() as patched:  # the identity part only
         part1_as(patched, files)
         entry = part("identity")
