@@ -87,6 +87,7 @@ from pbc.products.discovery_lab.space import (
     envelope,
     never_probed,
 )
+from pbc.products.physics_lab.quality import IDEAL_RAILS, Rails
 
 EVALUATOR = "pbc.products.discovery_lab withheld evaluation, version 1"
 # The addendum to registration 8.2 (``evaluability=True``).
@@ -296,6 +297,7 @@ def run_record(
     thresholds: rule.Thresholds,
     calibration: str,
     method: str = SS,
+    assumptions: tuple[str, ...] | None = None,
 ) -> RunRecord:
     configuration: dict[str, Any] = {
         "registration": DIGEST,
@@ -315,8 +317,12 @@ def run_record(
         ),
         hypothesis="the registered rule's outcome, scored on the withheld settings",
         assumptions=(
-            "The box is one of the scenario's candidates or outside the family.",
-            "Noise: Gaussian on each channel, 2 mV, from a seeded generator.",
+            (
+                "The box is one of the scenario's candidates or outside the family.",
+                "Noise: Gaussian on each channel, 2 mV, from a seeded generator.",
+            )
+            if assumptions is None
+            else assumptions
         ),
         protocol_version=VERSION,
         split={
@@ -360,6 +366,9 @@ def run_session(
     evaluability: bool = False,
     method: str = SS,
     log_fits: bool | None = None,
+    bench: Callable[[Scenario, Private, int], dict[int, Instrument]] | None = None,
+    rails: Rails = IDEAL_RAILS,
+    assumptions: tuple[str, ...] | None = None,
 ) -> SessionResult:
     """One session of ``strategy`` on ``scenario`` with the private part
     ``private``. ``policy``, when given, names the settings instead of the
@@ -373,12 +382,21 @@ def run_session(
     registration, F.1). ``log_fits`` (by default: under MS5) keeps one
     record per fit at every look in ``SessionResult.fit_log``
     (``logged_fit``); the fits, and so the session, are the same with or
-    without it."""
+    without it.
+
+    ``bench`` builds the guarded instruments of the scenario's nodes from
+    the private part and a seed, for the development and again, after the
+    freeze, for the withheld evaluation (by default ``instruments``, the
+    simulated benches over the truth); ``rails`` are the quality gate's
+    (ideal for the simulated benches, the default; the device's for a live
+    bench); ``assumptions`` replace the run record's (the live blind run of
+    Issue #644). The defaults leave every registered route as it was."""
     started = time.perf_counter()
+    build = instruments if bench is None else bench
     logging = method == MS5 if log_fits is None else log_fits
     fit_log: list[dict[str, Any]] = []
     seed = private.seed
-    bench = DevelopmentBench(instruments(scenario, private, seed), Split(scenario))
+    bench = DevelopmentBench(build(scenario, private, seed), Split(scenario), rails)
     tools, arguments = development_tools(bench, scenario.budget)
     chooser = Strategy(strategy if policy is None else "S1", scenario, seed)
     trace: Trace = []
@@ -399,7 +417,7 @@ def run_session(
             refused += 1
             continue
         measured.append(setting)
-        m = read_capture(bench.captures[-1][1], setting, scenario.port)
+        m = _read(bench.captures[-1][1], setting, scenario.port, rails)
         reading = _reading(m)
         if reading is not None:
             readings.append(reading)
@@ -445,7 +463,9 @@ def run_session(
     root = Path(tempfile.mkdtemp(prefix="discovery-")) if out_dir is None else out_dir
     root.mkdir(parents=True, exist_ok=True)
     ledger = Ledger(
-        run_record(scenario, strategy, seed, thresholds, calibration, method)
+        run_record(
+            scenario, strategy, seed, thresholds, calibration, method, assumptions
+        )
     )
     development = _write(
         root / "development.json",
@@ -492,7 +512,7 @@ def run_session(
     if on_freeze is not None:
         on_freeze(ledger)
     # Only now does the evaluator's bench exist.
-    evaluator = instruments(scenario, private, EVALUATOR_SEED_OFFSET + seed)
+    evaluator = build(scenario, private, EVALUATOR_SEED_OFFSET + seed)
     withheld = []
     for w in scenario.withheld:
         instrument = evaluator[w.node]
@@ -500,7 +520,7 @@ def run_session(
         capture = instrument.acquire(capture_rate(w), CAPTURE_SAMPLES)
         instrument.output_off()
         bench.captures.append((w, capture))
-        withheld.append(read_capture(capture, w, scenario.port))
+        withheld.append(_read(capture, w, scenario.port, rails))
     withheld_path = _write(
         root / "withheld.json",
         [
@@ -633,6 +653,14 @@ def run_session(
         method=method,
         fit_log=fit_log,
     )
+
+
+def _read(capture: Any, setting: Setting, port: str, rails: Rails) -> Measurement:
+    """``read_capture`` as every registered route calls it; the rails are
+    passed only when they are not the default (a live bench)."""
+    if rails is IDEAL_RAILS:
+        return read_capture(capture, setting, port)
+    return read_capture(capture, setting, port, rails)
 
 
 def logged_fit(

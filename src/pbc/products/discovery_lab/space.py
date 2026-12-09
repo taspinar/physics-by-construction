@@ -36,6 +36,7 @@ from pbc.products.discovery_lab.registration import (
     Setting,
 )
 from pbc.products.physics_lab.protocol import live_envelope
+from pbc.products.physics_lab.quality import IDEAL_RAILS, Rails
 
 TOOL = "measure_response"
 
@@ -79,11 +80,19 @@ def capture_rate(setting: Setting) -> float:
 class DevelopmentBench:
     """The development bench: the guarded instruments of the scenario's
     nodes (one per probe position), behind the split. Every capture it
-    makes is kept for the export, with its setting."""
+    makes is kept for the export, with its setting. ``rails`` are the
+    quality gate's: ideal for the simulated benches (the default), the
+    device's for a live bench (Issue #644)."""
 
-    def __init__(self, instruments: Mapping[int, Instrument], split: Split):
+    def __init__(
+        self,
+        instruments: Mapping[int, Instrument],
+        split: Split,
+        rails: Rails = IDEAL_RAILS,
+    ):
         self._instruments = dict(instruments)
         self.split = split
+        self.rails = rails
         self.captures: list[tuple[Setting, Capture]] = []
         self.refused: list[tuple[Setting, str]] = []
 
@@ -107,7 +116,7 @@ class DevelopmentBench:
         capture = instrument.acquire(capture_rate(setting), CAPTURE_SAMPLES)
         instrument.output_off()
         self.captures.append((setting, capture))
-        return read_capture(capture, setting, self.split.scenario.port)
+        return read_capture(capture, setting, self.split.scenario.port, self.rails)
 
 
 def development_tools(

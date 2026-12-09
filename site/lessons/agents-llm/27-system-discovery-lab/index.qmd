@@ -316,7 +316,7 @@ inputs; the listing shows only the freeze and the evaluator's bench:
 
 ```{python}
 #| echo: false
-excerpt(session.run_session, lines=[(119, 120), (140, 146)], interface=True)
+excerpt(session.run_session, lines=[(133, 134), (154, 160)], interface=True)
 ```
 
 ### The score of a withheld experiment

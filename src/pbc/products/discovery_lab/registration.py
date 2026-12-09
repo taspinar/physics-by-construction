@@ -98,6 +98,15 @@ DIVERGENCE_TOLERANCE = 1e-6  # 1e-6 max(1, D), D the smaller value
 ADDENDUM_12_DIGEST = "1e257472e2d5dfe16031d46352bcff462cfc67f898fd97b3cb135b79bbb003cb"
 ADDENDUM_12_FILE = "products/discovery-lab/registration-addendum-12.md"
 
+# The registration of the live blind run (Issue #644): its own text, a byte
+# copy in products/discovery-lab/ of the text between the markers of
+# .agents/plans/644-live-blind-discovery.md, frozen when the owner approves
+# the exact head of the pull request that carries it. It uses this
+# registration and its addenda by reference and changes none of them
+# (``blind``).
+BLIND_644_DIGEST = "d7d5d5563263442a6c4b30fa2f12fc5cc65be06ab9e7e1bd65f2b19c160fd97f"
+BLIND_644_FILE = "products/discovery-lab/registration-644.md"
+
 # -- 1. Observables and noise ------------------------------------------------
 PERIODS = 8
 SAMPLES_PER_PERIOD = 64
