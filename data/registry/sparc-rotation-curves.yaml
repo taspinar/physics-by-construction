@@ -101,8 +101,8 @@ masks: 'No missing value and no flag. 0.00 means "no component": Vbul and SBbul 
 uncertainty: 'errV per point, 0.20 to 35.90 km/s in the sample (median 0.55 km/s for DDO 154 to 5.93
   km/s for NGC 2841); it excludes the inclination and distance uncertainties, which the galaxy table
   SPARC_Lelli2016c.mrt lists (not committed, not approved). No uncertainty for Vgas, Vdisk, Vbul or the
-  photometry. With errV alone the best halo fits give chi2/dof of 1.2 to 10.7; with an illustrative
-  floor of 5 % of Vobs in quadrature, 0.13 to 3.3 (dossier).'
+  photometry. Derived (dossier): with errV alone the best halo fits give chi2/dof of 1.2 to 10.7; with an
+  illustrative floor of 5 % of Vobs in quadrature, 0.13 to 3.3.'
 size:
   description: 'The archive: 175 files, 175,149 bytes uncompressed, 110,737 bytes zipped, the largest
     file 5,833 bytes. The sample: five files, 10,304 bytes.'

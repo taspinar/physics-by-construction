@@ -458,7 +458,7 @@ look, which of the two faults becomes visible in the motion.
 
 ```{python}
 #| echo: false
-excerpt(experiment.steppers_on_the_model, lines=(6, 13))
+excerpt(experiment.steppers_on_the_model, lines=(6, 13), digest="dbb1f48bbe6a")
 ```
 
 ```{python}
@@ -506,7 +506,7 @@ squared.
 
 ```{python}
 #| echo: false
-excerpt(driven.rescaled, lines=(8, 23))
+excerpt(driven.rescaled, lines=(8, 23), digest="b2ed6f4cfa26")
 ```
 
 The energy balance is the equation above, term for term:

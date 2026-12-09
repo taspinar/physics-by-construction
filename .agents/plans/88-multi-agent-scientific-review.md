@@ -41,6 +41,13 @@ Issue #88. Short plan. Written by the implementer: no plan existed.
 - Provenance of the fixtures: as for #24, the model messages are by Claude
   (`claude-sonnet-5-5`) in a Claude Code session, the harness computed the
   results; no human has accepted this yet (see the handoff note).
+- Decision recorded (2026-12-09, Issue #707, the owner's comment "The
+  owner's decisions of 2026-12-09 for Part C"): the owner accepts the three
+  fixtures as authored examples, with an explicit and correct statement of
+  their origin (Claude in a Claude Code session, not through a provider
+  API); they are presented nowhere as provider-API recordings or as evidence
+  of independent model behaviour. Applied by Issue #707: the label comes
+  from each fixture's own record (`pbc.agents.origin.origin`).
 
 ## Acceptance
 

@@ -1,5 +1,5 @@
 id: ad3-rlc-coil-followup
-title: F155 coil-loss follow-up, the registered bench session of 2026-11-28 on the series RLC circuit of the F140 pilot
+title: Coil-loss follow-up, the registered bench session of 2026-11-28 on the series RLC circuit of the physical pilot
   (Analog Discovery 3 sweeps, multimeter readings) and one diagnostic sweep of 2026-11-26
 source:
   url: https://github.com/taspinar/physics-by-construction/issues/619
@@ -73,7 +73,7 @@ artifacts:
     owner wrote them.
 - name: session.toml, M4-first-attempt-invalid.md, meter-check-exploratory.md
   type: raw-measured
-  description: The session's records as the owner and the supervisor wrote them - the plug-in time, the outcome
+  description: The session's records as the owner and the supervising agent session wrote them - the plug-in time, the outcome
     code's pin, the room temperature, every attempt with its outcome and reason; the first set of readings of M4,
     taken on the 200 mV range (every value 0.0, used by no rule); the check of the meter after M5, outside the
     registration.

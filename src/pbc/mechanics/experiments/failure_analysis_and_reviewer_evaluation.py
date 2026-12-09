@@ -2,7 +2,7 @@
 regressions".
 
 The panel of ``pbc.agents.review_lab``: the physics and numerics reviewers of
-AI4, each recorded twice with the same prompt, over eight steppers whose
+AI4, each written twice with the same prompt, over eight steppers whose
 truth is known. Every session is replayed (each check executed again), its
 decisions are read from its ``decide`` calls and classified
 (``pbc.evidence.reviewers``), and every wrong decision gets what the
@@ -120,10 +120,10 @@ def session_table(experiment: Experiment, found) -> dict[str, dict[int, str]]:
             ("missed errors", "", ""),
             ("false alarms", "", ""),
             ("no decision", "", "d"),
-            ("model messages, recorded", "", "d"),
-            ("tool calls, recorded", "", "d"),
+            ("model messages, reported", "", "d"),
+            ("tool calls, reported", "", "d"),
         ],
-        "Each recorded session of the panel, its decisions classified against"
+        "Each authored session of the panel, its decisions classified against"
         " the known truth of the eight pieces. The cost is the one each"
         " session reported; tokens and price were not reported.",
     )
@@ -262,7 +262,7 @@ def overfitting(experiment: Experiment, variants) -> None:
 
 
 def regression_checks(experiment: Experiment, variants) -> None:
-    """Two regressions: a piece of code changed after the recording, which
+    """Two regressions: a piece of code changed after the session was written, which
     the replay of the frozen trace detects; and the evaluator's rule
     changed, which a comparison with the frozen outcomes detects."""
     # region: code-regression
@@ -294,7 +294,7 @@ def regression_checks(experiment: Experiment, variants) -> None:
             ("worse", "", ""),
         ],
         "The outcomes of the contract's rule, frozen, against AI4's rule"
-        " applied to the same recorded checks: every case whose outcome"
+        " applied to the same recomputed checks: every case whose outcome"
         " changed.",
     )
 

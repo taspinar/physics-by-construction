@@ -1,9 +1,14 @@
 """The data card a measured-data lab shows on its page, read from the card."""
 
+import html
+import re
+from pathlib import Path
+
 import pytest
 
 from pbc.authoring import data_card
-from pbc.authoring.datalab import data_card_markup
+from pbc.authoring.datalab import LICENCE_WORDS, data_card_markup, figures_of
+from pbc.authoring.repository import REPOSITORY_ROOT
 from pbc.data import REGISTRY_DIR
 from pbc.data.card import load_cards
 
@@ -16,7 +21,8 @@ def test_the_card_of_each_go_dataset_shows_what_a_reader_needs(dataset):
     card = CARDS[dataset]
     markup = data_card(dataset).markup
     assert f'data-dataset="{dataset}"' in markup
-    assert card["rights"]["licence"] in markup
+    licence = card["rights"]["licence"]
+    assert LICENCE_WORDS.get(licence, licence) in markup
     assert f"./scripts/fetch-data.sh {dataset}" in markup
     assert "No-LLM path" in markup
     assert f"data/samples/{dataset}/" in markup
@@ -43,3 +49,67 @@ def test_a_dataset_without_a_go_decision_has_no_card_on_a_page():
     survey = next(n for n, c in CARDS.items() if c["decision"]["value"] != "go")
     with pytest.raises(ValueError, match="needs a go"):
         data_card(survey)
+
+
+# The datasets a lesson shows a card of (Issue #707, Part C).
+SHOWN = sorted(
+    {
+        name
+        for page in (REPOSITORY_ROOT / "site" / "lessons").glob("*/*/index.qmd")
+        for name in re.findall(r'data_card\(\s*"([a-z0-9-]+)"', page.read_text("utf-8"))
+    }
+)
+# Words of the project's own process that a reader of a card does not know.
+DEVELOPER_WORDS = re.compile(
+    r"\b(spike|dossier|supervisor|F\d{2,3}|Issue #\d+|plan \d+)\b"
+)
+
+
+def _visible_text(markup: str) -> str:
+    return html.unescape(re.sub(r"<[^>]+>", " ", markup))
+
+
+def test_lessons_show_cards():
+    assert len(SHOWN) >= 20
+
+
+@pytest.mark.parametrize("dataset", SHOWN)
+def test_a_card_is_closed_and_states_no_result_of_its_lab(dataset):
+    """The card does not stand open before the first observation, and the
+    estimates made from the data stay in the dataset's notes, which it links."""
+    markup = data_card(dataset).markup
+    assert markup.startswith('<details class="data-card-details">')
+    assert "<details open" not in markup
+    text = _visible_text(markup)
+    assert "Derived" not in text
+    if "Derived (dossier):" in " ".join(str(CARDS[dataset]["uncertainty"]).split()):
+        assert "the lab derives its own" in text
+
+
+@pytest.mark.parametrize("dataset", SHOWN)
+def test_a_card_has_no_developer_wording(dataset):
+    """The attribution is left out: it is the citation as the rights holder
+    or the owner published it, a registration (the plan of #707)."""
+    card = dict(CARDS[dataset])
+    card["rights"] = dict(card["rights"], attribution="")
+    text = _visible_text(data_card_markup(card))
+    assert DEVELOPER_WORDS.findall(text) == []
+    assert "equivalent-permission" not in text
+
+
+def test_the_card_names_only_the_figures_made_from_its_dataset(tmp_path: Path):
+    page = tmp_path / "index.qmd"
+    page.write_text(
+        "#| fig-dataset: aalborg-submerged-bar\n#| fig-dataset: [other, x-y]\n",
+        encoding="utf-8",
+    )
+    assert figures_of("aalborg-submerged-bar", page) == 1
+    assert figures_of("other", page) == 1
+    assert figures_of("ad3-rlc-pilot", page) == 0
+    card = CARDS["aalborg-submerged-bar"]
+    assert "the figures of this page that name this dataset" in data_card_markup(
+        card, 1
+    )
+    assert "no figure of this page is drawn from this dataset" in data_card_markup(
+        card, 0
+    )

@@ -345,7 +345,7 @@ $\sin\psi$:
 
 ```{python}
 #| echo: false
-excerpt(experiment.model_checks, lines=[(6, 11), (13, 22), (34, 42), (68, 79)])
+excerpt(experiment.model_checks, lines=[(6, 11), (13, 22), (34, 42), (68, 79)], digest="753858570f9b")
 ```
 
 ```{python}
@@ -438,7 +438,7 @@ against $1 - r^2$ and with the taper:
 
 ```{python}
 #| echo: false
-excerpt(experiment.taper_and_null, lines=[(6, 17), (37, 40), (43, 58)])
+excerpt(experiment.taper_and_null, lines=[(6, 17), (37, 40), (43, 58)], digest="55b0b4df408f")
 ```
 
 ```{python}
@@ -492,7 +492,7 @@ and without insertion phases:
 
 ```{python}
 #| echo: false
-excerpt(experiment.degradation, lines=[(8, 17), (54, 61)])
+excerpt(experiment.degradation, lines=[(8, 17), (54, 61)], digest="73609f0eff2f")
 ```
 
 ```{python}
@@ -535,7 +535,7 @@ brief and a growing phase error:
 
 ```{python}
 #| echo: false
-excerpt(experiment.degradation, lines=[(71, 78)])
+excerpt(experiment.degradation, lines=[(71, 78)], digest="0dea3e6a6628")
 ```
 
 ```{python}
@@ -562,7 +562,7 @@ brief's share of realised arrays meets the requirement is chosen:
 
 ```{python}
 #| echo: false
-excerpt(experiment.degradation, lines=[(107, 118)])
+excerpt(experiment.degradation, lines=[(107, 118)], digest="033eb6e2ff1d")
 ```
 
 ```{python}

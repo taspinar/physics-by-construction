@@ -395,7 +395,7 @@ the Source link.
 
 ```{python}
 #| echo: false
-excerpt(experiment.draw_scaling, lines=[(12, 31), (37, 37), (45, 46), (72, 74)])
+excerpt(experiment.draw_scaling, lines=[(12, 31), (38, 38), (46, 47), (75, 77)], digest="d28d53bd279b")
 ```
 
 ```{python}

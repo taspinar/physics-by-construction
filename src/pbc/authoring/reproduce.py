@@ -16,6 +16,8 @@ from pathlib import Path, PurePosixPath
 
 import yaml
 
+from pbc.agents.origin import PROVIDER, SESSION, origin
+from pbc.agents.replay import load_recording
 from pbc.authoring.context import marker
 from pbc.authoring.improvement import suggestion
 from pbc.authoring.lean import LEAN_DIRECTORY
@@ -117,6 +119,11 @@ class Reproduction:
     kind: str  # "run", "replay", or "proof"
     lean_modules: tuple[str, ...] = ()  # the Lean modules the page displays
     live: str = ""  # the module of the live run of an agent lesson
+    # The origins of the fixtures an agent lesson replays, as each fixture
+    # records it (``pbc.agents.origin.origin``, Issue #707): "session",
+    # "provider", or "placeholder"; and the models of the session fixtures.
+    origins: tuple[str, ...] = ()
+    authors: tuple[str, ...] = ()
     # The lesson's own note on its data (a measured-data lab: where the data
     # card's download goes, and what reading it needs), shown inside "Setup
     # and commands" (the owner's review of 2026-11-14 on F174); "" for none.
@@ -227,6 +234,8 @@ class Reproduction:
             "kind": self.kind,
             "lean_modules": list(self.lean_modules),
             "live": self.live,
+            "origins": list(self.origins),
+            "authors": list(self.authors),
             "data": self.data,
         }
 
@@ -255,6 +264,8 @@ class Reproduction:
             kind=str(payload["kind"]),
             lean_modules=tuple(payload["lean_modules"]),
             live=str(payload["live"]),
+            origins=tuple(payload.get("origins", ())),
+            authors=tuple(payload.get("authors", ())),
             data=str(payload.get("data", "")),
             address=address,
         )
@@ -266,6 +277,29 @@ class Reproduction:
             self.payload(),
         )
 
+    @property
+    def evidence(self) -> str:
+        """What an agent lesson replays, named by the origin its fixtures
+        record: "recorded" when every fixture is a run through a provider API,
+        "authored" when none is, "mixed" for both, and "" when the region was
+        built without the origins."""
+        kinds = set(self.origins)
+        if not kinds:
+            return ""
+        if kinds == {PROVIDER}:
+            return "recorded"
+        if PROVIDER not in kinds:
+            return "authored"
+        return "mixed"
+
+    def _replayed(self) -> str:
+        """The words for what the replay runs again."""
+        return {
+            "recorded": "the recorded agent run",
+            "authored": "the authored agent examples",
+            "mixed": "the agent runs, recorded and authored",
+        }.get(self.evidence, "the agent runs")
+
     def _activity(self) -> str:
         """What a reader does with the lesson, in the words of the sentence:
         run an experiment, replay a recorded agent run, or check a proof."""
@@ -276,7 +310,11 @@ class Reproduction:
                 else "check this proof"
             )
         if self.kind == "replay":
-            activity = "replay this recorded agent run"
+            activity = {
+                "recorded": "replay this recorded agent run",
+                "authored": "replay this page's authored agent examples",
+                "mixed": "replay this page's agent runs, recorded and authored",
+            }.get(self.evidence, "replay this page's agent runs")
         else:
             activity = "run this experiment"
         if self.proof_commands:
@@ -347,7 +385,7 @@ class Reproduction:
         steps = []
         if self.module:
             steps.append(
-                "replay the recorded agent run"
+                f"replay {self._replayed()}"
                 if self.kind == "replay"
                 else "run the experiment"
             )
@@ -378,9 +416,13 @@ class Reproduction:
             )
         if self.kind == "replay":
             lines.append(
-                "The experiment replays the recorded run of the agent: it runs"
-                " every tool call of the recording again and needs no model"
-                " and no key."
+                f"The experiment replays {self._replayed()}: it runs every tool"
+                " call again and needs no model and no key."
+                + (
+                    f" {self._authored_origin()}"
+                    if self.evidence in ("authored", "mixed")
+                    else ""
+                )
             )
         if self.proof_commands:
             lines.append(
@@ -390,9 +432,28 @@ class Reproduction:
             )
         return [line for text in lines for line in (text, "")]
 
+    def _authored_origin(self) -> str:
+        """Who wrote the authored examples, from their fixtures."""
+        if not self.authors:
+            return "Their messages were written by hand, not produced by a model."
+        names = ", ".join(f"`{name}`" for name in self.authors)
+        return (
+            f"Claude ({names}) wrote their messages in a Claude Code session; no"
+            " model produced them through a provider API, so they are examples"
+            " of the method, not evidence of how a model behaves on its own."
+        )
+
     def _live(self) -> list[str]:
         if not self.live:
             return []
+        if self.evidence in ("authored", "mixed"):
+            differs = (
+                " The examples on this page were not made this way: the live run"
+                " is a new run, with another model and through a provider API,"
+                " neither a repeat of them nor evidence about them."
+            )
+        else:
+            differs = " A live run is a new run and can differ from the recorded one."
         return [
             "::: {.not-verified role=note}",
             "::: {.not-verified-label}",
@@ -404,7 +465,7 @@ class Reproduction:
             " experiment again, with your own account. It needs an OpenAI"
             f" account and its API key in the variable `{LIVE_CREDENTIAL}`,"
             f" and the optional dependency `{LIVE_EXTRA}`; a run costs a few"
-            " cents. The key stays in your shell, never in a file.",
+            f" cents. The key stays in your shell, never in a file.{differs}",
             "",
             "```{.bash .reproduce-live}",
             f"# needs: an OpenAI account, its API key, and the extra {LIVE_EXTRA}",
@@ -483,6 +544,27 @@ class Reproduction:
         )
 
 
+def fixture_origins(pages: Sequence[Path]) -> tuple[tuple[str, ...], tuple[str, ...]]:
+    """The origins of the replay fixtures (``replay*.json``) of ``pages``, as
+    each records it, and the models of those written in a Claude Code
+    session. An agent lesson without a fixture fails the build: its last
+    section names the origin of what it replays, never a default."""
+    fixtures = sorted(
+        path for page in pages for path in Path(page).glob("replay*.json")
+    )
+    if not fixtures:
+        raise FileNotFoundError(
+            f"no replay fixture in {[str(p) for p in pages]}; an agent lesson"
+            " replays its fixtures next to the page, or names the pages that"
+            " hold them as FIXTURE_PAGES in its experiment module"
+        )
+    found = [origin(load_recording(path)) for path in fixtures]
+    return (
+        tuple(sorted({o.kind for o in found})),
+        tuple(sorted({o.model for o in found if o.kind == SESSION})),
+    )
+
+
 def reproduce_this(
     *, code: Sequence[str], tests: Sequence[str] = (), data: str = ""
 ) -> Reproduction:
@@ -497,15 +579,22 @@ def reproduce_this(
     stays one sentence. The experiment, the kind of the lesson, and the Lean modules
     come from the front matter (``lesson.experiment``, ``lesson.methods``,
     ``lesson.lean-modules``); the live run of an agent lesson is the module
-    its experiment names as ``LIVE``. Call it from a cell of the lesson's
+    its experiment names as ``LIVE``, and the origin of what it replays is
+    read from its fixtures (``fixture_origins``). Call it from a cell of the lesson's
     ``index.qmd``; the page is the one in the directory the cell runs in.
     """
     directory = Path.cwd().resolve()
     page = _lesson_page(directory)
     experiment, kind, lean_modules = declaration(directory / PAGE_FILE)
     live = ""
+    origins: tuple[str, ...] = ()
+    authors: tuple[str, ...] = ()
     if kind == "replay":
-        live = str(importlib.import_module(experiment).LIVE)
+        module = importlib.import_module(experiment)
+        live = str(module.LIVE)
+        origins, authors = fixture_origins(
+            tuple(Path(p) for p in getattr(module, "FIXTURE_PAGES", (directory,)))
+        )
     return Reproduction(
         page=page,
         code=_repository_files("code", code),
@@ -516,5 +605,7 @@ def reproduce_this(
         kind=kind,
         lean_modules=lean_modules,
         live=live,
+        origins=origins,
+        authors=authors,
         data=" ".join(data.split()),
     )

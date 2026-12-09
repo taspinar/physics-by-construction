@@ -127,7 +127,7 @@ after clipping, so a clipped sample sits exactly on a rail.
 
 ```{python}
 #| echo: false
-excerpt(channels.ChannelChain, lines=(29, 37))
+excerpt(channels.ChannelChain, lines=(29, 37), digest="f5e0982230c3")
 ```
 
 The chain of the first capture, as the experiment sets it:
@@ -208,7 +208,7 @@ valid.
 
 ```{python}
 #| echo: false
-excerpt(measurement.Quality, lines=(12, 33))
+excerpt(measurement.Quality, lines=(12, 33), digest="d899672ac201")
 ```
 
 ### The alias

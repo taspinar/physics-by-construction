@@ -470,7 +470,7 @@ out the plot behind the Source link.
 
 ```{python}
 #| echo: false
-excerpt(experiment.draw_proved_energy_growth, lines=(4, 9))
+excerpt(experiment.draw_proved_energy_growth, lines=(4, 9), digest="34ca9ca9216e")
 ```
 
 ```{python}

@@ -2,7 +2,7 @@
 
 Three environments, each under one protocol, and the three conditions of
 prior knowledge: nine frozen runs (``pbc.discovery.benchmark``), five of them
-recorded for this lesson and four read from the pages of D1 and D2. The
+written for this lesson and four read from the pages of D1 and D2. The
 check that only the task differs within an environment, the replay and the
 score of every run, the fit to each run's own readings, the baselines with
 the same budget, and the comparability check on the comparisons a reader
@@ -164,7 +164,7 @@ def score_table(experiment: Experiment, runs) -> None:
             ("refused", "", "d"),
             ("held-out error", "relative", ".2g"),
             ("outcome", "", ""),
-            ("recorded for", "", ""),
+            ("written for", "", ""),
         ],
         "The nine runs of the benchmark, scored again by the build.",
     )
@@ -431,7 +431,7 @@ def diagram_items(experiment: Experiment) -> dict[str, list]:
         ],
         "Every question of the diagram task, the answer the build computes"
         " from the physics that draws the pictures, and the answers of the two"
-        " recorded runs.",
+        " authored runs.",
     )
     rows = []
     for category in tasks.CATEGORIES:
@@ -459,7 +459,7 @@ def diagram_items(experiment: Experiment) -> dict[str, list]:
             ("correct without them", "", "d"),
             ("a guess, on average", "", ".1f"),
         ],
-        "Correct answers per category: the two recorded runs, and a uniform guess.",
+        "Correct answers per category: the two authored runs, and a uniform guess.",
     )
     pmf = chance_distribution([guess(a.question, a.truth) for a in pictures])
     cumulative = np.cumsum(pmf)
@@ -509,7 +509,7 @@ def drawn_world(experiment: Experiment):
             ("recovered", "", ""),
             ("against the agent", "", ""),
         ],
-        "The drawn world: the recorded run and the baselines with the same"
+        "The drawn world: the authored run and the baselines with the same"
         " budget, scored on the withheld evaluation cases.",
     )
     seeds = [tasks.world_random_fit(p, seed) for seed in tasks.PROBE_SEEDS]

@@ -509,7 +509,7 @@ excerpt(experiment, region="coarse")
 
 ```{python}
 #| echo: false
-excerpt(experiment.after_three_periods, lines=[(6, 9), (19, 19)])
+excerpt(experiment.after_three_periods, lines=[(6, 9), (19, 19)], digest="997fd4abc5ff")
 ```
 
 ```{python}
@@ -574,7 +574,7 @@ excerpt(experiment, region="step-counts")
 
 ```{python}
 #| echo: false
-excerpt(experiment.error_orders, lines=[(4, 9), (19, 19)])
+excerpt(experiment.error_orders, lines=[(4, 9), (19, 19)], digest="b78f45ec35ef")
 ```
 
 ```{python}

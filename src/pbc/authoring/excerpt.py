@@ -11,6 +11,7 @@ ends with a compact link to the object at the built commit: "Source", or
 """
 
 import ast
+import hashlib
 import html
 import inspect
 import io
@@ -558,6 +559,57 @@ def _normalized(
     return [(int(r[0]), int(r[1])) for r in ranges]
 
 
+# The length of the digest of a selection by lines (Issue #707, Part B): the
+# first hexadecimal digits of the SHA-256 of the text the ranges select.
+DIGEST_LENGTH = 12
+
+
+def selection_digest(
+    object_lines: Sequence[str],
+    lines: tuple[int, int] | Sequence[tuple[int, int]],
+) -> str:
+    """The digest of the text that ``lines`` selects of ``object_lines``.
+
+    It is the first ``DIGEST_LENGTH`` hexadecimal digits of the SHA-256 of
+    the lines of each range, the ranges in the order given and joined by a
+    newline. It changes when a selected line changes or another line moves
+    into a range, and only then; a lesson writes it beside the range, so that
+    a change of the source that alters what a listing shows fails the build
+    until an author has read the listing with its sentence (the owner's
+    decision 7 of 2026-12-09)."""
+    ranges = select(list(object_lines), lines, None)
+    text = "\n".join("".join(object_lines[a - 1 : b]) for a, b in ranges)
+    return hashlib.sha256(text.encode("utf-8")).hexdigest()[:DIGEST_LENGTH]
+
+
+def check_digest(
+    object_lines: Sequence[str],
+    lines: tuple[int, int] | Sequence[tuple[int, int]],
+    digest: str | None,
+    name: str,
+) -> None:
+    """Fail unless ``digest`` is the digest of what ``lines`` selects today.
+
+    Nothing updates a digest for the author: the message names the one of
+    today, and the author writes it only after reading the listing with the
+    sentence around it, or moves the range instead."""
+    today = selection_digest(object_lines, lines)
+    if digest is None:
+        raise ValueError(
+            f"the selection lines={lines!r} of {name} names no digest of the"
+            f" text it selects; read the listing with its sentence, then write"
+            f" digest={today!r} beside the range"
+        )
+    if digest != today:
+        raise ValueError(
+            f"the lines {lines!r} of {name} no longer hold the text this"
+            f" selection was written for (digest {digest!r}, today {today!r});"
+            " the source changed. Read the listing with the sentence around"
+            " it: move the range to the lines the sentence names, or, if they"
+            f" still fit it, write digest={today!r}"
+        )
+
+
 def select(
     object_lines: list[str],
     lines: tuple[int, int] | Sequence[tuple[int, int]] | None,
@@ -880,6 +932,7 @@ def excerpt(
     interface: bool = False,
     docstring: bool = True,
     signature: bool = False,
+    digest: str | None = None,
 ) -> Excerpt:
     """Return the source of ``obj`` for display in a lesson.
 
@@ -894,7 +947,11 @@ def excerpt(
     ranges, in order and not touching, joined by a marker that names the
     lines left out; ``region="name"`` shows the lines between
     ``# region: name`` and ``# endregion: name`` in its source. They must
-    exist, or the build fails. A selection shows its source line numbers, a
+    exist, or the build fails. A selection by ``lines`` names ``digest``,
+    the digest of the text it selects (``selection_digest``): the build
+    fails without it, and when the source no longer holds that text there,
+    so that a listing cannot drift silently from the sentence that names
+    its lines (Issue #707). A selection shows its source line numbers, a
     ``(...)`` line wherever it leaves lines out, and, for a function, its
     header on one line above it: as written when the selection shows all of
     it and the source writes it on one line, else generated (a part of it
@@ -931,9 +988,16 @@ def excerpt(
     if signature and kind != "function":
         raise ValueError("a generated signature is of a function, not a class")
     full_name = f"{module.__name__}:{name}"  # type: ignore[attr-defined]
+    if digest is not None and lines is None:
+        raise TypeError(
+            "a digest belongs to a selection by lines; a region is anchored by"
+            " its markers and a whole object by its name"
+        )
     object_lines, first_line, path = _location(obj)
     text = "".join(object_lines)
     ranges = select(object_lines, lines, region)
+    if lines is not None:
+        check_digest(object_lines, lines, digest, full_name)
     whole = ranges == [(1, len(object_lines))]
     omitted_docstring = None if kind == "module" else docstring_lines(text)
     if not docstring:

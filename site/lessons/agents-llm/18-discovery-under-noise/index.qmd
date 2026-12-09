@@ -80,7 +80,7 @@ noise grows.
    the tolerance, the rejection threshold of the robust fit, and the noise
    levels and seeds of the degradation were fixed in
    `pbc.discovery.noise_lab` and the lesson's experiment before the run was
-   recorded. The condition of prior knowledge is
+   written. The condition of prior knowledge is
    **`{python} result["condition"]`**, with one sentence about the gauge
    added to the task.
 5. **The agent is untrusted and its words are data.** The score is a
@@ -192,11 +192,13 @@ excerpt(experiment.run, region="replay")
 result.display("run")
 ```
 
-The model was a Claude model in a Claude Code session on
+The messages were written by a Claude model in a Claude Code session on
 `{python} result["recorded"]`, as a fresh sub-agent that knew nothing of this
 lesson. It was given the system prompt, the task, and the tool descriptions,
 and nothing else; it read the results the harness computed from a file the
-harness wrote and chose every call itself.
+harness wrote, and composed every call itself. No model produced the run
+through a provider API, so it is an authored example of the method, not a
+measurement of a model.
 
 ```{python}
 #| echo: false
@@ -210,7 +212,7 @@ result.table("d10-score")
 ```
 
 [The agent's law is scored `{python} result["outcome"]` on the held-out
-distances.]{.claim type="numerically-verified" scope="one recorded run, one
+distances.]{.claim type="numerically-verified" scope="one authored run, one
 seed, the simulated gauge and the held-out distances" evidence="d10-score
 replay"} It spent all `{python} result["probes"]` probes. It read the gauge
 at zero mass twice for its offset, found that a repeated probe returns the
@@ -238,7 +240,7 @@ the noise and drops `{python} result["agent-dropped"]` of its
 `{python} result["agent-readings"]` readings, at
 `{python} result["agent-dropped-settings"]` settings; its held-out error is
 smaller than that of the agent's claim.]{.claim type="numerically-verified"
-scope="the agent's readings of the recorded run" evidence="d10-agent-readings"}
+scope="the agent's readings of the authored run" evidence="d10-agent-readings"}
 Consistent with the noise: `{python} result["agent-fit-consistent"]`. The
 settings the fit drops are the two the agent named as faulty in its messages
 (one of them probed twice). The agent's claim is less accurate than the fit
@@ -471,7 +473,7 @@ good one. The held-out score says how much it mattered.
   settings; another design of probes would change the numbers, though not
   which failure each method survives.
 - **Simulated, not measured.** No force here was measured.
-- **The recording is not an API run.** It is a Claude Code session, told to
+- **The example is not an API run.** It is a Claude Code session, told to
   answer in the harness's format and to use no tool of its own; the session
   reported no token count or price.
 

@@ -421,7 +421,10 @@ def test_the_measured_data_pattern_shows_the_card_the_labels_and_the_no_llm_path
     page: Page, server: SiteServer
 ):
     page.goto(server.url + "rendering-check.html", wait_until="load")
+    # The card is a closed disclosure (Issue #707): open it to read it.
     card = page.locator(".data-card")
+    assert not card.is_visible()
+    page.locator(".data-card-details > summary").first.click()
     assert card.is_visible()
     text = card.inner_text()
     for part in ("CC BY 4.0", "calibrated-observation", "calibrated", "fetch-data.sh"):

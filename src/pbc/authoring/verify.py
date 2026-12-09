@@ -38,7 +38,7 @@ _KINDS = {
     "reference": "reference",
     "card": "dataset card",
     "theorem": "Lean theorem",
-    "replay": "recorded run",
+    "replay": "replayed agent run",
 }
 _HEADINGS = {
     "cell": "A numerically verified claim and its cell",

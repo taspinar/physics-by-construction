@@ -164,7 +164,7 @@ def extract(board: Board, extraction: Extraction) -> None:
     if extraction.claim != CLAIM:
         found.append(
             f"the claim {extraction.claim} is not the claim {CLAIM} the"
-            " recorded reviewers were given"
+            " authored reviewers were given"
         )
     if found:
         raise OutOfBounds("; ".join(found))

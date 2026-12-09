@@ -68,7 +68,7 @@ def test_an_extraction_of_another_claim_than_the_reviewed_one_is_refused():
     second = replace(inv.EXTRACTION, quotes={"order": "a first-order method"})
     second = replace(second, bounded_energy=False)
 
-    with pytest.raises(inv.OutOfBounds, match="recorded reviewers were given"):
+    with pytest.raises(inv.OutOfBounds, match="authored reviewers were given"):
         inv.extract(inv.Board(), second)
 
 

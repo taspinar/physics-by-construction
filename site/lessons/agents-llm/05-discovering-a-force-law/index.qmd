@@ -18,7 +18,7 @@ lesson:
     - Design controlled probes that separate the effect of each control on a force
     - Read an exponent from the ratio of two forces at two distances, and say how the noise limits it
     - Score a claimed law on settings outside the probed range, and compare it with baselines that use no model
-    - Say what a good score of a recorded run does and does not show about the agent
+    - Say what a good score of an authored run does and does not show about the agent
   related: []
   format: 2
   preview: fig-force-probes
@@ -52,7 +52,7 @@ coefficients, and the settings on which the claim will be judged are hidden
 from the model, and from this page. The model may set the two controls, read
 a noisy force, and finally submit two numbers, a strength and an exponent.
 
-The build then does what the model cannot influence. It replays the recorded
+The build then does what the model cannot influence. It replays the authored
 run and recomputes every reading. It scores the submitted law on distances
 beyond any the model could reach, where a wrong exponent shows. And it runs
 three methods without a model on the same box with the same budget, so that the
@@ -72,7 +72,7 @@ agent's result has something to be compared with.
    control differs.
 3. **The rules come first.** The budget, the step limit, the tolerance on the
    held-out error that counts as recovering the law, and the hidden world were
-   fixed in `pbc.discovery.force_lab` before the run was recorded. Nothing is
+   fixed in `pbc.discovery.force_lab` before the run was written. Nothing is
    widened afterwards.
 4. **The agent is untrusted.** It reaches the box only through an allowlist of
    two tools with bounded arguments, and its words are data. The score is a
@@ -180,7 +180,7 @@ excerpt(least_squares)
 
 ## Worked examples
 
-### The recorded run
+### The authored run
 
 ```{python}
 #| echo: false
@@ -192,11 +192,12 @@ excerpt(experiment.run, region="replay")
 result.display("run")
 ```
 
-The model was a Claude model working in a Claude Code session, recorded on
+The messages were written by a Claude model working in a Claude Code session on
 `{python} result["recorded"]`: a fresh sub-agent that was given the system
-prompt, the task, and the tool descriptions above, and nothing else. It chose
+prompt, the task, and the tool descriptions above, and nothing else. It wrote
 every call after reading the readings the harness computed; the session
-relayed them. It was not called through the provider API, and the session
+relayed them. It was not called through the provider API, so the run is an
+authored example of the method, not a measurement of a model, and the session
 reported no token count or price.
 
 ### The score, recomputed
@@ -215,7 +216,7 @@ result.table("d1-score")
 [The law the agent submitted predicts the force at the held-out distances
 within the tolerance of the protocol: the outcome is
 `{python} result["outcome"]`.]{.claim type="numerically-verified"
-scope="the simulated central force of this protocol, one recorded run, one
+scope="the simulated central force of this protocol, one authored run, one
 seed" evidence="d1-score replay"} The model used
 `{python} result["probes"]` of its `{python} result["budget"]` probes: three distances at
 one mass and one mass at a second distance, the two kinds of controlled probe
@@ -240,7 +241,7 @@ result.table("d1-probe-fit")
 
 [A least-squares fit to the agent's own readings also recovers the law, with
 standard errors of the size the noise allows.]{.claim
-type="numerically-verified" scope="the four readings of the recorded run"
+type="numerically-verified" scope="the four readings of the authored run"
 evidence="d1-probe-fit"} The fit does not land exactly on the round numbers.
 The agent's claim scored better than its data alone could guarantee, because
 its rounding happened to agree with the world. A claim that matches by
@@ -265,7 +266,7 @@ The baselines spent the whole budget and the agent a fraction of it. Least
 squares on the grid and on random settings both recover the law; sparse
 identification does as well here, since the law is one of its library's
 terms. The comparison is not a ranking of methods: it is one box, one seed,
-and one recorded run.
+and one authored run.
 
 ### The probes on a logarithmic scale
 
@@ -304,15 +305,18 @@ uv run --locked --no-dev --extra openai python -m pbc.discovery.force_lab black-
 :::
 
 The program prints each message and reading and the held-out error it
-computed. With `--record` it writes `replay.json` in the current directory;
-the record of the run in `pbc.discovery.force_lab` then needs the new model,
-date, and cost, which the program prints.
+computed. The committed `replay.json` was written by Claude in a Claude Code
+session, not recorded through the provider API. With `--record` the program
+would write a new `replay.json` through the provider API, a recorded run that
+the page would then label as such; the record of the run in
+`pbc.discovery.force_lab` then needs the new model, date, and cost, which the
+program prints.
 
 ## Limits {#limits}
 
-- **One run of one model.** The page shows what one model once did with this
-  box. It does not say how often a model finds the law, and a live run will
-  probe elsewhere.
+- **One authored run.** The page shows one example that Claude wrote for this
+  box in a Claude Code session. It does not say how a model behaves or how often
+  it finds the law, and a live run will probe elsewhere.
 - **A score is about the simulated box.** It says how well a claim predicts
   this simulation beyond the probed range. Nothing here is a measurement of a
   real force, and nothing says the law is true of nature.
@@ -323,7 +327,7 @@ date, and cost, which the program prints.
 - **A perfect score can come from rounding.** The agent's round numbers
   matched the world exactly, which its four readings alone could not
   guarantee. The score cannot tell good judgement from a lucky prior.
-- **The recording is not an API run.** The messages are those of a Claude
+- **The example is not an API run.** The messages are those of a Claude
   model in a Claude Code session, which was told by the session to answer in
   the harness's format and to use no tool of its own; it was asked once, before
   its first message, to send its reply again in that format. A run through the

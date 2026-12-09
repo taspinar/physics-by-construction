@@ -183,13 +183,14 @@ excerpt(score_transcript)
 
 ## Worked examples
 
-### The three recorded runs
+### The three authored runs
 
-All three were recorded on the same day by the same Claude model working in a
+All three were written on the same day by the same Claude model working in a
 Claude Code session, each as a fresh sub-agent that was given the system
-prompt, its task, and the tool descriptions, and nothing else. It chose every
+prompt, its task, and the tool descriptions, and nothing else. It wrote every
 call after reading the readings the harness computed. None of them knew of
-the other two.
+the other two. No model produced them through a provider API, so they are
+examples of the method, not measurements of a model.
 
 ```{python}
 #| echo: false
@@ -229,7 +230,7 @@ result.table("d2-scores")
 
 [Scored on the same held-out settings, the claim of the **full** condition
 recovers the law and the claims of **partial** and **none** do not.]{.claim
-type="numerically-verified" scope="one recorded run per condition, one seed,
+type="numerically-verified" scope="one authored run per condition, one seed,
 the simulated spring of this protocol"
 evidence="d2-scores replay-full replay-partial replay-none"} The three claims
 differ in the second decimal of the frequency. That is enough: the held-out
@@ -255,7 +256,7 @@ result.table("d2-probe-fits")
 [The readings of every one of the three runs determine the frequency well
 enough to recover the law: a least-squares fit to each run's own readings has a
 held-out error within the tolerance.]{.claim type="numerically-verified"
-scope="the readings of the three recorded runs" evidence="d2-probe-fits"} The
+scope="the readings of the three authored runs" evidence="d2-probe-fits"} The
 difference between the conditions is therefore not in the information the
 agents collected. It is in what each agent concluded from it. The **full**
 agent read the frequency off its late readings and said why. The **partial**
@@ -317,8 +318,10 @@ uv run --locked --no-dev --extra openai python -m pbc.discovery.force_lab prior-
 ```
 :::
 
-With `--record` the command writes the fixture of each condition in the
-current directory. A comparison worth stating needs many runs per condition,
+The committed fixtures were written by Claude in Claude Code sessions. With
+`--record` the command would write a new fixture of each condition in the
+current directory through the provider API: recorded runs, which the page
+would then label as such. A comparison worth stating needs many runs per condition,
 on several seeds; such a benchmark runs outside the build and would be marked
 "not verified" here.
 
@@ -466,7 +469,7 @@ three bodies with hidden pair forces.
   heads from the readings; the harness gives no calculator. A fit is what a
   calculator would have given, and the gap is partly arithmetic.
 - **Simulated, not measured.** Nothing here is a reading of a real spring.
-- **The recordings are not API runs.** They are Claude Code sessions, told by
+- **The examples are not API runs.** They are Claude Code sessions, told by
   the session to answer in the harness's format and to use no tool of their
   own. A run through the provider API may differ, and the sessions reported
   no token count or price.

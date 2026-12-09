@@ -1,8 +1,9 @@
 """Show an agent run and its allowlist on a lesson page.
 
 Both are the result of a code cell, so they render as Markdown the build
-produced. A run is shown from a *replay*: the model's messages are the
-recorded ones, labelled as such with the model and the date, and every tool
+produced. A run is shown from a *replay*: the messages are the fixture's,
+labelled by the origin the fixture records (an authored example, or a run
+recorded through a provider API) with the model and the date, and every tool
 result is the one the build recomputed. The results stored in the fixture are
 never displayed.
 
@@ -17,6 +18,7 @@ from pbc.agents.design import DISCRIMINATED, Assessment
 from pbc.agents.hunter import Experiment, Verdict
 from pbc.agents.loop import Transcript
 from pbc.agents.messages import ToolCall, ToolResult
+from pbc.agents.origin import PROVIDER, SESSION, origin
 from pbc.agents.replay import Recording
 from pbc.agents.tools import Allowlist, Choice, Tool
 
@@ -60,35 +62,47 @@ def _result(result: ToolResult) -> str:
 
 
 class RunDisplay:
-    """A replayed run, rendered with its recorded messages labelled."""
+    """A replayed run, rendered with its messages labelled by their origin.
 
-    def __init__(
-        self, recording: Recording, transcript: Transcript, authored: bool = False
-    ):
+    The label comes from the fixture's own record (``pbc.agents.origin.origin``,
+    Issue #707): messages written in a Claude Code session are an authored
+    example, never a recorded model run, and draw no conclusion about how a
+    model behaves on its own; only messages produced through a provider API
+    are a recorded run."""
+
+    def __init__(self, recording: Recording, transcript: Transcript):
         self.recording = recording
         self.transcript = transcript
-        self.authored = authored
 
     def _repr_markdown_(self) -> str:
         recording = self.recording
-        if self.authored:
-            opening = (
-                f"**Authored example, not a recorded model run.** The messages"
-                f" below were written by {_inline(recording.model)} on"
-                f" {recording.recorded}, after reading the tool results. No"
-                " model produced them through a provider API. This build did"
-                " not call a model. It ran every tool call again; the results"
-                " shown are the ones it computed."
-            )
-            label = "Message (authored example)"
-        else:
+        found = origin(recording)
+        if found.kind == PROVIDER:
             opening = (
                 f"**Recorded run.** The model messages below were recorded from"
-                f" {_inline(recording.model)} on {recording.recorded}. This build"
-                " did not call a model. It ran every tool call again; the results"
-                " shown are the ones it computed."
+                f" {_inline(found.model)} through its provider's API on"
+                f" {recording.recorded}. This build did not call a model. It ran"
+                " every tool call again; the results shown are the ones it"
+                " computed."
             )
             label = "Model message (recorded)"
+            ending = "The model ended the run with a message that requests no tool."
+        else:
+            written = (
+                f"Claude ({_inline(found.model)}) wrote the messages below in a"
+                f" Claude Code session on {recording.recorded}. No model produced"
+                " them through a provider API, so they show how the harness and"
+                " its checks work, not how a model behaves on its own."
+                if found.kind == SESSION
+                else "The messages below were written by hand."
+            )
+            opening = (
+                f"**Authored example, not a recorded model run.** {written} This"
+                " build did not call a model. It ran every tool call again; the"
+                " results shown are the ones it computed."
+            )
+            label = "Message (authored example)"
+            ending = "The example ends with a message that requests no tool."
         lines = ["::: {.agent-run}", opening, ""]
         if recording.placeholder:
             lines += [
@@ -103,11 +117,8 @@ class RunDisplay:
             for call, result in zip(step.message.tool_calls, step.results, strict=True):
                 lines.append(f"- {_call(call)}: {_result(result)}")
             lines.append("")
-        ending = (
-            "The model ended the run with a message that requests no tool."
-            if self.transcript.finished
-            else "The step limit stopped the run."
-        )
+        if not self.transcript.finished:
+            ending = "The step limit stopped the run."
         lines += [ending, ":::", ""]
         return "\n".join(lines)
 

@@ -318,7 +318,7 @@ only the update, and each marked line has a note below it:
 #| echo: false
 excerpt(
     dynamics.euler_step,
-    lines=(13, 17),
+    lines=(13, 17), digest="5e9daf58607a",
     interface=True,
     notes={
         "t=state.t + dt,": "Time advances by the step, in seconds.",

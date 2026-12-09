@@ -2,7 +2,7 @@
 
 Three reviewers, each with its own allowlist of checks
 (``pbc.agents.review_lab``), review two pieces of code that claim to be
-symplectic Euler; their recorded runs are replayed and their verdicts are
+symplectic Euler; their authored runs are replayed and their verdicts are
 taken from the recomputed checks. Run it as a program to write the figure
 and numbers of the page:
 
@@ -196,7 +196,7 @@ def implementer_reads_the_verdicts(board: inv.Board) -> None:
 
 
 def vote_against_checks(experiment: Experiment) -> int:
-    """The recorded panel sessions' decisions on the three tied cases,
+    """The authored panel sessions' decisions on the three tied cases,
     counted as votes in every panel, beside the recomputed checks; record
     the table and return the number of majorities that accept a faulty
     case."""
@@ -222,7 +222,7 @@ def vote_against_checks(experiment: Experiment) -> int:
             ("case 6, accept to reject", "", "s"),
             ("recomputed checks, all three", "", "s"),
         ],
-        caption="The decisions of the recorded panel sessions of lesson AE6 on"
+        caption="The decisions of the authored panel sessions of lesson AE6 on"
         " the three faulty cases where four sessions tie, counted as votes, for"
         " the panel of four and each panel of three, and the decision of the"
         " recomputed checks the same sessions ran.",

@@ -149,3 +149,56 @@ def test_a_fixture_with_an_unknown_key_is_refused(tmp_path, recording):
     path.write_text(json.dumps(data))
     with pytest.raises(ValueError, match="unknown keys"):
         load_recording(path)
+
+
+# The origin of a fixture's messages, from its own record (Issue #707).
+@pytest.mark.parametrize(
+    ("model", "placeholder", "kind", "name"),
+    [
+        (
+            "claude-opus-5-5 in a Claude Code session",
+            False,
+            "session",
+            "claude-opus-5-5",
+        ),
+        (
+            "claude-sonnet-5-5 (run by Claude Code in a session,"
+            " not through a provider API)",
+            False,
+            "session",
+            "claude-sonnet-5-5",
+        ),
+        ("gpt-4o-mini", False, "provider", "gpt-4o-mini"),
+        ("claude-opus-5-5", False, "provider", "claude-opus-5-5"),
+        ("placeholder: scripted policy, not a model", True, "placeholder", None),
+    ],
+)
+def test_the_origin_is_read_from_the_fixture(model, placeholder, kind, name):
+    from pbc.agents.origin import origin
+    from pbc.agents.replay import Recording
+
+    found = origin(Recording(model, "2026-12-09", "s", "t", (), placeholder))
+    assert found.kind == kind
+    assert found.authored == (kind != "provider")
+    if name is not None:
+        assert found.model == name
+
+
+def test_a_model_field_without_an_origin_fails():
+    from pbc.agents.origin import origin
+    from pbc.agents.replay import Recording
+
+    with pytest.raises(ValueError, match="records no origin"):
+        origin(Recording("a model of some kind", "2026-12-09", "s", "t", ()))
+
+
+def test_every_lesson_fixture_records_its_origin():
+    """No fixture of a lesson or a product falls back to a default."""
+    from pbc.agents.origin import origin
+    from pbc.agents.replay import load_recording
+    from pbc.authoring.repository import REPOSITORY_ROOT
+
+    paths = sorted((REPOSITORY_ROOT / "site" / "lessons").glob("*/*/replay*.json"))
+    assert len(paths) > 50
+    kinds = {origin(load_recording(path)).kind for path in paths}
+    assert kinds == {"session"}

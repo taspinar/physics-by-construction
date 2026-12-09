@@ -63,10 +63,10 @@ artifacts:
   description: 'The laminar Blasius layer (computed by shooting, H = 2.591), the log law with kappa 0.41,
     B 5.0, and Cf(Re_theta) of Coles-Fernholz, computed by pbc.data.reference.tudelft_boundary_layer;
     not part of the record.'
-calibration: 'Not in the files. The record gives u_tau per case without its method; it agrees with
-  the Coles-Fernholz skin friction at the file''s Re_theta within -1.1 to +1.1 per cent (dossier), so
-  it is consistent with an independent correlation. The PIV and PTV calibrations (magnification, time
-  between pulses) are in the article (not read), not in the files.'
+calibration: 'Not in the files. The record gives u_tau per case without its method. The PIV and PTV
+  calibrations (magnification, time between pulses) are in the article (not read), not in the files.
+  Derived (dossier): u_tau agrees with the Coles-Fernholz skin friction at the file''s Re_theta within
+  -1.1 to +1.1 per cent, so it is consistent with an independent correlation.'
 schema: 'MAT v5 (header ''MATLAB 5.0 MAT-file, Platform: PCWIN64''), top-level double variables, not
   the struct EXPparam that the readme names. PIV: H, Uinf, Utau, delta, deltastar, mu, rho, theta (1x1)
   and y, Ubar, uu, uv, vv (Nx1, N = 496, 496, 497, 493 for U05, U10, U15, U20). PTV: Uinf, Utau, mu, rho

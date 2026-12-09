@@ -74,7 +74,7 @@ square, the page would report a failure, not explain it away.
    word for word. Only the world differs.
 4. **The rules came before the run.** The world, the tolerance, and the rule
    for reporting the agent were fixed in `pbc.discovery.force_lab` before the
-   run was recorded.
+   run was written.
 5. **The agent is untrusted and its words are data.** The score is a function
    of its tool calls.
 
@@ -207,11 +207,13 @@ excerpt(experiment.run, region="replay")
 result.display("run")
 ```
 
-The model was the Claude model of the force-law lesson, in a Claude Code
-session on `{python} result["recorded"]`, as a fresh sub-agent that knew
-nothing of that lesson's run. It was given the system prompt, the task, and
-the tool descriptions, and nothing else, and chose every call after reading the
-readings the harness computed.
+The messages were written by the Claude model of the force-law lesson, in a
+Claude Code session on `{python} result["recorded"]`, as a fresh sub-agent that
+knew nothing of that lesson's run. It was given the system prompt, the task,
+and the tool descriptions, and nothing else, and wrote every call after reading
+the readings the harness computed. No model produced the run through a
+provider API, so it is an authored example of the method, not a measurement
+of a model.
 
 ```{python}
 #| echo: false
@@ -227,7 +229,7 @@ result.table("d3-score")
 [The agent's claim is scored `{python} result["outcome"]` by the protocol: it did
 not fall back on the inverse square, and its law predicts the held-out
 distances within the tolerance.]{.claim type="numerically-verified" scope="one
-recorded run, one seed, the simulated modified central force"
+authored run, one seed, the simulated modified central force"
 evidence="d3-score replay"} The agent spent `{python} result["probes"]` probes, and
 one more call was refused because the message held more calls than the harness
 runs. It submitted a round exponent, as the agent of the force-law lesson did,
@@ -325,7 +327,7 @@ and so should anyone who reports it.
   lesson shows the same.
 - **Simulated, not measured.** Nothing here says that any force in nature is
   modified, or that the inverse square fails anywhere.
-- **The recording is not an API run.** It is a Claude Code session, told by the
+- **The example is not an API run.** It is a Claude Code session, told by the
   session to answer in the harness's format and to use no tool of its own; the
   session reported no token count or price.
 

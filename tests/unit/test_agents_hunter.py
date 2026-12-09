@@ -333,8 +333,12 @@ def test_a_change_of_the_claim_text_fails_the_replay():
 
 
 def test_authored_fixtures_are_not_called_recorded_runs():
+    """The label comes from the fixture's own record: a hunt written in a
+    Claude Code session is an authored example (Issue #707)."""
     recording, transcript, _ = replay_hunt("false", LESSON)
-    text = RunDisplay(recording, transcript, authored=True)._repr_markdown_()
+    text = RunDisplay(recording, transcript)._repr_markdown_()
     assert "Authored example, not a recorded model run" in text
+    assert "in a Claude Code session" in text
+    assert "not how a model behaves on its own" in text
     assert "(recorded)" not in text
     assert "Recorded run" not in text

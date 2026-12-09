@@ -3,7 +3,7 @@ title: "An agent runs an experiment"
 description: >-
   A language model designs and runs an experiment on the projectile
   simulation through a short, bounded list of tools, and CI checks the
-  recorded run by recomputing every tool result without a model or a key.
+  authored run by recomputing every tool result without a model or a key.
   Then the agent is bounded further: a written protocol, a budget of runs,
   a tool that fails, and a stopping rule, all checked from the record and
   compared with a script that follows the same protocol.
@@ -17,7 +17,7 @@ lesson:
   methods: [simulation, llm-agents]
   outcomes:
     - Give a language model a short, bounded list of tools to run a simulation
-    - Read a recorded agent run as an experiment
+    - Read an authored agent run as an experiment
     - Recompute every tool result of a run without a model or a key
     - Say what a replay does and does not show about an agent's conclusion
     - Bound an agent by a protocol, a budget, and a stopping rule, check from its runs whether it recovered from a failing tool and stopped by the rule, and compare it with a scripted route through the same protocol
@@ -57,10 +57,12 @@ write or run code, open a file, start a program, or reach the network. It can
 only name one of two functions of this site's simulation library and give
 numbers within stated bounds. Everything else it says is text.
 
-What makes it checkable is a recording. A live model is not repeatable, needs
-a key, and costs money, so the site never calls one. The lesson shows a
-**recorded run**: the model's messages are replayed from a file in the
-repository, but every simulation the model asked for is run again by the build,
+What makes it checkable is a fixture. A live model is not repeatable, needs
+a key, and costs money, so the site never calls one. The lesson shows an
+**authored run**: Claude wrote the agent's messages in a Claude Code session,
+and no model produced them through a provider API, so they are an example of
+the method, not a measurement of a model. The messages are replayed from a
+file in the repository, but every simulation they ask for is run again by the build,
 and the page shows the new results. If the simulation changes, the build fails
 instead of showing numbers that no code produced. What that check proves about
 the model's *conclusion*, and what it does not, is the subject of the second
@@ -90,12 +92,12 @@ run beside it.
    there for that reason.
 4. **The step limit ends the run.** A model can keep asking forever. The loop
    stops after a fixed number of messages whether or not the model is done.
-5. **A recording is a record, not a proof.** It shows what one model once
-   did with this question. It does not show what the model will do again, and
-   it does not show that the model's reasoning was sound. The numbers in it
-   are checked; the words are not. The page says which model made the
-   recording and how, and a reader who doubts a recording can read the
-   committed file.
+5. **A fixture is a record, not a proof.** It shows one sequence of
+   messages for this question; on this page Claude wrote them in a Claude
+   Code session, as an example. It does not show what a model will do, and
+   it does not show that the reasoning in it is sound. The numbers in it
+   are checked; the words are not. The page says who wrote the fixture and
+   how, and a reader who doubts a fixture can read the committed file.
 6. **A protocol is fixed before the run.** In the bounded part, the steps,
    the budget, and the stopping rule are written in the task before the
    model sees a result, and they are the same for the agent and the script.
@@ -209,7 +211,8 @@ provider:
 
 ### What changes in a live run
 
-The recorded run below is one run of one model. Your live run will differ:
+The authored run below is one example, not a run of a model through a
+provider API. Your live run will differ:
 
 - **The path differs.** The model may try other angles in another order, ask
   for other time steps, or take more or fewer steps. Language models do not
@@ -237,7 +240,7 @@ it has the authority of the evidence behind it and no more. Three things can
 be tested, and they are different tests.
 
 1. **Did the numbers come from the code?** The replay recomputes every tool
-   result and compares it with the recorded one. A figure the model cites
+   result and compares it with the one in the fixture. A figure the model cites
    that the simulation does not give is found, because the tool results are
    what the page shows. It does not reach a number the model states in its
    own words without a tool call.
@@ -313,10 +316,10 @@ excerpt(load_client)
 
 ### Replay
 
-The replay client returns the recorded messages. The function `replay` runs
+The replay client returns the messages of the fixture. The function `replay` runs
 the loop with it, so every tool call goes through the allowlist and the
-simulation again, and then compares each recomputed result with the recorded
-one.
+simulation again, and then compares each recomputed result with the one in
+the fixture.
 
 ```{python}
 #| echo: false
@@ -382,10 +385,10 @@ Only the first call ran. The others were turned away with a reason, which is
 also what the model reads in its next request. The boundary does not depend on
 the model meaning well: it treats every call the same way.
 
-### A recorded run, replayed
+### An authored run, replayed
 
-The cell below replays the committed recording. The model's messages are the
-recorded ones. Each tool result is computed by this build, now.
+The cell below replays the committed fixture. The messages are those of the
+authored example. Each tool result is computed by this build, now.
 
 ```{python}
 #| echo: false
@@ -397,9 +400,9 @@ excerpt(experiment.run, region="replay")
 result.display("run")
 ```
 
-The messages come from `{python} result["model"]`, recorded on
-`{python} result["recorded"]`. A different model or a later date would write
-different messages.
+The messages were written by `{python} result["model"]` on
+`{python} result["recorded"]`, not produced by a model through a provider API.
+A live run of a model, or a later session, would write different messages.
 
 ### The check that makes the page honest
 
@@ -408,9 +411,9 @@ Two things enter the replay and one comes out of it:
 ```{python}
 #| label: fig-replay-check
 #| echo: false
-#| fig-cap: "What the replay keeps and what it recomputes. The recorded messages are reused as they are; every recorded tool result is thrown away and computed again by the simulation. The two results are compared, and a difference beyond the tolerance fails the build. The model's words are never compared."
+#| fig-cap: "What the replay keeps and what it recomputes. The messages of the fixture are reused as they are; every tool result in the fixture is thrown away and computed again by the simulation. The two results are compared, and a difference beyond the tolerance fails the build. The model's words are never compared."
 #| fig-status: conceptual
-#| fig-alt: "A diagram with a recording on the left holding two items: the model's messages and the recorded tool results. The messages feed a replay client that sends the same tool calls through the allowlist to the simulation, which produces new results. A comparison box in the middle receives the recorded results and the new results. An arrow from the comparison leads to the page if they agree within the tolerance and to a failed build if they do not. The messages are not sent to the comparison."
+#| fig-alt: "A diagram with the fixture on the left holding two items: the agent's messages and the tool results stored with them. The messages feed a replay client that sends the same tool calls through the allowlist to the simulation, which produces new results. A comparison box in the middle receives the stored results and the new results. An arrow from the comparison leads to the page if they agree within the tolerance and to a failed build if they do not. The messages are not sent to the comparison."
 result.show("fig-replay-check")
 ```
 
@@ -424,10 +427,10 @@ section raises: what exactly is recomputed? The tool results, and only those.
 That is why the check can catch a changed simulation and cannot tell whether
 the model reasoned well.
 
-The replay compares every recomputed result with the recorded one and allows a
+The replay compares every recomputed result with the stored one and allows a
 relative difference of `{python} result["tolerance"]`. To see it work, change the
 simulation a little: here the drag constant is one per cent larger, as if the
-ball had been given a rougher surface, and the recording is replayed against
+ball had been given a rougher surface, and the fixture is replayed against
 that.
 
 ```{python}
@@ -441,7 +444,7 @@ print(result.output("rough-ball"), end="")
 ```
 
 The build fails with that message. The maintainer then runs the agent live,
-looks at the new run, and commits the new recording. Nothing on the page can
+looks at the new run, and commits it as a new fixture. Nothing on the page can
 silently differ from what the code computes.
 
 ### The agent's evidence
@@ -457,7 +460,7 @@ sets out the plot and is behind the Source link.
 
 ```{python}
 #| echo: false
-excerpt(experiment.draw_agent_evidence, lines=(1, 15), docstring=False)
+excerpt(experiment.draw_agent_evidence, lines=(1, 16), digest="c32db6f004ca", docstring=False)
 ```
 
 ```{python}
@@ -529,8 +532,10 @@ It prints each message and tool call as they happen. Never paste the key into
 a file, a notebook, or a command you will keep in a history that is shared. If
 a key ever appears in one, revoke it at the provider and make a new one.
 
-The maintainer records the replay fixture of this page from a live run with
-the same command and `--record`, reads the file, and commits it.
+The committed fixtures of this page were written by Claude in a Claude Code
+session, not recorded from a live run. The same command with `--record` would
+write a new fixture through the provider API: a recorded run, which the page
+would then label as such once the maintainer has read and committed it.
 
 ## A bounded agent
 
@@ -579,7 +584,7 @@ a failed run that the search does not need?
 
 ### The bounded run, replayed
 
-The model's messages are recorded; every run is computed again by this
+The messages are those of an authored example; every run is computed again by this
 build, through a fresh allowlist with the same budget and the same failure,
 so the third run fails again on every replay.
 
@@ -588,8 +593,8 @@ so the third run fails again on every replay.
 result.display("bounded-run")
 ```
 
-The messages come from `{python} result["bounded-model"]`, recorded on
-`{python} result["bounded-recorded"]`: a fresh session that was given the
+The messages were written by `{python} result["bounded-model"]` on
+`{python} result["bounded-recorded"]`, not through a provider API: a fresh session that was given the
 system prompt, the task, and the tool, and sent each message through one
 command that ran the loop of this lesson. It could not see this page or the
 script.
@@ -607,12 +612,12 @@ excerpt(experiment.bounded_routes, region="routes")
 result.table("protocol-check")
 ```
 
-[Checked from its runs and their recomputed results, the recorded agent met
+[Checked from its runs and their recomputed results, the agent of the example met
 every step of the protocol after the plan: it chose a converged time step,
 found an angle that beats both neighbours, met the failed run and repeated it
 no more than once, stayed within the budget, and stopped by itself with no
 run after the search was met.]{.claim type="numerically-verified"
-scope="the one recorded run, as replayed by this build; the rules about
+scope="the one authored run, as replayed by this build; the rules about
 runs, not the agent's words or its plan"
 evidence="protocol-check replay-bounded"} That no value of the failed run
 was used is not a separate check: a failed run returns no value, and the
@@ -656,7 +661,7 @@ every step of the protocol and reached the same angle and time step as the
 agent, with one run fewer, and both answers lie within one degree of the
 best angle of an independent scan at the smallest allowed step.]{.claim
 type="numerically-verified" scope="the simulated tennis ball with drag at 25
-m/s; the one recorded agent run and the deterministic script"
+m/s; the one authored agent run and the deterministic script"
 evidence="two-routes protocol-check"} The scan finds the best angle at
 `{python} result["scan-best"]` degrees, between the two whole degrees the
 routes compare, so either answer is within the degree the task asks for. The script ends with its own
@@ -685,9 +690,10 @@ of the ball is right; the drag law is given.
 
 ## Limits {#limits}
 
-- **One recorded run.** The page shows what one model once did. A live run
-  differs in its path, and nothing here says how often a model finds the right
-  answer.
+- **One authored run.** The page shows one example that Claude wrote in a
+  Claude Code session, not a run of a model through a provider API. A live run
+  differs in its path, and nothing here says how a model behaves or how often
+  it finds the right answer.
 - **A replay checks numbers, not reasoning.** It shows that every result the
   agent was shown is what this code computes. It does not show that the agent
   read them correctly, and the build never reads its words. The conclusion
@@ -698,7 +704,7 @@ of the ball is right; the drag law is given.
 - **The bounds are decisions, tested but not proved.** The unit tests try the
   attacks listed above and read the source for imports; they do not prove that
   no other route exists.
-- **One bounded run, one failure.** The bounded part shows one recorded
+- **One bounded run, one failure.** The bounded part shows one authored
   run with the failure at one place. A failure elsewhere, or a model that
   does not repeat a run it needs, would give another result, and nothing
   here measures how often a model follows a protocol.
@@ -711,7 +717,7 @@ of the ball is right; the drag law is given.
 
 ::: {.exercise .self-check}
 The replay recomputed every tool result of the run and found no difference
-from the recording. Does that show that the agent's conclusion is correct? What
+from the fixture. Does that show that the agent's conclusion is correct? What
 would have to be checked in addition?
 
 ::: {.solution}
@@ -772,7 +778,7 @@ result.table("new-tool")
 
 The new tool inherits the bounds of the parameters it reuses, so the call at
 ninety degrees is refused before the function runs. Nothing else about the loop
-or the replay changes; a lesson that uses the tool would record a new run.
+or the replay changes; a lesson that uses the tool would need a new fixture.
 :::
 :::
 

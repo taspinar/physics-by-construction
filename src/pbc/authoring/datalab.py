@@ -6,12 +6,21 @@ licence and the attribution text, the type of every artifact and the figure
 status it gives, where the committed sample is or how to download the full
 data, and the path that works without any model. It is read from
 ``data/registry`` when the page is built, so the page cannot drift from it.
+
+The card is a closed native disclosure, so that it does not stand open before
+the lab's first observation, and it never states a result of the lab before
+the lab derives it (Issue #707): the estimates the registry records after
+"Derived (dossier):" stay in the dataset's notes, which the card links.
 """
 
+import re
 from dataclasses import dataclass
 from html import escape
+from pathlib import Path
 
+from pbc.authoring.repository import repository_url
 from pbc.authoring.tables import table_markup
+from pbc.authoring.website import PAGE_FILE
 from pbc.authoring.widgets import _raw_html
 from pbc.data import REGISTRY_DIR, SAMPLES_DIR
 from pbc.data.card import load_card
@@ -24,8 +33,59 @@ NO_LLM_PATH = (
 )
 
 
-def data_card_markup(card: dict) -> str:
-    """The HTML of the data card of ``card`` (a loaded dataset card)."""
+# The licence values of ADR 007 that are not a licence's own name, in the
+# words a reader understands (the registry keeps the value).
+LICENCE_WORDS = {
+    "equivalent-permission": (
+        "Written permission of the rights holder, equivalent to an open"
+        " licence for this use"
+    ),
+}
+# Where a field of the registry turns from the record's own statement to the
+# estimates made from the data when the dataset was accepted.
+_DERIVED = re.compile(r"\s*Derived \(dossier\):.*\Z", re.DOTALL)
+
+
+def _record_statement(text: str) -> tuple[str, bool]:
+    """The record's own statement of a field, and whether estimates made from
+    the data were left out."""
+    joined = " ".join(str(text).split())
+    shown = _DERIVED.sub("", joined)
+    return shown, shown != joined
+
+
+def figures_of(dataset: str, page: Path) -> int:
+    """How many figures of the lesson ``page`` declare that they are made from
+    ``dataset`` (``#| fig-dataset:``)."""
+    declared = re.findall(
+        r"^#\|\s*fig-dataset:\s*(.+)$", page.read_text(encoding="utf-8"), re.MULTILINE
+    )
+    return sum(dataset in re.split(r"[\s,\[\]]+", line) for line in declared)
+
+
+def _where(ident: str, samples: bool, figures: int | None) -> str:
+    """Where the data are, and which figures of the page are made from them."""
+    if samples:
+        where = f"A sample is committed in <code>data/samples/{escape(ident)}/</code>"
+        source = "it"
+    else:
+        where = "No sample is committed"
+        source = "the download"
+    if figures is None:
+        return f"{where}."
+    if figures:
+        return (
+            f"{where}; the figures of this page that name this dataset are made"
+            f" from {source}."
+        )
+    return f"{where}; no figure of this page is drawn from this dataset."
+
+
+def data_card_markup(card: dict, figures: int | None = None) -> str:
+    """The HTML of the data card of ``card`` (a loaded dataset card).
+
+    ``figures`` is the number of figures of the page made from the dataset,
+    or None when the card is not shown on a page."""
     ident = card["id"]
     source, rights = card["source"], card["rights"]
     artifacts = card["artifacts"]
@@ -41,13 +101,7 @@ def data_card_markup(card: dict) -> str:
         ("What it is", "", "s"),
     ]
     sample_dir = SAMPLES_DIR / ident
-    if card.get("samples") and sample_dir.is_dir():
-        where = (
-            f"A sample is committed in <code>data/samples/{escape(ident)}/</code>; "
-            "the figures on this page are made from it."
-        )
-    else:
-        where = "No sample is committed; the figures are made from the download."
+    where = _where(ident, bool(card.get("samples")) and sample_dir.is_dir(), figures)
     download = (
         f"The full data: <code>./scripts/fetch-data.sh {escape(ident)}</code> "
         "downloads it into <code>data/downloads/</code> and checks its digest. "
@@ -61,31 +115,49 @@ def data_card_markup(card: dict) -> str:
             f'<a href="{escape(source["url"], quote=True)}">{escape(source["url"])}</a>'
             f"{doi}, {escape(source['creator'])}; {escape(source['version'])}",
         ),
-        ("Licence", escape(rights["licence"])),
+        ("Licence", escape(LICENCE_WORDS.get(rights["licence"], rights["licence"]))),
         ("Attribution", escape(rights["attribution"].strip())),
     ]
+    notes = (
+        f'<a href="{escape(repository_url(), quote=True)}/blob/main/'
+        f"{escape(str(card['dossier']), quote=True)}\">the dataset's notes</a>"
+        if card.get("dossier")
+        else "the dataset's notes"
+    )
     for field, title in (
         ("calibration", "Calibration"),
         ("masks", "Masks"),
         ("uncertainty", "Uncertainty"),
     ):
-        items.append((title, escape(" ".join(str(card[field]).split()))))
+        shown, cut = _record_statement(card[field])
+        value = escape(shown)
+        if cut:
+            value += (
+                " The estimates made from these data when the dataset was"
+                f" accepted are in {notes}, not on this card: the lab derives"
+                " its own."
+            )
+        items.append((title, value))
     definition = "\n".join(f"<dt>{k}</dt><dd>{v}</dd>" for k, v in items)
     caption = (
         f"Artifacts of the dataset {card['title']} and the figure status each gives"
     )
+    # A closed native disclosure: the card does not stand open before the
+    # lab's first observation, and it needs no JavaScript (Issue #707).
     return "\n".join(
         [
+            '<details class="data-card-details">',
+            f"<summary>Data card: {escape(card['title'])}</summary>",
             f'<section class="data-card" data-dataset="{escape(ident, quote=True)}" '
             f'data-artifacts="{escape(kinds, quote=True)}" '
             f'aria-label="Data card: {escape(card["title"], quote=True)}">',
-            "<p><strong>Data card</strong></p>",
             f"<dl>{definition}</dl>",
             table_markup(rows, columns, caption),
             f"<p>{where}</p>",
             f"<p>{download}</p>",
             f"<p><strong>No-LLM path.</strong> {escape(NO_LLM_PATH)}</p>",
             "</section>",
+            "</details>",
         ]
     )
 
@@ -103,10 +175,14 @@ class DataCard:
 def data_card(dataset: str) -> DataCard:
     """The data card of the dataset ``dataset`` of ``data/registry``.
 
-    Only a dataset with a ``go`` decision has a card a lab may show.
+    Only a dataset with a ``go`` decision has a card a lab may show. Called
+    from a cell of a lesson page, the card says which figures of that page
+    are made from the dataset (``#| fig-dataset:``).
     """
     card = load_card(REGISTRY_DIR / f"{dataset}.yaml")
     decision = (card.get("decision") or {}).get("value")
     if decision != "go":
         raise ValueError(f"{dataset}: decision is {decision!r}; a lab needs a go")
-    return DataCard(data_card_markup(card))
+    page = Path.cwd() / PAGE_FILE
+    figures = figures_of(dataset, page) if page.is_file() else None
+    return DataCard(data_card_markup(card, figures))

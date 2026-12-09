@@ -162,7 +162,7 @@ arrived while the adapter was switching on, the output goes off again.
 
 ```{python}
 #| echo: false
-excerpt(contract.Instrument, lines=(21, 37))
+excerpt(contract.Instrument, lines=(21, 51), digest="d2ca7f909e30")
 ```
 
 ### The procedure that does not know its adapter
@@ -260,7 +260,7 @@ with the nearest one, or refuse?
 
 ```{python}
 #| echo: false
-excerpt(recorded.RecordedBench, lines=(26, 49))
+excerpt(recorded.RecordedBench, lines=[(36, 55), (66, 89)], digest="3e649897b3db")
 ```
 
 It refuses (`_same` compares two numbers to a relative part in a

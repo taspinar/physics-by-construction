@@ -2,7 +2,7 @@
 title: "Failure analysis, reviewer evaluation, and regressions"
 description: >-
   Review agents tested on eight pieces of code whose truth is known, each
-  role recorded twice: their missed errors and false alarms counted from
+  role written twice: their missed errors and false alarms counted from
   the decisions in their traces, each failure traced to the checks that
   were run, rules and ablations measured the same way, a rule overfitted to
   one review exposed, and regressions detected from frozen traces.
@@ -48,8 +48,9 @@ alarm**), and those two rates are what anyone relying on a review needs.
 They can only be measured on cases whose truth is known in advance.
 
 This lesson builds such cases and measures the reviewers on them. The
-evidence is of two kinds. The reviewers are recorded runs of a language
-model, replayed by the build, which runs every check they asked for again;
+evidence is of two kinds. The reviewers are authored runs: Claude wrote
+them in Claude Code sessions, and no model produced them through a provider
+API, so they are examples of the method, not measurements of a model. They are replayed by the build, which runs every check they asked for again;
 their decisions are read from a `decide` tool they called, never from
 their prose. The rules the lesson compares with them are the evaluator's
 own, applied to the same recomputed checks.
@@ -60,7 +61,7 @@ own, applied to the same recomputed checks.
    `{python} result["correct"]` correct methods of the lesson on verifying
    scientific code and `{python} result["faulty"]` faulty steppers of its
    gallery, each with the claim of the method it is
-   or poses as. Which is which was fixed before the recordings.
+   or poses as. Which is which was fixed before the sessions were written.
 2. **The numbers say nothing.** The order of the pieces is fixed and
    carries no hint; no prompt or tool says which piece is faulty.
 3. **The checks are deterministic.** A check gives the same result every
@@ -98,7 +99,7 @@ on that piece, which the build recomputes:
 - a **false alarm** where the only failing check is one the claim does not
   include, or where no check failed, has no evidence against the piece in
   the checks: they do not say why the reviewer rejected it, and its
-  recorded words have to be read for that.
+  words in the fixture have to be read for that.
 
 A check **applies** to a piece when it tests something the piece claims.
 The classical Runge–Kutta method does not claim a bounded energy: its energy drifts slowly by
@@ -143,8 +144,8 @@ excerpt(reviewers.ablate)
 
 ### The sessions
 
-Each role was recorded twice with the same prompt, in fresh sessions. One
-of the physics reviewer's sessions, as recorded:
+Each role was written twice with the same prompt, in fresh sessions. One
+of the physics reviewer's sessions, as written:
 
 ```{python}
 #| echo: false
@@ -172,7 +173,7 @@ symplectic Euler and raised no false alarm; the two physics sessions
 agreed on `{python} result["physics-agreement"]` of the
 `{python} result["cases"]` pieces, and only the first raised a false
 alarm, on the classical Runge–Kutta method.]{.claim type="numerically-verified" scope="four
-recorded sessions of one model over the eight controlled pieces"
+authored sessions of one model over the eight controlled pieces"
 evidence="ae6-sessions ae6-cases"} The numerics repeats agreed on
 `{python} result["numerics-agreement"]` of `{python} result["cases"]`.
 Repeating the physics session changed two decisions, on the two
@@ -188,7 +189,7 @@ source_link(experiment.draw_review_outcomes, figure=True)
 #| label: fig-review-outcomes
 #| echo: false
 #| fig-status: simulated
-#| fig-cap: "Every decision of every recorded session on the eight pieces. The physics sessions miss the faults their checks cannot see and disagree with each other on the two fourth-order pieces; the numerics sessions agree and miss only the fault in the energy."
+#| fig-cap: "Every decision of every authored session on the eight pieces. The physics sessions miss the faults their checks cannot see and disagree with each other on the two fourth-order pieces; the numerics sessions agree and miss only the fault in the energy."
 #| fig-alt: "A grid of markers with the eight pieces along the horizontal axis, each marked faulty or correct, and the four sessions down the vertical axis. Circles mark correct acceptances and squares correct rejections. Large crosses mark missed errors: two or three in each physics row, on faulty pieces, and one in each numerics row, on the same piece. One large triangle in the first physics row marks a false alarm on a correct piece."
 result.show("fig-review-outcomes")
 ```
@@ -205,7 +206,7 @@ result.table("ae6-causes")
 session ran failed, or failed only on what the claim does not include; on
 the one false alarm, the classical Runge–Kutta method, the only check that
 failed is the bounded-energy check, which its claim does not include.]{.claim
-type="numerically-verified" scope="four recorded sessions over the eight
+type="numerically-verified" scope="four authored sessions over the eight
 controlled pieces" evidence="ae6-causes"} No session accepted a piece
 after a check that applies had failed on it: the missed errors are
 failures of coverage, not of reading the evidence. The false alarm is not
@@ -243,7 +244,7 @@ check fails" is wrong on `{python} result["overfit-ai4-wrong"]` of the three-rev
 `{python} result["overfit-missed"]` faults and raises
 `{python} result["overfit-false"]` false alarm on the eight.]{.claim
 type="numerically-verified" scope="the recomputed checks of the four
-recorded sessions, the eight controlled pieces and the two pieces of the
+authored sessions, the eight controlled pieces and the two pieces of the
 three-reviewer lesson"
 evidence="ae6-rules"} The last rule is what a review tuned to the three-reviewer lesson's one
 example learns: on those two pieces the bounded-energy check was the only
@@ -256,8 +257,8 @@ numerics reviewer three faults pass, without the physics reviewer one.
 
 A regression is a change that makes an outcome worse after it was once
 right. Frozen traces detect two kinds. The first is in the code under
-review: replaced after the recording by a piece that steps differently,
-the second piece no longer gives the results the trace recorded, and the
+review: replaced after the session was written by a piece that steps differently,
+the second piece no longer gives the results the trace holds, and the
 replay of the frozen numerics session stops:
 
 ```{python}
@@ -267,7 +268,7 @@ excerpt(experiment.regression_checks, region="code-regression")
 
 The replay reports: `{python} result["code-regression"]`. The second kind
 is in the evaluator: its rule changed from the contract's to the three-reviewer rule. Applied
-to the same recorded checks and compared with the outcomes frozen under the
+to the same recomputed checks and compared with the outcomes frozen under the
 old rule:
 
 ```{python}
@@ -279,7 +280,7 @@ result.table("ae6-regressions")
 [Replacing the contract's rule by the three-reviewer rule turns one
 outcome worse: the classical Runge–Kutta method, correctly accepted under the contract's rule, becomes a false
 alarm.]{.claim type="numerically-verified" scope="the recomputed checks of
-the four recorded sessions" evidence="ae6-regressions"} The three-reviewer rule was
+the four authored sessions" evidence="ae6-regressions"} The three-reviewer rule was
 right for that lesson's two pieces, which make the same claim; it is wrong for
 pieces whose claims differ.
 
@@ -293,12 +294,12 @@ pieces whose claims differ.
   wrong claims as well as wrong steps.
 - **Coverage is set by the tools.** The missed errors follow from which
   checks each role was given. A reviewer with every check, as the evidence
-  reviewer of the three-reviewer lesson has, would be measured differently; it was not recorded
+  reviewer of the three-reviewer lesson has, would be measured differently; no session of it was written
   here.
 - **The decision is a tool call.** The reviewers' words often agree with
   their decisions and sometimes add reasons; the page does not grade the
   words.
-- **Recorded through a harness the sessions could see.** The sessions ran
+- **Written through a harness the sessions could see.** The sessions ran
   their messages through a harness command in a Claude Code session and
   were told to run nothing else; their sessions, checked afterwards, ran
   only that command. They could have read the repository, where the truth
