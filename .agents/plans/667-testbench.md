@@ -523,6 +523,40 @@ Execution details that part 2 settled, within the decisions above:
   fastest experiment task to evaluate); its worked example is a policy
   written by hand, recorded as a scripted placeholder.
 
+### The follow-up after part 2 (2026-12-09)
+
+The owner's decision of 2026-12-09 on the Issue: one small pull request
+with two changes.
+
+- **The pin bump.** `products/testbench/starter/pyproject.toml` names
+  `rev = "3d9596388cc2a7bd017f4cf8643a94e40e58c2bc"`, the commit of part 2
+  on `main` (pull request 688). This ends the named `pending` skip of the
+  `starters` check. The starter's README and `docs/products.md` say the
+  pin. The page AE7 names no pin and does not change.
+- **The render time of AE7.** The CI run of `main` on `3d95963` rendered
+  the page in 66.86 s against the 60 s limit. Measured locally, the
+  experiment took 26 s, about 14.5 s of it in the baselines: per
+  discovery instance, grid probing and ten random seeds, each with
+  least-squares fits for the score and its efficiency curve; per lab
+  instance, three scripted campaigns. They come from
+  `pbc.products.testbench.tasks`, which is part of the frozen candidate's
+  code digest (`candidate.CODE_FILES`). Changing it would leave the eight
+  sealed finals not bound to the recorded freeze, so it is not changed.
+  The repair: the page's experiment computes them in worker processes
+  while the evaluation replays the candidate's runs (`BaselinesAhead`).
+  The workers are forked from one server that imported the evaluator
+  once. The product only names the computations (`evaluate.baseline_jobs`,
+  `evaluate.baseline_job`) and imports no process module, as the products
+  boundary test requires. The two scripted versions of the regression
+  section skip the report nothing reads (`evaluate(...,
+  with_report=False)`). Every value is computed by the same code from the
+  same instance. The exports of the live evaluation and of both versions,
+  and the page's `results.json` and figure, were compared before and
+  after the change and are identical. Two tests compare an evaluation
+  with baselines computed beforehand, one in the same process and one in
+  workers, with one computed one after the other. The limit, the budget,
+  and the test are unchanged.
+
 ## Acceptance criteria and where they are cleared
 
 | Criterion | Gate | Part |

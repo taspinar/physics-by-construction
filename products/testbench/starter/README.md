@@ -31,11 +31,10 @@ not the tests.
 
 `pyproject.toml` installs `pbc` from the repository by its Git address, at
 the `rev` it names: a commit of `main` whose verification passed, so a copy
-installs what was verified. Until the starter's first pin bump the `rev` is
-`pending`; set it to a commit of `main` in your copy (the latest one, or
-the one that merged this starter). The repository's `starters` check runs
-these tests against its current tree and at the pin (`docs/products.md`,
-"The starter and its pin").
+installs what was verified. The repository's `starters` check runs these
+tests against its current tree and at the pin (`docs/products.md`, "The
+starter and its pin"). To build on a later commit of `main`, set the `rev`
+to it in your copy.
 
 ## Copy it
 
