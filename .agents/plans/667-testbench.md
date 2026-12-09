@@ -557,6 +557,17 @@ with two changes.
   workers, with one computed one after the other. The limit, the budget,
   and the test are unchanged.
 
+### The final pin (2026-12-09)
+
+The owner's decision of 2026-12-09 after pull request 703 merged: the pin
+names a commit of `main` on which CI passed in full. The pin of the
+follow-up, `3d95963`, was the commit whose CI run failed on AE7's render
+time, and was temporary. This change sets
+`rev = "094f0c11e8d004a11427a3794f9ece7ed6e09aad"`, the commit of pull
+request 703 on `main`; CI run 48298278357 on it passed every job, AE7's
+render-time test included. It changes the pin and the documents that name
+it, nothing else.
+
 ## Acceptance criteria and where they are cleared
 
 | Criterion | Gate | Part |

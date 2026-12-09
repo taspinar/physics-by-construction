@@ -14,7 +14,7 @@ requires-python = ">=3.14"
 dependencies = ["pbc"]
 
 [tool.uv.sources]
-pbc = { git = "https://github.com/taspinar/physics-by-construction", rev = "3d9596388cc2a7bd017f4cf8643a94e40e58c2bc" }
+pbc = { git = "https://github.com/taspinar/physics-by-construction", rev = "094f0c11e8d004a11427a3794f9ece7ed6e09aad" }
 
 [dependency-groups]
 dev = ["pytest>=9.2.0"]

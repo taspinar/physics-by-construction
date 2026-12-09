@@ -2069,6 +2069,11 @@ the current tree and at the pin. Its pin was `pending` until the first pin
 bump after part 2 (2026-12-09), which set it to
 3d9596388cc2a7bd017f4cf8643a94e40e58c2bc, the commit of part 2 on `main`,
 and ended the skip of the check at the pin.
+CI on that commit failed on the render time of the page (below), so a
+second pin bump (2026-12-09) set the pin to
+094f0c11e8d004a11427a3794f9ece7ed6e09aad, the commit of the repair on
+`main` (pull request 703), on which every job of CI passed (run
+48298278357).
 
 **The render time of the page** (the follow-up of part 2, 2026-12-09). The
 CI run of `main` on the commit of part 2 rendered AE7 in 66.9 s against the
