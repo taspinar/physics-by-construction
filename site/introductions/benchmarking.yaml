@@ -1,0 +1,136 @@
+# The introduction of the method path Scientific agent evaluation and
+# improvement (F163, Issue #708, requirements decision 43). Prose and
+# references only; see site/introductions/mechanics.yaml for the rules.
+sequence: benchmarking
+
+why:
+  - >-
+    An agent that runs experiments and states a law produces something that
+    looks like science: a claim, a transcript, a confident summary. Whether
+    the claim deserves trust is a separate question, and the agent's own
+    account cannot answer it. A score the agent reports for itself, a test
+    it could see, a comparison with a weaker method on a larger budget, or
+    one lucky run can each make a poor configuration look good.
+  - >-
+    This path treats the evaluation of a scientific agent as an experiment
+    in its own right, with the discipline of any other: the quantity to be
+    measured defined before the runs, the truth kept out of the agent's
+    reach, a control beside every result, the uncertainty stated, and the
+    failures kept. It asks what an evaluation must have in place before its
+    numbers support anything.
+
+questions:
+  - >-
+    What makes an agent's run scientifically good, and why is a correct
+    final answer not enough?
+  - >-
+    How do you build tasks whose truth the agent cannot reach, so that a
+    score measures something?
+  - >-
+    Which baseline makes a comparison fair, and what does a comparison with
+    unequal budgets or unequal prior knowledge measure instead?
+  - >-
+    Who computes the score, and how is a final evaluation kept from being
+    tuned on its own result?
+  - >-
+    How much can a few repeated runs say, and how is a rate reported with
+    its uncertainty?
+  - >-
+    How do you find why an agent or a reviewer failed, and notice when a
+    change makes it worse?
+
+learn:
+  - >-
+    Measure a run apart on correctness, on the support of its own readings,
+    on completion, cost, and the choice of measurements, without adding the
+    measures into one score ({slot:AE1}).
+  - >-
+    Lay out a benchmark of systems and conditions under one protocol, with
+    tasks whose answers the build computes and the agent's tools cannot
+    reach ({slot:AE2}).
+  - >-
+    Set an agent beside methods without a model on the same systems,
+    budgets, and judge, and recognise a comparison that is not fair
+    ({slot:AE3}).
+  - >-
+    Keep the evaluator's score apart from the candidate's own, recognise an
+    edited run, and evaluate a frozen candidate once on a split it was
+    never scored on ({slot:AE4}).
+  - >-
+    Repeat a task in fresh sessions, give a success rate with its exact
+    interval, and measure what noisier readings and a failing instrument
+    change ({slot:AE5}).
+  - >-
+    Evaluate review agents on cases whose truth is known, count missed
+    errors and false alarms apart, and detect a regression from frozen
+    traces ({slot:AE6}).
+
+order:
+  - >-
+    {slot:AE1} comes first because every later lesson measures something,
+    and it fixes what: the separate measures of a run, each recomputed from
+    the run's frozen trace. {slot:AE2} then builds the tasks on which those
+    measures mean something, worlds whose truth the agent's tools cannot
+    reach, and {slot:AE3} adds the controls, methods without a model under
+    the same systems, budgets, and judge.
+  - >-
+    {slot:AE4} makes the evaluator independent of the candidate: only the
+    evaluator scores, and the final evaluation is bound to a frozen
+    candidate. Only then does repetition make sense. {slot:AE5} runs the
+    same task again and states what a handful of trials can and cannot
+    show, and {slot:AE6} turns from rates to causes, tracing each failure of
+    a review agent to the checks that were run and catching a regression.
+  - >-
+    On the reading route the path comes after {sequence:law-discovery} and
+    {sequence:autonomous-research}, because it evaluates their kind of
+    work: its discovery tasks build on the protocol of {slot:MD1}, its
+    reviewers are those of {slot:RR5}, and its capstone evaluates the agent
+    route of {slot:SA9}.
+
+method:
+  - >-
+    The method is the evaluation as a reproducible computation. The runs of
+    an agent are recorded once and stored with the lesson; the build calls
+    no model, runs every recorded tool call again, and recomputes every
+    score, baseline, interval, and count of resources from the replay. What
+    a candidate says about its own result is shown apart and never used as
+    a score.
+  - >-
+    The tasks are small and public: simulated systems with hidden laws,
+    questions about pictures whose answers the build has verified, and
+    pieces of code whose errors are known. The evidence the path produces is
+    a set of scores that an evaluator computed on tasks whose truth the
+    candidate could not reach, each beside a baseline and with its
+    uncertainty. It is evidence about one configuration on these tasks,
+    never a ranking of language models, and no result of an agent is
+    presented as a discovery.
+
+capstone:
+  - >-
+    The path ends in a product capstone, {slot:AE7}: a local evaluation
+    instrument for agents on a small public task set. It runs one agent
+    configuration on conceptual questions, questions with pictures, and
+    experiments; replays and scores every run itself; sets two comparisons
+    without a model beside every task; states an interval over few repeats;
+    counts the cost and the failures; freezes the candidate before one
+    sealed final run per task; and finds a regression from the records.
+  - >-
+    The capstone shows all of this on the recorded live evaluation of one
+    language model within a fixed budget, replayed offline by the build.
+    Every report keeps one row per task and never combines scores over
+    tasks. It is an educational instrument, not a benchmark of record or a
+    leaderboard, and it states what it supports with its limits: one
+    candidate, few repeats, and tasks that are public.
+
+next:
+  - >-
+    The route it evaluates is the agent of {sequence:reasoning}, its
+    discovery tasks come from {sequence:law-discovery}, and its reviewers
+    from {sequence:autonomous-research}. The discipline of this path, a
+    measure defined first, a truth out of reach, a control, and an
+    uncertainty, applies to the work of each of them, and the way back to
+    any of the three is open.
+  - >-
+    The systems of its tasks are those of {sequence:mechanics} and
+    {sequence:electromagnetism}. The reading route continues with
+    {sequence:lean}, where results of the courses are proved.

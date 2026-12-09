@@ -19,11 +19,11 @@ lesson:
     - Show from a frozen trace that no held-out world was probed, and say why that is the condition of a fair generalisation test
     - Explain why a law can pass every test within the reach of the data and still fail beyond it, and which held-out worlds can reveal that
     - Separate interpolation, new excitation, new parameters, new regimes, and another structure, in a mechanical and a thermal system, and report where transfer fails
-  related: [discovering-gravity]
+  related: [discovering-gravity, black-box-force-law]
   format: 2
   preview: fig-generalisation
   prerequisites:
-    lessons: [black-box-force-law]
+    lessons: []
     outside:
       - "Statistics: least squares and the chi-square of residuals"
       - "Logarithms: the logarithm of a power"
@@ -73,8 +73,8 @@ page shows.
    root-mean-square relative error of the predicted force against the
    noise-free one; for the orbits, the root-mean-square relative error of the
    radial periods, each orbit integrated under the claimed and the hidden
-   force by `pbc.astrophysics.central_force.orbit`, as in the lesson on
-   discovering gravity.
+   force by `pbc.astrophysics.central_force.orbit`, as in the optional
+   extension on discovering gravity.
 3. **The score is the worst scored world.** The claim is **recovered** when
    the largest error of the four scored worlds is at most
    `{python} result["tolerance"]`.
@@ -532,9 +532,9 @@ world stays out of reach.
 :::
 
 ::: {.exercise}
-The orbits are scored by their radial periods. Use the result of the lesson
-on discovering gravity to say when a relative error $\epsilon$ in the
-strength changes the period of a bound orbit by more than $\epsilon$, and
+The orbits are scored by their radial periods. Use Kepler's third law for an
+inverse square, $T^2 = 4\pi^2 a^3/GM$ with $a$ the semi-major axis, to say
+when a relative error $\epsilon$ in the strength changes the period of a bound orbit by more than $\epsilon$, and
 check it for the orbits of this suite, which are not inverse-square orbits.
 Why can the orbits be the agent's hardest scored world?
 

@@ -34,6 +34,12 @@ from pbc.authoring.website import introduced, introduction_page
 PATH = Path(PATH_PAGE).with_suffix(".html").as_posix()
 ATLAS = Atlas.read(SITE_SOURCE)
 INTRODUCED = introduced(SITE_SOURCE)
+# The words of the link from an open sequence to its introduction, by part.
+INTRODUCTION_LINKS = {
+    "A": "Read the course introduction",
+    "B": "Read the method path introduction",
+    "": "Read the introduction to the Lean lessons",
+}
 SEQUENCES = ATLAS.sequences()
 LESSONS = ATLAS.path.lessons
 LEVELS = {difficulty.level: difficulty.title for difficulty in DIFFICULTIES}
@@ -216,7 +222,8 @@ def test_every_row_is_collapsed_at_load_and_opens_inline_beneath_itself(
     assert len(lefts) == 1
     for anchor, following in (
         ("course-mechanics", "course-thermodynamics"),
-        ("path-benchmarking", "path-autonomous-research"),
+        # Autonomous research before benchmarking since Issue #708.
+        ("path-autonomous-research", "path-benchmarking"),
     ):
         page.locator(f"#{anchor} > summary").click()
         assert open_ids(page) == [anchor]
@@ -354,11 +361,7 @@ def test_each_row_shows_the_difficulty_of_its_lesson_and_the_introduction_comes_
             assert link.get_attribute("href") == (
                 "../" + introduction_page(sequence.id).removesuffix(".qmd") + ".html"
             )
-            assert link.inner_text() == (
-                "Read the course introduction"
-                if sequence.part == "A"
-                else "Read the method path introduction"
-            )
+            assert link.inner_text() == INTRODUCTION_LINKS[sequence.part]
             # Before the lessons, after the description.
             description, intro, first = boxes(
                 page,
@@ -370,7 +373,9 @@ def test_each_row_shows_the_difficulty_of_its_lesson_and_the_introduction_comes_
         else:
             assert link.count() == 0
     assert checked == len(LESSONS)
-    assert INTRODUCED and any(s.id not in INTRODUCED for s in SEQUENCES if s.part)
+    # Every course, path, and the Lean lessons has its introduction since
+    # Issue #708.
+    assert {s.id for s in SEQUENCES} <= INTRODUCED
 
 
 @pytest.mark.parametrize("viewport", [WIDE, NARROW], ids=["wide", "phone"])
@@ -425,11 +430,7 @@ def first_in_order(sequence: AtlasSequence) -> str:
     """The text of the first focusable element of an open sequence: the
     introduction link where one exists, else the first published lesson."""
     if sequence.id in INTRODUCED:
-        return (
-            "Read the course introduction"
-            if sequence.part == "A"
-            else "Read the method path introduction"
-        )
+        return INTRODUCTION_LINKS[sequence.part]
     return next(row for row in sequence.rows if row.lesson is not None).title
 
 

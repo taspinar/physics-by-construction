@@ -52,6 +52,11 @@ the same physics code. The model is run twice on the same task: once with
 the pictures, once without them. The second run is the control: what it gets
 right, it did not need the pictures for.
 
+The lesson is an optional extension of the method path on reliable
+scientific agents, read after its capstone. To the path's lesson on
+measurement quality and multimodal observations it adds that control, which
+tells reading a picture apart from knowing about such pictures.
+
 ## Assumptions
 
 1. **The pictures are the site's own.** Each is drawn by the `draw_` function
@@ -270,8 +275,8 @@ day.
 - **A generous tolerance.** A tenth of the truth lets an informed guess pass.
   The tolerance was fixed before the runs and is not changed after them; the
   first exercise shows what a stricter one would have done.
-- **Still pictures only.** Motion, order in time, and video are another
-  lesson. A still image of a process shows one moment or one summary.
+- **Still pictures only.** Motion, order in time, and video are the subject
+  of a planned extension, physical reasoning from video. A still image of a process shows one moment or one summary.
 - **The pictures are this site's.** They are clean, labelled, and drawn in
   one style. Pictures from elsewhere, with clutter, glare, or no axis labels,
   would be harder, and are not tested here.

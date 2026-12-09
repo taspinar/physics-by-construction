@@ -53,7 +53,8 @@ RETIRED = [
     "EV1", "EV2", "EV3", "EV4", "EV5",
     "R1", "R2", "R3", "R4", "R6",
 ]  # fmt: skip
-EXTENSIONS = ["AI6", "AI8", "D1", "D3", "D4", "D5", "R5"]
+# D14, the lesson on noisy trajectories, since Issue #708.
+EXTENSIONS = ["AI6", "AI8", "D14", "D1", "D3", "D4", "D5", "R5"]
 
 
 def test_the_file_holds_the_reference_curriculum_counted():
@@ -67,12 +68,12 @@ def test_the_file_holds_the_reference_curriculum_counted():
     assert [in_course[course.id] for course in COURSES] == [17, 12, 9, 9, 10, 8, 10, 6]
     assert sum(in_course.values()) == 81
     in_path = Counter(slot.path for slot in core if slot.path)
-    assert [in_path[path.id] for path in curriculum.paths] == [9, 10, 7, 8]
+    assert [in_path[path.id] for path in curriculum.paths] == [9, 10, 8, 7]
     assert sum(in_path.values()) == 34
     assert [slot.label for slot in core if slot.strand] == ["L1"]
     assert len(core) == 116
     assert [slot.label for slot in curriculum.slots if slot.extension] == EXTENSIONS
-    assert len(curriculum.slots) == 116 + 7
+    assert len(curriculum.slots) == 116 + 8
     assert sum(slot.kind == "measured-data lab" for slot in core) == 16
     assert sum(slot.kind == "applied capstone" for slot in core) == 3
     assert sum(slot.kind == "product capstone" for slot in core) == 4
@@ -83,8 +84,10 @@ def test_the_method_paths_have_the_titles_of_decision_42_in_their_order():
     assert [(path.id, path.title) for path in paths] == [
         ("reasoning", "Reliable scientific agents and experiment automation"),
         ("law-discovery", "Physical model discovery through active experiments"),
-        ("benchmarking", "Scientific agent evaluation and improvement"),
+        # Autonomous research before benchmarking, whose lessons build on
+        # it: the owner's decision of 2026-12-09 (Issue #708).
         ("autonomous-research", "Reproducible research with agents"),
+        ("benchmarking", "Scientific agent evaluation and improvement"),
     ]
 
 
@@ -108,7 +111,7 @@ def test_each_path_ends_its_core_with_its_product_capstone_and_then_its_extensio
         assert core[-1].kind == "product capstone"
         assert all(slot.kind == "lesson" for slot in core[:-1])
         capstones.append(core[-1].label)
-    assert capstones == ["SA9", "MD10", "AE7", "RR8"]
+    assert capstones == ["SA9", "MD10", "RR8", "AE7"]
     prefixes = {"reasoning": "SA", "law-discovery": "MD", "benchmarking": "AE",
                 "autonomous-research": "RR"}  # fmt: skip
     for slot in curriculum.core:
@@ -144,6 +147,11 @@ def test_every_slot_of_the_file_is_in_the_slot_mapping_of_the_roadmap():
     in_roadmap = [m.group(1) for line in part_a if (m := course_row.match(line))]
     in_roadmap += [m.group(1) for line in lean if (m := label_row.match(line))]
     in_roadmap += [m.group(1) for line in part_b if (m := label_row.match(line))]
+    # A slot added later by a dated note of the owner's decision, which the
+    # planning may add without changing a row (Issue #708: D14).
+    in_roadmap += re.findall(
+        r"the new extension slot ([A-Z]+[0-9]+) of", " ".join(part_b)
+    )
     assert len(in_roadmap) == len(set(in_roadmap))
     assert set(in_roadmap) == {
         slot.label for slot in Curriculum.read(SITE_SOURCE).slots
@@ -287,10 +295,41 @@ def test_the_file_as_committed_has_no_problem():
             "'courses' must list the eight courses of the site, with their"
             " identifiers and titles, in the order of COURSES",
         ),
+        # A capstone integrates its sequence and is taught last (Issue #708).
+        (
+            lambda d: move_before(d, "T11", "T8"),
+            "slot 'T11': a capstone is the last slot of its course"
+            " 'thermodynamics'; it integrates what comes before it",
+        ),
+        (
+            lambda d: (
+                move_before(d, "SA9", "SA8"),
+                slot_of(d, "SA9").update(position=8),
+                slot_of(d, "SA8").update(position=9),
+            ),
+            "slot 'SA9': a capstone is the last core slot of its path"
+            " 'reasoning'; it integrates what comes before it",
+        ),
     ],
 )
 def test_a_file_outside_the_schema_is_rejected(change, expected):
     assert expected in broken(change)
+
+
+def move_before(content: dict, label: str, before: str) -> None:
+    slots = content["slots"]
+    item = slot_of(content, label)
+    slots.remove(item)
+    slots.insert(slots.index(slot_of(content, before)), item)
+
+
+def test_the_capstones_of_the_file_are_last_and_the_file_is_accepted():
+    curriculum = Curriculum.read(SITE_SOURCE)
+    for course in COURSES:
+        slots = curriculum.in_course(course)
+        assert all(not slot.is_capstone for slot in slots[:-1]), course.id
+    for method_path in curriculum.paths:
+        assert curriculum.core_in_path(method_path)[-1].is_capstone
 
 
 def slot_of(content: dict, label: str) -> dict:
@@ -423,7 +462,8 @@ def test_the_published_lessons_that_fill_a_slot_carry_it():
     path = LearningPath.read(SITE_SOURCE)
     for label, lesson_id in sources.filled().items():
         header = LessonHeader(path, path.lesson(lesson_id)).markdown()
-        assert f"Slot\n:   {label}, " in header
+        # The label alone: the lesson's own title is the one shown (#708).
+        assert f"Slot\n:   {label}\n" in header
     # The Lean lessons beyond the baseline have no slot.
     for lesson_id in (
         "collision-momentum-proved",
@@ -464,19 +504,28 @@ def part_b_failures(site: Path) -> list[str]:
 
 def test_the_published_part_b_lessons_fill_their_new_slots_and_nothing_else_moved():
     # The inventory of ADR 022 decision 4: 17 lessons move to a core slot,
-    # 5 keep theirs as extensions, and the noise lesson stays without a slot;
+    # 5 keep theirs as extensions, and the noise lesson, without a slot
+    # then, fills the new extension slot D14 since Issue #708;
     # address, identifier, strand, order, and course are those of the base.
     # The inventory is the record of the migration, not the progress: a
     # lesson written after it fills a free slot with no edit of this test.
     curriculum = Curriculum.read(SITE_SOURCE)
     assert part_b_failures(SITE_SOURCE) == []
     slotted = [moved for moved in part_b.LESSONS if moved.slot]
-    assert len(slotted) == 22
+    assert len(slotted) == 23
     core = [m for m in slotted if not curriculum.slot(m.slot).extension]
     extensions = [m for m in slotted if curriculum.slot(m.slot).extension]
     assert len(core) == 17
-    assert sorted(m.slot for m in extensions) == ["AI6", "D1", "D3", "D4", "D5"]
-    assert all(m.slot == m.base_slot for m in extensions)
+    assert sorted(m.slot for m in extensions) == [
+        "AI6",
+        "D1",
+        "D14",
+        "D3",
+        "D4",
+        "D5",
+    ]
+    assert all(m.slot == m.base_slot for m in extensions if m.base_slot)
+    assert [m.slot for m in extensions if not m.base_slot] == ["D14"]
     assert all(m.base_slot in RETIRED for m in core)
     assert all(curriculum.slot(m.slot).path for m in slotted)
 
@@ -516,8 +565,32 @@ def test_a_prerequisite_later_in_the_same_strand_is_reported():
     later = lesson("newton", order=2, slot="M2")
     assert messages([early, later]) == [
         f"{early.page}: prerequisite 'newton' does not come earlier in its strand"
-        " 'mechanics'"
+        " 'mechanics'",
+        f"{early.page}: prerequisite 'newton' does not come earlier in the"
+        " course Classical mechanics; the curriculum file orders the sequence",
     ]
+
+
+def test_a_prerequisite_later_in_the_same_course_is_reported():
+    # The curriculum orders a course (Issue #708): T0 before T2 in the file,
+    # so T0 may not need T2, though T0's strand comes after T2's.
+    gas = Lesson(**{**GAS.__dict__, "prerequisites": ("kinetic-theory",)})
+    t2 = Lesson(**{**T2.__dict__, "prerequisites": ()})
+    assert messages([M1, gas, t2]) == [
+        f"{gas.page}: prerequisite 'kinetic-theory' does not come earlier in the"
+        " course Thermodynamics and statistical physics; the curriculum file"
+        " orders the sequence"
+    ]
+
+
+def test_a_prerequisite_in_another_sequence_may_come_later_on_the_route():
+    # A mechanics lesson that needs a Lean lesson: the Lean lessons come after
+    # the courses on the reading route, which ADR 013 decision 8 allows.
+    proof = lesson("proof", strand="lean", methods=("lean",))
+    needs = lesson("hamiltonian", order=2, prerequisites=("proof",), slot="M11")
+    path = LearningPath((M1, needs, proof), CURRICULUM)
+    assert path.route.index(proof) > path.route.index(needs)
+    assert messages([M1, needs, proof]) == []
 
 
 def test_a_cycle_across_strands_is_reported():
@@ -650,24 +723,32 @@ def test_a_lesson_is_a_row_once(page: str):
 
 
 def test_the_header_shows_the_slot_and_the_position_in_the_path():
+    # The Slot row shows the label alone; the place is the first row, in the
+    # lesson's own course or path (Issue #708).
     path = LearningPath.read(SITE_SOURCE)
     course_lesson = LessonHeader(path, path.lesson("kinematics")).markdown()
-    assert "Slot\n:   M1, Kinematics as a program" in course_lesson
+    assert "Slot\n:   M1\n" in course_lesson
+    assert "#course-mechanics), lesson 1 of 17\n" in course_lesson
     path_lesson = LessonHeader(path, path.lesson("agent-experiment")).markdown()
+    assert "Slot\n:   SA5\n" in path_lesson
     assert (
-        "Slot\n:   SA5, number 5 of the 9 slots of the path [Reliable scientific"
-        " agents and experiment automation]" in path_lesson
+        "Method path\n:   [Reliable scientific agents and experiment automation]"
+        "(../../../path/index.html#path-reasoning), lesson 5 of 9\n" in path_lesson
     )
     # An extension slot is named as one, with no number among the core slots.
     extension = LessonHeader(path, path.lesson("discovering-gravity")).markdown()
     assert (
-        "Slot\n:   D4, an optional extension of the path [Physical model"
-        " discovery through active experiments]" in extension
+        "Method path\n:   [Physical model discovery through active experiments]"
+        "(../../../path/index.html#path-law-discovery), an optional extension\n"
+        in extension
     )
-    assert "number" not in extension.split("Slot\n:")[1].split("\n")[0]
+    assert "Slot\n:   D4\n" in extension
     gas = LessonHeader(path, path.lesson("particles-in-a-box")).markdown()
-    assert "Slot\n:   T0, Gas from simple agents" in gas
-    assert "Thermodynamics and statistical physics" in gas
+    assert "Slot\n:   T0\n" in gas
+    assert (
+        "Course\n:   [Thermodynamics and statistical physics]"
+        "(../../../path/index.html#course-thermodynamics), lesson 1 of 12\n" in gas
+    )
 
 
 def test_a_course_lists_lessons_and_planned_slots_in_the_order_of_the_file(page: str):

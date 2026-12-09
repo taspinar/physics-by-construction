@@ -23,11 +23,11 @@ lesson:
     - Check that an explanation supports the prediction it came with, and that a stated interval covers the truth
     - Compare a model with a curve fit, which predicts without explaining, and with dimensional analysis, which explains without data
     - Trace each statement of an experiment report to its runs, data, figures, assumptions, and uncertainty, and mark it observed, computed, or proposed
-  related: []
+  related: [multimodal-physics-reasoning]
   format: 2
   preview: fig-explanation-intervals
   prerequisites:
-    lessons: [multimodal-physics-reasoning, newtons-laws]
+    lessons: [newtons-laws]
     outside:
       - "Large language models: a program that continues a text"
 ---
@@ -115,8 +115,9 @@ excerpt(examine)
 
 ## Code
 
-The picture the model receives is picture B of the previous lesson, drawn by
-the lesson on Newton's laws:
+The picture the model receives is the velocity plot that the code of the
+lesson on Newton's laws draws, the picture B that the optional lesson on
+reading physics from pictures also shows a model:
 
 ```{python}
 #| label: fig-explanation-picture
@@ -328,8 +329,8 @@ and says so: it is the first limit below, turned into the next experiment.
 - **The verified result is a model's.** The exact solution is the exact
   solution of linear drag; a real falling object with quadratic drag would
   need another verified result.
-- **The recording is not an API run.** As in the previous lesson: a Claude
-  Code session, no token count or price reported.
+- **The recording is not an API run.** It is a Claude Code session, so no
+  token count or price is reported.
 - **A traced statement is as good as its claim.** Its status says that the
   build's evaluations agree with what its claim asserts, on these artifacts.
   The kind of a statement is given by its author, and a computed statement

@@ -87,14 +87,15 @@ order:
     pressure are measured from a motion rather than assumed.
   - >-
     The rest of the course works at the scale of the laboratory and the
-    machine. {slot:T6} writes the heat equation on a grid, the random walk
-    of the beginning seen from far away, and {slot:T10} solves it on meshes
-    that can follow a real shape. {slot:T9} treats engines, where the first
-    law is checked leg by leg and the entropy of the reservoirs bounds what
-    any cycle can do. The labs on measured data and the capstone close the
-    course: the labs compare the heat equation and the random walk with
-    recorded signals, which is harder than comparing them with a formula,
-    and {slot:T11} needs both solvers of the heat equation.
+    machine. {slot:T9} comes first because it needs only the statistics:
+    it treats engines, where the first law is checked leg by leg and the
+    entropy of the reservoirs bounds what any cycle can do. {slot:T6} then
+    writes the heat equation on a grid, the random walk of the beginning
+    seen from far away, and {slot:T10} solves it on meshes that can follow
+    a real shape. The labs on measured data compare the heat equation and
+    the random walk with recorded signals, which is harder than comparing
+    them with a formula, and the capstone {slot:T11} closes the course
+    last, because it needs both solvers of the heat equation.
 
 method:
   - >-

@@ -439,8 +439,9 @@ def test_the_counts_equal_the_rows_and_a_planned_slot_is_never_published():
     assert sum(s.extension_published + s.extension_planned for s in sequences) == len(
         extensions
     )
-    # The five published extension lessons and the two planned extensions.
-    assert sum(s.extension_published for s in sequences) == 5
+    # The six published extension lessons (D14 since Issue #708) and the two
+    # planned extensions.
+    assert sum(s.extension_published for s in sequences) == 6
     assert sum(s.extension_planned for s in sequences) == 2
 
 
@@ -532,12 +533,16 @@ def test_the_introduction_link_stands_before_the_rows_where_one_exists():
     page = str(AtlasSection(ATLAS, introductions=INTRODUCED))
     for sequence in ATLAS.sequences():
         html = _sequence_html(page, sequence.anchor)
-        if sequence.id in INTRODUCED and sequence.part:
+        if sequence.id in INTRODUCED:
             href = "../" + introduction_page(sequence.id).removesuffix(".qmd") + ".html"
-            words = "course" if sequence.part == "A" else "method path"
+            words = {
+                "A": "the course introduction",
+                "B": "the method path introduction",
+                # The Lean lessons' introduction (Issue #708).
+                "": "the introduction to the Lean lessons",
+            }[sequence.part]
             link = (
-                f'<p class="atlas-introduction"><a href="{href}">Read the {words}'
-                " introduction</a></p>"
+                f'<p class="atlas-introduction"><a href="{href}">Read {words}</a></p>'
             )
             assert link in html, sequence.id
             assert html.index(link) < html.index('<ol class="atlas-rows">')

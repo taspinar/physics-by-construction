@@ -251,7 +251,10 @@ def test_prerequisite_later_in_the_path_is_reported():
 
     assert messages([early, second, ENERGY, PROOF]) == [
         f"{early.page}: prerequisite 'newton' does not come earlier in its strand"
-        " 'mechanics'"
+        " 'mechanics'",
+        # The course is the lesson's sequence too (Issue #708).
+        f"{early.page}: prerequisite 'newton' does not come earlier in the"
+        " course Classical mechanics; the curriculum file orders the sequence",
     ]
 
 
@@ -418,7 +421,7 @@ def test_header_shows_course_methods_outcomes_prerequisites_and_neighbours(
 
     assert (
         "Course\n:   [Classical mechanics](../../../path/index.html#course-mechanics),"
-        " lesson 2 of 4" in shown
+        " lesson 2 of 3" in shown
     )
     assert (
         "Methods\n:   [Simulation](../../../path/index.html#method-simulation)" in shown
@@ -473,9 +476,25 @@ def test_header_states_the_ends_of_the_path(path: LearningPath):
 
     assert "Previous\n:   none; this is the first lesson" in first
     assert "Next\n:   [Newton](../02-newton/index.html)" in first
-    assert "Previous\n:   [Energy](../../mechanics/03-energy/index.html)" in last
+    # The proof is the first of the Lean lessons: its Previous crosses the
+    # border of the course and says so (Issue #708).
+    assert (
+        "Previous\n:   [Energy](../../mechanics/03-energy/index.html): the part on"
+        " Lean proofs begins here; on the [reading route]"
+        "(../../../path/index.html#order) it follows the course Classical"
+        " mechanics" in last
+    )
     assert "Next\n:   none yet; this is the last lesson" in last
-    assert "lesson 4 of 4" in last
+    assert (
+        "Lean lessons\n:   [Beyond the curriculum: proofs in Lean]"
+        "(../../../path/index.html#lean), lesson 1 of 1" in last
+    )
+    # Its subject course is named in the disclosure, without a position.
+    details = last.split("<details")[1]
+    assert (
+        "Course\n:   [Classical mechanics](../../../path/index.html#course-mechanics)\n"
+        in details
+    )
 
 
 def test_header_names_the_outside_prerequisites(path: LearningPath):
@@ -579,13 +598,15 @@ def test_overview_explains_the_order_and_the_prerequisites_without_the_mechanics
     section = shown.split("### Lesson order and prerequisites {#order}")[1]
     section = section.split("```")[0]
 
-    assert "recommended teaching order" in section
+    assert "one teaching order, the order of its lessons above" in section
     assert "lessons it builds on, and those are all you need first" in section
     assert "further exploration" in section
-    # Previous and next keep their behaviour; the explanation says only what
-    # a reader needs: the linear order is not the order of the prerequisites.
+    # Previous and next follow the course or path and, at its end, the
+    # reading route, which is named as such (Issue #708).
     assert "Previous and next" in section
-    assert "not the order of the prerequisites" in section
+    assert "inside the lesson's course or method path" in section
+    assert "reading route" in section
+    assert "where one part ends and the next begins" in section
     for internal in ("strand", "curriculum file", "slot", "sorted"):
         assert internal not in section
 

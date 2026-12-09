@@ -450,7 +450,9 @@ or in the calibration.
 
 ### What the standard errors assume
 
-The standard errors of the fit table assume that the residuals at different
+As in the lab on real RLC circuit measurements, the first lab of this
+course, the residuals are smooth, and the standard errors of the fit table
+are not uncertainties. They assume that the residuals at different
 frequencies are independent. The last column of the residuals table checks it: the residuals at
 neighbouring frequencies correlate at `{python} result["correlation-low"]`
 to `{python} result["correlation-high"]`, far from zero. A residual that
@@ -601,6 +603,8 @@ The fit gives $R_\text{series}$ of the [3 dB]{.given} pad with a standard error 
 about a hundredth of an ohm, and the fit on the other instrument's file
 differs by almost five hundredths. Which number says more about how well
 the record fixes $R_\text{series}$, and why is neither a full uncertainty?
+The lab on real RLC circuit measurements compared the fits of two halves of
+one band; what does a second instrument show that a second band does not?
 
 ::: {.solution}
 The difference between the instruments says more. The standard error
@@ -609,7 +613,10 @@ frequencies are strongly correlated, so it counts far too many independent
 samples and comes out too small. The fit on the other instrument shows how
 much the value moves when the measurement system changes. Neither is a full
 uncertainty: both rest on the same model, and neither includes an error the
-two calibrations share.
+two calibrations share. A second band changes what the model must describe
+and shows that the model is not exact; a second instrument, with its own
+calibration, measures the same part again and shows how much the value
+depends on the measurement system.
 :::
 :::
 

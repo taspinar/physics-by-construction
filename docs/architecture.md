@@ -372,7 +372,7 @@ facets:
 |---|---|---|
 | **Course** | A physics subject. Eight courses with fixed identifiers (final curriculum, ADR 013): `mechanics`, `thermodynamics`, `waves`, `electromagnetism`, `fluids`, `quantum`, `astrophysics`, `materials`; every course has lessons. Every lesson, including an agent, proof, or measured-data lesson, belongs to exactly one primary course. The learning path page is organised by course. | `pbc.authoring.path` (`COURSES`, from the curriculum file after F62); lesson front matter `lesson.course` (F37). |
 | **Method** | A cross-cutting way of working: `simulation`, `llm-agents`, `abm`, `lean`, `measured-data`, `coding-agents`. A lesson lists the methods it uses; the path page shows one method path per method across courses, and lesson pages cross-link related lessons. | `pbc.authoring.path` (`METHODS`); `lesson.methods` and `lesson.related` (F37). |
-| **Strand** | The URL group and ordering key a lesson lives in: `mechanics`, `agents-llm`, `agents-abm`, `lean`, unchanged in identifier and address; in the final curriculum every course is a strand with the same identifier, created by the first feature that publishes a lesson of it (ADR 013). Strand order (the eight courses in curriculum order, then the three method strands) and `lesson.order` still define the one linear learning path; previous and next links follow it. That order is a reading route, not the dependency order: a prerequisite may live in a later strand (ADR 013 decision 8). | `pbc.authoring.path` (`STRANDS`); `lesson.strand`, `lesson.order` (existing). |
+| **Strand** | The URL group and ordering key a lesson lives in: `mechanics`, `agents-llm`, `agents-abm`, `lean`, unchanged in identifier and address; in the final curriculum every course is a strand with the same identifier, created by the first feature that publishes a lesson of it (ADR 013). Strand order (the eight courses in curriculum order, then the three method strands) and `lesson.order` order the directories and the source checks; since Issue #708 they no longer define previous and next, which follow the lesson's sequence (a course, a method path, or the Lean lessons) in the order of the curriculum file and cross to the next sequence of the reading route only at its border (ADR 013 decision 8 and its addendum). | `pbc.authoring.path` (`STRANDS`); `lesson.strand`, `lesson.order` (existing). |
 | **Slot and method path** (final curriculum, ADR 013) | The place of a lesson in the reference curriculum: a label such as `M17`, `T10`, or `D13` that the curriculum file defines with a working title, a home (a course, or one of the four method paths with a position in it), and a kind (lesson, measured-data lab, applied capstone, and since ADR 022 product capstone, the capstone of a method path); a method-path slot may be an extension slot, optional depth shown after the path's core slots and outside the core counts (ADR 022); the one Lean slot, L1, has the strand `lean` as its home and may be filled by a lesson of any course. A lesson fills at most one slot; a slot is filled by at most one lesson; a lesson without a slot (the Lean lessons beyond the baseline) is allowed. The four method paths (physics reasoning and scientific agents, scientific law discovery, physics agent benchmarking, autonomous scientific research; since ADR 022 and F136, under the same keys, reliable scientific agents and experiment automation, physical model discovery through active experiments, scientific agent evaluation and improvement, and reproducible research with agents) are a view over the lessons whose slots belong to them, never courses, strands, or pages. | site/curriculum.yaml; lesson front matter `lesson.slot` (F62). |
 
 Placement rule for new lessons: a lesson whose subject is the physics of a
@@ -403,7 +403,7 @@ features:
 | `title`, `description` | Lesson title and one-sentence description. | F02 |
 | `strand`, `order` | Position in the learning path. | F02 |
 | `difficulty` | Ordinal level on one site-wide scale (1 to 3). | F02 |
-| `prerequisites` | Lesson `id`s the reader should have read: each must exist, the graph must have no cycle, and a prerequisite in the same strand must come earlier in that strand; a prerequisite in another strand may come later in the linear order (final curriculum, ADR 013 decision 8; until F62, every prerequisite comes earlier in the linear order). Plus outside prerequisites written `Term: detail`, each term an entry of the glossary (F42). | F02 |
+| `prerequisites` | Lesson `id`s the reader should have read: each must exist, the graph must have no cycle, a prerequisite in the same strand must come earlier in that strand, and one in the same course, method path, or the Lean lessons must come earlier in that sequence's curriculum order (Issue #708); a prerequisite in another sequence may come later on the reading route (final curriculum, ADR 013 decision 8; until F62, every prerequisite comes earlier in the linear order). Plus outside prerequisites written `Term: detail`, each term an entry of the glossary (F42). | F02 |
 | `lean-modules` | Lean modules this lesson displays, when any. | F08 |
 | `course` | The primary physics course. Required. | F37 |
 | `methods` | The methods the lesson uses, from the fixed vocabulary; at least one. | F37 |
@@ -449,7 +449,12 @@ difficulty, not word count.
 
 The learning path (order, difficulty, prerequisites, courses, methods,
 related lessons, previous and next links) is derived from lesson front
-matter. There is no second, hand-maintained list that could drift. The
+matter and the curriculum file. There is no second, hand-maintained list
+that could drift: the order inside a course, a method path, or the Lean
+lessons is the order of the curriculum file's slots, built once as the
+sequences of `pbc.authoring.path` and read by the header's place and
+count, previous and next, the path page, the introductions, and the
+atlas (Issue #708; ADR 013 decision 8, addendum). The
 prerequisite graph on the path page is one inline SVG laid out at build time
 in Python (`pbc.authoring.graph`): columns follow the prerequisites, bands
 are courses, solid arrows are prerequisites, dashed arrows are related
@@ -584,7 +589,9 @@ pinning") with a fix hint.
    lesson's format, prerequisite graph (references exist, no cycles, a
    prerequisite in the same strand comes earlier in it; since F62 a
    prerequisite in another strand may come later in the linear order, ADR
-   013 decision 8), "not verified" markers; in the next phase
+   013 decision 8; since Issue #708 one in the same course, method path,
+   or the Lean lessons comes earlier in that sequence, and a capstone is
+   the last slot of its course or path), "not verified" markers; in the next phase
    also course and method vocabulary, claim labels, figure status, reference
    keys that exist in the register, and register entries that a lesson uses.
 5. **Dataset checks (next phase, ADR 007)**: every file under `data/samples/`
@@ -1445,8 +1452,9 @@ path view, the atlas, the lesson header, and Home read the extension flag
 and the `product capstone` kind from the curriculum file; the four sequence
 descriptions and the concept-to-slot associations of the map manifest are
 updated in the same change, never written into a page. The path's
-recommended order (Path 1 to 2 to 3 to 4) is a reading route, not a
-prerequisite: each lesson's prerequisites are its own front matter,
+recommended order (Path 1 to 2 to 3 to 4; since the owner's decision of
+2026-12-09, Issue #708, `autonomous-research` before `benchmarking`, whose
+lessons build on it) is a reading route, not a prerequisite: each lesson's prerequisites are its own front matter,
 validated as a graph (ADR 013 decision 8), and point only at published
 lessons.
 

@@ -25,6 +25,9 @@ curriculum file gains no field is amended in this one respect: a slot
 gains the optional key `extension` and the kind `product capstone`, and
 the curriculum file still gains no description field and holds nothing a
 lesson's front matter holds. The other decisions below are unchanged.
+Decision 8 amended by its addendum of 2026-12-09 (Issue #708): Previous
+and next follow the curriculum's order inside a course, a method path, or
+the Lean lessons, and cross from one to the next only at their borders.
 
 Date: 2026-10-12
 
@@ -179,6 +182,60 @@ leave such prerequisites out to pass validation.
    delivers the check and the ordering with tests over the T0 to T2
    progression and a cross-strand prerequisite, before any lesson needs
    them.
+
+### Addendum to decision 8 (Issue #708, 2026-12-09): one source of the didactic order
+
+The owner's decisions on Issue #708 (https://github.com/taspinar/physics-by-construction/issues/708#issuecomment-7565970528), after the F160 assessment
+found the pager and the header contradicting the course lists in seven of
+eight courses and in all four paths.
+
+1. **One source.** The didactic order of a course, a method path, and the
+   Lean lessons is the order in which `site/curriculum.yaml` lists their
+   slots, and nothing else. A lesson is read in one sequence: the home of
+   its slot; without a slot, the Lean lessons when its methods name `lean`,
+   else its course, after the course's other slots and before its
+   capstone. `pbc.authoring.path` builds the sequences once
+   (`LearningPath.sequences`); the header's place and count, Previous and
+   next, the path page, the introductions' lesson lists, and the atlas
+   read them. No second list of the order is kept.
+2. **The reading route.** The sequences one after the other, in the order
+   of the site: the eight courses, the method paths in the order of the
+   curriculum file, then the Lean lessons. Previous and next are the
+   neighbours in the lesson's sequence; at the border of a sequence they
+   cross to the neighbouring one and say that one part ends and the next
+   begins. The path page names this route as such. `strand` and `order`
+   stay the identifiers of the directory and the address and no longer
+   define a reading order; every address, identifier, strand, and order
+   stays as it is. The first part of decision 8, the linear order of
+   strands as Previous and next, is replaced by this.
+3. **The checks.** The lesson source check adds a rule: a prerequisite in
+   the lesson's own sequence comes earlier in it, so the order follows
+   the didactic dependencies; a prerequisite in another sequence may come
+   later on the route (M11 needs a Lean lesson). The curriculum check
+   requires a course's capstone to be its last slot and a path's capstone
+   its last core slot (ADR 022 decision 2 for paths). The rule of the
+   strand and the graph checks are unchanged.
+4. **The header's count.** "Lesson N of M" counts the lesson's own
+   sequence: a course's lessons, a method path's core, or the Lean
+   lessons; an extension is named as one and not counted. A lesson read
+   in a method path or among the Lean lessons names its subject course
+   in the header's disclosure.
+5. **What the decision changed in the data.** Thermodynamics T9 before T6
+   and the capstone T11 last; waves W9 third and the lab W8 before W7;
+   electromagnetism EM8 before EM7; fluids FL4, FL9, and FL5 before FL2;
+   quantum Q8 before Q7; the method path `autonomous-research` before
+   `benchmarking`, whose lessons build on it; the lesson without a slot,
+   `equations-from-noisy-trajectories`, fills the new extension slot D14 of
+   `law-discovery`. Prerequisites that no lesson used were removed (D1 of
+   MD1, MD5, MD7, MD9; AI6 of SA8; AST10 of AST5).
+
+The alternative of keeping two orders, the strand order renumbered to
+agree with the curriculum within each course and a check that they agree,
+was rejected: a method path's lessons live in three strands and could not
+be walked by Previous and next, and the order would still be kept twice.
+The rejected alternative below, making the linear order a topological
+order, stays rejected: the order is the curriculum's, checked against the
+prerequisites, never computed from them.
 
 ## Alternatives considered
 

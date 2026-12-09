@@ -24,7 +24,7 @@ lesson:
   preview: fig-expansion
   experiment: pbc.astrophysics.experiments.cosmic_expansion
   prerequisites:
-    lessons: [special-relativity, numerical-integrators]
+    lessons: [numerical-integrators]
     outside:
       - "Calculus: a definite integral, and a change of variable"
       - "Logarithms: the logarithm of a ratio, for the magnitude scale of brightness"

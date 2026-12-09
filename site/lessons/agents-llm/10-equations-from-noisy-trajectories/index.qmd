@@ -11,6 +11,7 @@ lesson:
   order: 10
   difficulty: 3
   course: mechanics
+  slot: D14
   experiment: pbc.mechanics.experiments.equations_from_noisy_trajectories
   methods: [simulation]
   outcomes:
@@ -38,8 +39,8 @@ result = experiment.run()
 lesson_header()
 ```
 
-The previous lesson read the equation of a damped oscillator from its
-positions. The positions were exact. A camera, a laser tracker, or an encoder
+The lesson on discovering differential equations read the equation of a
+damped oscillator from its positions. The positions were exact. A camera, a laser tracker, or an encoder
 gives positions with errors, and those errors are small compared with the
 motion: a millimetre on a swing of a metre. It seems that such small errors
 should barely matter.
@@ -55,7 +56,8 @@ why.
 
 ## Assumptions
 
-1. **The system and the regression are those of the previous lesson.** The
+1. **The system and the regression are those of the lesson on discovering
+   differential equations.** The
    damped oscillator, its four orbits sampled every hundredth of a second,
    the cubic library, the threshold, and the tolerance of five percent on
    each coefficient are unchanged.
@@ -143,7 +145,8 @@ excerpt(equations.savitzky_golay)
 
 ## The program {#code}
 
-The comparison runs the regression of the previous lesson on noisy copies of
+The comparison runs the regression of the lesson on discovering differential
+equations on noisy copies of
 the four orbits, once for each differentiator, and counts the copies in which
 it recovers the equation.
 
@@ -191,7 +194,7 @@ copy up to a noise of `{python} result["central-last"]` m, and from none at
 `{python} result["central-fail"]` m and above. With the Savitzky-Golay filter
 of `{python} result["window"]` samples it recovers it from every copy up to
 `{python} result["filter-last"]` m.]{.claim type="numerically-verified"
-scope="the damped oscillator of the previous lesson, four orbits sampled every 0.01 s, ten seeded copies per noise level, tolerance of five percent"
+scope="the damped oscillator of the lesson on discovering differential equations, four orbits sampled every 0.01 s, ten seeded copies per noise level, tolerance of five percent"
 evidence="sweep fig-sweep"}
 
 The lower panel shows how the estimates degrade before the equation is lost.
@@ -271,7 +274,8 @@ fixed before the sweep, and the table shows what the others would have done.
 - **Recovered means the terms and the tolerance.** A copy counts as a success
   only with exactly the true terms within five percent. A copy that fails
   this test may still predict the motion well; prediction is a different
-  question, and the previous lesson's held-out test is the way to ask it.
+  question, and the held-out test of the lesson on discovering differential
+  equations is the way to ask it.
 
 In plain words: differentiation turns small errors in positions into large
 errors in accelerations. Smoothing helps by orders of magnitude and adds a

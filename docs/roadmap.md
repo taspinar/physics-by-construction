@@ -11956,6 +11956,12 @@ recorded.
 
 **Detailed implementation plan expected.** Short.
 
+*Note of the owner's decision of 2026-12-09 (https://github.com/taspinar/physics-by-construction/issues/708#issuecomment-7565970528).* F163's remaining
+work, the benchmarking introduction and the re-read of the law-discovery
+introduction, is delivered by Issue #708 with a compact introduction of
+the Lean lessons and the one source of the lesson order; the reasoning and
+autonomous-research introductions are those of Issue #674.
+
 ## Phase 11 — Teaching by construction (change cycle `teaching-by-construction`)
 
 Every feature in this phase comes from
@@ -13213,6 +13219,17 @@ core slots.
 
 The lesson `equations-from-noisy-trajectories` (F67) stays without a slot
 and is counted with the lessons beyond the core.
+
+*Note of the owner's decision of 2026-12-09 (https://github.com/taspinar/physics-by-construction/issues/708#issuecomment-7565970528).* The lesson
+`equations-from-noisy-trajectories` no longer stays without a slot: it
+fills the new extension slot D14 of `law-discovery` ("Equations from noisy
+trajectories", published), the first of its extensions: its one prerequisite is MD4,
+whose sentences on measurement noise name it. Its address, identifier,
+strand, order, and course are unchanged; the label D14 is new, never one of
+the retired labels below. The same decision orders the method paths
+`autonomous-research` before `benchmarking`, whose lessons build on it (AE6
+on RR5), and makes the order of the curriculum file the one didactic order
+that every page shows, Previous and Next included (Issue #708).
 
 ### Retired Part B labels
 

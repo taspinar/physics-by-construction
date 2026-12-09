@@ -20,11 +20,11 @@ lesson:
     - Measure how the held-out error of a method degrades as the noise grows, over several seeds, and read where a method stops recovering the law
     - Analyse a failed fit by its chi-square and decide which remedy the failure needs
     - Recognise two explanations that the readings cannot separate, by their correlated parameters and their profile, and name the measurement that separates them
-  related: [modified-force-law]
+  related: [modified-force-law, black-box-force-law, equations-from-noisy-trajectories]
   format: 2
   preview: fig-degradation
   prerequisites:
-    lessons: [black-box-force-law]
+    lessons: []
     outside:
       - "Statistics: least squares, the chi-square of residuals, the median, and systematic error"
 ---
@@ -48,8 +48,9 @@ offset; a calibration does nothing against a faulty reading; and a fit that
 lets one faulty reading pull it can miss the law by more than all the noise
 together.
 
-This lesson gives a language model the central force of the lesson on
-black-box force laws, read through a **faulty gauge**. The model sets the
+This lesson gives a language model a central force, the one that the
+optional extension on black-box force laws probes, read through a **faulty
+gauge**. The model sets the
 distance and the mass of a test body and reads the force. It is told the
 standard deviation of the noise and that the gauge may read with an offset
 and that some readings may be faulty, and it may set the mass to zero, where
