@@ -219,10 +219,12 @@ def test_the_note_is_never_written_inside_a_repository_or_over_a_file(tmp_path):
 
 def test_the_lot_command_prints_only_the_hash(tmp_path, capsys):
     path = tmp_path / "note.json"
-    assert main(["blind-lot", "--note", str(path)]) == 0
+    assert main(["blind-lot", "--registration", "644", "--note", str(path)]) == 0
     printed = capsys.readouterr().out
     assert printed == hashlib.sha256(path.read_bytes()).hexdigest() + "\n"
-    assert main(["blind-lot", "--note", str(path)]) == 1  # never twice
+    assert (
+        main(["blind-lot", "--registration", "644", "--note", str(path)]) == 1
+    )  # never twice
 
 
 # -- B.7: the session on stand-in drivers ----------------------------------------------
@@ -524,6 +526,8 @@ def test_any_error_ends_the_attempt_with_its_reason(monkeypatch, tmp_path):
 def _session_args(out, sha=HASH, results=REGISTERED):
     return [
         "blind-session",
+        "--registration",
+        "644",
         "--out",
         str(out),
         "--note-sha256",

@@ -17,6 +17,7 @@ One line per module, from the first sentence of its docstring, written by
 - `pbc.products.discovery_lab.__main__`: The command line of the System Discovery Lab.
 - `pbc.products.discovery_lab.agent`: The agent route, as the replay of a scripted placeholder only (registration 7; choices 7 a and D).
 - `pbc.products.discovery_lab.blind`: The live blind run of the System Discovery Lab (Issue #644).
+- `pbc.products.discovery_lab.blind_rlc`: The second live blind run of the System Discovery Lab (Issue #699): series RLC boxes only.
 - `pbc.products.discovery_lab.calibrate`: The calibration of the thresholds (registration 4.2).
 - `pbc.products.discovery_lab.compare`: The comparison of strategies (registration 11): S1, S2, and S3 with the same opening and budget, paired by the noise seeds 1 to 40, on four scenarios; the one registered hypothesis and its sign test; the rest descriptive.
 - `pbc.products.discovery_lab.controls`: The controls (registration 10) and the underdetermined case U1 (registration 9), each over its noise seeds, with the counts the registration fixes.

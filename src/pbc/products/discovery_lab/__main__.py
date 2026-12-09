@@ -16,11 +16,12 @@
     python -m pbc.products.discovery_lab thermal-calibrate [--results DIR]
     python -m pbc.products.discovery_lab thermal [--results DIR] [--only KEY ...]
     python -m pbc.products.discovery_lab thermal-report [--results DIR]
-    python -m pbc.products.discovery_lab blind-configurations
-    python -m pbc.products.discovery_lab blind-lot --note PATH
-    python -m pbc.products.discovery_lab blind-session --out DIR
-        --note-sha256 HASH [--box-connected] [--results DIR]
-    python -m pbc.products.discovery_lab blind-reveal --session DIR --note PATH
+    python -m pbc.products.discovery_lab blind-configurations --registration N
+    python -m pbc.products.discovery_lab blind-lot --registration N --note PATH
+    python -m pbc.products.discovery_lab blind-session --registration N
+        --out DIR --note-sha256 HASH [--box-connected] [--results DIR]
+    python -m pbc.products.discovery_lab blind-reveal --registration N
+        --session DIR --note PATH
 
 The registered order: ``calibrate`` first (every run that uses a threshold
 reads its file and records its digest), then ``controls`` and ``compare``.
@@ -63,7 +64,11 @@ repository, printing only its SHA-256 (the owner alone runs it);
 imported lazily here and nowhere else, with the interlock that the box is
 connected as registered (the owner or the supervisor runs it, never an
 implementer); ``blind-reveal`` writes the comparison with the truth after
-both final evaluations are recorded.
+both final evaluations are recorded. Each takes the registration it runs
+under, ``--registration 644`` or ``--registration 699`` (the second run,
+series RLC boxes only: ``blind_rlc``, its registration
+``products/discovery-lab/registration-699.md``); there is no default, so
+that no lot is drawn under a registration nobody chose.
 """
 
 import argparse
@@ -76,6 +81,7 @@ from pathlib import Path
 from pbc.products.discovery_lab import (
     agent,
     blind,
+    blind_rlc,
     calibrate,
     compare,
     controls,
@@ -149,9 +155,13 @@ def discover(example: Path, out: Path, results: Path) -> int:
 
 
 def blind_main(args: argparse.Namespace) -> int:
-    """The commands of the live blind run (Issue #644)."""
+    """The commands of the live blind runs, under the registration of Issue
+    #644 or of Issue #699 (``--registration``)."""
+    second = args.registration == blind_rlc.ISSUE
     if args.command == "blind-configurations":
-        for c in blind.CONFIGURATIONS:
+        shown = blind_rlc.CONFIGURATIONS if second else blind.CONFIGURATIONS
+        keys = {c.key for c in shown}
+        for c in shown:
             extra = (
                 f"; f0 {c.f0_hz / 1e3:.2f} kHz, Q_nom {c.q_nominal:.2f}"
                 if c.kind == blind.SERIES_RLC
@@ -159,6 +169,8 @@ def blind_main(args: argparse.Namespace) -> int:
             )
             print(f"{c.key} ({c.kind}): {c.description}{extra}")
         for b in blind.bounds():
+            if b["configuration"] not in keys:
+                continue
             print(
                 f"  {b['configuration']} {b['scenario']}: bound"
                 f" {b['bound_a'] * 1e3:.2f} mA (largest amplitude"
@@ -169,7 +181,8 @@ def blind_main(args: argparse.Namespace) -> int:
         return 0
     if args.command == "blind-lot":
         try:
-            digest = blind.write_note(args.note, blind.draw())
+            note = blind_rlc.draw() if second else blind.draw()
+            digest = blind.write_note(args.note, note)
         except (ValueError, OSError) as reason:
             print(f"no lot drawn: {reason}", file=sys.stderr)
             return 1
@@ -177,10 +190,20 @@ def blind_main(args: argparse.Namespace) -> int:
         return 0
     if args.command == "blind-reveal":
         try:
-            found = blind.reveal(args.session, args.note)
+            found = (blind_rlc.reveal if second else blind.reveal)(
+                args.session, args.note
+            )
         except (ValueError, OSError) as reason:
             print(f"no reveal: {reason}", file=sys.stderr)
             return 1
+        if second:
+            j = found["judgement"]
+            print(
+                f"the box: {found['truth']['configuration']}; the result:"
+                f" {j['result']}; blind-amplitude: {j['amplitude']['judged']};"
+                f" written to {args.session / blind.REVEAL_FILE}"
+            )
+            return 0
         c = found["comparison"]
         print(
             f"the box: {found['truth']['configuration']} ({found['truth']['type']});"
@@ -198,6 +221,7 @@ def blind_main(args: argparse.Namespace) -> int:
     except (ValueError, OSError) as reason:
         print(f"no session: {reason}", file=sys.stderr)
         return 1
+    print(f"under the registration of Issue #{args.registration}")
     print(f"{blind.INTERLOCK}: {blind.CONFIRMATION}")
     try:
         driver = AnalogDiscovery3()
@@ -205,7 +229,7 @@ def blind_main(args: argparse.Namespace) -> int:
         print(f"no live device: {reason}", file=sys.stderr)
         return 1
     try:
-        session = blind.run(
+        session = (blind_rlc.run if second else blind.run)(
             driver,
             args.out,
             args.note_sha256,
@@ -261,15 +285,24 @@ def main(argv: list[str] | None = None) -> int:
             p.add_argument("--only", nargs="*", default=None)
         if name.endswith("-report"):
             p.add_argument("--out", type=Path, default=RESULTS)
-    sub.add_parser("blind-configurations")
-    p = sub.add_parser("blind-lot")
+    blind_commands = {}
+    for name in ("configurations", "lot", "session", "reveal"):
+        p = blind_commands[name] = sub.add_parser(f"blind-{name}")
+        p.add_argument(
+            "--registration",
+            type=int,
+            choices=(blind.ISSUE, blind_rlc.ISSUE),
+            required=True,
+            help="the Issue whose registration the run runs under",
+        )
+    p = blind_commands["lot"]
     p.add_argument("--note", type=Path, required=True)
-    p = sub.add_parser("blind-session")
+    p = blind_commands["session"]
     p.add_argument("--out", type=Path, required=True)
     p.add_argument("--note-sha256", required=True)
     p.add_argument("--box-connected", action="store_true")
     p.add_argument("--results", type=Path, default=REGISTERED)
-    p = sub.add_parser("blind-reveal")
+    p = blind_commands["reveal"]
     p.add_argument("--session", type=Path, required=True)
     p.add_argument("--note", type=Path, required=True)
     args = parser.parse_args(argv)
