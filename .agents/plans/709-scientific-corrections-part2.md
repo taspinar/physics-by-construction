@@ -151,6 +151,12 @@ this session computed.
   first (the t_c derivative against the step; the Jacobian on the 0.1 to
   1 ms scale; the profile interval), then the sentence. The fit helper is
   untouched.
+  M16-5.2 is the register row on the listing that passes the fitted chirp
+  as `artifact="synthetic-test"` without a word: its correction is the
+  page's paragraph saying that the listing declares the model series with
+  that artifact type, the course's type for a series the program computes,
+  and that "test" names the type, not the role of the series (wording
+  only; no code changes).
 
 ## Reproduced evidence and decisions made while implementing
 
