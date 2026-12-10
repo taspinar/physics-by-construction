@@ -472,7 +472,7 @@ claim: the first seconds as a trajectory, and the exponent as a statistic.
   from regular to chaotic with the energy, and there is no single exponent for
   the pendulum.
 - The estimate is finite-time and finite-separation. For the chaotic start
-  the estimate varies by about ten per cent between runs of different length
+  the estimate varies by some per cent between runs of different length
   and between steps, and past about thirty seconds with the round-off of the
   machine, not only in the digits shown, and no confidence interval is
   computed here.
