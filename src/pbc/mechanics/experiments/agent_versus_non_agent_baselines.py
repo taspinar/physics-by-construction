@@ -61,6 +61,9 @@ D1 = REPOSITORY_ROOT / "site/lessons/agents-llm/05-discovering-a-force-law"
 D2 = REPOSITORY_ROOT / "site/lessons/agents-llm/06-prior-knowledge-in-discovery"
 EV2 = REPOSITORY_ROOT / "site/lessons/agents-llm/12-interactive-discovery-benchmarks"
 LESSON = REPOSITORY_ROOT / "site/lessons/agents-llm/13-agent-versus-non-agent-baselines"
+# The pages whose fixtures this page replays: the last section names their
+# origin from them (``pbc.authoring.reproduce``).
+FIXTURE_PAGES = (D1, D2, EV2, LESSON)
 
 
 def home(cell: Cell) -> Path:

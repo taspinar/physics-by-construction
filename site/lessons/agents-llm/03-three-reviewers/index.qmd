@@ -7,7 +7,7 @@ description: >-
   faulty one; where they disagree, the build recomputes every check and the
   failed one stands. Then the review becomes one role of an investigation,
   beside extraction, implementation, and a human step, each with a bounded
-  interface, and a vote of authored reviewers is set against the checks.
+  interface, and a vote of recorded reviewers is set against the checks.
 lesson:
   id: scientific-review
   strand: agents-llm
@@ -341,7 +341,7 @@ reviewers is not their majority.
 The kind of evidence differs by part, and the section says which at each
 step. The extraction and the implementation are played here by the author's
 code, not by models. The review is the three authored runs above, replayed.
-The vote at the end counts the decisions of four authored sessions of
+The vote at the end counts the decisions of four recorded sessions of
 another lesson, replayed as well. No model runs in this build.
 
 ### Roles and their interfaces {#roles-and-interfaces}
@@ -423,7 +423,7 @@ the other; the last exercise tries it.
 
 ### A vote, and what the checks say {#not-a-vote}
 
-The three reviewers of this page wrote words, not decisions. The four authored
+The three reviewers of this page wrote words, not decisions. The four recorded
 sessions of the lesson on reviewer evaluation decided: each called a tool
 `decide` on each of eight cases, with accept or reject. Two sessions had the
 physics reviewer's checks and two the numerics reviewer's. Case 6 of that
@@ -454,7 +454,7 @@ checks no reviewer ran says when a panel is too small.
 The section has its own limits. The roles of extraction and implementation
 are scripted, so the page shows that the interfaces hold, not how a model
 would behave inside them. The human step is played by the author, with
-reasons written in advance. And the vote is over four authored sessions of
+reasons written in advance. And the vote is over four recorded sessions of
 one model in two roles; another panel would tie elsewhere.
 
 ## Exercises

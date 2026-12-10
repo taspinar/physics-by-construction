@@ -615,7 +615,7 @@ excerpt(experiment.bounded_routes, region="routes")
 result.table("protocol-check")
 ```
 
-[Checked from its runs and their recomputed results, the agent of the example met
+[Checked from its runs and their recomputed results, the recorded agent met
 every step of the protocol after the plan: it chose a converged time step,
 found an angle that beats both neighbours, met the failed run and repeated it
 no more than once, stayed within the budget, and stopped by itself with no

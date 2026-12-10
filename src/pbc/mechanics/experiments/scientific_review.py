@@ -50,6 +50,9 @@ LIVE = "pbc.agents.review_lab"
 LESSON = REPOSITORY_ROOT / "site/lessons/agents-llm/03-three-reviewers"
 # The recorded panel sessions of lesson AE6, replayed where they are.
 PANEL = REPOSITORY_ROOT / PANEL_DIRECTORY
+# The pages whose fixtures this page replays: the last section names their
+# origin from them (``pbc.authoring.reproduce``).
+FIXTURE_PAGES = (LESSON, PANEL)
 
 
 class Boaster:
@@ -196,7 +199,7 @@ def implementer_reads_the_verdicts(board: inv.Board) -> None:
 
 
 def vote_against_checks(experiment: Experiment) -> int:
-    """The authored panel sessions' decisions on the three tied cases,
+    """The recorded panel sessions' decisions on the three tied cases,
     counted as votes in every panel, beside the recomputed checks; record
     the table and return the number of majorities that accept a faulty
     case."""
@@ -222,7 +225,7 @@ def vote_against_checks(experiment: Experiment) -> int:
             ("case 6, accept to reject", "", "s"),
             ("recomputed checks, all three", "", "s"),
         ],
-        caption="The decisions of the authored panel sessions of lesson AE6 on"
+        caption="The decisions of the recorded panel sessions of lesson AE6 on"
         " the three faulty cases where four sessions tie, counted as votes, for"
         " the panel of four and each panel of three, and the decision of the"
         " recomputed checks the same sessions ran.",

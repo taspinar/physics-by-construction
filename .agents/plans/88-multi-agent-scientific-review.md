@@ -47,7 +47,8 @@ Issue #88. Short plan. Written by the implementer: no plan existed.
   their origin (Claude in a Claude Code session, not through a provider
   API); they are presented nowhere as provider-API recordings or as evidence
   of independent model behaviour. Applied by Issue #707: the label comes
-  from each fixture's own record (`pbc.agents.origin.origin`).
+  from each fixture's entry in the registry `site/agent-origins.yaml`, read
+  by `pbc.fixture_origins.origin`.
 
 ## Acceptance
 

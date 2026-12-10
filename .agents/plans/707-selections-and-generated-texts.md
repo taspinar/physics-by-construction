@@ -83,6 +83,12 @@ it in the ADR, that is a separate Level 3 addendum.
 
 ### C1. One rule: the origin comes from the fixture's own record
 
+**Superseded by C8** where they differ (C1 to C3): the origin is read from
+the registry `site/agent-origins.yaml` by `pbc.fixture_origins.origin`,
+never from the fixture's `model` field alone, and there are three
+categories, not two. No module `pbc.agents.origin` exists. The text below is
+kept as the record of the first design.
+
 Every fixture records its origin in its `model` field. Today:
 
 - 55 lesson fixtures (SA5, SA7, RR5, MD8, D1, MD1, D3, MD7, AE2, AE3, D4,
@@ -122,7 +128,9 @@ its fixture.
 `reproduce_this` reads the origins of the fixtures the page replays: the
 `replay*.json` next to the page, or, for a lesson that replays the fixtures
 of other pages, the pages its experiment module names in `FIXTURE_PAGES`
-(AE1, AE4). An agent lesson without a fixture fails the build.
+(AE1, AE4; after review round 1, finding M2, also RR5, AE6, AE2, AE3 and
+AE5, each with its own page in the list; a test fails when a replay module
+holds the directory of another lesson with fixtures and does not list it). An agent lesson without a fixture fails the build.
 
 - The sentence, the line before the commands, and the paragraph on what the
   replay does name the evidence by its origin: "Replay this page's authored
@@ -329,7 +337,8 @@ here where it is prose, or stays with F160.
 - `pbc/agents/replay.py` is not changed: it is one of the code files whose
   digests identify the testbench's frozen candidate (`CODE_FILES` of
   `pbc.products.testbench.candidate`); a change unbinds AE7's sealed traces
-  from their freeze. The origin rule lives in `pbc.agents.origin`.
+  from their freeze. The origin rule lives in `pbc.fixture_origins`, with
+  the registry `site/agent-origins.yaml`.
 
 - "question = 1, recorded = 1" (an acknowledgement shown as a number, AE5,
   AE6, SA7) and a separate label for an instrument failure: the assessment

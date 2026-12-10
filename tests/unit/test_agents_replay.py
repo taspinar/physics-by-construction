@@ -324,3 +324,68 @@ def test_the_display_labels_a_run_by_its_category(category, label, absent):
     assert absent not in text
     if category == "session":
         assert "not for the model in general" in text
+
+
+def _fixture_directories(module) -> set:
+    """The lesson directories with replay fixtures that ``module`` holds as a
+    module-level path."""
+    from pathlib import Path
+
+    from pbc.authoring.repository import REPOSITORY_ROOT
+
+    lessons = REPOSITORY_ROOT / "site/lessons"
+    return {
+        value
+        for value in vars(module).values()
+        if isinstance(value, Path)
+        and value.is_dir()
+        and lessons in value.parents
+        and any(value.glob("replay*.json"))
+    }
+
+
+def test_a_replay_module_lists_every_page_whose_fixtures_it_names():
+    """The last section of an agent lesson names the origin of what the page
+    replays from ``FIXTURE_PAGES``, or from the page's own directory when the
+    module has none. A module that holds the directory of another lesson with
+    replay fixtures and does not list it would name the origin of a part of
+    its replays only (review of Issue 707, finding M2). The test reads the
+    module-level paths; a directory built inside a function escapes it."""
+    import importlib
+    import pkgutil
+    from pathlib import Path
+
+    import pbc.mechanics.experiments as experiments
+
+    checked = 0
+    for info in pkgutil.iter_modules(experiments.__path__):
+        source = (Path(experiments.__path__[0]) / f"{info.name}.py").read_text(
+            encoding="utf-8"
+        )
+        if "\nLIVE = " not in source:
+            continue
+        module = importlib.import_module(f"{experiments.__name__}.{info.name}")
+        named = _fixture_directories(module)
+        listed = {Path(p) for p in getattr(module, "FIXTURE_PAGES", ())}
+        if listed:
+            assert named <= listed, (info.name, sorted(map(str, named - listed)))
+        else:
+            assert len(named) <= 1, (info.name, sorted(map(str, named)))
+        checked += 1
+    assert checked >= 20
+
+
+def test_the_review_lesson_names_both_origins_it_replays():
+    """RR5 replays its own authored examples and the model sessions of the
+    panel of AE6; AE6 replays its sessions and RR5's examples."""
+    from pbc.authoring.reproduce import fixture_origins
+    from pbc.fixture_origins import AUTHORED, SESSION
+    from pbc.mechanics.experiments import (
+        failure_analysis_and_reviewer_evaluation as ae6,
+    )
+    from pbc.mechanics.experiments import scientific_review as rr5
+
+    for module in (rr5, ae6):
+        categories, models = fixture_origins(module.FIXTURE_PAGES)
+        assert set(categories) == {AUTHORED, SESSION}
+        assert models

@@ -68,6 +68,9 @@ D1 = REPOSITORY_ROOT / "site/lessons/agents-llm/05-discovering-a-force-law"
 D2 = REPOSITORY_ROOT / "site/lessons/agents-llm/06-prior-knowledge-in-discovery"
 D3 = REPOSITORY_ROOT / "site/lessons/agents-llm/07-a-modified-force-law"
 LESSON = REPOSITORY_ROOT / "site/lessons/agents-llm/12-interactive-discovery-benchmarks"
+# The pages whose fixtures this page replays: the last section names their
+# origin from them (``pbc.authoring.reproduce``).
+FIXTURE_PAGES = (D1, D2, D3, LESSON)
 PAGES = {
     "D1": "the force-law lesson",
     "D2": "the prior-knowledge lesson",

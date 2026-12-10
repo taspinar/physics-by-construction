@@ -49,6 +49,9 @@ AE5 = (
     / "site/lessons/agents-llm/23-robustness-and-statistical-uncertainty"
 )
 D2 = REPOSITORY_ROOT / "site/lessons/agents-llm/06-prior-knowledge-in-discovery"
+# The pages whose fixtures this page replays: the last section names their
+# origin from them (``pbc.authoring.reproduce``).
+FIXTURE_PAGES = (AE5, D2)
 METHODS = {"grid": "grid + least squares", "random": "random + least squares"}
 
 
