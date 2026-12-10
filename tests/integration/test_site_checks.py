@@ -1306,6 +1306,17 @@ _WIDGET = (
             "'input', () => localStorage.setItem('k', 'v'));",
             "Storage.setItem(k, v)",
         ),
+        # Only from a control the widget inserts after its first control is
+        # operated: the drive operates controls added after the load too.
+        (
+            "document.getElementById('control').addEventListener('input', () => {"
+            " if (document.getElementById('later')) return;"
+            " const b = document.createElement('button'); b.id = 'later';"
+            " b.textContent = 'later';"
+            " b.addEventListener('click', () => localStorage.setItem('k', 'v'));"
+            " document.getElementById('w').append(b); });",
+            "Storage.setItem(k, v)",
+        ),
     ],
     ids=[
         "local-storage",
@@ -1314,6 +1325,7 @@ _WIDGET = (
         "cookie",
         "indexed-db",
         "on-input",
+        "from-an-inserted-control",
     ],
 )
 def test_a_widget_that_stores_something_is_reported(

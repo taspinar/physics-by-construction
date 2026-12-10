@@ -17,7 +17,7 @@ why:
     measured defined before the runs, the truth kept out of the agent's
     reach, a control beside every result, the uncertainty stated, and the
     failures kept. It asks what an evaluation must have in place before its
-    numbers support anything.
+    numbers can support a conclusion.
 
 questions:
   - >-
@@ -41,9 +41,10 @@ questions:
 
 learn:
   - >-
-    Measure a run apart on correctness, on the support of its own readings,
-    on completion, cost, and the choice of measurements, without adding the
-    measures into one score ({slot:AE1}).
+    Score a run on correctness, on whether its own readings support its
+    claim, on completion, on cost, and on the choice of measurements, and
+    keep these measures separate instead of adding them into one score
+    ({slot:AE1}).
   - >-
     Lay out a benchmark of systems and conditions under one protocol, with
     tasks whose answers the build computes and the agent's tools cannot
@@ -58,8 +59,9 @@ learn:
     never scored on ({slot:AE4}).
   - >-
     Repeat a task in fresh sessions, give a success rate with its exact
-    interval, and measure what noisier readings and a failing instrument
-    change ({slot:AE5}).
+    interval, check the assumptions the interval rests on (trials that are
+    comparable, independent, and not selected), and measure what noisier
+    readings and a failing instrument change ({slot:AE5}).
   - >-
     Evaluate review agents on cases whose truth is known, count missed
     errors and false alarms apart, and detect a regression from frozen
@@ -78,8 +80,14 @@ order:
     evaluator scores, and the final evaluation is bound to a frozen
     candidate. Only then does repetition make sense. {slot:AE5} runs the
     same task again and states what a handful of trials can and cannot
-    show, and {slot:AE6} turns from rates to causes, tracing each failure of
-    a review agent to the checks that were run and catching a regression.
+    show. An exact interval is exact only under its assumptions, and the
+    lesson's own sessions fall short of them in three ways: the first trial
+    was relayed under other conditions, the noisier and failing trials
+    share noise seeds with the repeated ones, and all sessions ran at the
+    same time with one prompt. Its interval describes those sessions, not a
+    model's general success rate. {slot:AE6} turns from rates to causes,
+    tracing each failure of a review agent to the checks that were run and
+    catching a regression.
   - >-
     On the reading route the path comes after {sequence:law-discovery} and
     {sequence:autonomous-research}, because it evaluates their kind of
@@ -89,21 +97,37 @@ order:
 
 method:
   - >-
-    The method is the evaluation as a reproducible computation. The runs of
-    an agent are recorded once and stored with the lesson; the build calls
-    no model, runs every recorded tool call again, and recomputes every
-    score, baseline, interval, and count of resources from the replay. What
-    a candidate says about its own result is shown apart and never used as
-    a score.
+    The method is the evaluation as a reproducible computation. The
+    messages of each run were produced once and are stored with the lesson;
+    the build calls no model, runs every recorded tool call again, and
+    recomputes every score, baseline, interval, and count of resources from
+    the replay. What a candidate says about its own result is shown apart
+    and never used as a score.
+  - >-
+    Each page says where the messages it replays come from, in one of
+    three kinds. An authored example is written or composed to illustrate
+    a step, and no conclusion about a model rests on it. A model session
+    holds real messages that a model generated in a Claude Code session,
+    led through the lesson's harness; the runs
+    of {slot:AE2}, {slot:AE3}, {slot:AE5}, and {slot:AE6} are of this kind,
+    and what they show holds for those sessions and their conditions, not
+    for the model in general. A provider-API run is made through a model
+    provider's API by a stated protocol, as the runs of the capstone are.
+    The route by which the messages were made says nothing by itself about
+    the quality of the experiment.
   - >-
     The tasks are small and public: simulated systems with hidden laws,
     questions about pictures whose answers the build has verified, and
-    pieces of code whose errors are known. The evidence the path produces is
-    a set of scores that an evaluator computed on tasks whose truth the
-    candidate could not reach, each beside a baseline and with its
-    uncertainty. It is evidence about one configuration on these tasks,
-    never a ranking of language models, and no result of an agent is
-    presented as a discovery.
+    pieces of code whose errors are known. Most lessons use their runs to
+    show a method of evaluation at work, a measure defined, a baseline set
+    beside it, an interval computed; those runs illustrate the method and
+    do not measure a model. Where a page counts outcomes over sessions
+    that were really run, as {slot:AE5} and {slot:AE6} do, it reports what
+    was observed in those sessions under their conditions. The capstone's
+    recorded evaluation is the path's one empirical evaluation of a model,
+    and it too is evidence about one configuration on these tasks, never a
+    ranking of language models. No result of an agent is presented as a
+    discovery.
 
 capstone:
   - >-
@@ -113,10 +137,13 @@ capstone:
     experiments; replays and scores every run itself; sets two comparisons
     without a model beside every task; states an interval over few repeats;
     counts the cost and the failures; freezes the candidate before one
-    sealed final run per task; and finds a regression from the records.
+    sealed final run per task; and finds a regression from the records of
+    two scripted policies, which are not models.
   - >-
     The capstone shows all of this on the recorded live evaluation of one
-    language model within a fixed budget, replayed offline by the build.
+    language model through its provider's API within a fixed budget:
+    development runs, the freeze, and then the sealed runs, all committed
+    and replayed offline by the build.
     Every report keeps one row per task and never combines scores over
     tasks. It is an educational instrument, not a benchmark of record or a
     leaderboard, and it states what it supports with its limits: one

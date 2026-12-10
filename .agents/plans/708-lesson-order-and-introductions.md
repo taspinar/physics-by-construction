@@ -573,9 +573,17 @@ comment as acceptance criteria.
   ends here, and the reading route continues with <the next one>" and
   "<...> begins here; on the reading route it follows <...>", with
   "reading route" linked to the path page's `#order`.
-- **4.3, changed in the implementation.** The atlas allows a slot in one
-  concept only and treats a concept whose only slot is a capstone as the
-  capstone's representative, so `paper-reproduction` cannot hold RR8 alone.
+- **4.3, changed in the implementation.** The atlas's rule for linking
+  slots to concepts (`docs/authoring.md`, "The course atlas"; the validator
+  in `pbc.authoring.atlas`; `tests/unit/test_atlas.py`,
+  `test_every_course_and_path_slot_is_on_the_map_once`): a slot that is not
+  a capstone belongs to exactly one concept of its own course or path; a
+  capstone slot is represented by exactly one concept, the one whose only
+  slot it is, and any other concept of the same area may name it beside its
+  own slots, which makes that concept a member of the capstone. So RR8 may
+  stand in several concepts as their capstone, but `paper-reproduction`
+  cannot hold RR8 alone: it would become a second representative of RR8,
+  which already has one.
   It keeps its identifier and holds RR2 (whose lesson scopes a replication
   of a published result) and RR8; `research-ideas-and-plans` holds RR1 and
   RR8; the new `multi-agent-review` holds RR5 and RR8 with the old

@@ -2266,31 +2266,50 @@ _RECORD_STORAGE_WRITES = """
 # selects, and (with Enter and Space) buttons.
 _CONTROL_KEYS = ("ArrowRight", "ArrowDown", "End", "ArrowLeft", "ArrowUp", "Home")
 _CONTROLS = f"{ENHANCEMENT} :is(input, select, textarea, button, summary, [tabindex])"
+# How many rounds drive_controls runs at most: each operates the controls
+# the rounds before it inserted.
+_CONTROL_ROUNDS = 5
 
 
-def drive_controls(page: Page, selector: str = _CONTROLS) -> int:
+def drive_controls(
+    page: Page, selector: str = _CONTROLS, rounds: int = _CONTROL_ROUNDS
+) -> int:
     """Operate every control of the declared enhancements with the keyboard,
-    as a reader would; returns how many controls there were.
+    as a reader would; returns how many controls were found.
 
-    The controls are the ones the page has once it is loaded, each operated
-    once. Operating one can insert others before the rest (the suggestions
-    of the learner state appear when the lesson panel is toggled); counting
-    by position would then operate some of those instead, depending on how
-    many controls follow them, so a page with and without its widget
-    scripts would be driven differently. A control that operating an
-    earlier one removed is skipped."""
-    controls = page.locator(selector).element_handles()
-    count = len(controls)
-    for control in controls:
-        if not control.is_visible():
-            continue
-        control.focus()
-        for key in _CONTROL_KEYS:
-            page.keyboard.press(key)
-        tag = control.evaluate("element => element.localName")
-        if tag in ("button", "summary"):
-            page.keyboard.press("Enter")
-            page.keyboard.press("Space")
+    The drive goes in rounds. The first operates the controls the page has
+    once it is loaded, each once; every later round operates, once each, the
+    controls that the earlier rounds inserted (a widget that adds a button
+    when its slider moves, or the suggestions of the learner state that
+    appear when the lesson panel is toggled), until a round finds no new
+    control or ``rounds`` have run. A control is marked as operated on the
+    element itself, never by its position: operating one can insert others
+    before the rest, and counting by position would then operate some of
+    those in place of the rest, depending on how many controls follow them,
+    so a page with and without its widget scripts would be driven
+    differently. A control that operating an earlier one removed is
+    skipped."""
+    count = 0
+    for _ in range(rounds):
+        controls = [
+            control
+            for control in page.locator(selector).element_handles()
+            if not control.evaluate("element => element.__pbcDriven === true")
+        ]
+        if not controls:
+            break
+        count += len(controls)
+        for control in controls:
+            control.evaluate("element => { element.__pbcDriven = true; }")
+            if not control.is_visible():
+                continue
+            control.focus()
+            for key in _CONTROL_KEYS:
+                page.keyboard.press(key)
+            tag = control.evaluate("element => element.localName")
+            if tag in ("button", "summary"):
+                page.keyboard.press("Enter")
+                page.keyboard.press("Space")
     return count
 
 

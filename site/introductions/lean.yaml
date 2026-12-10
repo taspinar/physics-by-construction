@@ -7,17 +7,22 @@ sequence: lean
 
 why:
   - >-
-    A simulation shows that a result holds for the cases it ran. A proof
-    shows that it holds for every case its assumptions allow. The Lean
+    A simulation gives numerical evidence for the cases it ran, under the
+    assumptions of its model and within the accuracy of its numerical
+    method. A proof shows that a result holds for every case its
+    assumptions allow. The Lean
     lessons take results that the courses found by computation, state them
     as theorems in Lean 4, and let the machine check each step of the
-    proof, so that what was observed on a few runs becomes a statement
-    about all of them.
+    proof, so that what was observed on a few runs of the model becomes a
+    statement about all of its cases.
   - >-
     They also show what a proof does not reach. A theorem is about the
-    model as written down, never about the world the model describes, and a
-    compiled proof says nothing about a measurement. Keeping those apart is
-    the same discipline the courses ask of every simulation.
+    model as written down, never about the world the model describes. A
+    compiled proof does not show that the model applies to a real system,
+    and it does not validate a measurement: whether a real collision is
+    close enough to elastic, or a measured signal follows the chirp law, is
+    decided by the data and their uncertainty. Keeping those apart is the
+    same discipline the courses ask of every simulation.
 
 questions:
   - >-
@@ -41,15 +46,18 @@ learn:
     Read a statement in Lean 4 with Mathlib and follow a short proof of a
     result that a mechanics lesson computed ({slot:L1}).
   - >-
-    Prove that a collision rule conserves momentum for every mass,
-    velocity, and direction, and that symplectic Euler keeps a modified
-    energy of the oscillator exactly.
+    Prove that the rule of an elastic collision of two hard spheres
+    conserves momentum along every axis, for any two positive masses, any
+    velocities, and any direction of the line of centres, and that
+    symplectic Euler keeps a modified energy of the oscillator exactly, for
+    a positive mass and any time step.
   - >-
     Complete proofs of your own on your machine, from stubs with hints, and
     compare them with the solutions that CI compiles.
   - >-
     Tell what a proof of the chirp law establishes about the model from
-    what it says about a measured signal, which is nothing.
+    what it says about a measured signal: nothing about whether the model
+    fits the signal, which only the data can decide.
   - >-
     Review a proof that a coding agent proposed, and say what each step of
     the work decided.
@@ -78,9 +86,12 @@ order:
 method:
   - >-
     Every theorem is stated and proved in Lean 4 with Mathlib, in modules
-    of the repository that CI compiles; a lesson shows the statement and
-    the proof as they are read from the repository, so the page cannot
-    show a proof that does not compile. A numerical example beside a
+    of the repository. The Lean check of the build compiles every module
+    and fails on a proof left unfinished and on any axiom of the project's
+    own. A lesson reads the statement and the proof from the module when
+    the site is built, and the build stops when that file differs from the
+    one the last passed check compiled. What the check covers is the
+    listing; the prose around it is checked by people. A numerical example beside a
     theorem illustrates it and is labelled as such: it is never offered as
     if it proved the theorem.
   - >-
