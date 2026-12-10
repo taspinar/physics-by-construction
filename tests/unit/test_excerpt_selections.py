@@ -7,26 +7,86 @@ import pytest
 
 from pbc.authoring import excerpt
 from pbc.authoring.excerpt import _location, selection_digest
-from pbc.authoring.excerpt_check import selection_problems, selections
+from pbc.authoring.excerpt_check import _cells, selection_problems, selections
 from pbc.authoring.repository import REPOSITORY_ROOT
 from pbc.mechanics import dynamics
 
 LESSONS = REPOSITORY_ROOT / "site" / "lessons"
-PAGES = sorted(
-    p for p in LESSONS.glob("*/*/index.qmd") if "lines=" in p.read_text("utf-8")
-)
+
+
+def _pages() -> list[Path]:
+    """Every page the build renders, or a lesson is made from, that selects
+    by lines: the lessons, the other pages of the site (the rendering check),
+    and the lesson template; not the lessons alone, or a page outside them
+    passes here and fails the build (CI of 0030899)."""
+    found = [
+        *(REPOSITORY_ROOT / "site").rglob("*.qmd"),
+        *(REPOSITORY_ROOT / "docs").rglob("*.qmd"),
+    ]
+    return sorted(
+        page
+        for page in found
+        if not any(part.startswith(("_", ".")) for part in page.parts)
+        and "lines=" in page.read_text("utf-8")
+    )
+
+
+PAGES = _pages()
+# The documents whose examples select by lines, with the imports the
+# examples leave out: an example is copied as it stands, so its range and
+# its digest are checked like a page's.
+DOCUMENTED = {"docs/authoring.md": "from pbc.mechanics import dynamics\n"}
 
 
 def test_the_pages_have_selections_by_lines():
-    """The check below reads real pages: there are selections to check."""
+    """The check below reads real pages: there are selections to check, in
+    the lessons and outside them."""
     assert sum(len(selections(page)) for page in PAGES) >= 30
+    assert REPOSITORY_ROOT / "site" / "rendering-check.qmd" in PAGES
 
 
-@pytest.mark.parametrize("page", PAGES, ids=lambda p: p.parent.name)
+@pytest.mark.parametrize(
+    "page", PAGES, ids=lambda p: str(p.relative_to(REPOSITORY_ROOT))
+)
 def test_every_selection_holds_the_text_it_was_written_for(page: Path):
     """A change of the source that moves or changes a selected range fails
     here, on every pull request, until an author confirms or moves it."""
     assert selection_problems(page) == []
+
+
+def _selecting_cells(text: str) -> list[str]:
+    return [code for _, code in _cells(text) if "excerpt(" in code and "lines=" in code]
+
+
+def test_every_document_that_selects_by_lines_in_an_example_is_checked():
+    documents = sorted(
+        str(path.relative_to(REPOSITORY_ROOT))
+        for path in (REPOSITORY_ROOT / "docs").rglob("*.md")
+        if _selecting_cells(path.read_text("utf-8"))
+    )
+    assert documents == sorted(DOCUMENTED)
+
+
+@pytest.mark.parametrize("document", sorted(DOCUMENTED))
+def test_every_example_selection_holds_the_text_it_was_written_for(
+    document: str, tmp_path: Path
+):
+    """An example an author copies selects what its text says it does."""
+    cells = _selecting_cells((REPOSITORY_ROOT / document).read_text("utf-8"))
+    page = tmp_path / "example.qmd"
+    page.write_text(
+        "".join(
+            f"```{{python}}\n{code}```\n\n" for code in [DOCUMENTED[document], *cells]
+        ),
+        encoding="utf-8",
+    )
+    assert len(selections(page)) == len(cells)
+    assert selection_problems(page) == []
+    # And it builds: its notes are on the lines it shows.
+    for code in cells:
+        namespace: dict = {}
+        exec(f"from pbc.authoring import excerpt\n{DOCUMENTED[document]}", namespace)
+        exec(code, namespace)
 
 
 def _lines():

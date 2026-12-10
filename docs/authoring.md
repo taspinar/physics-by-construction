@@ -704,8 +704,8 @@ sentence, or the point is one line, say which lines matter:
 #| echo: false
 excerpt(
     dynamics.euler_step,
-    lines=(8, 12),
-    digest="d86666cd4cd9",
+    lines=(13, 17),
+    digest="5e9daf58607a",
     interface=True,
     notes={"x=state.x + state.v * dt,": "The old velocity moves the particle."},
 )
