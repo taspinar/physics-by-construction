@@ -1,11 +1,11 @@
 # The starter of the Scientific Agent Testbench: the project a learner copies
 # and makes their own (products/testbench/starter/README.md).
 #
-# The pin is the `rev` of pbc below: the commit of main that merged this
-# starter's feature (F151 part 2), set by the starter's first pin bump (the
-# follow-up of part 2). The repository's `starters` check runs the tests
-# against its current tree and at the pin (ADR 022 decision 5;
-# docs/products.md, "The starter and its pin").
+# The pin is the `rev` of pbc below: a commit of main on which CI passed in
+# full after this starter's feature merged (F151 part 2 and the repair of
+# pull request 703), set by the starter's second pin bump. The repository's
+# `starters` check runs the tests against its current tree and at the pin
+# (ADR 022 decision 5; docs/products.md, "The starter and its pin").
 [project]
 name = "my-testbench"
 version = "0.1.0"
@@ -14,7 +14,7 @@ requires-python = ">=3.14"
 dependencies = ["pbc"]
 
 [tool.uv.sources]
-pbc = { git = "https://github.com/taspinar/physics-by-construction", rev = "3d9596388cc2a7bd017f4cf8643a94e40e58c2bc" }
+pbc = { git = "https://github.com/taspinar/physics-by-construction", rev = "094f0c11e8d004a11427a3794f9ece7ed6e09aad" }
 
 [dependency-groups]
 dev = ["pytest>=9.2.0"]
