@@ -205,14 +205,16 @@ def test_ignoring_a_suggestion_with_the_keyboard_removes_it_and_it_can_be_shown_
     seed(page, server, COMPLETED)
     page.goto(server.url + PATH_PAGE, wait_until="networkidle")
     items = page.locator("#recommendations .recommendations li")
-    before = items.count()
+    shown = page.locator("#recommendations .recommendations li a")
     title = items.first.locator("a").inner_text()
 
     button = items.first.get_by_role("button", name="Ignore")
     button.focus()
     page.keyboard.press("Enter")
 
-    assert items.count() == before - 1
+    # The suggestion goes at once; when the path has more than the limit,
+    # the next one takes its place, so the count need not fall.
+    assert title not in shown.all_inner_texts()
     assert stored(page)["ignored"]
     page.reload(wait_until="networkidle")
     titles = page.locator("#recommendations .recommendations li a").all_inner_texts()

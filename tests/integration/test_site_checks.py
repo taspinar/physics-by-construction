@@ -1343,6 +1343,37 @@ def test_storage_the_page_itself_uses_is_not_blamed_on_the_widget(
     assert violations == []
 
 
+def test_controls_the_page_inserts_while_driven_are_not_blamed_on_the_widget(
+    make_site: Site, browser: Browser
+):
+    # The page's own enhancement (as the learner panel does with its
+    # suggestions) inserts a control that stores something when it is
+    # operated. Driving by position would reach it only on the page with the
+    # widget, whose control follows it, and blame its write on the widget.
+    page_script = (
+        "<script>document.getElementById('t').addEventListener('click', () => {"
+        " if (document.getElementById('n')) return;"
+        " const n = document.createElement('button'); n.id = 'n'; n.textContent = 'n';"
+        " n.addEventListener('click', () => localStorage.setItem('n', 'v'));"
+        " document.getElementById('t').after(n); });</script>"
+    )
+    site = make_site(
+        body='<div id="p" data-enhancement><button id="t">t</button></div>'
+        '<div id="w" data-enhancement><p>Static text.</p></div>'
+        '<script src="widgets/w.js"></script>' + page_script,
+        # The widget's control exists only with its script.
+        files={
+            "widgets/w.js": "const b = document.createElement('button');"
+            " b.textContent = 'w'; document.getElementById('w').append(b);"
+        },
+    )
+
+    with served(site) as server:
+        violations = site_checks.check_widgets_store_nothing(browser, server, site)
+
+    assert violations == []
+
+
 def test_a_widget_that_only_draws_is_not_reported(make_site: Site, browser: Browser):
     site = make_site(
         body=_WIDGET,

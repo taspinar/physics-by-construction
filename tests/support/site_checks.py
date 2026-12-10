@@ -2270,11 +2270,18 @@ _CONTROLS = f"{ENHANCEMENT} :is(input, select, textarea, button, summary, [tabin
 
 def drive_controls(page: Page, selector: str = _CONTROLS) -> int:
     """Operate every control of the declared enhancements with the keyboard,
-    as a reader would; returns how many controls there were."""
-    controls = page.locator(selector)
-    count = controls.count()
-    for index in range(count):
-        control = controls.nth(index)
+    as a reader would; returns how many controls there were.
+
+    The controls are the ones the page has once it is loaded, each operated
+    once. Operating one can insert others before the rest (the suggestions
+    of the learner state appear when the lesson panel is toggled); counting
+    by position would then operate some of those instead, depending on how
+    many controls follow them, so a page with and without its widget
+    scripts would be driven differently. A control that operating an
+    earlier one removed is skipped."""
+    controls = page.locator(selector).element_handles()
+    count = len(controls)
+    for control in controls:
         if not control.is_visible():
             continue
         control.focus()
