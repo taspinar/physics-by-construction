@@ -999,16 +999,21 @@ class LearningPath:
         return tuple(course for course in COURSES if self.in_course(course))
 
     def in_course(self, course: Course) -> tuple[Lesson, ...]:
-        """The lessons of the course in teaching order: by the order in which
-        the curriculum file lists their slots, then the lessons without a
-        slot in linear order (ADR 013 decision 8)."""
+        """The lessons whose subject is the course, path and Lean lessons
+        included: by the order in which the curriculum file lists their
+        slots, then the lessons without a slot in linear order. This is not
+        the course's teaching sequence, which ``sequence(course.id)`` gives
+        (ADR 013 decision 8 and its addendum); callers use it for the first
+        lesson, for existence, and to order a concept's lessons."""
         return self.taught(
             tuple(lesson for lesson in self.lessons if lesson.course == course.id)
         )
 
     def taught(self, lessons: Sequence[Lesson]) -> tuple[Lesson, ...]:
-        """``lessons`` in teaching order; ``sorted`` is stable, so lessons
-        without a slot keep the linear order."""
+        """``lessons`` by the order of their slots in the curriculum file;
+        ``sorted`` is stable, so lessons without a slot keep the linear
+        order. The teaching sequence of one course or path is
+        ``sequence``."""
 
         def key(lesson: Lesson) -> tuple[int, int]:
             index = self.curriculum.index(lesson.slot) if lesson.slot else None

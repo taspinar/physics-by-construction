@@ -226,8 +226,10 @@ eight courses and in all four paths.
    quantum Q8 before Q7; the method path `autonomous-research` before
    `benchmarking`, whose lessons build on it; the lesson without a slot,
    `equations-from-noisy-trajectories`, fills the new extension slot D14 of
-   `law-discovery`. Prerequisites that no lesson used were removed (D1 of
-   MD1, MD5, MD7, MD9; AI6 of SA8; AST10 of AST5).
+   `law-discovery`. Prerequisites whose knowledge the lesson does not need
+   were removed (D1 of MD1, MD5, MD7, MD9; AI6 of SA8; AST10 of AST5), and
+   kept as related where the lesson reuses the extension's world (D1 on
+   MD1, MD5, and MD9).
 
 The alternative of keeping two orders, the strand order renumbered to
 agree with the curriculum within each course and a check that they agree,
