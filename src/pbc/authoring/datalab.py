@@ -18,9 +18,9 @@ from dataclasses import dataclass
 from html import escape
 from pathlib import Path
 
-from pbc.authoring.repository import repository_url
+from pbc.authoring.repository import REPOSITORY_ROOT, repository_url
 from pbc.authoring.tables import table_markup
-from pbc.authoring.website import PAGE_FILE
+from pbc.authoring.website import PAGE_FILE, SITE_DIRECTORY
 from pbc.authoring.widgets import _raw_html
 from pbc.data import REGISTRY_DIR, SAMPLES_DIR
 from pbc.data.card import load_card
@@ -177,12 +177,18 @@ def data_card(dataset: str) -> DataCard:
 
     Only a dataset with a ``go`` decision has a card a lab may show. Called
     from a cell of a lesson page, the card says which figures of that page
-    are made from the dataset (``#| fig-dataset:``).
+    are made from the dataset (``#| fig-dataset:``). On any other page (the
+    sample page ``site/rendering-check.qmd`` is rendered from ``site/``,
+    where ``index.qmd`` is the home page) the card says nothing about
+    figures, since the file beside it is not the page being rendered.
     """
     card = load_card(REGISTRY_DIR / f"{dataset}.yaml")
     decision = (card.get("decision") or {}).get("value")
     if decision != "go":
         raise ValueError(f"{dataset}: decision is {decision!r}; a lab needs a go")
-    page = Path.cwd() / PAGE_FILE
-    figures = figures_of(dataset, page) if page.is_file() else None
+    directory = Path.cwd().resolve()
+    page = directory / PAGE_FILE
+    lessons = (REPOSITORY_ROOT / SITE_DIRECTORY / "lessons").resolve()
+    in_lesson = lessons in directory.parents and page.is_file()
+    figures = figures_of(dataset, page) if in_lesson else None
     return DataCard(data_card_markup(card, figures))

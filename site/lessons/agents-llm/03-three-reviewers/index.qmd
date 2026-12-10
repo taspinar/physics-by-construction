@@ -454,8 +454,8 @@ checks no reviewer ran says when a panel is too small.
 The section has its own limits. The roles of extraction and implementation
 are scripted, so the page shows that the interfaces hold, not how a model
 would behave inside them. The human step is played by the author, with
-reasons written in advance. And the vote is over four recorded sessions of
-one model in two roles; another panel would tie elsewhere.
+reasons written in advance. And the vote is over four sessions of one model
+in two roles; another panel would tie elsewhere.
 
 ## Exercises
 

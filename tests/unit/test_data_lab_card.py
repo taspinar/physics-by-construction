@@ -113,3 +113,28 @@ def test_the_card_names_only_the_figures_made_from_its_dataset(tmp_path: Path):
     assert "no figure of this page is drawn from this dataset" in data_card_markup(
         card, 0
     )
+
+
+def test_the_card_counts_figures_on_a_lesson_page_only(monkeypatch):
+    """The card reads ``index.qmd`` beside the page. Outside a lesson
+    directory that file is another page: from ``site/`` it is the home page,
+    and the card of the sample page said that none of its figures is drawn
+    from the dataset though one is (review of Issue 707, round 2, MIN1)."""
+    dataset = "npl-onwafer-sparameters"
+    sample = (REPOSITORY_ROOT / "site/rendering-check.qmd").read_text(encoding="utf-8")
+    assert f"#| fig-dataset: {dataset}" in sample
+    monkeypatch.chdir(REPOSITORY_ROOT / "site")
+    markup = data_card(dataset).markup
+    assert "figure" not in markup.split("data/samples/")[1].split("</p>")[0]
+    assert "no figure of this page is drawn from this dataset" not in markup
+
+    lesson = next(
+        page.parent
+        for page in sorted((REPOSITORY_ROOT / "site/lessons").glob("*/*/index.qmd"))
+        if "fig-dataset: aalborg-submerged-bar" in page.read_text(encoding="utf-8")
+    )
+    monkeypatch.chdir(lesson)
+    assert (
+        "the figures of this page that name this dataset"
+        in data_card("aalborg-submerged-bar").markup
+    )

@@ -448,8 +448,9 @@ class Reproduction:
         if not self.live:
             return []
         if self._kinds() not in ([], [PROVIDER]):
+            replayed = self._replayed()[4:]
             differs = (
-                f" {self._replayed()[4:].capitalize()} on this page were not made"
+                f" {replayed[:1].upper()}{replayed[1:]} on this page were not made"
                 " this way: the live run is a new run, with another model and"
                 " through a provider API, neither a repeat of them nor evidence"
                 " about them."

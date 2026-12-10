@@ -169,8 +169,20 @@ holds the directory of another lesson with fixtures and does not list it). An ag
 (`calibration`, `masks`, `uncertainty`, an artifact's `description`), reworded
 without changing a fact or a number: "this spike" becomes "this project's
 inspection", "(dossier)" becomes "(the dataset's notes)", a feature number
-is dropped. What is a registration and stays: `decision`, `rights` (licence,
-answers, the recorded permission and its dates), `source`, `downloads` and
+is dropped. Two further fields the card shows were reworded in the same way
+(corrected after review round 2, MIN2; an earlier version of this plan did
+not name them): the `title` of the three AD3 cards (ad3-bench-2026-11,
+ad3-rlc-pilot, ad3-rlc-coil-followup: the feature number at its start is
+dropped, "the F140 pilot" becomes "the physical pilot") and `source.creator`
+of ad3-bench-2026-11 and ad3-rlc-pilot (a feature number dropped; the
+person, the instrument and the module named are the same). No fact, date,
+number, or identifier of a dataset changes. Not changed, though they still
+name a feature: `rights.figure_credit.short` of ad3-bench-2026-11 ("F145
+bench sessions") and of ad3-rlc-coil-followup ("F155 coil-loss follow-up").
+The card does not show them; they are the credit of figures, and are left
+to F160 with the figures of the labs. What is a registration and stays:
+`decision`, `rights` (licence, answers, the recorded permission and its
+dates), the rest of `source`, `downloads` and
 digests, `notes`, `estimates`, the `attribution` text (the citation the
 rights holder or the owner wrote; on the AD3 cards it names "F140" in the
 title of the owner's own dataset, which stays as the citation is written:
@@ -332,8 +344,10 @@ here where it is prose, or stays with F160.
   lessons", the testbench report behind AE7), `earlier.py`, `evaluate.py`,
   `__main__.py`, `docs/products.md`, `docs/modules/products.md`: the
   products' reports are evaluation artifacts; their wording is left to F160
-  with the report's own regeneration. The page AE7 itself names those runs
-  "Earlier authored runs" (its experiment module).
+  with the report's own regeneration. The page AE7 itself is not reworded: its
+  experiment module calls them "the lessons' earlier recorded runs", and
+  that text stays (corrected after review round 2, S1: an earlier version
+  of this line named a wording that does not exist).
 - `pbc/agents/replay.py` is not changed: it is one of the code files whose
   digests identify the testbench's frozen candidate (`CODE_FILES` of
   `pbc.products.testbench.candidate`); a change unbinds AE7's sealed traces
