@@ -511,13 +511,16 @@ result.show("fig-quantisation")
 ```
 
 [Over `{python} result["draws"]` realised arrays per row, the mean gain
-loss agrees with the expected $\mu^2$ to `{python} result["quantisation-gap"]`
-dB and the mean null depth with the exact expectation to
+loss agrees with the exact expectation to `{python} result["quantisation-gap"]`
+dB and the mean null depth with it to
 `{python} result["quantisation-null-gap"]` dB.]{.claim
 type="numerically-verified" scope="the design beam, quantised phase
 shifters of two to seven bits with random insertion phases"
 evidence="quantisation fig-quantisation"} The remaining gap is the scatter
-of a finite Monte Carlo average. With plain rounding, the
+of a finite Monte Carlo average. The expected gain loss is a little smaller
+than the factor $\mu^2$ alone: the floor $(s - \mu^2)\sum|w_n|^2$ adds
+power toward the receiver as well, not only into the null. With plain
+rounding, the
 `{python} result["lobe-bits"]`-bit errors repeat along the array and add
 coherently into a lobe `{python} result["rounding-lobe"]` dB below the
 peak; with insertion phases, the largest sidelobe averaged over
@@ -549,10 +552,10 @@ fill the null as the exact expectation predicts: the mean null depths agree
 with it to `{python} result["channel-null-gap"]` dB.]{.claim
 type="numerically-verified" scope="the design beam, normal phase errors of
 one to ten degrees rms and amplitude errors of two per cent rms"
-evidence="channel-errors"} The gain hardly suffers, a few hundredths of a
-decibel even at ten degrees; the null suffers first. A deep null is a
-cancellation of sixteen contributions, and any error in any of them is left
-over.
+evidence="channel-errors"} The gain hardly suffers, at most a few
+hundredths of a decibel up to five degrees and about a tenth at ten; the
+null suffers first. A deep null is a cancellation of sixteen contributions,
+and any error in any of them is left over.
 
 ### The choice of phase shifter
 
@@ -562,7 +565,7 @@ brief's share of realised arrays meets the requirement is chosen:
 
 ```{python}
 #| echo: false
-excerpt(experiment.degradation, lines=[(107, 118)])
+excerpt(experiment.degradation, lines=[(106, 117)])
 ```
 
 ```{python}
@@ -667,9 +670,9 @@ result.show("fig-tracking-history")
 result.table("tracking")
 ```
 
-[Wherever the null was placed, the interferer stayed at least
-`{python} result["worst-null"]` dB below the receiver in this realised
-array, at a gain loss of at most `{python} result["worst-gain"]` dB; the
+[Wherever the null was placed, the interferer stayed at
+`{python} result["worst-null"]` dB or less relative to the receiver in this
+realised array, at a gain loss of at most `{python} result["worst-gain"]` dB; the
 null was not feasible while the receiver was between
 `{python} result["window-low"]` and `{python} result["window-high"]`
 degrees, and over the whole pass the requirement held at a share
@@ -708,7 +711,8 @@ requirement by requirement:
    the brief; the error budget was measured at the carrier.
 4. **The price of the null: met by the rule, at a cost.** The rule places
    a null only where it costs at most three decibels, and wherever it was
-   placed on the pass the interferer stayed below the requirement. While
+   placed on the pass of the one realised array tracked, the interferer
+   stayed below the requirement; other realisations were not tracked. While
    the receiver is between `{python} result["window-low"]` and
    `{python} result["window-high"]` degrees no null can be placed at that
    price, so the null requirement holds at a share
