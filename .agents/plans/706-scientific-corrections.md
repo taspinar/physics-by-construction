@@ -29,11 +29,12 @@ Skills: pbc-scientific-visualization@a70b501, pbc-physics-teaching@7f34987
   (capstone). The teaching skill's section 4 (kinds of result kept apart)
   shapes EM9's correction: the exact expectation (a derived property) and
   the Monte Carlo mean (a simulation output) are compared like with like,
-  and the coherent factor mu^2 is named as what it is. Displayed code: two
-  excerpts change by one line each (`gradient_errors` in FL6, the
-  quantisation row of `degradation` in EM9); their form (exact full
-  source, exact selection) and purpose (the numerical method; the
-  comparison with the exact expectation) stay.
+  and the coherent factor mu^2 is named as what it is. Displayed code: one
+  excerpt changes by one line (`gradient_errors` in FL6); its form (exact
+  full source) and purpose (the numerical method) stay. EM9's corrected
+  row of `degradation` lies outside the displayed selection, so the page
+  shows no changed line there; only the line numbers of the decision
+  excerpt shift by one, and it covers the same source lines.
 
 ## Parts and pull requests
 
