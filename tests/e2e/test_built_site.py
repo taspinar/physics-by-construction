@@ -306,7 +306,10 @@ def test_sample_page_renders_every_design_component_with_its_colours(
         ".footer-attribution",
         "figcaption .figure-status",
     ):
-        assert page.locator(selector).first.is_visible(), selector
+        # A component may also stand inside a closed disclosure (the table of
+        # the data card, Issue #707); the page must show it visibly somewhere.
+        shown = page.locator(selector).filter(visible=True)
+        assert shown.count() > 0 and shown.first.is_visible(), selector
 
     def colours(selector: str) -> tuple[str, str]:
         return tuple(
