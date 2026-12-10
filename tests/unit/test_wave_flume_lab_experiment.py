@@ -164,3 +164,18 @@ def test_the_figures_leave_room_in_the_payload_budget_of_the_page(results):
     directory, _ = results
     total = sum(p.stat().st_size for p in directory.glob("fig-*.png"))
     assert total < 750_000, total
+
+
+def test_the_lead_of_the_long_wave_prediction_is_computed_not_a_quarter_period(
+    results,
+):
+    # The page said "a quarter of a period"; the page's own wavenumbers give
+    # (k - k_long) d, about a fifteenth of a period (finding W8-7.1).
+    _, found = results
+    numbers = found["numbers"]
+    lead = float(numbers["lead-long"])
+    expected = (float(numbers["k-linear"]) - float(numbers["k-long"])) * float(
+        numbers["distance"]
+    )
+    assert lead == pytest.approx(expected, rel=0.03)
+    assert float(numbers["lead-long-time"]) < float(numbers["period"]) / 8

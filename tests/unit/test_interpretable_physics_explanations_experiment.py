@@ -110,3 +110,14 @@ def test_a_changed_recording_withdraws_what_rests_on_it(results):
     assert rows["answers"][2] == rows["interval"][2] == "not evaluated"
     assert rows["fit"][2] == rows["dimensions"][2] == "completed"
     assert rows["harder-scene"][2] == "proposed, not evaluated"
+
+
+def test_the_widest_interval_is_named_relative_to_its_prediction(results):
+    # Question 3 has the widest interval in m/s; question 2 the widest
+    # relative to its prediction, which is what the code ranks and the
+    # statement must say (finding SA8-7.2).
+    _, found = results
+    rows = {row[0]: row[1] for row in found["tables"]["report-statements"]["rows"]}
+    assert rows["interval"].startswith(
+        "The model's widest interval relative to its prediction is on question 2:"
+    )

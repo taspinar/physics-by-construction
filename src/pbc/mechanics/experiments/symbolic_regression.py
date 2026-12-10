@@ -315,6 +315,16 @@ def lost_to(searches: list[list[Search]]) -> str:
     return "not lost"
 
 
+def lost_to_the_rival(searches: list[list[Search]], rival) -> str:
+    """The form the noisy searches lose the law to, which must be ``rival``,
+    the nearest simpler form the clean search predicts: the page names the
+    two as one form."""
+    lost = lost_to(searches)
+    if lost != rival.shape:
+        raise ValueError(f"the law is lost to {lost}, not to the rival {rival.shape}")
+    return lost
+
+
 def grammars(
     experiment: Experiment, variables: dict, periods: np.ndarray
 ) -> dict[str, list[int]]:
@@ -345,7 +355,7 @@ def grammars(
         ]
         chosen[name] = [sum(right_form(s) for s in level) for level in searches]
         if key == "quarter":
-            experiment.number("quarter-lost-to", lost_to(searches))
+            lost_to_the_rival(searches, rival)
         rows.append(
             (
                 name,

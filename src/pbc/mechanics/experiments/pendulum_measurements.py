@@ -1004,9 +1004,9 @@ def draw_damping(fits: dict[str, list[DampingFit]]) -> Figure:
 
 
 def amplitude_exercise() -> None:
-    """Exercise 1: how much longer the period is at 44 degrees than at small
+    """Exercise 1: how much longer the period is at 46 degrees than at small
     amplitude, exactly and from the first term of the series."""
-    amplitude = np.radians(44.0)
+    amplitude = np.radians(46.0)
     ratio = pendulum_period(1.0, amplitude, G) / pendulum_period(1.0, 0.0, G)
     print(f"exact ratio of the periods: {ratio:.4f}")
     print(f"with the first correction term only: {1 + amplitude**2 / 16:.4f}")

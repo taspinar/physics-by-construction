@@ -72,6 +72,8 @@ lab_velocities = (0.8, -0.4)  # along x, before the collision
 frames = [-0.6, -0.3, 0.0, 0.3, 0.6, 0.9]  # velocities of the observers along x
 # endregion: collision
 
+OBSERVERS = np.linspace(-0.95, 0.95, 191)  # the observers of the figure, in c
+
 # region: limit
 betas = [1e-3, 3e-3, 1e-2, 3e-2, 0.1, 0.3]
 # endregion: limit
@@ -290,14 +292,16 @@ def collision(experiment: Experiment):
     return np.array(newtonian), largest, before, after
 
 
-def draw_collision(newtonian_at) -> Figure:
+def draw_collision(newtonian_at, relativistic_at) -> Figure:
     """The change of the total Newtonian momentum of the collision against
-    the observer's velocity, beside the change of the relativistic momentum."""
-    w = np.linspace(-0.95, 0.95, 191)
+    the observer's velocity, beside the change of the relativistic momentum,
+    both computed for every observer of ``OBSERVERS``."""
+    w = OBSERVERS
     with figure_style():
         fig, ax = plt.subplots(figsize=figsize("line"))
-        ax.axhline(
-            0.0,
+        ax.plot(
+            w,
+            relativistic_at(w),
             color=FIGURE_COLOURS[0],
             linestyle="--",
             label="relativistic momentum m gamma v\n(conserved)",
@@ -334,6 +338,32 @@ def newtonian_change(before, after, w):
         b, a = velocity(before @ matrix.T)[:, 0], velocity(after @ matrix.T)[:, 0]
         out.append(np.sum(m * a) - np.sum(m * b))
     return np.array(out)
+
+
+def relativistic_change(before, after, w):
+    """The change of the total relativistic momentum (the x component of the
+    total four-momentum) of the collision seen by observers moving with each
+    velocity of the array ``w``."""
+    out = []
+    for speed in np.atleast_1d(w):
+        matrix = boost([speed, 0.0, 0.0])
+        b, a = before @ matrix.T, after @ matrix.T
+        out.append(a.sum(axis=0)[1] - b.sum(axis=0)[1])
+    return np.array(out)
+
+
+def every_observer(before, after):
+    """For every observer of ``OBSERVERS``: the largest change of the total
+    four-momentum in the collision, and the largest relative difference of
+    the invariant mass from the lab's."""
+    lab_mass = float(invariant_mass(before.sum(axis=0)))
+    change, spread = 0.0, 0.0
+    for speed in OBSERVERS:
+        matrix = boost([speed, 0.0, 0.0])
+        b, a = before @ matrix.T, after @ matrix.T
+        change = max(change, np.max(np.abs(a.sum(axis=0) - b.sum(axis=0))))
+        spread = max(spread, abs(float(invariant_mass(b.sum(axis=0))) / lab_mass - 1))
+    return change, spread
 
 
 def low_speed(experiment: Experiment):
@@ -454,9 +484,15 @@ def run() -> Experiment:
 
     newtonian, largest, before, after = collision(experiment)
     assert largest < 1e-12 and np.min(np.abs(newtonian)) > 0.05
+    # The claim's scope is every observer of the figure, not only the table's.
+    assert max(every_observer(before, after)) < 1e-12
     experiment.figure(
         "fig-collision",
-        partial(draw_collision, partial(newtonian_change, before, after)),
+        partial(
+            draw_collision,
+            partial(newtonian_change, before, after),
+            partial(relativistic_change, before, after),
+        ),
     )
     lab = velocity(after)[:, 0]
     experiment.number("after-light", lab[0], ".4f")

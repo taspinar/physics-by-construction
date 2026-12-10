@@ -675,11 +675,15 @@ result.table("period-lag")
 excerpt(experiment.run, region="bottom-speed")
 ```
 
-[The lag grows in proportion to the number of swings for every
-method]{.claim type="numerically-verified" scope="the three stable methods,
-the amplitude and the step of the example" evidence="period-lag"}:
-the simulated period differs from the exact one by a fixed fraction, and
-the error accumulates. For velocity Verlet the energy band is
+[The lag grows in proportion to the number of swings for both symplectic
+methods]{.claim type="numerically-verified" scope="symplectic Euler and
+velocity Verlet, the amplitude and the step of the example"
+evidence="period-lag"}: the simulated period differs from the exact one by a
+fixed fraction, and the error accumulates. The classical Runge-Kutta method
+does not follow that rule, and its lag is too small for the digits of the table
+to show how: [it changes sign over the first swings and then grows with the square of their number, because its
+energy, and with it the amplitude and the period, falls a little at every
+swing]{.not-verified}. For velocity Verlet the energy band is
 `{python} result["symplectic-over-verlet"]`
 times narrower than that of symplectic Euler, and the lag is about the same
 size with the opposite sign. After the last passage both bobs are off in time, by

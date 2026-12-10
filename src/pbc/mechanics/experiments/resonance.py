@@ -297,7 +297,7 @@ def run() -> Experiment:
     experiment.number("b-over-m", b / mass, ".3f")
     experiment.number("q-from-width", w0 / width, ".2f")
     experiment.number("q", q, ".2f")
-    experiment.number("q-difference", abs(w0 / width / q - 1.0), ".0%")
+    experiment.number("q-difference", abs(w0 / width / q - 1.0), ".1%")
 
     rows = settling(experiment)
     experiment.number("settling-decays-1", rows[0][1] / rows[0][2], ".1f")

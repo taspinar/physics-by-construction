@@ -827,6 +827,14 @@ def run() -> Experiment:
         ".2f",
     )
     experiment.number("distance", GAUGE_X[TO_GAUGE] - GAUGE_X[FROM_GAUGE], ".2f")
+    # The lead of the long-wave prediction over linear theory between the two
+    # gauges, from the phases both accumulate along the bed.
+    linear, long_wave = predicted_phases()
+    lead = (linear - long_wave)[GAUGES.index(TO_GAUGE)] - (linear - long_wave)[
+        GAUGES.index(FROM_GAUGE)
+    ]
+    experiment.number("lead-long", lead, ".2f")
+    experiment.number("lead-long-time", lead / OMEGA, ".2f")
     experiment.number(
         "delay-long-ms",
         1000

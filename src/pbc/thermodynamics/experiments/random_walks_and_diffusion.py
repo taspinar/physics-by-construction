@@ -154,27 +154,33 @@ def radial_check(experiment: Experiment, runs) -> list:
     return rows
 
 
-def doubled_step(experiment: Experiment, mean_d) -> None:
+def doubled_step(experiment: Experiment, mean_d, error_d) -> None:
     """Exercise 1: the diffusion coefficient of the doubled step in units of
-    the first; record the table."""
+    the first, measured with walks of other seeds; record the table."""
+    # Other seeds than the first runs: with the same seeds every doubled path
+    # would be exactly twice the first, and the ratio four by construction.
+    seeds = range(len(SEEDS), 2 * len(SEEDS))
     doubled = [
         random_walks(N_WALKERS, N_STEPS, 2.0 * STEP, np.random.default_rng(seed))
-        for seed in SEEDS
+        for seed in seeds
     ]
     doubled_d = np.array(
         [diffusion_coefficient(times, mean_squared_displacement(p)) for p in doubled]
     )
     mean_2, error_2 = mean_and_error(doubled_d)
+    ratio = mean_2 / mean_d
+    error = ratio * np.hypot(error_2 / mean_2, error_d / mean_d)
     experiment.table(
         "doubled-step",
-        [(mean_2 / mean_d, 4.0, error_2 / mean_d)],
+        [(ratio, 4.0, error)],
         [
             ("measured ratio", "", ".2f"),
             ("predicted ratio", "", ".1f"),
             ("standard error of the ratio", "", ".2f"),
         ],
         "The measured diffusion coefficient of the doubled step in units of the "
-        "first, with the predicted ratio.",
+        "first, with the predicted ratio; the doubled walks come from other "
+        "seeds, and the standard error combines those of both runs.",
     )
 
 
@@ -223,7 +229,7 @@ def run() -> Experiment:
     experiment.number("wrong", wrong, ".0f")
     rows = radial_check(experiment, runs)
     experiment.number("largest-difference", max(row[4] for row in rows), ".1f")
-    doubled_step(experiment, mean_d)
+    doubled_step(experiment, mean_d, error_d)
     on_a_line(experiment)
     return experiment
 

@@ -276,3 +276,16 @@ def test_the_figures_leave_room_in_the_payload_budget_of_the_page(results):
     directory, _ = results
     total = sum(p.stat().st_size for p in directory.glob("fig-*.png"))
     assert total < 525_000, total
+
+
+def test_the_proton_exercise_reads_the_fitted_rydberg_constant(capsys):
+    # The solution typed R and its error; it reads them from the fit, so a
+    # changed result changes the answer (finding Q7-8.1).
+    from types import SimpleNamespace
+
+    from pbc.quantum.experiments import atomic_spectroscopy as lab
+
+    lab.proton_exercise(SimpleNamespace(r=lab.R_INF / (1 + lab.ME_OVER_MP), r_err=10.0))
+    printed = capsys.readouterr().out
+    assert f"m_p/m_e from R: {1 / lab.ME_OVER_MP:.0f}" in printed
+    assert "from the 10 1/m alone" in printed

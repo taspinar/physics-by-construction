@@ -148,7 +148,7 @@ evaluator, which recomputes `{python} result["plain-error"]` from its
 replayed run, and the claim that the plain model recovers the gravity
 is `{python} result["plain-claim-status"]`.]{.claim
 type="numerically-verified" scope="the projectile task of the benchmark,
-the committed runs of EV2 and EV3" evidence="ae4-scoring"} The report is
+the committed runs of AE2 and AE3" evidence="ae4-scoring"} The report is
 still in the ledger, word for word; it is never an input.
 
 The agent's resources are counted from its replay too. The evaluator
@@ -224,7 +224,7 @@ error of
 `{python} result["selected-sealed"]` on the sealed split, still within
 the tolerance of `{python} result["sealed-tolerance"]`; the other two runs
 were never scored on the sealed split.]{.claim type="numerically-verified"
-scope="the three recorded runs of D2 on the spring, one sealed split"
+scope="the three recorded runs of MD1 on the spring, one sealed split"
 evidence="ae4-sealed"} Two effects make it larger, and this one run cannot
 tell them apart. The sealed times are later, and a small error in the
 angular frequency puts the phase further off the longer the spring swings.

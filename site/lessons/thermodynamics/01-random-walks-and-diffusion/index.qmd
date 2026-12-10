@@ -356,6 +356,9 @@ The coefficient depends on the step through its square.
 
 ::: {.solution}
 The prediction is $\ell^2/(4\tau)$, so doubling $\ell$ multiplies it by four.
+The doubled walks are drawn from other seeds than the first runs: with the same
+seeds every doubled path would be exactly twice the first, and the ratio four
+by construction rather than by measurement.
 
 ```{python}
 #| echo: false
