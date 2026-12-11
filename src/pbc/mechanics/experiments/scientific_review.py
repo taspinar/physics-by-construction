@@ -2,7 +2,7 @@
 
 Three reviewers, each with its own allowlist of checks
 (``pbc.agents.review_lab``), review two pieces of code that claim to be
-symplectic Euler; their recorded runs are replayed and their verdicts are
+symplectic Euler; their authored runs are replayed and their verdicts are
 taken from the recomputed checks. Run it as a program to write the figure
 and numbers of the page:
 
@@ -50,6 +50,9 @@ LIVE = "pbc.agents.review_lab"
 LESSON = REPOSITORY_ROOT / "site/lessons/agents-llm/03-three-reviewers"
 # The recorded panel sessions of lesson AE6, replayed where they are.
 PANEL = REPOSITORY_ROOT / PANEL_DIRECTORY
+# The pages whose fixtures this page replays: the last section names their
+# origin from them (``pbc.authoring.reproduce``).
+FIXTURE_PAGES = (LESSON, PANEL)
 
 
 class Boaster:

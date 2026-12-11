@@ -41,7 +41,7 @@ from pbc.figure_language import figsize, figure_style, finish
 from pbc.mechanics.experiments import design_strategies
 
 # The live run of the lesson: a model, its key, and the extra openai.
-LIVE = "pbc.agents.design_lab"
+LIVE = "pbc.agents.design_lab --rig full"
 
 # The recorded campaigns, next to the page that shows them.
 LESSON = REPOSITORY_ROOT / "site/lessons/agents-llm/04-an-experimental-design-agent"
@@ -170,9 +170,9 @@ def run() -> Experiment:
     recording, full_run, assessment = replay_rig("full", LESSON)
     slow_recording, slow_run, slow_assessment = replay_rig("slow", LESSON)
     # endregion: replay
-    experiment.display("full-run", RunDisplay(recording, full_run, authored=True))
+    experiment.display("full-run", RunDisplay(recording, full_run))
     experiment.display("full-assessment", AssessmentDisplay(assessment))
-    experiment.display("slow-run", RunDisplay(slow_recording, slow_run, authored=True))
+    experiment.display("slow-run", RunDisplay(slow_recording, slow_run))
     experiment.display("slow-assessment", AssessmentDisplay(slow_assessment))
 
     with experiment.capture("what-the-agent-says"):

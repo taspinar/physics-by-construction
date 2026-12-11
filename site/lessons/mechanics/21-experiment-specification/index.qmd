@@ -212,7 +212,7 @@ a number in another unit is not measured against the bounds.
 
 ```{python}
 #| echo: false
-excerpt(specification._against_the_action, lines=(19, 37))
+excerpt(specification._against_the_action, lines=(19, 37), digest="d3b996a3b40e")
 ```
 
 ### The scripted route
@@ -248,7 +248,7 @@ simulated.
 
 ```{python}
 #| echo: false
-excerpt(experiment.refusals, lines=(4, 11))
+excerpt(experiment.refusals, lines=(4, 11), digest="17048a6d3efa")
 ```
 
 ```{python}

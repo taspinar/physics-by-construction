@@ -22,6 +22,7 @@ One line per module, from the first sentence of its docstring, written by
 - `pbc.authoring.educators`: Instructor packs: the part of a pack that is read from the repository.
 - `pbc.authoring.evidence`: The evidence map: every typed claim of the site with its evidence.
 - `pbc.authoring.excerpt`: Display the source of a function or class of `pbc` by reference.
+- `pbc.authoring.excerpt_check`: Check the selections by lines of the lesson pages without a build.
 - `pbc.authoring.exercises`: Lean exercises: stubs outside the checked library, solutions inside it.
 - `pbc.authoring.figure_credits`: The caption of a figure that declares its provenance (Issue #524).
 - `pbc.authoring.glossary`: The glossary and the "Before you begin" block of a lesson.

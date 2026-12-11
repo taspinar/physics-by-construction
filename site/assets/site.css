@@ -567,20 +567,25 @@ pre.sourceCode {
 
 /* The last section (the experiment or the proof check) opens with one
    sentence, and the Lean evidence with a short summary; both keep the full
-   listing in a closed details element (F174). */
+   listing in a closed details element (F174). A data card is closed in the
+   same way, so it does not stand open before the lab's first observation
+   (Issue #707). */
 .reproduce-details,
-.lean-evidence-details {
+.lean-evidence-details,
+.data-card-details {
   margin-top: 0.75rem;
 }
 
 .reproduce-details > summary,
-.lean-evidence-details > summary {
+.lean-evidence-details > summary,
+.data-card-details > summary {
   font-weight: 600;
   cursor: pointer;
 }
 
 .reproduce-details[open] > summary,
-.lean-evidence-details[open] > summary {
+.lean-evidence-details[open] > summary,
+.data-card-details[open] > summary {
   margin-bottom: 0.75rem;
 }
 

@@ -82,7 +82,7 @@ one line; `e` and `s` are the strain and the stress as arrays:
 
 ```{python}
 #| echo: false
-excerpt(stress_strain.offset_crossing, lines=[(1, 7), (15, 21)])
+excerpt(stress_strain.offset_crossing, lines=[(1, 7), (15, 21)], digest="2ef58666b598")
 ```
 
 The Source link alone, as a lesson shows it for the function that draws a

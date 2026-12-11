@@ -285,7 +285,7 @@ residual spectrum, each frequency weighted by its uncertainty:
 
 ```{python}
 #| echo: false
-excerpt(firas.fit, lines=(15, 24))
+excerpt(firas.fit, lines=(15, 24), digest="1406b8f31b44")
 ```
 
 The covariance of the scaled design matrix gives the statistical standard

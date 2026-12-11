@@ -55,8 +55,8 @@ one of two pieces of code. One piece is the symplectic Euler stepper of the
 course. The other is a variant with a fault that a reader could miss. The
 reviewers do not know which is which, and they do not see each other's work.
 
-What the page shows is what the build recomputed. The reviewers' words are a
-recording; every check they asked for is run again, and the verdicts below come
+What the page shows is what the build recomputed. The reviewers' words are an
+authored example; every check they asked for is run again, and the verdicts below come
 from those runs.
 
 ## Assumptions
@@ -80,8 +80,9 @@ from those runs.
    for a force that depends on the velocity could pass every check here. The
    contract says what to add for a new model, and the evidence reviewer is
    asked to say what its evidence does not cover.
-6. **A recording is a record.** It shows what one model once did with this
-   task. The numbers in it are checked; the reasoning is not.
+6. **A fixture is a record.** Here it holds messages that Claude wrote for
+   this task in a Claude Code session, as an example; it does not show what a
+   model does on its own. The numbers in it are checked; the reasoning is not.
 
 ## Three jobs, one rule {#explanation}
 
@@ -186,10 +187,12 @@ The second function is wrong on purpose: it is in the gallery of faulty
 steppers of the earlier lesson, the only module outside the lessons and tests
 that imports it is the one that sets up this review.
 
-### The three recorded runs
+### The three authored runs
 
-The cell replays the three recordings. The model's messages are the recorded
-ones; each tool result is computed by this build, now.
+The cell replays the three fixtures. Claude wrote the reviewers' messages in
+a Claude Code session; no model produced them through a provider API, so they
+are examples of the method, not measurements of a model. Each tool result is
+computed by this build, now.
 
 ```{python}
 #| echo: false
@@ -234,7 +237,7 @@ hundred periods.
 
 ### A reviewer cannot talk its way past the build
 
-The recorded reviewers wrote honest summaries. A model need not. The cell below
+The reviewers of the examples wrote honest summaries. A model need not. The cell below
 plays a reviewer that calls the check on piece 2 and then says the piece
 passes every check; the verdict is read from the result of the call.
 
@@ -255,9 +258,9 @@ print(result.output("boasting-reviewer"), end="")
 
 ### The replay keeps the page honest
 
-The replay compares every recomputed result with the recorded one, to a
+The replay compares every recomputed result with the stored one, to a
 relative and absolute difference of `{python} result["tolerance"]`. If a check
-of the contract changes, a recording is no longer a recording of what the code
+of the contract changes, a fixture no longer holds what the code
 does. Here the tolerance of the exact checks is made tighter than round-off,
 and the physics reviewer is replayed.
 
@@ -272,7 +275,7 @@ print(result.output("stricter-check"), end="")
 ```
 
 The build would fail with that message. The maintainer then runs the reviewers
-live, reads the new runs, and commits the new recordings.
+live, reads the new runs, and commits them as new fixtures.
 
 ### What the evidence reviewer saw
 
@@ -321,8 +324,10 @@ uv run --extra openai python -m pbc.agents.review_lab
 It runs the three reviewers one after the other and prints each message and
 tool call. A live run will differ in its words and perhaps in the order of its
 calls; the numbers of the checks it asks for are the numbers on this page, and
-the verdicts follow from them. The maintainer records the fixtures of this page
-with `--record`, reads the files, and commits them.
+the verdicts follow from them. The committed fixtures of this page were
+written by Claude in a Claude Code session, not recorded from a live run.
+With `--record` the command would write new fixtures through the provider
+API: recorded runs, which the page would then label as such.
 
 ## Roles, a human step, and checks instead of votes {#investigation-roles}
 
@@ -335,7 +340,7 @@ reviewers is not their majority.
 
 The kind of evidence differs by part, and the section says which at each
 step. The extraction and the implementation are played here by the author's
-code, not by models. The review is the three recorded runs above, replayed.
+code, not by models. The review is the three authored runs above, replayed.
 The vote at the end counts the decisions of four recorded sessions of
 another lesson, replayed as well. No model runs in this build.
 
@@ -387,7 +392,7 @@ print(result.output("implementer-reads-the-verdicts"), end="")
 
 The extraction is checked as well. It must quote, for each property of the
 claim, the words of the handover it rests on, and a quote the handover does
-not contain is refused; the claim must also be the one the recorded
+not contain is refused; the claim must also be the one the authored
 reviewers were given, or their replay would review something else.
 
 ### The human step {#the-human-step}

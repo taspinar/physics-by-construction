@@ -50,12 +50,11 @@ artifacts:
 - name: '*_B.csv (dense gauges), */inputFiles/*'
   type: modelled-reference
   description: Dense-gauge simulated series (150 gauges, 149 for D-SPH) and the solver input files. The
-    B files are not used; the i-VoF and D-SPH input files were read by F74 for the geometry (see coordinates)
+    B files are not used; the i-VoF and D-SPH input files were read for the geometry (see coordinates)
     and are not committed.
 calibration: The Readme.pdf of the archive states that the repetitions were aligned on the gauge-1 signal
   to reduce trigger-time uncertainty and that the numerical series were upsampled and aligned to the experiment
-  on gauge 1; gauge calibration and the uncertainty analysis are in the source paper, which this spike
-  did not read.
+  on gauge 1; gauge calibration and the uncertainty analysis are in the source paper, which this project did not read.
 schema: 'CSV with a gauge-number row, a header row (''time [s]'', then ''rep n [m]'', ''mean [m]'', ''expanded
   unc [m]'' per gauge for the experiment; ''surface elevation [m]'' per gauge for a model), then numeric
   rows. Experiment: 7 columns per gauge; model: 1 column per gauge.'

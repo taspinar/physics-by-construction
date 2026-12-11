@@ -195,15 +195,15 @@ result.table("ev3-entries")
 
 [On each of the three systems, the plain model's claim does not predict the
 held-out settings within the tolerance.]{.claim type="numerically-verified"
-scope="one recorded run per system, the simulated systems of the benchmark"
+scope="one model session per system, the simulated systems of the benchmark"
 evidence="ev3-entries replay-plainprojectile replay-plainoscillator
-replay-plaincentral"} The model's knowledge gives it the form of
-each law; it cannot give it the hidden value. The experiments are what find
+replay-plaincentral"} In these sessions what the model already knew gave
+its claims the form of each law; it cannot give the hidden value. The experiments are what find
 that value, so on these systems the tools are not optional.
 
 [With the same budget allowed, least squares on a grid and at random settings
 recover the law on all three systems, and the agent on two.]{.claim
-type="numerically-verified" scope="one recorded agent run per system and one
+type="numerically-verified" scope="one model session of the agent per system and one
 seed per baseline, the simulated systems of the benchmark"
 evidence="ev3-entries ev3-tally"} The agent's failure is the spring, where its
 readings supported a recovery (the benchmark lesson shows the fit) and its
@@ -286,7 +286,7 @@ result.table("ev3-knowledge")
 on a grid, also told the form, with the same budget, are comparable, and
 both recover the law; the check refuses every pair whose stated prior
 knowledge or budget differs.]{.claim type="numerically-verified"
-scope="one recorded agent run per system and condition, one seed per
+scope="one model session of the agent per system and condition, one seed per
 baseline, the simulated systems of the benchmark" evidence="ev3-knowledge"}
 The pair on the spring measures the value of being told the form, not the
 agent against least squares: the agent told the form recovered it as well.

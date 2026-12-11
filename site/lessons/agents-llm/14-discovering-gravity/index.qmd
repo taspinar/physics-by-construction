@@ -229,7 +229,7 @@ result.table("d4-score")
 
 [The agent's law is scored `{python} result["outcome"]` by the transfer test,
 with a transfer error that is exactly zero.]{.claim
-type="numerically-verified" scope="one recorded run, one seed, the simulated
+type="numerically-verified" scope="one model session, one seed, the simulated
 laboratory and the three orbits of the transfer" evidence="d4-score replay"}
 It spent `{python} result["probes"]` of the `{python} result["budget"]`
 probes: a design that changed one factor at a time by a factor of ten, then
@@ -256,7 +256,7 @@ result.table("d4-agent-readings")
 
 [Every claimed parameter lies within two standard errors of the fit to the
 agent's own readings, and that fit is consistent with the noise.]{.claim
-type="numerically-verified" scope="the agent's readings of the recorded run"
+type="numerically-verified" scope="the agent's readings of the model session"
 evidence="d4-agent-readings"} Its chi-square is `{python} result["agent-chi2"]`
 for `{python} result["agent-dof"]` degrees of freedom (consistent:
 `{python} result["agent-fit-consistent"]`), and the fit itself passes the

@@ -333,8 +333,12 @@ def test_a_change_of_the_claim_text_fails_the_replay():
 
 
 def test_authored_fixtures_are_not_called_recorded_runs():
+    """The label comes from the registry of origins: SA7's hunts were written
+    by the implementer, so they are authored examples (Issue #707)."""
     recording, transcript, _ = replay_hunt("false", LESSON)
-    text = RunDisplay(recording, transcript, authored=True)._repr_markdown_()
-    assert "Authored example, not a recorded model run" in text
+    text = RunDisplay(recording, transcript)._repr_markdown_()
+    assert "Authored example, not a model run" in text
+    assert "no model ran the loop" in text
+    assert "no conclusion about a model's behaviour rests on it" in text
     assert "(recorded)" not in text
     assert "Recorded run" not in text

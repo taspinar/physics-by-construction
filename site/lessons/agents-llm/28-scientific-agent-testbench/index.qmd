@@ -220,7 +220,7 @@ than `k` times the combined spread of the repeats, is a regression:
 
 ```{python}
 #| echo: false
-excerpt(regression._unit_change, lines=[(12, 23), (35, 45)])
+excerpt(regression._unit_change, lines=[(12, 23), (35, 45)], digest="7b0e7120ff14")
 ```
 
 Two evaluations under different evaluator or protocol versions, or of

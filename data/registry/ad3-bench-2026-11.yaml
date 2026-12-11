@@ -1,10 +1,9 @@
 id: ad3-bench-2026-11
-title: F145 bench sessions, 27 series RLC campaigns and 2 LED-pair campaigns on an Analog Discovery 3, 2026-11-25
-  and 2026-11-26
+title: Bench sessions, 27 series RLC campaigns and 2 LED-pair campaigns on an Analog Discovery 3, 2026-11-25 and 2026-11-26
 source:
   url: https://github.com/taspinar/physics-by-construction/issues/614#issuecomment-7210910945
   creator: Ahmet Taspinar (the project's owner, at the bench), with the campaign command of the Autonomous Physics
-    Lab (pbc.products.physics_lab, F145) run by the supervising agent session
+    Lab (pbc.products.physics_lab) run by the supervising agent session
   version: 'Version 1.0.0 of the packaged dataset (data/publish/ad3-bench-2026-11.toml): the exports of the 3 series
     RLC campaigns of 2026-11-25, the 24 of 2026-11-26, and the 2 LED-pair campaigns of 2026-11-26, as the product
     wrote them, with the device serial replaced by AD3-001'
@@ -66,7 +65,7 @@ artifacts:
 calibration: 'The device''s factory calibration, not adjusted (each run record says so). Channel 1 on the 5 V range,
   channel 2 on the 50 V range, both against ground; the relative gain and phase of the two ranges are not documented
   and were not measured. The parts are nominal (R 100 ohm, L 1 mH, C 10 nF; the LED pair two red 5 mm LEDs behind
-  100 ohm); no part was measured with a multimeter (reserved for F155, Issue #619).'
+  100 ohm); no part was measured with a multimeter (left to the coil-loss follow-up).'
 schema: 'Per campaign, under exports/<export>/: run.json (one JSON object: product, kind, route, status, segment, plan,
   run, execution_modes, evaluation, verdict, invalid, candidate_answer, comparison, evidence), measurements.csv (the
   columns record, protocol, stage, setting, basis, valid, note, and the numbers of the protocol), evidence.json (the

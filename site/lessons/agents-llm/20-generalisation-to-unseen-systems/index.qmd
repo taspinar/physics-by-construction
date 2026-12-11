@@ -206,7 +206,7 @@ result.table("d12-score")
 ```
 
 [The agent's law is scored `{python} result["outcome"]` on the four scored
-worlds.]{.claim type="numerically-verified" scope="one recorded run, one
+worlds.]{.claim type="numerically-verified" scope="one model session, one
 seed, the simulated force and the four scored worlds" evidence="d12-score
 replay"} It spent `{python} result["probes"]` of the
 `{python} result["budget"]` probes. It checked that the force is
@@ -231,7 +231,7 @@ result.table("d12-never-probed")
 [Every probe of the run lies within the bounds of the controls, no probe
 lies on a setting of a held-out world, and the farther, heavier, and closer
 worlds lie wholly outside the bounds.]{.claim type="numerically-verified"
-scope="the recorded run's accepted probes and the held-out worlds of the
+scope="the model session's accepted probes and the held-out worlds of the
 protocol" evidence="d12-never-probed"} All probes inside the bounds:
 `{python} result["probes-inside"]`; held-out settings probed:
 `{python} result["probes-on-held-out"]`. The interpolation world lies inside
@@ -271,7 +271,7 @@ The errors are computed by this build from the claims and the hidden law.
 `{python} result["agent-worst-world"]` world, and in the closer world every
 claim, the agent's and the baselines', fails the tolerance, the smallest
 error there being `{python} result["closer-smallest"]`.]{.claim
-type="numerically-verified" scope="the recorded run, the baselines of one
+type="numerically-verified" scope="the model session, the baselines of one
 seed, the five held-out worlds" evidence="d12-suite fig-generalisation"}
 The least-squares fits pass every scored world by a wide margin, and so
 does the agent; for each of them the farther distances and the orbits,

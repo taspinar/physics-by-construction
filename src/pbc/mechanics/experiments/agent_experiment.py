@@ -1,8 +1,8 @@
 """The experiment of the lesson "An agent runs an experiment".
 
 The allowlist that stands between a language model and the projectile
-simulation (``pbc.agents.projectile_lab``), and the replay of a recorded
-run: every tool call of the recording runs again, without a model and
+simulation (``pbc.agents.projectile_lab``), and the replay of an authored
+run: every tool call of the fixture runs again, without a model and
 without a credential, and the evidence is checked independently. Run it as
 a program to write the figures and numbers of the page:
 
@@ -156,10 +156,10 @@ def draw_replay_check() -> Figure:
     """What the replay compares, as a sketch."""
     fig, ax = diagrams.canvas(6.4, 3.4, (-0.2, 12.6), (-1.0, 4.4))
     diagrams.state_box(
-        ax, (1.4, 3.4), "recorded messages", width=2.8, height=0.8, colour=0
+        ax, (1.4, 3.4), "fixture messages", width=2.8, height=0.8, colour=0
     )
     diagrams.state_box(
-        ax, (1.4, 0.6), "recorded results", width=2.8, height=0.8, colour=0
+        ax, (1.4, 0.6), "fixture results", width=2.8, height=0.8, colour=0
     )
     diagrams.state_box(
         ax, (5.4, 3.4), "allowlist + simulation", width=3.2, height=0.8, colour=1
@@ -389,7 +389,7 @@ def draw_bounded_protocol() -> Figure:
 
 
 def bounded_routes(experiment: Experiment, transcript) -> tuple:
-    """The protocol check of the recorded agent run and of the scripted
+    """The protocol check of the bounded model session and of the scripted
     route, each through a fresh allowlist with the same budget and the same
     injected failure; record the tables and return both routes' runs."""
     # region: routes

@@ -69,6 +69,9 @@ AE6 = (
     / "site/lessons/agents-llm/24-failure-analysis-and-reviewer-evaluation"
 )
 AI4 = REPOSITORY_ROOT / "site/lessons/agents-llm/03-three-reviewers"
+# The pages whose fixtures this page replays: the last section names their
+# origin from them (``pbc.authoring.reproduce``).
+FIXTURE_PAGES = (AE6, AI4)
 
 # AI4's two pieces as cases: what they are is known from its page.
 AI4_CASES = {

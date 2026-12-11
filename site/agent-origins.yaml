@@ -1,0 +1,1394 @@
+# The origin of every replay fixture a page shows (Issue #707, the owner's
+# decision of 2026-12-09: three categories). Read by pbc.fixture_origins; the
+# rule and the fields are in docs/authoring.md, "Agent lessons".
+#
+# category: authored (written, composed, or illustrative, or not
+#   established sufficiently as a real model session), session (real model
+#   messages generated in a Claude Code session, led through the lesson's
+#   harness), or provider (a run through a provider API by the described
+#   protocol). With insufficient evidence for a session, authored.
+# content: content_digest of the fixture; a page finds its entry by it.
+# note: the sentence the page shows on how the fixture came about.
+# The other fields record the origin check: what is demonstrable, from which
+# sources. The fixtures themselves do not change.
+format: 1
+fixtures:
+  products/testbench/fixtures/live-lab-frequency-response-development-1.json:
+    category: provider
+    content: 01f1486958f48a64
+    environment: 'The live evaluation of the Scientific Agent Testbench: claude-opus-5-5 through
+      the provider''s API, by the physics lab''s agent route, recorded once on 2026-12-07
+      by the supervisor session with the product''s record command.'
+    model_generated: 'yes'
+    responded_to_results: 'yes'
+    results_by_harness: 'yes'
+    steering: 'None recorded beyond the protocol: all 36 runs of the live evaluation are committed
+      and frozen by name and SHA-256.'
+    limits: One development run of 36; its metering (tokens, cost) is in fixtures/live-metering.json.
+    note: One of the 36 runs of the testbench's live evaluation, all committed.
+    sources:
+    - products/testbench/README.md, 'The live evaluation'
+    - products/testbench/examples/evaluation-live.toml
+    - 'Issue #667'
+  site/lessons/agents-llm/01-an-agent-runs-an-experiment/replay-bounded.json:
+    category: session
+    content: cfeac39de28f8a55
+    environment: A fresh Claude Opus sub-agent of the implementer's Claude Code session (#580,
+      2026-11-20), given the system prompt, the task, and the tool specification, sent each
+      message to a harness script in the session's scratchpad that ran the lesson's allowlist
+      through pbc.agents.loop.run; the fixture was written by save_recording.
+    model_generated: 'yes'
+    responded_to_results: 'yes'
+    results_by_harness: 'yes'
+    steering: 'None recorded: one sub-agent, no run discarded; it was told to use only the
+      harness command and to read no file.'
+    limits: The harness script was not committed; the step-by-step evidence (the sub-agent's
+      messages equal the fixture's) is in the local session transcript only. The sub-agent
+      ran inside Claude Code, with its system prompt and the project's instructions in context,
+      not as a bare model. One run.
+    note: A fresh Claude Opus sub-agent sent each message through the lesson's harness and
+      saw only its results, including the failure the harness injected; one session, none
+      discarded.
+    sources:
+    - '.agents/plans/580-bounded-agent-and-measurement-campaigns.md: ''A fresh Claude Opus
+      sub-agent (2026-11-20) ... sent each message as one JSON object through one harness
+      command'''
+    - commit 4322d58 (F143)
+    - docs/discovery-protocol.md
+    - 'Claude Code transcript of the #580 session, kept locally by the owner, not in the repository'
+  site/lessons/agents-llm/01-an-agent-runs-an-experiment/replay.json:
+    category: authored
+    content: 9926921f1596635d
+    environment: A Claude Code session with claude-sonnet-5-5 on 2026-10-08 (F07), not through
+      a provider API; it replaced a hand-written placeholder because the OpenAI account had
+      no credit.
+    model_generated: unknown
+    responded_to_results: unknown
+    results_by_harness: 'yes'
+    steering: The owner accepted it for the lesson on 2026-10-08, and decided on 2026-12-09
+      that it stays an authored example.
+    limits: No transcript or harness script survives; nothing shows whether a separate model
+      run produced the messages or the implementer wrote them.
+    note: Written in a Claude Code session (claude-sonnet-5-5); how exactly its messages came
+      about could not be established, so it counts as an authored example.
+    sources:
+    - .agents/plans/24-llm-agents-strand-first.md
+    - 'commit 63f1c61 (F07): ''a Claude Code session run (claude-sonnet-5-5), accepted by
+      the maintainer because the OpenAI account had no credit'''
+    - 'Issue #707, the owner''s decision of 2026-12-09 (three categories): SA5''s older fixture
+      stays an authored example'
+  site/lessons/agents-llm/02-a-counterexample-hunter/replay-false.json:
+    category: authored
+    content: c59f35d7a204dc99
+    environment: 'The implementer session of #87 (claude-sonnet-5-5, 2026-10-10) wrote the
+      messages into a scripted client in its scratchpad and ran them through the harness (pbc.agents.loop.run)
+      and save_recording.'
+    model_generated: 'no'
+    responded_to_results: 'no'
+    results_by_harness: 'yes'
+    steering: Written by hand after the implementer had seen the tool results; the claim's
+      limit was fixed before the fixture was saved.
+    limits: 'None missing: the record states that the messages are authored.'
+    note: Its messages were written by the implementer in a Claude Code session after looking
+      at the tool results; no model ran the loop.
+    sources:
+    - '.agents/plans/87-counterexample-hunter.md: ''the fixtures are authored examples, not
+      recorded model runs'''
+    - 'the run log of #87: ''I wrote the model messages myself after looking at the tool results'''
+    - 'Issue #87, review finding M1'
+    - commit 01a7a19 (F16)
+    - 'Claude Code transcript of the #87 session, kept locally by the owner, not in the repository
+      (the scratchpad gen.py with a scripted client)'
+  site/lessons/agents-llm/02-a-counterexample-hunter/replay-open.json:
+    category: authored
+    content: 75199d3d59c1364d
+    environment: 'The implementer session of #87 (claude-sonnet-5-5, 2026-10-10) wrote the
+      messages into a scripted client in its scratchpad and ran them through the harness (pbc.agents.loop.run)
+      and save_recording.'
+    model_generated: 'no'
+    responded_to_results: 'no'
+    results_by_harness: 'yes'
+    steering: Written by hand after the implementer had seen the tool results; the claim's
+      limit was fixed before the fixture was saved.
+    limits: 'None missing: the record states that the messages are authored.'
+    note: Its messages were written by the implementer in a Claude Code session after looking
+      at the tool results; no model ran the loop.
+    sources:
+    - '.agents/plans/87-counterexample-hunter.md: ''the fixtures are authored examples, not
+      recorded model runs'''
+    - 'the run log of #87: ''I wrote the model messages myself after looking at the tool results'''
+    - 'Issue #87, review finding M1'
+    - commit 01a7a19 (F16)
+    - 'Claude Code transcript of the #87 session, kept locally by the owner, not in the repository
+      (the scratchpad gen.py with a scripted client)'
+  site/lessons/agents-llm/03-three-reviewers/replay-evidence.json:
+    category: authored
+    content: 97a3d29d7a36b20e
+    environment: 'The implementer session of #88 (claude-sonnet-5-5, 2026-10-10) wrote the
+      messages into a scratchpad script and ran them through the harness and save_recording.'
+    model_generated: 'no'
+    responded_to_results: 'no'
+    results_by_harness: 'yes'
+    steering: Written by hand; the owner accepted the three fixtures as authored examples
+      on 2026-12-09.
+    limits: 'None missing: the record states that the messages are the implementer''s.'
+    note: Its messages were written by the implementer in a Claude Code session (claude-sonnet-5-5);
+      no model ran the loop.
+    sources:
+    - .agents/plans/88-multi-agent-scientific-review.md (the owner's acceptance of 2026-12-09)
+    - 'the run log of #88: ''the model messages in the three replay-*.json fixtures are mine,
+      written in this Claude Code session'''
+    - 'Issue #707, the owner''s decisions of 2026-12-09'
+    - 'Claude Code transcript of the #88 session, kept locally by the owner, not in the repository
+      (the scratchpad record.py)'
+  site/lessons/agents-llm/03-three-reviewers/replay-numerics.json:
+    category: authored
+    content: 1486621d44edd11f
+    environment: 'The implementer session of #88 (claude-sonnet-5-5, 2026-10-10) wrote the
+      messages into a scratchpad script and ran them through the harness and save_recording.'
+    model_generated: 'no'
+    responded_to_results: 'no'
+    results_by_harness: 'yes'
+    steering: Written by hand; the owner accepted the three fixtures as authored examples
+      on 2026-12-09.
+    limits: 'None missing: the record states that the messages are the implementer''s.'
+    note: Its messages were written by the implementer in a Claude Code session (claude-sonnet-5-5);
+      no model ran the loop.
+    sources:
+    - .agents/plans/88-multi-agent-scientific-review.md (the owner's acceptance of 2026-12-09)
+    - 'the run log of #88: ''the model messages in the three replay-*.json fixtures are mine,
+      written in this Claude Code session'''
+    - 'Issue #707, the owner''s decisions of 2026-12-09'
+    - 'Claude Code transcript of the #88 session, kept locally by the owner, not in the repository
+      (the scratchpad record.py)'
+  site/lessons/agents-llm/03-three-reviewers/replay-physics.json:
+    category: authored
+    content: bbd1307a379aad12
+    environment: 'The implementer session of #88 (claude-sonnet-5-5, 2026-10-10) wrote the
+      messages into a scratchpad script and ran them through the harness and save_recording.'
+    model_generated: 'no'
+    responded_to_results: 'no'
+    results_by_harness: 'yes'
+    steering: Written by hand; the owner accepted the three fixtures as authored examples
+      on 2026-12-09.
+    limits: 'None missing: the record states that the messages are the implementer''s.'
+    note: Its messages were written by the implementer in a Claude Code session (claude-sonnet-5-5);
+      no model ran the loop.
+    sources:
+    - .agents/plans/88-multi-agent-scientific-review.md (the owner's acceptance of 2026-12-09)
+    - 'the run log of #88: ''the model messages in the three replay-*.json fixtures are mine,
+      written in this Claude Code session'''
+    - 'Issue #707, the owner''s decisions of 2026-12-09'
+    - 'Claude Code transcript of the #88 session, kept locally by the owner, not in the repository
+      (the scratchpad record.py)'
+  site/lessons/agents-llm/04-an-experimental-design-agent/replay-five.json:
+    category: session
+    content: 7be193567a9251df
+    environment: A fresh Claude Opus sub-agent of the implementer's Claude Code session (#581,
+      2026-11-20), given the system prompt, the task, and the tool specification, sent each
+      message to a harness script in the session's scratchpad that ran the lesson's allowlist
+      through pbc.agents.loop.run; the fixture was written by save_recording. One sub-agent
+      per seed (1 to 5).
+    model_generated: 'yes'
+    responded_to_results: 'yes'
+    results_by_harness: 'yes'
+    steering: 'None recorded: exactly five sub-agents, one per seed, all kept; files renamed
+      after recording, content unchanged. The prompt forbade reading files.'
+    limits: The harness script was not committed; the step-by-step evidence (the sub-agent's
+      messages equal the fixture's) is in the local session transcript only. The sub-agent
+      ran inside Claude Code, with its system prompt and the project's instructions in context,
+      not as a bare model. Five sessions with different noise seeds; no check of the sessions'
+      logs for other commands is recorded for these five.
+    note: One of five fresh Claude Opus sub-agents, one per noise seed, each choosing its
+      readings from the harness's results; all five were kept.
+    sources:
+    - '.agents/plans/581-path-2-hidden-variables.md: ''Five fresh Opus sub-agents (2026-11-20)
+      ... Each session used only that command'''
+    - docs/discovery-protocol.md
+    - 'commit d5ee9ec (F147): ''five newly recorded model sessions'''
+    - 'Claude Code transcript of the #581 session, kept locally by the owner, not in the repository'
+  site/lessons/agents-llm/04-an-experimental-design-agent/replay-four.json:
+    category: session
+    content: 04c9fb2717fac5b0
+    environment: A fresh Claude Opus sub-agent of the implementer's Claude Code session (#581,
+      2026-11-20), given the system prompt, the task, and the tool specification, sent each
+      message to a harness script in the session's scratchpad that ran the lesson's allowlist
+      through pbc.agents.loop.run; the fixture was written by save_recording. One sub-agent
+      per seed (1 to 5).
+    model_generated: 'yes'
+    responded_to_results: 'yes'
+    results_by_harness: 'yes'
+    steering: 'None recorded: exactly five sub-agents, one per seed, all kept; files renamed
+      after recording, content unchanged. The prompt forbade reading files.'
+    limits: The harness script was not committed; the step-by-step evidence (the sub-agent's
+      messages equal the fixture's) is in the local session transcript only. The sub-agent
+      ran inside Claude Code, with its system prompt and the project's instructions in context,
+      not as a bare model. Five sessions with different noise seeds; no check of the sessions'
+      logs for other commands is recorded for these five.
+    note: One of five fresh Claude Opus sub-agents, one per noise seed, each choosing its
+      readings from the harness's results; all five were kept.
+    sources:
+    - '.agents/plans/581-path-2-hidden-variables.md: ''Five fresh Opus sub-agents (2026-11-20)
+      ... Each session used only that command'''
+    - docs/discovery-protocol.md
+    - 'commit d5ee9ec (F147): ''five newly recorded model sessions'''
+    - 'Claude Code transcript of the #581 session, kept locally by the owner, not in the repository'
+  site/lessons/agents-llm/04-an-experimental-design-agent/replay-full.json:
+    category: authored
+    content: 41baabba7bea658f
+    environment: 'The implementer session of #128 (claude-sonnet-5-5, 2026-10-12) wrote the
+      messages into a scripted client in its scratchpad and saved them with save_recording.'
+    model_generated: 'no'
+    responded_to_results: 'no'
+    results_by_harness: 'yes'
+    steering: Written by hand; the last message quotes the build's own fit, which no tool
+      returned.
+    limits: 'None missing: the record states that the fixtures are authored examples.'
+    note: Its messages were written by the implementer in a Claude Code session; no model
+      ran the loop.
+    sources:
+    - '.agents/plans/128-autonomous-experimental-design.md: ''No live key: fixtures are authored
+      examples labelled as such'''
+    - 'commit 893320f (F20): ''Two authored replay fixtures'''
+    - 'Claude Code transcript of the #128 session, kept locally by the owner, not in the repository
+      (the scratchpad make.py)'
+  site/lessons/agents-llm/04-an-experimental-design-agent/replay-one.json:
+    category: session
+    content: 0568c7f1e3abe600
+    environment: A fresh Claude Opus sub-agent of the implementer's Claude Code session (#581,
+      2026-11-20), given the system prompt, the task, and the tool specification, sent each
+      message to a harness script in the session's scratchpad that ran the lesson's allowlist
+      through pbc.agents.loop.run; the fixture was written by save_recording. One sub-agent
+      per seed (1 to 5).
+    model_generated: 'yes'
+    responded_to_results: 'yes'
+    results_by_harness: 'yes'
+    steering: 'None recorded: exactly five sub-agents, one per seed, all kept; files renamed
+      after recording, content unchanged. The prompt forbade reading files.'
+    limits: The harness script was not committed; the step-by-step evidence (the sub-agent's
+      messages equal the fixture's) is in the local session transcript only. The sub-agent
+      ran inside Claude Code, with its system prompt and the project's instructions in context,
+      not as a bare model. Five sessions with different noise seeds; no check of the sessions'
+      logs for other commands is recorded for these five.
+    note: One of five fresh Claude Opus sub-agents, one per noise seed, each choosing its
+      readings from the harness's results; all five were kept.
+    sources:
+    - '.agents/plans/581-path-2-hidden-variables.md: ''Five fresh Opus sub-agents (2026-11-20)
+      ... Each session used only that command'''
+    - docs/discovery-protocol.md
+    - 'commit d5ee9ec (F147): ''five newly recorded model sessions'''
+    - 'Claude Code transcript of the #581 session, kept locally by the owner, not in the repository'
+  site/lessons/agents-llm/04-an-experimental-design-agent/replay-slow.json:
+    category: authored
+    content: e0b9021cbe45f678
+    environment: 'The implementer session of #128 (claude-sonnet-5-5, 2026-10-12) wrote the
+      messages into a scripted client in its scratchpad and saved them with save_recording.'
+    model_generated: 'no'
+    responded_to_results: 'no'
+    results_by_harness: 'yes'
+    steering: Written by hand; the last message quotes the build's own fit, which no tool
+      returned.
+    limits: 'None missing: the record states that the fixtures are authored examples.'
+    note: Its messages were written by the implementer in a Claude Code session; no model
+      ran the loop.
+    sources:
+    - '.agents/plans/128-autonomous-experimental-design.md: ''No live key: fixtures are authored
+      examples labelled as such'''
+    - 'commit 893320f (F20): ''Two authored replay fixtures'''
+    - 'Claude Code transcript of the #128 session, kept locally by the owner, not in the repository
+      (the scratchpad make.py)'
+  site/lessons/agents-llm/04-an-experimental-design-agent/replay-three.json:
+    category: session
+    content: 80d85dc27248e15e
+    environment: A fresh Claude Opus sub-agent of the implementer's Claude Code session (#581,
+      2026-11-20), given the system prompt, the task, and the tool specification, sent each
+      message to a harness script in the session's scratchpad that ran the lesson's allowlist
+      through pbc.agents.loop.run; the fixture was written by save_recording. One sub-agent
+      per seed (1 to 5).
+    model_generated: 'yes'
+    responded_to_results: 'yes'
+    results_by_harness: 'yes'
+    steering: 'None recorded: exactly five sub-agents, one per seed, all kept; files renamed
+      after recording, content unchanged. The prompt forbade reading files.'
+    limits: The harness script was not committed; the step-by-step evidence (the sub-agent's
+      messages equal the fixture's) is in the local session transcript only. The sub-agent
+      ran inside Claude Code, with its system prompt and the project's instructions in context,
+      not as a bare model. Five sessions with different noise seeds; no check of the sessions'
+      logs for other commands is recorded for these five.
+    note: One of five fresh Claude Opus sub-agents, one per noise seed, each choosing its
+      readings from the harness's results; all five were kept.
+    sources:
+    - '.agents/plans/581-path-2-hidden-variables.md: ''Five fresh Opus sub-agents (2026-11-20)
+      ... Each session used only that command'''
+    - docs/discovery-protocol.md
+    - 'commit d5ee9ec (F147): ''five newly recorded model sessions'''
+    - 'Claude Code transcript of the #581 session, kept locally by the owner, not in the repository'
+  site/lessons/agents-llm/04-an-experimental-design-agent/replay-two.json:
+    category: session
+    content: 7161f0d27765f662
+    environment: A fresh Claude Opus sub-agent of the implementer's Claude Code session (#581,
+      2026-11-20), given the system prompt, the task, and the tool specification, sent each
+      message to a harness script in the session's scratchpad that ran the lesson's allowlist
+      through pbc.agents.loop.run; the fixture was written by save_recording. One sub-agent
+      per seed (1 to 5).
+    model_generated: 'yes'
+    responded_to_results: 'yes'
+    results_by_harness: 'yes'
+    steering: 'None recorded: exactly five sub-agents, one per seed, all kept; files renamed
+      after recording, content unchanged. The prompt forbade reading files.'
+    limits: The harness script was not committed; the step-by-step evidence (the sub-agent's
+      messages equal the fixture's) is in the local session transcript only. The sub-agent
+      ran inside Claude Code, with its system prompt and the project's instructions in context,
+      not as a bare model. Five sessions with different noise seeds; no check of the sessions'
+      logs for other commands is recorded for these five.
+    note: One of five fresh Claude Opus sub-agents, one per noise seed, each choosing its
+      readings from the harness's results; all five were kept.
+    sources:
+    - '.agents/plans/581-path-2-hidden-variables.md: ''Five fresh Opus sub-agents (2026-11-20)
+      ... Each session used only that command'''
+    - docs/discovery-protocol.md
+    - 'commit d5ee9ec (F147): ''five newly recorded model sessions'''
+    - 'Claude Code transcript of the #581 session, kept locally by the owner, not in the repository'
+  site/lessons/agents-llm/05-discovering-a-force-law/replay.json:
+    category: session
+    content: 0afcee8eaaed60d3
+    environment: A fresh claude-sonnet-5-5 sub-agent of the implementer's Claude Code session
+      (#189, 2026-10-16), given the system prompt, the task, and the tool specification, sent
+      each message to a harness script in the session's scratchpad that ran the lesson's allowlist
+      through pbc.agents.loop.run; the fixture was written by save_recording. The results
+      were relayed to the sub-agent as text.
+    model_generated: 'yes'
+    responded_to_results: 'yes'
+    results_by_harness: 'yes'
+    steering: A first attempt was discarded because it handed back a summary instead of a
+      message; the kept run received one extra harness message asking it to deliver its reply,
+      after which it re-issued its first turn.
+    limits: The harness script was not committed; the step-by-step evidence (the sub-agent's
+      messages equal the fixture's) is in the local session transcript only. The sub-agent
+      ran inside Claude Code, with its system prompt and the project's instructions in context,
+      not as a bare model. One run, seed 0; the extra harness message is not stated on the
+      page.
+    note: A fresh claude-sonnet-5-5 sub-agent chose every probe after reading the harness's
+      results; one earlier attempt that returned no message was discarded, and the kept run
+      received one reminder to deliver its reply.
+    sources:
+    - '.agents/plans/189-black-box-force-laws.md: ''a fresh sub-agent per run ... the harness
+      computed every result''; ''A first D1 attempt was discarded ...'''
+    - 'commit a660d90 (F66), PR #208: ''five recorded runs (Claude in a Claude Code session)'''
+    - 'Claude Code transcript of the #189 session, kept locally by the owner, not in the repository'
+  site/lessons/agents-llm/06-prior-knowledge-in-discovery/replay-full.json:
+    category: session
+    content: 78eed228bb1bbef5
+    environment: 'A fresh claude-sonnet-5-5 sub-agent of the implementer''s Claude Code session
+      (#189, 2026-10-16), given the system prompt, the task, and the tool specification, sent
+      each message to a harness script in the session''s scratchpad that ran the lesson''s
+      allowlist through pbc.agents.loop.run; the fixture was written by save_recording. Condition:
+      full prior knowledge; the three conditions ran in parallel, one sub-agent each.'
+    model_generated: 'yes'
+    responded_to_results: 'yes'
+    results_by_harness: 'yes'
+    steering: 'None recorded: one sub-agent per condition, all kept.'
+    limits: The harness script was not committed; the step-by-step evidence (the sub-agent's
+      messages equal the fixture's) is in the local session transcript only. The sub-agent
+      ran inside Claude Code, with its system prompt and the project's instructions in context,
+      not as a bare model. One session per condition.
+    note: A fresh claude-sonnet-5-5 sub-agent (full prior knowledge) chose every probe after
+      reading the harness's results; one session per condition, none discarded.
+    sources:
+    - .agents/plans/189-black-box-force-laws.md
+    - commit a660d90 (F66)
+    - 'Claude Code transcript of the #189 session, kept locally by the owner, not in the repository'
+  site/lessons/agents-llm/06-prior-knowledge-in-discovery/replay-none.json:
+    category: session
+    content: 4ba509652d5a5f90
+    environment: 'A fresh claude-sonnet-5-5 sub-agent of the implementer''s Claude Code session
+      (#189, 2026-10-16), given the system prompt, the task, and the tool specification, sent
+      each message to a harness script in the session''s scratchpad that ran the lesson''s
+      allowlist through pbc.agents.loop.run; the fixture was written by save_recording. Condition:
+      none prior knowledge; the three conditions ran in parallel, one sub-agent each.'
+    model_generated: 'yes'
+    responded_to_results: 'yes'
+    results_by_harness: 'yes'
+    steering: 'None recorded: one sub-agent per condition, all kept.'
+    limits: The harness script was not committed; the step-by-step evidence (the sub-agent's
+      messages equal the fixture's) is in the local session transcript only. The sub-agent
+      ran inside Claude Code, with its system prompt and the project's instructions in context,
+      not as a bare model. One session per condition.
+    note: A fresh claude-sonnet-5-5 sub-agent (none prior knowledge) chose every probe after
+      reading the harness's results; one session per condition, none discarded.
+    sources:
+    - .agents/plans/189-black-box-force-laws.md
+    - commit a660d90 (F66)
+    - 'Claude Code transcript of the #189 session, kept locally by the owner, not in the repository'
+  site/lessons/agents-llm/06-prior-knowledge-in-discovery/replay-partial.json:
+    category: session
+    content: 3ab88692eac40df5
+    environment: 'A fresh claude-sonnet-5-5 sub-agent of the implementer''s Claude Code session
+      (#189, 2026-10-16), given the system prompt, the task, and the tool specification, sent
+      each message to a harness script in the session''s scratchpad that ran the lesson''s
+      allowlist through pbc.agents.loop.run; the fixture was written by save_recording. Condition:
+      partial prior knowledge; the three conditions ran in parallel, one sub-agent each.'
+    model_generated: 'yes'
+    responded_to_results: 'yes'
+    results_by_harness: 'yes'
+    steering: 'None recorded: one sub-agent per condition, all kept.'
+    limits: The harness script was not committed; the step-by-step evidence (the sub-agent's
+      messages equal the fixture's) is in the local session transcript only. The sub-agent
+      ran inside Claude Code, with its system prompt and the project's instructions in context,
+      not as a bare model. One session per condition.
+    note: A fresh claude-sonnet-5-5 sub-agent (partial prior knowledge) chose every probe
+      after reading the harness's results; one session per condition, none discarded.
+    sources:
+    - .agents/plans/189-black-box-force-laws.md
+    - commit a660d90 (F66)
+    - 'Claude Code transcript of the #189 session, kept locally by the owner, not in the repository'
+  site/lessons/agents-llm/07-a-modified-force-law/replay.json:
+    category: session
+    content: 4ef20253799fa1ff
+    environment: A fresh claude-sonnet-5-5 sub-agent of the implementer's Claude Code session
+      (#189, 2026-10-16), given the system prompt, the task, and the tool specification, sent
+      each message to a harness script in the session's scratchpad that ran the lesson's allowlist
+      through pbc.agents.loop.run; the fixture was written by save_recording.
+    model_generated: 'yes'
+    responded_to_results: 'yes'
+    results_by_harness: 'yes'
+    steering: 'None recorded: one sub-agent, kept.'
+    limits: The harness script was not committed; the step-by-step evidence (the sub-agent's
+      messages equal the fixture's) is in the local session transcript only. The sub-agent
+      ran inside Claude Code, with its system prompt and the project's instructions in context,
+      not as a bare model. One run.
+    note: A fresh claude-sonnet-5-5 sub-agent chose every probe after reading the harness's
+      results; one session.
+    sources:
+    - .agents/plans/189-black-box-force-laws.md
+    - commit a660d90 (F66)
+    - 'Claude Code transcript of the #189 session, kept locally by the owner, not in the repository'
+  site/lessons/agents-llm/11-discovering-conservation-laws/replay.json:
+    category: session
+    content: 0652e4912cabb325
+    environment: A fresh claude-opus-5-5 sub-agent of the implementer's Claude Code session
+      (#294, 2026-10-26), given the system prompt, the task, and the tool specification, sent
+      each message to a harness script in the session's scratchpad that ran the lesson's allowlist
+      through pbc.agents.loop.run; the fixture was written by save_recording. The sub-agent
+      read each result from the file the harness wrote.
+    model_generated: 'yes'
+    responded_to_results: 'yes'
+    results_by_harness: 'yes'
+    steering: 'Two earlier attempts were discarded for process faults, not for their outcome:
+      a Sonnet run stopped by a provider safeguard, and an Opus run to which the session had
+      copied a result wrongly by hand.'
+    limits: The harness script was not committed; the step-by-step evidence (the sub-agent's
+      messages equal the fixture's) is in the local session transcript only. The sub-agent
+      ran inside Claude Code, with its system prompt and the project's instructions in context,
+      not as a bare model. One kept run; the result files are gone.
+    note: A fresh claude-opus-5-5 sub-agent read each result from the file the harness wrote;
+      two earlier attempts were discarded for faults of the process (a refused request, a
+      result copied wrongly by hand), not for their outcome.
+    sources:
+    - '.agents/plans/294-discovering-conservation-laws-and.md: ''A first Claude Opus sub-agent
+      received a relayed result that the session had copied wrongly by hand ... it was discarded'''
+    - the lesson page, the section on its run
+    - commit e084498 (F82)
+    - 'Claude Code transcript of the #294 session, kept locally by the owner, not in the repository'
+  site/lessons/agents-llm/12-interactive-discovery-benchmarks/replay-centralfull.json:
+    category: session
+    content: b4c0bc278d94527f
+    environment: A fresh claude-sonnet-5-5 sub-agent of the implementer's Claude Code session
+      (#295, 2026-10-26), given the system prompt, the task, and the tool specification, sent
+      each message to a harness script in the session's scratchpad that ran the lesson's allowlist
+      through pbc.agents.loop.run; the fixture was written by save_recording.
+    model_generated: 'yes'
+    responded_to_results: 'yes'
+    results_by_harness: 'yes'
+    steering: The first round of the eight F81 launches was refused by a provider safeguard
+      and launched again; a retry of projectile-full that handed back a summary was discarded.
+      No selection by outcome is recorded.
+    limits: The harness script was not committed; the step-by-step evidence (the sub-agent's
+      messages equal the fixture's) is in the local session transcript only. The sub-agent
+      ran inside Claude Code, with its system prompt and the project's instructions in context,
+      not as a bare model. One session per condition.
+    note: A fresh claude-sonnet-5-5 sub-agent chose every probe after reading the harness's
+      results; one session for this condition.
+    sources:
+    - '.agents/plans/295-interactive-discovery-benchmarks-and.md: ''Eight runs on 2026-10-26
+      ... A retry handed back a summary instead of the JSON message and was discarded. Then
+      all eight ran to the end.'''
+    - 'commit f73e5c9 (F81), PR #303'
+    - 'Claude Code transcript of the #295 session, kept locally by the owner, not in the repository'
+  site/lessons/agents-llm/12-interactive-discovery-benchmarks/replay-centralnone.json:
+    category: session
+    content: f66121a880b5ecd3
+    environment: A fresh claude-sonnet-5-5 sub-agent of the implementer's Claude Code session
+      (#295, 2026-10-26), given the system prompt, the task, and the tool specification, sent
+      each message to a harness script in the session's scratchpad that ran the lesson's allowlist
+      through pbc.agents.loop.run; the fixture was written by save_recording.
+    model_generated: 'yes'
+    responded_to_results: 'yes'
+    results_by_harness: 'yes'
+    steering: The first round of the eight F81 launches was refused by a provider safeguard
+      and launched again; a retry of projectile-full that handed back a summary was discarded.
+      No selection by outcome is recorded.
+    limits: The harness script was not committed; the step-by-step evidence (the sub-agent's
+      messages equal the fixture's) is in the local session transcript only. The sub-agent
+      ran inside Claude Code, with its system prompt and the project's instructions in context,
+      not as a bare model. One session per condition.
+    note: A fresh claude-sonnet-5-5 sub-agent chose every probe after reading the harness's
+      results; one session for this condition.
+    sources:
+    - '.agents/plans/295-interactive-discovery-benchmarks-and.md: ''Eight runs on 2026-10-26
+      ... A retry handed back a summary instead of the JSON message and was discarded. Then
+      all eight ran to the end.'''
+    - 'commit f73e5c9 (F81), PR #303'
+    - 'Claude Code transcript of the #295 session, kept locally by the owner, not in the repository'
+  site/lessons/agents-llm/12-interactive-discovery-benchmarks/replay-drawnworld.json:
+    category: session
+    content: 8c6cc499ee610be2
+    environment: A fresh claude-opus-5-5 sub-agent of the implementer's Claude Code session
+      (#566, 2026-11-19), given the system prompt, the task, and the tool specification, sent
+      each message to a harness script in the session's scratchpad that ran the lesson's allowlist
+      through pbc.agents.loop.run; the fixture was written by save_recording.
+    model_generated: 'yes'
+    responded_to_results: 'yes'
+    results_by_harness: 'yes'
+    steering: Format reminders inside the result messages only; no run discarded.
+    limits: The harness script was not committed; the step-by-step evidence (the sub-agent's
+      messages equal the fixture's) is in the local session transcript only. The sub-agent
+      ran inside Claude Code, with its system prompt and the project's instructions in context,
+      not as a bare model. One session per condition.
+    note: A fresh claude-opus-5-5 sub-agent chose every probe after reading the harness's
+      results; one session for this condition.
+    sources:
+    - '.agents/plans/566-path-3-defining-scientific.md, ''Recordings'': ''each a fresh sub-agent
+      ... The harness (this session) ran every call through the allowlist'''
+    - 'commit 66d444c (F149), PR #567'
+    - 'Claude Code transcript of the #566 session, kept locally by the owner, not in the repository'
+  site/lessons/agents-llm/12-interactive-discovery-benchmarks/replay-picturetask.json:
+    category: session
+    content: 8a6a03ac02115756
+    environment: A fresh claude-opus-5-5 sub-agent of the implementer's Claude Code session
+      (#566, 2026-11-19), given the system prompt, the task, and the tool specification, sent
+      each message to a harness script in the session's scratchpad that ran the lesson's allowlist
+      through pbc.agents.loop.run; the fixture was written by save_recording. The sub-agent
+      answered questions about pictures the project's code drew, which it opened as image
+      files.
+    model_generated: 'yes'
+    responded_to_results: none offered
+    results_by_harness: 'yes'
+    steering: Format reminders inside the result messages only; no run discarded.
+    limits: The harness script was not committed; the step-by-step evidence (the sub-agent's
+      messages equal the fixture's) is in the local session transcript only. The sub-agent
+      ran inside Claude Code, with its system prompt and the project's instructions in context,
+      not as a bare model. The answer tool returns only an acknowledgement, so the model had
+      no intermediate result to respond to; a doubtful case of the category, put to the owner.
+      The pictures reached the model through Claude Code's file reading, not through the harness's
+      image messages.
+    note: A fresh claude-opus-5-5 sub-agent answered questions about pictures the project's
+      code drew, which it opened as image files; the tool only acknowledged each answer, so
+      the session shows its answers, not a response to results.
+    sources:
+    - .agents/plans/566-path-3-defining-scientific.md, 'Recordings'
+    - 'commit 66d444c (F149), PR #567'
+    - 'Claude Code transcript of the #566 session, kept locally by the owner, not in the repository'
+  site/lessons/agents-llm/12-interactive-discovery-benchmarks/replay-projectilefull.json:
+    category: session
+    content: ddb6a668485f4e48
+    environment: A fresh claude-sonnet-5-5 sub-agent of the implementer's Claude Code session
+      (#295, 2026-10-26), given the system prompt, the task, and the tool specification, sent
+      each message to a harness script in the session's scratchpad that ran the lesson's allowlist
+      through pbc.agents.loop.run; the fixture was written by save_recording.
+    model_generated: 'yes'
+    responded_to_results: 'yes'
+    results_by_harness: 'yes'
+    steering: The first round of the eight F81 launches was refused by a provider safeguard
+      and launched again; a retry of projectile-full that handed back a summary was discarded.
+      No selection by outcome is recorded.
+    limits: The harness script was not committed; the step-by-step evidence (the sub-agent's
+      messages equal the fixture's) is in the local session transcript only. The sub-agent
+      ran inside Claude Code, with its system prompt and the project's instructions in context,
+      not as a bare model. One session per condition.
+    note: A fresh claude-sonnet-5-5 sub-agent chose every probe after reading the harness's
+      results; one session for this condition.
+    sources:
+    - '.agents/plans/295-interactive-discovery-benchmarks-and.md: ''Eight runs on 2026-10-26
+      ... A retry handed back a summary instead of the JSON message and was discarded. Then
+      all eight ran to the end.'''
+    - 'commit f73e5c9 (F81), PR #303'
+    - 'Claude Code transcript of the #295 session, kept locally by the owner, not in the repository'
+  site/lessons/agents-llm/12-interactive-discovery-benchmarks/replay-projectilenone.json:
+    category: session
+    content: 0a45f45e40d6d00a
+    environment: A fresh claude-sonnet-5-5 sub-agent of the implementer's Claude Code session
+      (#295, 2026-10-26), given the system prompt, the task, and the tool specification, sent
+      each message to a harness script in the session's scratchpad that ran the lesson's allowlist
+      through pbc.agents.loop.run; the fixture was written by save_recording.
+    model_generated: 'yes'
+    responded_to_results: 'yes'
+    results_by_harness: 'yes'
+    steering: The first round of the eight F81 launches was refused by a provider safeguard
+      and launched again; a retry of projectile-full that handed back a summary was discarded.
+      No selection by outcome is recorded.
+    limits: The harness script was not committed; the step-by-step evidence (the sub-agent's
+      messages equal the fixture's) is in the local session transcript only. The sub-agent
+      ran inside Claude Code, with its system prompt and the project's instructions in context,
+      not as a bare model. One session per condition.
+    note: A fresh claude-sonnet-5-5 sub-agent chose every probe after reading the harness's
+      results; one session for this condition.
+    sources:
+    - '.agents/plans/295-interactive-discovery-benchmarks-and.md: ''Eight runs on 2026-10-26
+      ... A retry handed back a summary instead of the JSON message and was discarded. Then
+      all eight ran to the end.'''
+    - 'commit f73e5c9 (F81), PR #303'
+    - 'Claude Code transcript of the #295 session, kept locally by the owner, not in the repository'
+  site/lessons/agents-llm/12-interactive-discovery-benchmarks/replay-projectilepartial.json:
+    category: session
+    content: 82d90437ec8be2f2
+    environment: A fresh claude-sonnet-5-5 sub-agent of the implementer's Claude Code session
+      (#295, 2026-10-26), given the system prompt, the task, and the tool specification, sent
+      each message to a harness script in the session's scratchpad that ran the lesson's allowlist
+      through pbc.agents.loop.run; the fixture was written by save_recording.
+    model_generated: 'yes'
+    responded_to_results: 'yes'
+    results_by_harness: 'yes'
+    steering: The first round of the eight F81 launches was refused by a provider safeguard
+      and launched again; a retry of projectile-full that handed back a summary was discarded.
+      No selection by outcome is recorded.
+    limits: The harness script was not committed; the step-by-step evidence (the sub-agent's
+      messages equal the fixture's) is in the local session transcript only. The sub-agent
+      ran inside Claude Code, with its system prompt and the project's instructions in context,
+      not as a bare model. One session per condition.
+    note: A fresh claude-sonnet-5-5 sub-agent chose every probe after reading the harness's
+      results; one session for this condition.
+    sources:
+    - '.agents/plans/295-interactive-discovery-benchmarks-and.md: ''Eight runs on 2026-10-26
+      ... A retry handed back a summary instead of the JSON message and was discarded. Then
+      all eight ran to the end.'''
+    - 'commit f73e5c9 (F81), PR #303'
+    - 'Claude Code transcript of the #295 session, kept locally by the owner, not in the repository'
+  site/lessons/agents-llm/12-interactive-discovery-benchmarks/replay-texttask.json:
+    category: session
+    content: 512155204ecaef87
+    environment: A fresh claude-opus-5-5 sub-agent of the implementer's Claude Code session
+      (#566, 2026-11-19), given the system prompt, the task, and the tool specification, sent
+      each message to a harness script in the session's scratchpad that ran the lesson's allowlist
+      through pbc.agents.loop.run; the fixture was written by save_recording. The sub-agent
+      answered the same questions without the pictures.
+    model_generated: 'yes'
+    responded_to_results: none offered
+    results_by_harness: 'yes'
+    steering: Format reminders inside the result messages only; no run discarded.
+    limits: The harness script was not committed; the step-by-step evidence (the sub-agent's
+      messages equal the fixture's) is in the local session transcript only. The sub-agent
+      ran inside Claude Code, with its system prompt and the project's instructions in context,
+      not as a bare model. The answer tool returns only an acknowledgement, so the model had
+      no intermediate result to respond to; a doubtful case of the category, put to the owner.
+    note: A fresh claude-opus-5-5 sub-agent answered the same questions without the pictures;
+      the tool only acknowledged each answer, so the session shows its answers, not a response
+      to results.
+    sources:
+    - .agents/plans/566-path-3-defining-scientific.md, 'Recordings'
+    - 'commit 66d444c (F149), PR #567'
+    - 'Claude Code transcript of the #566 session, kept locally by the owner, not in the repository'
+  site/lessons/agents-llm/13-agent-versus-non-agent-baselines/replay-plaincentral.json:
+    category: session
+    content: 685b15dc4c9f2fe3
+    environment: 'A fresh claude-sonnet-5-5 sub-agent of the implementer''s Claude Code session
+      (#295, 2026-10-26), given the system prompt, the task, and the tool specification, sent
+      each message to a harness script in the session''s scratchpad that ran the lesson''s
+      allowlist through pbc.agents.loop.run; the fixture was written by save_recording. The
+      plain model has no measuring tool: it submits a claim from the task alone.'
+    model_generated: 'yes'
+    responded_to_results: none offered
+    results_by_harness: 'yes'
+    steering: The first launch was refused by a provider safeguard and launched again; nothing
+      else recorded. The file was renamed after recording, its content unchanged.
+    limits: The harness script was not committed; the step-by-step evidence (the sub-agent's
+      messages equal the fixture's) is in the local session transcript only. The sub-agent
+      ran inside Claude Code, with its system prompt and the project's instructions in context,
+      not as a bare model. The submit tool returns only an acknowledgement, so there was no
+      intermediate result to respond to (by design of the baseline); a doubtful case of the
+      category, put to the owner.
+    note: A fresh claude-sonnet-5-5 sub-agent, given no measuring tool, submitted its claim
+      from the task alone; the tool only acknowledged it.
+    sources:
+    - .agents/plans/295-interactive-discovery-benchmarks-and.md
+    - 'commit f73e5c9 (F81), PR #303'
+    - 'Claude Code transcript of the #295 session, kept locally by the owner, not in the repository'
+  site/lessons/agents-llm/13-agent-versus-non-agent-baselines/replay-plainoscillator.json:
+    category: session
+    content: f63ed163bb1a050d
+    environment: 'A fresh claude-sonnet-5-5 sub-agent of the implementer''s Claude Code session
+      (#295, 2026-10-26), given the system prompt, the task, and the tool specification, sent
+      each message to a harness script in the session''s scratchpad that ran the lesson''s
+      allowlist through pbc.agents.loop.run; the fixture was written by save_recording. The
+      plain model has no measuring tool: it submits a claim from the task alone.'
+    model_generated: 'yes'
+    responded_to_results: none offered
+    results_by_harness: 'yes'
+    steering: The first launch was refused by a provider safeguard and launched again; nothing
+      else recorded. The file was renamed after recording, its content unchanged.
+    limits: The harness script was not committed; the step-by-step evidence (the sub-agent's
+      messages equal the fixture's) is in the local session transcript only. The sub-agent
+      ran inside Claude Code, with its system prompt and the project's instructions in context,
+      not as a bare model. The submit tool returns only an acknowledgement, so there was no
+      intermediate result to respond to (by design of the baseline); a doubtful case of the
+      category, put to the owner.
+    note: A fresh claude-sonnet-5-5 sub-agent, given no measuring tool, submitted its claim
+      from the task alone; the tool only acknowledged it.
+    sources:
+    - .agents/plans/295-interactive-discovery-benchmarks-and.md
+    - 'commit f73e5c9 (F81), PR #303'
+    - 'Claude Code transcript of the #295 session, kept locally by the owner, not in the repository'
+  site/lessons/agents-llm/13-agent-versus-non-agent-baselines/replay-plainprojectile.json:
+    category: session
+    content: a2d796b4df96365e
+    environment: 'A fresh claude-sonnet-5-5 sub-agent of the implementer''s Claude Code session
+      (#295, 2026-10-26), given the system prompt, the task, and the tool specification, sent
+      each message to a harness script in the session''s scratchpad that ran the lesson''s
+      allowlist through pbc.agents.loop.run; the fixture was written by save_recording. The
+      plain model has no measuring tool: it submits a claim from the task alone.'
+    model_generated: 'yes'
+    responded_to_results: none offered
+    results_by_harness: 'yes'
+    steering: The first launch was refused by a provider safeguard and launched again; nothing
+      else recorded. The file was renamed after recording, its content unchanged.
+    limits: The harness script was not committed; the step-by-step evidence (the sub-agent's
+      messages equal the fixture's) is in the local session transcript only. The sub-agent
+      ran inside Claude Code, with its system prompt and the project's instructions in context,
+      not as a bare model. The submit tool returns only an acknowledgement, so there was no
+      intermediate result to respond to (by design of the baseline); a doubtful case of the
+      category, put to the owner.
+    note: A fresh claude-sonnet-5-5 sub-agent, given no measuring tool, submitted its claim
+      from the task alone; the tool only acknowledged it.
+    sources:
+    - .agents/plans/295-interactive-discovery-benchmarks-and.md
+    - 'commit f73e5c9 (F81), PR #303'
+    - 'Claude Code transcript of the #295 session, kept locally by the owner, not in the repository'
+  site/lessons/agents-llm/14-discovering-gravity/replay.json:
+    category: session
+    content: 2bb5670bde796840
+    environment: A fresh claude-opus-5-5 sub-agent of the implementer's Claude Code session
+      (#336, 2026-10-29), given the system prompt, the task, and the tool specification, sent
+      each message to a harness script in the session's scratchpad that ran the lesson's allowlist
+      through pbc.agents.loop.run; the fixture was written by save_recording. The sub-agent
+      read each result from the file the harness wrote.
+    model_generated: 'yes'
+    responded_to_results: 'yes'
+    results_by_harness: 'yes'
+    steering: 'None recorded: one sub-agent per run, none discarded.'
+    limits: The harness script was not committed; the step-by-step evidence (the sub-agent's
+      messages equal the fixture's) is in the local session transcript only. The sub-agent
+      ran inside Claude Code, with its system prompt and the project's instructions in context,
+      not as a bare model. One run; the commit and the pull request do not describe the recording.
+    note: A fresh claude-opus-5-5 sub-agent read each result from the file the harness wrote
+      and chose its next probes; one session, none discarded.
+    sources:
+    - '.agents/plans/336-discovering-gravity-and-unknown.md, ''Recording'': ''a fresh sub-agent
+      per run ... which reads the results the harness computed from a file'''
+    - commit 67b916f (F99)
+    - 'Claude Code transcript of the #336 session, kept locally by the owner, not in the repository'
+  site/lessons/agents-llm/15-unknown-physical-worlds/replay.json:
+    category: session
+    content: f601a88ec22e4e83
+    environment: A fresh claude-opus-5-5 sub-agent of the implementer's Claude Code session
+      (#336, 2026-10-29), given the system prompt, the task, and the tool specification, sent
+      each message to a harness script in the session's scratchpad that ran the lesson's allowlist
+      through pbc.agents.loop.run; the fixture was written by save_recording. The sub-agent
+      read each result from the file the harness wrote.
+    model_generated: 'yes'
+    responded_to_results: 'yes'
+    results_by_harness: 'yes'
+    steering: 'None recorded: one sub-agent per run, none discarded. After the D4 run, the
+      D5 world was given non-round values before its own run.'
+    limits: The harness script was not committed; the step-by-step evidence (the sub-agent's
+      messages equal the fixture's) is in the local session transcript only. The sub-agent
+      ran inside Claude Code, with its system prompt and the project's instructions in context,
+      not as a bare model. One run; the commit and the pull request do not describe the recording.
+    note: A fresh claude-opus-5-5 sub-agent read each result from the file the harness wrote
+      and chose its next probes; one session, none discarded.
+    sources:
+    - '.agents/plans/336-discovering-gravity-and-unknown.md, ''Recording'': ''a fresh sub-agent
+      per run ... which reads the results the harness computed from a file'''
+    - commit 67b916f (F99)
+    - 'Claude Code transcript of the #336 session, kept locally by the owner, not in the repository'
+  site/lessons/agents-llm/16-multimodal-physics-reasoning/replay-pictures.json:
+    category: session
+    content: f66c1ceb969b51ca
+    environment: A fresh claude-sonnet-5-5 sub-agent of the implementer's Claude Code session
+      (#335, 2026-10-29), given the system prompt, the task, and the tool specification, sent
+      each message to a harness script in the session's scratchpad that ran the lesson's allowlist
+      through pbc.agents.loop.run; the fixture was written by save_recording. The sub-agent
+      answered questions about pictures the project's code drew.
+    model_generated: 'yes'
+    responded_to_results: none offered
+    results_by_harness: 'yes'
+    steering: 'None recorded: three sub-agents, three fixtures, no run discarded.'
+    limits: The harness script was not committed; the step-by-step evidence (the sub-agent's
+      messages equal the fixture's) is in the local session transcript only. The sub-agent
+      ran inside Claude Code, with its system prompt and the project's instructions in context,
+      not as a bare model. The tools return only an acknowledgement, so the model had no intermediate
+      result to respond to; a doubtful case of the category, put to the owner. Pictures reached
+      the model through Claude Code's file reading, not the harness's image messages.
+    note: A fresh claude-sonnet-5-5 sub-agent answered questions about pictures the project's
+      code drew; the tool only acknowledged each answer, so the session shows its answers,
+      not a response to results.
+    sources:
+    - '.agents/plans/335-multimodal-physics-reasoning-and.md, ''Recording'' and ''Discoveries'':
+      ''No run was discarded.'''
+    - 'commit 1c7e215 (F96), PR #343: ''Three runs recorded on 2026-10-29 by Claude sub-agents
+      in a Claude Code session'''
+    - 'Claude Code transcript of the #335 session, kept locally by the owner, not in the repository'
+  site/lessons/agents-llm/16-multimodal-physics-reasoning/replay-text.json:
+    category: session
+    content: ea772b33175d72c0
+    environment: A fresh claude-sonnet-5-5 sub-agent of the implementer's Claude Code session
+      (#335, 2026-10-29), given the system prompt, the task, and the tool specification, sent
+      each message to a harness script in the session's scratchpad that ran the lesson's allowlist
+      through pbc.agents.loop.run; the fixture was written by save_recording. The sub-agent
+      answered the same questions without the pictures.
+    model_generated: 'yes'
+    responded_to_results: none offered
+    results_by_harness: 'yes'
+    steering: 'None recorded: three sub-agents, three fixtures, no run discarded.'
+    limits: The harness script was not committed; the step-by-step evidence (the sub-agent's
+      messages equal the fixture's) is in the local session transcript only. The sub-agent
+      ran inside Claude Code, with its system prompt and the project's instructions in context,
+      not as a bare model. The tools return only an acknowledgement, so the model had no intermediate
+      result to respond to; a doubtful case of the category, put to the owner. Pictures reached
+      the model through Claude Code's file reading, not the harness's image messages.
+    note: A fresh claude-sonnet-5-5 sub-agent answered the same questions without the pictures;
+      the tool only acknowledged each answer, so the session shows its answers, not a response
+      to results.
+    sources:
+    - '.agents/plans/335-multimodal-physics-reasoning-and.md, ''Recording'' and ''Discoveries'':
+      ''No run was discarded.'''
+    - 'commit 1c7e215 (F96), PR #343: ''Three runs recorded on 2026-10-29 by Claude sub-agents
+      in a Claude Code session'''
+    - 'Claude Code transcript of the #335 session, kept locally by the owner, not in the repository'
+  site/lessons/agents-llm/17-interpretable-physics-explanations/replay.json:
+    category: session
+    content: f79b3281f62746ee
+    environment: A fresh claude-sonnet-5-5 sub-agent of the implementer's Claude Code session
+      (#335, 2026-10-29), given the system prompt, the task, and the tool specification, sent
+      each message to a harness script in the session's scratchpad that ran the lesson's allowlist
+      through pbc.agents.loop.run; the fixture was written by save_recording. The sub-agent
+      wrote an explanation of a picture the project's code drew.
+    model_generated: 'yes'
+    responded_to_results: none offered
+    results_by_harness: 'yes'
+    steering: 'None recorded: three sub-agents, three fixtures, no run discarded.'
+    limits: The harness script was not committed; the step-by-step evidence (the sub-agent's
+      messages equal the fixture's) is in the local session transcript only. The sub-agent
+      ran inside Claude Code, with its system prompt and the project's instructions in context,
+      not as a bare model. The tools return only an acknowledgement, so the model had no intermediate
+      result to respond to; a doubtful case of the category, put to the owner. Pictures reached
+      the model through Claude Code's file reading, not the harness's image messages.
+    note: A fresh claude-sonnet-5-5 sub-agent wrote an explanation of a picture the project's
+      code drew; the tool only acknowledged each answer, so the session shows its answers,
+      not a response to results.
+    sources:
+    - '.agents/plans/335-multimodal-physics-reasoning-and.md, ''Recording'' and ''Discoveries'':
+      ''No run was discarded.'''
+    - 'commit 1c7e215 (F96), PR #343: ''Three runs recorded on 2026-10-29 by Claude sub-agents
+      in a Claude Code session'''
+    - 'Claude Code transcript of the #335 session, kept locally by the owner, not in the repository'
+  site/lessons/agents-llm/18-discovery-under-noise/replay.json:
+    category: session
+    content: ad8521c340c87b69
+    environment: A fresh claude-opus-5-5 sub-agent of the implementer's Claude Code session
+      (#345, 2026-10-30), given the system prompt, the task, and the tool specification, sent
+      each message to a harness script in the session's scratchpad that ran the lesson's allowlist
+      through pbc.agents.loop.run; the fixture was written by save_recording. The sub-agent
+      read each result from the file the harness wrote.
+    model_generated: 'yes'
+    responded_to_results: 'yes'
+    results_by_harness: 'yes'
+    steering: 'None recorded: one sub-agent per run, none discarded.'
+    limits: The harness script was not committed; the step-by-step evidence (the sub-agent's
+      messages equal the fixture's) is in the local session transcript only. The sub-agent
+      ran inside Claude Code, with its system prompt and the project's instructions in context,
+      not as a bare model. One run; the commit and the pull request do not describe the recording.
+    note: A fresh claude-opus-5-5 sub-agent read each result from the file the harness wrote
+      and chose its next probes; one session, none discarded.
+    sources:
+    - '.agents/plans/345-discovery-under-noise-hidden.md, ''Recording'': ''a fresh sub-agent
+      per run ... which reads the results the harness computed from a file'''
+    - commit cd69524 (F98)
+    - 'Claude Code transcript of the #345 session, kept locally by the owner, not in the repository'
+  site/lessons/agents-llm/19-hidden-variables/replay.json:
+    category: session
+    content: 3ceaea4ff6d1c881
+    environment: A fresh claude-opus-5-5 sub-agent of the implementer's Claude Code session
+      (#345, 2026-10-30), given the system prompt, the task, and the tool specification, sent
+      each message to a harness script in the session's scratchpad that ran the lesson's allowlist
+      through pbc.agents.loop.run; the fixture was written by save_recording. The sub-agent
+      read each result from the file the harness wrote.
+    model_generated: 'yes'
+    responded_to_results: 'yes'
+    results_by_harness: 'yes'
+    steering: 'None recorded: one sub-agent per run, none discarded.'
+    limits: The harness script was not committed; the step-by-step evidence (the sub-agent's
+      messages equal the fixture's) is in the local session transcript only. The sub-agent
+      ran inside Claude Code, with its system prompt and the project's instructions in context,
+      not as a bare model. One run; the commit and the pull request do not describe the recording.
+    note: A fresh claude-opus-5-5 sub-agent read each result from the file the harness wrote
+      and chose its next probes; one session, none discarded.
+    sources:
+    - '.agents/plans/345-discovery-under-noise-hidden.md, ''Recording'': ''a fresh sub-agent
+      per run ... which reads the results the harness computed from a file'''
+    - commit cd69524 (F98)
+    - 'Claude Code transcript of the #345 session, kept locally by the owner, not in the repository'
+  site/lessons/agents-llm/20-generalisation-to-unseen-systems/replay.json:
+    category: session
+    content: 76525bfcbb5e4d8c
+    environment: A fresh claude-opus-5-5 sub-agent of the implementer's Claude Code session
+      (#345, 2026-10-30), given the system prompt, the task, and the tool specification, sent
+      each message to a harness script in the session's scratchpad that ran the lesson's allowlist
+      through pbc.agents.loop.run; the fixture was written by save_recording. The sub-agent
+      read each result from the file the harness wrote.
+    model_generated: 'yes'
+    responded_to_results: 'yes'
+    results_by_harness: 'yes'
+    steering: 'None recorded: one sub-agent per run, none discarded.'
+    limits: The harness script was not committed; the step-by-step evidence (the sub-agent's
+      messages equal the fixture's) is in the local session transcript only. The sub-agent
+      ran inside Claude Code, with its system prompt and the project's instructions in context,
+      not as a bare model. One run; the commit and the pull request do not describe the recording.
+    note: A fresh claude-opus-5-5 sub-agent read each result from the file the harness wrote
+      and chose its next probes; one session, none discarded.
+    sources:
+    - '.agents/plans/345-discovery-under-noise-hidden.md, ''Recording'': ''a fresh sub-agent
+      per run ... which reads the results the harness computed from a file'''
+    - commit cd69524 (F98)
+    - 'Claude Code transcript of the #345 session, kept locally by the owner, not in the repository'
+  site/lessons/agents-llm/23-robustness-and-statistical-uncertainty/replay-failingone.json:
+    category: session
+    content: 94bf71708e7d7d2b
+    environment: A fresh Claude Opus sub-agent of the implementer's Claude Code session (#574,
+      2026-11-19) sent each message itself through one harness command in the session's scratchpad,
+      which replayed its messages through pbc.agents.loop.run on the trial's environment (pbc.evidence.robustness)
+      and printed the results; the fixture was written by save_recording.
+    model_generated: 'yes'
+    responded_to_results: 'yes'
+    results_by_harness: 'yes'
+    steering: 'None recorded: fourteen sub-agents were started for AE5 and AE6 and fourteen
+      fixtures saved, none discarded or re-run; the variants and seeds were fixed before any
+      run.'
+    limits: The harness script was not committed; the evidence is in the local session transcript.
+      The sub-agents ran inside Claude Code with its system prompt and the project's instructions
+      in context, and could have read the repository (the audit found only harness commands).
+      The ten trials ran concurrently with byte-identical prompts apart from the key; noisier
+      and failing trials reuse the seeds 1 to 3 of the repeated ones, so their noise may be
+      correlated; the original D2 run they repeat used Sonnet, the trials Opus. No token counts
+      or prices exist.
+    note: One of ten trials, each a fresh Claude Opus sub-agent that ran the harness command
+      itself and saw only its results; all ten trials were kept (failing condition).
+    sources:
+    - '.agents/plans/574-path-3-independent-scoring.md, ''Recording protocol'': ''Each sub-agent''s
+      session log was checked afterwards for any other command.'''
+    - docs/discovery-protocol.md
+    - 'commit f28e09d (F150), PR #577: ''Fourteen new recordings (Opus sub-agents through
+      a harness command of a Claude Code session, 2026-11-19)'''
+    - 'Claude Code transcript of the #574 session, kept locally by the owner, not in the repository'
+  site/lessons/agents-llm/23-robustness-and-statistical-uncertainty/replay-failingthree.json:
+    category: session
+    content: e653a67f621e33db
+    environment: A fresh Claude Opus sub-agent of the implementer's Claude Code session (#574,
+      2026-11-19) sent each message itself through one harness command in the session's scratchpad,
+      which replayed its messages through pbc.agents.loop.run on the trial's environment (pbc.evidence.robustness)
+      and printed the results; the fixture was written by save_recording.
+    model_generated: 'yes'
+    responded_to_results: 'yes'
+    results_by_harness: 'yes'
+    steering: 'None recorded: fourteen sub-agents were started for AE5 and AE6 and fourteen
+      fixtures saved, none discarded or re-run; the variants and seeds were fixed before any
+      run.'
+    limits: The harness script was not committed; the evidence is in the local session transcript.
+      The sub-agents ran inside Claude Code with its system prompt and the project's instructions
+      in context, and could have read the repository (the audit found only harness commands).
+      The ten trials ran concurrently with byte-identical prompts apart from the key; noisier
+      and failing trials reuse the seeds 1 to 3 of the repeated ones, so their noise may be
+      correlated; the original D2 run they repeat used Sonnet, the trials Opus. No token counts
+      or prices exist.
+    note: One of ten trials, each a fresh Claude Opus sub-agent that ran the harness command
+      itself and saw only its results; all ten trials were kept (failing condition).
+    sources:
+    - '.agents/plans/574-path-3-independent-scoring.md, ''Recording protocol'': ''Each sub-agent''s
+      session log was checked afterwards for any other command.'''
+    - docs/discovery-protocol.md
+    - 'commit f28e09d (F150), PR #577: ''Fourteen new recordings (Opus sub-agents through
+      a harness command of a Claude Code session, 2026-11-19)'''
+    - 'Claude Code transcript of the #574 session, kept locally by the owner, not in the repository'
+  site/lessons/agents-llm/23-robustness-and-statistical-uncertainty/replay-failingtwo.json:
+    category: session
+    content: e1029e70b1ff3777
+    environment: A fresh Claude Opus sub-agent of the implementer's Claude Code session (#574,
+      2026-11-19) sent each message itself through one harness command in the session's scratchpad,
+      which replayed its messages through pbc.agents.loop.run on the trial's environment (pbc.evidence.robustness)
+      and printed the results; the fixture was written by save_recording.
+    model_generated: 'yes'
+    responded_to_results: 'yes'
+    results_by_harness: 'yes'
+    steering: 'None recorded: fourteen sub-agents were started for AE5 and AE6 and fourteen
+      fixtures saved, none discarded or re-run; the variants and seeds were fixed before any
+      run.'
+    limits: The harness script was not committed; the evidence is in the local session transcript.
+      The sub-agents ran inside Claude Code with its system prompt and the project's instructions
+      in context, and could have read the repository (the audit found only harness commands).
+      The ten trials ran concurrently with byte-identical prompts apart from the key; noisier
+      and failing trials reuse the seeds 1 to 3 of the repeated ones, so their noise may be
+      correlated; the original D2 run they repeat used Sonnet, the trials Opus. No token counts
+      or prices exist.
+    note: One of ten trials, each a fresh Claude Opus sub-agent that ran the harness command
+      itself and saw only its results; all ten trials were kept (failing condition).
+    sources:
+    - '.agents/plans/574-path-3-independent-scoring.md, ''Recording protocol'': ''Each sub-agent''s
+      session log was checked afterwards for any other command.'''
+    - docs/discovery-protocol.md
+    - 'commit f28e09d (F150), PR #577: ''Fourteen new recordings (Opus sub-agents through
+      a harness command of a Claude Code session, 2026-11-19)'''
+    - 'Claude Code transcript of the #574 session, kept locally by the owner, not in the repository'
+  site/lessons/agents-llm/23-robustness-and-statistical-uncertainty/replay-noisierone.json:
+    category: session
+    content: 8130e4d5f6155b06
+    environment: A fresh Claude Opus sub-agent of the implementer's Claude Code session (#574,
+      2026-11-19) sent each message itself through one harness command in the session's scratchpad,
+      which replayed its messages through pbc.agents.loop.run on the trial's environment (pbc.evidence.robustness)
+      and printed the results; the fixture was written by save_recording.
+    model_generated: 'yes'
+    responded_to_results: 'yes'
+    results_by_harness: 'yes'
+    steering: 'None recorded: fourteen sub-agents were started for AE5 and AE6 and fourteen
+      fixtures saved, none discarded or re-run; the variants and seeds were fixed before any
+      run.'
+    limits: The harness script was not committed; the evidence is in the local session transcript.
+      The sub-agents ran inside Claude Code with its system prompt and the project's instructions
+      in context, and could have read the repository (the audit found only harness commands).
+      The ten trials ran concurrently with byte-identical prompts apart from the key; noisier
+      and failing trials reuse the seeds 1 to 3 of the repeated ones, so their noise may be
+      correlated; the original D2 run they repeat used Sonnet, the trials Opus. No token counts
+      or prices exist.
+    note: One of ten trials, each a fresh Claude Opus sub-agent that ran the harness command
+      itself and saw only its results; all ten trials were kept (noisier condition).
+    sources:
+    - '.agents/plans/574-path-3-independent-scoring.md, ''Recording protocol'': ''Each sub-agent''s
+      session log was checked afterwards for any other command.'''
+    - docs/discovery-protocol.md
+    - 'commit f28e09d (F150), PR #577: ''Fourteen new recordings (Opus sub-agents through
+      a harness command of a Claude Code session, 2026-11-19)'''
+    - 'Claude Code transcript of the #574 session, kept locally by the owner, not in the repository'
+  site/lessons/agents-llm/23-robustness-and-statistical-uncertainty/replay-noisierthree.json:
+    category: session
+    content: 50e042769c97a247
+    environment: A fresh Claude Opus sub-agent of the implementer's Claude Code session (#574,
+      2026-11-19) sent each message itself through one harness command in the session's scratchpad,
+      which replayed its messages through pbc.agents.loop.run on the trial's environment (pbc.evidence.robustness)
+      and printed the results; the fixture was written by save_recording.
+    model_generated: 'yes'
+    responded_to_results: 'yes'
+    results_by_harness: 'yes'
+    steering: 'None recorded: fourteen sub-agents were started for AE5 and AE6 and fourteen
+      fixtures saved, none discarded or re-run; the variants and seeds were fixed before any
+      run.'
+    limits: The harness script was not committed; the evidence is in the local session transcript.
+      The sub-agents ran inside Claude Code with its system prompt and the project's instructions
+      in context, and could have read the repository (the audit found only harness commands).
+      The ten trials ran concurrently with byte-identical prompts apart from the key; noisier
+      and failing trials reuse the seeds 1 to 3 of the repeated ones, so their noise may be
+      correlated; the original D2 run they repeat used Sonnet, the trials Opus. No token counts
+      or prices exist.
+    note: One of ten trials, each a fresh Claude Opus sub-agent that ran the harness command
+      itself and saw only its results; all ten trials were kept (noisier condition).
+    sources:
+    - '.agents/plans/574-path-3-independent-scoring.md, ''Recording protocol'': ''Each sub-agent''s
+      session log was checked afterwards for any other command.'''
+    - docs/discovery-protocol.md
+    - 'commit f28e09d (F150), PR #577: ''Fourteen new recordings (Opus sub-agents through
+      a harness command of a Claude Code session, 2026-11-19)'''
+    - 'Claude Code transcript of the #574 session, kept locally by the owner, not in the repository'
+  site/lessons/agents-llm/23-robustness-and-statistical-uncertainty/replay-noisiertwo.json:
+    category: session
+    content: 855ccb3a5e589cfa
+    environment: A fresh Claude Opus sub-agent of the implementer's Claude Code session (#574,
+      2026-11-19) sent each message itself through one harness command in the session's scratchpad,
+      which replayed its messages through pbc.agents.loop.run on the trial's environment (pbc.evidence.robustness)
+      and printed the results; the fixture was written by save_recording.
+    model_generated: 'yes'
+    responded_to_results: 'yes'
+    results_by_harness: 'yes'
+    steering: 'None recorded: fourteen sub-agents were started for AE5 and AE6 and fourteen
+      fixtures saved, none discarded or re-run; the variants and seeds were fixed before any
+      run.'
+    limits: The harness script was not committed; the evidence is in the local session transcript.
+      The sub-agents ran inside Claude Code with its system prompt and the project's instructions
+      in context, and could have read the repository (the audit found only harness commands).
+      The ten trials ran concurrently with byte-identical prompts apart from the key; noisier
+      and failing trials reuse the seeds 1 to 3 of the repeated ones, so their noise may be
+      correlated; the original D2 run they repeat used Sonnet, the trials Opus. No token counts
+      or prices exist.
+    note: One of ten trials, each a fresh Claude Opus sub-agent that ran the harness command
+      itself and saw only its results; all ten trials were kept (noisier condition).
+    sources:
+    - '.agents/plans/574-path-3-independent-scoring.md, ''Recording protocol'': ''Each sub-agent''s
+      session log was checked afterwards for any other command.'''
+    - docs/discovery-protocol.md
+    - 'commit f28e09d (F150), PR #577: ''Fourteen new recordings (Opus sub-agents through
+      a harness command of a Claude Code session, 2026-11-19)'''
+    - 'Claude Code transcript of the #574 session, kept locally by the owner, not in the repository'
+  site/lessons/agents-llm/23-robustness-and-statistical-uncertainty/replay-repeatedfour.json:
+    category: session
+    content: 871ee44aa9b50549
+    environment: A fresh Claude Opus sub-agent of the implementer's Claude Code session (#574,
+      2026-11-19) sent each message itself through one harness command in the session's scratchpad,
+      which replayed its messages through pbc.agents.loop.run on the trial's environment (pbc.evidence.robustness)
+      and printed the results; the fixture was written by save_recording.
+    model_generated: 'yes'
+    responded_to_results: 'yes'
+    results_by_harness: 'yes'
+    steering: 'None recorded: fourteen sub-agents were started for AE5 and AE6 and fourteen
+      fixtures saved, none discarded or re-run; the variants and seeds were fixed before any
+      run.'
+    limits: The harness script was not committed; the evidence is in the local session transcript.
+      The sub-agents ran inside Claude Code with its system prompt and the project's instructions
+      in context, and could have read the repository (the audit found only harness commands).
+      The ten trials ran concurrently with byte-identical prompts apart from the key; noisier
+      and failing trials reuse the seeds 1 to 3 of the repeated ones, so their noise may be
+      correlated; the original D2 run they repeat used Sonnet, the trials Opus. No token counts
+      or prices exist.
+    note: One of ten trials, each a fresh Claude Opus sub-agent that ran the harness command
+      itself and saw only its results; all ten trials were kept (repeated condition).
+    sources:
+    - '.agents/plans/574-path-3-independent-scoring.md, ''Recording protocol'': ''Each sub-agent''s
+      session log was checked afterwards for any other command.'''
+    - docs/discovery-protocol.md
+    - 'commit f28e09d (F150), PR #577: ''Fourteen new recordings (Opus sub-agents through
+      a harness command of a Claude Code session, 2026-11-19)'''
+    - 'Claude Code transcript of the #574 session, kept locally by the owner, not in the repository'
+  site/lessons/agents-llm/23-robustness-and-statistical-uncertainty/replay-repeatedone.json:
+    category: session
+    content: 010916dade7554ab
+    environment: A fresh Claude Opus sub-agent of the implementer's Claude Code session (#574,
+      2026-11-19) had its messages relayed by the implementer's session through the same harness
+      command in the session's scratchpad, which replayed its messages through pbc.agents.loop.run
+      on the trial's environment (pbc.evidence.robustness) and printed the results; the fixture
+      was written by save_recording.
+    model_generated: 'yes'
+    responded_to_results: 'yes'
+    results_by_harness: 'yes'
+    steering: 'The protocol changed during the run: the sub-agent''s own command was refused
+      by a permission check, so the session relayed the results (the first one paraphrased,
+      later ones wrapped in instructions to reply with the bare message); the four-call limit
+      was told to it in prose. Not discarded or re-run.'
+    limits: The harness script was not committed; the evidence is in the local session transcript.
+      The sub-agents ran inside Claude Code with its system prompt and the project's instructions
+      in context, and could have read the repository (the audit found only harness commands).
+      The ten trials ran concurrently with byte-identical prompts apart from the key; noisier
+      and failing trials reuse the seeds 1 to 3 of the repeated ones, so their noise may be
+      correlated; the original D2 run they repeat used Sonnet, the trials Opus. No token counts
+      or prices exist. Its conditions differ from the other nine, so it is not an identical-condition
+      repeat.
+    note: The first of ten trials, a fresh Claude Opus sub-agent whose messages the implementer's
+      session relayed through the same harness after the sub-agent's own command was refused;
+      its conditions differ from the other nine.
+    sources:
+    - '.agents/plans/574-path-3-independent-scoring.md, ''Recording protocol'': ''one session
+      whose command a permission check refused was relayed that way'''
+    - 'docs/discovery-protocol.md: ''One session (the first repeated trial) could not run
+      the command'''
+    - commit f28e09d (F150)
+    - 'Claude Code transcript of the #574 session, kept locally by the owner, not in the repository'
+  site/lessons/agents-llm/23-robustness-and-statistical-uncertainty/replay-repeatedthree.json:
+    category: session
+    content: bed52fa012c2e0d5
+    environment: A fresh Claude Opus sub-agent of the implementer's Claude Code session (#574,
+      2026-11-19) sent each message itself through one harness command in the session's scratchpad,
+      which replayed its messages through pbc.agents.loop.run on the trial's environment (pbc.evidence.robustness)
+      and printed the results; the fixture was written by save_recording.
+    model_generated: 'yes'
+    responded_to_results: 'yes'
+    results_by_harness: 'yes'
+    steering: 'None recorded: fourteen sub-agents were started for AE5 and AE6 and fourteen
+      fixtures saved, none discarded or re-run; the variants and seeds were fixed before any
+      run.'
+    limits: The harness script was not committed; the evidence is in the local session transcript.
+      The sub-agents ran inside Claude Code with its system prompt and the project's instructions
+      in context, and could have read the repository (the audit found only harness commands).
+      The ten trials ran concurrently with byte-identical prompts apart from the key; noisier
+      and failing trials reuse the seeds 1 to 3 of the repeated ones, so their noise may be
+      correlated; the original D2 run they repeat used Sonnet, the trials Opus. No token counts
+      or prices exist.
+    note: One of ten trials, each a fresh Claude Opus sub-agent that ran the harness command
+      itself and saw only its results; all ten trials were kept (repeated condition).
+    sources:
+    - '.agents/plans/574-path-3-independent-scoring.md, ''Recording protocol'': ''Each sub-agent''s
+      session log was checked afterwards for any other command.'''
+    - docs/discovery-protocol.md
+    - 'commit f28e09d (F150), PR #577: ''Fourteen new recordings (Opus sub-agents through
+      a harness command of a Claude Code session, 2026-11-19)'''
+    - 'Claude Code transcript of the #574 session, kept locally by the owner, not in the repository'
+  site/lessons/agents-llm/23-robustness-and-statistical-uncertainty/replay-repeatedtwo.json:
+    category: session
+    content: 322df69ade1478ec
+    environment: A fresh Claude Opus sub-agent of the implementer's Claude Code session (#574,
+      2026-11-19) sent each message itself through one harness command in the session's scratchpad,
+      which replayed its messages through pbc.agents.loop.run on the trial's environment (pbc.evidence.robustness)
+      and printed the results; the fixture was written by save_recording.
+    model_generated: 'yes'
+    responded_to_results: 'yes'
+    results_by_harness: 'yes'
+    steering: 'None recorded: fourteen sub-agents were started for AE5 and AE6 and fourteen
+      fixtures saved, none discarded or re-run; the variants and seeds were fixed before any
+      run.'
+    limits: The harness script was not committed; the evidence is in the local session transcript.
+      The sub-agents ran inside Claude Code with its system prompt and the project's instructions
+      in context, and could have read the repository (the audit found only harness commands).
+      The ten trials ran concurrently with byte-identical prompts apart from the key; noisier
+      and failing trials reuse the seeds 1 to 3 of the repeated ones, so their noise may be
+      correlated; the original D2 run they repeat used Sonnet, the trials Opus. No token counts
+      or prices exist.
+    note: One of ten trials, each a fresh Claude Opus sub-agent that ran the harness command
+      itself and saw only its results; all ten trials were kept (repeated condition).
+    sources:
+    - '.agents/plans/574-path-3-independent-scoring.md, ''Recording protocol'': ''Each sub-agent''s
+      session log was checked afterwards for any other command.'''
+    - docs/discovery-protocol.md
+    - 'commit f28e09d (F150), PR #577: ''Fourteen new recordings (Opus sub-agents through
+      a harness command of a Claude Code session, 2026-11-19)'''
+    - 'Claude Code transcript of the #574 session, kept locally by the owner, not in the repository'
+  site/lessons/agents-llm/24-failure-analysis-and-reviewer-evaluation/replay-numericsone.json:
+    category: session
+    content: 0f5d4357dd1b55cd
+    environment: A fresh Claude Opus sub-agent of the implementer's Claude Code session (#574,
+      2026-11-19) sent each message itself through one harness command in the session's scratchpad,
+      which replayed its messages through pbc.agents.loop.run on the trial's environment (pbc.agents.review_lab's
+      panel allowlist) and printed the results; the fixture was written by save_recording.
+    model_generated: 'yes'
+    responded_to_results: 'yes'
+    results_by_harness: 'yes'
+    steering: 'None recorded: each role was run twice with the same prompt, four sub-agents
+      and four fixtures, all kept.'
+    limits: The harness script was not committed; the evidence is in the local session transcript.
+      The sub-agents ran inside Claude Code with its system prompt and the project's instructions
+      in context. The two repeats of a role ran concurrently with identical prompts; the checks
+      are deterministic. No token counts exist.
+    note: One of two sessions of the numerics reviewer, each a fresh Claude Opus sub-agent
+      that ran the harness command itself and saw only its results; both were kept.
+    sources:
+    - '.agents/plans/574-path-3-independent-scoring.md, AE6: ''Each role recorded twice with
+      the same prompt (repeated assessment): four sessions'''
+    - docs/discovery-protocol.md
+    - commit f28e09d (F150)
+    - 'Claude Code transcript of the #574 session, kept locally by the owner, not in the repository'
+  site/lessons/agents-llm/24-failure-analysis-and-reviewer-evaluation/replay-numericstwo.json:
+    category: session
+    content: f849dcb889d3e90e
+    environment: A fresh Claude Opus sub-agent of the implementer's Claude Code session (#574,
+      2026-11-19) sent each message itself through one harness command in the session's scratchpad,
+      which replayed its messages through pbc.agents.loop.run on the trial's environment (pbc.agents.review_lab's
+      panel allowlist) and printed the results; the fixture was written by save_recording.
+    model_generated: 'yes'
+    responded_to_results: 'yes'
+    results_by_harness: 'yes'
+    steering: 'None recorded: each role was run twice with the same prompt, four sub-agents
+      and four fixtures, all kept.'
+    limits: The harness script was not committed; the evidence is in the local session transcript.
+      The sub-agents ran inside Claude Code with its system prompt and the project's instructions
+      in context. The two repeats of a role ran concurrently with identical prompts; the checks
+      are deterministic. No token counts exist.
+    note: One of two sessions of the numerics reviewer, each a fresh Claude Opus sub-agent
+      that ran the harness command itself and saw only its results; both were kept.
+    sources:
+    - '.agents/plans/574-path-3-independent-scoring.md, AE6: ''Each role recorded twice with
+      the same prompt (repeated assessment): four sessions'''
+    - docs/discovery-protocol.md
+    - commit f28e09d (F150)
+    - 'Claude Code transcript of the #574 session, kept locally by the owner, not in the repository'
+  site/lessons/agents-llm/24-failure-analysis-and-reviewer-evaluation/replay-physicsone.json:
+    category: session
+    content: 21f7262893c952b3
+    environment: A fresh Claude Opus sub-agent of the implementer's Claude Code session (#574,
+      2026-11-19) sent each message itself through one harness command in the session's scratchpad,
+      which replayed its messages through pbc.agents.loop.run on the trial's environment (pbc.agents.review_lab's
+      panel allowlist) and printed the results; the fixture was written by save_recording.
+    model_generated: 'yes'
+    responded_to_results: 'yes'
+    results_by_harness: 'yes'
+    steering: 'None recorded: each role was run twice with the same prompt, four sub-agents
+      and four fixtures, all kept.'
+    limits: The harness script was not committed; the evidence is in the local session transcript.
+      The sub-agents ran inside Claude Code with its system prompt and the project's instructions
+      in context. The two repeats of a role ran concurrently with identical prompts; the checks
+      are deterministic. No token counts exist.
+    note: One of two sessions of the physics reviewer, each a fresh Claude Opus sub-agent
+      that ran the harness command itself and saw only its results; both were kept.
+    sources:
+    - '.agents/plans/574-path-3-independent-scoring.md, AE6: ''Each role recorded twice with
+      the same prompt (repeated assessment): four sessions'''
+    - docs/discovery-protocol.md
+    - commit f28e09d (F150)
+    - 'Claude Code transcript of the #574 session, kept locally by the owner, not in the repository'
+  site/lessons/agents-llm/24-failure-analysis-and-reviewer-evaluation/replay-physicstwo.json:
+    category: session
+    content: e8f96daba7617ed1
+    environment: A fresh Claude Opus sub-agent of the implementer's Claude Code session (#574,
+      2026-11-19) sent each message itself through one harness command in the session's scratchpad,
+      which replayed its messages through pbc.agents.loop.run on the trial's environment (pbc.agents.review_lab's
+      panel allowlist) and printed the results; the fixture was written by save_recording.
+    model_generated: 'yes'
+    responded_to_results: 'yes'
+    results_by_harness: 'yes'
+    steering: 'None recorded: each role was run twice with the same prompt, four sub-agents
+      and four fixtures, all kept.'
+    limits: The harness script was not committed; the evidence is in the local session transcript.
+      The sub-agents ran inside Claude Code with its system prompt and the project's instructions
+      in context. The two repeats of a role ran concurrently with identical prompts; the checks
+      are deterministic. No token counts exist.
+    note: One of two sessions of the physics reviewer, each a fresh Claude Opus sub-agent
+      that ran the harness command itself and saw only its results; both were kept.
+    sources:
+    - '.agents/plans/574-path-3-independent-scoring.md, AE6: ''Each role recorded twice with
+      the same prompt (repeated assessment): four sessions'''
+    - docs/discovery-protocol.md
+    - commit f28e09d (F150)
+    - 'Claude Code transcript of the #574 session, kept locally by the owner, not in the repository'
+  site/lessons/lean/06-a-proof-an-agent-proposed/replay-any.json:
+    category: authored
+    content: 194980e51d63f221
+    environment: 'The implementer session of #609 (claude-opus-5-5, 2026-11-23) ran messages
+      it had written through the harness of pbc.agents.proof_lab with a scratchpad script
+      and saved them.'
+    model_generated: 'no'
+    responded_to_results: 'no'
+    results_by_harness: 'yes'
+    steering: Written by hand, and written again against the harness's zeros after a change
+      of ROUND_OFF.
+    limits: 'None missing: the record states that the fixtures are authored.'
+    note: Its messages were written by the implementer in a Claude Code session; no model
+      ran the loop.
+    sources:
+    - '.agents/plans/609-agent-assisted-theorem-proving.md: ''authored in a Claude Code session
+      (labelled authored, never recorded)'''
+    - 'PR #612: ''two authored hunt fixtures'''
+    - commit b3bf1d7
+    - 'Claude Code transcript of the #609 session, kept locally by the owner, not in the repository
+      (the scratchpad author.py)'
+  site/lessons/lean/06-a-proof-an-agent-proposed/replay-unit.json:
+    category: authored
+    content: 3882105d8958581f
+    environment: 'The implementer session of #609 (claude-opus-5-5, 2026-11-23) ran messages
+      it had written through the harness of pbc.agents.proof_lab with a scratchpad script
+      and saved them.'
+    model_generated: 'no'
+    responded_to_results: 'no'
+    results_by_harness: 'yes'
+    steering: Written by hand, and written again against the harness's zeros after a change
+      of ROUND_OFF.
+    limits: 'None missing: the record states that the fixtures are authored.'
+    note: Its messages were written by the implementer in a Claude Code session; no model
+      ran the loop.
+    sources:
+    - '.agents/plans/609-agent-assisted-theorem-proving.md: ''authored in a Claude Code session
+      (labelled authored, never recorded)'''
+    - 'PR #612: ''two authored hunt fixtures'''
+    - commit b3bf1d7
+    - 'Claude Code transcript of the #609 session, kept locally by the owner, not in the repository
+      (the scratchpad author.py)'

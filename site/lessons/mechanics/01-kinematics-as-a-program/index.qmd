@@ -313,7 +313,7 @@ the positions differ by $-\tfrac{1}{2}\,a\,t\,\Delta t$.
 
 ```{python}
 #| echo: false
-excerpt(experiment.thrown_ball, lines=(4, 5))
+excerpt(experiment.thrown_ball, lines=(4, 5), digest="f29e1c1e5d8d")
 ```
 
 ```{python}
@@ -364,7 +364,7 @@ the halving:
 
 ```{python}
 #| echo: false
-excerpt(experiment.halving, lines=[(3, 3), (12, 12)])
+excerpt(experiment.halving, lines=[(3, 3), (12, 12)], digest="4414cdc68e54")
 ```
 
 ```{python}
@@ -409,7 +409,7 @@ excerpt(experiment, region="cart")
 
 ```{python}
 #| echo: false
-excerpt(experiment.shaking_cart, lines=(4, 5))
+excerpt(experiment.shaking_cart, lines=(4, 5), digest="189ec2f4fed0")
 ```
 
 ```{python}
@@ -439,7 +439,7 @@ the time step plotted against itself, a line of slope one on these axes:
 
 ```{python}
 #| echo: false
-excerpt(experiment.draw_error_against_time_step, lines=[(5, 5), (19, 19)])
+excerpt(experiment.draw_error_against_time_step, lines=[(5, 5), (19, 19)], digest="91b60271be8b")
 ```
 
 [On logarithmic axes both errors follow the reference line of slope one, so

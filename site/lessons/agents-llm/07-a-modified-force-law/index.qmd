@@ -227,7 +227,7 @@ result.table("d3-score")
 [The agent's claim is scored `{python} result["outcome"]` by the protocol: it did
 not fall back on the inverse square, and its law predicts the held-out
 distances within the tolerance.]{.claim type="numerically-verified" scope="one
-recorded run, one seed, the simulated modified central force"
+model session, one seed, the simulated modified central force"
 evidence="d3-score replay"} The agent spent `{python} result["probes"]` probes, and
 one more call was refused because the message held more calls than the harness
 runs. It submitted a round exponent, as the agent of the force-law lesson did,

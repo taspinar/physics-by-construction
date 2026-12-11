@@ -50,10 +50,12 @@ One run cannot say. That run was of Claude Sonnet. This lesson runs the
 same task `{python} result["trials"]` times with another model, Claude
 Opus, in fresh sessions, and changes the conditions without telling the
 agent. The published run is compared with these trials, not repeated by
-them: they measure how often Claude Opus recovers on this task, and cannot
-say whether the failure of the Sonnet run came from that model or from that
-one run. Every trial is a recorded run of Claude Opus in a Claude Code
-session, on the date the replay below shows, replayed by the build, which
+them: they show how often Claude Opus recovered on this task in these ten
+sessions, under their conditions, not a general success rate of the model,
+and cannot say whether the failure of the Sonnet run came from that model or
+from that one run. Every trial is a model session: Claude Opus generated its
+messages in a Claude Code session, led through the harness of this lesson,
+not through a provider API, on the date the replay below shows, replayed by the build, which
 executes each tool call again and scores the claim itself. The rates and their intervals are computed from
 those scores. The costs are the counts each recording session reported,
 quoted, never measured by the build.
@@ -67,7 +69,11 @@ quoted, never measured by the build.
    change.
 2. **Trials are independent.** Each is a fresh session of the model, with
    no memory of the others, so a count of recoveries is a draw from a
-   binomial distribution with an unknown rate.
+   binomial distribution with an unknown rate. All fourteen sessions started
+   for this lesson and the next were kept; none was discarded or run again.
+   Two things weaken the assumption, and the limits name them: the first
+   repeated trial ran under other conditions, and the noisier and failing
+   trials reuse the noise seeds of the first three repeated ones.
 3. **The agent is not told.** A variant changes the system or the tool, not
    the prompt; whatever the agent learns of it, it learns from the results
    of its calls.
@@ -150,7 +156,7 @@ law; `{python} result["noisier-recovered"]` of
 `{python} result["failing-recovered"]` of
 `{python} result["failing-trials"]` with the failing instrument did; in
 all, `{python} result["recovered"]` of `{python} result["trials"]`.]{.claim
-type="numerically-verified" scope="ten recorded trials of one model on the
+type="numerically-verified" scope="ten model sessions of one model on the
 spring, told the name of the parameter" evidence="ae5-trials"} The
 recording sessions reported between `{python} result["messages-low"]` and
 `{python} result["messages-high"]` model messages and between
@@ -180,7 +186,7 @@ result.table("ae5-claims")
 from `{python} result["claim-low"]` to `{python} result["claim-high"]`
 rad/s; every trial that failed claimed `{python} result["claims-failing"]`,
 and every other claim is within the tolerance.]{.claim
-type="numerically-verified" scope="ten recorded trials of one model on the
+type="numerically-verified" scope="ten model sessions of one model on the
 spring" evidence="ae5-claims ae5-trials"} The held-out settings lie far
 later than the probed times, so a hundredth of a radian per second in the
 claim moves the predicted phase by more than the tolerance allows. Whether
@@ -205,7 +211,7 @@ grid baseline recovers in `{python} result["noisier-grid"]` and the
 random baseline in `{python} result["noisier-random"]` of
 `{python} result["baseline-seeds"]` seeds, and every interval of the
 agent's three trials per perturbed variant overlaps the baselines'
-interval.]{.claim type="numerically-verified" scope="the recorded trials,
+interval.]{.claim type="numerically-verified" scope="the model sessions,
 and the baselines over twenty noise seeds of each variant"
 evidence="ae5-rates"} No comparison of the agent with a baseline, or of one
 variant with another, is settled by these trials. The baselines are not
@@ -264,6 +270,14 @@ result.show("fig-trial-spread")
   at one setting and seed is the same every time it is taken, so repeating
   a probe adds nothing; several trials noticed it. A real instrument's
   repeated readings would differ.
+- **Not every trial ran under the same conditions.** The first repeated
+  trial could not run the harness command itself (a permission check refused
+  it), so the implementer's session relayed its messages through the same
+  harness, and told it the limit of four calls per message in words; the
+  other nine learned that limit from the harness's reply. The noisier and
+  failing trials use the noise seeds of the first three repeated ones, so
+  their noise may be correlated with theirs. The ten sessions ran at the same time with
+  the same prompt, apart from the trial's name.
 - **Recorded through a harness the trials could see.** The trials ran
   their messages through a harness command in a Claude Code session and
   were told to run nothing else; their sessions, checked afterwards, ran

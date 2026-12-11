@@ -427,7 +427,7 @@ converts it back:
 
 ```{python}
 #| echo: false
-excerpt(constraints.dimensions, lines=(9, 17))
+excerpt(constraints.dimensions, lines=(9, 17), digest="d7f36f62eab9")
 ```
 
 ### Which check finds which fault?

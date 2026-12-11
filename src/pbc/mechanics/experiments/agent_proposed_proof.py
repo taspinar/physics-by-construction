@@ -47,7 +47,7 @@ from pbc.figure_language import LINE, MUTED, figsize, figure_style, finish
 from pbc.mechanics.particles import hard_sphere_collision
 
 # The live run of the lesson: a model, its key, and the extra openai.
-LIVE = "pbc.agents.proof_lab"
+LIVE = "pbc.agents.proof_lab --claim any"
 
 # The authored hunts, next to the page that shows them.
 LESSON = REPOSITORY_ROOT / "site/lessons/lean/06-a-proof-an-agent-proposed"
@@ -236,13 +236,9 @@ def run() -> Experiment:
     any_recording, any_transcript, any_verdict = replay_hunt("any", LESSON)
     unit_recording, unit_transcript, unit_verdict = replay_hunt("unit", LESSON)
     # endregion: replay
-    experiment.display(
-        "any-run", RunDisplay(any_recording, any_transcript, authored=True)
-    )
+    experiment.display("any-run", RunDisplay(any_recording, any_transcript))
     experiment.display("any-verdict", VerdictDisplay(any_verdict))
-    experiment.display(
-        "unit-run", RunDisplay(unit_recording, unit_transcript, authored=True)
-    )
+    experiment.display("unit-run", RunDisplay(unit_recording, unit_transcript))
     experiment.display("unit-verdict", VerdictDisplay(unit_verdict))
 
     experiment.table(

@@ -306,7 +306,10 @@ def test_sample_page_renders_every_design_component_with_its_colours(
         ".footer-attribution",
         "figcaption .figure-status",
     ):
-        assert page.locator(selector).first.is_visible(), selector
+        # A component may also stand inside a closed disclosure (the table of
+        # the data card, Issue #707); the page must show it visibly somewhere.
+        shown = page.locator(selector).filter(visible=True)
+        assert shown.count() > 0 and shown.first.is_visible(), selector
 
     def colours(selector: str) -> tuple[str, str]:
         return tuple(
@@ -421,7 +424,10 @@ def test_the_measured_data_pattern_shows_the_card_the_labels_and_the_no_llm_path
     page: Page, server: SiteServer
 ):
     page.goto(server.url + "rendering-check.html", wait_until="load")
+    # The card is a closed disclosure (Issue #707): open it to read it.
     card = page.locator(".data-card")
+    assert not card.is_visible()
+    page.locator(".data-card-details > summary").first.click()
     assert card.is_visible()
     text = card.inner_text()
     for part in ("CC BY 4.0", "calibrated-observation", "calibrated", "fetch-data.sh"):

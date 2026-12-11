@@ -56,7 +56,7 @@ from pbc.verification.constraints import (
 from pbc.verification.faulty_motion import EXERCISE, GALLERY
 
 # The live run of the lesson: a model, its key, and the extra openai.
-LIVE = "pbc.agents.hunter_lab"
+LIVE = "pbc.agents.hunter_lab --claim false"
 
 # The recorded hunts, next to the page that shows them.
 LESSON = REPOSITORY_ROOT / "site/lessons/agents-llm/02-a-counterexample-hunter"
@@ -351,11 +351,9 @@ def run() -> Experiment:
     recording, transcript, verdict = replay_hunt("false", LESSON)
     open_recording, open_transcript, open_verdict = replay_hunt("open", LESSON)
     # endregion: replay
-    experiment.display("false-run", RunDisplay(recording, transcript, authored=True))
+    experiment.display("false-run", RunDisplay(recording, transcript))
     experiment.display("false-verdict", VerdictDisplay(verdict))
-    experiment.display(
-        "open-run", RunDisplay(open_recording, open_transcript, authored=True)
-    )
+    experiment.display("open-run", RunDisplay(open_recording, open_transcript))
     experiment.display("open-verdict", VerdictDisplay(open_verdict))
 
     with experiment.capture("what-the-agent-says"):

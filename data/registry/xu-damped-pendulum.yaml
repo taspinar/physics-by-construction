@@ -69,13 +69,13 @@ artifacts:
 - name: cleaned_data/len<k>_cond1_<t>.csv (k = 1 to 5, t = 2, 3) and cleaned_data/len1_cond3_<t>.csv (t
     = 1 to 3)
   type: processed-measured
-  description: 'Added for the M15 lab (Issue #437, phase 2): the creators'' cleaned files of the second
+  description: 'Added for the pendulum lab: the creators'' cleaned files of the second
     and third air-only trials of every length, and of the three trials of the shortest length with
     the large paper baffle (damping setting 3). Each is the raw rows 5 s <= t < 65 s of its run (6,000
     rows), time shifted to 0, angle and angular velocity unchanged, checked against the raw file of
     the record for every one of them at inspection (2026-11-12, raw files not committed); the angle
     is a whole number of encoder steps. The baffle adds mass and moment of inertia, so those trials
-    are not the same pendulum as the air-only ones (dossier).'
+    are not the same pendulum as the air-only ones (the notes of the dataset).'
 - name: pendulum_length.json
   type: processed-measured
   description: 'The five stated lengths of the pendulum, 0.236, 0.330, 0.426, 0.518, 0.607 m, without
@@ -91,7 +91,7 @@ calibration: 'None in the record beyond the sensor''s own conversion of encoder 
   counts per turn, read from the data: every angle is a whole number of steps of 2 pi/2000 rad, written
   with 3 decimals). The zero of the angle is the encoder position when the recording started, with the
   pendulum hanging at rest; the centre of the swing lies within 0.01 rad of it. The lengths are stated
-  without saying from where to where they are measured; the period defines an effective length (dossier).
+  without saying from where to where they are measured; the period defines an effective length (the notes of the dataset).
   No correction is applied to the data; the analysis corrects the period for amplitude.'
 schema: 'Raw files: CSV, UTF-8 with a byte-order mark, 7 quoted columns "Time (s) Run #1", "Angle (rad)
   Run #1", "Angular Velocity (rad/s) Run #1", "Angular Acceleration (rad/s²) Run #1", "Position (m)

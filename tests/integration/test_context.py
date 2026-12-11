@@ -144,9 +144,20 @@ def write(site: Path, name: str, text: str) -> None:
     (site / name).write_text(text, encoding="utf-8")
 
 
+# The registered fixture of the lesson whose experiment an agent lesson of
+# these sites names: the last section names the origin of what a page
+# replays, found by the fixture's content (Issue #707).
+AGENT_FIXTURE = (
+    REAL_SITE / "lessons/agents-llm/01-an-agent-runs-an-experiment/replay.json"
+)
+
+
 def put(site: Path, id: str, **changes) -> None:
     facts = {**LESSONS.get(id, {}), **changes}
-    write(site, f"{directory(id, facts['strand'])}/index.qmd", lesson_text(id, **facts))
+    folder = directory(id, facts["strand"])
+    write(site, f"{folder}/index.qmd", lesson_text(id, **facts))
+    if facts["strand"] == "agents-llm":
+        write(site, f"{folder}/replay.json", AGENT_FIXTURE.read_text())
 
 
 def write_site(site: Path) -> None:

@@ -224,7 +224,7 @@ error of
 `{python} result["selected-sealed"]` on the sealed split, still within
 the tolerance of `{python} result["sealed-tolerance"]`; the other two runs
 were never scored on the sealed split.]{.claim type="numerically-verified"
-scope="the three recorded runs of MD1 on the spring, one sealed split"
+scope="the three model sessions of MD1 on the spring, one sealed split"
 evidence="ae4-sealed"} Two effects make it larger, and this one run cannot
 tell them apart. The sealed times are later, and a small error in the
 angular frequency puts the phase further off the longer the spring swings.

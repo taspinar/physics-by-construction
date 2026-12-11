@@ -164,7 +164,7 @@ build computed and tested. [All `{python} result["predictions-right"]` of
 `{python} result["explanations-right"]` explanations pass the unit, scaling,
 physics, and support tests, with intervals that cover the verified
 results.]{.claim type="numerically-verified"
-scope="one recorded run, the linear-drag fall of Newton's laws"
+scope="one model session, the linear-drag fall of Newton's laws"
 evidence="ai7-explanations replay"} The model said in its last message which
 answers came from the relation and which from the picture; that statement is
 shown, not tested. What *is* tested is that each relation it named gives its
@@ -271,7 +271,7 @@ of assumptions in the run record:
 
 ```{python}
 #| echo: false
-excerpt(problems, lines=(13, 36))
+excerpt(problems, lines=(13, 36), digest="89a8357eea3c")
 ```
 
 A computed statement without a record, a record the ledger does not have, an
@@ -315,8 +315,8 @@ and says so: it is the first limit below, turned into the next experiment.
 
 ## Limits {#limits}
 
-- **One recorded run on an easy scene.** The model passed every test on a
-  textbook problem whose given values make every answer a calculation. A
+- **One recorded run on an easy scene.** In this one session the model
+  passed every test on a textbook problem whose given values make every answer a calculation. A
   harder scene, or one where the picture and the given values disagree,
   could separate its predictions from its explanations; this one did not.
 - **A list of candidates is not an explanation in words.** The build can test

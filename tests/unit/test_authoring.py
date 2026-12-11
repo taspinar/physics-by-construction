@@ -6,18 +6,22 @@ from dataclasses import replace
 from pathlib import Path
 
 import pytest
+import yaml
 
-from pbc.authoring import BuildCommit, Excerpt, build_commit, excerpt, reproduce_this
+from pbc.authoring import BuildCommit, Excerpt, build_commit, reproduce_this
+from pbc.authoring import excerpt as _excerpt
 from pbc.authoring.context import _quarto_code
 from pbc.authoring.excerpt import (
     Part,
     _check_signature,
+    _location,
     docstring_lines,
     generated_signature,
     header_lines,
     is_unit,
     number_lines,
     select,
+    selection_digest,
     source_link,
 )
 from pbc.authoring.repository import REPOSITORY_ROOT, repository_url
@@ -30,6 +34,16 @@ from pbc.authoring.reproduce import (
 from pbc.materials import stress_strain
 from pbc.mechanics import dynamics, kinematics
 from pbc.mechanics.kinematics import State, euler_step
+
+
+def excerpt(obj, **options):
+    """``excerpt`` with the digest of its selection by lines, as a lesson
+    writes it (Issue #707), so that these tests check the display forms; the
+    digest itself is tested in ``test_excerpt_selections.py``."""
+    if options.get("lines") is not None and "digest" not in options:
+        lines = _location(obj)[0]
+        options["digest"] = selection_digest(lines, options["lines"])
+    return _excerpt(obj, **options)
 
 
 def git(directory: Path, *arguments: str) -> str:
@@ -880,6 +894,7 @@ def test_no_footer_renders_or_previews_the_website(
         else EXPERIMENT
     )
     _write_lesson(lesson_directory, methods, experiment, extra)
+    _write_fixture(lesson_directory, "session")
 
     reproduction = reproduce_this(code=[CODE], tests=[TESTS])
 
@@ -1001,12 +1016,70 @@ def test_a_proof_lesson_that_computes_nothing_runs_no_python(lesson_directory: P
     assert reproduction.commands[-1].startswith("lake build ")
 
 
+_MODELS = {
+    "provider": "gpt-4o-mini",
+    "session": "claude-opus-5-5 in a Claude Code session",
+    "authored": "claude-opus-5-5 in a Claude Code session",
+}
+
+
+def _write_fixture(directory: Path, category: str, name: str = "replay.json") -> None:
+    """A replay fixture next to the page, with an entry of ``category`` in a
+    registry of origins that stands in for the repository's (Issue #707)."""
+    import pbc.fixture_origins as origins
+    from pbc.agents.replay import load_recording
+
+    fixture = {
+        "format": 1,
+        "model": _MODELS[category],
+        "recorded": "2026-12-09",
+        "system": "s",
+        "task": f"a task of {name}",
+        "steps": [],
+    }
+    path = directory / name
+    path.write_text(json.dumps(fixture), encoding="utf-8")
+    registry = directory.parent / "agent-origins.yaml"
+    data = (
+        yaml.safe_load(registry.read_text(encoding="utf-8"))
+        if registry.is_file()
+        else {"format": 1, "fixtures": {}}
+    )
+    answer = "no" if category == "authored" else "yes"
+    data["fixtures"][path.as_posix()] = {
+        "category": category,
+        "content": origins.content_digest(load_recording(path)),
+        "environment": "e",
+        "model_generated": answer,
+        "responded_to_results": answer,
+        "results_by_harness": "yes",
+        "steering": "s",
+        "limits": "l",
+        "note": f"The note of {name}.",
+        "sources": ["a source"],
+    }
+    registry.write_text(yaml.safe_dump(data), encoding="utf-8")
+    origins.REGISTRY = registry
+    origins._read.cache_clear()
+
+
+@pytest.fixture(autouse=True)
+def _the_registry_of_origins_is_restored():
+    import pbc.fixture_origins as origins
+
+    kept = origins.REGISTRY
+    yield
+    origins.REGISTRY = kept
+    origins._read.cache_clear()
+
+
 def test_an_agent_lesson_replays_and_names_the_live_run_apart(lesson_directory: Path):
     _write_lesson(
         lesson_directory,
         "[simulation, llm-agents]",
         "pbc.mechanics.experiments.agent_experiment",
     )
+    _write_fixture(lesson_directory, "provider")
 
     reproduction = reproduce_this(code=[CODE])
     text = reproduction.markdown()
@@ -1026,6 +1099,104 @@ def test_an_agent_lesson_replays_and_names_the_live_run_apart(lesson_directory: 
     assert 'export OPENAI_API_KEY="..."' in live
     assert "uv sync --locked --no-dev --extra openai" in live
     assert "python -m pbc.agents.projectile_lab" in live
+
+
+def test_authored_examples_are_named_so_from_the_registry(lesson_directory: Path):
+    """An authored example is never called a recorded run or a model
+    session; the box says what it may show, and that the live run is no
+    repeat of it (Issue #707)."""
+    _write_lesson(
+        lesson_directory,
+        "[simulation, llm-agents]",
+        "pbc.mechanics.experiments.agent_experiment",
+    )
+    _write_fixture(lesson_directory, "authored")
+
+    text = reproduce_this(code=[CODE]).markdown()
+    main, live = text.split("::: {.not-verified role=note}")
+
+    assert "recorded" not in main
+    assert "model sessions" not in main
+    assert "Replay this page's authored examples on your own computer." in main
+    assert "not how a model behaves" in main
+    assert "Authored examples on this page were not made this way" in live
+    assert "neither a repeat of them nor evidence about them" in live
+
+
+def test_model_sessions_are_named_so_from_the_registry(lesson_directory: Path):
+    """A model session is named as one, with its model, and its meaning is
+    limited to the session and its conditions; it is not called a recorded
+    run, and the model field's wording alone does not decide it."""
+    _write_lesson(
+        lesson_directory,
+        "[simulation, llm-agents]",
+        "pbc.mechanics.experiments.agent_experiment",
+    )
+    _write_fixture(lesson_directory, "session")
+
+    text = reproduce_this(code=[CODE]).markdown()
+    main, live = text.split("::: {.not-verified role=note}")
+
+    assert "recorded" not in main
+    assert "Replay this page's model sessions on your own computer." in main
+    assert "Claude (`claude-opus-5-5`) in a Claude Code session" in main
+    assert "not how it behaves in general" in main
+    assert "authored" not in main
+    assert "Model sessions on this page were not made this way" in live
+
+
+def test_fixtures_of_every_origin_are_all_named(lesson_directory: Path):
+    _write_lesson(
+        lesson_directory,
+        "[simulation, llm-agents]",
+        "pbc.mechanics.experiments.agent_experiment",
+    )
+    _write_fixture(lesson_directory, "provider")
+    _write_fixture(lesson_directory, "session", "replay-b.json")
+    _write_fixture(lesson_directory, "authored", "replay-c.json")
+
+    text = reproduce_this(code=[CODE]).markdown()
+
+    assert (
+        "Replay this page's provider-API runs and model sessions and authored"
+        " examples" in text
+    )
+
+
+def test_a_fixture_without_an_entry_fails(lesson_directory: Path):
+    _write_lesson(
+        lesson_directory,
+        "[simulation, llm-agents]",
+        "pbc.mechanics.experiments.agent_experiment",
+    )
+    _write_fixture(lesson_directory, "session")
+    (lesson_directory / "replay-new.json").write_text(
+        json.dumps(
+            {
+                "format": 1,
+                "model": "claude-opus-5-5 in a Claude Code session",
+                "recorded": "2026-12-09",
+                "system": "s",
+                "task": "unregistered",
+                "steps": [],
+            }
+        ),
+        encoding="utf-8",
+    )
+
+    with pytest.raises(KeyError, match="record its origin"):
+        reproduce_this(code=[CODE])
+
+
+def test_an_agent_lesson_without_a_fixture_fails(lesson_directory: Path):
+    _write_lesson(
+        lesson_directory,
+        "[simulation, llm-agents]",
+        "pbc.mechanics.experiments.agent_experiment",
+    )
+
+    with pytest.raises(FileNotFoundError, match="no replay fixture"):
+        reproduce_this(code=[CODE])
 
 
 def test_the_marker_gives_back_the_same_section(lesson_directory: Path):

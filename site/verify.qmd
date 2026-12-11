@@ -11,7 +11,7 @@ A lesson of this site does not ask to be believed. Every statement that a
 reader could take for a scientific result is marked as a **claim**, and each
 claim names the evidence that supports it: a cell of the lesson that the
 build runs again, a curated reference, a dataset card, a theorem that Lean
-checks, or a recorded run of an agent that the build replays. A claim
+checks, or an agent run that the build replays. A claim
 without evidence, or with evidence that does not exist, stops the build, so
 every claim on the site has its target. The claim's label says what kind of
 evidence stands behind it, and its scope says where it holds.

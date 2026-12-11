@@ -180,7 +180,7 @@ the first one itself.
 
 ```{python}
 #| echo: false
-excerpt(stress_strain.offset_crossing, signature=True, lines=(15, 21))
+excerpt(stress_strain.offset_crossing, signature=True, lines=(15, 21), digest="5775f07c6d69")
 ```
 
 The elastic unloading from a point, and the closed integral of $S$ over
@@ -321,7 +321,7 @@ link to the full function:
 #| echo: false
 excerpt(
     experiment.draw_elastic_regime,
-    lines=[(5, 8), (27, 28), (37, 38), (47, 48), (65, 69), (76, 78), (92, 92)],
+    lines=[(5, 8), (27, 28), (38, 39), (49, 50), (73, 77), (85, 87), (100, 100)], digest="b588e9751812",
 )
 ```
 

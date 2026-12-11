@@ -250,7 +250,7 @@ amplitude, the frequency, the current bound, and the interlocks have passed:
 
 ```{python}
 #| echo: false
-excerpt(Instrument, lines=(21, 51))
+excerpt(Instrument, lines=(21, 51), digest="d2ca7f909e30")
 ```
 
 The order matters: every check comes before `self._call`, the one place a
@@ -280,7 +280,7 @@ or not, and writes the checkpoint:
 
 ```{python}
 #| echo: false
-excerpt(campaign.Campaign, lines=(25, 74))
+excerpt(campaign.Campaign, lines=[(45, 57), (65, 84), (86, 103)], digest="24db566cb0ed")
 ```
 
 The classical adaptive policy decides the next frequency from the records so

@@ -66,8 +66,7 @@ artifacts:
   description: 'Not a data file: the figure''s processed series. Filtering is disclosed on the figure;
     it is labelled processed there.'
 calibration: Strain is calibrated by the LIGO calibration pipeline before release; the plain-text product
-  states no calibration uncertainty. The GWOSC event page and the data-release papers document it; this
-  spike did not verify it.
+  states no calibration uncertainty. The GWOSC event page and the data-release papers document it; this project did not verify it.
 schema: Gzip text. Three '#' header lines (event and detector, samples per second, starting GPS and duration),
   then 131072 lines with one strain value each.
 units: Strain, dimensionless (about 1e-19 rms).

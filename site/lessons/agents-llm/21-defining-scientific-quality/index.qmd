@@ -194,7 +194,7 @@ result.table("ae1-profiles")
 correctness and pass reasoning, evidence, and completion: their readings
 supported a recovery, and their claims reproduce those readings within the
 noise, yet predict the held-out settings outside the
-tolerance.]{.claim type="numerically-verified" scope="one recorded run per
+tolerance.]{.claim type="numerically-verified" scope="one model session per
 system and condition, the simulated systems of the benchmark"
 evidence="ae1-profiles"} The claims fit eight readings taken in the first
 three seconds and drift away from the truth at the held-out times, which
@@ -206,7 +206,7 @@ probes.
 
 [The plain model completes on every system and is correct on none; reasoning
 and evidence are undefined for it, because it collected no
-reading.]{.claim type="numerically-verified" scope="one recorded run per
+reading.]{.claim type="numerically-verified" scope="one model session per
 system, the simulated systems of the benchmark" evidence="ae1-profiles"} A
 completion rate alone would rank it with every other run.
 
@@ -262,7 +262,7 @@ result.show("fig-probe-information")
 informative than a grid of as many probes: the projectile's full and
 partial runs and the spring's full run; the spring's partial run, with as
 many refused calls as its full run, chose settings far less informative
-than the grid.]{.claim type="numerically-verified" scope="one recorded run
+than the grid.]{.claim type="numerically-verified" scope="one model session
 per system and condition, information at each run's own fit"
 evidence="ae1-profiles ae1-disagreements"} The refusals were the software
 interface: more calls in one message than the harness runs. They say
@@ -303,12 +303,12 @@ result.table("ae1-items")
 [With the pictures, every question of every kind is answered correctly;
 without them, both readings fail and the concepts and counterfactuals are
 still answered correctly.]{.claim type="numerically-verified" scope="one
-recorded run per condition, the nine questions of the benchmark's diagram
+model session per condition, the nine questions of the benchmark's diagram
 task" evidence="ae1-items"} A total out of nine would hide that the two
 runs differ in one kind of understanding only. Of the physical-tool
 questions, the run without the pictures missed the one that needs the
 launch speed, which only the picture shows; on the other two it was right
-from general knowledge. The benchmark lesson shows the answers question by
+without the picture, presumably from general knowledge. The benchmark lesson shows the answers question by
 question.
 
 ## Limits {#limits}

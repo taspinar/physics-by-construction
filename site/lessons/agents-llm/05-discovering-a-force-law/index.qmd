@@ -215,7 +215,7 @@ result.table("d1-score")
 [The law the agent submitted predicts the force at the held-out distances
 within the tolerance of the protocol: the outcome is
 `{python} result["outcome"]`.]{.claim type="numerically-verified"
-scope="the simulated central force of this protocol, one recorded run, one
+scope="the simulated central force of this protocol, one model session, one
 seed" evidence="d1-score replay"} The model used
 `{python} result["probes"]` of its `{python} result["budget"]` probes: three distances at
 one mass and one mass at a second distance, the two kinds of controlled probe
@@ -240,7 +240,7 @@ result.table("d1-probe-fit")
 
 [A least-squares fit to the agent's own readings also recovers the law, with
 standard errors of the size the noise allows.]{.claim
-type="numerically-verified" scope="the four readings of the recorded run"
+type="numerically-verified" scope="the four readings of the model session"
 evidence="d1-probe-fit"} The fit does not land exactly on the round numbers.
 The agent's claim scored better than its data alone could guarantee, because
 its rounding happened to agree with the world. A claim that matches by

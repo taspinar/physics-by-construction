@@ -714,7 +714,8 @@ sentence, or the point is one line, say which lines matter:
 #| echo: false
 excerpt(
     dynamics.euler_step,
-    lines=(8, 12),
+    lines=(13, 17),
+    digest="5e9daf58607a",
     interface=True,
     notes={"x=state.x + state.v * dt,": "The old velocity moves the particle."},
 )
@@ -729,6 +730,20 @@ excerpt(
   neither a region nor a range declares one, and a range that ends on a
   blank line fails the build. Give `lines` or `region`, not both. A part
   that does not exist fails the build.
+- A selection by `lines` names `digest`, the first twelve hexadecimal digits
+  of the SHA-256 of the text its ranges select (`selection_digest` in
+  `pbc.authoring.excerpt`). The build fails without it, and when the source
+  no longer holds that text at those lines, so a listing cannot drift
+  silently from the sentence that names its lines (Issue #707). The message
+  names today's digest; nothing writes it for you. Read the listing with the
+  sentence around it first: move the range to the lines the sentence names,
+  or, if they still fit it, write the new digest. Because the digest stands
+  beside the range in the lesson, confirming it is an edit of the lesson that
+  the review reads with its sentence. The unit tests
+  (`tests/unit/test_excerpt_selections.py`) check every digest of every
+  lesson against the source on each pull request, also when no lesson is
+  rendered. A region is anchored by its markers and a whole object by its
+  name, so neither has a digest.
 - `notes` maps a line of what is shown, written without its indentation, to
   a note. The listing is highlighted like any other and its lines show their
   numbers in the file; the noted line is marked (bold, a rule at its left,
@@ -1005,8 +1020,9 @@ records the JSON data of an interactive figure, which the page passes to
 writes as `<name>.json`; `display(name, shown)` records the Markdown of a
 display object, such as the replayed run of an agent lesson, which the page
 shows as `result.display(name)`. The experiment of an agent lesson replays
-its recording and names its live run as `LIVE`, the module the last section
-gives for the run with a model. A figure drawn from a dataset is found by
+its fixtures and names its live run as `LIVE`, the module the last section
+gives for the run with a model, with every option its `main` requires (a unit
+test parses each `LIVE` with its module's own parser). A figure drawn from a dataset is found by
 what its experiment records it with: the lesson checks follow the names in
 `experiment.figure(label, ...)` through the module, as they follow the
 cells, and ask for `fig-dataset` when they reach a dataset reader.
@@ -2131,8 +2147,9 @@ What a lesson of this kind has:
   go in a `.not-verified` block.
 - **A replay fixture**, `replay.json` next to `index.qmd` (see "What is
   committed"). The page replays it with `replay_fixture()` and shows it with
-  `RunDisplay`, which labels the model messages as recorded, with the model
-  and the date, and shows the recomputed tool results only.
+  `RunDisplay`, which labels the messages by the origin the registry of
+  origins records for the fixture (below), with the model and the date, and shows the recomputed tool results
+  only.
 - **Tests** of the experiment's allowlist in `tests/unit`. The harness tests
   of the boundary already cover every allowlist.
 
@@ -2215,9 +2232,52 @@ next to `index.qmd`, and replays each with its own task. Re-record one with
 `--claim <name> --record` of the experiment module
 (`python -m pbc.agents.hunter_lab`). Choose the limit of a claim and the
 tolerance of the replay before you record, and never change a limit to
-obtain a verdict. Messages written by an author or an assistant, not produced
-by a model through a provider API, are authored examples: the page passes
-`authored=True` to `RunDisplay` and never calls them recorded.
+obtain a verdict.
+
+**The origin of a fixture's messages** (Issue #707, the owner's decision of
+2026-12-09) is one of three categories, recorded for every fixture a page
+shows in one registry beside them, `site/agent-origins.yaml`, which
+`pbc.fixture_origins` reads; the page never takes it from a default or from
+the wording of the fixture's `model` field alone:
+
+- **authored**: an authored example, written, composed, or illustrative, or
+  one for which it cannot be established sufficiently that it comes from a
+  real model session (with insufficient evidence, the category stays
+  authored). `RunDisplay` labels it "Authored example, not a model run" and
+  says that no conclusion about a model's behaviour rests on it;
+- **session**: real model messages generated during a Claude Code session,
+  in which the model was led through the loop of the lesson or its harness
+  and responded to the intermediate results (a task whose tools only
+  acknowledge an answer records `responded_to_results: none offered`).
+  Labelled "Model session, not a provider-API run": what it shows holds for
+  that session and its conditions, not for the model in general;
+- **provider**: a run through a provider API by the described protocol,
+  which `--record` writes with the model identifier alone: a recorded run.
+
+A provider API is no guarantee of scientific quality by itself: the origin of
+the messages and the quality of the experimental set-up are separate
+properties. An entry records the category, the fixture's `content` (its
+`content_digest`, by which a page finds the entry), where and how it was
+produced (`environment`), whether a model generated the messages
+(`model_generated`), whether it responded to the harness's results
+(`responded_to_results`), whether the harness computed them
+(`results_by_harness`), any known human steering, selection, or rewriting
+(`steering`), the limits and what the record lacks (`limits`), the sources
+the classification rests on (`sources`), and the sentence the page shows
+(`note`). A session or a provider run needs `model_generated: yes`; a session
+needs a fixture whose `model` field says it was made in a Claude Code
+session, a provider run one that records the model identifier alone. A
+fixture a page shows without an entry, and an entry whose content is not its
+fixture's, fail the build; the unit tests (`tests/unit/test_agents_replay.py`)
+check every lesson's fixtures against the registry. The last section's box
+names what it replays in the same categories, read from the fixtures next
+to the page (or from the pages the experiment module names as
+`FIXTURE_PAGES`), and says that the live run is a new run, neither a repeat
+of the examples or sessions nor evidence about them. The prose of the page
+follows the same rule: it never calls an authored example a recorded run or
+a model session, draws no conclusion about a model from an authored example,
+and limits what it concludes from sessions to the sessions run and their
+conditions. A new fixture gets its entry when it is committed.
 
 A physical constraint is a hunt with a known place to look
 (`pbc.verification.constraints`, the section "Physical constraints" of the
@@ -2317,7 +2377,8 @@ does not build its own environment, baselines, or scoring. The rules are in
   benchmark kept outside `site/`. Replay the fixture with `replay()` as in
   "Agent lessons", in the lesson's experiment (see "The experiment of a
   lesson"), whose `LIVE` names the live run with its arguments, and label the
-  model's messages as recorded, with the model and the date. The lessons D1
+  messages by the origin the registry records for the fixture ("Agent
+  lessons"), with the model and the date. The lessons D1
   to D3 (`site/lessons/agents-llm/05-discovering-a-force-law/index.qmd` and
   the two after it, module `pbc.discovery.force_lab`, experiment
   `pbc.mechanics.experiments.black_box_force_law` and the two beside it) are
@@ -2452,8 +2513,16 @@ An agent may help a learner explore, but its conclusions are never data.
 1. shows the card with `data_card("<dataset>")` from a cell with `#| echo:
    false`: source and version, licence, the attribution text, calibration,
    masks, uncertainty, the artifact types with the figure status each gives,
-   where the committed sample is, the download command, and the no-LLM path.
-   It refuses a dataset without a `go`;
+   where the committed sample is and which figures of the page (by their
+   `fig-dataset`) are made from it, the download command, and the no-LLM
+   path. It refuses a dataset without a `go`. The card is a closed native
+   disclosure, so it does not stand open before the lab's first observation,
+   and it states no result of the lab before the lab derives it: the part of
+   a field from "Derived (dossier):" on stays in the dataset's notes, which
+   the card links (Issue #707). The registry's fields that the card shows are
+   written for a reader, without the project's own words (no "spike", no
+   feature or Issue numbers); the attribution is the citation as published
+   and stays as it is;
 2. reads the data with a reader of `pbc.data` and wraps it with
    `pbc.data.adapters` (`strain_series`, `transmission_series`,
    `measured_elevation`, `modelled_elevation`) so that the series carries the

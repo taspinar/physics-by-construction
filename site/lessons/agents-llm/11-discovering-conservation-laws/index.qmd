@@ -291,7 +291,7 @@ potential with a quartic part, and the angular momentum $x v_y - y v_x$. They
 hold `{python} result["found"]` independent invariants of the
 `{python} result["known"]` that the box has in the library, and the outcome
 is `{python} result["outcome"]`.]{.claim type="numerically-verified"
-scope="the simulated box of this protocol, one recorded run"
+scope="the simulated box of this protocol, one model session"
 evidence="agent-verdicts replay"} The agent used
 `{python} result["trajectories"]` of its trajectories. It read the angular
 momentum off its first trajectory and fitted the potential to the changes

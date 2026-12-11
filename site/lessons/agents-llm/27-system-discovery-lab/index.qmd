@@ -296,7 +296,7 @@ limit:
 
 ```{python}
 #| echo: false
-excerpt(rule.decide, lines=[(58, 69), (115, 118)])
+excerpt(rule.decide, lines=[(58, 69), (115, 118)], digest="6a5874c98a95")
 ```
 
 The structural measure itself fits each candidate to the other's
@@ -316,7 +316,7 @@ inputs; the listing shows only the freeze and the evaluator's bench:
 
 ```{python}
 #| echo: false
-excerpt(session.run_session, lines=[(133, 134), (154, 160)], interface=True)
+excerpt(session.run_session, lines=[(133, 134), (154, 160)], digest="5da95a64c16b", interface=True)
 ```
 
 ### The score of a withheld experiment

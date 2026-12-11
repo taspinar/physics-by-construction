@@ -54,6 +54,9 @@ LIVE = "pbc.discovery.benchmark plain-projectile"
 EV2 = REPOSITORY_ROOT / "site/lessons/agents-llm/12-interactive-discovery-benchmarks"
 EV3 = REPOSITORY_ROOT / "site/lessons/agents-llm/13-agent-versus-non-agent-baselines"
 D2 = REPOSITORY_ROOT / "site/lessons/agents-llm/06-prior-knowledge-in-discovery"
+# The pages whose fixtures this page replays: the last section names their
+# origin from them (``pbc.authoring.reproduce``).
+FIXTURE_PAGES = (EV2, EV3, D2)
 
 AGENT, PLAIN = "projectile-full", "plain-projectile"
 
