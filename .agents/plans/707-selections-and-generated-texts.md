@@ -326,6 +326,18 @@ origin note, or conclusions not limited to the sessions run):
 - AI6, AE3, AE2, AE1, SA8: "the model knows the physics" and like sentences
   limited to the sessions run.
 
+**Claim scopes, included after all (the owner, 2026-12-11).** Pull request
+712 of Issue #709 did not contain the 41 scopes below; Issue #714 was opened
+for them, and the owner decided to take them into this pull request before
+its last review round ("neem ze op"). Each scope was checked against the
+registry: every evidence fixture of the 41 claims is of category `session`
+(SA5's bounded run; MD8's five sessions, not its two authored runs; AE1 and
+AE4 through the session fixtures of the pages they replay). Only the
+`scope` attribute changes: "recorded run(s)", "recorded trials", and
+"recorded sessions" become "model session(s)"; no claim text, type,
+evidence, number, or output changes. The paragraph below is the list as it
+was written, when they were still left to Issue #709.
+
 **Claim texts listed for Issue #709, not changed here.** The `scope` of 41
 claims on session pages names "recorded run(s)", "recorded trials", or
 "recorded sessions" where the origin is a model session (SA5 623, 666; MD8

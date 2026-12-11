@@ -620,7 +620,7 @@ every step of the protocol after the plan: it chose a converged time step,
 found an angle that beats both neighbours, met the failed run and repeated it
 no more than once, stayed within the budget, and stopped by itself with no
 run after the search was met.]{.claim type="numerically-verified"
-scope="the one recorded run, as replayed by this build; the rules about
+scope="the one model session, as replayed by this build; the rules about
 runs, not the agent's words or its plan"
 evidence="protocol-check replay-bounded"} That no value of the failed run
 was used is not a separate check: a failed run returns no value, and the
@@ -664,7 +664,7 @@ every step of the protocol and reached the same angle and time step as the
 agent, with one run fewer, and both answers lie within one degree of the
 best angle of an independent scan at the smallest allowed step.]{.claim
 type="numerically-verified" scope="the simulated tennis ball with drag at 25
-m/s; the one recorded agent run and the deterministic script"
+m/s; the one model session of the agent and the deterministic script"
 evidence="two-routes protocol-check"} The scan finds the best angle at
 `{python} result["scan-best"]` degrees, between the two whole degrees the
 routes compare, so either answer is within the degree the task asks for. The script ends with its own

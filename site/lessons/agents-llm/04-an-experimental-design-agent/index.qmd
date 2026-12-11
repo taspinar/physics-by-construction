@@ -376,7 +376,7 @@ the adaptive rule `{python} result["correct-adaptive"]`, the model
 `{python} result["overlap-shared"]`. By the mean chi-square difference the
 order is `{python} result["difference-order"]`.]{.claim
 type="numerically-verified" scope="the medium rig, five seeds for every
-strategy and forty for the two without a model, the recorded sessions"
+strategy and forty for the two without a model, the model sessions"
 evidence="strategies replay-one replay-two replay-three
 replay-four replay-five"} Five seeds cannot rank the strategies by
 success: a strategy correct at every seed and one correct at four have

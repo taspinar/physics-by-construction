@@ -207,7 +207,7 @@ result.table("d5-score")
 [The agent's claim is scored `{python} result["outcome"]` by the predictive
 test, from `{python} result["probes"]` configurations: it found one repulsive
 pair and an exponent that is not two.]{.claim type="numerically-verified"
-scope="one recorded run, one seed, the simulated world and its held-out
+scope="one model session, one seed, the simulated world and its held-out
 starts" evidence="d5-score replay"} It used the right-angle design of the
 explanation, with the far bodies at four distances, and solved for each
 coupling and the exponent by hand. Its claim has two or three significant

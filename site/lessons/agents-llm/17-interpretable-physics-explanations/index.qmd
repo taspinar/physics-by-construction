@@ -164,7 +164,7 @@ build computed and tested. [All `{python} result["predictions-right"]` of
 `{python} result["explanations-right"]` explanations pass the unit, scaling,
 physics, and support tests, with intervals that cover the verified
 results.]{.claim type="numerically-verified"
-scope="one recorded run, the linear-drag fall of Newton's laws"
+scope="one model session, the linear-drag fall of Newton's laws"
 evidence="ai7-explanations replay"} The model said in its last message which
 answers came from the relation and which from the picture; that statement is
 shown, not tested. What *is* tested is that each relation it named gives its

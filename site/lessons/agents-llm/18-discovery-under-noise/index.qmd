@@ -211,7 +211,7 @@ result.table("d10-score")
 ```
 
 [The agent's law is scored `{python} result["outcome"]` on the held-out
-distances.]{.claim type="numerically-verified" scope="one recorded run, one
+distances.]{.claim type="numerically-verified" scope="one model session, one
 seed, the simulated gauge and the held-out distances" evidence="d10-score
 replay"} It spent all `{python} result["probes"]` probes. It read the gauge
 at zero mass twice for its offset, found that a repeated probe returns the
@@ -239,7 +239,7 @@ the noise and drops `{python} result["agent-dropped"]` of its
 `{python} result["agent-readings"]` readings, at
 `{python} result["agent-dropped-settings"]` settings; its held-out error is
 smaller than that of the agent's claim.]{.claim type="numerically-verified"
-scope="the agent's readings of the recorded run" evidence="d10-agent-readings"}
+scope="the agent's readings of the model session" evidence="d10-agent-readings"}
 Consistent with the noise: `{python} result["agent-fit-consistent"]`. The
 settings the fit drops are the two the agent named as faulty in its messages
 (one of them probed twice). The agent's claim is less accurate than the fit

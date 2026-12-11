@@ -156,7 +156,7 @@ law; `{python} result["noisier-recovered"]` of
 `{python} result["failing-recovered"]` of
 `{python} result["failing-trials"]` with the failing instrument did; in
 all, `{python} result["recovered"]` of `{python} result["trials"]`.]{.claim
-type="numerically-verified" scope="ten recorded trials of one model on the
+type="numerically-verified" scope="ten model sessions of one model on the
 spring, told the name of the parameter" evidence="ae5-trials"} The
 recording sessions reported between `{python} result["messages-low"]` and
 `{python} result["messages-high"]` model messages and between
@@ -186,7 +186,7 @@ result.table("ae5-claims")
 from `{python} result["claim-low"]` to `{python} result["claim-high"]`
 rad/s; every trial that failed claimed `{python} result["claims-failing"]`,
 and every other claim is within the tolerance.]{.claim
-type="numerically-verified" scope="ten recorded trials of one model on the
+type="numerically-verified" scope="ten model sessions of one model on the
 spring" evidence="ae5-claims ae5-trials"} The held-out settings lie far
 later than the probed times, so a hundredth of a radian per second in the
 claim moves the predicted phase by more than the tolerance allows. Whether
@@ -211,7 +211,7 @@ grid baseline recovers in `{python} result["noisier-grid"]` and the
 random baseline in `{python} result["noisier-random"]` of
 `{python} result["baseline-seeds"]` seeds, and every interval of the
 agent's three trials per perturbed variant overlaps the baselines'
-interval.]{.claim type="numerically-verified" scope="the recorded trials,
+interval.]{.claim type="numerically-verified" scope="the model sessions,
 and the baselines over twenty noise seeds of each variant"
 evidence="ae5-rates"} No comparison of the agent with a baseline, or of one
 variant with another, is settled by these trials. The baselines are not

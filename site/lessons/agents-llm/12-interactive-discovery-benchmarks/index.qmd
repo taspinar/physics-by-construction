@@ -239,7 +239,7 @@ result.table("ev2-scores")
 [Of the `{python} result["runs"]` runs, `{python} result["recovered"]` end
 with a claim that predicts the held-out settings within the tolerance; the
 two that do not are the partial and none runs on the spring.]{.claim
-type="numerically-verified" scope="one recorded run per system and condition,
+type="numerically-verified" scope="one model session per system and condition,
 one seed, the simulated systems of these protocols" evidence="ev2-scores"}
 Several errors are exactly zero. The agents rounded their estimates, and on
 those systems the rounded value is the hidden one; the limits say why that
@@ -260,7 +260,7 @@ result.table("ev2-readings")
 
 [A least-squares fit to the readings of every one of the nine runs predicts the
 held-out settings within the tolerance.]{.claim type="numerically-verified"
-scope="the readings of the nine recorded runs" evidence="ev2-readings"} Every
+scope="the readings of the nine model sessions" evidence="ev2-readings"} Every
 run collected enough to recover its law. Where a claim failed, the failure
 lies in the agent's estimate, as the lesson on prior knowledge found for the
 spring.
@@ -438,7 +438,7 @@ the `{python} result["items"]` questions correctly and the run without them
 `{python} result["items-text"]`; the run without the pictures misses both
 readings and the question whether the launcher can reach the stated
 distance, and answers every concept and counterfactual
-correctly.]{.claim type="numerically-verified" scope="one recorded run per
+correctly.]{.claim type="numerically-verified" scope="one model session per
 condition, the two pictures and nine questions of this task"
 evidence="ae2-items ae2-item-tally replay-picturetask replay-texttask"} The
 concepts and the counterfactuals were answered in both sessions, so they could
@@ -515,7 +515,7 @@ cases with a relative error of `{python} result["world-error"]`, within the
 tolerance, after `{python} result["world-probes"]` probes; least squares on
 a grid and at random settings, with the same budget, recover the law too,
 and sparse identification does not.]{.claim type="numerically-verified"
-scope="one recorded run, one drawn world, one seed of the noise"
+scope="one model session, one drawn world, one seed of the noise"
 evidence="ae2-world replay-drawnworld"} The agent's error is close to the
 tolerance: it left the weak readings beyond about two and a half metres out
 of its fit, as its messages say. Sparse identification fails because the

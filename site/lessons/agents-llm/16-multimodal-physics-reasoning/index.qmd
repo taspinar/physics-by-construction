@@ -224,7 +224,7 @@ result.table("ai6-tally")
 [With the pictures the model answered `{python} result["correct-pictures"]`
 of `{python} result["questions"]` questions correctly; without them, also
 `{python} result["correct-text"]`.]{.claim type="numerically-verified"
-scope="one recorded run per condition, these eleven questions, a reading tolerance fixed before the runs"
+scope="one model session per condition, these eleven questions, a reading tolerance fixed before the runs"
 evidence="ai6-answers replay-pictures replay-text"} Uniform guessing would
 get about `{python} result["chance"]` right. So in these two sessions the
 model answered the physics of these pictures well, and the control shows the catch: on this question
@@ -256,7 +256,7 @@ result.show("fig-multimodal-readings")
 
 [On each of the four numeric questions, the answer of the run with the
 pictures is closer to the truth than that of the run without.]{.claim
-type="numerically-verified" scope="one recorded run per condition"
+type="numerically-verified" scope="one model session per condition"
 evidence="ai6-answers fig-multimodal-readings replay-pictures replay-text"} The run
 without pictures gave round numbers from what such a figure usually shows;
 the run with them read the terminal speed off the dotted line, and the line

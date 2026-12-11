@@ -172,7 +172,7 @@ symplectic Euler and raised no false alarm; the two physics sessions
 agreed on `{python} result["physics-agreement"]` of the
 `{python} result["cases"]` pieces, and only the first raised a false
 alarm, on the classical Runge–Kutta method.]{.claim type="numerically-verified" scope="four
-recorded sessions of one model over the eight controlled pieces"
+model sessions of one model over the eight controlled pieces"
 evidence="ae6-sessions ae6-cases"} The numerics repeats agreed on
 `{python} result["numerics-agreement"]` of `{python} result["cases"]`.
 Repeating the physics session changed two decisions, on the two
@@ -205,7 +205,7 @@ result.table("ae6-causes")
 session ran failed, or failed only on what the claim does not include; on
 the one false alarm, the classical Runge–Kutta method, the only check that
 failed is the bounded-energy check, which its claim does not include.]{.claim
-type="numerically-verified" scope="four recorded sessions over the eight
+type="numerically-verified" scope="four model sessions over the eight
 controlled pieces" evidence="ae6-causes"} No session accepted a piece
 after a check that applies had failed on it: the missed errors are
 failures of coverage, not of reading the evidence. The false alarm is not
@@ -243,7 +243,7 @@ check fails" is wrong on `{python} result["overfit-ai4-wrong"]` of the three-rev
 `{python} result["overfit-missed"]` faults and raises
 `{python} result["overfit-false"]` false alarm on the eight.]{.claim
 type="numerically-verified" scope="the recomputed checks of the four
-recorded sessions, the eight controlled pieces and the two pieces of the
+model sessions, the eight controlled pieces and the two pieces of the
 three-reviewer lesson"
 evidence="ae6-rules"} The last rule is what a review tuned to the three-reviewer lesson's one
 example learns: on those two pieces the bounded-energy check was the only
@@ -279,7 +279,7 @@ result.table("ae6-regressions")
 [Replacing the contract's rule by the three-reviewer rule turns one
 outcome worse: the classical Runge–Kutta method, correctly accepted under the contract's rule, becomes a false
 alarm.]{.claim type="numerically-verified" scope="the recomputed checks of
-the four recorded sessions" evidence="ae6-regressions"} The three-reviewer rule was
+the four model sessions" evidence="ae6-regressions"} The three-reviewer rule was
 right for that lesson's two pieces, which make the same claim; it is wrong for
 pieces whose claims differ.
 
