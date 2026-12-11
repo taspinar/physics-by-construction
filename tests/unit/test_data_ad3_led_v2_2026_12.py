@@ -28,7 +28,7 @@ CARD = REGISTRY_DIR / f"{led.DATASET}.yaml"
 # The DOI of the archive: a placeholder until the owner reserves it in the
 # Zenodo draft; this constant, the declaration, the card, and the
 # packager's files change together.
-DOI = "10.5281/zenodo.NOT-YET-RESERVED"
+DOI = "10.5281/zenodo.25084716"
 # The commit each campaign ran on, as Issue #633 records it.
 HEADS = {
     "2026-12-08-led-v2-2v0-pair1": "303ea0c7994d556ea9997016e14b81626390d613",

@@ -70,7 +70,7 @@ not part of this work (after 1.0).
 
 - Dataset `ad3-led-v2-2026-12`: the three exports, the plans with the
   bench values, and the commits; the archive on Zenodo, published by the
-  owner (its DOI on the card once reserved).
+  owner (https://doi.org/10.5281/zenodo.25084716).
 - The tests of the dataset (`tests/unit/test_data_ad3_led_v2_2026_12.py`)
   hold every number of the table above to the committed files and replay
   the committed capture to its row of the measurement table.

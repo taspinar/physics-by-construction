@@ -5,7 +5,7 @@ title: "Two live blind runs of the System Discovery Lab on an Analog Discovery 3
 version: "1.0.0"
 date-released: "2026-12-11"
 license: "CC-BY-4.0"
-doi: "10.5281/zenodo.NOT-YET-RESERVED"
+doi: "10.5281/zenodo.25084912"
 repository-code: "https://github.com/taspinar/physics-by-construction"
 authors:
   - family-names: "Taspinar"

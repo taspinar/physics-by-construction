@@ -8,7 +8,7 @@ This dossier states what was measured, what the product recorded, and what the r
 
 ## The files, and the split between the repository and the archive
 
-The complete record is two folders, 34 files: `2026-12-08-blind-644` (the session folder of Issue #644 with its note, `note.txt`) and `2026-12-10-blind-699` (the session folder of Issue #699 with its note, `note-699.json`). They are copies of the owner's folders, renamed, with the notes added byte for byte; the originals stay unchanged on the owner's machine. They go to a Zenodo record with a DOI that the owner reserves and publishes; until then the declaration `data/publish/ad3-blind-discovery-2026-12.toml` carries a placeholder.
+The complete record is two folders, 34 files: `2026-12-08-blind-644` (the session folder of Issue #644 with its note, `note.txt`) and `2026-12-10-blind-699` (the session folder of Issue #699 with its note, `note-699.json`). They are copies of the owner's folders, renamed, with the notes added byte for byte; the originals stay unchanged on the owner's machine. They go to the Zenodo record [10.5281/zenodo.25084912](https://doi.org/10.5281/zenodo.25084912), reserved by the owner on 2026-12-11 and published by the owner.
 
 | In the repository (`data/samples/ad3-blind-discovery-2026-12/`) | Only in the archive |
 |---|---|
@@ -17,7 +17,7 @@ The complete record is two folders, 34 files: `2026-12-08-blind-644` (the sessio
 | `raw.csv` of run 1's blind-transfer, one capture (m001), the replay's sample | the complete `raw.csv` of every scenario (32 or 18 captures of 513 samples each) |
 | `MANIFEST.tsv`, `README.md`, `CITATION.cff` (the packager's) | the archive's own `MANIFEST.tsv`, `README.md`, `CITATION.cff` |
 
-The rule depends on no result: the records of every run and scenario are kept, and of the raw samples only the first capture of the first scenario of the first run. Before this dataset and `ad3-led-v2-2026-12`, `data/samples` held 33,073,236 of the 33,554,432 bytes the dataset check allows (`src/pbc/data/check.py`). This part is 211,115 bytes in 26 files, the largest 41,254 bytes; with `ad3-led-v2-2026-12` the samples hold 33,514,603 bytes, 39,829 below the cap. The archive is `ad3-blind-discovery-2026-12-1.0.0.zip`, 956,401 bytes; its SHA-256 is on the card and in the committed `README.md`.
+The rule depends on no result: the records of every run and scenario are kept, and of the raw samples only the first capture of the first scenario of the first run. Before this dataset and `ad3-led-v2-2026-12`, `data/samples` held 33,073,236 of the 33,554,432 bytes the dataset check allows (`src/pbc/data/check.py`). This part is 211,091 bytes in 26 files, the largest 41,254 bytes; with `ad3-led-v2-2026-12` the samples hold 33,514,555 bytes, 39,877 below the cap. The archive is `ad3-blind-discovery-2026-12-1.0.0.zip`, 956,378 bytes; its SHA-256 is on the card and in the committed `README.md`.
 
 **The packager.** Both parts are the output of `pbc.data.publish`, run with the declaration ("Publishing a measured dataset" in `docs/datasets/README.md`), with no change to the packager. The committed files are not edited by hand.
 
@@ -120,5 +120,5 @@ The repository part is 0.21 MB, none of it sent to a reader's browser. The refer
 
 ## Open items
 
-- The DOI: the owner reserves it in the Zenodo draft; the supervisor writes it into the declaration and the test's constant, runs the packager again on the copies, and updates the card's `archive` entry and samples. The owner checks the draft and publishes it.
-- The samples are 39,829 bytes below the cap after this part: a further committed dataset needs room made first.
+- The DOI 10.5281/zenodo.25084912 was reserved by the owner on 2026-12-11 and written into the declaration, the test's constant, the card, and the samples by a second run of the packager on the copies. The owner checks the draft and publishes it.
+- The samples are 39,877 bytes below the cap after this part: a further committed dataset needs room made first.

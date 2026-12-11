@@ -19,10 +19,8 @@
 # step 1 (its handoff note and completion record), no measurement; it is not
 # part of the dataset. The originals stay unchanged on the owner's machine.
 #
-# `doi` is a placeholder until the owner reserves the DOI in the Zenodo
-# draft; the supervisor then writes it here and in
-# tests/unit/test_data_ad3_led_v2_2026_12.py, runs the packager again, and
-# updates the card's archive entry.
+# `doi` was reserved by the owner in the Zenodo draft on 2026-12-11; it is
+# also the DOI constant of tests/unit/test_data_ad3_led_v2_2026_12.py.
 
 [dataset]
 id = "ad3-led-v2-2026-12"
@@ -33,7 +31,7 @@ Three live campaigns of the Autonomous Physics Lab of the project Physics by Con
 """
 licence = "CC-BY-4.0"
 publication_date = "2026-12-11"
-doi = "10.5281/zenodo.NOT-YET-RESERVED"
+doi = "10.5281/zenodo.25084716"
 repository = "https://github.com/taspinar/physics-by-construction"
 keywords = ["LED", "diode characteristic", "nonlinear response", "harmonic distortion", "Analog Discovery 3", "laboratory automation", "physics education"]
 notes = [

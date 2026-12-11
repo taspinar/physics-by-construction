@@ -1,6 +1,6 @@
 path	bytes	sha256	original_sha256	derivation
-CITATION.cff	624	5b1f227b13ea447dd1125ebd4bd0b4979f3e43fb426a89d523cb959750b979b2		written by the packager
-README.md	5826	c66399fbe904979ce14b039ea0f16e19faf6b6669a86a6dcee1699f88e065df0		written by the packager
+CITATION.cff	616	19c87066aa5814d2e9f1253392fcf55164e7c940fda54879dc5023e50c58e3ea		written by the packager
+README.md	5810	64de4b96475c4af7017ba5f8768a0d2b7f98f9ad5e433c3be5e7387463562b0a		written by the packager
 exports/2026-12-08-led-v2-2v0-pair1/HEAD.txt	46	e6583326b5b22a2466443a0d14793f682bdee46ce961c0f73999bde744254959		unchanged
 exports/2026-12-08-led-v2-2v0-pair1/physics-lab-live-led-v2/evidence.json	2972	672d919bd23f7ac93144d3e9cac107ea19fe319a8c194e0b30008024d214c02d		unchanged
 exports/2026-12-08-led-v2-2v0-pair1/physics-lab-live-led-v2/measurements.csv	6701	e418b6487d5c510e69f4c17e6ee0222ccfef906e6e9c1ab836ed2efff4f2e678		unchanged

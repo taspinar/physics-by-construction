@@ -4,12 +4,12 @@ Three live campaigns of the Autonomous Physics Lab of the project Physics by Con
 
 - Dataset: `ad3-led-v2-2026-12`, version 1.0.0, published 2026-12-11
 - Licence: CC-BY-4.0
-- DOI: 10.5281/zenodo.NOT-YET-RESERVED
+- DOI: 10.5281/zenodo.25084716
 - Exports: 3
 
 ## Contents
 
-The part of the archive kept in the repository, under `exports/<export>/`: HEAD.txt, plan-with-bench.toml of every export; `*/run.json`, `*/measurements.csv`, `*/evidence.json` of `2026-12-08-led-v2-2v0-pair1`; `*/run.json`, `*/measurements.csv`, `*/evidence.json` of `2026-12-08-led-v2-2v3-pair1`; `*/run.json`, `*/measurements.csv`, `*/evidence.json` of `2026-12-08-led-v2-2v3-pair2`; and the raw subsets listed in `MANIFEST.tsv`. The complete files are in the archive `ad3-led-v2-2026-12-1.0.0.zip` (2652477 bytes, SHA-256 5738e9acba665aca0f92dc22e92d8d468c2c4744eac2ca6337cd907c9faf3760).
+The part of the archive kept in the repository, under `exports/<export>/`: HEAD.txt, plan-with-bench.toml of every export; `*/run.json`, `*/measurements.csv`, `*/evidence.json` of `2026-12-08-led-v2-2v0-pair1`; `*/run.json`, `*/measurements.csv`, `*/evidence.json` of `2026-12-08-led-v2-2v3-pair1`; `*/run.json`, `*/measurements.csv`, `*/evidence.json` of `2026-12-08-led-v2-2v3-pair2`; and the raw subsets listed in `MANIFEST.tsv`. The complete files are in the archive `ad3-led-v2-2026-12-1.0.0.zip` (2652459 bytes, SHA-256 b6b35cc57c6455fb7692c1bfd67f0fe1f64d9f048309c278ace7b7d261b71215).
 
 ## Changes to the exported files
 
@@ -36,4 +36,4 @@ The part of the archive kept in the repository, under `exports/<export>/`: HEAD.
 
 ## Citation
 
-Taspinar, Ahmet (2026). The amplitude response of two red LED pairs, version 2 of the protocol, on an Analog Discovery 3, 2026-12-08 (Version 1.0.0) [Data set]. CC-BY-4.0. https://doi.org/10.5281/zenodo.NOT-YET-RESERVED
+Taspinar, Ahmet (2026). The amplitude response of two red LED pairs, version 2 of the protocol, on an Analog Discovery 3, 2026-12-08 (Version 1.0.0) [Data set]. CC-BY-4.0. https://doi.org/10.5281/zenodo.25084716

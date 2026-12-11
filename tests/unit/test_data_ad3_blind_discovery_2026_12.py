@@ -29,7 +29,7 @@ CARD = REGISTRY_DIR / f"{blind.DATASET}.yaml"
 # The DOI of the archive: a placeholder until the owner reserves it in the
 # Zenodo draft; this constant, the declaration, the card, and the
 # packager's files change together.
-DOI = "10.5281/zenodo.NOT-YET-RESERVED"
+DOI = "10.5281/zenodo.25084912"
 # The hashes posted on the Issues before the sessions (the notes) and with
 # run 1's outcomes (its session.json).
 NOTE_644 = "1b3546af6c8c64fb7cf872ae9a3e767f057b0a4247b1ddeb37a703f63105c083"

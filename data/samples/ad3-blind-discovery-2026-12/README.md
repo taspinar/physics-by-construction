@@ -4,12 +4,12 @@ The two registered live blind runs of the System Discovery Lab of the project Ph
 
 - Dataset: `ad3-blind-discovery-2026-12`, version 1.0.0, published 2026-12-11
 - Licence: CC-BY-4.0
-- DOI: 10.5281/zenodo.NOT-YET-RESERVED
+- DOI: 10.5281/zenodo.25084912
 - Exports: 2
 
 ## Contents
 
-The part of the archive kept in the repository, under `exports/<export>/`: session.json, reveal.json of every export; `note.txt`, `blind-*/run.json`, `blind-*/evidence.json`, `blind-*/report.md`, `blind-*/candidate-*.json` of `2026-12-08-blind-644`; `note-699.json`, `blind-*/run.json`, `blind-*/evidence.json`, `blind-*/report.md`, `blind-*/candidate-*.json` of `2026-12-10-blind-699`; and the raw subsets listed in `MANIFEST.tsv`. The complete files are in the archive `ad3-blind-discovery-2026-12-1.0.0.zip` (956401 bytes, SHA-256 39f702afda15f8b1d71531c10b125f3f6624df184f9512e9a2b9c18605b3f4cd).
+The part of the archive kept in the repository, under `exports/<export>/`: session.json, reveal.json of every export; `note.txt`, `blind-*/run.json`, `blind-*/evidence.json`, `blind-*/report.md`, `blind-*/candidate-*.json` of `2026-12-08-blind-644`; `note-699.json`, `blind-*/run.json`, `blind-*/evidence.json`, `blind-*/report.md`, `blind-*/candidate-*.json` of `2026-12-10-blind-699`; and the raw subsets listed in `MANIFEST.tsv`. The complete files are in the archive `ad3-blind-discovery-2026-12-1.0.0.zip` (956378 bytes, SHA-256 81b16450a8090bb8bb0e54a6d6056f14abb2a0ae29ccd87cf5455fc004c6e25b).
 
 ## Changes to the exported files
 
@@ -34,4 +34,4 @@ The part of the archive kept in the repository, under `exports/<export>/`: sessi
 
 ## Citation
 
-Taspinar, Ahmet (2026). Two live blind runs of the System Discovery Lab on an Analog Discovery 3, 2026-12-08 and 2026-12-10 (Version 1.0.0) [Data set]. CC-BY-4.0. https://doi.org/10.5281/zenodo.NOT-YET-RESERVED
+Taspinar, Ahmet (2026). Two live blind runs of the System Discovery Lab on an Analog Discovery 3, 2026-12-08 and 2026-12-10 (Version 1.0.0) [Data set]. CC-BY-4.0. https://doi.org/10.5281/zenodo.25084912

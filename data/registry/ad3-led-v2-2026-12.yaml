@@ -97,16 +97,16 @@ uncertainty: 'The standard errors the product recorded (the phasor fits of each 
 size:
   description: 'The repository holds 19 files, 230,252 bytes (the records and tables of the three campaigns, their
     plans and commits, the replay''s capture, MANIFEST.tsv, README.md, CITATION.cff). The archive holds all 30
-    files of the three exports, 2,652,477 bytes compressed (11,335,684 bytes unpacked).'
+    files of the three exports, 2,652,459 bytes compressed (11,335,684 bytes unpacked).'
 format: CSV (plain text), JSON, TOML, Markdown, SVG, plain text; the archive a ZIP of the same
 reader: pbc.data.reference.ad3_led_v2_2026_12 (campaigns, points, gain_at, raw_rows; the csv and json modules of the
   standard library); the replay of the sample is pbc.products.physics_lab.led_reference.read_capture with
   pbc.products.physics_lab.quality.rails_for. No new dependency.
 archive:
   file: ad3-led-v2-2026-12-1.0.0.zip
-  bytes: 2652477
-  sha256: 5738e9acba665aca0f92dc22e92d8d468c2c4744eac2ca6337cd907c9faf3760
-  doi: 10.5281/zenodo.NOT-YET-RESERVED (a placeholder until the owner reserves the DOI in the Zenodo draft; also the
+  bytes: 2652459
+  sha256: b6b35cc57c6455fb7692c1bfd67f0fe1f64d9f048309c278ace7b7d261b71215
+  doi: 10.5281/zenodo.25084716 (https://doi.org/10.5281/zenodo.25084716; reserved by the owner in the Zenodo draft on 2026-12-11, also the
     field doi of data/publish/ad3-led-v2-2026-12.toml)
   note: Documentation only; no check, test, or build step reads the archive or Zenodo. Made by pbc.data.publish
     from the declaration; the same folders give the same bytes.
@@ -138,13 +138,13 @@ listing:
     own live campaigns
 samples:
 - path: CITATION.cff
-  sha256: 5b1f227b13ea447dd1125ebd4bd0b4979f3e43fb426a89d523cb959750b979b2
-  bytes: 624
+  sha256: 19c87066aa5814d2e9f1253392fcf55164e7c940fda54879dc5023e50c58e3ea
+  bytes: 616
   derivation: written by the packager pbc.data.publish from data/publish/ad3-led-v2-2026-12.toml
   test: tests/unit/test_data_ad3_led_v2_2026_12.py::test_ad3_led_v2_2026_12_sample_parses
 - path: README.md
-  sha256: c66399fbe904979ce14b039ea0f16e19faf6b6669a86a6dcee1699f88e065df0
-  bytes: 5826
+  sha256: 64de4b96475c4af7017ba5f8768a0d2b7f98f9ad5e433c3be5e7387463562b0a
+  bytes: 5810
   derivation: written by the packager pbc.data.publish from data/publish/ad3-led-v2-2026-12.toml
   test: tests/unit/test_data_ad3_led_v2_2026_12.py::test_ad3_led_v2_2026_12_sample_parses
 - path: exports/2026-12-08-led-v2-2v0-pair1/HEAD.txt
@@ -228,7 +228,7 @@ samples:
   derivation: the export's file, byte for byte
   test: tests/unit/test_data_ad3_led_v2_2026_12.py::test_ad3_led_v2_2026_12_sample_parses
 - path: MANIFEST.tsv
-  sha256: 0b28277d393d33d0cd510a77f6dffbe8aa7c8f443e93d2d1c892482e77b861b5
+  sha256: e353f8677ed9cf00f4bc8705ebaba42c97b7a03377758c7362c4fe8018564284
   bytes: 2982
   derivation: written by the packager (path, bytes, SHA-256, the original's SHA-256 where changed, and the derivation of every other file)
   test: tests/unit/test_data_ad3_led_v2_2026_12.py::test_ad3_led_v2_2026_12_sample_parses

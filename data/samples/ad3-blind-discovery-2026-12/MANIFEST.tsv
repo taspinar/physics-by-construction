@@ -1,6 +1,6 @@
 path	bytes	sha256	original_sha256	derivation
-CITATION.cff	601	ad5537cfceab08b4ada0d0a6feb11f475217838a60f6d1bcd7dfe5157ae88fa8		written by the packager
-README.md	5561	257d6584cf1fe230e1d63c6c8c78699fbaa4147e5669da0f9e44c383117cece5		written by the packager
+CITATION.cff	593	42c4cf1aab8ba9905ae6f6dca39d192d7225d9566101ac336e2445b5884fe953		written by the packager
+README.md	5545	35c6b83283130531bb11826e2dee228906592509a432369ef2dcc6495b4ae851		written by the packager
 exports/2026-12-08-blind-644/blind-amplitude/candidate-F0.json	369	05fa3bf998c9168f4f2b5b9ef9590daf38744f7e1dde3c7500b669dcf3ba12f2		unchanged
 exports/2026-12-08-blind-644/blind-amplitude/evidence.json	4632	6178d07ea78b4b371bc90e1e3039e54163a60b774b3ffd958cc1b544db588cd3		unchanged
 exports/2026-12-08-blind-644/blind-amplitude/report.md	680	7d4248e3018f85eacf1b5f534cad8b04e4f289f75e1cbad43cbfc62814e0b769		unchanged

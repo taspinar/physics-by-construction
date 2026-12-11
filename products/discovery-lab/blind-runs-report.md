@@ -110,8 +110,7 @@ of RLC-5, and no rule of either registration reads them.
 ## Records
 
 - Dataset `ad3-blind-discovery-2026-12`: both session folders with the
-  sealed notes; the archive on Zenodo, published by the owner (its DOI on
-  the card once reserved).
+  sealed notes; the archive on Zenodo, published by the owner (https://doi.org/10.5281/zenodo.25084912).
 - Registrations: `registration-644.md` (digest d7d5d556…fd97f) and
   `registration-699.md` (digest 0c9ce33b…f7de), with F148's
   `registration.md` and its addenda by reference.

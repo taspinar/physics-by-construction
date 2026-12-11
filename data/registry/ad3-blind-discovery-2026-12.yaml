@@ -97,7 +97,7 @@ uncertainty: 'The standard errors the quality gate gave each reading (registrati
   port), so its intervals do not describe the parts. The factory calibration error is unknown and not included.'
 size:
   description: 'The repository holds 26 files, 211,115 bytes (the records of both runs and the replay''s capture,
-    MANIFEST.tsv, README.md, CITATION.cff). The archive holds all 34 files of the two session folders, 956,401
+    MANIFEST.tsv, README.md, CITATION.cff). The archive holds all 34 files of the two session folders, 956,378
     bytes compressed (4,501,704 bytes unpacked).'
 format: CSV (plain text), JSON, Markdown, plain text; the archive a ZIP of the same
 reader: pbc.data.reference.ad3_blind_discovery_2026_12 (session, reveal, outcomes, readings, raw_rows, note_sha256; the
@@ -106,9 +106,9 @@ reader: pbc.data.reference.ad3_blind_discovery_2026_12 (session, reveal, outcome
   dependency.
 archive:
   file: ad3-blind-discovery-2026-12-1.0.0.zip
-  bytes: 956401
-  sha256: 39f702afda15f8b1d71531c10b125f3f6624df184f9512e9a2b9c18605b3f4cd
-  doi: 10.5281/zenodo.NOT-YET-RESERVED (a placeholder until the owner reserves the DOI in the Zenodo draft; also the
+  bytes: 956378
+  sha256: 81b16450a8090bb8bb0e54a6d6056f14abb2a0ae29ccd87cf5455fc004c6e25b
+  doi: 10.5281/zenodo.25084912 (https://doi.org/10.5281/zenodo.25084912; reserved by the owner in the Zenodo draft on 2026-12-11, also the
     field doi of data/publish/ad3-blind-discovery-2026-12.toml)
   note: Documentation only; no check, test, or build step reads the archive or Zenodo. Made by pbc.data.publish
     from the declaration; the same folders give the same bytes.
@@ -142,13 +142,13 @@ listing:
     project's own registered live runs
 samples:
 - path: CITATION.cff
-  sha256: ad5537cfceab08b4ada0d0a6feb11f475217838a60f6d1bcd7dfe5157ae88fa8
-  bytes: 601
+  sha256: 42c4cf1aab8ba9905ae6f6dca39d192d7225d9566101ac336e2445b5884fe953
+  bytes: 593
   derivation: written by the packager pbc.data.publish from data/publish/ad3-blind-discovery-2026-12.toml
   test: tests/unit/test_data_ad3_blind_discovery_2026_12.py::test_ad3_blind_discovery_2026_12_sample_parses
 - path: README.md
-  sha256: 257d6584cf1fe230e1d63c6c8c78699fbaa4147e5669da0f9e44c383117cece5
-  bytes: 5561
+  sha256: 35c6b83283130531bb11826e2dee228906592509a432369ef2dcc6495b4ae851
+  bytes: 5545
   derivation: written by the packager pbc.data.publish from data/publish/ad3-blind-discovery-2026-12.toml
   test: tests/unit/test_data_ad3_blind_discovery_2026_12.py::test_ad3_blind_discovery_2026_12_sample_parses
 - path: exports/2026-12-08-blind-644/blind-amplitude/candidate-F0.json
@@ -267,7 +267,7 @@ samples:
   derivation: the export's file, byte for byte
   test: tests/unit/test_data_ad3_blind_discovery_2026_12.py::test_ad3_blind_discovery_2026_12_sample_parses
 - path: MANIFEST.tsv
-  sha256: 8764cf8c1b5a8d23e870fafb08079ab0bb91309d9e279a5fe39f9cf4bbfcdaeb
+  sha256: 35dd47b11335d350bde80bbcb36c7e3945e0e76a1a1e8a397b0f6ad2b509cf35
   bytes: 3409
   derivation: written by the packager (path, bytes, SHA-256, the original's SHA-256 where changed, and the derivation of every other file)
   test: tests/unit/test_data_ad3_blind_discovery_2026_12.py::test_ad3_blind_discovery_2026_12_sample_parses

@@ -1997,7 +1997,7 @@ replaced by `AD3-001` in the LED files; the blind sessions already wrote
 it so. CI replays each sampled capture through the product's reader with
 the device's rails and gets the recorded reading to 1e-9 relative, and no
 check reads Zenodo. No registration, rule, protocol, envelope, or
-registered result changes; the samples are now 39,829 bytes below the cap.
+registered result changes; the samples are now 39,877 bytes below the cap.
 
 ## The Scientific Agent Testbench, part 1: the product with placeholders (F151, Issue #667, 2026-12-05)
 

@@ -5,7 +5,7 @@ title: "The amplitude response of two red LED pairs, version 2 of the protocol, 
 version: "1.0.0"
 date-released: "2026-12-11"
 license: "CC-BY-4.0"
-doi: "10.5281/zenodo.NOT-YET-RESERVED"
+doi: "10.5281/zenodo.25084716"
 repository-code: "https://github.com/taspinar/physics-by-construction"
 authors:
   - family-names: "Taspinar"
