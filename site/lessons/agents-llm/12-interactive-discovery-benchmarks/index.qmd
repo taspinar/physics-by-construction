@@ -87,7 +87,8 @@ the agent.
    and an agent that repeats a probe learns nothing new.
 4. **One run per cell.** Each system and condition was run once, by a Claude
    model in a Claude Code session, as described under "The runs".
-5. **The hidden values are the judge's.** The page never prints them, and the
+5. **The hidden values are the judge's.** The page never prints them as such,
+   though a claim that scores exactly zero reveals the values it names, and the
    comparability check below names what differs between two protocols, never
    its value.
 

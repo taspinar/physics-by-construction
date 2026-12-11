@@ -417,9 +417,9 @@ def test_operating_the_widget_writes_no_cookie_and_nothing_to_browser_storage(
 
 
 def test_the_widget_check_has_a_widget_to_check(page: Page, server: SiteServer):
-    # Guards the check above: without a declared enhancement it passes on nothing.
+    # Guards the check above: without a declared widget it passes on nothing.
     page.goto(server.url + LESSON, wait_until="networkidle")
-    assert page.locator("[data-enhancement] input").count() > 0
+    assert page.locator(f"{site_checks.WIDGET} input").count() > 0
 
 
 def test_the_widget_source_is_the_file_that_was_published(site_dir: Path):

@@ -117,8 +117,9 @@ def gradient_errors(n: int) -> tuple[float, float, float, float]:
         volume = np.full(len(x), spacing**2)
         middle = np.all((x > 0.3) & (x < 0.7), axis=1)
         errors.append(float(np.max(np.abs(estimate(x, f, volume, h) - exact)[middle])))
-    # The central difference of sin(k x) has the relative error 1 - sin(k dx) / (k dx).
-    central = k**2 * (1.0 - np.sin(k * spacing) / (k * spacing))
+    # The central difference of sin(k x) has the relative error 1 - sin(k dx) / (k dx),
+    # so its largest error is k times that, where the derivative is largest.
+    central = k * (1.0 - np.sin(k * spacing) / (k * spacing))
     return (float(central), *errors)
 
 

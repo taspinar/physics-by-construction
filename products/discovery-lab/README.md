@@ -389,16 +389,22 @@ calibration of part 1. Neither the product nor whoever runs or analyses the
 session knows the box before both final evaluations are recorded.
 
 ```sh
-uv run python -m pbc.products.discovery_lab blind-configurations
+uv run python -m pbc.products.discovery_lab blind-configurations --registration 644
 # the owner, at his terminal, with PATH outside any repository; it prints
 # only the note's SHA-256, which is posted on the Issue before the session:
-uv run python -m pbc.products.discovery_lab blind-lot --note PATH
+uv run python -m pbc.products.discovery_lab blind-lot --registration 644 --note PATH
 # the owner or the supervisor, never an implementer, with the box wired:
-uv run python -m pbc.products.discovery_lab blind-session --out DIR \
+uv run python -m pbc.products.discovery_lab blind-session --registration 644 --out DIR \
   --note-sha256 HASH --box-connected
 # after the outcomes are posted on the Issue:
-uv run python -m pbc.products.discovery_lab blind-reveal --session DIR --note PATH
+uv run python -m pbc.products.discovery_lab blind-reveal --registration 644 \
+  --session DIR --note PATH
 ```
+
+Since Issue #699 every blind command needs `--registration 644` (there is no
+default, see Issue #699's section below). The command lines quoted in
+`registration-644.md` predate that and fail without it. The registered text
+is not changed: add `--registration 644` to reproduce the run it registers.
 
 `blind-session` writes each scenario's export (the raw samples, `run.json`
 with the execution mode, the ledger, `report.md`) and `session.json`, with
@@ -412,6 +418,46 @@ posted one; it writes `reveal.json` with the comparison of the
 registration's B.8. One blind run is a demonstration, not an error rate,
 and the recorded track makes "outside the family" in both scenarios the
 expected outcome, which names no type.
+
+### The second live blind run, series RLC boxes only (Issue #699)
+
+A second, separate experiment, conceived on 2026-12-08 after the outcome
+of the first run was known (Issue #644 drew LED-1; both scenarios ended
+"outside the family"; no type named, a result that stands). Its own
+registration, `registration-699.md` (a byte copy of the text between the
+markers of the plan of Issue #699, digest `registration.BLIND_699_DIGEST`),
+uses the registration of Issue #644 by reference (the box, the wiring, the
+envelope and current bounds, the scenarios, the split, the freeze, B.8)
+and changes none of it. The lot draws one of RLC-1 to RLC-6, 1/6 each; the
+LED pair is not in it. What is judged was fixed before the lot: whether
+blind-transfer accepts F2, and then whether the fitted f0 lies within 0.80
+to 1.20 times the drawn configuration's nominal f0 and Q within 0.25 to
+1.10 times its Q_nom (the coil's resistance is not in Q_nom). The result
+is "agrees", "values not in agreement", "wrong" (F1 or "not
+distinguishable"), or "no decision" ("outside the family" or
+"inconclusive"); blind-amplitude runs as registered and is reported,
+judged by B.8 (b) of Issue #644. The windows are wider than half the gap
+between neighbouring nominal f0, so agreement is consistency with the
+drawn parts, not identification of the configuration.
+
+```sh
+uv run python -m pbc.products.discovery_lab blind-configurations --registration 699
+uv run python -m pbc.products.discovery_lab blind-lot --registration 699 --note PATH
+uv run python -m pbc.products.discovery_lab blind-session --registration 699 \
+  --out DIR --note-sha256 HASH --box-connected
+uv run python -m pbc.products.discovery_lab blind-reveal --registration 699 \
+  --session DIR --note PATH
+```
+
+Every blind command takes the registration it runs under, with no default,
+so that no lot is drawn under a registration nobody chose. A note of either
+registration is refused under the other, and `blind-reveal --registration
+699` refuses a session not run under Issue #699's registration. Its
+`reveal.json` holds the note, the judgement, B.8 of Issue #644 as a whole,
+each frozen candidate's withheld evaluation per scenario (`withheld`, F2*'s
+included), and every frozen F2 beside the nominal values. As for the first run,
+"outside the family" at the transfer port is a likely outcome (B.10 of
+Issue #644).
 
 ## Limits
 
@@ -442,6 +488,27 @@ expected outcome, which names no type.
   were displayed (two rows of R2's `measurements.csv`, the G1 column of
   both R3 runs, about 30 raw sample rows of the pilot); nothing was
   computed from them, and the report states it as a limitation.
+- **Numerical instability of practically unidentifiable fits and
+  candidates** is a known limitation that stays (removing it would change
+  the registered method and is outside the scope of 1.0). Where a fit is
+  near-degenerate or a direction of it is practically unidentified, rounding
+  differences of about 1e-9 between processors can move a refinement to
+  another local minimum or set a withheld score, so a session-level result
+  (an outcome, the number of readings, a withheld category) can differ
+  between platforms; the registered results and the identity of F.9 (i)
+  hold on the recording platform (macOS arm64), and the registered
+  conclusions hold on every platform measured (the platform analysis of
+  Issue #642; the addendum to registration 14). Issue #702 established which
+  small-case sessions differ between runner groups. For the blind
+  runs this means: the withheld category of a frozen candidate that is not
+  identifiable can differ between platforms through numerical instability,
+  as for candidate F6 in the simulated pilot of Issue #699 ("failed" on
+  macOS arm64, "partly not evaluable" on the Linux CI runners), with no
+  change of the registered method. The follow-up's small-case test
+  therefore compares the identity part with sessions computed on the
+  running machine, exactly on the five fields; the link of the Linux
+  deviations with specific processor types is strongly supported by the
+  archived platform analysis, not directly proven.
 - The transfer exercise (part 2b) is the exact thermal-electrical RC
   analogy in simulation: it supports no claim about other mathematical
   structures, real thermal data, or physical understanding beyond the

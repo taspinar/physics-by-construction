@@ -404,7 +404,11 @@ profile figure further down gives the chi-square of the others.
 
 The solid curve is the whitened measurement, and every step that produced it
 is named: `{python} result["disclosure"]`. The dashed curve is the model, a
-fit and not a measurement, drawn apart. Inside the shaded window the model
+fit and not a measurement, drawn apart. The listing declares it with the
+artifact type `synthetic-test`, the course's type for a series that the program
+computes rather than reads from a dataset: the type gives it the status
+simulated and keeps it from being drawn as part of the measurement. "Test"
+names the type, not the role of this series, which is a fit. Inside the shaded window the model
 follows the oscillations of the data and the residual shows no structure at
 the scale of the noise. The reduced chi-square of the fit is
 `{python} result["reduced-chi2"]` for `{python} result["n-samples"]` samples of both
@@ -466,10 +470,11 @@ mass, which the figure below draws. The interval where it stays within one of it
 minimum is `{python} result["mc-low"]` to `{python} result["mc-high"]` solar masses. The fit helper
 `fit_curve` of the course also reports whether the data tell the parameters
 apart, and the next cell prints what it says for this fit. The chirp mass and the
-coalescence time are tied, because a heavier chirp that coalesces later looks
-similar over a short window, and the printed ratio of the smallest to the
-largest singular value of the scaled Jacobian measures how tied: the helper
-calls a combination undetermined below `{python} result["sloppy-ratio"]`.
+coalescence time are tied: a heavier chirp reaches a given frequency closer to
+its coalescence, so it fits the same stretch of data if it coalesces earlier.
+The helper judges how tied they are by the ratio of the smallest to the largest
+singular value of its scaled Jacobian, and calls a combination undetermined
+below `{python} result["sloppy-ratio"]`.
 
 ```{python}
 #| echo: false
@@ -481,6 +486,18 @@ excerpt(experiment.fit_diagnostics)
 #| echo: false
 print(result.output("fit-diagnostics"), end="")
 ```
+
+Here the warning comes from the derivative, not from the data. The model is
+cut off at the coalescence time, where its frequency diverges, so its change
+with the coalescence time depends on the step of the finite difference the
+helper takes: at the helper's tiny default step that change is many orders of
+magnitude too large, and beside it the chirp mass looks undetermined.
+[Taken over a step of a tenth of a millisecond to a millisecond, the
+derivative settles, the ratio is about 0.2, and the chirp mass is correlated
+with the coalescence time, by about −0.8, not undetermined.]{.not-verified}
+The profile uses no derivative: its interval, `{python} result["mc-low"]` to
+`{python} result["mc-high"]` solar masses, stands, and it is the statement of
+the statistical uncertainty.
 
 The second part is the choice of analysis. The cell below repeats the whole fit
 with three bands and with three windows, changing one choice at a time, and the

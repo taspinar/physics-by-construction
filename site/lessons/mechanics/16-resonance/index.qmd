@@ -454,9 +454,10 @@ the time it takes to reach it are bought together.
 - The peak height and position are read at the sampling of the frequencies, so
   they are accurate to the spacing of the samples, and the width by linear
   interpolation between them.
-- The formula for the width, $b/m$, and the equality of $Q$ with the ratio of
-  the peak frequency to the width are approximations for weak damping; for
-  strong damping they differ, and a peak may not exist.
+- The width of the power curve is $b/m$ at any damping, but its half-power
+  points lie at $\omega_0 \pm \gamma$, and the peak of the amplitude near
+  $\omega_0$, only for weak damping; for strong damping the amplitude may have
+  no peak.
 - The closed form of the transient is for damping below the critical value. The
   steady state, and the simulation, do not depend on that.
 - The settling time is read for two cases and for a bound of one per cent; it is

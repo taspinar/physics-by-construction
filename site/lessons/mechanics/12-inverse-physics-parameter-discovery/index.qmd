@@ -429,7 +429,7 @@ result.table("injection")
 
 The injected chirp is recovered: the estimates lie within
 `{python} result["inj-worst"]` solar masses of the truth. But the stated
-intervals, `{python} result["inj-half"]` solar masses wide on average on each side, hold the truth in
+intervals, with half-widths of `{python} result["inj-half"]` solar masses on average, hold the truth in
 only `{python} result["inj-covered"]` of `{python} result["injections"]` stretches, while the
 root-mean-square error of the estimates is `{python} result["inj-rms"]` solar masses. The interval
 of the profile assumes independent noise, which the real noise is not, and here it
@@ -453,11 +453,12 @@ Repeating the fit with three bands, as the earlier lesson did, gives chirp masse
 from `{python} result["spread-low"]` to `{python} result["spread-high"]` solar masses.
 
 [The fit of the Newtonian chirp to the measured strain gives a detector-frame
-chirp mass of `{python} result["gw-mc-whole"]` solar masses with a profile interval of
-`{python} result["gw-half"]` on each side. A known chirp of `{python} result["truth-mc"]` solar
+chirp mass of `{python} result["gw-mc-whole"]` solar masses with a profile interval from
+`{python} result["gw-mc-low"]` to `{python} result["gw-mc-high"]` (a half-width of
+`{python} result["gw-half"]`). A known chirp of `{python} result["truth-mc"]` solar
 masses added to four stretches of strain without an event is recovered with a
 root-mean-square error of `{python} result["inj-rms"]` solar masses where the stated
-intervals averaged `{python} result["inj-half"]`, and the choice of band moves the fitted
+intervals had half-widths of `{python} result["inj-half"]` on average, and the choice of band moves the fitted
 value between `{python} result["spread-low"]` and `{python} result["spread-high"]`; the
 estimate is `{python} result["gw-excess"]` solar masses above the published detector-frame
 value of `{python} result["gw-published"]`.]{.claim type="experimentally-supported"

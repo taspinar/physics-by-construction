@@ -41,7 +41,10 @@ BATCH_2 = ("fluids", "quantum")
 BATCH_3 = ("astrophysics", "materials")
 # The fourth batch, part 1 (F163, Issue #674): two of the method paths.
 BATCH_4 = ("reasoning", "autonomous-research")
-INTRODUCED = PILOT + BATCH_1 + BATCH_2 + BATCH_3 + BATCH_4
+# The fourth batch, part 2 (Issue #708): the benchmarking path, and the Lean
+# lessons, which are neither a course nor a path.
+BATCH_5 = ("benchmarking", "lean")
+INTRODUCED = PILOT + BATCH_1 + BATCH_2 + BATCH_3 + BATCH_4 + BATCH_5
 AVAILABLE = frozenset(INTRODUCED)
 
 
@@ -249,7 +252,9 @@ def test_a_sequence_identifier_used_twice_is_an_error():
 
 
 def test_the_real_curriculum_has_unique_sequence_identifiers():
-    assert len(set(sequence_ids(CURRICULUM))) == 12
+    # The eight courses, the four paths, and the Lean lessons (Issue #708).
+    assert len(set(sequence_ids(CURRICULUM))) == 13
+    assert sequence_ids(CURRICULUM)[-1] == "lean"
 
 
 # --- Page sources and data files are one to one ------------------------------
@@ -334,7 +339,11 @@ def test_the_page_has_every_section_in_order_with_its_title_first(sequence_id):
         "prerequisites",
         "lessons",
     ]
-    assert "alt=" in page and sequence.illustration in page
+    if sequence.illustration:
+        assert "alt=" in page and sequence.illustration in page
+    else:
+        # The Lean lessons have no illustration (Issue #708).
+        assert sequence.id == "lean" and "<img" not in page
 
 
 @pytest.mark.parametrize("sequence_id", INTRODUCED)
@@ -427,7 +436,9 @@ def test_a_slot_that_becomes_published_is_linked_and_counted():
 
     page = content.markdown()
 
-    assert "18 of 18 lessons are published" in page
+    # Seventeen since the lesson on noisy trajectories took the extension
+    # slot D14 of law discovery (Issue #708).
+    assert "17 of 17 lessons are published" in page
     assert 'data-state="planned"' not in page
     assert "99-pendulum-data/index.html" in page
 
@@ -468,7 +479,12 @@ def test_a_reference_to_a_path_of_batch_4_links_to_its_introduction():
     assert content.inline("{sequence:autonomous-research}").endswith(
         "(../autonomous-research/index.html)"
     )
+    # The benchmarking path has its introduction since Issue #708.
     assert content.inline("{sequence:benchmarking}").endswith(
+        "(../benchmarking/index.html)"
+    )
+    without = _content("mechanics", AVAILABLE - {"benchmarking"})
+    assert without.inline("{sequence:benchmarking}").endswith(
         "(../../path/index.html#path-benchmarking)"
     )
 
@@ -563,10 +579,10 @@ def test_the_introduction_row_follows_the_course_and_slot_rows():
     terms = re.findall(r"^([A-Z][^\n:]*)\n:   ", shown, re.MULTILINE)
     inside = re.findall(r"^([A-Z][^\n:]*)\n:   ", more, re.MULTILINE)
 
-    # Course and methods are visible; slot and introduction lead the closed
-    # disclosure (F174).
-    assert terms[:2] == ["Course", "Methods"]
-    assert inside[:2] == ["Slot", "Introduction"]
+    # The method path and methods are visible; the subject course, the slot,
+    # and the introduction lead the closed disclosure (F174, Issue #708).
+    assert terms[:2] == ["Method path", "Methods"]
+    assert inside[:3] == ["Course", "Slot", "Introduction"]
 
 
 def test_a_lesson_of_a_sequence_without_an_introduction_has_no_link():
@@ -822,3 +838,22 @@ def test_the_build_check_fails_on_a_mismatch(tmp_path, capsys):
     (site / "courses/mechanics/index.qmd").unlink()
     assert main(["--site", str(site)]) == 1
     assert "has no page source" in capsys.readouterr().err
+
+
+def test_the_header_of_a_lean_lesson_links_the_lean_introduction():
+    # The Lean lessons have an introduction of their own (Issue #708): a
+    # Lean lesson's header links it beside its subject course's.
+    path = ATLAS.path
+    lesson = path.lesson("collision-momentum-proved")
+    header = LessonHeader(path, lesson, None, (), AVAILABLE).markdown()
+
+    assert (
+        "Introduction\n:   [Classical mechanics]"
+        "(../../../courses/mechanics/index.html),"
+        " [Beyond the curriculum: proofs in Lean]"
+        "(../../../courses/lean/index.html)\n" in header
+    )
+    page = _content("lean").markdown()
+    assert '<p class="intro-kicker">Beyond the curriculum, the Lean lessons</p>' in page
+    assert "<img" not in page.split("## Why it matters")[0]
+    assert "6 of 6 lessons are published" in page

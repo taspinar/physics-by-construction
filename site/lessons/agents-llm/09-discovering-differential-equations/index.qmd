@@ -56,8 +56,8 @@ need. The result is an equation a person can read, and that can be integrated
 from any start to test it.
 
 The lesson uses clean data: the positions are exact up to the simulation. The
-next lesson adds measurement noise, which is where this approach meets its
-hardest problem. No language model is used.
+optional extension on equations from noisy trajectories adds measurement
+noise, which is where this approach meets its hardest problem. No language model is used.
 
 ## Assumptions
 
@@ -65,7 +65,7 @@ hardest problem. No language model is used.
    A damped oscillator, $\ddot x = -\omega^2 x - b\,\dot x$, is integrated
    with the fourth-order Runge-Kutta method and sampled every hundredth of a
    second. Only the positions are kept. With noise, the derivatives degrade;
-   that is the next lesson.
+   that is the extension on equations from noisy trajectories.
 2. **The equation is autonomous and of second order.** The acceleration is a
    function of the position and the velocity, not of time. A driven
    oscillator would need time in the library.

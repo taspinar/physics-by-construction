@@ -292,3 +292,11 @@ def test_the_figures_leave_room_in_the_payload_budget_of_the_page(results):
     directory, _ = results
     total = sum(p.stat().st_size for p in directory.glob("fig-*.png"))
     assert total < 525_000, total
+
+
+def test_the_core_fit_of_ngc_2841_lies_just_above_its_maximum_disk(results):
+    # The claim says "just above the maximum disk" (finding AST9-2.1).
+    _, found = results
+    fitted = float(found["numbers"]["n2841-y"])
+    maximum = float(found["numbers"]["n2841-max-disk"])
+    assert maximum < fitted < 1.05 * maximum

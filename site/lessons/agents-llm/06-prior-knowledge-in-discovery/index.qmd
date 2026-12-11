@@ -20,11 +20,11 @@ lesson:
     - Separate what a run's readings support from what the agent concluded from them
     - Explain why one run per condition cannot rank the conditions
     - State a system's boundary, accessible variables, candidate structures, and prior before probing it, and say what a knowledge-informed and a restricted prior each can and cannot find
-  related: [unknown-physical-worlds]
+  related: [unknown-physical-worlds, black-box-force-law]
   format: 2
   preview: fig-condition-errors
   prerequisites:
-    lessons: [black-box-force-law, harmonic-oscillator]
+    lessons: [harmonic-oscillator]
     outside:
       - "Trigonometry: the cosine and its period"
       - "Statistics: least squares and the chi-square of residuals"
@@ -109,7 +109,7 @@ amplitude makes the relative noise small. The probes allowed run up to a few
 seconds; the claim is scored at later times, where a small error in $\omega$
 has grown into a large error in the position.
 
-**The score.** As in the force-law lesson, the held-out error is the
+**The score.** The held-out error is the
 root-mean-square difference between the claim's prediction and the noise-free
 motion at the held-out settings, here relative to the amplitude (the
 displacement passes through zero). The law is recovered when the error is at
@@ -159,8 +159,9 @@ not run code, read a file, reach the network, or call the judge.
 
 ## Code
 
-The fit of a run's own readings uses the fitting helper of the inverse-physics
-lesson on the readings the replay recomputed. It answers what the probes
+The fit of a run's own readings is a least-squares fit of the law's constants,
+with the fitting helper that the next lesson, on parameter discovery, explains,
+on the readings the replay recomputed. It answers what the probes
 support, separately from what the agent said.
 
 ```{python}
@@ -375,8 +376,8 @@ search the same readings:
 - **knowledge-informed**: the two drag laws are the only candidates, each
   with one fitted constant;
 - **restricted prior**: every power law of the speed and the diameter
-  with exponents in half steps from $-2$ to $2$, the grammar of the
-  symbolic-regression lesson; in logarithms each form is a straight line,
+  with exponents in half steps from $-2$ to $2$, a grammar that the lesson
+  on symbolic regression, later on this path, widens; in logarithms each form is a straight line,
   fitted and judged by its chi-square at the known noise, and the simplest
   consistent form is chosen.
 
@@ -435,8 +436,8 @@ relative `{python} result["one-sphere-error"]`.]{.claim
 type="numerically-verified"
 scope="the simulated towing tank of this section, one seed, twelve probes per design"
 evidence="tank-conditions fig-tank-conditions"} On one sphere the readings
-say nothing about the diameter, as one gravity said nothing about the
-gravity in the symbolic-regression lesson; the grammar can only choose the
+say nothing about the diameter: readings at one value of a variable cannot
+show how the law depends on it, and the grammar can only choose the
 simplest of forms the data cannot tell apart. The prior supplies what the
 design left out: both drag laws tie the exponent of the diameter to that of
 the speed, so the speed alone decides between them. Prior knowledge is

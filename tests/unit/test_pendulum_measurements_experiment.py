@@ -140,6 +140,20 @@ def test_the_record_facts_of_the_observational_claim(results):
     assert found["numbers"]["runs"] == "18"
 
 
+def test_exercise_one_uses_the_release_angle_of_the_record(results):
+    # The exercise asks for the period at the angle the shortest pendulum was
+    # released from; the page measures 46 degrees (finding M15-8.1).
+    _, found = results
+    release = np.radians(float(found["numbers"]["release-angle"]))
+    exact = lab.pendulum_period(1.0, release, lab.G) / lab.pendulum_period(
+        1.0, 0.0, lab.G
+    )
+    assert (
+        f"exact ratio of the periods: {exact:.4f}"
+        in found["outputs"]["amplitude-exercise"]
+    )
+
+
 def test_the_correction_removes_nearly_all_the_amplitude_dependence(results):
     _, found = results
     before = _column(found, "amplitude-correction", 3)

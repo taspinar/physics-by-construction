@@ -2,8 +2,15 @@
 
 from pathlib import Path
 
+import numpy as np
 import pytest
 from support.experiments import assert_the_page_and_the_results_agree, run_entry_point
+
+from pbc.fluids.experiments.particle_based_fluid_simulation import (
+    WAVENUMBER,
+    gradient_cells,
+    square_particles,
+)
 
 MODULE = "pbc.fluids.experiments.particle_based_fluid_simulation"
 PAGE = "fluids/07-particle-based-fluid-simulation"
@@ -31,6 +38,32 @@ def test_particles_converge_on_a_lattice_and_not_when_disordered(results):
     assert plain == sorted(plain)
     assert difference[-1] > 5 * lattice[-1]
     assert 1.8 < float(found["numbers"]["lattice-order"]) < 2.2
+
+
+def test_the_grid_column_is_the_central_difference_on_the_same_points(results):
+    # F160 finding FL6 6.1: the grid column was k times too large (k**2
+    # times the relative error). A direct central difference of the same
+    # function on the same lattice points, in the same middle region, is
+    # the reference; it lies a few per cent below k (1 - sinc(k d)) because
+    # no lattice point sits exactly where the derivative is largest.
+    _, found = results
+    rows = found["tables"]["gradient-run"]["rows"]
+    k = WAVENUMBER
+    for n, row in zip(gradient_cells, rows, strict=True):
+        d = 1.0 / n
+        x = square_particles(n, disordered=False)
+        middle = np.all((x > 0.3) & (x < 0.7), axis=1)
+        x, y = x[middle, 0], x[middle, 1]
+        dx = (np.sin(k * (x + d)) - np.sin(k * (x - d))) / (2 * d) * np.cos(k * y)
+        dy = np.sin(k * x) * (np.cos(k * (y + d)) - np.cos(k * (y - d))) / (2 * d)
+        error = max(
+            np.max(np.abs(dx - k * np.cos(k * x) * np.cos(k * y))),
+            np.max(np.abs(dy + k * np.sin(k * x) * np.sin(k * y))),
+        )
+        # The table rounds to three decimals; the finest row is 0.006.
+        assert float(row[1]) == pytest.approx(error, rel=0.05, abs=6e-4)
+        # The caption: on a lattice the particles have the larger error.
+        assert float(row[2]) > 5 * float(row[1])
 
 
 def test_the_drop_follows_the_exact_ellipse(results):

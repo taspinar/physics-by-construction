@@ -598,7 +598,7 @@ the differences between trials.
 
 ::: {.exercise}
 **How much longer at a large swing?** The shortest pendulum was released at
-about 44°. By what factor is its period at that amplitude longer than at
+about 46°, the release angle of its record. By what factor is its period at that amplitude longer than at
 small amplitude, exactly and from the first correction term
 $1 + A^2/16$? How many milliseconds is that for $T_0 = 0.995$ s?
 

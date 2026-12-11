@@ -189,15 +189,13 @@ def test_lesson_made_from_the_template_builds_with_every_construct(
     # The new lesson joined the learning path: its header places it after the
     # last mechanics lesson of the site, and the path page lists all of them.
     header = (built / page).read_text().split('class="lesson-header"')[1]
-    # The header places it in its course, after the lessons the course has.
-    in_course = len(PATH.in_course(PATH.courses[0]))
-    # It has no slot, so the course view puts it after every lesson with one
-    # and, among those without, by the linear order.
-    courses = PATH.in_course(PATH.courses[0])
-    before = sum(1 for item in courses if item.slot or item.strand == STRANDS[0].id)
-    assert f"lesson {before + 1} of {in_course + 1}" in header
+    # The header places it in its course: it has no slot, so it comes after
+    # every lesson of the course's sequence (the course has no capstone),
+    # and its Previous is the last of them (Issue #708).
+    course = PATH.sequence(PATH.courses[0].id).lessons
+    assert f"lesson {len(course) + 1} of {len(course) + 1}" in header
     assert "Replace: what the reader can do after the lesson" in header
-    previous = Path(MECHANICS[-1].page).parent.name
+    previous = Path(course[-1].page).parent.name
     assert f'href="../{previous}/index.html"' in header
     # The path page shows each lesson once, as a row of one sequence of the
     # course atlas (F133): the new lesson has no slot and is no Lean lesson,

@@ -41,12 +41,17 @@ from pbc.authoring.path import (
     _FRONT_MATTER_FIELDS,
     APPLIED_CAPSTONE,
     CAPSTONES,
+    COURSE_SEQUENCE,
     COURSES,
+    LEAN_ID,
     PATH_PAGE,
+    PATH_SEQUENCE,
     Curriculum,
     LearningPath,
     Lesson,
+    Place,
     Slot,
+    _is_lean,
     _page_being_built,
 )
 from pbc.authoring.website import introduced, introduction_page, page_href
@@ -127,7 +132,7 @@ ILLUSTRATION_WIDTHS = {"card": (152, 228), "panel": (400, 800)}
 
 # The address module: the hash follows the open sequence (F133).
 ATLAS_SCRIPT = "learner/atlas.js"
-LEAN_ANCHOR = "lean"
+LEAN_ANCHOR = LEAN_ID
 
 
 def illustration_files(stem: str) -> tuple[str, ...]:
@@ -686,15 +691,11 @@ class Atlas:
             slot.extension,
         )
 
-    @cached_property
-    def _beyond(self) -> tuple[Lesson, ...]:
-        """The published lessons without a slot: a Lean lesson joins the Lean
-        entry, any other the end of its course."""
-        return tuple(lesson for lesson in self.path.lessons if not lesson.slot)
-
-    @staticmethod
-    def _is_lean(lesson: Lesson) -> bool:
-        return "lean" in lesson.methods
+    def _place_row(self, place: Place) -> Row:
+        if place.slot is not None:
+            return self._row(place.slot)
+        assert place.lesson is not None
+        return Row("", place.lesson.title, "lesson", place.lesson)
 
     def sequences(self) -> tuple[AtlasSequence, ...]:
         """The eight courses, the four method paths, and the Lean entry, in
@@ -703,82 +704,66 @@ class Atlas:
 
     @cached_property
     def _sequences(self) -> tuple[AtlasSequence, ...]:
-        curriculum = self.path.curriculum
+        # The rows and their order are the learning path's sequences, the
+        # one source of the didactic order (Issue #708); the atlas adds its
+        # descriptions, illustrations, and anchors.
         found = []
-        for number, course in enumerate(COURSES, start=1):
-            slots = curriculum.in_course(course)
-            rows = [self._row(slot) for slot in slots if not slot.is_capstone]
-            rows += [
-                Row("", lesson.title, "lesson", lesson)
-                for lesson in self._beyond
-                if lesson.course == course.id and not self._is_lean(lesson)
-            ]
-            # The capstone integrates the course: its row comes last.
-            rows += [self._row(slot) for slot in slots if slot.is_capstone]
-            entry = self.manifest.sequence(course.id)
-            aliases = (
-                f"course-{course.id}-lessons",
-                *(f"concept-{concept.id}" for concept in self.in_area(course.id)),
-            )
-            found.append(
-                AtlasSequence(
-                    course.id,
-                    f"course-{course.id}",
-                    course.title,
-                    "A",
-                    number,
-                    entry.description,
-                    entry.illustration,
-                    tuple(rows),
-                    aliases,
+        courses = paths = 0
+        for sequence in self.path.sequences:
+            rows = tuple(self._place_row(place) for place in sequence.places)
+            if sequence.kind == COURSE_SEQUENCE:
+                courses += 1
+                entry = self.manifest.sequence(sequence.id)
+                aliases = (
+                    f"course-{sequence.id}-lessons",
+                    *(f"concept-{concept.id}" for concept in self.in_area(sequence.id)),
                 )
-            )
-        for number, method_path in enumerate(curriculum.paths, start=1):
-            entry = self.manifest.sequence(method_path.id)
-            core = curriculum.core_in_path(method_path)
-            # The capstone integrates the path: the last of its core rows,
-            # and the optional extensions after the core.
-            path_rows = (
-                *(self._row(slot) for slot in core if not slot.is_capstone),
-                *(self._row(slot) for slot in core if slot.is_capstone),
-                *(self._row(s) for s in curriculum.extensions_in_path(method_path)),
-            )
-            found.append(
-                AtlasSequence(
-                    method_path.id,
-                    f"path-{method_path.id}",
-                    method_path.title,
-                    "B",
-                    number,
-                    entry.description,
-                    entry.illustration,
-                    path_rows,
-                    tuple(
-                        f"concept-{concept.id}"
-                        for concept in self.in_area(method_path.id)
-                    ),
+                found.append(
+                    AtlasSequence(
+                        sequence.id,
+                        f"course-{sequence.id}",
+                        sequence.title,
+                        "A",
+                        courses,
+                        entry.description,
+                        entry.illustration,
+                        rows,
+                        aliases,
+                    )
                 )
-            )
-        strand = [slot for slot in curriculum.slots if not (slot.course or slot.path)]
-        rows = [self._row(slot) for slot in strand]
-        rows += [
-            Row("", lesson.title, "lesson", lesson)
-            for lesson in self._beyond
-            if self._is_lean(lesson)
-        ]
-        found.append(
-            AtlasSequence(
-                LEAN_ANCHOR,
-                LEAN_ANCHOR,
-                "Beyond the curriculum: proofs in Lean",
-                "",
-                0,
-                "Lessons that take a result of a course and prove it in Lean,"
-                " checked by the machine.",
-                "",
-                tuple(rows),
-            )
-        )
+            elif sequence.kind == PATH_SEQUENCE:
+                paths += 1
+                entry = self.manifest.sequence(sequence.id)
+                found.append(
+                    AtlasSequence(
+                        sequence.id,
+                        f"path-{sequence.id}",
+                        sequence.title,
+                        "B",
+                        paths,
+                        entry.description,
+                        entry.illustration,
+                        rows,
+                        tuple(
+                            f"concept-{concept.id}"
+                            for concept in self.in_area(sequence.id)
+                        ),
+                    )
+                )
+            else:
+                found.append(
+                    AtlasSequence(
+                        LEAN_ANCHOR,
+                        LEAN_ANCHOR,
+                        sequence.title,
+                        "",
+                        0,
+                        "Lessons that take a result of a course and prove it in"
+                        " Lean, checked by the machine.",
+                        "",
+                        rows,
+                    )
+                )
         return tuple(found)
 
 
@@ -814,6 +799,7 @@ ATLAS_INTRODUCTION = (
 _INTRODUCTION_LINKS = {
     "A": "Read the course introduction",
     "B": "Read the method path introduction",
+    "": "Read the introduction to the Lean lessons",
 }
 
 
@@ -972,7 +958,7 @@ class AtlasSection:
     def _introduction(self, sequence: AtlasSequence) -> str:
         """The link from the open sequence to its introduction, before its
         lessons; nothing for a sequence without one."""
-        if sequence.id not in self.introductions or not sequence.part:
+        if sequence.id not in self.introductions:
             return ""
         href = escape(page_href(self.page, introduction_page(sequence.id)))
         return (
@@ -1012,7 +998,7 @@ class AtlasSection:
         if row.is_capstone:
             classes.append("atlas-row-capstone")
             marks.append('<span class="atlas-mark atlas-mark-capstone">Capstone</span>')
-        if row.lesson is not None and Atlas._is_lean(row.lesson):
+        if row.lesson is not None and _is_lean(row.lesson):
             marks.append('<span class="atlas-mark atlas-mark-lean">Lean</span>')
         label = f'<span class="atlas-label">{escape(row.label)}</span>'
         if row.lesson is None:

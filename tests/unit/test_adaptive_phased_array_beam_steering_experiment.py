@@ -65,7 +65,10 @@ def test_quantisation_and_noise_degrade_as_expected(results):
         "rows"
     ]:
         assert float(mean_depth) == pytest.approx(float(depth), abs=0.3)
-        assert float(mean_loss) == pytest.approx(float(loss), abs=0.1)
+        # The exact expectation of the gain loss, floor included (F160
+        # finding EM9 7.1): mu^2 alone missed the mean by 0.071 dB at two
+        # bits, about 45 standard errors.
+        assert float(mean_loss) == pytest.approx(float(loss), abs=0.01)
     depths = [float(row[3]) for row in found["tables"]["quantisation"]["rows"]]
     # About six decibels per bit once the step is small (from three bits).
     steps = [a - b for a, b in pairwise(depths[1:])]

@@ -69,9 +69,12 @@ Boltzmann constant.
    particles on the left is one microstate.
 3. **The dynamics is a random shuffle.** One step chooses a particle uniformly at
    random and puts it in the left or the right half with probability one half
-   each, wherever it was. This is a model of equilibration, not of Newton's laws,
-   and it is not reversible in time in the sense that a trajectory of the model
-   can be run backwards with the same probability only on average. A step that
+   each, wherever it was. This is a model of equilibration, not of Newton's laws:
+   it is random rather than deterministic, so a trajectory cannot be reversed by
+   turning the velocities round. It is still reversible in the statistical
+   sense: each sequence of microstates, from its first state, is exactly as
+   likely as the reverse sequence from its last (detailed balance), and the arrow of the spreading comes from the count of
+   microstates in each macrostate, not from the rule. A step that
    always moved the particle to the other half would let the number on the left
    alternate between even and odd for ever, and the ensemble would never reach
    equilibrium, so the model avoids it.
@@ -100,8 +103,8 @@ $$
 
 Boltzmann's entropy of the macrostate is $S = k_B\ln\Omega(n)$. It is zero when
 all particles are on the left, $n = N$, which is one microstate, and largest at
-$n = N/2$. For large $N$ Stirling's approximation $\ln N! \approx N\ln N - N$
-gives
+$n = N/2$. For large $N$ Stirling's approximation
+$\ln N! \approx N\ln N - N + \tfrac12\ln(2\pi N)$ gives
 
 $$
 \ln\binom{N}{N/2} \approx N\ln 2 - \tfrac12\ln\frac{\pi N}{2},

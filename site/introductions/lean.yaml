@@ -1,0 +1,116 @@
+# The introduction of the Lean lessons (Issue #708; the owner's decision 5
+# of 2026-12-09, a compact page beside those of the courses and paths).
+# Prose and references only; see site/introductions/mechanics.yaml for the
+# rules. The Lean lessons beyond the first fill no slot, so they are named
+# here by their titles and linked from the lesson list below.
+sequence: lean
+
+why:
+  - >-
+    A simulation gives numerical evidence for the cases it ran, under the
+    assumptions of its model and within the accuracy of its numerical
+    method. A proof shows that a result holds for every case its
+    assumptions allow. The Lean
+    lessons take results that the courses found by computation, state them
+    as theorems in Lean 4, and let the machine check each step of the
+    proof, so that what was observed on a few runs of the model becomes a
+    statement about all of its cases.
+  - >-
+    They also show what a proof does not reach. A theorem is about the
+    model as written down, never about the world the model describes. A
+    compiled proof does not show that the model applies to a real system,
+    and it does not validate a measurement: whether a real collision is
+    close enough to elastic, or a measured signal follows the chirp law, is
+    decided by the data and their uncertainty. Keeping those apart is the
+    same discipline the courses ask of every simulation.
+
+questions:
+  - >-
+    What exactly does a simulation show, and what would it take to know the
+    same result for every input?
+  - >-
+    How is a physical result stated precisely enough for a machine to check
+    its proof?
+  - >-
+    Which property of a numerical method can be proved, and why does that
+    explain what the simulation showed?
+  - >-
+    What does a compiled proof establish, and what does it leave to the
+    model and the measurement?
+  - >-
+    What changes when a coding agent proposes the proof, and who decides
+    that it is right?
+
+learn:
+  - >-
+    Read a statement in Lean 4 with Mathlib and follow a short proof of a
+    result that a mechanics lesson computed ({slot:L1}).
+  - >-
+    Prove that the rule of an elastic collision of two hard spheres
+    conserves momentum along every axis, for any two positive masses, any
+    velocities, and any direction of the line of centres, and that
+    symplectic Euler keeps a modified energy of the oscillator exactly, for
+    a positive mass and any time step.
+  - >-
+    Complete proofs of your own on your machine, from stubs with hints, and
+    compare them with the solutions that CI compiles.
+  - >-
+    Tell what a proof of the chirp law establishes about the model from
+    what it says about a measured signal: nothing about whether the model
+    fits the signal, which only the data can decide.
+  - >-
+    Review a proof that a coding agent proposed, and say what each step of
+    the work decided.
+
+order:
+  - >-
+    {slot:L1} comes first: it introduces the language on two results of
+    the mechanics course, the identity of constant acceleration from
+    {slot:M1} and the factor by which explicit Euler changes the energy of
+    the oscillator of {slot:M4}. Every later Lean lesson builds on it.
+  - >-
+    The next lessons are each read beside the physics lesson whose result
+    they prove. The proof of momentum in a collision follows {slot:M7}. The
+    lesson on what symplectic Euler conserves follows {slot:M5} and
+    explains its oscillating energy; {slot:M11} names it as a prerequisite,
+    so a reader of the course may take it before that lesson, ahead of its
+    place on the reading route. The exercises on your machine need only
+    {slot:L1}, and the chirp law is proved after the gravitational-wave
+    lab {slot:M16}.
+  - >-
+    The proof an agent proposed comes last, because it needs the collision
+    proof, the exercises, the counterexample search of {slot:SA7}, and the
+    verification of {slot:SA2}: it puts the whole chain, from a conjecture
+    to a reviewed proof, in one place.
+
+method:
+  - >-
+    Every theorem is stated and proved in Lean 4 with Mathlib, in modules
+    of the repository. The Lean check of the build compiles every module
+    and fails on a proof left unfinished and on any axiom of the project's
+    own. A lesson reads the statement and the proof from the module when
+    the site is built, and the build stops when that file differs from the
+    one the last passed check compiled. What the check covers is the
+    listing; the prose around it is checked by people. A numerical example beside a
+    theorem illustrates it and is labelled as such: it is never offered as
+    if it proved the theorem.
+  - >-
+    The theorems are about the models of the courses, with their
+    assumptions stated: an ideal collision, a linear oscillator, an energy
+    loss assumed for an orbit. Where a coding agent wrote a proof, the
+    agent worked on the author's machine and a person reviewed the result;
+    the compiled proof is the evidence, not the agent's account of it.
+
+capstone:
+  - >-
+    The Lean lessons have no capstone of their own. The nearest to one is
+    the last lesson, the proof an agent proposed, which joins a
+    counterexample search, a formal statement, a proof, and a person's
+    review of it.
+
+next:
+  - >-
+    Each Lean lesson leads back to the physics it proves, in
+    {sequence:mechanics}, the course of every result proved here. The
+    counterexample search and the verification that the last lesson builds
+    on are taught in {sequence:reasoning}.

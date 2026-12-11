@@ -11,6 +11,7 @@ header of a lesson. The lesson source checks validate with the same code.
 import re
 from collections.abc import Sequence
 from dataclasses import dataclass
+from functools import cached_property
 from html import escape
 from pathlib import Path
 
@@ -430,12 +431,14 @@ def _is_text(value: object) -> bool:
     return isinstance(value, str) and bool(value.strip())
 
 
-# The display titles of requirements decision 42; the keys are stable.
+# The display titles of requirements decision 42; the keys are stable. The
+# order is the reading route's: autonomous research before benchmarking,
+# whose lessons build on it (the owner's decision of 2026-12-09, Issue #708).
 METHOD_PATHS = (
     ("reasoning", "Reliable scientific agents and experiment automation"),
     ("law-discovery", "Physical model discovery through active experiments"),
-    ("benchmarking", "Scientific agent evaluation and improvement"),
     ("autonomous-research", "Reproducible research with agents"),
+    ("benchmarking", "Scientific agent evaluation and improvement"),
 )
 
 
@@ -565,6 +568,29 @@ def curriculum_problems(data: object) -> list[str]:
                 f"slot {name}: a core slot of {item['path']!r} comes after its"
                 " extension slots; the extensions are listed after the core"
             )
+    found += _capstone_problems([item for item in slots if isinstance(item, dict)])
+    return found
+
+
+def _capstone_problems(slots: list[dict]) -> list[str]:
+    """A capstone integrates its sequence, so it is taught last: a course's
+    capstone is the last slot of the course, a method path's capstone the
+    last of the path's core slots (Issue #708; ADR 022 decision 2)."""
+    found: list[str] = []
+    homes: dict[tuple[str, str], list[dict]] = {}
+    for item in slots:
+        if "course" in item:
+            homes.setdefault(("course", str(item["course"])), []).append(item)
+        elif "path" in item and item.get("extension") is not True:
+            homes.setdefault(("path", str(item["path"])), []).append(item)
+    for (kind, home), items in homes.items():
+        for item in items[:-1]:
+            if item.get("kind") in CAPSTONES:
+                found.append(
+                    f"slot {item.get('label')!r}: a capstone is the last"
+                    f" {'slot' if kind == 'course' else 'core slot'} of its"
+                    f" {kind} {home!r}; it integrates what comes before it"
+                )
     return found
 
 
@@ -582,6 +608,119 @@ def _key(lesson: Lesson) -> tuple[int, int, str]:
     return (_STRAND_INDEX.get(lesson.strand, len(STRANDS)), lesson.order, lesson.page)
 
 
+# --- The sequences: the one source of the didactic order (Issue #708) ------
+
+# The kinds of sequence: a course, a method path, and the Lean lessons.
+COURSE_SEQUENCE, PATH_SEQUENCE, LEAN_SEQUENCE = "course", "method path", "lean"
+# The identifier and the title of the Lean lessons' sequence, which is
+# neither a course nor a method path.
+LEAN_ID = "lean"
+LEAN_TITLE = "Beyond the curriculum: proofs in Lean"
+
+
+@dataclass(frozen=True)
+class Place:
+    """One place of a sequence: a slot of the curriculum, filled by a
+    published lesson or planned (``lesson`` is ``None``), or a published
+    lesson without a slot (``slot`` is ``None``)."""
+
+    slot: Slot | None
+    lesson: Lesson | None
+
+    @property
+    def extension(self) -> bool:
+        return self.slot is not None and self.slot.extension
+
+
+@dataclass(frozen=True)
+class LessonSequence:
+    """A course, a method path, or the Lean lessons, with its places in the
+    didactic order: the order of the slots in the curriculum file, a
+    course's lessons without a slot after its other slots and before its
+    capstone, and a method path's extensions after its core. It is the one
+    order that the header, Previous and Next, the path page, the
+    introductions, and the atlas show (Issue #708)."""
+
+    id: str
+    kind: str  # COURSE_SEQUENCE, PATH_SEQUENCE, or LEAN_SEQUENCE
+    title: str
+    places: tuple[Place, ...]
+
+    @property
+    def lessons(self) -> tuple[Lesson, ...]:
+        """The published lessons, in the sequence's order."""
+        return tuple(place.lesson for place in self.places if place.lesson)
+
+    @property
+    def core(self) -> tuple[Lesson, ...]:
+        """The published lessons that are not an optional extension."""
+        return tuple(
+            place.lesson
+            for place in self.places
+            if place.lesson and not place.extension
+        )
+
+    def is_extension(self, lesson: Lesson) -> bool:
+        return any(place.lesson == lesson and place.extension for place in self.places)
+
+    @property
+    def name(self) -> str:
+        """How a sentence names the sequence."""
+        if self.kind == LEAN_SEQUENCE:
+            return "the part on Lean proofs"
+        return f"the {self.kind} {self.title}"
+
+
+def _is_lean(lesson: Lesson) -> bool:
+    return "lean" in lesson.methods
+
+
+def build_sequences(
+    lessons: Sequence[Lesson], curriculum: Curriculum
+) -> tuple[LessonSequence, ...]:
+    """The eight courses, the method paths in the order of the curriculum,
+    and the Lean lessons: every lesson is in exactly one. A lesson that
+    fills a slot is in its slot's home; a lesson without one is in the Lean
+    lessons when its methods name ``lean``, else at the end of its course,
+    before the capstone. ``lessons`` are in strand order, which orders the
+    lessons without a slot."""
+    filled: dict[str, Lesson] = {}
+    for lesson in lessons:
+        if lesson.slot and curriculum.slot(lesson.slot) is not None:
+            filled.setdefault(lesson.slot, lesson)
+    beyond = [lesson for lesson in lessons if not lesson.slot]
+
+    def place(slot: Slot) -> Place:
+        return Place(slot, filled.get(slot.label))
+
+    found = []
+    for course in COURSES:
+        slots = curriculum.in_course(course)
+        places = [place(slot) for slot in slots if not slot.is_capstone]
+        places += [
+            Place(None, lesson)
+            for lesson in beyond
+            if lesson.course == course.id and not _is_lean(lesson)
+        ]
+        places += [place(slot) for slot in slots if slot.is_capstone]
+        found.append(
+            LessonSequence(course.id, COURSE_SEQUENCE, course.title, tuple(places))
+        )
+    for method_path in curriculum.paths:
+        found.append(
+            LessonSequence(
+                method_path.id,
+                PATH_SEQUENCE,
+                method_path.title,
+                tuple(place(slot) for slot in curriculum.in_path(method_path)),
+            )
+        )
+    lean = [place(slot) for slot in curriculum.slots if not (slot.course or slot.path)]
+    lean += [Place(None, lesson) for lesson in beyond if _is_lean(lesson)]
+    found.append(LessonSequence(LEAN_ID, LEAN_SEQUENCE, LEAN_TITLE, tuple(lean)))
+    return tuple(found)
+
+
 def problems(
     lessons: Sequence[Lesson], curriculum: Curriculum | None = None
 ) -> list[Problem]:
@@ -589,7 +728,9 @@ def problems(
     ids are unique, orders within a strand run from 1 without gaps or
     duplicates, prerequisites exist, a prerequisite in the same strand comes
     earlier in it (one in another strand may come later in the linear order,
-    ADR 013 decision 8), the prerequisites form no cycle, and the course,
+    ADR 013 decision 8), a prerequisite in the same sequence (a course, a
+    method path, or the Lean lessons) comes earlier in it (Issue #708), the
+    prerequisites form no cycle, and the course,
     slot, methods, outcomes, and related lessons follow the rules of the
     front matter. ``curriculum`` is the reference curriculum the slots name;
     without one, no slot exists."""
@@ -664,6 +805,7 @@ def problems(
             Problem(lesson.page, message) for message in _facets(lesson, position)
         ]
     found += _slot_problems(ordered, curriculum)
+    found += _sequence_order_problems(ordered, curriculum)
 
     graph = {
         lesson.id: tuple(p for p in lesson.prerequisites if p in position)
@@ -676,6 +818,34 @@ def problems(
                 "prerequisites form a cycle: " + " -> ".join(cycle),
             )
         )
+    return found
+
+
+def _sequence_order_problems(
+    ordered: Sequence[Lesson], curriculum: Curriculum
+) -> list[Problem]:
+    """A prerequisite in the lesson's own sequence comes earlier in it: the
+    order the reader is shown follows the didactic dependencies (Issue
+    #708). One in another sequence may come later on the reading route."""
+    found: list[Problem] = []
+    # The first lesson with an id is the one a prerequisite refers to.
+    first: dict[str, Lesson] = {}
+    for lesson in ordered:
+        first.setdefault(lesson.id, lesson)
+    for sequence in build_sequences(ordered, curriculum):
+        index = {lesson: number for number, lesson in enumerate(sequence.lessons)}
+        for number, lesson in enumerate(sequence.lessons):
+            for prerequisite in lesson.prerequisites:
+                target = first.get(prerequisite)
+                if target in index and index[target] >= number:
+                    found.append(
+                        Problem(
+                            lesson.page,
+                            f"prerequisite '{prerequisite}' does not come"
+                            f" earlier in {sequence.name}; the curriculum"
+                            " file orders the sequence",
+                        )
+                    )
     return found
 
 
@@ -829,16 +999,21 @@ class LearningPath:
         return tuple(course for course in COURSES if self.in_course(course))
 
     def in_course(self, course: Course) -> tuple[Lesson, ...]:
-        """The lessons of the course in teaching order: by the order in which
-        the curriculum file lists their slots, then the lessons without a
-        slot in linear order (ADR 013 decision 8)."""
+        """The lessons whose subject is the course, path and Lean lessons
+        included: by the order in which the curriculum file lists their
+        slots, then the lessons without a slot in linear order. This is not
+        the course's teaching sequence, which ``sequence(course.id)`` gives
+        (ADR 013 decision 8 and its addendum); callers use it for the first
+        lesson, for existence, and to order a concept's lessons."""
         return self.taught(
             tuple(lesson for lesson in self.lessons if lesson.course == course.id)
         )
 
     def taught(self, lessons: Sequence[Lesson]) -> tuple[Lesson, ...]:
-        """``lessons`` in teaching order; ``sorted`` is stable, so lessons
-        without a slot keep the linear order."""
+        """``lessons`` by the order of their slots in the curriculum file;
+        ``sorted`` is stable, so lessons without a slot keep the linear
+        order. The teaching sequence of one course or path is
+        ``sequence``."""
 
         def key(lesson: Lesson) -> tuple[int, int]:
             index = self.curriculum.index(lesson.slot) if lesson.slot else None
@@ -895,13 +1070,38 @@ class LearningPath:
     def using(self, method: Method) -> tuple[Lesson, ...]:
         return tuple(lesson for lesson in self.lessons if method.id in lesson.methods)
 
+    @cached_property
+    def sequences(self) -> tuple[LessonSequence, ...]:
+        """The courses, the method paths, and the Lean lessons, each in its
+        didactic order: the one source of every order the site shows inside
+        a sequence (Issue #708)."""
+        return build_sequences(self.lessons, self.curriculum)
+
+    def sequence(self, sequence_id: str) -> LessonSequence:
+        return next(item for item in self.sequences if item.id == sequence_id)
+
+    def sequence_of(self, lesson: Lesson) -> LessonSequence:
+        """The one sequence the lesson is read in."""
+        return next(item for item in self.sequences if lesson in item.lessons)
+
+    @cached_property
+    def route(self) -> tuple[Lesson, ...]:
+        """The reading route: the sequences one after the other, in the
+        order of the site (the courses, the method paths, the Lean
+        lessons). It crosses from one sequence to the next only at their
+        borders."""
+        return tuple(lesson for item in self.sequences for lesson in item.lessons)
+
     def previous(self, lesson: Lesson) -> Lesson | None:
-        index = self.lessons.index(lesson)
-        return self.lessons[index - 1] if index > 0 else None
+        """The lesson before ``lesson`` on the reading route: its neighbour
+        in its sequence, or, for the first lesson of a sequence, the last
+        lesson of the sequence before it."""
+        index = self.route.index(lesson)
+        return self.route[index - 1] if index > 0 else None
 
     def next(self, lesson: Lesson) -> Lesson | None:
-        index = self.lessons.index(lesson)
-        return self.lessons[index + 1] if index + 1 < len(self.lessons) else None
+        index = self.route.index(lesson)
+        return self.route[index + 1] if index + 1 < len(self.route) else None
 
 
 # --- Reading ------------------------------------------------------------------
@@ -974,26 +1174,36 @@ def _terms(rows: Sequence[tuple[str, str]]) -> str:
 
 
 def previous_and_next(path: LearningPath, lesson: Lesson) -> list[tuple[str, str]]:
-    """The rows "Previous" and "Next" of a lesson, as Markdown from its page."""
+    """The rows "Previous" and "Next" of a lesson, as Markdown from its page.
+
+    Inside a sequence they are the lesson's neighbours in it; at its border
+    they cross to the neighbouring sequence of the reading route and say so
+    (Issue #708)."""
     page = lesson.page
+    own = path.sequence_of(lesson)
     previous = path.previous(lesson)
     following = path.next(lesson)
     order = _href(page, PATH_PAGE, "order")
-    return [
-        (
-            "Previous",
-            _link(page, previous)
-            if previous
-            else f"none; this is the first lesson of the [learning path]({order})",
-        ),
-        (
-            "Next",
-            _link(page, following)
-            if following
-            else "none yet; this is the last lesson of the"
-            f" [learning path]({order}) so far",
-        ),
-    ]
+    route = f"[reading route]({order})"
+    if previous is None:
+        before = f"none; this is the first lesson of the {route}"
+    elif path.sequence_of(previous) == own:
+        before = _link(page, previous)
+    else:
+        before = (
+            f"{_link(page, previous)}: {own.name} begins here; on the {route}"
+            f" it follows {path.sequence_of(previous).name}"
+        )
+    if following is None:
+        after = f"none yet; this is the last lesson of the {route} so far"
+    elif path.sequence_of(following) == own:
+        after = _link(page, following)
+    else:
+        after = (
+            f"{_link(page, following)}: {own.name} ends here, and the {route}"
+            f" continues with {path.sequence_of(following).name}"
+        )
+    return [("Previous", before), ("Next", after)]
 
 
 def lesson_pager(path: LearningPath, lesson: Lesson) -> str:
@@ -1029,31 +1239,36 @@ def _method_id(method: Method) -> str:
     return f"method-{method.id}"
 
 
-def _path_id(path: MethodPath) -> str:
-    return f"path-{path.id}"
+def _sequence_link(from_page: str, sequence: LessonSequence) -> str:
+    """The sequence's title, linked to its panel on the path page."""
+    anchor = (
+        f"course-{sequence.id}"
+        if sequence.kind == COURSE_SEQUENCE
+        else f"path-{sequence.id}"
+        if sequence.kind == PATH_SEQUENCE
+        else LEAN_ID
+    )
+    return f"[{sequence.title}]({_href(from_page, PATH_PAGE, anchor)})"
 
 
-def _slot_fact(path: LearningPath, from_page: str, lesson: Lesson) -> str | None:
-    """The slot a lesson fills and, for a slot of a method path, the position
-    in the path, as Markdown; ``None`` for a lesson without a slot."""
-    slot = path.slot_of(lesson)
-    if slot is None:
-        return None
-    if slot.path:
-        method_path = path.curriculum.path(slot.path)
-        link = (
-            f"[{method_path.title}]"
-            f"({_href(from_page, PATH_PAGE, _path_id(method_path))})"
-        )
-        if slot.extension:
-            # Optional depth: no number among the core slots (ADR 022).
-            return f"{slot.label}, an optional extension of the path {link}"
-        length = len(path.curriculum.core_in_path(method_path))
-        return (
-            f"{slot.label}, number {slot.position} of the {length} slots of the"
-            f" path {link}"
-        )
-    return f"{slot.label}, {slot.title}"
+def place_row(path: LearningPath, from_page: str, lesson: Lesson) -> tuple[str, str]:
+    """The header's first row: the lesson's sequence and its place there,
+    counted among that sequence's own lessons (Issue #708). A course slot is
+    "lesson N of M" of the course; a core lesson of a method path "lesson N
+    of M" of the path's core; an extension is optional and not counted (ADR
+    022 decision 2); a Lean lesson is counted among the Lean lessons."""
+    sequence = path.sequence_of(lesson)
+    link = _sequence_link(from_page, sequence)
+    if sequence.is_extension(lesson):
+        return ("Method path", f"{link}, an optional extension")
+    core = sequence.core
+    position = f"lesson {core.index(lesson) + 1} of {len(core)}"
+    name = {
+        COURSE_SEQUENCE: "Course",
+        PATH_SEQUENCE: "Method path",
+        LEAN_SEQUENCE: "Lean lessons",
+    }[sequence.kind]
+    return (name, f"{link}, {position}")
 
 
 @dataclass(frozen=True)
@@ -1108,9 +1323,15 @@ class LessonHeader:
         """The content of the header, from the lessons as they are now."""
         path, lesson, page = self.path, self.lesson, self.lesson.page
         course = _COURSE[lesson.course]
-        in_course = path.in_course(course)
         course_link = f"[{course.title}]({_href(page, PATH_PAGE, _course_id(course))})"
-        position = f"lesson {in_course.index(lesson) + 1} of {len(in_course)}"
+        place = place_row(path, page, lesson)
+        # A lesson read in a method path or among the Lean lessons names its
+        # subject course in the disclosure, without a position.
+        subject = (
+            [("Course", course_link)]
+            if path.sequence_of(lesson).kind != COURSE_SEQUENCE
+            else []
+        )
         methods = ", ".join(
             f"[{_METHOD[method].title}]"
             f"({_href(page, PATH_PAGE, _method_id(_METHOD[method]))})"
@@ -1123,12 +1344,13 @@ class LessonHeader:
             if lesson.related
             else "none"
         )
-        slot = _slot_fact(path, page, lesson)
+        # The slot's label alone: the lesson's own title is the one shown.
+        slot = lesson.slot
         # What a reader needs to begin (F174): the place, the level and the
         # methods, the outcomes, and the way on. The title and the purpose
         # are the title block's (``title``, ``description``).
         shown = [
-            ("Course", f"{course_link}, {position}"),
+            place,
             ("Methods", methods),
             ("Difficulty", level),
             ("What you'll learn", "\n" + outcomes),
@@ -1137,6 +1359,7 @@ class LessonHeader:
         # The rest, one click away in a closed native disclosure, in the
         # order the header had.
         more = [
+            *subject,
             *([("Slot", slot)] if slot else []),
             *self._introductions(),
             (
@@ -1189,10 +1412,9 @@ class LessonHeader:
         for a lesson whose sequences have no introduction (F156)."""
         page = self.lesson.page
         found = [(_COURSE[self.lesson.course].id, _COURSE[self.lesson.course].title)]
-        slot = self.path.slot_of(self.lesson)
-        if slot is not None and slot.path:
-            method_path = self.path.curriculum.path(slot.path)
-            found.append((method_path.id, method_path.title))
+        sequence = self.path.sequence_of(self.lesson)
+        if sequence.kind != COURSE_SEQUENCE:
+            found.append((sequence.id, sequence.title))
         links = [
             f"[{title}]({_href(page, introduction_page(sequence_id))})"
             for sequence_id, title in found
@@ -1331,15 +1553,19 @@ class PathOverview:
         return [
             "### Lesson order and prerequisites {#order}",
             "",
-            "Each course and method path has a recommended teaching order, the"
-            " order of its lessons above. Every lesson names in its header the"
-            " lessons it builds on, and those are all you need first; the"
+            "Each course and method path has one teaching order, the order of"
+            " its lessons above; a lesson that builds on another of the same"
+            " course or path comes after it. Every lesson names in its header"
+            " the lessons it builds on, and those are all you need first; the"
             " related lessons it lists offer further exploration.",
             "",
-            "Previous and next at the foot of a lesson follow the site's one"
-            " linear order, which is not the order of the prerequisites: a"
-            " lesson may build on one that comes later, so the header is the"
-            " guide to what to read first.",
+            "Previous and next on a lesson page follow that order inside the"
+            " lesson's course or method path. At the end of a course or path"
+            " they continue along the reading route, the courses, then the"
+            " method paths, then the Lean lessons, in the order of this page,"
+            " and they say where one part ends and the next begins. A lesson"
+            " may build on one in a later part of the route; its header names"
+            " it.",
             "",
         ]
 

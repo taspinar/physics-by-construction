@@ -107,6 +107,15 @@ ADDENDUM_12_FILE = "products/discovery-lab/registration-addendum-12.md"
 BLIND_644_DIGEST = "d7d5d5563263442a6c4b30fa2f12fc5cc65be06ab9e7e1bd65f2b19c160fd97f"
 BLIND_644_FILE = "products/discovery-lab/registration-644.md"
 
+# The registration of the second live blind run (Issue #699), series RLC
+# boxes only: its own text, a byte copy in products/discovery-lab/ of the
+# text between the markers of .agents/plans/699-blind-rlc-second-run.md,
+# frozen when the owner approves the exact head of the pull request that
+# carries it. It uses the registration of Issue #644 by reference and
+# changes none of it (``blind_rlc``).
+BLIND_699_DIGEST = "0c9ce33b742e617e919455178d4b5e257a3e429b48b6950af743ca43d2e1f7de"
+BLIND_699_FILE = "products/discovery-lab/registration-699.md"
+
 # -- 1. Observables and noise ------------------------------------------------
 PERIODS = 8
 SAMPLES_PER_PERIOD = 64

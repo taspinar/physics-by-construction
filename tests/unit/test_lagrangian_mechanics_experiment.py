@@ -39,3 +39,17 @@ def test_the_double_pendulum_matches_the_closed_form(results):
 
     assert float(accelerations) < 1e-5
     assert float(angles) < 1e-5
+
+
+def test_the_page_checks_both_normal_modes(results):
+    # The text says the page starts the springs in each mode and compares the
+    # accelerations with -omega^2 x; the table is that check (finding M10-7.1).
+    _, found = results
+    rows = found["tables"]["normal-modes"]["rows"]
+
+    assert [row[0] for row in rows] == ["in phase", "out of phase"]
+    for _, closed_form, lagrangian, difference in rows:
+        assert lagrangian == closed_form
+        assert difference.startswith("below")
+    assert float(rows[0][1]) == pytest.approx((4.0 / 0.5) ** 0.5, abs=1e-4)
+    assert float(rows[1][1]) == pytest.approx(((4.0 + 3.0) / 0.5) ** 0.5, abs=1e-4)

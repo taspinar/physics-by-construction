@@ -193,8 +193,9 @@ def refusals(experiment: Experiment) -> None:
 
 def same_number_two_units(experiment: Experiment) -> None:
     """The throw at the number 0.7 read as degrees and read as radians;
-    record both ranges."""
-    ball = (projectile_lab.MASS, projectile_lab.DRAG, 0.002)
+    record both ranges, at a step small enough that the explicit Euler
+    error does not show in the digits printed."""
+    ball = (projectile_lab.MASS, projectile_lab.DRAG, 1e-4)
     experiment.number("range-as-degrees", projectile_range(25.0, 0.7, *ball), ".2f")
     experiment.number(
         "range-as-radians", projectile_range(25.0, np.degrees(0.7), *ball), ".2f"

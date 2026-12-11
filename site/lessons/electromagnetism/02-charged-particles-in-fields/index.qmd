@@ -64,8 +64,10 @@ formulas. The formulas are not used to compute the orbit.
    many particles, the fields come from the particles too, and this is no
    longer true.
 2. **Slow compared with light.** The momentum is $m\mathbf{v}$, with a
-   constant mass. At a speed $v$ the relativistic correction is of order
-   $(v/c)^2$; for the speeds of the lesson it is below a part in ten million.
+   constant mass. At a speed $v$ the relativistic correction to the frequency
+   and the radius is $\gamma - 1 \approx \tfrac12(v/c)^2$; for the proton of the
+   examples and the other speeds of the lesson it is below a part in ten
+   million, and for the electron of the second exercise a few parts in a million.
    An electron in a television tube or a proton in an accelerator needs the
    relativistic form.
 3. **No radiation.** A charge on a circle accelerates, and an accelerated

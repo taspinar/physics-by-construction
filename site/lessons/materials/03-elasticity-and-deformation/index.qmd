@@ -211,8 +211,9 @@ along the left edge and $u_y = 0$ at one corner only, which removes the
 rigid motions and lets the edge contract freely. A **clamp** holds both
 displacements on the whole edge. The clamp forbids the sideways
 contraction at the wall, so the state near it cannot be uniform.
-**Saint-Venant's principle** says that two loads with the same resultant
-produce the same stress far from where they act; [for a strip the
+**Saint-Venant's principle** says that two loads on the same part of the
+boundary with the same resultant force and the same resultant moment produce
+the same stress far from that part; [for a strip the
 difference decays exponentially, over a distance of the order of its
 width]{.not-verified}.
 

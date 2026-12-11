@@ -39,3 +39,17 @@ def test_the_energy_transfer_follows_the_formula(results):
 
     for row in found["tables"]["energy-transfer"]["rows"]:
         assert float(row[1]) == pytest.approx(float(row[2]), abs=2e-3)
+
+
+def test_the_momentum_column_compares_against_a_bound(monkeypatch):
+    # The total momentum of the head-on collision is zero; the column must
+    # still compare the change with a bound rather than pass through
+    # (finding M7-7.1). With a bound of zero nothing can pass.
+    from pbc.experiment import Experiment
+    from pbc.mechanics.experiments import momentum_and_collisions as lab
+
+    monkeypatch.setattr(lab, "tolerance", 0.0)
+    experiment = Experiment()
+    lab.steps_per_contact(experiment)
+    rows = experiment.tables["steps-per-contact"].rows
+    assert {row[-1] for row in rows} == {"no"}

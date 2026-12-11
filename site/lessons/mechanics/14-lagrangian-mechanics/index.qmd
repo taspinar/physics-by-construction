@@ -334,9 +334,15 @@ Newton's law and compares the paths.
 excerpt(experiment.coupled_springs)
 ```
 
+```{python}
+#| label: normal-modes
+#| echo: false
+result.table("normal-modes")
+```
+
 [The Lagrangian reproduces both normal-mode frequencies]{.claim
 type="numerically-verified" scope="the stated masses and springs"
-evidence="coupled-springs"} and the two simulations, of the same start with
+evidence="normal-modes"} and the two simulations, of the same start with
 the Lagrangian and with the forces, differ by at most
 `{python} result["path-gap"]` m over ten seconds, which is round-off: for a Lagrangian that is
 quadratic in both the coordinates and the rates, the central differences have

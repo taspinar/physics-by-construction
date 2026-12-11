@@ -144,7 +144,7 @@ lesson:
 | `lesson.methods` | yes | List of the ways of working the lesson uses, from the `METHODS` vocabulary: `simulation`, `llm-agents`, `abm`, `lean`, `measured-data`, `coding-agents`. At least one, none twice. The path page has one path per method. |
 | `lesson.outcomes` | yes | List of two to five sentences: what the reader can do after the lesson. Shown in the header as "What you'll learn". Write what the reader does, not what the lesson contains. |
 | `lesson.related` | yes | List of the `id`s of lessons the header links as extensions, such as the agent, measured-data, or Lean counterpart of a lab. May be empty. Each must exist, must not be the lesson itself, and must not already be among its prerequisites. Write the link on the lesson that is built on, towards the extension; the extension keeps that lesson as a prerequisite and does not list it back. |
-| `lesson.prerequisites.lessons` | yes | List of the `id`s of lessons a reader needs first. Each must exist; a prerequisite in the same strand must come earlier in it, and one in another strand may come later in the linear order (ADR 013 decision 8). The prerequisites form no cycle. May be empty. |
+| `lesson.prerequisites.lessons` | yes | List of the `id`s of lessons a reader needs first. Each must exist; a prerequisite in the same strand must come earlier in it, one in the same course, method path, or the Lean lessons must come earlier in that sequence's order in `site/curriculum.yaml` (Issue #708), and one in another sequence may come later on the reading route (ADR 013 decision 8). The prerequisites form no cycle. May be empty. |
 | `lesson.prerequisites.outside` | yes | List of texts `Term: what exactly`: what a reader must know that no lesson on the site teaches. The text before the first colon must be the `term` of an entry of `site/glossary.yaml` (see "Glossary"). May be empty. |
 | `lesson.lean-modules` | no | List of the Lean modules the lesson displays, such as `PhysicsByConstruction.Mechanics.Kinematics`. A lesson that shows Lean lists exactly the modules it names: each must exist in `lean/`, and the page names no other. |
 | `lesson.format` | no | `1` (the default: the MVP template) or `2` (the progressive-depth template, see "Lesson format 2"). The checks of format 2 apply to the lessons that declare it. |
@@ -188,14 +188,21 @@ real depth; the glossary itself contains no external link.
 
 ## The learning path
 
-The learning path is the lessons in order: the strands in the order above,
-and within a strand the lessons by `order`. Previous and next follow this one
-linear order, the courses and then the method strands; it is a reading
-route, not the dependency order. The course view and the path view order the
-lessons by the order of their slots in `site/curriculum.yaml` (the teaching
-order), the lessons without a slot after them, and the prerequisites say what a
-lesson needs. It is all derived from the front
-matter when the site is built, so there is no list to maintain:
+Every lesson is read in one sequence: the course, the method path, or the
+Lean lessons that its slot belongs to (a lesson without a slot: the Lean
+lessons when its methods name `lean`, else its course, after the course's
+slots and before its capstone). The order of a sequence is the order of its
+slots in `site/curriculum.yaml`, and it is the one order everything shows:
+the header's "lesson N of M", previous and next, the path page, the
+introduction's lesson list, and the atlas (Issue #708). A prerequisite in
+the same sequence must come earlier in it, and a capstone is the last slot
+of its course or path; the checks fail otherwise. The reading route puts
+the sequences one after the other, the courses, the method paths, then the
+Lean lessons: at the end of a sequence previous and next continue along it
+and say that one part ends and the next begins. `strand` and `order` name
+the directory and the address and order nothing a reader sees. It is all
+derived from the front matter and the curriculum file when the site is
+built, so there is no list to maintain:
 
 - The page `site/path/index.qmd` lists each course that has a lesson, with
   its core lessons (the lessons of the strand named like the course) and its
@@ -208,11 +215,14 @@ matter when the site is built, so there is no list to maintain:
   no lesson yet in one sentence, and explains the difficulty scale and what
   previous and next mean.
 - The first cell of every lesson writes the header of the lesson. It shows
-  the course and position in the course, the methods, the difficulty, what
-  you will learn, and links to the previous and next lesson of the path;
+  the lesson's sequence and its place there (for a course "Course", for a
+  method path "Method path", an extension named as one and not counted,
+  for the Lean lessons "Lean lessons"), the methods, the difficulty, what
+  you will learn, and links to the previous and next lesson;
   under them a closed native disclosure ("Prerequisites, related lessons,
-  and where this lesson fits") holds the slot and, for a method-path lesson,
-  its position in the path, the introductions, the prerequisites and
+  and where this lesson fits") holds the subject course of a lesson read
+  in a method path or among the Lean lessons, the slot's label, the
+  introductions, the prerequisites and
   "Before you begin", the related lessons, and the connections, all with
   links (F174). The title and the `description` above it are the lesson's
   purpose. The previous and next lesson are repeated once, at the end of

@@ -99,11 +99,38 @@ def pendulum_period_check(experiment: Experiment):
     return amplitude, quarter
 
 
-def coupled_springs() -> float:
-    """Ten seconds of the coupled springs from the Lagrangian against Newton's
-    law; the largest difference of the paths, in m."""
+def coupled_springs(experiment: Experiment) -> float:
+    """The coupled springs started in each normal mode, the Lagrangian
+    accelerations against -omega^2 x, recorded as a table; then ten seconds
+    of a general start from the Lagrangian against Newton's law, and the
+    largest difference of the paths, in m."""
     m_spring, k_wall, k_mid = 0.5, 4.0, 1.5
     springs = euler_lagrange(coupled_springs_lagrangian(m_spring, k_wall, k_mid))
+
+    # In phase the middle spring is not stretched; out of phase it is twice.
+    rows = []
+    for name, mode, stiffness in (
+        ("in phase", [1.0, 1.0], k_wall),
+        ("out of phase", [1.0, -1.0], k_wall + 2 * k_mid),
+    ):
+        q = 0.3 * np.array(mode)
+        omega = np.sqrt(stiffness / m_spring)
+        from_lagrange = np.sqrt(-springs(0.0, q, np.zeros(2)) / q)
+        gap = np.max(np.abs(from_lagrange / omega - 1.0))
+        rows.append((name, omega, from_lagrange[0], below(gap, 1e-9)))
+    experiment.table(
+        "normal-modes",
+        rows,
+        [
+            ("mode", "", ""),
+            ("frequency, closed form", "rad/s", ".4f"),
+            ("frequency, Lagrangian", "rad/s", ".4f"),
+            ("relative difference", "", ""),
+        ],
+        "The two normal modes of the coupled springs: the closed-form frequency "
+        "and the one the Lagrangian accelerations of both masses give, to four "
+        "decimals.",
+    )
 
     wall = spring(k_wall)
 
@@ -115,6 +142,14 @@ def coupled_springs() -> float:
     by_lagrange = simulate(start, springs, 0.01, 1000, step=rk4_step)
     by_newton = simulate(start, newtonian_springs, 0.01, 1000, step=rk4_step)
     return np.max(np.abs(by_lagrange.x - by_newton.x))
+
+
+def below(value: float, bound: float) -> str:
+    """A quantity at the level of round-off is not shown as a number: only
+    that it is smaller than ``bound``."""
+    if abs(value) >= bound:
+        raise ValueError(f"{value!r} is not below {bound!r}")
+    return f"below {bound:.0e}"
 
 
 def planet_lagrangian(gm, m):
@@ -312,7 +347,7 @@ def run() -> Experiment:
         abs(4 * quarter / pendulum_period(length, amplitude) - 1.0),
         ".0e",
     )
-    experiment.number("path-gap", coupled_springs(), ".0e")
+    experiment.number("path-gap", coupled_springs(experiment), ".0e")
 
     orbit_run, momentum, turns = planet(experiment)
     experiment.number(

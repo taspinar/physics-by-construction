@@ -94,7 +94,7 @@ order:
     orbit becomes a measurement of the force, and {slot:AST3} follows light
     instead of a planet past a mass, where the path bends.
   - >-
-    {slot:AST10} sets up the spacetime that {slot:AST4} and {slot:AST5} need:
+    {slot:AST10} sets up the spacetime that {slot:AST4} needs:
     events and momenta seen by observers in relative motion, with Newton's
     mechanics as the slow limit. With it, {slot:AST4} returns to the orbit
     about a mass, now in general relativity, where the turn of the

@@ -21,6 +21,11 @@ its addenda by reference and changes none of them. This module holds:
   ``reveal`` and ``compare``), which refuse before both final evaluations
   are recorded or when the note is not the posted one.
 
+The session and its export take the registration they run under
+(``Under``); the default, ``UNDER_644``, is this registration's. The
+second run, Issue #699, runs the same session under its own
+(``blind_rlc``).
+
 No module here imports a device driver; the device is the caller's.
 """
 
@@ -107,6 +112,23 @@ ASSUMPTIONS = (
     "The channels and their noise are the device's; each reading's SEs are"
     " its capture's.",
 )
+
+
+@dataclass(frozen=True)
+class Under:
+    """The registration a blind run runs under: its Issue, the registrations
+    whose digests the session and its export record (its own first, then any
+    it uses by reference), and the assumptions of the ledger."""
+
+    issue: int
+    registrations: tuple[tuple[int, str], ...]
+    assumptions: tuple[str, ...]
+
+    def digests(self) -> dict[str, str]:
+        return {f"registration_{n}": d for n, d in self.registrations}
+
+
+UNDER_644 = Under(ISSUE, ((ISSUE, BLIND_644_DIGEST),), ASSUMPTIONS)
 
 
 @dataclass(frozen=True)
@@ -433,11 +455,13 @@ def run(
     note_sha256: str,
     confirmed: bool,
     calibration: Path,
+    under: Under = UNDER_644,
 ) -> dict[str, Any]:
     """Run blind-transfer, then blind-amplitude, on the box behind
     ``driver`` (opened by the caller, who closes it), and write each
     scenario's export and ``session.json`` into ``out``. ``calibration`` is
-    the registered calibration file of part 1. The private part is unknown:
+    the registered calibration file of part 1; ``under`` the registration
+    the run runs under (Issue #644's by default). The private part is unknown:
     no truth reaches the product. A refusal of the device or the envelope
     ends the attempt (``WatchedInstrument``), as does any other error; it
     is written with its reason (and a failed stop of W1, if any) and raised
@@ -453,8 +477,8 @@ def run(
         return {0: WatchedInstrument(driver, envelope)}
 
     session: dict[str, Any] = {
-        "issue": ISSUE,
-        "registration_644": BLIND_644_DIGEST,
+        "issue": under.issue,
+        **under.digests(),
         "registration": DIGEST,
         "addenda": {
             "14": ADDENDUM_14_DIGEST,
@@ -484,10 +508,10 @@ def run(
                 evaluability=True,
                 bench=bench,
                 rails=rails_for(mode),
-                assumptions=ASSUMPTIONS,
+                assumptions=under.assumptions,
             )
             _export(out / scenario.name, result, scenario, calibration_digest, mode,
-                    session["device"], started)  # fmt: skip
+                    session["device"], started, under)  # fmt: skip
             session["scenarios"].append(_summary(result, scenario))
     except BaseException as ended:
         # Any end before both evaluations is a failed attempt, kept with its
@@ -528,6 +552,7 @@ def _export(
     mode: str,
     device: dict[str, str],
     started: str,
+    under: Under = UNDER_644,
 ) -> None:
     """The scenario's export: the raw samples, ``run.json`` (the session's
     data with the execution mode of its segments), and ``report.md``; the
@@ -551,11 +576,11 @@ def _export(
         for name in ("development", "withheld evaluation")
     ]
     data["seed"] = None  # no seed: the readings are the device's
-    data["registration_644"] = BLIND_644_DIGEST
+    data |= under.digests()
     (directory / "run.json").write_text(
         json.dumps(data, indent=1, default=_plain) + "\n", encoding="utf-8"
     )
-    (directory / "report.md").write_text(_report(data, mode), encoding="utf-8")
+    (directory / "report.md").write_text(_report(data, mode, under), encoding="utf-8")
 
 
 def _summary(result: SessionResult, scenario: Scenario) -> dict[str, Any]:
@@ -595,10 +620,13 @@ def _summary(result: SessionResult, scenario: Scenario) -> dict[str, Any]:
     }
 
 
-def _report(data: dict[str, Any], mode: str) -> str:
+def _report(data: dict[str, Any], mode: str, under: Under = UNDER_644) -> str:
     sc = data["scenario"]
+    registrations = "; ".join(
+        f"Registration of Issue #{n}: `{d[:16]}`" for n, d in under.registrations
+    )
     lines = [
-        f"# System Discovery Lab, the blind run of Issue #644: {sc['name']}",
+        f"# System Discovery Lab, the blind run of Issue #{under.issue}: {sc['name']}",
         "",
         f"Execution mode: **{mode}**. The box was drawn by lot and sealed; the"
         " product did not know it. An educational and experimental tool, not a"
@@ -607,8 +635,8 @@ def _report(data: dict[str, Any], mode: str) -> str:
         f"- Port: {sc['port']}; candidates: {', '.join(sc['candidates'])}",
         f"- Strategy: {data['strategy']}; readings: {data['readings']} of"
         f" {sc['budget']}",
-        f"- Registration of Issue #644: `{BLIND_644_DIGEST[:16]}`; F148's:"
-        f" `{DIGEST[:16]}`; calibration file `{data['calibration'][:16]}`",
+        f"- {registrations}; F148's: `{DIGEST[:16]}`; calibration file"
+        f" `{data['calibration'][:16]}`",
         "",
         f"## Outcome: {data['outcome']}",
         "",

@@ -132,12 +132,12 @@ next:
   - >-
     The same discipline leads on in three directions. To let the method
     find the law itself rather than measure a known one, continue with
-    {sequence:law-discovery}. To ask how scientific agents should be
-    evaluated, with hidden tests and honest baselines, continue with
-    {sequence:benchmarking}. To organise a whole investigation, from the
+    {sequence:law-discovery}. To organise a whole investigation, from the
     choice of a question to a report that a reader can check, continue
     with {sequence:autonomous-research}, which starts from the
-    specification of {slot:SA1}.
+    specification of {slot:SA1}. To ask how scientific agents should be
+    evaluated, with hidden tests and honest baselines, continue with
+    {sequence:benchmarking}.
   - >-
     The systems of this path come from {sequence:mechanics} and
     {sequence:electromagnetism}, where their physics is taught.

@@ -122,9 +122,10 @@ def test_the_richer_grammar_loses_the_law_at_a_lower_noise_as_predicted(results)
     for counts, lost in ((half, lost_half), (quarter, lost_quarter)):
         assert set(counts[: noise.index(lost)]) == {SEEDS}
     # The noisy searches lose it to the nearest simpler form the clean search
-    # predicts, a form with a fourth root, at about its predicted noise,
-    # which is lower than the half grammar's.
-    assert numbers["quarter-lost-to"] == numbers["quarter-rival"]
+    # predicts (the experiment refuses to finish otherwise, see
+    # test_the_page_names_one_form_only_when_the_two_agree), a form with a
+    # fourth root, at about its predicted noise, which is lower than the half
+    # grammar's.
     assert "1/4" in numbers["quarter-rival"]
     grammars = {row[0]: row for row in found["tables"]["grammars"]["rows"]}
     assert grammars["half powers"][4] == "L^(1/2)"
@@ -135,3 +136,18 @@ def test_the_richer_grammar_loses_the_law_at_a_lower_noise_as_predicted(results)
         (numbers["half-floor"], lost_half),
     ):
         assert float(floor) / 2 < lost < 2 * float(floor)
+
+
+def test_the_page_names_one_form_only_when_the_two_agree(monkeypatch):
+    # The claim names the form the law is lost to and the nearest simpler form
+    # once, as one form (finding MD3-2.1); the experiment stops if they differ.
+    from types import SimpleNamespace
+
+    from pbc.mechanics.experiments import symbolic_regression as lab
+
+    rival = SimpleNamespace(shape="L^(1/2) g^(-1/4)")
+    monkeypatch.setattr(lab, "lost_to", lambda searches: "L^(1/2) g^(-1/4)")
+    assert lab.lost_to_the_rival([], rival) == rival.shape
+    monkeypatch.setattr(lab, "lost_to", lambda searches: "L^(1/4)")
+    with pytest.raises(ValueError):
+        lab.lost_to_the_rival([], rival)

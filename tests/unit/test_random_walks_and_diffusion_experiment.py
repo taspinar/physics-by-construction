@@ -31,3 +31,13 @@ def test_doubling_the_step_quadruples_the_coefficient(results):
     ((measured, predicted, error),) = found["tables"]["doubled-step"]["rows"]
 
     assert abs(float(measured) - float(predicted)) < 3 * float(error)
+
+
+def test_the_doubled_step_is_measured_not_scaled(results):
+    # With the seeds of the first runs every doubled path is exactly twice the
+    # first, and the ratio four to the last bit: no measurement (finding T1-8.1).
+    _, found = results
+    ((measured, _, error),) = found["tables"]["doubled-step"]["rows"]
+
+    assert float(measured) != 4.0
+    assert float(error) > 0.0
