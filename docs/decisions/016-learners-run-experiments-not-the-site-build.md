@@ -2,6 +2,12 @@
 
 ## Status
 
+**Status:** Accepted, amended by its addendum of 2026-11-14 to decision 2
+
+**Accepted:** 2026-10-15, merge commit 553214c of pull request #179.
+
+**Addendum to decision 2 (Issue #524, 2026-11-14):** Accepted on 2026-11-14, merge commit 9012619 of pull request #526.
+
 Proposed with the planning of the change cycle
 `pbc-planning-change-four-workstreams`; accepted when that planning is
 approved. Implements requirements decision 33 ("Learner instructions

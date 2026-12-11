@@ -2,6 +2,10 @@
 
 ## Status
 
+**Status:** Accepted, amended by its amendment notes of 2026-11-30, 2026-12-03, 2026-12-06, and 2026-12-07 to decision 8
+
+**Accepted:** 2026-11-02, merge commit dd4c3ee of pull request #355.
+
 Proposed with the planning of the change cycle
 `part-b-scientific-products-and-research`
 (`docs/changes/part-b-scientific-products-and-research.md`,

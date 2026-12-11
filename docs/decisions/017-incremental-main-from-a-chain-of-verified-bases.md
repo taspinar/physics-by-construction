@@ -2,6 +2,10 @@
 
 ## Status
 
+**Status:** Proposed, not accepted
+
+**Accepted:** decisions 7 and 8 only, on 2026-10-15, merge commit 5ff6273 of pull request #184; decisions 1 to 6 and 9 are not accepted (paused by ADR 020 decision 8).
+
 **Current rules: see [`docs/process.md`](../process.md) (Issue #404,
 2026-11-07); this ADR is the history of the decision.** The text below is
 kept as it was written. In force from this record: decisions 7 and 8,

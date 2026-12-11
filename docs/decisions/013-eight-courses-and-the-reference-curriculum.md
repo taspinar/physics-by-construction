@@ -2,6 +2,12 @@
 
 ## Status
 
+**Status:** Accepted, amended by ADR 022 and by its addendum of 2026-12-09 to decision 8
+
+**Accepted:** 2026-10-13, merge commit d5c74fb of pull request #146.
+
+**Addendum to decision 8 (Issue #708, 2026-12-09):** Accepted on 2026-12-11, merge commit dae59ca of pull request #713.
+
 Proposed with the planning of the change cycle `final-curriculum`;
 accepted when that planning is approved. Supersedes decision 4 of
 [ADR 008](008-courses-and-methods-over-stable-strands.md) (a new strand

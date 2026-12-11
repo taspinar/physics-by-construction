@@ -2,6 +2,10 @@
 
 ## Status
 
+**Status:** Accepted
+
+**Accepted:** 2026-11-14, merge commit affb650 of pull request #514.
+
 Proposed with the planning of the change cycle `teaching-by-construction`
 (`docs/changes/teaching-by-construction.md`, human-supplied, 2026-11-13,
 revised draft v3 with its Appendix A of owner additions; requirements

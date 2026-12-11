@@ -2,6 +2,10 @@
 
 ## Status
 
+**Status:** Superseded in part by ADR 015 and ADR 020, and in the table of decision 3 by the jobs of F119; amended by ADR 017 decision 7 and ADR 020
+
+**Accepted:** 2026-10-12, merge commit aeeaa0e of pull request #141.
+
 **Current rules: see [`docs/process.md`](../process.md) (Issue #404,
 2026-11-07); this ADR is the history of the decision.** The text below is
 kept as it was written. In force from this record: decision 1 as ADR 017

@@ -2,6 +2,10 @@
 
 ## Status
 
+**Status:** Accepted
+
+**Accepted:** 2026-10-09, merge commit fdaba67 of pull request #40.
+
 Accepted with the approval of the planning of the change cycle
 `physics-next-phase` (2026-10-09). Adds one deliberate exception to
 ADR 003's rule that every check is in `scripts/verify.conf`: the link check

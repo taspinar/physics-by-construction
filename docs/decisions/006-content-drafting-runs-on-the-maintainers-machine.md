@@ -2,6 +2,10 @@
 
 ## Status
 
+**Status:** Accepted
+
+**Accepted:** 2026-10-09, merge commit 536d234 of pull request #35.
+
 Accepted. The project owner decided this during F12 planning (Issue #31),
 settling unresolved question 2 of the requirements. Extended by
 [ADR 019](019-agent-skills-audited-pinned-and-project-local.md)

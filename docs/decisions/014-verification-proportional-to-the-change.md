@@ -2,6 +2,12 @@
 
 ## Status
 
+**Status:** Superseded in part by ADR 015; amended by ADR 016, ADR 020, its amendment notes of 2026-10-21, 2026-10-24, 2026-11-04, and 2026-11-15, and its addendum of 2026-11-29 to decision 1
+
+**Accepted:** decisions 1 to 10 on 2026-10-15, merge commit 27a2c08 of pull request #186; decision 11 is not accepted (paused with F113).
+
+**Addendum to decision 1 (Issue #619, 2026-11-29):** Accepted on 2026-11-29, merge commit 0e293d6 of pull request #640.
+
 **Current rules: see [`docs/process.md`](../process.md) (Issue #404,
 2026-11-07); this ADR is the history of the decision.** The text below is
 kept as it was written. In force from this record: decisions 1 to 10,

@@ -2,6 +2,10 @@
 
 ## Status
 
+**Status:** Superseded in part by ADR 013; amended by ADR 013 and by the addendum of 2026-12-09 to ADR 013 decision 8
+
+**Accepted:** 2026-10-09, merge commit fdaba67 of pull request #40.
+
 Accepted with the approval of the planning of the change cycle
 `physics-next-phase` (2026-10-09). Decision 4 is superseded, and decisions
 1, 3, and 5 are amended, by

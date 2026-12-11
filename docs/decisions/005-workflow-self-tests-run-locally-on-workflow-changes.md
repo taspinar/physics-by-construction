@@ -2,6 +2,10 @@
 
 ## Status
 
+**Status:** Superseded in part by ADR 012, ADR 017 decision 7, and ADR 020
+
+**Accepted:** 2026-10-06, merge commit e475377 of pull request #6.
+
 **Current rules: see [`docs/process.md`](../process.md) (Issue #404,
 2026-11-07); this ADR is the history of the decision.** The text below is
 kept as it was written. In force from this record: decisions 1 and 4 (the

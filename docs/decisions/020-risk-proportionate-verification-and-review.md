@@ -2,6 +2,22 @@
 
 ## Status
 
+**Status:** Superseded in part by the amendment notes of 2026-10-21, 2026-10-24, and 2026-11-04 in the status of ADR 014; amended by its addenda of 2026-11-05, 2026-11-08, 2026-11-09, 2026-11-10 (two), and 2026-12-06
+
+**Accepted:** 2026-10-19, merge commit 2a1fea4 of pull request #234.
+
+**Addendum to decision 6 (Issue #383, 2026-11-05):** Accepted on 2026-11-07, merge commit db9ef96 of pull request #398.
+
+**Addendum to decision 1 (Issue #412, 2026-11-08):** Accepted on 2026-11-09, merge commit d64bc1d of pull request #432.
+
+**Addendum to decision 1 (Issue #463, 2026-11-09):** Accepted on 2026-11-10, merge commit 1a170aa of pull request #468.
+
+**Addendum to decision 1 (Issue #464, 2026-11-10):** Accepted on 2026-11-10, merge commit ad7f658 of pull request #474.
+
+**Addendum to decision 1 (Issue #465, 2026-11-10):** Accepted on 2026-11-11, merge commit 769a2bb of pull request #476.
+
+**Addendum to decision 1 (Issue #676, 2026-12-06):** Accepted on 2026-12-07, merge commit 2028d7e of pull request #685.
+
 **Current rules: see [`docs/process.md`](../process.md) (Issue #404,
 2026-11-07); this ADR is the history of the decision.** The text below is
 kept as it was written. In force from this record: decisions 1 to 7 and 9,

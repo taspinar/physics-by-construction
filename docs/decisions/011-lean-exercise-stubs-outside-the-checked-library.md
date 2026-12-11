@@ -2,6 +2,10 @@
 
 ## Status
 
+**Status:** Accepted
+
+**Accepted:** 2026-10-11, merge commit ba6220c of pull request #104.
+
 Proposed with the implementation of F21 (Issue #90); accepted when that pull
 request is merged. Narrows invariant I12 to the checked library.
 

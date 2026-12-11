@@ -36,6 +36,12 @@
 # Markdown, they do not use it. Paths in inline code are read: that is how a
 # document names a file.
 #
+# Not read: the records that are kept as they were written, and that no
+# feature maintains: the history of the roadmap in docs/roadmap-history/
+# (verbatim copies of docs/roadmap.md, whose links were written for docs/),
+# and the records of the F160 assessment in docs/reviews/f160/ (Issue #676,
+# D2a). The README of each of the two directories is read.
+#
 # Not checked, for links and for paths alike: anchors, external links, a path
 # with a placeholder ('<', '>', '*', '$', '{', '}', '...'), and a path that
 # Git ignores, which is a working file. A project also describes files that come later, such as the approval
@@ -415,8 +421,18 @@ page_target() {
   esac
 }
 
+# frozen <file>: whether the file is a kept record that the check does not read.
+frozen() {
+  case "$1" in
+    docs/roadmap-history/README.md | docs/reviews/f160/README.md) return 1 ;;
+    docs/roadmap-history/* | docs/reviews/f160/*) return 0 ;;
+  esac
+  return 1
+}
+
 while IFS= read -r file; do
   [[ -f "$file" ]] || continue
+  frozen "$file" && continue
   directory="$(dirname "$file")"
   case "$file" in
     *.md)
