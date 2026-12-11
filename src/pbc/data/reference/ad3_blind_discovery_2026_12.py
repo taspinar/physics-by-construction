@@ -205,10 +205,13 @@ def make_figure(data_dir: Path) -> plt.Figure:
     ax_phase.set_xlabel("frequency [kHz]")
     ax_phase.set_ylabel("phase at OUT against W1 [degrees]")
     ax_phase.set_title("blind-transfer: phase of the sines", fontsize=10)
+    ax_phase.legend(fontsize=7)
     ax_g1.set_xlabel("amplitude of the generator [V]")
     ax_g1.set_ylabel("gain at the fundamental G1 [V/V]")
     ax_g1.set_title("blind-amplitude at 1 kHz: G1", fontsize=10)
+    ax_g1.legend(fontsize=7)
     ax_h3.set_xlabel("amplitude of the generator [V]")
     ax_h3.set_ylabel("third harmonic over the fundamental h3 [V/V]")
     ax_h3.set_title("blind-amplitude at 1 kHz: h3", fontsize=10)
+    ax_h3.legend(fontsize=7)
     return fig
