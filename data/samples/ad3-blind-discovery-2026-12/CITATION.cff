@@ -1,0 +1,20 @@
+cff-version: 1.2.0
+message: If you use this dataset, please cite it as below.
+type: dataset
+title: "Two live blind runs of the System Discovery Lab on an Analog Discovery 3, 2026-12-08 and 2026-12-10"
+version: "1.0.0"
+date-released: "2026-12-11"
+license: "CC-BY-4.0"
+doi: "10.5281/zenodo.NOT-YET-RESERVED"
+repository-code: "https://github.com/taspinar/physics-by-construction"
+authors:
+  - family-names: "Taspinar"
+    given-names: "Ahmet"
+keywords:
+  - "blind test"
+  - "preregistration"
+  - "system identification"
+  - "series RLC circuit"
+  - "LED"
+  - "Analog Discovery 3"
+  - "physics education"

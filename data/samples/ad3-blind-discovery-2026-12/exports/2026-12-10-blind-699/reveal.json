@@ -1,0 +1,112 @@
+{
+ "issue": 699,
+ "registration_699": "0c9ce33b742e617e919455178d4b5e257a3e429b48b6950af743ca43d2e1f7de",
+ "registration_644": "d7d5d5563263442a6c4b30fa2f12fc5cc65be06ab9e7e1bd65f2b19c160fd97f",
+ "note_sha256": "1e7911e21d6b00e1b7a2f64534122f08eee1265f31dfc1c90c2102c194dde2dc",
+ "note": {
+  "configuration": "RLC-5",
+  "description": "IN -> 51 ohm -> the 1 mH coil -> OUT -> 4.7 nF -> GND",
+  "drawn_utc": "2026-12-10T07:21:40Z",
+  "issue": 699,
+  "lots": {
+   "configuration": 4
+  },
+  "registration": "0c9ce33b742e617e919455178d4b5e257a3e429b48b6950af743ca43d2e1f7de",
+  "salt": "4ba19f9a5cf02fa60afab250cc6c8a2ceb996e9876fd21896e4ff420934624c6",
+  "schema": "pbc-blind-note/1",
+  "type": "series-rlc",
+  "values": {
+   "C": 4.7e-09,
+   "L": 0.001,
+   "R_L": 51.0
+  }
+ },
+ "truth": {
+  "configuration": "RLC-5",
+  "type": "series-rlc",
+  "values": {
+   "R_L": 51.0,
+   "L": 0.001,
+   "C": 4.7e-09
+  },
+  "description": "IN -> 51 ohm -> the 1 mH coil -> OUT -> 4.7 nF -> GND",
+  "f0_hz": 73412.70095716733,
+  "q_nominal": 3.0547390994333945
+ },
+ "judgement": {
+  "transfer": {
+   "outcome": "outside the family",
+   "decided": null
+  },
+  "result": "no decision",
+  "amplitude": {
+   "outcome": "outside the family",
+   "decided": null,
+   "judged": "correct"
+  }
+ },
+ "comparison_644": {
+  "scenarios": {
+   "blind-transfer": {
+    "outcome": "outside the family",
+    "decided": null,
+    "judged": "neither correct nor wrong"
+   },
+   "blind-amplitude": {
+    "outcome": "outside the family",
+    "decided": null,
+    "judged": "correct"
+   }
+  },
+  "type_named": null,
+  "blind_result": "no type named"
+ },
+ "withheld": {
+  "blind-transfer": {
+   "withheld_category": "failed",
+   "frozen": [
+    {
+     "candidate": "F2",
+     "label": "not accepted (the best member, outside the family)",
+     "withheld_category": "failed"
+    }
+   ]
+  },
+  "blind-amplitude": {
+   "withheld_category": "failed",
+   "frozen": [
+    {
+     "candidate": "F0",
+     "label": "not accepted (the best member, outside the family)",
+     "withheld_category": "failed"
+    }
+   ]
+  }
+ },
+ "f2_against_nominal": {
+  "nominal": {
+   "f0_hz": 73412.70095716733,
+   "q": 3.0547390994333945
+  },
+  "frozen_f2": [
+   {
+    "label": "not accepted (the best member, outside the family)",
+    "f0": {
+     "value": 67009.49608554752,
+     "interval_95": [
+      67003.9915390209,
+      67015.00108428649
+     ]
+    },
+    "Q": {
+     "value": 1.8779910009255822,
+     "interval_95": [
+      1.877420784432538,
+      1.878561390606679
+     ]
+    }
+   }
+  ]
+ },
+ "revealed": "2026-12-10T07:48:41Z"
+}

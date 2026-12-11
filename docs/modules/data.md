@@ -33,6 +33,8 @@ One line per module, from the first sentence of its docstring, written by
 - `pbc.data.reference.__main__`: `python -m pbc.data.reference <dataset> [--data-dir DIR] [--out FILE]`.
 - `pbc.data.reference.aalborg_flume`: Submerged-bar wave flume: measured surface elevation against three CFD models.
 - `pbc.data.reference.ad3_bench_2026_11`: The owner's bench sessions of 2026-11-25 and 2026-11-26 (F145 part 3, Issue #614): 27 live campaigns on the series RLC circuit of the F140 pilot and 2 on a red LED pair, measured with an Analog Discovery 3.
+- `pbc.data.reference.ad3_blind_discovery_2026_12`: The two live blind runs of the System Discovery Lab (Issue #644, part 3; Issue #699): one hidden box each, measured with an Analog Discovery 3.
+- `pbc.data.reference.ad3_led_v2_2026_12`: The three live LED campaigns of 2026-12-08, version 2 of the amplitude response (Issue #633; declared under Issue #644, part 3): two red LED pairs measured with an Analog Discovery 3.
 - `pbc.data.reference.ad3_rlc_coil_followup`: The coil-loss follow-up's bench session of 2026-11-28 (F155 part 2b, Issue #619).
 - `pbc.data.reference.ad3_rlc_pilot`: The F140 pilot: a series RLC circuit measured with an Analog Discovery 3.
 - `pbc.data.reference.bayreuth_rlc`: Bayreuth RLC circuit: measured impedance and a fit of C parallel to (R + jwL).

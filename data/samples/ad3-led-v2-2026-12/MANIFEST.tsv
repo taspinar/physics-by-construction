@@ -1,0 +1,19 @@
+path	bytes	sha256	original_sha256	derivation
+CITATION.cff	624	5b1f227b13ea447dd1125ebd4bd0b4979f3e43fb426a89d523cb959750b979b2		written by the packager
+README.md	5826	c66399fbe904979ce14b039ea0f16e19faf6b6669a86a6dcee1699f88e065df0		written by the packager
+exports/2026-12-08-led-v2-2v0-pair1/HEAD.txt	46	e6583326b5b22a2466443a0d14793f682bdee46ce961c0f73999bde744254959		unchanged
+exports/2026-12-08-led-v2-2v0-pair1/physics-lab-live-led-v2/evidence.json	2972	672d919bd23f7ac93144d3e9cac107ea19fe319a8c194e0b30008024d214c02d		unchanged
+exports/2026-12-08-led-v2-2v0-pair1/physics-lab-live-led-v2/measurements.csv	6701	e418b6487d5c510e69f4c17e6ee0222ccfef906e6e9c1ab836ed2efff4f2e678		unchanged
+exports/2026-12-08-led-v2-2v0-pair1/physics-lab-live-led-v2/raw.csv	48275	b5fc52fac62617b43d6d855ae5ee38821d6bca095280de2abb6311747e65f49c	86a2bf8de5a8c92ac8d75128e762590fc58d2a16d8f2f56a1b16a046f07da27b	rows with record in m030
+exports/2026-12-08-led-v2-2v0-pair1/physics-lab-live-led-v2/run.json	40008	789bd052876c33d0016f4997d575e4d01087742891d5bad84c08a7633b04222d	7b5a4d9056cdc11a11e978c8c641b19b58a1b1ecbf634c184dbda5a408bb2805	field replaced: run.device.serial = AD3-001
+exports/2026-12-08-led-v2-2v0-pair1/plan-with-bench.toml	2318	9370ad2847c19de0ae64cfc6943eb038c6470781ffaa9abe4cc0259f6337b232		unchanged
+exports/2026-12-08-led-v2-2v3-pair1/HEAD.txt	41	7589e5075282d23a15fe5f123ef5f0da900921a6e4fe6822f7bc33ed244d41e5		unchanged
+exports/2026-12-08-led-v2-2v3-pair1/physics-lab-live-led-v2-2v3/evidence.json	2972	08668627dc37a6d5bc0465fc2b5970ef07f9ae71a788f7b1eb4a85b604c035fa		unchanged
+exports/2026-12-08-led-v2-2v3-pair1/physics-lab-live-led-v2-2v3/measurements.csv	8045	a8e6804b873a031a532f6577d32a7782f62c60943f1d732fde1307985ab3943f		unchanged
+exports/2026-12-08-led-v2-2v3-pair1/physics-lab-live-led-v2-2v3/run.json	46354	13d977a90c7cdfb8287c6b4da3cd06035d4fd00e2d60dd67e5449323079c91af	3f74dd64bb386c706f86a8ba5bc089dc0e63436e5dceb141e117f6611f6e3529	field replaced: run.device.serial = AD3-001
+exports/2026-12-08-led-v2-2v3-pair1/plan-with-bench.toml	2845	9aa6e96e3e15f6c5e508ff6ace7c7cc75bdf69163be301d490a9663e945ab602		unchanged
+exports/2026-12-08-led-v2-2v3-pair2/HEAD.txt	41	d1b6b413e2b50e67920ef930a805ef8b1b7a23522c47e157de770be85ad2eca4		unchanged
+exports/2026-12-08-led-v2-2v3-pair2/physics-lab-live-led-v2-2v3/evidence.json	2972	34075dd058297f182455a4a1f716d7c24f7e81223f0c10706abee3711488e562		unchanged
+exports/2026-12-08-led-v2-2v3-pair2/physics-lab-live-led-v2-2v3/measurements.csv	8039	449354863ed54c0c6ef354c7c2a0f66f0ee99dfa258584d7d5161ced146ef654		unchanged
+exports/2026-12-08-led-v2-2v3-pair2/physics-lab-live-led-v2-2v3/run.json	46346	ebbfb14dab6ace7d843ce012ee9df71996723c01fa885bbec0cf0d6468de8ef5	68662ad666d4f505b8e3112791a94e98cbbb8c84d36cdf1ffa72def11d25e3b9	field replaced: run.device.serial = AD3-001
+exports/2026-12-08-led-v2-2v3-pair2/plan-with-bench.toml	2845	9aa6e96e3e15f6c5e508ff6ace7c7cc75bdf69163be301d490a9663e945ab602		unchanged

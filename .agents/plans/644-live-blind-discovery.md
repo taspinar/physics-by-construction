@@ -297,3 +297,72 @@ lot; post the hash; build the box; the run; post the outcomes; reveal.
 - `session.run_session` and `report.export` assumed a simulated bench; the
   live route writes its own export with the execution mode of its driver
   and leaves `report.export` unchanged.
+
+## Part 3: the datasets and the reports (the owner's start of 2026-12-11)
+
+Source: the Issue's comment "Next part: the datasets and the report of the
+live measurements" (2026-12-11), item (a) of the optimised plan of
+2026-12-09; registration C.7 of Issue #699 (its data join this run's); ADR
+007; F145's bench datasets (pull request 636) and F155's follow-up dataset
+(pull request 637) as the pattern. Written by the implementer session of
+2026-12-11, which opened no device and read the owner's folders only to
+copy them.
+
+**What it delivers.** Two declared datasets, packaged by `pbc.data.publish`
+without a change to the packager:
+
+- `ad3-blind-discovery-2026-12`: the session folders of Issue #644
+  (2026-12-08) and Issue #699 (2026-12-10), each with its sealed note;
+- `ad3-led-v2-2026-12`: the three LED campaigns of Issue #633 of
+  2026-12-08 (pair 1 to 2.0 V, pair 1 re-seated to 2.3 V, pair 2 to
+  2.3 V), each with its plan and bench values and its commit; the folder
+  `records-step1/` (an implementer's working files, no measurement) is left
+  out.
+
+Each with a declaration (`data/publish/`), a card (`data/registry/`), the
+packager's repository part (`data/samples/`), a dossier
+(`docs/datasets/`), a reader and reference figure
+(`src/pbc/data/reference/`), and a test (`tests/unit/test_data_*.py`); the
+reports `products/discovery-lab/blind-runs-report.md` and
+`products/physics-lab/led-v2-report.md`; a section of `docs/products.md`;
+the generated regions of `docs/datasets/README.md` and the module map.
+
+**The split.** `data/samples` held 33,073,236 of the 33,554,432 bytes the
+dataset check allows, so whole `raw.csv` files (0.76 to 2.7 MB each) do not
+fit. The repository keeps the records, the ledgers, the tables, the notes,
+the plans, and one raw capture per dataset, chosen by a rule that depends
+on no result: the first capture (m001) of run 1's blind-transfer and the
+first capture of the LED series (m030) of the LED run 1. The renderings
+(the LED `report.md` linking its SVG), the checkpoints, the blind
+`development.json` and `withheld.json` (their content is in `run.json`),
+and the complete raw samples go to the archives only. Afterwards the
+samples are 39,829 bytes below the cap.
+
+**The device identifier.** The blind sessions wrote AD3-001 themselves;
+the LED files hold the serial in `run.device.serial` and `bench.serial` of
+the checkpoint, which the declaration replaces. The real serial is written
+nowhere.
+
+**The DOI.** The owner creates the Zenodo drafts; until a DOI is reserved
+the declarations, cards, and tests carry `10.5281/zenodo.NOT-YET-RESERVED`.
+The supervisor writes the reserved DOI in, reruns the packager on copies of
+the owner's folders renamed as the declarations' headers state, and updates
+the cards' archive entries and samples.
+
+**The report** states each outcome as recorded on the Issues; run 2 is a
+second experiment conceived after run 1's outcome. An exploratory paragraph
+sets run 2's fit beside F140's pilot values. Where a posted comment differs
+from the run record (two values of the comment on run 2 of the LED
+campaigns), the report gives the record's value and names the difference.
+No new model family and no change of a registered result.
+
+Risk: Level 2 by paths (data, `src/`, tests, docs); no protected path, no
+registration, rule, protocol, tolerance, or published claim changes, and no
+dependency is added.
+
+Visual deliverables: two reference figures of measured data (scientific
+figures, status processed), drawn by `make_figure` of each reference
+module; validated by the dataset tests that hold the plotted records;
+accessible fallback: the dossiers' captions and tables.
+Skills: pbc-scientific-visualization@a70b501
+Skills: none (no lesson's teaching changes; ADR 023 decision 2 not applicable)

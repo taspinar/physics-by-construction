@@ -1,0 +1,144 @@
+{
+ "issue": 699,
+ "registration_699": "0c9ce33b742e617e919455178d4b5e257a3e429b48b6950af743ca43d2e1f7de",
+ "registration_644": "d7d5d5563263442a6c4b30fa2f12fc5cc65be06ab9e7e1bd65f2b19c160fd97f",
+ "registration": "06c629fe52ea082442c77064ee43a1337819e5850606082fcd173ab01aa8f2a0",
+ "addenda": {
+  "14": "fd50648fd5fb7d709eb0b739c56181b77a1290e7b72416e659ce64cb99df6660",
+  "5": "47e9c0896ea7986db5761761bedf45d7f2f7ba4c29482965523d6a5aa701235d",
+  "8.2": "ba839e77afc7b3441da83013befd5df642fda966fc09b21e6c60def63abaa786"
+ },
+ "note_sha256": "1e7911e21d6b00e1b7a2f64534122f08eee1265f31dfc1c90c2102c194dde2dc",
+ "calibration": "15e6c00804b53eab39b505300fa5c5594871760c49c53628388e26b1bd180799",
+ "mode": "live",
+ "device": {
+  "device": "Digilent Analog Discovery 3",
+  "serial": "AD3-001",
+  "sdk": "WaveForms SDK 3.25.1",
+  "calibration": "the device's factory calibration, not adjusted; channel 1 (source) on the 5 V range, channel 2 (response) on the 50 V range, both against ground; the generator W1, a sine with offset 0 V, or a square wave between 0 V and the amplitude (amplitude and offset each half of it)",
+  "on_close": "stop"
+ },
+ "envelope": {
+  "limits": [
+   {
+    "quantity": "excitation amplitude",
+    "unit": "V",
+    "low": 0.01,
+    "high": 2.0
+   },
+   {
+    "quantity": "excitation frequency",
+    "unit": "Hz",
+    "low": 1000.0,
+    "high": 200000.0
+   },
+   {
+    "quantity": "sample rate",
+    "unit": "samples/s",
+    "low": 1000.0,
+    "high": 20000000.0
+   },
+   {
+    "quantity": "samples per acquisition",
+    "unit": "samples",
+    "low": 16,
+    "high": 16384
+   },
+   {
+    "quantity": "source current bound (amplitude / series resistance)",
+    "unit": "A",
+    "low": 0.0,
+    "high": 0.03
+   }
+  ],
+  "timeout_s": 10.0,
+  "interlocks": [
+   "box-connected"
+  ],
+  "waveforms": [
+   "sine",
+   "square"
+  ],
+  "series_resistance_ohm": 99.0
+ },
+ "strategy": "S3",
+ "started": "2026-12-10T07:43:48Z",
+ "status": "completed",
+ "scenarios": [
+  {
+   "scenario": "blind-transfer",
+   "port": "transfer",
+   "candidates": [
+    "F1",
+    "F2"
+   ],
+   "outcome": "outside the family",
+   "decided": null,
+   "tie_group": [],
+   "label": "",
+   "readings": 24,
+   "frozen": [
+    {
+     "candidate": "F2",
+     "label": "not accepted (the best member, outside the family)",
+     "parameters": {
+      "f0": {
+       "value": 67009.49608554752,
+       "fitted": 11.112589620950097,
+       "se_fitted": 4.191282768283052e-05,
+       "unit": "Hz"
+      },
+      "Q": {
+       "value": 1.8779910009255822,
+       "fitted": 0.6302025889351772,
+       "se_fitted": 0.00015493735495827567,
+       "unit": ""
+      }
+     },
+     "chi2": 85896.40988081305,
+     "dof": 46,
+     "withheld_category": "failed"
+    }
+   ],
+   "withheld_category": "failed",
+   "withheld_probed": 0,
+   "refused_calls": 0,
+   "evidence": "blind-transfer/evidence.json"
+  },
+  {
+   "scenario": "blind-amplitude",
+   "port": "amplitude",
+   "candidates": [
+    "F0",
+    "F6"
+   ],
+   "outcome": "outside the family",
+   "decided": null,
+   "tie_group": [],
+   "label": "",
+   "readings": 14,
+   "frozen": [
+    {
+     "candidate": "F0",
+     "label": "not accepted (the best member, outside the family)",
+     "parameters": {
+      "R": {
+       "value": 22059.025240017458,
+       "fitted": 10.001477105068648,
+       "se_fitted": 0.0059823582031543416,
+       "unit": "ohm"
+      }
+     },
+     "chi2": 18214.866698210695,
+     "dof": 27,
+     "withheld_category": "failed"
+    }
+   ],
+   "withheld_category": "failed",
+   "withheld_probed": 0,
+   "refused_calls": 0,
+   "evidence": "blind-amplitude/evidence.json"
+  }
+ ],
+ "finished": "2026-12-10T07:43:50Z"
+}

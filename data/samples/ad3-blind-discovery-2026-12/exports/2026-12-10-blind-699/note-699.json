@@ -1,0 +1,18 @@
+{
+ "configuration": "RLC-5",
+ "description": "IN -> 51 ohm -> the 1 mH coil -> OUT -> 4.7 nF -> GND",
+ "drawn_utc": "2026-12-10T07:21:40Z",
+ "issue": 699,
+ "lots": {
+  "configuration": 4
+ },
+ "registration": "0c9ce33b742e617e919455178d4b5e257a3e429b48b6950af743ca43d2e1f7de",
+ "salt": "4ba19f9a5cf02fa60afab250cc6c8a2ceb996e9876fd21896e4ff420934624c6",
+ "schema": "pbc-blind-note/1",
+ "type": "series-rlc",
+ "values": {
+  "C": 4.7e-09,
+  "L": 0.001,
+  "R_L": 51.0
+ }
+}

@@ -459,6 +459,14 @@ included), and every frozen F2 beside the nominal values. As for the first run,
 "outside the family" at the transfer port is a likely outcome (B.10 of
 Issue #644).
 
+### The outcomes and the data of both runs
+
+Run 1 (Issue #644, box LED-1) ended with "no type named", run 2 (Issue
+#699, box RLC-5) with "no decision"; every scenario ended "outside the
+family". The report is `blind-runs-report.md`; the session folders with
+the sealed notes are the dataset `ad3-blind-discovery-2026-12`
+(`docs/datasets/ad3-blind-discovery-2026-12.md`).
+
 ## Limits
 
 - Every scenario of part 1 is **simulated**: a simulated experiment on a

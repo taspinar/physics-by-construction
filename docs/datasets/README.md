@@ -23,6 +23,8 @@ Cards added after the survey, for the measured-data labs:
 | Dataset | Kind | Decision | Dossier |
 |---|---|---|---|
 | F145 bench sessions, series RLC and LED pair on an Analog Discovery 3 (Issue #614) | campaign exports (run records, measurement tables, evidence logs, raw samples) of the project's own live campaigns | **go** (2026-11-27) | [ad3-bench-2026-11](ad3-bench-2026-11.md) |
+| Live blind runs of the System Discovery Lab on an Analog Discovery 3 (Issues #644 and #699) | blind session records (session and run records, ledgers, reveals, sealed notes, one raw capture) of the project's own registered live runs | **go** (2026-12-11) | [ad3-blind-discovery-2026-12](ad3-blind-discovery-2026-12.md) |
+| LED pairs, version 2 of the amplitude response, on an Analog Discovery 3 (Issue #633) | campaign exports (run records, measurement tables, evidence logs, plans, one raw capture) of the project's own live campaigns | **go** (2026-12-11) | [ad3-led-v2-2026-12](ad3-led-v2-2026-12.md) |
 | F155 coil-loss follow-up, the registered bench session of 2026-11-28 on an Analog Discovery 3 (Issue #619) | sweep exports (run records, points, evidence logs, raw samples), multimeter readings, and the session's records of the project's own registered measurement | **go** (2026-11-28) | [ad3-rlc-coil-followup](ad3-rlc-coil-followup.md) |
 | F140 pilot, series RLC on an Analog Discovery 3 (Issue #508) | raw oscilloscope traces of a frequency sweep, measured by the project's own live adapter | **go** (2026-11-22) | [ad3-rlc-pilot](ad3-rlc-pilot.md) |
 | Bayreuth RLC impedance (EM8, Issue #418) | complex impedance measurement | **go** (2026-11-08) | [bayreuth-rlc-impedance](bayreuth-rlc-impedance.md) |
@@ -55,6 +57,8 @@ The research of 2026-11-08 into open datasets for the measured-data labs is reco
 <!-- generated: conversions -->
 - Aalborg submerged-bar wave flume: no conversion; ZIP of CSV files (plus input archives and a PDF readme)
 - F145 bench sessions, series RLC and LED pair on an Analog Discovery 3 (Issue #614): no conversion; CSV (plain text), JSON, Markdown, SVG; the archive a ZIP of the same
+- Live blind runs of the System Discovery Lab on an Analog Discovery 3 (Issues #644 and #699): no conversion; CSV (plain text), JSON, Markdown, plain text; the archive a ZIP of the same
+- LED pairs, version 2 of the amplitude response, on an Analog Discovery 3 (Issue #633): no conversion; CSV (plain text), JSON, TOML, Markdown, SVG, plain text; the archive a ZIP of the same
 - F155 coil-loss follow-up, the registered bench session of 2026-11-28 on an Analog Discovery 3 (Issue #619): no conversion; TOML, CSV (plain text), JSON, Markdown; the archive a ZIP of the same with the SVG figures and one HTML file
 - F140 pilot, series RLC on an Analog Discovery 3 (Issue #508): no conversion; CSV (plain text) and JSON
 - Bayreuth RLC impedance (EM8, Issue #418): no conversion; JSON (plain text)

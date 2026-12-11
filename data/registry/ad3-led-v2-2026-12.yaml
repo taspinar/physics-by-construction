@@ -1,0 +1,234 @@
+id: ad3-led-v2-2026-12
+title: 'The amplitude response of two red LED pairs, version 2 of the protocol, three live campaigns on an Analog
+  Discovery 3, 2026-12-08 (Issue #633)'
+source:
+  url: https://github.com/taspinar/physics-by-construction/issues/644#issuecomment-7614336662
+  creator: Ahmet Taspinar (the project's owner, at the bench), with the campaign command of the Autonomous Physics
+    Lab (pbc.products.physics_lab) and the supervising agent session
+  version: 'Version 1.0.0 of the packaged dataset (data/publish/ad3-led-v2-2026-12.toml): the exports of the three
+    campaigns of 2026-12-08 as the product wrote them, with the plans and the commits they ran on, and the device
+    serial replaced by AD3-001'
+  accessed: &accessed 2026-12-11
+rights:
+  licence: CC-BY-4.0
+  local_download:
+    answer: permitted
+    source: 'The owner''s standing decision of 2026-11-27 for the project''s own measurements, CC BY 4.0
+      (https://github.com/taspinar/physics-by-construction/issues/614#issuecomment-7210910945), applied to these
+      campaigns in the owner''s start of 2026-12-11 (https://github.com/taspinar/physics-by-construction/issues/644#issuecomment-7614336662);
+      the terms at https://creativecommons.org/licenses/by/4.0/legalcode permit reproducing and sharing the material'
+  redistribution_of_subsets:
+    answer: permitted
+    source: 'CC BY 4.0, https://creativecommons.org/licenses/by/4.0/legalcode section 2(a)(1); the split between the
+      repository and the archive is the owner''s start of 2026-12-11 on Issue #644 (issuecomment-7614336662)'
+  publication_of_figures:
+    answer: permitted
+    source: 'CC BY 4.0, https://creativecommons.org/licenses/by/4.0/legalcode section 2(a)(1) permits producing and
+      sharing adapted material'
+  modification_and_attribution:
+    answer: permitted
+    source: 'CC BY 4.0, https://creativecommons.org/licenses/by/4.0/legalcode section 3(a) requires the creator, the
+      licence, a link, and an indication of changes (the device identifier and the raw subset, MANIFEST.tsv)'
+  attribution: Taspinar, A., 'The amplitude response of two red LED pairs, version 2 of the protocol, on an Analog
+    Discovery 3, 2026-12-08', version 1.0.0, https://github.com/taspinar/physics-by-construction/issues/633, CC BY
+    4.0; the device serial replaced by AD3-001, the raw samples of the repository a subset (MANIFEST.tsv).
+  figure_credit:
+    short: 'Data: A. Taspinar, LED campaigns of Issue #633 (Analog Discovery 3), 2026-12-08, CC BY 4.0'
+    visible: required
+    source: 'https://creativecommons.org/licenses/by/4.0/legalcode section 3(a): the creator, the licence, and
+      a link go with the shared material, so a figure saved without its page carries them on its face'
+artifacts:
+- name: run.json
+  type: processed-measured
+  description: The run record of each campaign as the product exported it - the plan, the device (serial replaced
+    by AD3-001), the configuration with the input ranges read back, the units, the processing, the start and end
+    times, the segment, and the evaluator's results recomputed from raw.csv during the live run (the zero, the
+    pre-checks, the divider and open references, the points, the characteristic with its precision and
+    systematics, the held-out check, the model's validity checks, the asymmetry, and the verdict). The results
+    are the product's processing, as recorded, not re-computed for this card.
+- name: measurements.csv
+  type: processed-measured
+  description: One row per capture (record, protocol, stage, setting, basis, valid, note, and the numbers read
+    from it - the gain at the fundamental with its standard error and the harmonic ratios h2 to h4, or a zero's
+    means and scatters).
+- name: evidence.json
+  type: processed-measured
+  description: The evidence log of each campaign (task, hypothesis, assumptions, protocol version, the code and
+    configuration digests, the execution mode, the attempt, the evaluation, the claim). The SHA-256 of raw.csv in
+    it is the original file's.
+- name: plan-with-bench.toml, HEAD.txt
+  type: raw-measured
+  description: The plan each campaign ran with the bench values the owner entered (the plug-in time, the room
+    temperature, the series resistor as measured out of circuit with its leads, the meter's range and stated
+    accuracy), and the commit of the repository the campaign ran on.
+- name: raw.csv
+  type: raw-measured
+  description: Every sample of every capture (record, protocol, stage, valid, waveform, amplitude, frequency, asked
+    rate, time, channel 1 at W1, channel 2 at node A), in volts as the device returned them. Committed for one
+    capture only (m030 of run 1, the replay's sample); complete for every campaign in the archive, with the
+    checkpoints, the product's report, and its figure.
+calibration: 'The device''s factory calibration, not adjusted (each run record says so). Both channels on the 5 V
+  range against ground. The open reference measures the channels'' relative gain at this input (1.00014 to
+  1.00017 in runs 2 and 3) and the divider reference reads the 1 kohm resistor to ground (994.2 and 993.5 ohm);
+  the series resistor was measured out of circuit with a Draper DMM201 on its 200 ohm range (stated accuracy
+  4.0 ohm), which is not calibrated.'
+schema: 'Per campaign, under exports/<run>/: HEAD.txt, plan-with-bench.toml, and the product''s export folder with
+  run.json (product, kind, route, status, segment, plan, run, execution_modes, evaluation, verdict, invalid,
+  candidate_answer, comparison, evidence), measurements.csv, evidence.json; in the archive also raw.csv,
+  report.md, amplitude-response.svg, checkpoints/. raw.csv: record, protocol, stage, valid, waveform,
+  amplitude_v, frequency_hz, asked_rate_hz, t_s, source_v, response_v. MANIFEST.tsv: path, bytes, sha256,
+  original_sha256, derivation.'
+units: 'Stated in run.json: amplitude V, frequency Hz, time s, source and response V, gain and harmonic ratios
+  V/V, the characteristic''s voltage at 1 mA in V, resistances in ohm.'
+cadence: 'Per campaign at 1 kHz, 513 samples per capture at 64 kS/s: three zeros before, the divider (pre-check at
+  0.2 and 0.5 V, then the series), the open configuration (the same), the LED pre-check at 0.2 and 0.5 V, the LED
+  series with two refinements, three zeros after. Run 1: 44 captures up to 2.0 V, started 12:07:27 UTC; runs 2
+  and 3: 53 captures each up to 2.3 V. All on 2026-12-08.'
+coordinates: 'W1 -> 100 ohm -> node A -> the LED pair (or 1 kohm, or nothing) -> ground; channel 1 at W1, channel 2
+  at node A. Pair 1 (runs 1 and 2, re-seated on other rows between them) and pair 2 (run 3), two red 5 mm LEDs in
+  anti-parallel each. Device AD3-001 (an Analog Discovery 3), WaveForms SDK 3.25.1; plugged in at 12:20 (+01:00);
+  room 19.1 degrees C (run 1) and 19 degrees C (runs 2 and 3).'
+masks: 'None: every capture is kept (all valid); no campaign was left out.'
+uncertainty: 'The standard errors the product recorded (the phasor fits of each capture; the characteristic''s fit,
+  with a systematic budget of the series resistor and the instrument zero in run.json). The evaluator found the
+  memoryless, symmetric LED model not valid for any of the three campaigns (all four validity checks failed), so
+  the characteristic''s standard errors describe a model the data reject. The factory calibration error is
+  unknown and not included.'
+size:
+  description: 'The repository holds 19 files, 230,252 bytes (the records and tables of the three campaigns, their
+    plans and commits, the replay''s capture, MANIFEST.tsv, README.md, CITATION.cff). The archive holds all 30
+    files of the three exports, 2,652,477 bytes compressed (11,335,684 bytes unpacked).'
+format: CSV (plain text), JSON, TOML, Markdown, SVG, plain text; the archive a ZIP of the same
+reader: pbc.data.reference.ad3_led_v2_2026_12 (campaigns, points, gain_at, raw_rows; the csv and json modules of the
+  standard library); the replay of the sample is pbc.products.physics_lab.led_reference.read_capture with
+  pbc.products.physics_lab.quality.rails_for. No new dependency.
+archive:
+  file: ad3-led-v2-2026-12-1.0.0.zip
+  bytes: 2652477
+  sha256: 5738e9acba665aca0f92dc22e92d8d468c2c4744eac2ca6337cd907c9faf3760
+  doi: 10.5281/zenodo.NOT-YET-RESERVED (a placeholder until the owner reserves the DOI in the Zenodo draft; also the
+    field doi of data/publish/ad3-led-v2-2026-12.toml)
+  note: Documentation only; no check, test, or build step reads the archive or Zenodo. Made by pbc.data.publish
+    from the declaration; the same folders give the same bytes.
+estimates:
+  runtime: 'Reference figure: about 3 s with the interpreter start. The CI replay of the sampled capture and the
+    checks of the records: about 1 s.'
+  memory: About 150 MB peak resident for the figure.
+  page_payload: 0.23 MB committed, none of it sent to a reader's browser.
+  ci: 'Offline: the committed files; the replay needs no device, no SDK, no network, and no Zenodo.'
+decision:
+  value: go
+  date: *accessed
+  reasons:
+  - 'Real files inspected: three exports, every capture valid and every pre-check passed; the committed capture
+    replayed through the product''s reader with the device''s rails gives the recorded row of the measurement
+    table (tests/unit/test_data_ad3_led_v2_2026_12.py).'
+  - 'Published as measured, with the failed model checks: the evaluator''s verdict is false in all three campaigns,
+    the LED model not valid for these data.'
+  - 'The owner''s own measurements under CC BY 4.0 by the owner''s decision of 2026-11-27, applied in the start of
+    2026-12-11 on Issue #644.'
+dossier: docs/datasets/ad3-led-v2-2026-12.md
+reference_module: ad3_led_v2_2026_12
+reference_figure:
+  status: processed
+  residuals: false
+listing:
+  name: 'LED pairs, version 2 of the amplitude response, on an Analog Discovery 3 (Issue #633)'
+  kind: campaign exports (run records, measurement tables, evidence logs, plans, one raw capture) of the project's
+    own live campaigns
+samples:
+- path: CITATION.cff
+  sha256: 5b1f227b13ea447dd1125ebd4bd0b4979f3e43fb426a89d523cb959750b979b2
+  bytes: 624
+  derivation: written by the packager pbc.data.publish from data/publish/ad3-led-v2-2026-12.toml
+  test: tests/unit/test_data_ad3_led_v2_2026_12.py::test_ad3_led_v2_2026_12_sample_parses
+- path: README.md
+  sha256: c66399fbe904979ce14b039ea0f16e19faf6b6669a86a6dcee1699f88e065df0
+  bytes: 5826
+  derivation: written by the packager pbc.data.publish from data/publish/ad3-led-v2-2026-12.toml
+  test: tests/unit/test_data_ad3_led_v2_2026_12.py::test_ad3_led_v2_2026_12_sample_parses
+- path: exports/2026-12-08-led-v2-2v0-pair1/HEAD.txt
+  sha256: e6583326b5b22a2466443a0d14793f682bdee46ce961c0f73999bde744254959
+  bytes: 46
+  derivation: the export's file, byte for byte
+  test: tests/unit/test_data_ad3_led_v2_2026_12.py::test_ad3_led_v2_2026_12_sample_parses
+- path: exports/2026-12-08-led-v2-2v0-pair1/physics-lab-live-led-v2/evidence.json
+  sha256: 672d919bd23f7ac93144d3e9cac107ea19fe319a8c194e0b30008024d214c02d
+  bytes: 2972
+  derivation: the export's file, byte for byte
+  test: tests/unit/test_data_ad3_led_v2_2026_12.py::test_ad3_led_v2_2026_12_sample_parses
+- path: exports/2026-12-08-led-v2-2v0-pair1/physics-lab-live-led-v2/measurements.csv
+  sha256: e418b6487d5c510e69f4c17e6ee0222ccfef906e6e9c1ab836ed2efff4f2e678
+  bytes: 6701
+  derivation: the export's file, byte for byte
+  test: tests/unit/test_data_ad3_led_v2_2026_12.py::test_ad3_led_v2_2026_12_sample_parses
+- path: exports/2026-12-08-led-v2-2v0-pair1/physics-lab-live-led-v2/raw.csv
+  sha256: b5fc52fac62617b43d6d855ae5ee38821d6bca095280de2abb6311747e65f49c
+  bytes: 48275
+  derivation: the header and the rows with record in m030 of the export's file, line by line (pbc.data.publish); the original's SHA-256 in MANIFEST.tsv
+  test: tests/unit/test_data_ad3_led_v2_2026_12.py::test_ad3_led_v2_2026_12_sample_parses
+- path: exports/2026-12-08-led-v2-2v0-pair1/physics-lab-live-led-v2/run.json
+  sha256: 789bd052876c33d0016f4997d575e4d01087742891d5bad84c08a7633b04222d
+  bytes: 40008
+  derivation: the export's file with run.device.serial = AD3-001 (pbc.data.publish); the original's SHA-256 in MANIFEST.tsv
+  test: tests/unit/test_data_ad3_led_v2_2026_12.py::test_ad3_led_v2_2026_12_sample_parses
+- path: exports/2026-12-08-led-v2-2v0-pair1/plan-with-bench.toml
+  sha256: 9370ad2847c19de0ae64cfc6943eb038c6470781ffaa9abe4cc0259f6337b232
+  bytes: 2318
+  derivation: the export's file, byte for byte
+  test: tests/unit/test_data_ad3_led_v2_2026_12.py::test_ad3_led_v2_2026_12_sample_parses
+- path: exports/2026-12-08-led-v2-2v3-pair1/HEAD.txt
+  sha256: 7589e5075282d23a15fe5f123ef5f0da900921a6e4fe6822f7bc33ed244d41e5
+  bytes: 41
+  derivation: the export's file, byte for byte
+  test: tests/unit/test_data_ad3_led_v2_2026_12.py::test_ad3_led_v2_2026_12_sample_parses
+- path: exports/2026-12-08-led-v2-2v3-pair1/physics-lab-live-led-v2-2v3/evidence.json
+  sha256: 08668627dc37a6d5bc0465fc2b5970ef07f9ae71a788f7b1eb4a85b604c035fa
+  bytes: 2972
+  derivation: the export's file, byte for byte
+  test: tests/unit/test_data_ad3_led_v2_2026_12.py::test_ad3_led_v2_2026_12_sample_parses
+- path: exports/2026-12-08-led-v2-2v3-pair1/physics-lab-live-led-v2-2v3/measurements.csv
+  sha256: a8e6804b873a031a532f6577d32a7782f62c60943f1d732fde1307985ab3943f
+  bytes: 8045
+  derivation: the export's file, byte for byte
+  test: tests/unit/test_data_ad3_led_v2_2026_12.py::test_ad3_led_v2_2026_12_sample_parses
+- path: exports/2026-12-08-led-v2-2v3-pair1/physics-lab-live-led-v2-2v3/run.json
+  sha256: 13d977a90c7cdfb8287c6b4da3cd06035d4fd00e2d60dd67e5449323079c91af
+  bytes: 46354
+  derivation: the export's file with run.device.serial = AD3-001 (pbc.data.publish); the original's SHA-256 in MANIFEST.tsv
+  test: tests/unit/test_data_ad3_led_v2_2026_12.py::test_ad3_led_v2_2026_12_sample_parses
+- path: exports/2026-12-08-led-v2-2v3-pair1/plan-with-bench.toml
+  sha256: 9aa6e96e3e15f6c5e508ff6ace7c7cc75bdf69163be301d490a9663e945ab602
+  bytes: 2845
+  derivation: the export's file, byte for byte
+  test: tests/unit/test_data_ad3_led_v2_2026_12.py::test_ad3_led_v2_2026_12_sample_parses
+- path: exports/2026-12-08-led-v2-2v3-pair2/HEAD.txt
+  sha256: d1b6b413e2b50e67920ef930a805ef8b1b7a23522c47e157de770be85ad2eca4
+  bytes: 41
+  derivation: the export's file, byte for byte
+  test: tests/unit/test_data_ad3_led_v2_2026_12.py::test_ad3_led_v2_2026_12_sample_parses
+- path: exports/2026-12-08-led-v2-2v3-pair2/physics-lab-live-led-v2-2v3/evidence.json
+  sha256: 34075dd058297f182455a4a1f716d7c24f7e81223f0c10706abee3711488e562
+  bytes: 2972
+  derivation: the export's file, byte for byte
+  test: tests/unit/test_data_ad3_led_v2_2026_12.py::test_ad3_led_v2_2026_12_sample_parses
+- path: exports/2026-12-08-led-v2-2v3-pair2/physics-lab-live-led-v2-2v3/measurements.csv
+  sha256: 449354863ed54c0c6ef354c7c2a0f66f0ee99dfa258584d7d5161ced146ef654
+  bytes: 8039
+  derivation: the export's file, byte for byte
+  test: tests/unit/test_data_ad3_led_v2_2026_12.py::test_ad3_led_v2_2026_12_sample_parses
+- path: exports/2026-12-08-led-v2-2v3-pair2/physics-lab-live-led-v2-2v3/run.json
+  sha256: ebbfb14dab6ace7d843ce012ee9df71996723c01fa885bbec0cf0d6468de8ef5
+  bytes: 46346
+  derivation: the export's file with run.device.serial = AD3-001 (pbc.data.publish); the original's SHA-256 in MANIFEST.tsv
+  test: tests/unit/test_data_ad3_led_v2_2026_12.py::test_ad3_led_v2_2026_12_sample_parses
+- path: exports/2026-12-08-led-v2-2v3-pair2/plan-with-bench.toml
+  sha256: 9aa6e96e3e15f6c5e508ff6ace7c7cc75bdf69163be301d490a9663e945ab602
+  bytes: 2845
+  derivation: the export's file, byte for byte
+  test: tests/unit/test_data_ad3_led_v2_2026_12.py::test_ad3_led_v2_2026_12_sample_parses
+- path: MANIFEST.tsv
+  sha256: 0b28277d393d33d0cd510a77f6dffbe8aa7c8f443e93d2d1c892482e77b861b5
+  bytes: 2982
+  derivation: written by the packager (path, bytes, SHA-256, the original's SHA-256 where changed, and the derivation of every other file)
+  test: tests/unit/test_data_ad3_led_v2_2026_12.py::test_ad3_led_v2_2026_12_sample_parses
