@@ -1286,7 +1286,7 @@ def test_a_widget_script_that_reaches_out_or_stores_is_reported(
 
 
 _WIDGET = (
-    '<div id="w" data-enhancement><p>Static text.</p>'
+    '<div id="w" data-widget="w" data-enhancement><p>Static text.</p>'
     '<input id="control" type="range" min="0" max="3" value="1"></div>'
     '<script src="widgets/w.js"></script>'
 )
@@ -1306,6 +1306,30 @@ _WIDGET = (
             "'input', () => localStorage.setItem('k', 'v'));",
             "Storage.setItem(k, v)",
         ),
+        # Only from a control the widget inserts after its first control is
+        # operated: the drive operates controls added after the load too.
+        (
+            "document.getElementById('control').addEventListener('input', () => {"
+            " if (document.getElementById('later')) return;"
+            " const b = document.createElement('button'); b.id = 'later';"
+            " b.textContent = 'later';"
+            " b.addEventListener('click', () => localStorage.setItem('k', 'v'));"
+            " document.getElementById('w').append(b); });",
+            "Storage.setItem(k, v)",
+        ),
+        # Only from a control the widget adds once data it fetched after an
+        # operation arrive (a load button of on-demand data): the drive waits
+        # for the request before it looks for new controls.
+        (
+            "let asked = false;"
+            "document.getElementById('control').addEventListener('input', async () => {"
+            " if (asked) return; asked = true;"
+            " await (await fetch(new URL('widgets/w.js', document.baseURI))).text();"
+            " const b = document.createElement('button'); b.textContent = 'data';"
+            " b.addEventListener('click', () => localStorage.setItem('k', 'v'));"
+            " document.getElementById('w').append(b); });",
+            "Storage.setItem(k, v)",
+        ),
     ],
     ids=[
         "local-storage",
@@ -1314,6 +1338,8 @@ _WIDGET = (
         "cookie",
         "indexed-db",
         "on-input",
+        "from-an-inserted-control",
+        "from-a-control-after-fetched-data",
     ],
 )
 def test_a_widget_that_stores_something_is_reported(
@@ -1341,6 +1367,82 @@ def test_storage_the_page_itself_uses_is_not_blamed_on_the_widget(
         violations = site_checks.check_widgets_store_nothing(browser, server, site)
 
     assert violations == []
+
+
+# The site's own enhancement, shaped like the learner panel's suggestions:
+# each press of its button writes and inserts the next such button, as
+# "Ignore" does on a lesson page (the failure of the full run on 685ce80).
+_LEARNER_PANEL = (
+    '<div id="p" data-enhancement><button id="t">t</button></div>'
+    "<script>let n = 0; const press = (button) => button.addEventListener("
+    "'click', () => { localStorage.setItem('ignored', String(++n));"
+    " const next = document.createElement('button'); next.textContent = 'n';"
+    " press(next); button.after(next); });"
+    " press(document.getElementById('t'));</script>"
+)
+
+
+def test_controls_of_the_page_outside_a_widget_are_not_operated(
+    make_site: Site, browser: Browser
+):
+    # The learner panel writes, as intended, when its controls are pressed;
+    # the check operates widget controls only, so they are neither pressed
+    # nor blamed on the widget, also when they follow the widget's control.
+    site = make_site(
+        body=_WIDGET + _LEARNER_PANEL,
+        files={"widgets/w.js": "document.getElementById('w').dataset.on = '';"},
+    )
+
+    with served(site) as server:
+        violations = site_checks.check_widgets_store_nothing(browser, server, site)
+
+    assert violations == []
+
+
+def test_the_drive_operates_widget_controls_only(make_site: Site, browser: Browser):
+    site = make_site(body=_WIDGET + _LEARNER_PANEL)
+
+    with served(site) as server:
+        page = browser.new_page()
+        page.goto(server.url + "index.html")
+        count = site_checks.drive_controls(page)
+        written = page.evaluate("localStorage.getItem('ignored')")
+        page.close()
+
+    assert count == 1
+    assert written is None
+
+
+_ADD_OUTSIDE = (
+    "const b = document.createElement('button'); b.textContent = 'out';"
+    " b.addEventListener('click', () => localStorage.setItem('k', 'v'));"
+    " document.body.append(b);"
+)
+
+
+@pytest.mark.parametrize(
+    "script",
+    [
+        _ADD_OUTSIDE,
+        # Only once the widget's own control is operated.
+        "document.getElementById('control').addEventListener('input', () => {"
+        " if (!document.body.dataset.added) {"
+        " document.body.dataset.added = '1'; " + _ADD_OUTSIDE + " } });",
+    ],
+    ids=["on-load", "when-operated"],
+)
+def test_a_control_a_widget_adds_outside_its_element_is_reported(
+    make_site: Site, browser: Browser, script: str
+):
+    # A control outside the widget's element would escape the drive, which
+    # operates controls inside a widget's element only: it is reported.
+    site = make_site(body=_WIDGET, files={"widgets/w.js": script})
+
+    with served(site) as server:
+        violations = site_checks.check_widgets_store_nothing(browser, server, site)
+
+    assert rules(violations) == {"widget-storage"}
+    assert any("outside every widget's element" in v.detail for v in violations)
 
 
 def test_a_widget_that_only_draws_is_not_reported(make_site: Site, browser: Browser):

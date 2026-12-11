@@ -25,7 +25,7 @@ lesson:
   format: 2
   preview: fig-verdicts
   prerequisites:
-    lessons: [hamiltonian-mechanics, black-box-force-law]
+    lessons: [hamiltonian-mechanics]
     outside:
       - "Linear algebra: the null space of a matrix and the singular value decomposition"
       - "Large language models: a program that continues a text"

@@ -135,7 +135,8 @@ with $q''(x, y)$ the heat flux of the dies. Its assumptions:
 
 ### The plate equation as a finite-element system
 
-The weak form of the plate equation is that of the previous lesson with two
+The weak form of the plate equation is that of the lesson on finite elements
+with two
 new terms, and both are the mass matrix $M_{ij} = \int c\,\phi_i\phi_j\,dA$:
 with $c = \rho c t$ it stores heat, with $c = 1/R_\mathrm{base}$ it hands heat
 to the coolant at every point of the plate, as a convective edge does along

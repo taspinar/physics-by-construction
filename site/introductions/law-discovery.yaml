@@ -77,9 +77,11 @@ order:
     lessons with the test that matters most, whether a discovered law
     survives in a world that was not probed.
   - >-
-    The optional extensions, which sit after the path and are not part of it,
-    apply the same protocol to force laws in particular, from {slot:D1} to
-    {slot:D5}.
+    The optional extensions sit after the path and are not part of it.
+    {slot:D14} comes first because it continues {slot:MD4} directly: the
+    same equation discovery on noisy positions, and where differentiation
+    fails. {slot:D1} to {slot:D5} then apply the protocol of the path to
+    force laws in particular.
 
 method:
   - >-
@@ -121,12 +123,12 @@ capstone:
 
 next:
   - >-
-    The questions this path raises lead on in two directions. To ask how
-    scientific agents should be evaluated, with hidden test worlds, honest
-    baselines, and stated uncertainty, continue with {sequence:benchmarking}.
-    To ask how an investigation can be organised so that every conclusion
-    ties back to reproducible evidence, continue with
-    {sequence:autonomous-research}.
+    The questions this path raises lead on in two directions. To ask how an
+    investigation can be organised so that every conclusion ties back to
+    reproducible evidence, continue with {sequence:autonomous-research}. To
+    ask how scientific agents should be evaluated, with hidden test worlds,
+    honest baselines, and stated uncertainty, continue with
+    {sequence:benchmarking}, which builds on both.
   - >-
     The worlds of this path are those of {sequence:mechanics}, and the
     other physics courses supply more of them.

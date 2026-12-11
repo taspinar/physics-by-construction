@@ -283,7 +283,9 @@ def test_the_base_shows_its_own_neighbours_and_commit(made: Path):
     page = html(made / "base-site", "b", "mechanics")
 
     assert linked_titles(fact(page, "Previous")) == ["A"]
-    assert linked_titles(fact(page, "Next")) == ["C"]
+    # B ends the course and C (a Lean lesson) begins the next sequence: the
+    # border row also links the reading route (Issue #708).
+    assert linked_titles(fact(page, "Next")) == ["C", "reading route"]
     assert BASE_COMMIT.sha in page
     assert "pbc-context" not in page
 
@@ -300,7 +302,10 @@ def test_inserting_a_lesson_updates_the_neighbours_that_did_not_change(run: Run)
     assert run.executed == ["x"]
     # B was followed by C and is now followed by X; C was preceded by B.
     assert linked_titles(fact(html(out, "b", "mechanics"), "Next")) == ["X"]
-    assert linked_titles(fact(html(out, "c", "lean"), "Previous")) == ["X"]
+    assert linked_titles(fact(html(out, "c", "lean"), "Previous")) == [
+        "X",
+        "reading route",
+    ]
     assert linked_titles(fact(html(out, "a", "mechanics"), "Next")) == ["B"]
     path = (out / "path" / "index.html").read_text()
     assert "X" in re.findall(r">([^<]+)</a>", path)
@@ -319,7 +324,7 @@ def test_retitling_a_lesson_updates_every_unchanged_page_that_links_to_it(run: R
     first, last = html(out, "a", "mechanics"), html(out, "c", "lean")
     assert linked_titles(fact(first, "Next")) == ["Beta"]
     assert linked_titles(fact(first, "Related")) == ["Beta"]
-    assert linked_titles(fact(last, "Previous")) == ["Beta"]
+    assert linked_titles(fact(last, "Previous")) == ["Beta", "reading route"]
     assert linked_titles(fact(last, "Prerequisites")) == ["Beta"]
     assert "Beta" in (out / "path" / "index.html").read_text()
 

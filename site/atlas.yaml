@@ -480,7 +480,7 @@ concepts:
       uncertainty that the noise leaves.
   - id: equation-discovery
     area: law-discovery
-    slots: [MD3, MD4]
+    slots: [MD3, MD4, D14]
     explanation: >-
       Searching for a symbolic formula or a differential equation that
       reproduces the data.
@@ -547,11 +547,11 @@ concepts:
   # --- Reproducible research with agents
   - id: research-ideas-and-plans
     area: autonomous-research
-    slots: [RR1, RR2, RR8]
+    slots: [RR1, RR8]
     explanation: >-
-      Choosing a worthwhile research question among several, and planning its
-      investigation, with baselines, budgets, and success criteria declared
-      before anything runs.
+      Choosing a worthwhile research question among several, by its
+      feasibility, falsifiability, cost, and contribution, with every
+      decision and its reason kept.
   - id: evidence-and-literature
     area: autonomous-research
     slots: [RR3, RR8]
@@ -566,11 +566,17 @@ concepts:
       recorded and repeatable.
   - id: paper-reproduction
     area: autonomous-research
+    slots: [RR2, RR8]
+    explanation: >-
+      Reproducing a published physics result from a research plan declared
+      before anything runs: its hypotheses, positive control, baseline,
+      budgets, withheld tests, and success criteria.
+  - id: multi-agent-review
+    area: autonomous-research
     slots: [RR5, RR8]
     explanation: >-
       Investigating with several agents in bounded roles, reviewed
-      independently rather than by consensus, as in reproducing a published
-      physics result.
+      independently rather than by consensus.
   - id: follow-ups-and-reports
     area: autonomous-research
     slots: [RR6, RR7, RR8]

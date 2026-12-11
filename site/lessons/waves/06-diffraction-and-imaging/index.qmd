@@ -50,7 +50,8 @@ interfere.
 
 This lesson computes the patterns. The aperture is cut into many small pieces,
 each piece sends a wavelet, and the program adds the wavelets with their
-phases, as the previous lesson added the waves of two sources. No formula of a
+phases, as the lesson on interference and resonance added the waves of two
+sources. No formula of a
 pattern is used; the formulas for the zeros and the maxima are compared with
 afterwards. The lesson then turns to what diffraction does to an instrument:
 it sets the smallest angle a telescope can separate and the closest
@@ -113,7 +114,7 @@ $$
 $$
 
 Two slits a distance $d$ apart multiply this by the pattern of two sources
-of the previous lesson, $\cos^2(\pi d\sin\theta/\lambda)$, which adds zeros
+of the lesson on interference and resonance, $\cos^2(\pi d\sin\theta/\lambda)$, which adds zeros
 at $\sin\theta = (m + \tfrac12)\lambda/d$. On a flat screen at the distance $L$
 they are spaced by
 

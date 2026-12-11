@@ -8,7 +8,11 @@ Accepted with the approval of the planning of the change cycle
 [ADR 013](013-eight-courses-and-the-reference-curriculum.md): every course
 of the reference curriculum is a strand with the same identifier, created
 by the first feature that publishes a lesson of it, and the reference
-curriculum is declared data. Decision 2 stands.
+curriculum is declared data. Decision 2 stands, except that since the
+addendum of 2026-12-09 to ADR 013 decision 8 (Issue #708) `strand` and
+`order` no longer define previous and next: those follow the curriculum's
+order inside a course, a method path, or the Lean lessons; the directory
+and the address are unchanged.
 
 Date: 2026-10-09
 

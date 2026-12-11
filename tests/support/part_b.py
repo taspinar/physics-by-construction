@@ -113,7 +113,9 @@ LESSONS = (
         10,
         "mechanics",
         "",
-        "",
+        # Without a slot after F136; the extension slot D14 of law discovery
+        # since Issue #708 (the owner's decision of 2026-12-09).
+        "D14",
     ),
     Moved(
         "lessons/agents-llm/11-discovering-conservation-laws/index.qmd",

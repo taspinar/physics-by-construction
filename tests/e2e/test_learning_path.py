@@ -23,7 +23,13 @@ from support.site_server import SiteServer
 from pbc.authoring import DIFFICULTIES, METHODS, LearningPath
 from pbc.authoring.atlas import Atlas, AtlasManifest, connections
 from pbc.authoring.glossary import Glossary
-from pbc.authoring.path import PATH_PAGE, Lesson
+from pbc.authoring.path import (
+    COURSE_SEQUENCE,
+    LEAN_SEQUENCE,
+    PATH_PAGE,
+    PATH_SEQUENCE,
+    Lesson,
+)
 from pbc.authoring.website import introduced, introduction_page
 
 PATH = Path(PATH_PAGE).with_suffix(".html").as_posix()
@@ -125,7 +131,9 @@ def test_path_page_explains_previous_and_next(
 
     order = page.locator("main section#order").inner_text()
     assert "Previous and next" in order
-    assert "recommended teaching order" in order
+    assert "one teaching order" in order
+    assert "reading route" in order
+    assert "where one part ends and the next begins" in order
     assert "all you need first" in order
     assert "strand" not in order
 
@@ -192,19 +200,19 @@ def test_every_part_b_lesson_keeps_the_address_of_the_base_and_shows_its_new_slo
     if not moved.slot:
         assert "Slot" not in terms
         return
+    # The Slot row shows the label; the first row places the lesson in its
+    # method path, an extension as one (Issue #708).
     slot = header.locator("dd").nth(terms.index("Slot")).inner_text()
-    method_path = LESSON_PATH.curriculum.path(
-        LESSON_PATH.curriculum.slot(moved.slot).path
-    )
-    if LESSON_PATH.curriculum.slot(moved.slot).extension:
-        assert (
-            slot
-            == f"{moved.slot}, an optional extension of the path {method_path.title}"
-        )
+    assert slot == moved.slot
+    sequence = LESSON_PATH.sequence_of(lesson)
+    place = header.locator("dd").nth(terms.index("Method path")).inner_text()
+    if sequence.is_extension(lesson):
+        assert place == f"{sequence.title}, an optional extension"
     else:
-        core = len(LESSON_PATH.curriculum.core_in_path(method_path))
-        assert slot.startswith(f"{moved.slot}, number ")
-        assert f" of the {core} slots of the path {method_path.title}" in slot
+        core = sequence.core
+        assert place == (
+            f"{sequence.title}, lesson {core.index(lesson) + 1} of {len(core)}"
+        )
 
 
 @pytest.mark.parametrize("lesson", LESSON_PATH.lessons, ids=lambda lesson: lesson.id)
@@ -229,17 +237,23 @@ def test_lesson_header_shows_the_facts_of_the_path_with_links(
             strict=True,
         )
     )
-    # F156: the sequences of the lesson that have an introduction, by name.
-    home = [lesson.course]
-    slot = LESSON_PATH.slot_of(lesson)
-    if slot is not None and slot.path:
-        home.append(slot.path)
+    # F156: the sequences of the lesson that have an introduction, by name:
+    # its course and, when it is read in a method path or among the Lean
+    # lessons, that sequence (Issue #708).
+    sequence = LESSON_PATH.sequence_of(lesson)
+    in_course = sequence.kind == COURSE_SEQUENCE
+    home = [lesson.course] + ([] if in_course else [sequence.id])
     introduced_here = [item for item in home if item in INTRODUCED]
+    first = {
+        COURSE_SEQUENCE: "Course",
+        PATH_SEQUENCE: "Method path",
+        LEAN_SEQUENCE: "Lean lessons",
+    }[sequence.kind]
     # The visible rows, then those of the disclosure: every row the header
-    # had, none lost (F174).
+    # had, none lost (F174); the subject course of a lesson read elsewhere.
     visible = header.locator(":scope > dl > dt")
     assert [_plain(text) for text in visible.all_inner_texts()] == [
-        "Course",
+        first,
         "Methods",
         "Difficulty",
         "What you'll learn",
@@ -247,12 +261,13 @@ def test_lesson_header_shows_the_facts_of_the_path_with_links(
         "Next",
     ]
     assert list(rows) == [
-        "Course",
+        first,
         "Methods",
         "Difficulty",
         "What you'll learn",
         "Previous",
         "Next",
+        *([] if in_course else ["Course"]),
         *(["Slot"] if lesson.slot else []),
         *(["Introduction"] if introduced_here else []),
         "Prerequisites",
@@ -261,12 +276,25 @@ def test_lesson_header_shows_the_facts_of_the_path_with_links(
         *(["Connections"] if CONNECTIONS[lesson.id] else []),
     ]
 
+    # The place in the lesson's own sequence, counted among its own lessons.
     course = next(c for c in LESSON_PATH.courses if c.id == lesson.course)
-    in_course = LESSON_PATH.in_course(course)
-    assert rows["Course"].inner_text() == (
-        f"{course.title}, lesson {in_course.index(lesson) + 1} of {len(in_course)}"
-    )
-    assert _hrefs(rows["Course"], "a") == [f"{server.url}{PATH}#course-{course.id}"]
+    anchor = {
+        COURSE_SEQUENCE: f"course-{sequence.id}",
+        PATH_SEQUENCE: f"path-{sequence.id}",
+        LEAN_SEQUENCE: "lean",
+    }[sequence.kind]
+    place = rows[first].inner_text()
+    if sequence.is_extension(lesson):
+        assert place == f"{sequence.title}, an optional extension"
+    else:
+        core = sequence.core
+        assert place == (
+            f"{sequence.title}, lesson {core.index(lesson) + 1} of {len(core)}"
+        )
+    assert _hrefs(rows[first], "a") == [f"{server.url}{PATH}#{anchor}"]
+    if not in_course:
+        assert rows["Course"].inner_text() == course.title
+        assert _hrefs(rows["Course"], "a") == [f"{server.url}{PATH}#course-{course.id}"]
 
     if introduced_here:
         assert _hrefs(rows["Introduction"], "a") == [
@@ -334,9 +362,19 @@ def test_lesson_header_shows_the_facts_of_the_path_with_links(
         if neighbour is None:
             assert "none" in rows[name].inner_text()
             assert _hrefs(rows[name], "a") == [server.url + PATH + "#order"]
-        else:
+        elif LESSON_PATH.sequence_of(neighbour) == sequence:
             assert rows[name].inner_text() == neighbour.title
             assert _hrefs(rows[name], "a") == [server.url + built(neighbour)]
+        else:
+            # At the border of a course or path: the neighbour on the
+            # reading route, and the words that say a part ends (Issue #708).
+            text = _plain(rows[name].inner_text())
+            assert text.startswith(f"{_plain(neighbour.title)}: ")
+            assert ("ends here" if name == "Next" else "begins here") in text
+            assert _hrefs(rows[name], "a") == [
+                server.url + built(neighbour),
+                server.url + PATH + "#order",
+            ]
 
     # The same previous and next lesson end the page: the last element of
     # main, after the last section and whatever follows its cell (F174).

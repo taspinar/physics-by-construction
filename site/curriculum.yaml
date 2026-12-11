@@ -2,7 +2,10 @@
 #
 # One line per slot, in teaching order within its home. A slot's home is a
 # course (`course`), a method path (`path`, with its `position`), or, for the
-# one Lean slot, the strand `lean`. A slot of a method path may carry
+# one Lean slot, the strand `lean`. The order of the lines is the one
+# didactic order of a course or a path that every page shows, Previous and
+# Next included (Issue #708); a capstone is the last slot of its course and
+# the last core slot of its path. A slot of a method path may carry
 # `extension: true`: optional depth, listed after the path's core slots and
 # never counted with them (ADR 022). This file holds nothing that a lesson's
 # front matter holds; a lesson says which slot it fills with `lesson.slot`.
@@ -23,8 +26,8 @@ courses:
 paths:
   - {id: reasoning, title: "Reliable scientific agents and experiment automation"}
   - {id: law-discovery, title: "Physical model discovery through active experiments"}
-  - {id: benchmarking, title: "Scientific agent evaluation and improvement"}
   - {id: autonomous-research, title: "Reproducible research with agents"}
+  - {id: benchmarking, title: "Scientific agent evaluation and improvement"}
 
 slots:
   # mechanics
@@ -52,22 +55,22 @@ slots:
   - {label: T3, title: "Entropy and thermodynamic equilibrium", course: thermodynamics, kind: lesson}
   - {label: T4, title: "Ising model and phase transitions", course: thermodynamics, kind: lesson}
   - {label: T5, title: "Molecular dynamics", course: thermodynamics, kind: lesson}
-  - {label: T6, title: "Heat conduction and diffusion", course: thermodynamics, kind: lesson}
   - {label: T9, title: "Heat engines and thermodynamic cycles", course: thermodynamics, kind: lesson}
+  - {label: T6, title: "Heat conduction and diffusion", course: thermodynamics, kind: lesson}
   - {label: T10, title: "From finite differences to finite elements and meshes", course: thermodynamics, kind: lesson}
-  - {label: T11, title: "Applied capstone: thermal engineering of an AI accelerator", course: thermodynamics, kind: applied capstone}
   - {label: T7, title: "Experimental: heat transfer measurements", course: thermodynamics, kind: measured-data lab}
   - {label: T8, title: "Experimental: Brownian motion tracking", course: thermodynamics, kind: measured-data lab}
+  - {label: T11, title: "Applied capstone: thermal engineering of an AI accelerator", course: thermodynamics, kind: applied capstone}
   # waves
   - {label: W1, title: "The wave equation", course: waves, kind: lesson}
   - {label: W2, title: "Interference and resonance", course: waves, kind: lesson}
+  - {label: W9, title: "Sound waves, resonance, and the Doppler effect", course: waves, kind: lesson}
   - {label: W3, title: "Refraction and Snell's law", course: waves, kind: lesson}
   - {label: W4, title: "Polarisation and Malus's law", course: waves, kind: lesson}
   - {label: W5, title: "Diffraction and imaging", course: waves, kind: lesson}
   - {label: W6, title: "Inverse optics", course: waves, kind: lesson}
-  - {label: W9, title: "Sound waves, resonance, and the Doppler effect", course: waves, kind: lesson}
-  - {label: W7, title: "Experimental: real optical diffraction images", course: waves, kind: measured-data lab}
   - {label: W8, title: "Experimental: wave flume measurements", course: waves, kind: measured-data lab}
+  - {label: W7, title: "Experimental: real optical diffraction images", course: waves, kind: measured-data lab}
   # electromagnetism
   - {label: EM1, title: "Coulomb's law and electric fields", course: electromagnetism, kind: lesson}
   - {label: EM2, title: "Lorentz force and charged particles", course: electromagnetism, kind: lesson}
@@ -75,19 +78,19 @@ slots:
   - {label: EM4, title: "Maxwell's equations and FDTD", course: electromagnetism, kind: lesson}
   - {label: EM5, title: "RLC circuits and resonance", course: electromagnetism, kind: lesson}
   - {label: EM6, title: "Waveguides and electromagnetic resonances", course: electromagnetism, kind: lesson}
-  - {label: EM7, title: "Experimental: microwave S-parameters", course: electromagnetism, kind: measured-data lab}
   - {label: EM8, title: "Experimental: real RLC circuit measurements", course: electromagnetism, kind: measured-data lab}
+  - {label: EM7, title: "Experimental: microwave S-parameters", course: electromagnetism, kind: measured-data lab}
   - {label: EM9, title: "Applied capstone: adaptive phased-array beam steering", course: electromagnetism, kind: applied capstone}
   # fluids
   - {label: FL1, title: "Advection and diffusion", course: fluids, kind: lesson}
-  - {label: FL2, title: "Navier-Stokes fundamentals", course: fluids, kind: lesson}
-  - {label: FL3, title: "Vortex formation and flow around obstacles", course: fluids, kind: lesson}
   - {label: FL4, title: "Shock waves and Burgers' equation", course: fluids, kind: lesson}
   - {label: FL9, title: "Finite-volume methods and conservation laws", course: fluids, kind: lesson}
   - {label: FL5, title: "Shallow-water equations", course: fluids, kind: lesson}
+  - {label: FL2, title: "Navier-Stokes fundamentals", course: fluids, kind: lesson}
+  - {label: FL3, title: "Vortex formation and flow around obstacles", course: fluids, kind: lesson}
   - {label: FL6, title: "Particle-based fluid simulation", course: fluids, kind: lesson}
-  - {label: FL7, title: "Experimental: particle image velocimetry", course: fluids, kind: measured-data lab}
   - {label: FL8, title: "Experimental: real turbulence or flow measurements", course: fluids, kind: measured-data lab}
+  - {label: FL7, title: "Experimental: particle image velocimetry", course: fluids, kind: measured-data lab}
   - {label: FL10, title: "Applied capstone: reconstructing the 2025 Kamchatka tsunami", course: fluids, kind: applied capstone}
   # quantum
   - {label: Q1, title: "Schrödinger equation", course: quantum, kind: lesson}
@@ -96,8 +99,8 @@ slots:
   - {label: Q4, title: "Spin and Stern-Gerlach measurements", course: quantum, kind: lesson}
   - {label: Q5, title: "Quantum entanglement, Bell and CHSH", course: quantum, kind: lesson}
   - {label: Q6, title: "Open quantum systems and decoherence", course: quantum, kind: lesson}
-  - {label: Q7, title: "Experimental: atomic spectroscopy", course: quantum, kind: measured-data lab}
   - {label: Q8, title: "Experimental: quantum measurement statistics", course: quantum, kind: measured-data lab}
+  - {label: Q7, title: "Experimental: atomic spectroscopy", course: quantum, kind: measured-data lab}
   # astrophysics
   - {label: AST1, title: "Three-body problem", course: astrophysics, kind: lesson}
   - {label: AST2, title: "Modified gravity", course: astrophysics, kind: lesson}
@@ -140,18 +143,11 @@ slots:
   - {label: MD8, title: "Active experimental design", path: law-discovery, position: 8, kind: lesson}
   - {label: MD9, title: "Generalisation across signals, regimes, and systems", path: law-discovery, position: 9, kind: lesson}
   - {label: MD10, title: "Capstone: System Discovery Lab", path: law-discovery, position: 10, kind: product capstone}
-  - {label: D1, title: "Black-box physics: discovering force laws", path: law-discovery, position: 11, kind: lesson, extension: true}
-  - {label: D3, title: "Discovering modified physical laws", path: law-discovery, position: 12, kind: lesson, extension: true}
-  - {label: D4, title: "Discovering gravity from experiments", path: law-discovery, position: 13, kind: lesson, extension: true}
-  - {label: D5, title: "Unknown physical worlds", path: law-discovery, position: 14, kind: lesson, extension: true}
-  # benchmarking
-  - {label: AE1, title: "Defining scientific quality", path: benchmarking, position: 1, kind: lesson}
-  - {label: AE2, title: "Building tasks and hidden test worlds", path: benchmarking, position: 2, kind: lesson}
-  - {label: AE3, title: "Fair baselines and comparison protocols", path: benchmarking, position: 3, kind: lesson}
-  - {label: AE4, title: "Independent scoring, sealed evaluation, and provenance", path: benchmarking, position: 4, kind: lesson}
-  - {label: AE5, title: "Robustness and statistical uncertainty", path: benchmarking, position: 5, kind: lesson}
-  - {label: AE6, title: "Failure analysis, reviewer evaluation, and regressions", path: benchmarking, position: 6, kind: lesson}
-  - {label: AE7, title: "Capstone: Scientific Agent Testbench", path: benchmarking, position: 7, kind: product capstone}
+  - {label: D14, title: "Equations from noisy trajectories", path: law-discovery, position: 11, kind: lesson, extension: true}
+  - {label: D1, title: "Black-box physics: discovering force laws", path: law-discovery, position: 12, kind: lesson, extension: true}
+  - {label: D3, title: "Discovering modified physical laws", path: law-discovery, position: 13, kind: lesson, extension: true}
+  - {label: D4, title: "Discovering gravity from experiments", path: law-discovery, position: 14, kind: lesson, extension: true}
+  - {label: D5, title: "Unknown physical worlds", path: law-discovery, position: 15, kind: lesson, extension: true}
   # autonomous-research
   - {label: RR1, title: "Generating and selecting research ideas", path: autonomous-research, position: 1, kind: lesson}
   - {label: RR2, title: "From a question or publication to a research plan", path: autonomous-research, position: 2, kind: lesson}
@@ -162,5 +158,13 @@ slots:
   - {label: RR7, title: "Independently checkable reports and research memory", path: autonomous-research, position: 7, kind: lesson}
   - {label: RR8, title: "Capstone: Scientific Research Workspace", path: autonomous-research, position: 8, kind: product capstone}
   - {label: R5, title: "Agent-driven materials discovery", path: autonomous-research, position: 9, kind: lesson, extension: true}
+  # benchmarking
+  - {label: AE1, title: "Defining scientific quality", path: benchmarking, position: 1, kind: lesson}
+  - {label: AE2, title: "Building tasks and hidden test worlds", path: benchmarking, position: 2, kind: lesson}
+  - {label: AE3, title: "Fair baselines and comparison protocols", path: benchmarking, position: 3, kind: lesson}
+  - {label: AE4, title: "Independent scoring, sealed evaluation, and provenance", path: benchmarking, position: 4, kind: lesson}
+  - {label: AE5, title: "Robustness and statistical uncertainty", path: benchmarking, position: 5, kind: lesson}
+  - {label: AE6, title: "Failure analysis, reviewer evaluation, and regressions", path: benchmarking, position: 6, kind: lesson}
+  - {label: AE7, title: "Capstone: Scientific Agent Testbench", path: benchmarking, position: 7, kind: product capstone}
   # the Lean slot
   - {label: L1, title: "Proving what the simulation showed", strand: lean, kind: lesson}

@@ -2265,42 +2265,158 @@ _RECORD_STORAGE_WRITES = """
 # Keys that move every kind of native control: radio buttons and sliders,
 # selects, and (with Enter and Space) buttons.
 _CONTROL_KEYS = ("ArrowRight", "ArrowDown", "End", "ArrowLeft", "ArrowUp", "Home")
-_CONTROLS = f"{ENHANCEMENT} :is(input, select, textarea, button, summary, [tabindex])"
+# The element of a widget (docs/authoring.md, "Widgets"): the container whose
+# ``data-widget`` names the module that enhances it. Everything a widget
+# shows, its controls among them, is inside it. The site's own enhancements
+# (the learner panel, the recommendations, the completion box, the progress
+# controls, the search) declare ``data-enhancement`` but no ``data-widget``.
+WIDGET = "[data-widget]"
+_CONTROL = ":is(input, select, textarea, button, summary, [tabindex])"
+# The controls of the widgets: every control inside a widget's element, also
+# one the widget adds to it after the load.
+_WIDGET_CONTROLS = f"{WIDGET} {_CONTROL}"
+# How many controls of the page are outside every widget's element.
+_CONTROLS_OUTSIDE_WIDGETS = (
+    f"() => document.querySelectorAll('{_CONTROL}:not({WIDGET} *)').length"
+)
+# Runs before any script of the page. Marks every element that a script of
+# the widgets directory creates (its URL is in the call stack of
+# ``createElement`` or ``createElementNS``), so that a control a widget adds
+# to the page while it is operated can be found wherever it is put.
+_MARK_WIDGET_ELEMENTS = f"""
+() => {{
+  for (const name of ["createElement", "createElementNS"]) {{
+    const original = Document.prototype[name];
+    Document.prototype[name] = function (...args) {{
+      const element = original.apply(this, args);
+      if (/\\/{WIDGETS}\\/[^/]+\\.js/.test(new Error().stack)) {{
+        element.__pbcByWidget = true;
+      }}
+      return element;
+    }};
+  }}
+}}
+"""
+# The controls in the page that a widget script created and that are
+# outside every widget's element.
+_WIDGET_CONTROLS_OUTSIDE = f"""
+() => [...document.querySelectorAll('{_CONTROL}')]
+  .filter((element) => element.__pbcByWidget && !element.closest('{WIDGET}'))
+  .map((element) => element.outerHTML.slice(0, 80))
+"""
+# How many rounds drive_controls runs at most: each operates the controls
+# the rounds before it inserted.
+_CONTROL_ROUNDS = 5
+# After a round, how long drive_controls waits at most for the requests the
+# round started (a widget's on-demand data), and then for the page to settle.
+_ROUND_REQUESTS_MS = 10_000
+_ROUND_SETTLE_MS = 100
 
 
-def drive_controls(page: Page, selector: str = _CONTROLS) -> int:
-    """Operate every control of the declared enhancements with the keyboard,
-    as a reader would; returns how many controls there were."""
-    controls = page.locator(selector)
-    count = controls.count()
-    for index in range(count):
-        control = controls.nth(index)
-        if not control.is_visible():
-            continue
-        control.focus()
-        for key in _CONTROL_KEYS:
-            page.keyboard.press(key)
-        tag = control.evaluate("element => element.localName")
-        if tag in ("button", "summary"):
-            page.keyboard.press("Enter")
-            page.keyboard.press("Space")
+def drive_controls(
+    page: Page, selector: str = _WIDGET_CONTROLS, rounds: int = _CONTROL_ROUNDS
+) -> int:
+    """Operate every control of the widgets with the keyboard, as a reader
+    would; returns how many controls were found.
+
+    The drive goes in rounds. The first operates the controls the widgets
+    have once the page is loaded, each once; every later round operates, once
+    each, the controls that the earlier rounds added to a widget (a widget
+    that adds a button when its slider moves), until a round finds no new
+    control or ``rounds`` have run. After a round, the drive waits for the
+    requests it started (the on-demand data a load button asks for, whose
+    controls the widget adds when it arrives) to finish, and lets the page
+    settle, before it looks for new controls. A control is marked as
+    operated on the element itself, never by its position: operating one
+    can insert others
+    before the rest, and counting by position would then skip some. A control
+    that operating an earlier one removed, or that is not visible, is
+    skipped. Controls outside a widget's element (the learner panel and its
+    suggestions, the completion box) are never operated: their writes are
+    the site's, intended, and tested with the learner state."""
+    pending: set = set()
+
+    def started(request) -> None:
+        pending.add(request)
+
+    def ended(request) -> None:
+        pending.discard(request)
+
+    listeners = {"request": started, "requestfinished": ended, "requestfailed": ended}
+    for event, listener in listeners.items():
+        page.on(event, listener)
+    try:
+        return _drive_rounds(page, selector, rounds, pending)
+    finally:
+        for event, listener in listeners.items():
+            page.remove_listener(event, listener)
+
+
+def _drive_rounds(page: Page, selector: str, rounds: int, pending: set) -> int:
+    count = 0
+    for _ in range(rounds):
+        controls = [
+            control
+            for control in page.locator(selector).element_handles()
+            if not control.evaluate("element => element.__pbcDriven === true")
+        ]
+        if not controls:
+            break
+        count += len(controls)
+        for control in controls:
+            control.evaluate("element => { element.__pbcDriven = true; }")
+            if not control.is_visible():
+                continue
+            control.focus()
+            for key in _CONTROL_KEYS:
+                page.keyboard.press(key)
+            tag = control.evaluate("element => element.localName")
+            if tag in ("button", "summary"):
+                page.keyboard.press("Enter")
+                page.keyboard.press("Space")
+        waited = 0
+        while pending and waited < _ROUND_REQUESTS_MS:
+            page.wait_for_timeout(50)
+            waited += 50
+        page.wait_for_timeout(_ROUND_SETTLE_MS)
     return count
+
+
+@dataclass(frozen=True)
+class _StorageActivity:
+    """What a page did to browser storage: the writes while it loaded, the
+    writes while its widget controls were operated, the entries left in Web
+    Storage and the cookies; how many controls it has outside every widget's
+    element once it is loaded, before any control is operated (operating
+    them makes the site's search add a control of its own); and the controls
+    a widget script created that are outside every widget's element after
+    the drive."""
+
+    on_load: Counter
+    while_operated: Counter
+    left: Counter
+    controls_outside: int
+    widget_controls_outside: list[str]
 
 
 def _storage_activity(
     browser: Browser, server: SiteServer, url: str, with_widgets: bool
-) -> tuple[Counter, Counter]:
-    """Load the page, operate the controls of its enhancements, and return
-    the writes recorded and the entries left in Web Storage and cookies."""
+) -> _StorageActivity:
+    """Load the page, operate the controls of its widgets, and return what
+    it did to browser storage."""
     with _context(browser, server, lambda url: None, viewport=DESKTOP) as context:
         context.add_init_script(f"({_RECORD_STORAGE_WRITES})()")
+        context.add_init_script(f"({_MARK_WIDGET_ELEMENTS})()")
         if not with_widgets:
             context.route(f"**/{WIDGETS}/*.js", lambda route: route.abort())
         page = context.new_page()
         page.goto(url, wait_until="networkidle")
+        loaded = len(page.evaluate("window.__storageWrites"))
+        controls_outside = page.evaluate(_CONTROLS_OUTSIDE_WIDGETS)
         drive_controls(page)
         page.wait_for_timeout(100)
-        writes = Counter(page.evaluate("window.__storageWrites"))
+        writes = page.evaluate("window.__storageWrites")
+        widget_controls_outside = page.evaluate(_WIDGET_CONTROLS_OUTSIDE)
         left = Counter(
             "entry " + key
             for key in page.evaluate(
@@ -2309,36 +2425,86 @@ def _storage_activity(
         )
         left += Counter("cookie " + cookie["name"] for cookie in context.cookies())
         page.close()
-    return writes, left
+    return _StorageActivity(
+        Counter(writes[:loaded]),
+        Counter(writes[loaded:]),
+        left,
+        controls_outside,
+        widget_controls_outside,
+    )
+
+
+def _has_widget(html: str) -> bool:
+    """Whether a page of the built site declares a widget or loads a script
+    of the widgets directory."""
+    return "data-widget" in html or f"{WIDGETS}/" in html
 
 
 def check_widgets_store_nothing(
     browser: Browser, server: SiteServer, site_dir: Path
 ) -> list[Violation]:
-    """Loading a page with an enhancement and operating its controls writes
-    no cookie and nothing to Web Storage, IndexedDB, the Cache API, or a
-    service worker, beyond what the page does without its widget scripts.
+    """Loading a page with a widget and operating the widget's controls
+    writes no cookie and nothing to Web Storage, IndexedDB, the Cache API, or
+    a service worker.
 
-    The writes are recorded as they happen, so a widget that writes and then
-    clears its entry is caught too. The baseline is the same page with the
-    scripts in ``widgets/`` blocked, because the site generator's own scripts
-    keep a little state of their own; the widget must add nothing to it.
+    The page is every page that declares a widget (``data-widget``) or loads
+    a script of ``widgets/``. The writes are recorded as they happen, so a
+    widget that writes and then clears its entry is caught too. Three
+    assertions:
+
+    - While the widget controls are operated, nothing is written at all. Only
+      widget controls are operated (``drive_controls``), so a write then is
+      the widget's, or the site's in answer to the widget.
+    - While the page loads, and in what it leaves, the page with its widget
+      scripts writes nothing beyond the same page with the scripts in
+      ``widgets/`` blocked: the site generator's own scripts keep a little
+      state of their own; the widget must add nothing to it.
+    - No control of a widget escapes the drive: once the page is loaded, it
+      has as many controls outside every widget's element with the widget
+      scripts as without them; and after the drive, no control that a widget
+      script created (``createElement``, ``createElementNS``) is outside
+      every widget's element.
     """
     violations = []
     for name, url in _urls(site_dir, server):
-        if "data-enhancement" not in (site_dir / name).read_text(encoding="utf-8"):
+        if not _has_widget((site_dir / name).read_text(encoding="utf-8")):
             continue
-        writes, left = _storage_activity(browser, server, url, with_widgets=True)
-        base_writes, base_left = _storage_activity(
-            browser, server, url, with_widgets=False
-        )
+        activity = _storage_activity(browser, server, url, with_widgets=True)
+        base = _storage_activity(browser, server, url, with_widgets=False)
+        violations += [
+            Violation("widget-storage", name, f"writes {write} while operated")
+            for write in activity.while_operated.elements()
+        ]
         violations += [
             Violation("widget-storage", name, f"writes {write}")
-            for write in (writes - base_writes).elements()
+            for write in (
+                activity.on_load - base.on_load - base.while_operated
+            ).elements()
         ]
         violations += [
             Violation("widget-storage", name, f"leaves {entry}")
-            for entry in (left - base_left).elements()
+            for entry in (activity.left - base.left).elements()
+        ]
+        if activity.controls_outside != base.controls_outside:
+            violations.append(
+                Violation(
+                    "widget-storage",
+                    name,
+                    f"{activity.controls_outside - base.controls_outside} controls"
+                    " outside every widget's element appear only with the widget"
+                    f" scripts; a widget's controls belong inside its {WIDGET}"
+                    " element, the only place the check operates them",
+                )
+            )
+        violations += [
+            Violation(
+                "widget-storage",
+                name,
+                f"a control a widget created is outside every widget's element:"
+                f" {control}; a widget's controls belong inside its {WIDGET}"
+                " element, the only place the check operates them",
+            )
+            for control in activity.widget_controls_outside
         ]
     return violations
 

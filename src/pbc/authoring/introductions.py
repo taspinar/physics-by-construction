@@ -40,6 +40,8 @@ from pbc.authoring.atlas import Atlas, AtlasSection, AtlasSequence, Row
 from pbc.authoring.glossary import GLOSSARY_PAGE, Glossary, split_outside
 from pbc.authoring.path import (
     COURSES,
+    LEAN_ID,
+    LEAN_TITLE,
     PATH_PAGE,
     Curriculum,
     Lesson,
@@ -97,10 +99,11 @@ _COUNT = re.compile(
 
 
 def sequence_ids(curriculum: Curriculum) -> tuple[str, ...]:
-    """The identifiers of the courses and method paths. Raises
-    ``ValueError`` when two sequences share one: the address of an
-    introduction is the identifier alone."""
+    """The identifiers of the courses, the method paths, and the Lean
+    lessons (Issue #708). Raises ``ValueError`` when two sequences share
+    one: the address of an introduction is the identifier alone."""
     found = [course.id for course in COURSES] + [p.id for p in curriculum.paths]
+    found.append(LEAN_ID)
     twice = sorted({item for item in found if found.count(item) > 1})
     if twice:
         raise ValueError(
@@ -217,7 +220,10 @@ def introduction_problems(
     except ValueError as error:
         return [*found, str(error)]
     if sequence_id not in sequences:
-        found.append(f"{where}: {sequence_id!r} is neither a course nor a method path")
+        found.append(
+            f"{where}: {sequence_id!r} is neither a course, a method path,"
+            " nor the Lean lessons"
+        )
     if "sequence" in data and data["sequence"] != sequence_id:
         found.append(
             f"{where}: 'sequence' is {data['sequence']!r}; it names the file's"
@@ -328,9 +334,11 @@ def page_source_problems(site: Path) -> list[str]:
         for item in sorted(pages - files)
     ]
     curriculum = Curriculum.read(site)
-    titles = {course.id: course.title for course in COURSES} | {
-        method_path.id: method_path.title for method_path in curriculum.paths
-    }
+    titles = (
+        {course.id: course.title for course in COURSES}
+        | {method_path.id: method_path.title for method_path in curriculum.paths}
+        | {LEAN_ID: LEAN_TITLE}
+    )
     for item in sorted(files & pages & titles.keys()):
         found += _title_problems(site, item, titles[item])
     known = set(sequence_ids(curriculum))
@@ -574,13 +582,20 @@ class IntroductionContent:
 
     def _kicker(self) -> str:
         sequence = self.sequence
+        if not sequence.part:
+            return "Beyond the curriculum, the Lean lessons"
         kind = "Course" if sequence.part == "A" else "Method path"
         return f"Part {sequence.part}, {kind} {sequence.number}"
 
     def _head(self) -> str:
         sequence = self.sequence
         section = AtlasSection(self.atlas, self.page)
-        image = section._image(sequence, "panel", eager=True)
+        # The Lean lessons have no illustration: their head is the text alone.
+        image = (
+            section._image(sequence, "panel", eager=True)
+            if sequence.illustration
+            else ""
+        )
         home = html.escape(page_href(self.page, "index.qmd"))
         atlas = html.escape(page_href(self.page, PATH_PAGE, sequence.anchor))
         title = html.escape(sequence.title)
@@ -591,19 +606,18 @@ class IntroductionContent:
             f'<li><span aria-current="page">{title}</span></li>'
             "</ol></nav>"
         )
-        return "\n".join(
-            [
-                "```{=html}",
-                crumbs,
-                '<div class="intro-head">',
-                f'<figure class="intro-figure">{image}</figure>',
-                "<div>",
-                f'<p class="intro-kicker">{html.escape(self._kicker())}</p>',
-                f'<p class="intro-description">{html.escape(sequence.description)}</p>',
-                "</div></div>",
-                "```",
-            ]
-        )
+        lines = [
+            "```{=html}",
+            crumbs,
+            '<div class="intro-head">',
+            f'<figure class="intro-figure">{image}</figure>' if image else "",
+            "<div>",
+            f'<p class="intro-kicker">{html.escape(self._kicker())}</p>',
+            f'<p class="intro-description">{html.escape(sequence.description)}</p>',
+            "</div></div>",
+            "```",
+        ]
+        return "\n".join(line for line in lines if line)
 
     def markdown(self) -> str:
         """The whole page below its title (the ``title`` of the page source,

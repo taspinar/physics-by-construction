@@ -402,7 +402,8 @@ it, unlike a pulse on a line.
   between nodes by construction; a general geometry needs sub-cell models.
 - **No open boundaries.** Waves reflect from the conducting walls. Real
   solvers surround the grid by an absorbing layer (a perfectly matched
-  layer); the next lesson uses a simpler graded conductivity.
+  layer); the lesson on waveguides and antennas uses a simpler graded
+  conductivity.
 - **Ideal materials.** No dispersion, loss, or magnetism in the dielectrics,
   and perfect conductors; no comparison with a measurement.
 
