@@ -18,12 +18,12 @@ dependencies = [
 # The live client of pbc.agents for the default provider (ADR 004). Only a
 # learner who runs an agent lesson with their own key installs it; the site
 # build and CI never do.
-openai = ["openai>=3.57.0"]
+openai = ["openai>=3.65.0"]
 # The live client of pbc.agents for Claude (pbc.agents.clients.anthropic,
 # #615): the provider's own SDK, installed the same way and never by the
 # site build or CI. The client of a local model (pbc.agents.clients.local)
 # reuses the openai group and needs nothing more.
-anthropic = ["anthropic>=2.13.0"]
+anthropic = ["anthropic>=2.17.0"]
 # The Autonomous Physics Lab (docs/products.md, question 19): what the
 # product's optional routes need beyond the default environment, one group
 # per product. Its live agent route uses a provider SDK (OpenAI, Claude, or
@@ -32,7 +32,7 @@ anthropic = ["anthropic>=2.13.0"]
 # and its local interface need nothing beyond the default environment. Only
 # a learner who runs an optional route installs it; the site build and CI
 # never do.
-physics-lab = ["anthropic>=2.13.0", "openai>=3.57.0"]
+physics-lab = ["anthropic>=2.17.0", "openai>=3.65.0"]
 
 [project.urls]
 Homepage = "https://taspinar.github.io/physics-by-construction/"
@@ -51,8 +51,8 @@ dev = [
     "nbclient>=0.11",
     "nbformat>=5.11",
     # Built-site checks: headless browser and the axe-core accessibility scan
-    "playwright>=1.65.2",
-    "axe-playwright-python>=0.1.8",
+    "playwright>=1.65.3",
+    "axe-playwright-python>=0.1.10",
 ]
 
 [build-system]
