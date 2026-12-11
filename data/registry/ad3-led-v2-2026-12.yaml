@@ -95,7 +95,7 @@ uncertainty: 'The standard errors the product recorded (the phasor fits of each 
   the characteristic''s standard errors describe a model the data reject. The factory calibration error is
   unknown and not included.'
 size:
-  description: 'The repository holds 19 files, 230,252 bytes (the records and tables of the three campaigns, their
+  description: 'The repository holds 19 files, 230,228 bytes (the records and tables of the three campaigns, their
     plans and commits, the replay''s capture, MANIFEST.tsv, README.md, CITATION.cff). The archive holds all 30
     files of the three exports, 2,652,459 bytes compressed (11,335,684 bytes unpacked).'
 format: CSV (plain text), JSON, TOML, Markdown, SVG, plain text; the archive a ZIP of the same

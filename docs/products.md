@@ -1991,8 +1991,9 @@ the repository keeps the records and tables and, as the replay's sample,
 one raw capture per dataset, chosen by a rule that depends on no result
 (the first capture of run 1's blind-transfer; the first capture of the LED
 series of run 1). The complete folders go to two Zenodo archives that the
-owner reserves and publishes; until then the DOI is a placeholder in the
-declarations, the cards, and the tests. The device's serial number is
+owner reserved on 2026-12-11 (10.5281/zenodo.25084912 and
+10.5281/zenodo.25084716) and publishes; the declarations, the cards, and
+the tests carry these DOIs. The device's serial number is
 replaced by `AD3-001` in the LED files; the blind sessions already wrote
 it so. CI replays each sampled capture through the product's reader with
 the device's rails and gets the recorded reading to 1e-9 relative, and no

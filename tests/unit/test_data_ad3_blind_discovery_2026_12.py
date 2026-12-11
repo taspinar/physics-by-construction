@@ -26,8 +26,8 @@ SAMPLE = SAMPLES_DIR / blind.DATASET
 ROOT = SAMPLES_DIR.parents[1]
 DECLARATION = ROOT / "data" / "publish" / f"{blind.DATASET}.toml"
 CARD = REGISTRY_DIR / f"{blind.DATASET}.yaml"
-# The DOI of the archive: a placeholder until the owner reserves it in the
-# Zenodo draft; this constant, the declaration, the card, and the
+# The DOI of the archive, reserved by the owner in the Zenodo draft on
+# 2026-12-11; this constant, the declaration, the card, and the
 # packager's files change together.
 DOI = "10.5281/zenodo.25084912"
 # The hashes posted on the Issues before the sessions (the notes) and with
@@ -131,7 +131,7 @@ def test_no_committed_file_holds_a_device_serial():
 
 def test_the_archive_doi_is_the_same_everywhere():
     """The declaration, the files the packager makes from it, and the card
-    carry the same DOI (a placeholder until the owner reserves it)."""
+    carry the same DOI, the one the owner reserved."""
     declared = tomllib.loads(DECLARATION.read_text(encoding="utf-8"))
     assert declared["dataset"]["doi"] == DOI
     assert DOI in CARD.read_text(encoding="utf-8")

@@ -336,18 +336,20 @@ first capture of the LED series (m030) of the LED run 1. The renderings
 (the LED `report.md` linking its SVG), the checkpoints, the blind
 `development.json` and `withheld.json` (their content is in `run.json`),
 and the complete raw samples go to the archives only. Afterwards the
-samples are 39,829 bytes below the cap.
+samples are 39,877 bytes below the cap.
 
 **The device identifier.** The blind sessions wrote AD3-001 themselves;
 the LED files hold the serial in `run.device.serial` and `bench.serial` of
 the checkpoint, which the declaration replaces. The real serial is written
 nowhere.
 
-**The DOI.** The owner creates the Zenodo drafts; until a DOI is reserved
-the declarations, cards, and tests carry `10.5281/zenodo.NOT-YET-RESERVED`.
-The supervisor writes the reserved DOI in, reruns the packager on copies of
-the owner's folders renamed as the declarations' headers state, and updates
-the cards' archive entries and samples.
+**The DOI.** The owner created the Zenodo drafts and reserved the DOIs on
+2026-12-11: 10.5281/zenodo.25084912 (ad3-blind-discovery-2026-12) and
+10.5281/zenodo.25084716 (ad3-led-v2-2026-12). The declarations, cards, and
+tests carry them; the packager was rerun on copies of the owner's folders
+renamed as the declarations' headers state, and the cards' archive entries
+and samples were updated. The owner uploads the archives and publishes the
+records.
 
 **The report** states each outcome as recorded on the Issues; run 2 is a
 second experiment conceived after run 1's outcome. An exploratory paragraph

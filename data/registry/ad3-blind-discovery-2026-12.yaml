@@ -96,7 +96,7 @@ uncertainty: 'The standard errors the quality gate gave each reading (registrati
   degrees of freedom (1.05e6 and 8.6e4 with 46 at the transfer port, 2.5e4 and 1.8e4 with 27 at the amplitude
   port), so its intervals do not describe the parts. The factory calibration error is unknown and not included.'
 size:
-  description: 'The repository holds 26 files, 211,115 bytes (the records of both runs and the replay''s capture,
+  description: 'The repository holds 26 files, 211,091 bytes (the records of both runs and the replay''s capture,
     MANIFEST.tsv, README.md, CITATION.cff). The archive holds all 34 files of the two session folders, 956,378
     bytes compressed (4,501,704 bytes unpacked).'
 format: CSV (plain text), JSON, Markdown, plain text; the archive a ZIP of the same
