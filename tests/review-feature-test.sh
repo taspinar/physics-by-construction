@@ -719,6 +719,38 @@ grep -Fqx "+licence: CC0" "$repo.log.stdin" || fail "the dataset card is not in 
 grep -Fqx "+0,1.5" "$repo.log.stdin" || fail "the small sample is not in the diff"
 grep -Fqx "+row 7999 of another large file" "$repo.log.stdin" || fail "a large file under another path is not in the diff"
 
+# A kept record, a verbatim copy under docs/roadmap-history/ or
+# docs/reviews/f160/, is listed by path, size, and sha256 whatever its size;
+# the README of its directory and a file beside the directories stay in the
+# diff (Issue #676, D2a).
+repo="$(setup_repo copies)"
+mkdir -p "$repo/docs/roadmap-history" "$repo/docs/reviews/f160" "$repo/docs/reviews/other"
+printf '# History\n\nCopied from docs/roadmap.md at abc1234.\n' >"$repo/docs/roadmap-history/README.md"
+printf 'kept line of the roadmap\n' >"$repo/docs/roadmap-history/01-state.md"
+printf 'id,finding\nT0-1.1,kept finding\n' >"$repo/docs/reviews/f160/register.csv"
+printf 'not a kept record\n' >"$repo/docs/reviews/other/notes.md"
+copy_size="$(wc -c <"$repo/docs/reviews/f160/register.csv" | tr -d ' ')"
+copy_digest="$(if command -v sha256sum >/dev/null 2>&1; then sha256sum; else shasum -a 256; fi \
+  <"$repo/docs/reviews/f160/register.csv" | cut -d' ' -f1)"
+run_review "$repo" 7 || {
+  cat "$repo.out" >&2
+  fail "review of a feature with kept records failed"
+}
+grep -Fqx "## Kept records not shown in the diff" "$repo.log.stdin" ||
+  fail "the review input lacks the section of the kept records"
+grep -Fqx -- "- docs/reviews/f160/register.csv: $copy_size bytes, sha256 $copy_digest" "$repo.log.stdin" ||
+  fail "the review input does not list the kept record with its path, size, and sha256"
+grep -Fq -- "- docs/roadmap-history/01-state.md: " "$repo.log.stdin" ||
+  fail "the review input does not list the copy of the roadmap"
+if grep -Fq "+kept line of the roadmap" "$repo.log.stdin" || grep -Fq "+T0-1.1,kept finding" "$repo.log.stdin"; then
+  fail "a kept record is still in the diff"
+fi
+grep -Fqx "+Copied from docs/roadmap.md at abc1234." "$repo.log.stdin" || fail "the README of the copies is not in the diff"
+grep -Fqx "+not a kept record" "$repo.log.stdin" || fail "a file beside the kept records is not in the diff"
+if grep -Fq -- "- docs/roadmap-history/README.md: " "$repo.log.stdin"; then
+  fail "the README of the copies is listed as a kept record"
+fi
+
 # The reviewer contract keeps the severity of an instance of a pattern that an
 # earlier round overlooked (owner's review of PR #415): the instances are
 # bundled in one finding, and only a class that an approved triage or the

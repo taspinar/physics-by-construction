@@ -408,6 +408,26 @@ else
     omitted_samples+=("$(printf '%s\t%s\t%s' "$sample" "$sample_size" "$sample_digest")")
   done < <(GIT_INDEX_FILE="$tmp_work/index.before" git -C "$root" diff --cached --name-only -z --no-renames \
     --diff-filter=d "$merge_base" -- "$sample_dir")
+  # A kept record is a verbatim copy that no feature maintains (Issue #676,
+  # D2a): the history of the roadmap and the records of the F160 assessment.
+  # Its text was written elsewhere and is frozen by a test of its digests;
+  # together the copies exceed the reviewer's input. Every file of the two
+  # directories but its README is left out of the diff and listed like a
+  # sample; the README, which says what was copied from where, stays in it.
+  # The directories are the ones scripts/check-docs.sh does not read.
+  copy_dirs=("docs/roadmap-history" "docs/reviews/f160")
+  omitted_copies=()
+  while IFS= read -r -d '' copy; do
+    [[ "$(basename "$copy")" != "README.md" ]] || continue
+    copy_size="$(GIT_INDEX_FILE="$tmp_work/index.before" git -C "$root" cat-file -s ":$copy")" ||
+      fail "could not read the size of $copy."
+    copy_digest="$(GIT_INDEX_FILE="$tmp_work/index.before" git -C "$root" cat-file blob ":$copy" |
+      "${sample_sum[@]}" | cut -d' ' -f1)" ||
+      fail "could not compute the sha256 of $copy."
+    diff_paths+=(":(exclude,literal)$copy")
+    omitted_copies+=("$(printf '%s\t%s\t%s' "$copy" "$copy_size" "$copy_digest")")
+  done < <(GIT_INDEX_FILE="$tmp_work/index.before" git -C "$root" diff --cached --name-only -z --no-renames \
+    --diff-filter=d "$merge_base" -- "${copy_dirs[@]}")
   {
     echo "# Review context for Issue #$issue"
     echo
@@ -433,6 +453,20 @@ else
       for omitted in "${omitted_samples[@]}"; do
         IFS=$'\t' read -r sample sample_size sample_digest <<<"$omitted"
         echo "- $sample: $sample_size bytes, sha256 $sample_digest"
+      done
+    fi
+    if [[ "${#omitted_copies[@]}" -gt 0 ]]; then
+      echo
+      echo "## Kept records not shown in the diff"
+      echo
+      echo "These files under ${copy_dirs[*]} are verbatim copies kept as records."
+      echo "They are part of the reviewed content and of every verification; the diff"
+      echo "above leaves them out and keeps each directory's README. Path, size in bytes,"
+      echo "and sha256 in the reviewed content:"
+      echo
+      for omitted in "${omitted_copies[@]}"; do
+        IFS=$'\t' read -r copy copy_size copy_digest <<<"$omitted"
+        echo "- $copy: $copy_size bytes, sha256 $copy_digest"
       done
     fi
   } >"$context_file"
