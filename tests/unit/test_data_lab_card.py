@@ -138,3 +138,24 @@ def test_the_card_counts_figures_on_a_lesson_page_only(monkeypatch):
         "the figures of this page that name this dataset"
         in data_card("aalborg-submerged-bar").markup
     )
+
+
+def test_the_card_is_the_same_in_a_copy_of_the_site(tmp_path: Path, monkeypatch):
+    """The determinism check builds the site a second time from a copy of the
+    sources in another directory: the card must find its lesson page from
+    the website project around it, not from the repository's path."""
+    import shutil
+
+    lesson = next(
+        page.parent
+        for page in sorted((REPOSITORY_ROOT / "site/lessons").glob("*/*/index.qmd"))
+        if "fig-dataset: aalborg-submerged-bar" in page.read_text(encoding="utf-8")
+    )
+    monkeypatch.chdir(lesson)
+    here = data_card("aalborg-submerged-bar").markup
+    copy = tmp_path / "site" / lesson.relative_to(REPOSITORY_ROOT / "site")
+    copy.mkdir(parents=True)
+    shutil.copy(lesson / "index.qmd", copy / "index.qmd")
+    shutil.copy(REPOSITORY_ROOT / "site/_quarto.yml", tmp_path / "site/_quarto.yml")
+    monkeypatch.chdir(copy)
+    assert data_card("aalborg-submerged-bar").markup == here

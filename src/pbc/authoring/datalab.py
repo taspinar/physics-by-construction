@@ -18,9 +18,9 @@ from dataclasses import dataclass
 from html import escape
 from pathlib import Path
 
-from pbc.authoring.repository import REPOSITORY_ROOT, repository_url
+from pbc.authoring.repository import repository_url
 from pbc.authoring.tables import table_markup
-from pbc.authoring.website import PAGE_FILE, SITE_DIRECTORY
+from pbc.authoring.website import PAGE_FILE, project_root
 from pbc.authoring.widgets import _raw_html
 from pbc.data import REGISTRY_DIR, SAMPLES_DIR
 from pbc.data.card import load_card
@@ -186,9 +186,21 @@ def data_card(dataset: str) -> DataCard:
     decision = (card.get("decision") or {}).get("value")
     if decision != "go":
         raise ValueError(f"{dataset}: decision is {decision!r}; a lab needs a go")
+    page = _lesson_page_here()
+    figures = figures_of(dataset, page) if page else None
+    return DataCard(data_card_markup(card, figures))
+
+
+def _lesson_page_here() -> Path | None:
+    """The lesson page a cell is running in, or nothing: the ``index.qmd`` of
+    the working directory when that directory is under ``lessons/`` of its
+    website project. The project is found from the directory, not from the
+    repository, so a build from a copy of the sources reads the same page
+    (the determinism check builds from one)."""
     directory = Path.cwd().resolve()
     page = directory / PAGE_FILE
-    lessons = (REPOSITORY_ROOT / SITE_DIRECTORY / "lessons").resolve()
-    in_lesson = lessons in directory.parents and page.is_file()
-    figures = figures_of(dataset, page) if in_lesson else None
-    return DataCard(data_card_markup(card, figures))
+    try:
+        inside = directory.relative_to(project_root(directory)).parts
+    except FileNotFoundError:
+        return None
+    return page if inside[:1] == ("lessons",) and page.is_file() else None
