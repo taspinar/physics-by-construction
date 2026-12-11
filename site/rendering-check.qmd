@@ -1,6 +1,7 @@
 ---
 title: "Rendering check"
 description: "Sample equations, code, a figure, and the lesson constructs, used to check how the site renders."
+body-classes: pbc-reading-column
 ---
 
 This page is not a lesson. It holds one sample of each kind of content a

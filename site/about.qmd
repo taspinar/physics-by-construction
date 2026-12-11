@@ -4,6 +4,7 @@ description: >-
   Who makes Physics by Construction, its mission and educational philosophy,
   who it is for, how the curriculum is organised, and how to cite and reuse
   it.
+body-classes: pbc-reading-column
 ---
 
 ## Creator and JIDAI {#creator-and-jidai}
