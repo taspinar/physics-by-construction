@@ -2,7 +2,7 @@
 
 ## Status
 
-**Status:** Accepted, amended by its amendment notes of 2026-11-30, 2026-12-03, 2026-12-06, and 2026-12-07 to decision 8
+**Status:** Accepted, amended by its amendment notes of 2026-11-30, 2026-12-03, 2026-12-06, and 2026-12-07 to decision 8, and in decisions 1 and 2 by the addendum of 2026-12-09 to decision 8 of ADR 013 (the new extension label D14)
 
 **Accepted:** 2026-11-02, merge commit dd4c3ee of pull request #355.
 
@@ -106,6 +106,18 @@ traces (the fourth amendment note under decision 8). ADR 002's
 replay-fixture conditions, the traces, the registered results, ADR 007,
 and the dataset budget are unchanged.
 
+Amended on 2026-12-09 in decisions 1 and 2 by
+[ADR 013](013-eight-courses-and-the-reference-curriculum.md), addendum to
+decision 8 (Issue #708, the owner's decision of 2026-12-09, accepted on
+2026-12-11 by merge commit dae59ca of pull request #713), which is the
+record of this change: the lesson without a slot,
+`equations-from-noisy-trajectories`, fills a new extension slot D14 of
+`law-discovery`, the first of its extensions, with the working title
+"Equations from noisy trajectories". D14 is a new label, never a retired
+one, and is the one exception to decision 1's rule that an extension slot
+carries an old label; there are now eight extension slots. The other
+decisions of this record are unchanged.
+
 Date: 2026-11-01
 
 ## Context
@@ -205,6 +217,12 @@ evidence record contains.
    for AI6, MD1 for D1, MD6 for D3, MD1 and AE2 for D5; `docs/roadmap.md`,
    F142, F146, F147, and F149). A link to an extension lesson is depth
    beside that criterion, never the coverage itself.
+
+   *Amendment note (Issue #708, 2026-12-09).* Since ADR 013's addendum to
+   decision 8, the extension slots are AI6, D14, D1, D3, D4, and D5
+   (published) and AI8 and R5 (planned): D14, a new label, holds
+   `equations-from-noisy-trajectories` as optional depth of
+   `law-discovery`, and the curriculum test pins eight extension slots.
 
 3. **The kind `product capstone`.** A method path's capstone slot has the
    kind `product capstone`. It is filled, like every slot, by one lesson
@@ -578,6 +596,10 @@ Negative, with mitigations:
   owner's capacity decision of 2026-10-24 (Issue #278). The roadmap makes
   the owner's next capacity decision a gate before a lesson feature takes
   the count past 110.
+  *Amendment note (Issue #708, 2026-12-09).* The noise lesson is no longer
+  unslotted: it fills the extension slot D14 (ADR 013, addendum to
+  decision 8), so the published extension lessons are six; the total is
+  unchanged.
   *Amendment note (Issue #543, 2026-11-15).* That decision is taken: the
   `build` timeout is 150 minutes and the lesson limit is 127, the complete
   curriculum; the gate at 110 is superseded history (ADR 014, its note of
