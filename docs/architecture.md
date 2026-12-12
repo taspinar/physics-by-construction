@@ -15,41 +15,17 @@ final curriculum adds, and the boundaries every feature must respect.
   2026-10-19, with the change cycle `site-navigation-and-atlas` on
   2026-10-30, with the change cycle
   `part-b-scientific-products-and-research` on 2026-11-01, with the
-  change cycle `textbook-layer` on 2026-11-04, and with the change cycle
-  `teaching-by-construction` on 2026-11-13).
+  change cycle `textbook-layer` on 2026-11-04, with the change cycle
+  `teaching-by-construction` on 2026-11-13, and with the change cycle
+  `current-state-and-history` on 2026-12-12).
   Where this document and the requirements disagree, the requirements win
   and the disagreement is a defect in this document.
-- Decisions with a durable record: `docs/decisions/001` to `023`; ADR 017
-  is proposed, not accepted, and paused (see "Verification simplification
-  under review"); ADR 018 (the atelier, the asset classes, and the atlas)
-  and ADR 019 (the agent skills) were accepted with the planning of the
-  change cycle `scientific-atelier-atlas` (see "The scientific atelier");
-  ADR 020 (risk-proportionate verification and review) is proposed with
-  the change cycle `risk-proportionate-workflow` and accepted when its
-  planning is approved (see "The verification matrix and the
-  risk-proportionate workflow"); ADR 021 (the quieter site, the two-layer
-  atlas, and raster interface artwork on non-lesson pages) is proposed
-  with the change cycle `site-navigation-and-atlas`, accepted when its
-  planning is approved, and supersedes ADR 018 decisions 2 to 4 in part
-  (see "The quieter site"); ADR 022 (Part B as four method paths with
-  core and extension slots and product capstones, the learner-run local
-  products, the instrument contract, and the evidence contract) is
-  proposed with the change cycle `part-b-scientific-products-and-research`,
-  accepted when its planning is approved, and amends ADR 013 decisions 3
-  and 5 and, in its one rule that the curriculum file gains no field, ADR
-  021 decision 3 (a slot gains the key `extension` and the kind `product
-  capstone`, still no description field; see "Part B: method paths that
-  end in local scientific products"). The change cycle `textbook-layer`
-  takes no new ADR: its decision (requirements decision 43) is content
-  and presentation inside ADR 018 and ADR 021, and ADR 021 decision 4
-  (the hero image and the copy of Home) carries a dated amendment note
-  (see "The textbook layer"). ADR 023 (the project-owned Physics Teaching
-  skill in the governed set, and the exact selections, generated
-  signature, and executed teaching code among the display forms) is
-  proposed with the change cycle `teaching-by-construction`, accepted
-  when its planning is approved, and amends ADR 002 (item 1 of the
-  display forms) and ADR 019 decisions 2 and 5 (see "Teaching by
-  construction").
+- Decisions with a durable record: `docs/decisions/001` to `023`. Their
+  status (accepted, accepted and amended, superseded in part, or proposed
+  and not accepted), the date and pull request of their acceptance, and
+  their addenda are listed in
+  [`docs/decisions/README.md`](decisions/README.md), which is kept current
+  (change cycle `current-state-and-history`).
 - Planning base commits: `502ced0` for the bootstrap planning, when the
   repository held only the workflow template; `2f011ea` for the change cycle
   `physics-next-phase` (`docs/changes/physics-next-phase.md`), when F01 to
@@ -2850,7 +2826,7 @@ Choices the requirements left to planning, and where they are settled:
 | Generated artifacts: regenerate or commit | Regenerate on every build, never commit. Agent replay fixtures, the replay traces of a Part B product at its declared fixture location (ADR 022), dataset samples, provenance-registered authored interface-artwork SVGs and, since ADR 021, provenance-registered derived raster interface artwork (WebP, or PNG where recorded) under `site/assets/` are committed inputs, checked on every build | ADR 002, 004, 007, 018, 021, 022 |
 | CI time budget | 20 minutes typical for the wall clock of a pull request run with warm caches, 15 minutes as a non-blocking target (12 minutes until the owner's decision of 2026-10-14), 25 minutes with cold caches, 45 minute timeout per job (30 in ADR 003, raised on 2026-10-11; `code` 60 minutes since 2026-12-07, Issue #695, and `build` as the row "Job timeout" gives it); parallel jobs behind one aggregate check | This document; ADR 003; ADR 012; ADR 015; F58, F61 |
 | Python packages | NumPy, SciPy, Matplotlib, PyYAML, pytest, Ruff; minimal data readers of F50 in `pbc.data` (no new dependency), extended by F51 | Toolchains table |
-| Exact mechanics lesson list | Eight lessons in the MVP; 17 slots in the reference curriculum (final curriculum) | `docs/roadmap.md`, "MVP lesson list" and "Slot mapping" |
+| Exact mechanics lesson list | Eight lessons in the MVP; 17 slots in the reference curriculum (final curriculum) | `docs/roadmap-history/overview.md`, "MVP lesson list"; `docs/roadmap.md`, "Slot mapping" |
 | Agent-based-modelling lesson in the MVP or after (unresolved question 4) | Delivered as F11 and included in the first release | `docs/roadmap.md`, `docs/release-readiness.md` |
 | How agent lessons are verified without credentials in CI | Deterministic replay | ADR 004 |
 | Default LLM provider (unresolved question 1) | OpenAI is the default live provider (`PROVIDER` in `src/pbc/agents/providers.py`), as an optional dependency behind the client interface | F09; ADR 004 |
@@ -2865,19 +2841,19 @@ Choices the requirements left to planning, and where they are settled:
 | The four method paths (decision 25) | A facet derived from the slot: a view over the canonical pages, no course, strand, or page of its own | ADR 013; F62, F64 |
 | Planned lessons without placeholder pages (recommended default of the change cycle) | Unfilled slots of the curriculum file, shown as planned with label and working title only, never linked or counted | ADR 013; F62, F64 |
 | Verification that scales with the curriculum (decision 30) | Content digests per lesson against the verified result of `main`, restored and never committed; the navigation and the commit of a page regenerated on every build; the checks versioned with the base; an unfollowable lesson, a shared input, or changed checks make a full run; `main` runs everything (under review by decision 35: ADR 017 proposed), with the one `build` job's timeout at 150 minutes up to the 127 lessons of the complete curriculum (the owner's decision of 2026-11-15, Issue #543; the 110 lessons of the decisions of 2026-10-24 and 2026-11-04 are superseded history); same-machine lesson shards (F113) stay paused, a possible next step; selection in the verification script; Lean in full | ADR 014; F61, F113 (paused); ADR 017 (proposed); F118 to F121 |
-| Editorial voice (decision 32) | A style guide with before-and-after examples, a pilot on mechanics 01 to 05 behind the human's approval, the principles in the authoring guide, the template, and a qualitative review rubric; nothing scientific changes for style | `docs/roadmap.md`, F114, F115, F116 |
+| Editorial voice (decision 32) | A style guide with before-and-after examples, a pilot on mechanics 01 to 05 behind the human's approval, the principles in the authoring guide, the template, and a qualitative review rubric; nothing scientific changes for style | `docs/roadmap-history/phase-05.md`, F114, F115, F116 |
 | Learner instructions without a website build (decision 33) | Every lesson declares a tested experiment entry point; the footer names the activity and keeps its anchor; the setup page is organised by activity with the Python-only path (the project dependencies alone, `--no-dev`) separate from Lean and from live agent calls; no maintained guide instructs a rebuild or preview, and none is relocated; the experiment commands are verified under the selection rule of the page reproduction | ADR 016; F117 |
 | The typical-pull-request budget (decision 34) | 20 minutes with warm caches, 15 minutes as a target, nothing else changed | ADR 015 |
 | Simpler verification, CI, and agent build obligations (decision 35) | An audit with coverage evidence, removals with regression tests, proportional local verification, the staged evidence and the decision record for incremental `main`, an exceptional full run under a measured timeout, F113 paused and superseded or resumed by the owner's decision | ADR 017 (proposed); F118, F119, F120, F121 |
 | Heavy solvers and discovery tools (candidates of the requirements) | Optional comparators; their outputs are declared `modelled-reference` inputs under ADR 007; the required path runs on the pinned stack | This document; ADR 007 |
 | Coding-agent exercises | Learner-operated local workflows under a sandbox profile; the site verifies only the produced code and proofs | ADR 010 |
-| First measured-data lab | Decided by the feasibility gate of F50; the planner's recommendation is the gravitational-wave strain lab (F60) with the microwave S-parameter lab (F54) as the compact fallback once F15 has given it a course, because every lesson needs a primary course (ADR 008, I18) | `docs/roadmap.md`, "Experimental data choice" |
+| First measured-data lab | Decided by the feasibility gate of F50; the planner's recommendation is the gravitational-wave strain lab (F60) with the microwave S-parameter lab (F54) as the compact fallback once F15 has given it a course, because every lesson needs a primary course (ADR 008, I18) | `docs/roadmap-history/after-the-phases.md`, "Experimental data choice" |
 | The scientific atelier and the course atlas (decision 36) | Scoped CSS, shared templates and includes, and self-hosted fonts on the Quarto baseline; the home page with a static verified opening figure and without the rejected section; the atlas at the path address generated from the curriculum file, the front matter, and one validated map manifest, as semantic HTML and SVG with a textual equivalent, enhanced by dependency-free modules that store nothing; one end-to-end preview (home, atlas, one lesson) before the rollout; the interactive pendulum as its own gated feature | ADR 018; F123 to F128 |
-| Visual asset classes (decision 37) | Interface artwork, conceptual illustration, scientific result, with animation allowed in any class under conditions; sources in the repository; the blanket exclusion of decorative imagery and animation superseded where ADR 018 says, the exclusion of stock, copied, and external imagery kept. Of the two sources decision 37 permits, interface artwork may be authored (a provenance-registered SVG under `site/assets/`, the committed-artifact exemption ADR 018 adds to ADR 002, widened by ADR 021 to a registered derived WebP or PNG), and conceptual illustrations in lessons stay code-drawn as a planning choice, the authored form left to a later ADR | ADR 018; I6; I30; the notes on F25, F44, and F64 in `docs/roadmap.md` |
+| Visual asset classes (decision 37) | Interface artwork, conceptual illustration, scientific result, with animation allowed in any class under conditions; sources in the repository; the blanket exclusion of decorative imagery and animation superseded where ADR 018 says, the exclusion of stock, copied, and external imagery kept. Of the two sources decision 37 permits, interface artwork may be authored (a provenance-registered SVG under `site/assets/`, the committed-artifact exemption ADR 018 adds to ADR 002, widened by ADR 021 to a registered derived WebP or PNG), and conceptual illustrations in lessons stay code-drawn as a planning choice, the authored form left to a later ADR | ADR 018; I6; I30; the notes on F25, F44, and F64 in `docs/roadmap-history/phase-03.md` and `docs/roadmap-history/phase-04.md` |
 | The quieter site (decision 40) | A four-item menu with the secondary pages in the footer; the Course Atlas as twelve sequence cards with the open sequence's lessons, in native exclusive disclosures with one address module; the map's relationships as data on the lesson pages; Home as a landing page with a randomised hero from one data file and examples chosen by code; "Run the code" with three routes; "How we verify the science"; the glossary on demand and "Suggest an improvement" through GitHub's forms; the sequences' descriptions and illustrations in the atlas manifest | ADR 021; F132 to F135; "The quieter site" |
 | Visual freedom on non-lesson pages (decision 41) | Classes by claim; interface artwork as SVG or a committed derived WebP from a script, an author, or an image model, registered with origin, licence (none in the register for the files of the Home hero that `site/hero.yaml` declares, ADR 021 decision 2 as amended on 2026-11-12; the published hero image is under the site's content licence, CC BY 4.0, the owner's decision of 2026-11-13 on Issue #487), and master hash, admitted by the committed-artifact check only through its entry; committed rather than rendered at build time, with a regeneration check on demand where a script exists | ADR 021; I6; I30; F133 |
-| The textbook layer (decision 43) | Introductions at the flat address `/courses/<sequence-id>/`, generated from one prose file per sequence beside the atlas manifest; the learning journey in one prose file beside the manifest, used by About (by the atlas too until Issue #483); Home's copy in one file and its hero image, picked from four Part A illustrations until Issue #482, since then one illustration at three widths with `srcset` and no script, since Issue #487 the owner's double pendulum; pilot on mechanics and the law-discovery path after F136, the other sequences in four batch features with their own identifiers, the book review F160 with its identifier now; no new ADR, ADR 021 decision 4 amended by a dated note | `docs/roadmap.md`, Phase 10; "The textbook layer" |
-| Teaching by construction (decision 44; amendments of decisions 32, 38, and 43 and of the UX expectation on displayed code) | The project-owned `pbc-physics-teaching` skill in the governed set, selected by a lesson feature's plan or its non-use recorded; didactic pilots on M1, M3, M5 and a source-only calibration on four archetypes before F116; exact source by default with exact selections, a generated signature, and executed teaching code as the only derived forms; one visible figure status and credit on the page with portable PNG provenance from the dataset card; a figure-style pilot on six classes; a compact header and reproduction disclosure; at most two F07 interactions; feature identifiers F164 to F179; U1's header before F127, and the figure pilot absorbing F129's scientific-figure pilot | ADR 023; I36, I37; "Teaching by construction"; `docs/roadmap.md`, "Phase 11" |
+| The textbook layer (decision 43) | Introductions at the flat address `/courses/<sequence-id>/`, generated from one prose file per sequence beside the atlas manifest; the learning journey in one prose file beside the manifest, used by About (by the atlas too until Issue #483); Home's copy in one file and its hero image, picked from four Part A illustrations until Issue #482, since then one illustration at three widths with `srcset` and no script, since Issue #487 the owner's double pendulum; pilot on mechanics and the law-discovery path after F136, the other sequences in four batch features with their own identifiers, the book review F160 with its identifier now; no new ADR, ADR 021 decision 4 amended by a dated note | `docs/roadmap-history/phase-10.md`; "The textbook layer" |
+| Teaching by construction (decision 44; amendments of decisions 32, 38, and 43 and of the UX expectation on displayed code) | The project-owned `pbc-physics-teaching` skill in the governed set, selected by a lesson feature's plan or its non-use recorded; didactic pilots on M1, M3, M5 and a source-only calibration on four archetypes before F116; exact source by default with exact selections, a generated signature, and executed teaching code as the only derived forms; one visible figure status and credit on the page with portable PNG provenance from the dataset card; a figure-style pilot on six classes; a compact header and reproduction disclosure; at most two F07 interactions; feature identifiers F164 to F179; U1's header before F127, and the figure pilot absorbing F129's scientific-figure pilot | ADR 023; I36, I37; "Teaching by construction"; `docs/roadmap-history/phase-11.md` |
 | Governed visual agent skills (decision 38) | Audited, pinned, project-local skills at `.agents/skills/`, a project-owned scientific-visualization skill, the planner, implementer, reviewer, and verification contract, bounded pilots, no mandatory review agent | ADR 019; I32; F122, F129 |
 | Fonts of the atelier | Self-hosted with their licences, counted in the initial payload, subset or dropped when they do not fit | This document; ADR 018; F123 |
 | Part B as four method paths ending in products (decision 42; amendments of decisions 23, 25, 26, and 31) | 34 core slots with new per-path labels, extension slots for the optional depth outside the 116 core slots, the kind `product capstone`, the migration by front matter, and the products as learner-run local applications in `pbc.products` and `products/` with a pinned starter, an instrument contract, an evidence contract, and an offline route verified in CI | ADR 022; this document, "Part B: method paths that end in local scientific products"; F136 to F155 |
@@ -2907,7 +2883,7 @@ says so, with its date; the decisions of 2026-11-15 are Issue #543):
 | 20. Final curriculum labels and primary course homes | Proposed by ADR 022 (SA, MD, AE, RR); settled by the owner's approval of the curriculum file in F136; each new lesson's primary course in its feature's Issue | The curriculum file and the front matter of the moved lessons (F136). |
 | 21. Frontend of the local products | In F138, with evidence, within ADR 022 decision 5 | The local interface of `pbc.products`; none for the site. |
 | 22. First reproduction paper and learner workload | The paper in F155 (its reproduction track); the workload after F138 and F139 | None; the products' material states workload only after the pilots. |
-| 23. Capacity beyond 110 lessons | Decided by the owner on 2026-11-15 (Issue #543), on the measurements and costed options of `docs/roadmap.md`, "State at the change cycle `teaching-by-construction`": a further timeout, 150 minutes for the `build` job, and the lesson limit at exactly 127, the lessons needed to complete the planned curriculum, with the derivation, the measured runs, and the reassessment trigger recorded in `docs/release-readiness.md`, "Capacity at 109 lessons: the timeout raised to 150 minutes". Full verification on every push to `main` stays; F113 stays a possible next step; incremental `main` (F121) and ADR 017 are not approved. For question 9: unresolved and not approved; 10: answered by 150 minutes up to 127 lessons; 12: open, F113 a possible follow-up | One line of the workflow (`timeout-minutes: 150` of the `build` job) and this document's record; the run on `main` and the deploy are unchanged (I26). |
+| 23. Capacity beyond 110 lessons | Decided by the owner on 2026-11-15 (Issue #543), on the measurements and costed options of `docs/roadmap-history/state-9-teaching-by-construction.md`: a further timeout, 150 minutes for the `build` job, and the lesson limit at exactly 127, the lessons needed to complete the planned curriculum, with the derivation, the measured runs, and the reassessment trigger recorded in `docs/release-readiness.md`, "Capacity at 109 lessons: the timeout raised to 150 minutes". Full verification on every push to `main` stays; F113 stays a possible next step; incremental `main` (F121) and ADR 017 are not approved. For question 9: unresolved and not approved; 10: answered by 150 minutes up to 127 lessons; 12: open, F113 a possible follow-up | One line of the workflow (`timeout-minutes: 150` of the `build` job) and this document's record; the run on `main` and the deploy are unchanged (I26). |
 | 24. Reuse of a passed verification group (#385) | Parked by the owner on 2026-11-15 (Issue #543, recorded on #385): #385 and F179 stay parked; the reuse of verification groups is assessed later on the measured time saved on ordinary changes; a Level 3 final verification always runs in full; no permission for incremental `main` | None; if planned later, a passed group's result is reused only on unchanged inputs and the same checks, and a Level 3 final verification always runs in full (ADR 020). |
 
 ## Assumptions and risks
@@ -3199,8 +3175,7 @@ says so, with its date; the decisions of 2026-11-15 are Issue #543):
   timeout, at the owner's re-decision point of 100. Both deferral triggers
   of #412 (95 lessons; a run on `main` near 80 minutes) are met. The
   decision is requirements question 23; its options and costs are in
-  `docs/roadmap.md`, "State at the change cycle
-  `teaching-by-construction`". The owner decided it on 2026-11-15 (Issue
+  `docs/roadmap-history/state-9-teaching-by-construction.md`. The owner decided it on 2026-11-15 (Issue
   #543): the `build` timeout at 150 minutes and the lesson limit at
   exactly 127 (109 published, 13 taught lessons and 4 product capstones
   in the empty core slots, and the Lean lesson of F22; the extension
@@ -3247,314 +3222,9 @@ says so, with its date; the decisions of 2026-11-15 are Issue #543):
 
 ## Repository state compared with the requirements
 
-Checked at the change-cycle base commit `2c411ac` (2026-11-13) against the
-requirements of `teaching-by-construction` (decision 44 and its
-amendments of decisions 32, 38, and 43). No material conflict was found;
-the state of the related features and Issues is in `docs/roadmap.md`,
-"State at the change cycle `teaching-by-construction`". The gaps are the
-work of F164 to F178 and F116:
-
-- `.agents/skills/` holds no teaching skill, and ADR 019's contract
-  selects skills for visual deliverables only (F164, ADR 023).
-- `pbc.authoring.excerpt` shows a whole object, one line range, or one
-  named region, and writes the repository path and "read from the
-  repository when this page was built" after every block; its annotated
-  branch emits escaped HTML without token colours (F175).
-- Many lessons show whole plotting functions; some of those compute
-  residuals, smoothing, or calibrations (the audit's sample: MAT6, W7, Q7)
-  (F176 for the pilot set; F165 and F167 for M1 and M5).
-- A measured figure states its status twice (the painted box and the
-  caption) and paints its credit into the PNG; `check_figure()` and its
-  tests require both; `pbc.experiment.encode()` writes no metadata
-  (F172, F173). Since F172 and its rollout F173 every figure of a dataset
-  (except AI6's model-input picture) and every reference figure carries
-  the fixed provenance record that the addendum to ADR 016 decision 2
-  allows, and its status and credit are off the chart area; a figure
-  without a dataset paints no status (M12's two stopped painting one) and
-  every other one keeps its bytes.
-- `FIGURE_SETTINGS` sets size and resolution only; lesson figures choose
-  their own type sizes, grids, and line weights (F170, F171).
-- The lesson header shows every connection, prerequisite, and related
-  lesson at once; the reproduction section shows its full steps in the
-  reading flow (F174).
-- The teaching sequence of M1, M3, and M5 is that of F115's prose-only
-  pass; F116 has no Issue (F165 to F167, then F168 and F116).
-
-The gaps recorded at the change-cycle base commit `fc6da35` (2026-11-04),
-kept for the history of `textbook-layer`, follow.
-
-Checked at the change-cycle base commit `fc6da35` (2026-11-04) against the
-requirements of `textbook-layer` (decision 43 and the amendment notes on
-decisions 40 and 41). No material conflict was found; the state of the
-related features and Issues is in `docs/roadmap.md`, "State at the change
-cycle `textbook-layer`". The gaps are the work of F156 to F163:
-
-- No page introduces a course or a method path; the atlas panels and the
-  lesson headers link to none (F156, then the batches).
-- The atlas opens with its cards; About has no mission or philosophy
-  section, and the Part A and Part B text has no shared source (F157).
-- Home shows the two-constellation hero image, three sentences, and three
-  example lessons with one capstone chosen by `pbc.authoring.home`; no
-  hero-size file of the four Part A illustrations exists, and the
-  exoplanet transit's register entry names no script (F158).
-- The editorial guide has no section on pages that are not lessons
-  (F156), and the review rubric lacks the two additions (F116).
-- The change request's material (the audit and the proposal of
-  2026-11-03) is not in the repository; the planning does not depend on
-  it.
-
-The gaps recorded at the change-cycle base commit `cd69524` (2026-11-01),
-kept for the history of `part-b-scientific-products-and-research`, follow.
-
-Checked at the change-cycle base commit `cd69524` (2026-11-01) against the
-requirements of `part-b-scientific-products-and-research` (decision 42 and
-the amendments of decisions 23, 25, 26, 28, and 31). No material conflict
-was found; the inventory of every old Part B slot and every published Part
-B lesson, the state of the related features and Issues, and the
-coordination with the open pull request #351 (F133) are in
-`docs/roadmap.md`, "State at the change cycle
-`part-b-scientific-products-and-research`". The gaps are the work of F136
-to F155:
-
-- The curriculum file still declares the 33 old Part B slots under the old
-  path titles, with no extension slot and no product capstone kind; the
-  curriculum test pins 33 and 115 (F136).
-- The evidence contract exists since F137 (`src/pbc/evidence/`, piloted
-  on the EV3 task with the decision go, recorded in
-  `docs/discovery-protocol.md`, "The evidence contract"). The instrument
-  contract, the simulator vertical slice of the Autonomous Physics Lab, its
-  `products/physics-lab/` material, and its starter with the starter checks
-  exist since F138 (`src/pbc/instruments/`, `src/pbc/products/`, go,
-  questions 19 and 21 settled in `docs/products.md`); the starter's pin is
-  `pending` until its first pin bump after the merge. The other protocols,
-  the capstone page, the live adapter, and the other products remain (F140,
-  F145, and the product features). The first pin bump was made by Issue
-  #610 (2026-11-23): the starter's at-pin check runs.
-- Of the 30 taught slots, 17 are filled by published lessons, 14 of them
-  only after an extension that delivers the slot's new outcome; 13 taught
-  slots and the four capstones have no lesson (the Phase 9 features).
-- No lesson or document mentions instrument control or hardware, as the
-  previous non-goal required; the bounded exception is new (F138, F140).
-
-The gaps recorded at the change-cycle base commit `c94c045` (2026-10-30),
-kept for the history of `site-navigation-and-atlas`, follow.
-
-Checked at the change-cycle base commit `c94c045` (2026-10-30) against the
-requirements of `site-navigation-and-atlas` (decisions 40 and 41). One
-material conflict was found and corrected in this cycle: the requirements
-called the thermal capstone planned and Home's capstone "the published
-one", while T11 and EM9 are both published at the base commit (finding M1
-of the planning review, round 1, escalated and resolved by the correction
-of the requirements). The reconciliation is in `docs/roadmap.md`, "State at
-the change cycle `site-navigation-and-atlas`". The gaps are the work of F132
-to F135:
-
-- The header carries eight items, with Glossary, Evidence, Set up, and
-  Contribute in the bar and Source both in the bar and in the footer
-  (F132); the About page still describes one ascending path (F132).
-- The Course Atlas page was the map of F125 and F126 (the concept map with three edge types, the Lean and method bands, the controls), followed by the course index, the method paths, and the methods, so that a lesson appeared four to five times; F133 replaces it with the two-layer atlas.
-- Home carries the opening of F124 followed by the Part A, Part B, and
-  capstone blocks; "Set up" opens with the installation, not with its
-  three routes; no page tells in readable form how the science is checked
-  (F134).
-- The glossary is a page only, with no definition in "Before you begin";
-  no lesson ends with a link to an issue form, and none of the five issue
-  templates defines a field `id`, which a pre-filled link needs (F135).
-- A raster file is not allowed as interface artwork (requirements decision
-  37 before this change); the twelve illustrations and the hero are the
-  owner's material outside the repository (F133, F134).
-
-The gaps recorded at the change-cycle base commit `36e9d3b` (2026-10-19)
-against the requirements re-approved with `risk-proportionate-workflow`,
-kept for the history of that phase. No material
-conflict was found; the reconciliation of lessons, features, runs, Issues,
-the ruleset, and ADRs is in `docs/roadmap.md`, "State at the change cycle
-`risk-proportionate-workflow`". The gaps are the work of F130 and F131
-and of the owner's actions:
-
-- The completion record has no gate per criterion and no `pending`
-  status (`scripts/lib/completion.sh`: `met`, `not_met`,
-  `not_applicable`); a criterion whose evidence can only exist after the
-  publication, the merge, or the owner's approval needs `--partial` or
-  `--no-review`, which the pull requests #205, #220, and #224 record
-  (F130).
-- No script reads a risk level: `.agents/policies/autonomy.md` names
-  three levels in prose, the guardrails gate classifies paths as
-  protected or sensitive, and the reviewer classifies the architecture
-  impact; no escalation trigger is detected on a diff (F130).
-- The owner's approval is the present practice: the owner's word in the
-  conversation and the owner's own merge; the ruleset `protect main`
-  requires a pull request with zero approving reviews and no code-owner
-  review, `CODEOWNERS` names only the owner's login, and no second
-  identity exists (the owner's actions of ADR 020 decision 3; F130 tests
-  the merge-gate verification against a forged assertion).
-- `finish-feature.sh` requires that the latest review is a review of the
-  complete feature; a review of changes only (`--changes`) builds on the
-  previous round by tree but no chain is verified, findings have no
-  disposition across rounds, and the completion record and the handoff
-  note are outside the review fingerprint (F131).
-- Every finding is triaged by a session with the owner's approval of the
-  triage, whatever its severity and the change's level (F131).
-- `./scripts/verify.sh` keeps no time log, and `scripts/fetch-base.sh`
-  fetches the base on every run (F130).
-- The site publishes thirty-eight lessons in seven strands (mechanics
-  16, agents-llm 7, agents-abm 1, lean 5, thermodynamics 3, waves 3,
-  electromagnetism 3); the complete runs on `main` at that count took 29
-  to 39 minutes of wall clock (2026-10-17 to 2026-10-19), within the
-  interim full-run gate of 45 lessons and below the 45-minute trigger;
-  ADR 017 decisions 1 to 6 and 9 stay proposed and paused, F120 is
-  finished, F121 is not started, F113 stays paused.
-
-The gaps recorded at the change-cycle base commit `b4baed1` (2026-10-17)
-against the requirements re-approved with `scientific-atelier-atlas`,
-kept for the history of that phase. No material conflict was found; the reconciliation of lessons, features, runs, Issues,
-and ADRs is in `docs/roadmap.md`, "State at the change cycle
-`scientific-atelier-atlas`". The gaps are the work of the features named:
-
-- The site publishes thirty-two lessons in six strands, as at `0c958c8`;
-  F117 (pull request #205, merged 2026-10-17) added no lesson and gave
-  every lesson a tested experiment entry point and the "Run this
-  experiment" footer. The first run on `main` after that merge
-  (39010505705) failed in the `code` job on a stochastic unit test of the
-  gas lesson (Issue #206), so it published no base and deployed nothing;
-  the previous run (38930410769, at `0aedaac`) is the latest successful
-  one. F117's criteria 7 and 8 (a reviewer's clean-machine walkthrough, the
-  measured first full run after the switch) follow the merge, and Issue
-  #202 is open with the follow-ups #203 and #204.
-- The site runs on Quarto's default theme with the F44 tokens and one
-  self-hosted font (the math font): no project mark, no shared header
-  template beyond Quarto's navbar, no atelier typography, no course,
-  module, or capstone opening, no reading-column lesson template, and the
-  home page of F25 with its three activities, the "One result, constructed
-  and proved" section, and the generated published and planned lists
-  (F123, F124, F127).
-- The Learning Path page, before F125 and F126, was the course-first page of F64 with no map and no manifest; F133 leaves its address as the two-layer atlas, and `site/learner/path.js` is removed.
-- No visual on the site belongs to the interface-artwork class; conceptual
-  diagrams exist in the lessons of F32 to F34 under the `conceptual`
-  status; the two widgets (the integrator explorer, the waveform
-  comparator) animate nothing (ADR 018 applies with F123).
-- `.agents/skills/` holds the set F122 delivered after the audit of
-  `docs/skill-audits/` and the owner's decision per candidate: Anthropic
-  Frontend Design vendored at its pin, project adapters for Impeccable (in
-  front of its unmodified reference files, without its launcher, binary,
-  hooks, or live mode) and Diagram Design, and the project-owned PBC
-  Scientific Visualization skill, each with a provenance record; the
-  skills configuration check (`skills-config`) validates them and the
-  plans' `Skills:` lines. Discovery, shown per provider and profile: Codex
-  lists the directory in every profile, Claude Code in none (its write and
-  unattended profiles offer only the user-level skills of the machine), so
-  `AGENTS.md` and the role prompts name the files to read by path. No plan
-  has selected a skill yet; the pilots are F123 to F129.
-- The verification capacity of the day: the owner's interim full-run gate
-  (ADR 014 status, 2026-10-15) allows the one `build` job 60 minutes for
-  up to 45 lessons; two lesson features have open pull requests (F66,
-  #208; F72, #207) that would take the count to 38; F120's evidence is
-  on Issue #196 and ADR 017 decisions 1 to 6 and 9 stay proposed; F113
-  stays paused.
-
-The gaps recorded at the change-cycle base commit `0c958c8` (2026-10-15)
-against the requirements re-approved with
-`pbc-planning-change-four-workstreams`, kept for the history of that
-phase. No material conflict was found; the reconciliation of lessons,
-features, measured runs, and ADRs is in `docs/roadmap.md`, "State at the
-change cycle `pbc-planning-change-four-workstreams`". The gaps were the
-work of the features named:
-
-- Thirty-two lessons are published in six strands (mechanics 16,
-  agents-llm 4, agents-abm 1, lean 5, thermodynamics 3, waves 3); the gas
-  lesson carries `course: thermodynamics` and `slot: T0` since F70;
-  twenty-eight lessons fill a slot and 87 of 115 slots are open.
-- No document states the project's editorial voice; the lessons meet the
-  format-2 standard and read like specifications (F114, F115, F116).
-- Every learner instruction ends in rendering the site: the setup page's
-  required setup is CI's, with elan, jq, and a browser; every footer ends
-  in `quarto render`; the README's one command is `./scripts/verify.sh`;
-  the guides say "preview the site"; the home page's "Source and licence"
-  sends every visitor to "rebuild everything on your own machine"; the
-  F59 instructor pack sets educators up "as the lesson's 'Reproduce this'
-  section describes"; no lesson has an experiment entry point outside its
-  page (F117, ADR 016).
-- F61 is delivered and measured (13 min 50 s to 14 min 43 s for a
-  one-lesson pull request at twenty-two lessons); the budget it is judged
-  against is 20 minutes since ADR 015, and the record of three
-  consecutive runs is owed.
-- F113 is paused with pull request #175 closed and its branch preserved;
-  a full run is the one `build` job, at 21 to 31 minutes with thirty-two
-  lessons; the roadmap's full-run gate is reached, and the interim gate
-  is the owner's decision on F118's record (unresolved question 10).
-- F119 applied what F118 justified (2026-10-15, ADR 017 decisions 7 and
-  8): a lesson executes three times in a full run (the third build is
-  gone), the `integration` job runs in three parts, `tests/integration` is
-  out of the check identity, and the agent workflow verifies in three
-  tiers (the targeted run for an ordinary change). The measurements after
-  the change (three consecutive one-lesson pull requests, one full run)
-  are owed.
-- Nothing of incremental `main` exists: no environment identity, no
-  per-result origin, no provenance record of the site, no manual dispatch
-  of a full run (F120 for the evidence, F121 if ADR 017 is accepted).
-
-The gaps recorded at the change-cycle base commit `0580b3a` (2026-10-12)
-against the requirements re-approved with `final-curriculum`, kept for the
-history of that phase. No material conflict was
-found; the reconciliation of lessons, features, and ADRs is in
-`docs/roadmap.md`, "State at the change cycle `final-curriculum`". The
-following gaps are the work of the roadmap features named:
-
-- Twenty-two lessons are published, all with `course: mechanics`, in the
-  four original strands; eighteen fill a slot of the reference curriculum
-  (seventeen take their `slot` in F62, the gas lesson T0 in F70 with its
-  course) and four are Lean lessons beyond its baseline. The course vocabulary has
-  one course, there is no curriculum file, no `slot` field, no method-path
-  view, and the home page's planned list is a hand-kept tuple in
-  `pbc.authoring.home` that still names F60 (delivered) and F15 (dropped)
-  (F62).
-- The learning path page is one page of long cards per course and per
-  method with the whole graph shown; there are no course panels, no
-  disclosures, no thumbnails, and no planned slots (F63, F64).
-- Verification executes every lesson three times on every pull request; a
-  run takes 18 to 25 minutes with twenty-two lessons, against a budget of
-  12 minutes, and there is no base, no digest, and `freeze: false` (F61).
-  The three executions of every lesson are in one `build` job that would
-  need about 80 minutes at 110 lessons against its 45-minute timeout
-  (F113).
-- `src/pbc` has packages for mechanics, agent-based modelling, the agent
-  harness, data, verification, and authoring; there is no package for any
-  other course, no finite-element or finite-volume code, and no discovery
-  environment (the course features, F65, F73, F76).
-- Three datasets have a go decision (GW150914 strain, used by F60; the
-  Aalborg wave flume and the NPL S-parameters, unused because their
-  courses do not exist); twenty-two cards are `survey-only`; no card exists
-  for a pendulum, heat-transfer, Brownian-motion, RLC, spectroscopy,
-  rotation-curve, X-ray-diffraction, stress-strain, turbulence, or
-  Kamchatka DART candidate (the lab features and F88, each through the F50
-  gate).
-
-The gaps recorded at the previous base commit `2f011ea`, kept for the
-history of the next phase:
-
-- The home page names the three activities "Construct, Investigate, Verify"
-  and shows published versus planned content honestly (F25, delivered).
-  Published counts and names come from the lesson metadata
-  (`pbc.authoring.home`); the planned items are a short list in that module
-  that names roadmap IDs.
-- The About page, the README, and the footer carry no creator or JIDAI
-  attribution, and there is no `CITATION.cff`; the Issue forms have no
-  scientific-correction or dataset-suggestion form (F57).
-- The learning path is one linear sequence of four strands with no course or
-  method facet, no outcomes, and no cards (F37, F27).
-- Lessons follow format 1: eleven lessons with no typed claims, no figure
-  status, no limits section except in the Lean lesson, no self-check
-  distinct from the exercises, no curated external references anywhere, one
-  "Further reading" paragraph without URLs (M5), console-printed tables in
-  every lesson, descriptive rather than interpretive captions, and
-  hand-typed approximate numbers in prose in several lessons (F28, F29, F30,
-  F31, F35, F36).
-- Cards exist for the 25 surveyed datasets and three samples are committed (F50); the shared analysis and plotting core is in `pbc.data` (F51); no lesson uses data yet, the sample page `rendering-check` shows the data card and a measured figure.
-- A CI run takes 18 to 25 minutes with twenty-two lessons, in parallel jobs
-  (F58, ADR 012), against a budget of 12 minutes. The remainder is for the
-  feature that makes verification proportional to what a pull request
-  changes.
-- The first release has no tag yet; `docs/release-readiness.md` lists the
-  human steps that remain (tag, release note, follow-up Issues for the
-  accessibility observations and the style differences). They are not
-  roadmap features.
+The dated comparisons of the repository with the requirements, made at the
+base commit of every change cycle from `physics-next-phase` to
+`teaching-by-construction`, are archived unchanged as Annex A of
+[`docs/changes/current-state-and-history.md`](changes/current-state-and-history.md)
+(change cycle `current-state-and-history`, Issue #681); the current state
+is in [`docs/roadmap.md`](roadmap.md).
