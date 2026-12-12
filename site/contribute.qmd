@@ -3,6 +3,7 @@ title: "Contribute"
 description: >-
   How to report an error, how to propose a change, and the licence of a
   contribution.
+body-classes: pbc-reading-column
 ---
 
 Corrections and suggestions are welcome. Each of these forms opens a new

@@ -3,6 +3,7 @@ title: "Glossary"
 description: >-
   The vocabulary the lessons assume, in a few sentences each, with the
   lessons that rely on it.
+body-classes: pbc-reading-column
 ---
 
 Each lesson opens with a "Before you begin" list of what it assumes you

@@ -3,6 +3,7 @@ title: "Evidence map"
 description: >-
   Every claim of the lessons with its type, its scope, and the cell,
   reference, dataset card, or Lean theorem that supports it.
+body-classes: pbc-reading-column
 ---
 
 Every claim of the lessons, lesson by lesson, with its type, its scope, and

@@ -3,6 +3,7 @@ title: "For educators"
 description: >-
   Instructor packs for published lessons, the licence that lets you reuse them,
   how to cite the project, and how to suggest improvements.
+body-classes: pbc-reading-column
 ---
 
 An instructor pack is a Markdown file with a lecturer guide, the learning

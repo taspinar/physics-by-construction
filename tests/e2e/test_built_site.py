@@ -335,6 +335,41 @@ def test_sample_page_renders_every_design_component_with_its_colours(
     context.close()
 
 
+def test_a_wide_table_keeps_its_caption_readable_on_a_phone(
+    browser: Browser, server: SiteServer
+):
+    """A result table wider than a phone scrolls inside its box, and its
+    caption reads whole within the box, before and after the table is
+    scrolled to its end (F127, part 2; the F160 finding C8)."""
+    context = browser.new_context(viewport=site_checks.PHONE)
+    page = context.new_page()
+    page.goto(server.url + "rendering-check.html", wait_until="load")
+    boxes = page.locator(".table-scroll").filter(
+        has=page.locator("table.result-table > caption")
+    )
+    wide = [
+        box
+        for box in boxes.all()
+        if box.evaluate("e => e.scrollWidth > e.clientWidth + 1")
+    ]
+    assert wide, "the sample page has no result table wider than a phone"
+
+    def caption_inside(box) -> bool:
+        return box.evaluate(
+            """e => {
+                const b = e.getBoundingClientRect();
+                const c = e.querySelector('caption').getBoundingClientRect();
+                return c.width > 0 && c.left >= b.left - 1 && c.right <= b.right + 1;
+            }"""
+        )
+
+    for box in wide:
+        assert caption_inside(box), "the caption is cut at the start"
+        box.evaluate("e => { e.scrollLeft = e.scrollWidth; }")
+        assert caption_inside(box), "the caption scrolls away with the table"
+    context.close()
+
+
 def test_search_finds_a_lesson_by_a_term_in_its_body(
     browser: Browser, server: SiteServer, site_dir: Path
 ):
