@@ -374,6 +374,12 @@ however precise the fit. The asymmetry of the pair is reported, never a
 reason to reject a measurement. Every number is recomputed from `raw.csv`
 (the zero, reference, and pre-check captures included) and `run.json`.
 
+The three live campaigns of 2026-12-08 (pair 1 up to 2.0 V, pair 1 and
+pair 2 up to 2.3 V) are the dataset `ad3-led-v2-2026-12`
+(`docs/datasets/ad3-led-v2-2026-12.md`); in all three every capture was
+valid and the model was not valid for these data. The report is
+`led-v2-report.md`.
+
 ## The speaker's impedance (Issue #691)
 
 `circuit = "series-speaker"` runs `f691-impedance-response-1`: the

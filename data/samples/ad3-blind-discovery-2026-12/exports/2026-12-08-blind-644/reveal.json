@@ -1,0 +1,42 @@
+{
+ "issue": 644,
+ "registration_644": "d7d5d5563263442a6c4b30fa2f12fc5cc65be06ab9e7e1bd65f2b19c160fd97f",
+ "note_sha256": "1b3546af6c8c64fb7cf872ae9a3e767f057b0a4247b1ddeb37a703f63105c083",
+ "note": {
+  "configuration": "LED-1",
+  "description": "IN joined to OUT; two red 5 mm LEDs in anti-parallel from OUT to GND (F145's pair)",
+  "drawn_utc": "2026-12-08T13:11:40Z",
+  "issue": 644,
+  "lots": {
+   "type": 1
+  },
+  "registration": "d7d5d5563263442a6c4b30fa2f12fc5cc65be06ab9e7e1bd65f2b19c160fd97f",
+  "salt": "e978cb96d88b2e4cbb7824d465bb011ca27fbe25b316ff654f52300a39ef6ffc",
+  "schema": "pbc-blind-note/1",
+  "type": "led-pair",
+  "values": {}
+ },
+ "truth": {
+  "configuration": "LED-1",
+  "type": "led-pair",
+  "values": {},
+  "description": "IN joined to OUT; two red 5 mm LEDs in anti-parallel from OUT to GND (F145's pair)"
+ },
+ "comparison": {
+  "scenarios": {
+   "blind-transfer": {
+    "outcome": "outside the family",
+    "decided": null,
+    "judged": "correct"
+   },
+   "blind-amplitude": {
+    "outcome": "outside the family",
+    "decided": null,
+    "judged": "neither correct nor wrong"
+   }
+  },
+  "type_named": null,
+  "blind_result": "no type named"
+ },
+ "revealed": "2026-12-08T13:27:18Z"
+}

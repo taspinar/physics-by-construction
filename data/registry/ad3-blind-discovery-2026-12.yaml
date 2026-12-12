@@ -1,0 +1,273 @@
+id: ad3-blind-discovery-2026-12
+title: 'Two live blind runs of the System Discovery Lab on an Analog Discovery 3, 2026-12-08 (Issue #644, box LED-1)
+  and 2026-12-10 (Issue #699, box RLC-5)'
+source:
+  url: https://github.com/taspinar/physics-by-construction/issues/644#issuecomment-7614336662
+  creator: Ahmet Taspinar (the project's owner, who drew the lots, built the boxes, and ran both sessions), with the
+    blind-session command of the System Discovery Lab (pbc.products.discovery_lab)
+  version: 'Version 1.0.0 of the packaged dataset (data/publish/ad3-blind-discovery-2026-12.toml): the two session
+    folders as the product wrote them, with the two sealed notes; the product recorded the device as AD3-001'
+  accessed: &accessed 2026-12-11
+rights:
+  licence: CC-BY-4.0
+  local_download:
+    answer: permitted
+    source: 'The owner''s standing decision of 2026-11-27 for the project''s own measurements, CC BY 4.0
+      (https://github.com/taspinar/physics-by-construction/issues/614#issuecomment-7210910945), applied to these
+      runs in the owner''s start of 2026-12-11 (https://github.com/taspinar/physics-by-construction/issues/644#issuecomment-7614336662);
+      the terms at https://creativecommons.org/licenses/by/4.0/legalcode permit reproducing and sharing the material'
+  redistribution_of_subsets:
+    answer: permitted
+    source: 'CC BY 4.0, https://creativecommons.org/licenses/by/4.0/legalcode section 2(a)(1); the split between the
+      repository and the archive is the owner''s start of 2026-12-11 on Issue #644 (issuecomment-7614336662)'
+  publication_of_figures:
+    answer: permitted
+    source: 'CC BY 4.0, https://creativecommons.org/licenses/by/4.0/legalcode section 2(a)(1) permits producing and
+      sharing adapted material'
+  modification_and_attribution:
+    answer: permitted
+    source: 'CC BY 4.0, https://creativecommons.org/licenses/by/4.0/legalcode section 3(a) requires the creator, the
+      licence, a link, and an indication of changes (MANIFEST.tsv: the raw subset)'
+  attribution: Taspinar, A., 'Two live blind runs of the System Discovery Lab on an Analog Discovery 3, 2026-12-08 and
+    2026-12-10', version 1.0.0, https://github.com/taspinar/physics-by-construction/issues/644, CC BY 4.0; the raw
+    samples of the repository a subset (MANIFEST.tsv).
+  figure_credit:
+    short: 'Data: A. Taspinar, blind runs of Issues #644 and #699 (Analog Discovery 3), 2026-12, CC BY 4.0'
+    visible: required
+    source: 'https://creativecommons.org/licenses/by/4.0/legalcode section 3(a): the creator, the licence, and
+      a link go with the shared material, so a figure saved without its page carries them on its face'
+artifacts:
+- name: session.json
+  type: processed-measured
+  description: The record of each blind session as the product wrote it (pbc.products.discovery_lab.blind) - the
+    Issue, the digests of the registrations, their addenda, and the calibration file, the posted SHA-256 of the
+    sealed note, the execution mode, the device (AD3-001), the envelope, the strategy, the times, the status, and
+    each scenario's outcome, frozen candidates with their fitted parameters, chi-square, and withheld category.
+- name: reveal.json
+  type: processed-measured
+  description: The reveal of each run, written after both outcomes were published - the note, the truth, and the
+    comparison of B.8 of Issue 644 (and, for run 2, the judgement of C.5 of Issue 699, the withheld categories,
+    and the frozen F2 against the nominal values).
+- name: note.txt, note-699.json
+  type: raw-measured
+  description: The sealed notes the owner's lot wrote, byte for byte; their SHA-256 values are the hashes posted on
+    the Issues before the sessions. They hold the drawn configuration, its nominal values, the lots, the salt, the
+    registration's digest, and the time of the draw.
+- name: run.json
+  type: processed-measured
+  description: The run record of each scenario - the registration's digests, the scenario, the strategy, the
+    segments (the device, AD3-001), the development readings with their standard errors, the looks, the tool
+    trace, the frozen candidates, the withheld readings, the settings never probed, the isolation record, the
+    largest current, and the outcome.
+- name: evidence.json
+  type: processed-measured
+  description: The ledger of each scenario (task, hypothesis, assumptions, split, budgets, the code and
+    configuration digests, the environment, the attempts, the freeze, and the final evaluation).
+- name: report.md, candidate-*.json
+  type: processed-measured
+  description: The product's short report of each scenario and the frozen candidate as the tool returned it.
+- name: raw.csv
+  type: raw-measured
+  description: Every sample of every capture of a scenario (record, segment, valid, waveform, node, amplitude,
+    frequency, time, channel 1 at W1, channel 2 at OUT), in volts as the device returned them. Committed for one
+    capture only (m001 of run 1's blind-transfer, the replay's sample); complete for every scenario in the archive.
+calibration: 'The device''s factory calibration, not adjusted (each session.json says so). Channel 1 on the 5 V range,
+  channel 2 on the 50 V range, both against ground. The thresholds of the decision are those of F148''s part 1
+  registered calibration, products/discovery-lab/results/registered/calibration.json, whose digest each
+  session.json records; no calibration was computed for these runs. No part of either box was measured.'
+schema: 'Per run, under exports/<run>/: session.json, reveal.json, the sealed note; per scenario, under
+  exports/<run>/<scenario>/: run.json, evidence.json, report.md, candidate-<member>.json, and in the archive
+  development.json, withheld.json, raw.csv. raw.csv: record, segment, valid, waveform, node, amplitude_v,
+  frequency_hz, t_s, source_v, response_v. MANIFEST.tsv: path, bytes, sha256, original_sha256, derivation.'
+units: 'Frequency Hz, amplitude V, time s, source and response V. The observables of F148''s registration 1: at the
+  transfer port the natural logarithm of the gain and the phase in radians; at the amplitude port G1 and h3 in V/V.
+  The fitted parameters in session.json carry their units (Hz, ohm, dimensionless).'
+cadence: 'Per run, blind-transfer: 24 development sines of 1 V from 1 to 80 kHz chosen by strategy S3, then 6
+  withheld sines from 90 to 200 kHz and 2 withheld square waves at 5 and 12.5 kHz; blind-amplitude: 14 development
+  sines at 1 kHz from 0.2 to 1.6 V, then 4 withheld at 1.7 to 2.0 V. 513 samples per capture. Run 1 on
+  2026-12-08 from 13:23:56 UTC, run 2 on 2026-12-10 from 07:43:48 UTC (the clocks of session.json).'
+coordinates: 'One three-terminal box per run (IN, OUT, GND) behind the declared 100 ohm series resistor; channel 1 at
+  W1, channel 2 at OUT. Run 1: LED-1, IN joined to OUT, two red 5 mm LEDs in anti-parallel from OUT to GND. Run 2:
+  RLC-5, IN -> 51 ohm -> the 1 mH coil -> OUT -> 4.7 nF -> GND. Device AD3-001 (an Analog Discovery 3), WaveForms
+  SDK 3.25.1. Run 2: the device plugged in at 08:24 CET.'
+masks: 'None: every reading is kept; each run is one attempt with both final evaluations recorded.'
+uncertainty: 'The standard errors the quality gate gave each reading (registration 1) and the fit''s covariance of
+  each frozen candidate. No candidate was accepted: the chi-square of every frozen candidate is far above its
+  degrees of freedom (1.05e6 and 8.6e4 with 46 at the transfer port, 2.5e4 and 1.8e4 with 27 at the amplitude
+  port), so its intervals do not describe the parts. The factory calibration error is unknown and not included.'
+size:
+  description: 'The repository holds 26 files, 211,091 bytes (the records of both runs and the replay''s capture,
+    MANIFEST.tsv, README.md, CITATION.cff). The archive holds all 34 files of the two session folders, 956,378
+    bytes compressed (4,501,704 bytes unpacked).'
+format: CSV (plain text), JSON, Markdown, plain text; the archive a ZIP of the same
+reader: pbc.data.reference.ad3_blind_discovery_2026_12 (session, reveal, outcomes, readings, raw_rows, note_sha256; the
+  json and csv modules of the standard library); the replay of the sample is
+  pbc.products.discovery_lab.evaluate.read_capture with pbc.products.physics_lab.quality.rails_for. No new
+  dependency.
+archive:
+  file: ad3-blind-discovery-2026-12-1.0.0.zip
+  bytes: 956378
+  sha256: 81b16450a8090bb8bb0e54a6d6056f14abb2a0ae29ccd87cf5455fc004c6e25b
+  doi: 10.5281/zenodo.25084912 (https://doi.org/10.5281/zenodo.25084912; reserved by the owner in the Zenodo draft on 2026-12-11, also the
+    field doi of data/publish/ad3-blind-discovery-2026-12.toml)
+  note: Documentation only; no check, test, or build step reads the archive or Zenodo. Made by pbc.data.publish
+    from the declaration; the same folders give the same bytes.
+estimates:
+  runtime: 'Reference figure: about 3 s with the interpreter start. The CI replay of the sampled capture and the
+    checks of the records: about 1 s.'
+  memory: About 150 MB peak resident for the figure.
+  page_payload: 0.21 MB committed, none of it sent to a reader's browser.
+  ci: 'Offline: the committed files; the replay needs no device, no SDK, no network, and no Zenodo.'
+decision:
+  value: go
+  date: *accessed
+  reasons:
+  - 'Real files inspected: both session folders, every reading readable; the committed capture replayed through the
+    product''s reader with the device''s rails gives the recorded reading of run 1''s first development setting
+    (tests/unit/test_data_ad3_blind_discovery_2026_12.py); each sealed note''s SHA-256 is the hash posted before
+    its session, and run 1''s session.json is the file whose SHA-256 was posted with its outcomes.'
+  - 'Published as measured, with the failed checks: both scenarios of both runs ended outside the family and every
+    frozen candidate''s withheld evaluation failed; run 1''s blind result is "no type named", run 2''s result
+    "no decision".'
+  - 'The owner''s own measurements under CC BY 4.0 by the owner''s decision of 2026-11-27, applied in the start of
+    2026-12-11 on Issue #644.'
+dossier: docs/datasets/ad3-blind-discovery-2026-12.md
+reference_module: ad3_blind_discovery_2026_12
+reference_figure:
+  status: processed
+  residuals: false
+listing:
+  name: 'Live blind runs of the System Discovery Lab on an Analog Discovery 3 (Issues #644 and #699)'
+  kind: blind session records (session and run records, ledgers, reveals, sealed notes, one raw capture) of the
+    project's own registered live runs
+samples:
+- path: CITATION.cff
+  sha256: 42c4cf1aab8ba9905ae6f6dca39d192d7225d9566101ac336e2445b5884fe953
+  bytes: 593
+  derivation: written by the packager pbc.data.publish from data/publish/ad3-blind-discovery-2026-12.toml
+  test: tests/unit/test_data_ad3_blind_discovery_2026_12.py::test_ad3_blind_discovery_2026_12_sample_parses
+- path: README.md
+  sha256: 35c6b83283130531bb11826e2dee228906592509a432369ef2dcc6495b4ae851
+  bytes: 5545
+  derivation: written by the packager pbc.data.publish from data/publish/ad3-blind-discovery-2026-12.toml
+  test: tests/unit/test_data_ad3_blind_discovery_2026_12.py::test_ad3_blind_discovery_2026_12_sample_parses
+- path: exports/2026-12-08-blind-644/blind-amplitude/candidate-F0.json
+  sha256: 05fa3bf998c9168f4f2b5b9ef9590daf38744f7e1dde3c7500b669dcf3ba12f2
+  bytes: 369
+  derivation: the export's file, byte for byte
+  test: tests/unit/test_data_ad3_blind_discovery_2026_12.py::test_ad3_blind_discovery_2026_12_sample_parses
+- path: exports/2026-12-08-blind-644/blind-amplitude/evidence.json
+  sha256: 6178d07ea78b4b371bc90e1e3039e54163a60b774b3ffd958cc1b544db588cd3
+  bytes: 4632
+  derivation: the export's file, byte for byte
+  test: tests/unit/test_data_ad3_blind_discovery_2026_12.py::test_ad3_blind_discovery_2026_12_sample_parses
+- path: exports/2026-12-08-blind-644/blind-amplitude/report.md
+  sha256: 7d4248e3018f85eacf1b5f534cad8b04e4f289f75e1cbad43cbfc62814e0b769
+  bytes: 680
+  derivation: the export's file, byte for byte
+  test: tests/unit/test_data_ad3_blind_discovery_2026_12.py::test_ad3_blind_discovery_2026_12_sample_parses
+- path: exports/2026-12-08-blind-644/blind-amplitude/run.json
+  sha256: a6b90a82d454bb04459e07370ca34a4288f198dea7b530f0f27215d189af595c
+  bytes: 22115
+  derivation: the export's file, byte for byte
+  test: tests/unit/test_data_ad3_blind_discovery_2026_12.py::test_ad3_blind_discovery_2026_12_sample_parses
+- path: exports/2026-12-08-blind-644/blind-transfer/candidate-F2.json
+  sha256: 44514d7b8cf800d2b11700c267e19334cb681aa499a21e1a0815ac4d90a6f04f
+  bytes: 507
+  derivation: the export's file, byte for byte
+  test: tests/unit/test_data_ad3_blind_discovery_2026_12.py::test_ad3_blind_discovery_2026_12_sample_parses
+- path: exports/2026-12-08-blind-644/blind-transfer/evidence.json
+  sha256: 724aa890a6c3e54c667e4ed1c1554ab523c9f08a8144acb3d1a669e166a03091
+  bytes: 4922
+  derivation: the export's file, byte for byte
+  test: tests/unit/test_data_ad3_blind_discovery_2026_12.py::test_ad3_blind_discovery_2026_12_sample_parses
+- path: exports/2026-12-08-blind-644/blind-transfer/raw.csv
+  sha256: 88d7ce84b73298af62a2c02d830500ca80407b25496808f322246eeb685cc577
+  bytes: 39466
+  derivation: the header and the rows with record in m001 of the export's file, line by line (pbc.data.publish); the original's SHA-256 in MANIFEST.tsv
+  test: tests/unit/test_data_ad3_blind_discovery_2026_12.py::test_ad3_blind_discovery_2026_12_sample_parses
+- path: exports/2026-12-08-blind-644/blind-transfer/report.md
+  sha256: bb9c42e832f70569a1a1f3b40e3850cb63717783abcd21bd4574a9f5feb4680e
+  bytes: 682
+  derivation: the export's file, byte for byte
+  test: tests/unit/test_data_ad3_blind_discovery_2026_12.py::test_ad3_blind_discovery_2026_12_sample_parses
+- path: exports/2026-12-08-blind-644/blind-transfer/run.json
+  sha256: 62402014f6f71fe92052d1aae27987f2e40e3308eedff85cfdf0e462cf1e90ec
+  bytes: 41254
+  derivation: the export's file, byte for byte
+  test: tests/unit/test_data_ad3_blind_discovery_2026_12.py::test_ad3_blind_discovery_2026_12_sample_parses
+- path: exports/2026-12-08-blind-644/note.txt
+  sha256: 1b3546af6c8c64fb7cf872ae9a3e767f057b0a4247b1ddeb37a703f63105c083
+  bytes: 441
+  derivation: the export's file, byte for byte
+  test: tests/unit/test_data_ad3_blind_discovery_2026_12.py::test_ad3_blind_discovery_2026_12_sample_parses
+- path: exports/2026-12-08-blind-644/reveal.json
+  sha256: 875de16a720e5376778908f5e9d6ffa9a5e3ddb0ece425eba853223f58217ff2
+  bytes: 1215
+  derivation: the export's file, byte for byte
+  test: tests/unit/test_data_ad3_blind_discovery_2026_12.py::test_ad3_blind_discovery_2026_12_sample_parses
+- path: exports/2026-12-08-blind-644/session.json
+  sha256: d915a453d178589697c9f5f89c590e65ac3e9a5a4628e53c9d91f0e3c0bb0680
+  bytes: 3569
+  derivation: the export's file, byte for byte
+  test: tests/unit/test_data_ad3_blind_discovery_2026_12.py::test_ad3_blind_discovery_2026_12_sample_parses
+- path: exports/2026-12-10-blind-699/blind-amplitude/candidate-F0.json
+  sha256: 05552e40f63e320f8bfeb080fde6be477806e7210245b630b5d671d0e8007093
+  bytes: 370
+  derivation: the export's file, byte for byte
+  test: tests/unit/test_data_ad3_blind_discovery_2026_12.py::test_ad3_blind_discovery_2026_12_sample_parses
+- path: exports/2026-12-10-blind-699/blind-amplitude/evidence.json
+  sha256: 930e8652708eedfd0b737b0f757aec0bfeac9e52252a5acc79d5656d1f28a62c
+  bytes: 4695
+  derivation: the export's file, byte for byte
+  test: tests/unit/test_data_ad3_blind_discovery_2026_12.py::test_ad3_blind_discovery_2026_12_sample_parses
+- path: exports/2026-12-10-blind-699/blind-amplitude/report.md
+  sha256: 289cc054f76d37a1ed2dbcc6390863ba9abb0911f0736b7caf61f84ac5a14134
+  bytes: 728
+  derivation: the export's file, byte for byte
+  test: tests/unit/test_data_ad3_blind_discovery_2026_12.py::test_ad3_blind_discovery_2026_12_sample_parses
+- path: exports/2026-12-10-blind-699/blind-amplitude/run.json
+  sha256: 916d198d7acec32d00e75922ad20cbc718c2c22bcb2fac0e8961d1219476305d
+  bytes: 22170
+  derivation: the export's file, byte for byte
+  test: tests/unit/test_data_ad3_blind_discovery_2026_12.py::test_ad3_blind_discovery_2026_12_sample_parses
+- path: exports/2026-12-10-blind-699/blind-transfer/candidate-F2.json
+  sha256: 71884e018f135306c83960141e51e9183439f12c4b4f9d354487e0cfff9dd567
+  bytes: 510
+  derivation: the export's file, byte for byte
+  test: tests/unit/test_data_ad3_blind_discovery_2026_12.py::test_ad3_blind_discovery_2026_12_sample_parses
+- path: exports/2026-12-10-blind-699/blind-transfer/evidence.json
+  sha256: 90073e7adc10e497f953c22bdf7bc0d601a26c9c73c622902af5c7d4ffb7b4af
+  bytes: 4986
+  derivation: the export's file, byte for byte
+  test: tests/unit/test_data_ad3_blind_discovery_2026_12.py::test_ad3_blind_discovery_2026_12_sample_parses
+- path: exports/2026-12-10-blind-699/blind-transfer/report.md
+  sha256: 4f8b221bf941695a03d9a4f3b34527d974deab960a8dc72073488299d1525be0
+  bytes: 726
+  derivation: the export's file, byte for byte
+  test: tests/unit/test_data_ad3_blind_discovery_2026_12.py::test_ad3_blind_discovery_2026_12_sample_parses
+- path: exports/2026-12-10-blind-699/blind-transfer/run.json
+  sha256: 5364a1f716d4db947ce8f566119d3fe1c7da3a4559abd0e9b9349f07b1ffe9d6
+  bytes: 40803
+  derivation: the export's file, byte for byte
+  test: tests/unit/test_data_ad3_blind_discovery_2026_12.py::test_ad3_blind_discovery_2026_12_sample_parses
+- path: exports/2026-12-10-blind-699/note-699.json
+  sha256: 1e7911e21d6b00e1b7a2f64534122f08eee1265f31dfc1c90c2102c194dde2dc
+  bytes: 469
+  derivation: the export's file, byte for byte
+  test: tests/unit/test_data_ad3_blind_discovery_2026_12.py::test_ad3_blind_discovery_2026_12_sample_parses
+- path: exports/2026-12-10-blind-699/reveal.json
+  sha256: 0deca11f43923e6ac07a10ed0b7005acee1e8eae8bcd1284dd87b0a69f60e578
+  bytes: 2573
+  derivation: the export's file, byte for byte
+  test: tests/unit/test_data_ad3_blind_discovery_2026_12.py::test_ad3_blind_discovery_2026_12_sample_parses
+- path: exports/2026-12-10-blind-699/session.json
+  sha256: ac632253109336ce8cf3beb4f54084af9ff06c549e9c3971e356411e04764881
+  bytes: 3662
+  derivation: the export's file, byte for byte
+  test: tests/unit/test_data_ad3_blind_discovery_2026_12.py::test_ad3_blind_discovery_2026_12_sample_parses
+- path: MANIFEST.tsv
+  sha256: 35dd47b11335d350bde80bbcb36c7e3945e0e76a1a1e8a397b0f6ad2b509cf35
+  bytes: 3409
+  derivation: written by the packager (path, bytes, SHA-256, the original's SHA-256 where changed, and the derivation of every other file)
+  test: tests/unit/test_data_ad3_blind_discovery_2026_12.py::test_ad3_blind_discovery_2026_12_sample_parses
