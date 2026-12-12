@@ -263,6 +263,42 @@ span.not-verified-label {
   }
 }
 
+/* On a phone the header gives more of the first screen to the lesson
+   (F127, part 2; the F160 finding C7): the place, the methods, and the
+   difficulty stand as term and value side by side; the outcomes, Previous,
+   and Next keep the full width, their term above them. Nothing is hidden:
+   a page shows the same text at every width. The visible list always
+   holds the same six rows in the same order (F174). */
+@media (max-width: 575.98px) {
+  .lesson-header {
+    padding: var(--pbc-space-2) var(--pbc-space-3);
+  }
+
+  .lesson-header > dl {
+    display: grid;
+    grid-template-columns: max-content 1fr;
+    column-gap: var(--pbc-space-3);
+    row-gap: var(--pbc-space-1);
+  }
+
+  .lesson-header > dl > dd + dt {
+    margin-top: 0;
+  }
+
+  .lesson-header > dl > :is(dt, dd):nth-child(n + 7) {
+    grid-column: 1 / -1;
+  }
+
+  .lesson-header > dl > dd:nth-child(8) > ul {
+    margin-bottom: 0;
+    padding-left: var(--pbc-space-4);
+  }
+
+  .lesson-header-details {
+    margin-top: var(--pbc-space-2);
+  }
+}
+
 /* The rest of the header (F174): slot, introductions, prerequisites, "Before
    you begin", related lessons, and connections, one click away in a closed
    native disclosure under the rule of the visible part. Its list takes the
@@ -1641,6 +1677,77 @@ pre.excerpt-listing > code.sourceCode > .line.marked {
 
 .result-table td.num {
   font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+/* A box that scrolls sideways shows that it does (F127, part 2; the F160
+   finding C8): a soft shade at an edge where more content waits, which
+   disappears when that end is reached. The shade is the box's own
+   background (the covers move with the content, the shades stay with the
+   box), so it needs no script and no extra markup, and a box that fits
+   shows none. A result table's box is the table's plate, so the table's
+   own cells are clear over it; the caption stays at the left edge of the
+   box at its width, so it reads whole while the table scrolls. */
+.display-math {
+  background:
+    linear-gradient(to right, var(--pbc-background) 40%, transparent)
+      left center / 1.5rem 100% no-repeat local,
+    linear-gradient(to left, var(--pbc-background) 40%, transparent)
+      right center / 1.5rem 100% no-repeat local,
+    linear-gradient(to right, color-mix(in srgb, var(--pbc-text) 24%, transparent), transparent)
+      left center / 0.75rem 100% no-repeat scroll,
+    linear-gradient(to left, color-mix(in srgb, var(--pbc-text) 24%, transparent), transparent)
+      right center / 0.75rem 100% no-repeat scroll,
+    var(--pbc-background);
+}
+
+.table-scroll,
+main div.sourceCode {
+  background:
+    linear-gradient(to right, var(--pbc-plate) 40%, transparent)
+      left center / 1.5rem 100% no-repeat local,
+    linear-gradient(to left, var(--pbc-plate) 40%, transparent)
+      right center / 1.5rem 100% no-repeat local,
+    linear-gradient(to right, color-mix(in srgb, var(--pbc-text) 24%, transparent), transparent)
+      left center / 0.75rem 100% no-repeat scroll,
+    linear-gradient(to left, color-mix(in srgb, var(--pbc-text) 24%, transparent), transparent)
+      right center / 0.75rem 100% no-repeat scroll,
+    var(--pbc-plate);
+}
+
+.table-scroll {
+  container-type: inline-size;
+}
+
+/* A link in a table cell (the claims of the evidence map) wraps between
+   words, not inside one: the theme breaks a link anywhere, which on a
+   phone set a claim one syllable per line in a narrow column. The box
+   scrolls instead. */
+.table-scroll > .result-table a {
+  word-break: normal;
+}
+
+.table-scroll > .result-table,
+.table-scroll > .result-table > :not(caption) > * > * {
+  background-color: transparent;
+}
+
+.table-scroll > .result-table > caption {
+  position: sticky;
+  left: 0;
+  max-width: 100cqi;
+  padding: var(--pbc-space-1) var(--pbc-space-3) var(--pbc-space-2);
+}
+
+@media (max-width: 575.98px) {
+  .result-table th,
+  .result-table td {
+    padding: var(--pbc-space-1) var(--pbc-space-2);
+  }
+
+  .table-scroll > .result-table > caption {
+    padding-inline: var(--pbc-space-2);
+  }
 }
 
 /* Annotated excerpts (F35): the listing, then the numbered notes that refer
@@ -2629,17 +2736,17 @@ div.not-verified div.sourceCode {
    Prose keeps a real measure; display equations, listings, figures, tables,
    and the widget keep the full width of the main column, wider than the
    prose. The lesson header sits on the surface with a thin rule. */
-body:is(.pbc-reading-column, :has(.lesson-header)) main.content > :is(p, ul, ol, dl, blockquote, h2, h3, h4),
-body:is(.pbc-reading-column, :has(.lesson-header)) main.content section > :is(p, ul, ol, dl, blockquote, h2, h3, h4),
-body:is(.pbc-reading-column, :has(.lesson-header)) main.content :is(.learn-box, .assumptions, .go-deeper, .exercise, details.hint, details.solution) {
+body:is(.pbc-reading-column, .pbc-introduction, :has(.lesson-header)) main.content > :is(p, ul, ol, dl, blockquote, h2, h3, h4),
+body:is(.pbc-reading-column, .pbc-introduction, :has(.lesson-header)) main.content section > :is(p, ul, ol, dl, blockquote, h2, h3, h4),
+body:is(.pbc-reading-column, .pbc-introduction, :has(.lesson-header)) main.content :is(.learn-box, .assumptions, .go-deeper, .exercise, details.hint, details.solution) {
   max-width: var(--pbc-measure);
 }
 
-body:is(.pbc-reading-column, :has(.lesson-header)) #title-block-header {
+body:is(.pbc-reading-column, .pbc-introduction, :has(.lesson-header)) #title-block-header {
   margin-bottom: var(--pbc-space-4);
 }
 
-body:is(.pbc-reading-column, :has(.lesson-header)) #title-block-header :is(p, .description) {
+body:is(.pbc-reading-column, .pbc-introduction, :has(.lesson-header)) #title-block-header :is(p, .description) {
   max-width: var(--pbc-measure);
 }
 
@@ -2660,13 +2767,13 @@ body:is(.pbc-reading-column, :has(.lesson-header)) #title-block-header :is(p, .d
 
 @media (max-width: 767.98px) {
   /* A row for the contents above the theme's content row. */
-  body:is(.pbc-reading-column, :has(.lesson-header)) #quarto-content.page-rows-contents {
+  body:is(.pbc-reading-column, .pbc-introduction, :has(.lesson-header)) #quarto-content.page-rows-contents {
     grid-template-rows:
       [contents-top] max-content [content-top] minmax(max-content, 1fr)
       [content-bottom] minmax(60px, max-content) [page-bottom];
   }
 
-  body:is(.pbc-reading-column, :has(.lesson-header)) #quarto-margin-sidebar {
+  body:is(.pbc-reading-column, .pbc-introduction, :has(.lesson-header)) #quarto-margin-sidebar {
     display: block;
     position: static;
     grid-column: body-content-start / body-content-end;
@@ -2679,12 +2786,20 @@ body:is(.pbc-reading-column, :has(.lesson-header)) #title-block-header :is(p, .d
 
   /* The contents above the title take a few lines, not a column: the
      sections wrap in a row, so that the title is on the first screen. */
-  body:is(.pbc-reading-column, :has(.lesson-header)) #quarto-margin-sidebar {
+  body:is(.pbc-reading-column, .pbc-introduction, :has(.lesson-header)) #quarto-margin-sidebar {
     margin-top: var(--pbc-space-2);
     padding: var(--pbc-space-2) var(--pbc-space-3);
   }
 
-  body:is(.pbc-reading-column, :has(.lesson-header)) #quarto-margin-sidebar #TOC > ul {
+  /* A page of many sections (the evidence map lists every lesson) keeps
+     the box to a few lines that scroll inside it; every entry is a link,
+     so the keyboard reaches each one. */
+  body:is(.pbc-reading-column, .pbc-introduction, :has(.lesson-header)) #quarto-margin-sidebar #TOC {
+    max-height: 14rem;
+    overflow-y: auto;
+  }
+
+  body:is(.pbc-reading-column, .pbc-introduction, :has(.lesson-header)) #quarto-margin-sidebar #TOC > ul {
     display: flex;
     flex-wrap: wrap;
     gap: 0 var(--pbc-space-3);
@@ -2692,27 +2807,33 @@ body:is(.pbc-reading-column, :has(.lesson-header)) #title-block-header :is(p, .d
     padding-left: 0;
   }
 
-  body:is(.pbc-reading-column, :has(.lesson-header)) #quarto-margin-sidebar #TOC > ul > li {
+  body:is(.pbc-reading-column, .pbc-introduction, :has(.lesson-header)) #quarto-margin-sidebar #TOC > ul > li {
     padding: 0;
   }
 
-  body:is(.pbc-reading-column, :has(.lesson-header)) #quarto-margin-sidebar #TOC > ul > li > a {
+  body:is(.pbc-reading-column, .pbc-introduction, :has(.lesson-header)) #quarto-margin-sidebar #TOC > ul > li > a {
     padding: 0.125rem 0;
     border-left: 0 !important;
   }
 
-  body:is(.pbc-reading-column, :has(.lesson-header)) #quarto-margin-sidebar #toc-title {
+  body:is(.pbc-reading-column, .pbc-introduction, :has(.lesson-header)) #quarto-margin-sidebar #toc-title {
     margin-bottom: 0.25rem;
   }
 
-  body:is(.pbc-reading-column, :has(.lesson-header)) #quarto-margin-sidebar #TOC {
+  body:is(.pbc-reading-column, .pbc-introduction, :has(.lesson-header)) #quarto-margin-sidebar #TOC {
     display: block;
+  }
+
+  /* The framed contents already set the title apart from the bar; the
+     title follows them at the space of a section, not of a page top. */
+  body:is(.pbc-reading-column, .pbc-introduction, :has(.lesson-header)) #title-block-header {
+    margin-top: var(--pbc-space-3);
   }
 
   /* Above the body the contents mark no current section: the reader is at
      the top, whatever the scroll script highlights. */
-  body:is(.pbc-reading-column, :has(.lesson-header)) .sidebar nav[role="doc-toc"] ul > li > a.active,
-  body:is(.pbc-reading-column, :has(.lesson-header)) .sidebar nav[role="doc-toc"] ul > li > ul > li > a.active {
+  body:is(.pbc-reading-column, .pbc-introduction, :has(.lesson-header)) .sidebar nav[role="doc-toc"] ul > li > a.active,
+  body:is(.pbc-reading-column, .pbc-introduction, :has(.lesson-header)) .sidebar nav[role="doc-toc"] ul > li > ul > li > a.active {
     color: var(--pbc-text) !important;
     border-left-color: var(--pbc-rule);
   }
@@ -2725,7 +2846,7 @@ body:has(.lesson-header) .lesson-header {
   background-color: var(--pbc-surface);
 }
 
-body:is(.pbc-reading-column, :has(.lesson-header)) main.content section.level2 {
+body:is(.pbc-reading-column, .pbc-introduction, :has(.lesson-header)) main.content section.level2 {
   margin-top: var(--pbc-space-5);
 }
 

@@ -1,0 +1,26 @@
+path	bytes	sha256	original_sha256	derivation
+CITATION.cff	593	42c4cf1aab8ba9905ae6f6dca39d192d7225d9566101ac336e2445b5884fe953		written by the packager
+README.md	5545	35c6b83283130531bb11826e2dee228906592509a432369ef2dcc6495b4ae851		written by the packager
+exports/2026-12-08-blind-644/blind-amplitude/candidate-F0.json	369	05fa3bf998c9168f4f2b5b9ef9590daf38744f7e1dde3c7500b669dcf3ba12f2		unchanged
+exports/2026-12-08-blind-644/blind-amplitude/evidence.json	4632	6178d07ea78b4b371bc90e1e3039e54163a60b774b3ffd958cc1b544db588cd3		unchanged
+exports/2026-12-08-blind-644/blind-amplitude/report.md	680	7d4248e3018f85eacf1b5f534cad8b04e4f289f75e1cbad43cbfc62814e0b769		unchanged
+exports/2026-12-08-blind-644/blind-amplitude/run.json	22115	a6b90a82d454bb04459e07370ca34a4288f198dea7b530f0f27215d189af595c		unchanged
+exports/2026-12-08-blind-644/blind-transfer/candidate-F2.json	507	44514d7b8cf800d2b11700c267e19334cb681aa499a21e1a0815ac4d90a6f04f		unchanged
+exports/2026-12-08-blind-644/blind-transfer/evidence.json	4922	724aa890a6c3e54c667e4ed1c1554ab523c9f08a8144acb3d1a669e166a03091		unchanged
+exports/2026-12-08-blind-644/blind-transfer/raw.csv	39466	88d7ce84b73298af62a2c02d830500ca80407b25496808f322246eeb685cc577	cf3378d718b31da2f1a757db405a2fc24d975f433526f33e80d89798846de721	rows with record in m001
+exports/2026-12-08-blind-644/blind-transfer/report.md	682	bb9c42e832f70569a1a1f3b40e3850cb63717783abcd21bd4574a9f5feb4680e		unchanged
+exports/2026-12-08-blind-644/blind-transfer/run.json	41254	62402014f6f71fe92052d1aae27987f2e40e3308eedff85cfdf0e462cf1e90ec		unchanged
+exports/2026-12-08-blind-644/note.txt	441	1b3546af6c8c64fb7cf872ae9a3e767f057b0a4247b1ddeb37a703f63105c083		unchanged
+exports/2026-12-08-blind-644/reveal.json	1215	875de16a720e5376778908f5e9d6ffa9a5e3ddb0ece425eba853223f58217ff2		unchanged
+exports/2026-12-08-blind-644/session.json	3569	d915a453d178589697c9f5f89c590e65ac3e9a5a4628e53c9d91f0e3c0bb0680		unchanged
+exports/2026-12-10-blind-699/blind-amplitude/candidate-F0.json	370	05552e40f63e320f8bfeb080fde6be477806e7210245b630b5d671d0e8007093		unchanged
+exports/2026-12-10-blind-699/blind-amplitude/evidence.json	4695	930e8652708eedfd0b737b0f757aec0bfeac9e52252a5acc79d5656d1f28a62c		unchanged
+exports/2026-12-10-blind-699/blind-amplitude/report.md	728	289cc054f76d37a1ed2dbcc6390863ba9abb0911f0736b7caf61f84ac5a14134		unchanged
+exports/2026-12-10-blind-699/blind-amplitude/run.json	22170	916d198d7acec32d00e75922ad20cbc718c2c22bcb2fac0e8961d1219476305d		unchanged
+exports/2026-12-10-blind-699/blind-transfer/candidate-F2.json	510	71884e018f135306c83960141e51e9183439f12c4b4f9d354487e0cfff9dd567		unchanged
+exports/2026-12-10-blind-699/blind-transfer/evidence.json	4986	90073e7adc10e497f953c22bdf7bc0d601a26c9c73c622902af5c7d4ffb7b4af		unchanged
+exports/2026-12-10-blind-699/blind-transfer/report.md	726	4f8b221bf941695a03d9a4f3b34527d974deab960a8dc72073488299d1525be0		unchanged
+exports/2026-12-10-blind-699/blind-transfer/run.json	40803	5364a1f716d4db947ce8f566119d3fe1c7da3a4559abd0e9b9349f07b1ffe9d6		unchanged
+exports/2026-12-10-blind-699/note-699.json	469	1e7911e21d6b00e1b7a2f64534122f08eee1265f31dfc1c90c2102c194dde2dc		unchanged
+exports/2026-12-10-blind-699/reveal.json	2573	0deca11f43923e6ac07a10ed0b7005acee1e8eae8bcd1284dd87b0a69f60e578		unchanged
+exports/2026-12-10-blind-699/session.json	3662	ac632253109336ce8cf3beb4f54084af9ff06c549e9c3971e356411e04764881		unchanged

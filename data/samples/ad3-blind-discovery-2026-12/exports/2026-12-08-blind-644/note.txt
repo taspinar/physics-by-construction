@@ -1,0 +1,14 @@
+{
+ "configuration": "LED-1",
+ "description": "IN joined to OUT; two red 5 mm LEDs in anti-parallel from OUT to GND (F145's pair)",
+ "drawn_utc": "2026-12-08T13:11:40Z",
+ "issue": 644,
+ "lots": {
+  "type": 1
+ },
+ "registration": "d7d5d5563263442a6c4b30fa2f12fc5cc65be06ab9e7e1bd65f2b19c160fd97f",
+ "salt": "e978cb96d88b2e4cbb7824d465bb011ca27fbe25b316ff654f52300a39ef6ffc",
+ "schema": "pbc-blind-note/1",
+ "type": "led-pair",
+ "values": {}
+}

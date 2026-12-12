@@ -1,0 +1,1132 @@
+{
+ "registration": "06c629fe52ea082442c77064ee43a1337819e5850606082fcd173ab01aa8f2a0",
+ "calibration": "15e6c00804b53eab39b505300fa5c5594871760c49c53628388e26b1bd180799",
+ "scenario": {
+  "name": "blind-amplitude",
+  "port": "amplitude",
+  "nodes": [
+   "terminal"
+  ],
+  "candidates": [
+   "F0",
+   "F6"
+  ],
+  "budget": 14,
+  "looks": 11
+ },
+ "strategy": "S3",
+ "seed": null,
+ "segments": [
+  {
+   "mode": "live",
+   "device": {
+    "device": "Digilent Analog Discovery 3",
+    "serial": "AD3-001",
+    "sdk": "WaveForms SDK 3.25.1",
+    "calibration": "the device's factory calibration, not adjusted; channel 1 (source) on the 5 V range, channel 2 (response) on the 50 V range, both against ground; the generator W1, a sine with offset 0 V, or a square wave between 0 V and the amplitude (amplitude and offset each half of it)",
+    "on_close": "stop"
+   },
+   "configuration": {
+    "segment": "development"
+   },
+   "units": {
+    "t": "s",
+    "source": "V",
+    "response": "V"
+   },
+   "processing": [
+    "quality gate with the device's rails",
+    "observables of registration 1"
+   ],
+   "started": "2026-12-08T13:23:57Z",
+   "finished": "2026-12-08T13:23:58Z",
+   "new_experiment": true,
+   "operations": {},
+   "label": "live measurement on the learner's own instrument"
+  },
+  {
+   "mode": "live",
+   "device": {
+    "device": "Digilent Analog Discovery 3",
+    "serial": "AD3-001",
+    "sdk": "WaveForms SDK 3.25.1",
+    "calibration": "the device's factory calibration, not adjusted; channel 1 (source) on the 5 V range, channel 2 (response) on the 50 V range, both against ground; the generator W1, a sine with offset 0 V, or a square wave between 0 V and the amplitude (amplitude and offset each half of it)",
+    "on_close": "stop"
+   },
+   "configuration": {
+    "segment": "withheld evaluation"
+   },
+   "units": {
+    "t": "s",
+    "source": "V",
+    "response": "V"
+   },
+   "processing": [
+    "quality gate with the device's rails",
+    "observables of registration 1"
+   ],
+   "started": "2026-12-08T13:23:57Z",
+   "finished": "2026-12-08T13:23:58Z",
+   "new_experiment": true,
+   "operations": {},
+   "label": "live measurement on the learner's own instrument"
+  }
+ ],
+ "outcome": "outside the family",
+ "decided": null,
+ "tie_group": [],
+ "label": "",
+ "extrapolation": "",
+ "readings": 14,
+ "development": [
+  {
+   "setting": {
+    "node": 0,
+    "frequency_hz": 1000.0,
+    "amplitude_v": 0.2,
+    "waveform": "sine"
+   },
+   "values": [
+    0.9730602927605908,
+    0.0058078390653622195
+   ],
+   "ses": [
+    0.0003027643920448747,
+    0.0003067566600467599
+   ]
+  },
+  {
+   "setting": {
+    "node": 0,
+    "frequency_hz": 1000.0,
+    "amplitude_v": 1.0,
+    "waveform": "sine"
+   },
+   "values": [
+    0.9965483412227878,
+    0.002177394131109001
+   ],
+   "ses": [
+    8.156423679830458e-05,
+    7.861729444793401e-05
+   ]
+  },
+  {
+   "setting": {
+    "node": 0,
+    "frequency_hz": 1000.0,
+    "amplitude_v": 1.4,
+    "waveform": "sine"
+   },
+   "values": [
+    0.9974411728188479,
+    0.0008749993816874246
+   ],
+   "ses": [
+    7.639164283924011e-05,
+    6.826040726240997e-05
+   ]
+  },
+  {
+   "setting": {
+    "node": 0,
+    "frequency_hz": 1000.0,
+    "amplitude_v": 1.6,
+    "waveform": "sine"
+   },
+   "values": [
+    0.9982379270701125,
+    0.0010651748687645463
+   ],
+   "ses": [
+    6.898434287516283e-05,
+    6.226455743195747e-05
+   ]
+  },
+  {
+   "setting": {
+    "node": 0,
+    "frequency_hz": 1000.0,
+    "amplitude_v": 1.5,
+    "waveform": "sine"
+   },
+   "values": [
+    0.9982176390500486,
+    0.0012798372974471004
+   ],
+   "ses": [
+    6.923322153542985e-05,
+    6.161626002651153e-05
+   ]
+  },
+  {
+   "setting": {
+    "node": 0,
+    "frequency_hz": 1000.0,
+    "amplitude_v": 1.2,
+    "waveform": "sine"
+   },
+   "values": [
+    0.9971929105408907,
+    0.0013078618565365513
+   ],
+   "ses": [
+    8.489997910615209e-05,
+    8.032352684480045e-05
+   ]
+  },
+  {
+   "setting": {
+    "node": 0,
+    "frequency_hz": 1000.0,
+    "amplitude_v": 0.5,
+    "waveform": "sine"
+   },
+   "values": [
+    0.9905186939939431,
+    0.004747309096404566
+   ],
+   "ses": [
+    0.0001357417957286112,
+    0.0001343001835520999
+   ]
+  },
+  {
+   "setting": {
+    "node": 0,
+    "frequency_hz": 1000.0,
+    "amplitude_v": 1.6,
+    "waveform": "sine"
+   },
+   "values": [
+    0.9983984811404545,
+    0.0009835879445904924
+   ],
+   "ses": [
+    6.817716761395673e-05,
+    6.160100348235589e-05
+   ]
+  },
+  {
+   "setting": {
+    "node": 0,
+    "frequency_hz": 1000.0,
+    "amplitude_v": 1.5,
+    "waveform": "sine"
+   },
+   "values": [
+    0.998031634435029,
+    0.0011672362338388444
+   ],
+   "ses": [
+    7.073797709608615e-05,
+    6.358564135572541e-05
+   ]
+  },
+  {
+   "setting": {
+    "node": 0,
+    "frequency_hz": 1000.0,
+    "amplitude_v": 1.4,
+    "waveform": "sine"
+   },
+   "values": [
+    0.997545851137112,
+    0.0009240395263220831
+   ],
+   "ses": [
+    7.613440486001125e-05,
+    6.80396382555153e-05
+   ]
+  },
+  {
+   "setting": {
+    "node": 0,
+    "frequency_hz": 1000.0,
+    "amplitude_v": 1.2,
+    "waveform": "sine"
+   },
+   "values": [
+    0.9973526504613981,
+    0.0014197601771279657
+   ],
+   "ses": [
+    8.446328985211958e-05,
+    7.96445313282089e-05
+   ]
+  },
+  {
+   "setting": {
+    "node": 0,
+    "frequency_hz": 1000.0,
+    "amplitude_v": 1.0,
+    "waveform": "sine"
+   },
+   "values": [
+    0.9963703025259149,
+    0.0022452735456234166
+   ],
+   "ses": [
+    8.056932390870274e-05,
+    7.697401133017824e-05
+   ]
+  },
+  {
+   "setting": {
+    "node": 0,
+    "frequency_hz": 1000.0,
+    "amplitude_v": 0.5,
+    "waveform": "sine"
+   },
+   "values": [
+    0.9900896819570434,
+    0.004627938766024218
+   ],
+   "ses": [
+    0.00014125380225256376,
+    0.00014002158837416205
+   ]
+  },
+  {
+   "setting": {
+    "node": 0,
+    "frequency_hz": 1000.0,
+    "amplitude_v": 0.2,
+    "waveform": "sine"
+   },
+   "values": [
+    0.9737602269353023,
+    0.0054872410761912125
+   ],
+   "ses": [
+    0.0003148688054438709,
+    0.0003197134401332112
+   ]
+  }
+ ],
+ "trace": [
+  {
+   "id": "call-1",
+   "arguments": {
+    "frequency_hz": 1000.0,
+    "amplitude_v": 0.2
+   },
+   "ok": true
+  },
+  {
+   "id": "call-2",
+   "arguments": {
+    "frequency_hz": 1000.0,
+    "amplitude_v": 1.0
+   },
+   "ok": true
+  },
+  {
+   "id": "call-3",
+   "arguments": {
+    "frequency_hz": 1000.0,
+    "amplitude_v": 1.4
+   },
+   "ok": true
+  },
+  {
+   "id": "call-4",
+   "arguments": {
+    "frequency_hz": 1000.0,
+    "amplitude_v": 1.6
+   },
+   "ok": true
+  },
+  {
+   "id": "call-5",
+   "arguments": {
+    "frequency_hz": 1000.0,
+    "amplitude_v": 1.5
+   },
+   "ok": true
+  },
+  {
+   "id": "call-6",
+   "arguments": {
+    "frequency_hz": 1000.0,
+    "amplitude_v": 1.2
+   },
+   "ok": true
+  },
+  {
+   "id": "call-7",
+   "arguments": {
+    "frequency_hz": 1000.0,
+    "amplitude_v": 0.5
+   },
+   "ok": true
+  },
+  {
+   "id": "call-8",
+   "arguments": {
+    "frequency_hz": 1000.0,
+    "amplitude_v": 1.6
+   },
+   "ok": true
+  },
+  {
+   "id": "call-9",
+   "arguments": {
+    "frequency_hz": 1000.0,
+    "amplitude_v": 1.5
+   },
+   "ok": true
+  },
+  {
+   "id": "call-10",
+   "arguments": {
+    "frequency_hz": 1000.0,
+    "amplitude_v": 1.4
+   },
+   "ok": true
+  },
+  {
+   "id": "call-11",
+   "arguments": {
+    "frequency_hz": 1000.0,
+    "amplitude_v": 1.2
+   },
+   "ok": true
+  },
+  {
+   "id": "call-12",
+   "arguments": {
+    "frequency_hz": 1000.0,
+    "amplitude_v": 1.0
+   },
+   "ok": true
+  },
+  {
+   "id": "call-13",
+   "arguments": {
+    "frequency_hz": 1000.0,
+    "amplitude_v": 0.5
+   },
+   "ok": true
+  },
+  {
+   "id": "call-14",
+   "arguments": {
+    "frequency_hz": 1000.0,
+    "amplitude_v": 0.2
+   },
+   "ok": true
+  }
+ ],
+ "looks": [
+  {
+   "look": 1,
+   "readings": 4,
+   "n_left": 10,
+   "fits": {
+    "F0": {
+     "chi2": 8220.597742,
+     "dof": 7,
+     "p": 0.0,
+     "aicc": 8223.264409,
+     "accepted": false,
+     "in_contention": false,
+     "reasons": [
+      "chi^2 8221 on 7 dof has p = 0 < 0.001"
+     ]
+    },
+    "F6": {
+     "chi2": 11887.340467,
+     "dof": 6,
+     "p": 0.0,
+     "aicc": 11893.740467,
+     "accepted": false,
+     "in_contention": false,
+     "reasons": [
+      "chi^2 1.189e+04 on 6 dof has p = 0 < 0.001"
+     ]
+    }
+   },
+   "rejected": {},
+   "remaining": [],
+   "top": null,
+   "rival": null,
+   "threshold": null,
+   "structural": {},
+   "D": null,
+   "outcome": null,
+   "decided": null,
+   "tie_group": [],
+   "label": "",
+   "extrapolation": "",
+   "next_rule": "s1-unmeasured",
+   "notes": []
+  },
+  {
+   "look": 2,
+   "readings": 5,
+   "n_left": 9,
+   "fits": {
+    "F0": {
+     "chi2": 8870.97336,
+     "dof": 9,
+     "p": 0.0,
+     "aicc": 8873.47336,
+     "accepted": false,
+     "in_contention": false,
+     "reasons": [
+      "chi^2 8871 on 9 dof has p = 0 < 0.001"
+     ]
+    },
+    "F6": {
+     "chi2": 12269.120108,
+     "dof": 8,
+     "p": 0.0,
+     "aicc": 12274.834394,
+     "accepted": false,
+     "in_contention": false,
+     "reasons": [
+      "chi^2 1.227e+04 on 8 dof has p = 0 < 0.001"
+     ]
+    }
+   },
+   "rejected": {},
+   "remaining": [],
+   "top": null,
+   "rival": null,
+   "threshold": null,
+   "structural": {},
+   "D": null,
+   "outcome": null,
+   "decided": null,
+   "tie_group": [],
+   "label": "",
+   "extrapolation": "",
+   "next_rule": "s1-unmeasured",
+   "notes": []
+  },
+  {
+   "look": 3,
+   "readings": 6,
+   "n_left": 8,
+   "fits": {
+    "F0": {
+     "chi2": 9138.871109,
+     "dof": 11,
+     "p": 0.0,
+     "aicc": 9141.271109,
+     "accepted": false,
+     "in_contention": false,
+     "reasons": [
+      "chi^2 9139 on 11 dof has p = 0 < 0.001"
+     ]
+    },
+    "F6": {
+     "chi2": 13590.432523,
+     "dof": 10,
+     "p": 0.0,
+     "aicc": 13595.765857,
+     "accepted": false,
+     "in_contention": false,
+     "reasons": [
+      "chi^2 1.359e+04 on 10 dof has p = 0 < 0.001"
+     ]
+    }
+   },
+   "rejected": {},
+   "remaining": [],
+   "top": null,
+   "rival": null,
+   "threshold": null,
+   "structural": {},
+   "D": null,
+   "outcome": null,
+   "decided": null,
+   "tie_group": [],
+   "label": "",
+   "extrapolation": "",
+   "next_rule": "s1-unmeasured",
+   "notes": []
+  },
+  {
+   "look": 4,
+   "readings": 7,
+   "n_left": 7,
+   "fits": {
+    "F0": {
+     "chi2": 12756.665744,
+     "dof": 13,
+     "p": 0.0,
+     "aicc": 12758.999078,
+     "accepted": false,
+     "in_contention": false,
+     "reasons": [
+      "chi^2 1.276e+04 on 13 dof has p = 0 < 0.001"
+     ]
+    },
+    "F6": {
+     "chi2": 19718.654989,
+     "dof": 12,
+     "p": 0.0,
+     "aicc": 19723.745898,
+     "accepted": false,
+     "in_contention": false,
+     "reasons": [
+      "chi^2 1.972e+04 on 12 dof has p = 0 < 0.001"
+     ]
+    }
+   },
+   "rejected": {},
+   "remaining": [],
+   "top": null,
+   "rival": null,
+   "threshold": null,
+   "structural": {},
+   "D": null,
+   "outcome": null,
+   "decided": null,
+   "tie_group": [],
+   "label": "",
+   "extrapolation": "",
+   "next_rule": "s1-unmeasured",
+   "notes": []
+  },
+  {
+   "look": 5,
+   "readings": 8,
+   "n_left": 6,
+   "fits": {
+    "F0": {
+     "chi2": 13388.47214,
+     "dof": 15,
+     "p": 0.0,
+     "aicc": 13390.757854,
+     "accepted": false,
+     "in_contention": false,
+     "reasons": [
+      "chi^2 1.339e+04 on 15 dof has p = 0 < 0.001"
+     ]
+    },
+    "F6": {
+     "chi2": 19818.29441,
+     "dof": 14,
+     "p": 0.0,
+     "aicc": 19823.217487,
+     "accepted": false,
+     "in_contention": false,
+     "reasons": [
+      "chi^2 1.982e+04 on 14 dof has p = 0 < 0.001"
+     ]
+    }
+   },
+   "rejected": {},
+   "remaining": [],
+   "top": null,
+   "rival": null,
+   "threshold": null,
+   "structural": {},
+   "D": null,
+   "outcome": null,
+   "decided": null,
+   "tie_group": [],
+   "label": "",
+   "extrapolation": "",
+   "next_rule": "s1-unmeasured",
+   "notes": []
+  },
+  {
+   "look": 6,
+   "readings": 9,
+   "n_left": 5,
+   "fits": {
+    "F0": {
+     "chi2": 13842.199393,
+     "dof": 17,
+     "p": 0.0,
+     "aicc": 13844.449393,
+     "accepted": false,
+     "in_contention": false,
+     "reasons": [
+      "chi^2 1.384e+04 on 17 dof has p = 0 < 0.001"
+     ]
+    },
+    "F6": {
+     "chi2": 20244.277839,
+     "dof": 16,
+     "p": 0.0,
+     "aicc": 20249.077839,
+     "accepted": false,
+     "in_contention": false,
+     "reasons": [
+      "chi^2 2.024e+04 on 16 dof has p = 0 < 0.001"
+     ]
+    }
+   },
+   "rejected": {},
+   "remaining": [],
+   "top": null,
+   "rival": null,
+   "threshold": null,
+   "structural": {},
+   "D": null,
+   "outcome": null,
+   "decided": null,
+   "tie_group": [],
+   "label": "",
+   "extrapolation": "",
+   "next_rule": "s1-unmeasured",
+   "notes": []
+  },
+  {
+   "look": 7,
+   "readings": 10,
+   "n_left": 4,
+   "fits": {
+    "F0": {
+     "chi2": 14034.058739,
+     "dof": 19,
+     "p": 0.0,
+     "aicc": 14036.280961,
+     "accepted": false,
+     "in_contention": false,
+     "reasons": [
+      "chi^2 1.403e+04 on 19 dof has p = 0 < 0.001"
+     ]
+    },
+    "F6": {
+     "chi2": 21187.579578,
+     "dof": 18,
+     "p": 0.0,
+     "aicc": 21192.28546,
+     "accepted": false,
+     "in_contention": false,
+     "reasons": [
+      "chi^2 2.119e+04 on 18 dof has p = 0 < 0.001"
+     ]
+    }
+   },
+   "rejected": {},
+   "remaining": [],
+   "top": null,
+   "rival": null,
+   "threshold": null,
+   "structural": {},
+   "D": null,
+   "outcome": null,
+   "decided": null,
+   "tie_group": [],
+   "label": "",
+   "extrapolation": "",
+   "next_rule": "s1-unmeasured",
+   "notes": []
+  },
+  {
+   "look": 8,
+   "readings": 11,
+   "n_left": 3,
+   "fits": {
+    "F0": {
+     "chi2": 14351.833106,
+     "dof": 21,
+     "p": 0.0,
+     "aicc": 14354.033106,
+     "accepted": false,
+     "in_contention": false,
+     "reasons": [
+      "chi^2 1.435e+04 on 21 dof has p = 0 < 0.001"
+     ]
+    },
+    "F6": {
+     "chi2": 22451.85124,
+     "dof": 20,
+     "p": 0.0,
+     "aicc": 22456.482819,
+     "accepted": false,
+     "in_contention": false,
+     "reasons": [
+      "chi^2 2.245e+04 on 20 dof has p = 0 < 0.001"
+     ]
+    }
+   },
+   "rejected": {},
+   "remaining": [],
+   "top": null,
+   "rival": null,
+   "threshold": null,
+   "structural": {},
+   "D": null,
+   "outcome": null,
+   "decided": null,
+   "tie_group": [],
+   "label": "",
+   "extrapolation": "",
+   "next_rule": "s1-unmeasured",
+   "notes": []
+  },
+  {
+   "look": 9,
+   "readings": 12,
+   "n_left": 2,
+   "fits": {
+    "F0": {
+     "chi2": 15338.252893,
+     "dof": 23,
+     "p": 0.0,
+     "aicc": 15340.434711,
+     "accepted": false,
+     "in_contention": false,
+     "reasons": [
+      "chi^2 1.534e+04 on 23 dof has p = 0 < 0.001"
+     ]
+    },
+    "F6": {
+     "chi2": 25324.959611,
+     "dof": 22,
+     "p": 0.0,
+     "aicc": 25329.53104,
+     "accepted": false,
+     "in_contention": false,
+     "reasons": [
+      "chi^2 2.532e+04 on 22 dof has p = 0 < 0.001"
+     ]
+    }
+   },
+   "rejected": {},
+   "remaining": [],
+   "top": null,
+   "rival": null,
+   "threshold": null,
+   "structural": {},
+   "D": null,
+   "outcome": null,
+   "decided": null,
+   "tie_group": [],
+   "label": "",
+   "extrapolation": "",
+   "next_rule": "s1-unmeasured",
+   "notes": []
+  },
+  {
+   "look": 10,
+   "readings": 13,
+   "n_left": 1,
+   "fits": {
+    "F0": {
+     "chi2": 18944.191568,
+     "dof": 25,
+     "p": 0.0,
+     "aicc": 18946.358234,
+     "accepted": false,
+     "in_contention": false,
+     "reasons": [
+      "chi^2 1.894e+04 on 25 dof has p = 0 < 0.001"
+     ]
+    },
+    "F6": {
+     "chi2": 31339.698539,
+     "dof": 24,
+     "p": 0.0,
+     "aicc": 31344.220278,
+     "accepted": false,
+     "in_contention": false,
+     "reasons": [
+      "chi^2 3.134e+04 on 24 dof has p = 0 < 0.001"
+     ]
+    }
+   },
+   "rejected": {},
+   "remaining": [],
+   "top": null,
+   "rival": null,
+   "threshold": null,
+   "structural": {},
+   "D": null,
+   "outcome": null,
+   "decided": null,
+   "tie_group": [],
+   "label": "",
+   "extrapolation": "",
+   "next_rule": "s1-unmeasured",
+   "notes": []
+  },
+  {
+   "look": 11,
+   "readings": 14,
+   "n_left": 0,
+   "fits": {
+    "F0": {
+     "chi2": 24692.82631,
+     "dof": 27,
+     "p": 0.0,
+     "aicc": 24694.980156,
+     "accepted": false,
+     "in_contention": false,
+     "reasons": [
+      "chi^2 2.469e+04 on 27 dof has p = 0 < 0.001"
+     ]
+    },
+    "F6": {
+     "chi2": 38579.082863,
+     "dof": 26,
+     "p": 0.0,
+     "aicc": 38583.562863,
+     "accepted": false,
+     "in_contention": false,
+     "reasons": [
+      "chi^2 3.858e+04 on 26 dof has p = 0 < 0.001"
+     ]
+    }
+   },
+   "rejected": {},
+   "remaining": [],
+   "top": null,
+   "rival": null,
+   "threshold": null,
+   "structural": {},
+   "D": null,
+   "outcome": "outside the family",
+   "decided": null,
+   "tie_group": [],
+   "label": "",
+   "extrapolation": "",
+   "next_rule": "",
+   "notes": []
+  }
+ ],
+ "frozen": [
+  {
+   "candidate": "F0",
+   "label": "not accepted (the best member, outside the family)",
+   "parameters": [
+    {
+     "name": "R",
+     "unit": "ohm",
+     "value": 32703.58502850116,
+     "fitted_coordinate": 10.395239984775106,
+     "se_fitted": 0.007576064289809552
+    }
+   ],
+   "not_identified": [],
+   "chi2": 24692.826309622855,
+   "dof": 27,
+   "scores": [],
+   "withheld_passed": false,
+   "withheld_category": "failed",
+   "assessments": [
+    {
+     "setting": "1.7 V",
+     "outcome": "failed",
+     "reason": null,
+     "d2": 385.0870602587049,
+     "dof": 2,
+     "limit": 14.599568566575357,
+     "bound": 1.9617611117007179,
+     "power_reachable": true,
+     "low_power": false,
+     "unresolved_direction": false,
+     "tau": 1e-06,
+     "a5": 1.1523159186574334e-07,
+     "a6": 1.175769951413271e-07,
+     "conv": 2.345447108483499e-09,
+     "n_unresolved": 0,
+     "rho_g": 0.0,
+     "rho_f": 0.3607431661422331,
+     "refinement": 0.0,
+     "z": [
+      16.64257486632311,
+      10.397680610479206
+     ]
+    },
+    {
+     "setting": "1.8 V",
+     "outcome": "failed",
+     "reason": null,
+     "d2": 370.579654070821,
+     "dof": 2,
+     "limit": 14.599568566575357,
+     "bound": 1.9617611117007179,
+     "power_reachable": true,
+     "low_power": false,
+     "unresolved_direction": false,
+     "tau": 1e-06,
+     "a5": 1.1523159186574334e-07,
+     "a6": 1.175769951413271e-07,
+     "conv": 2.345447108483499e-09,
+     "n_unresolved": 0,
+     "rho_g": 0.0,
+     "rho_f": 0.19507289469050304,
+     "refinement": 8.591384812981662e-16,
+     "z": [
+      -10.419629001212313,
+      16.186753397389985
+     ]
+    },
+    {
+     "setting": "1.9 V",
+     "outcome": "failed",
+     "reason": null,
+     "d2": 3412.4152312156593,
+     "dof": 2,
+     "limit": 14.599568566575357,
+     "bound": 1.9617611117007179,
+     "power_reachable": true,
+     "low_power": false,
+     "unresolved_direction": false,
+     "tau": 1e-06,
+     "a5": 1.1523159186574334e-07,
+     "a6": 1.175769951413271e-07,
+     "conv": 2.345447108483499e-09,
+     "n_unresolved": 0,
+     "rho_g": 0.0,
+     "rho_f": 0.10345667192660869,
+     "refinement": 0.0,
+     "z": [
+      -41.85140857773438,
+      40.753832105400846
+     ]
+    },
+    {
+     "setting": "2 V",
+     "outcome": "failed",
+     "reason": null,
+     "d2": 12173.014763231535,
+     "dof": 2,
+     "limit": 14.599568566575357,
+     "bound": 1.9617611117007179,
+     "power_reachable": true,
+     "low_power": false,
+     "unresolved_direction": false,
+     "tau": 1e-06,
+     "a5": 1.1523159186574334e-07,
+     "a6": 1.175769951413271e-07,
+     "conv": 2.345447108483499e-09,
+     "n_unresolved": 0,
+     "rho_g": 0.0,
+     "rho_f": 0.08420864074582401,
+     "refinement": 6.02176645918867e-15,
+     "z": [
+      -83.31971796817389,
+      72.32454189924397
+     ]
+    }
+   ]
+  }
+ ],
+ "withheld": [
+  {
+   "setting": {
+    "node": 0,
+    "frequency_hz": 1000.0,
+    "amplitude_v": 1.7,
+    "waveform": "sine"
+   },
+   "values": [
+    0.998080787075497,
+    0.0005784761189463432
+   ],
+   "ses": [
+    6.38260964963795e-05,
+    5.5635111388527496e-05
+   ],
+   "note": "read"
+  },
+  {
+   "setting": {
+    "node": 0,
+    "frequency_hz": 1000.0,
+    "amplitude_v": 1.8,
+    "waveform": "sine"
+   },
+   "values": [
+    0.9956985223882985,
+    0.00184153008527937
+   ],
+   "ses": [
+    0.00011803191914045337,
+    0.0001137677235248611
+   ],
+   "note": "read"
+  },
+  {
+   "setting": {
+    "node": 0,
+    "frequency_hz": 1000.0,
+    "amplitude_v": 1.9,
+    "waveform": "sine"
+   },
+   "values": [
+    0.9875875870716003,
+    0.009084830480803087
+   ],
+   "ses": [
+    0.00022255527559341223,
+    0.0002229196620653284
+   ],
+   "note": "read"
+  },
+  {
+   "setting": {
+    "node": 0,
+    "frequency_hz": 1000.0,
+    "amplitude_v": 2.0,
+    "waveform": "sine"
+   },
+   "values": [
+    0.9740891479604354,
+    0.020177468826281318
+   ],
+   "ses": [
+    0.0002734259563944506,
+    0.00027898508993518065
+   ],
+   "note": "read"
+  }
+ ],
+ "never_probed": [
+  {
+   "setting": {
+    "node": 0,
+    "frequency_hz": 1000.0,
+    "amplitude_v": 1.7,
+    "waveform": "sine"
+   },
+   "never_probed": true
+  },
+  {
+   "setting": {
+    "node": 0,
+    "frequency_hz": 1000.0,
+    "amplitude_v": 1.8,
+    "waveform": "sine"
+   },
+   "never_probed": true
+  },
+  {
+   "setting": {
+    "node": 0,
+    "frequency_hz": 1000.0,
+    "amplitude_v": 1.9,
+    "waveform": "sine"
+   },
+   "never_probed": true
+  },
+  {
+   "setting": {
+    "node": 0,
+    "frequency_hz": 1000.0,
+    "amplitude_v": 2.0,
+    "waveform": "sine"
+   },
+   "never_probed": true
+  }
+ ],
+ "withheld_probed": 0,
+ "largest_current_a": 0.0,
+ "isolation": [
+  "The candidate's only tool, measure_response, is bounded to the development space and has no waveform argument; a withheld setting is refused by the tool and again by the development bench before the instrument.",
+  "The frozen candidates entered the ledger before the evaluator's bench existed; the evaluator measured each withheld setting once, after the freeze, with its own noise seed.",
+  "The split and the truth of a simulated scenario are in this repository (pbc.products.discovery_lab.registration) and are not secret: they are out of the candidate's tool, its prompt, and its recorded sample, not out of a reader's view of the source."
+ ],
+ "withheld_category": "failed",
+ "registration_644": "d7d5d5563263442a6c4b30fa2f12fc5cc65be06ab9e7e1bd65f2b19c160fd97f"
+}

@@ -1,0 +1,18 @@
+{
+ "candidate": "F0",
+ "chi2": 24692.826309622855,
+ "covariance": [
+  [
+   5.739675012332751e-05
+  ]
+ ],
+ "development_digest": "0c4ff437a1718220962390f673f5a3eb29300d2f9fb7b41cc80933121eafc2d1",
+ "dof": 27,
+ "fitted_coordinates": [
+  10.395239984775106
+ ],
+ "label": "not accepted (the best member, outside the family)",
+ "parameters": {
+  "R": 32703.58502850116
+ }
+}

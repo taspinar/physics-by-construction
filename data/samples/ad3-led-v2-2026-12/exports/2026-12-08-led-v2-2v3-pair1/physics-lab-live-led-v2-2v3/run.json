@@ -1,0 +1,1474 @@
+{
+  "product": "physics-lab",
+  "kind": "campaign",
+  "route": "adaptive",
+  "status": "completed",
+  "segment": {
+    "number": 1,
+    "status": "complete",
+    "made": [
+      "m001",
+      "m002",
+      "m003",
+      "m004",
+      "m005",
+      "m006",
+      "m007",
+      "m008",
+      "m009",
+      "m010",
+      "m011",
+      "m012",
+      "m013",
+      "m014",
+      "m015",
+      "m016",
+      "m017",
+      "m018",
+      "m019",
+      "m020",
+      "m021",
+      "m022",
+      "m023",
+      "m024",
+      "m025",
+      "m026",
+      "m027",
+      "m028",
+      "m029",
+      "m030",
+      "m031",
+      "m032",
+      "m033",
+      "m034",
+      "m035",
+      "m036",
+      "m037",
+      "m038",
+      "m039",
+      "m040",
+      "m041",
+      "m042",
+      "m043",
+      "m044",
+      "m045",
+      "m046",
+      "m047",
+      "m048",
+      "m049",
+      "m050",
+      "m051",
+      "m052",
+      "m053"
+    ],
+    "lost": null,
+    "checkpoint_digest": "ed21337290df6a7762c528444b5374bcd582a7f2863c6d9e0c5ff7ed348417ab",
+    "output": null,
+    "diagnostics": []
+  },
+  "plan": {
+    "circuit": "led-pair",
+    "protocols": [
+      "amplitude-response"
+    ],
+    "amplitude_v": 1.0,
+    "low_hz": 1000.0,
+    "high_hz": 25000.0,
+    "sweep_points": 9,
+    "periods": 8,
+    "samples_per_period": 64,
+    "f0_target": 0.0005,
+    "square_hz": 100.0,
+    "transient_rate_hz": 500000.0,
+    "ringing_max_hz": 25000.0,
+    "min_ringdowns": 3,
+    "q_target": 0.01,
+    "amplitudes_v": [
+      0.5,
+      1.0,
+      1.4,
+      1.6,
+      1.8,
+      1.9,
+      2.0,
+      2.05,
+      2.1,
+      2.15,
+      2.2,
+      2.25,
+      2.3
+    ],
+    "amplitude_frequency_hz": 1000.0,
+    "amplitude_refinements": 2,
+    "series_resistance_ohm": 100.0,
+    "inductance_h": 0.01,
+    "capacitance_f": 1e-07,
+    "budget": 72,
+    "amplitude_protocol": 2,
+    "precheck_amplitudes_v": [
+      0.2,
+      0.5
+    ],
+    "zero_captures": 3,
+    "reference_resistance_ohm": 1000.0
+  },
+  "run": {
+    "mode": "live",
+    "device": {
+      "device": "Digilent Analog Discovery 3",
+      "serial": "AD3-001",
+      "sdk": "WaveForms SDK 3.25.1",
+      "library": "/Library/Frameworks/dwf.framework/dwf",
+      "calibration": "the device's factory calibration, not adjusted; channel 1 (source) on the 5 V range, channel 2 (response) on the 5 V range, both against ground; the generator W1, a sine with offset 0 V, or a square wave between 0 V and the amplitude (amplitude and offset each half of it)",
+      "on_close": "stop",
+      "frequency_set_hz": "1000"
+    },
+    "configuration": {
+      "plan": {
+        "circuit": "led-pair",
+        "protocols": [
+          "amplitude-response"
+        ],
+        "amplitude_v": 1.0,
+        "low_hz": 1000.0,
+        "high_hz": 25000.0,
+        "sweep_points": 9,
+        "periods": 8,
+        "samples_per_period": 64,
+        "f0_target": 0.0005,
+        "square_hz": 100.0,
+        "transient_rate_hz": 500000.0,
+        "ringing_max_hz": 25000.0,
+        "min_ringdowns": 3,
+        "q_target": 0.01,
+        "amplitudes_v": [
+          0.5,
+          1.0,
+          1.4,
+          1.6,
+          1.8,
+          1.9,
+          2.0,
+          2.05,
+          2.1,
+          2.15,
+          2.2,
+          2.25,
+          2.3
+        ],
+        "amplitude_frequency_hz": 1000.0,
+        "amplitude_refinements": 2,
+        "series_resistance_ohm": 100.0,
+        "inductance_h": 0.01,
+        "capacitance_f": 1e-07,
+        "budget": 72,
+        "amplitude_protocol": 2,
+        "precheck_amplitudes_v": [
+          0.2,
+          0.5
+        ],
+        "zero_captures": 3,
+        "reference_resistance_ohm": 1000.0
+      },
+      "route": "adaptive",
+      "seed": 0,
+      "protocols": {
+        "amplitude-response": "f633-amplitude-response-2"
+      },
+      "segment": 1,
+      "bench": {
+        "plugged_in": "2026-12-08T12:20+01:00",
+        "room_temperature_c": 19.0,
+        "resistance_measured_ohm": 100.0,
+        "resistance_leads_ohm": 0.2,
+        "resistance_meter_range": "200 ohm",
+        "resistance_meter_accuracy_ohm": 4.0
+      },
+      "bench_checks": {
+        "series_resistance_ohm": 99.8,
+        "lowest_permitted_ohm": 95.0,
+        "minutes_since_plug_in": 338.2611987833333
+      },
+      "input_ranges": {
+        "source_v": 5.0,
+        "response_v": 5.0
+      },
+      "input_ranges_read_back": {
+        "source_v": 5.183208911940829,
+        "response_v": 5.19331203689143
+      },
+      "conditions_at_start": {
+        "pcb_temperature_c": 48.8125,
+        "die_temperature_c": 62.49488858363861,
+        "usb_voltage_v": 5.073565323565323,
+        "usb_current_a": 0.6513089405769308,
+        "aux_voltage_v": 0.03907203907203907,
+        "aux_current_a": -0.0084729304332282
+      },
+      "conditions_at_end": {
+        "pcb_temperature_c": 49.5625,
+        "die_temperature_c": 63.53329861111115,
+        "usb_voltage_v": 5.073260073260073,
+        "usb_current_a": 0.6558536101340072,
+        "aux_voltage_v": 0.039377289377289376,
+        "aux_current_a": -0.008330909509569558
+      }
+    },
+    "units": {
+      "frequency": "Hz",
+      "amplitude": "V",
+      "time": "s",
+      "source": "V",
+      "response": "V",
+      "gain": "dimensionless (V/V)",
+      "phase": "degrees",
+      "decay rate": "1/s",
+      "h3": "dimensionless (V/V)"
+    },
+    "processing": [
+      "every capture passes the quality gate (pbc.products.physics_lab.quality) before a number is read; an invalid one is recorded and never fitted",
+      "frequency response: amplitude and phase of each channel by a least-squares sine fit over the valid samples (pbc.electromagnetism.measurement.fit_sine); f0, Q, and k with standard errors from a weighted fit of the second-order response to the log-gain and the phase (pbc.products.physics_lab.resonance)",
+      "transient: the ring-down after the first rising edge of the square wave, fitted by v_inf + e^(-alpha t)(a cos omega_d t + b sin omega_d t); f0 and Q with standard errors (pbc.products.physics_lab.ringdown); repetitions combined by their weighted mean, widened by the Birge ratio",
+      "amplitude response: the fundamental and the odd harmonics of the response fitted together; the characteristic v = n V_T asinh(i / 2 I_s) fitted to the samples above 0.5 mA (pbc.products.physics_lab.nonlinear)"
+    ],
+    "started": "2026-12-08T16:58:15Z",
+    "finished": "2026-12-08T17:08:30Z",
+    "new_experiment": true,
+    "operations": {
+      "accepted": 100,
+      "refused": 0
+    },
+    "label": "live measurement on the learner's own instrument"
+  },
+  "execution_modes": [
+    "live"
+  ],
+  "evaluation": {
+    "acquisitions": 53,
+    "simulator_checks": {},
+    "agreements": [],
+    "amplitude-response": {
+      "protocol_version": "f633-amplitude-response-2",
+      "series_resistance": {
+        "value_ohm": 99.8,
+        "se_ohm": 4.0,
+        "source": "measured out of circuit"
+      },
+      "zero": {
+        "before": {
+          "source": {
+            "value": 0.0015069550552246395,
+            "se": 1.9113003212980234e-05
+          },
+          "response": {
+            "value": 0.0008957073972964211,
+            "se": 9.152690825856918e-06
+          },
+          "source_scatter_v": 9.732215750580053e-05,
+          "response_scatter_v": 8.700863191255759e-05,
+          "captures": 3
+        },
+        "after": {
+          "source": {
+            "value": 0.001469337441355705,
+            "se": 9.455235044624484e-06
+          },
+          "response": {
+            "value": 0.0011712322749469117,
+            "se": 1.5858777885422122e-05
+          },
+          "source_scatter_v": 9.644280002961108e-05,
+          "response_scatter_v": 9.018910479927749e-05,
+          "captures": 3
+        },
+        "change_v": {
+          "source": -3.7617613868934406e-05,
+          "response": 0.00027552487765049067
+        }
+      },
+      "precheck": {
+        "divider": {
+          "configuration": "divider",
+          "passed": true,
+          "note": "the response is 0.9093 of the source within 3%; the ranges read back are the plan's",
+          "ratios": [
+            0.9076257132771846,
+            0.908515258344438
+          ],
+          "expected": 0.9092562284051646,
+          "tolerance": 0.03,
+          "ranges_read_back": {
+            "source_v": 5.183208911940829,
+            "response_v": 5.19331203689143
+          }
+        },
+        "open": {
+          "configuration": "open",
+          "passed": true,
+          "note": "the response is 1.0000 of the source within 3%; the ranges read back are the plan's",
+          "ratios": [
+            0.9986290293992042,
+            0.9998352681207582
+          ],
+          "expected": 1.0,
+          "tolerance": 0.03,
+          "ranges_read_back": {
+            "source_v": 5.183208911940829,
+            "response_v": 5.19331203689143
+          }
+        },
+        "led": {
+          "configuration": "led",
+          "passed": true,
+          "note": "the response is 1.0000 of the source within 3%; the ranges read back are the plan's",
+          "ratios": [
+            0.9986020036232628,
+            0.999854047512732
+          ],
+          "expected": 1.0,
+          "tolerance": 0.03,
+          "ranges_read_back": {
+            "source_v": 5.183208911940829,
+            "response_v": 5.19331203689143
+          }
+        }
+      },
+      "references": {
+        "divider": {
+          "expected_ratio": 0.9092562284051646,
+          "amplitudes": [
+            {
+              "amplitude_v": 0.5,
+              "ratio": 0.9085754403709393,
+              "ratio_se": 2.8050274883722708e-05,
+              "deviation": -0.0007487306800409987,
+              "h2": 0.00022588707020352512,
+              "h3": 0.00014515332384211927
+            },
+            {
+              "amplitude_v": 1.0,
+              "ratio": 0.9086319496429136,
+              "ratio_se": 2.0179988923543513e-05,
+              "deviation": -0.0006865817827236276,
+              "h2": 0.00013806232273719872,
+              "h3": 0.00014255031432382591
+            },
+            {
+              "amplitude_v": 1.4,
+              "ratio": 0.9087246662348094,
+              "ratio_se": 2.8722481638151386e-05,
+              "deviation": -0.0005846120749566364,
+              "h2": 0.00038277942512584656,
+              "h3": 0.0002455318749374169
+            },
+            {
+              "amplitude_v": 1.6,
+              "ratio": 0.9087155975291987,
+              "ratio_se": 2.748414315899177e-05,
+              "deviation": -0.0005945858373872515,
+              "h2": 0.0003712174805253358,
+              "h3": 0.0003023770931396883
+            },
+            {
+              "amplitude_v": 1.8,
+              "ratio": 0.9087749014710599,
+              "ratio_se": 3.113604464303075e-05,
+              "deviation": -0.0005293633621283877,
+              "h2": 0.00032624992690844147,
+              "h3": 0.000455145922626181
+            },
+            {
+              "amplitude_v": 1.9,
+              "ratio": 0.9087942445095307,
+              "ratio_se": 2.9923031119939475e-05,
+              "deviation": -0.0005080898884182172,
+              "h2": 0.00026268015863701585,
+              "h3": 0.0005116772425602645
+            },
+            {
+              "amplitude_v": 2.0,
+              "ratio": 0.9088097901087657,
+              "ratio_se": 3.158120653338793e-05,
+              "deviation": -0.0004909928383795004,
+              "h2": 0.00025886157990309217,
+              "h3": 0.0005807749564636216
+            },
+            {
+              "amplitude_v": 2.05,
+              "ratio": 0.9088134603858885,
+              "ratio_se": 3.2497168121300495e-05,
+              "deviation": -0.00048695626759986954,
+              "h2": 0.0003349404770654901,
+              "h3": 0.000588566102634767
+            },
+            {
+              "amplitude_v": 2.1,
+              "ratio": 0.9088042166916666,
+              "ratio_se": 3.5305749281569876e-05,
+              "deviation": -0.000497122482505219,
+              "h2": 0.00039370827937814756,
+              "h3": 0.000642391350069178
+            },
+            {
+              "amplitude_v": 2.15,
+              "ratio": 0.9088072412556882,
+              "ratio_se": 3.668883688405836e-05,
+              "deviation": -0.0004937960669941788,
+              "h2": 0.0004462988086556227,
+              "h3": 0.0006524016071450084
+            },
+            {
+              "amplitude_v": 2.2,
+              "ratio": 0.9087815753062831,
+              "ratio_se": 3.725291737683945e-05,
+              "deviation": -0.0005220234781498911,
+              "h2": 0.00045282744403558054,
+              "h3": 0.0006985488426149871
+            },
+            {
+              "amplitude_v": 2.25,
+              "ratio": 0.9087730937913718,
+              "ratio_se": 3.797806338265795e-05,
+              "deviation": -0.0005313514482493398,
+              "h2": 0.00039144712303270263,
+              "h3": 0.0007492299896914922
+            },
+            {
+              "amplitude_v": 2.3,
+              "ratio": 0.9087686287754113,
+              "ratio_se": 3.675287207844007e-05,
+              "deviation": -0.0005362620728026624,
+              "h2": 0.00030843691792805555,
+              "h3": 0.000762890008828795
+            }
+          ],
+          "reference_ohm": {
+            "value": 994.245240117868,
+            "se": 0.035662177785962035,
+            "expected": 1000.0,
+            "deviation": -0.005754759882132032
+          },
+          "nonlinearity": {
+            "chi2": 53712.931925322664,
+            "dof": 156,
+            "p": 0.0,
+            "found": true
+          }
+        },
+        "open": {
+          "expected_relative_gain": 1.0,
+          "amplitudes": [
+            {
+              "amplitude_v": 0.5,
+              "relative_gain": 0.999844018150968,
+              "relative_gain_se": 2.769615969819326e-05,
+              "fundamental_difference_v": -7.78891121855918e-05,
+              "source_h2": 4.859790318131008e-05,
+              "source_h3": 0.00017877364391395614,
+              "response_h2": 2.146584498286073e-05,
+              "response_h3": 9.937740899848289e-05
+            },
+            {
+              "amplitude_v": 1.0,
+              "relative_gain": 0.9999550327028723,
+              "relative_gain_se": 1.5355286549673063e-05,
+              "fundamental_difference_v": -4.489211857849895e-05,
+              "source_h2": 0.00016182794289875446,
+              "source_h3": 0.0002126926201490253,
+              "response_h2": 0.00013561868436395654,
+              "response_h3": 0.00018496445826891256
+            },
+            {
+              "amplitude_v": 1.4,
+              "relative_gain": 1.0001243019860488,
+              "relative_gain_se": 2.0305234428429732e-05,
+              "fundamental_difference_v": 0.00017364120828577967,
+              "source_h2": 0.0004138044268177757,
+              "source_h3": 0.00038496073702682954,
+              "response_h2": 0.00042547222489471703,
+              "response_h3": 0.00033997997925301984
+            },
+            {
+              "amplitude_v": 1.6,
+              "relative_gain": 1.0002002475574476,
+              "relative_gain_se": 1.6511784583089515e-05,
+              "fundamental_difference_v": 0.0003197498581704039,
+              "source_h2": 0.0002790654337398207,
+              "source_h3": 0.00039590950926459133,
+              "response_h2": 0.0003329115584000137,
+              "response_h3": 0.0003396396861053771
+            },
+            {
+              "amplitude_v": 1.8,
+              "relative_gain": 1.0002041301040074,
+              "relative_gain_se": 1.4719178527888449e-05,
+              "fundamental_difference_v": 0.0003665744367573609,
+              "source_h2": 0.00028029177854130543,
+              "source_h3": 0.0005477481146820898,
+              "response_h2": 0.0002925498402915345,
+              "response_h3": 0.0004908503352260804
+            },
+            {
+              "amplitude_v": 1.9,
+              "relative_gain": 1.0002039861677798,
+              "relative_gain_se": 1.4528908470826841e-05,
+              "fundamental_difference_v": 0.00038665255611158855,
+              "source_h2": 0.0003528898153867582,
+              "source_h3": 0.0006493075349149636,
+              "response_h2": 0.00032897017556526354,
+              "response_h3": 0.0005960184296156727
+            },
+            {
+              "amplitude_v": 2.0,
+              "relative_gain": 1.0002069886393796,
+              "relative_gain_se": 1.5541094041560173e-05,
+              "fundamental_difference_v": 0.00041300539421817994,
+              "source_h2": 0.0002959187811926323,
+              "source_h3": 0.0006760645688747103,
+              "response_h2": 0.00028064666623656484,
+              "response_h3": 0.0006515943604436477
+            },
+            {
+              "amplitude_v": 2.05,
+              "relative_gain": 1.000182746793438,
+              "relative_gain_se": 1.534895344758221e-05,
+              "fundamental_difference_v": 0.00037370242739509507,
+              "source_h2": 0.00031608549742826825,
+              "source_h3": 0.0006764456617556453,
+              "response_h2": 0.0003134472980272814,
+              "response_h3": 0.0006573901213371062
+            },
+            {
+              "amplitude_v": 2.1,
+              "relative_gain": 1.000196857027335,
+              "relative_gain_se": 1.569463641903729e-05,
+              "fundamental_difference_v": 0.00041234389473077115,
+              "source_h2": 0.00036394473758691797,
+              "source_h3": 0.0007132886262557398,
+              "response_h2": 0.0003593285903778408,
+              "response_h3": 0.0006954303828702707
+            },
+            {
+              "amplitude_v": 2.15,
+              "relative_gain": 1.0001657805578772,
+              "relative_gain_se": 1.385698827755884e-05,
+              "fundamental_difference_v": 0.0003555450402221716,
+              "source_h2": 0.00035780841097834694,
+              "source_h3": 0.0007115205888890547,
+              "response_h2": 0.00035325960889699324,
+              "response_h3": 0.0007037346796819273
+            },
+            {
+              "amplitude_v": 2.2,
+              "relative_gain": 1.0001884216573287,
+              "relative_gain_se": 1.3218457601771237e-05,
+              "fundamental_difference_v": 0.0004133342726473366,
+              "source_h2": 0.0003765447272857079,
+              "source_h3": 0.000725818508664212,
+              "response_h2": 0.00038378426661781417,
+              "response_h3": 0.0007155728310351972
+            },
+            {
+              "amplitude_v": 2.25,
+              "relative_gain": 1.0001995734311924,
+              "relative_gain_se": 1.4774864829404182e-05,
+              "fundamental_difference_v": 0.0004478156503782138,
+              "source_h2": 0.00035585719569685076,
+              "source_h3": 0.0008413156710938342,
+              "response_h2": 0.0003392940471475339,
+              "response_h3": 0.0008200837287235522
+            },
+            {
+              "amplitude_v": 2.3,
+              "relative_gain": 1.0001828272931355,
+              "relative_gain_se": 1.4624258730182552e-05,
+              "fundamental_difference_v": 0.00041945321333525243,
+              "source_h2": 0.0004054652466640517,
+              "source_h3": 0.0008513809789426935,
+              "response_h2": 0.0003853267143734233,
+              "response_h3": 0.0008367681597049209
+            }
+          ],
+          "harmonic_floor": {
+            "expected": 0.0,
+            "source": 0.0008513809789426935,
+            "response": 0.0008367681597049209
+          },
+          "relative_gain": {
+            "value": 1.0001426855437547,
+            "se": 3.118878068323883e-05,
+            "deviation": 0.00014268554375473919
+          },
+          "fundamental_difference_v": 0.0003045412862683125
+        }
+      },
+      "valid": 15,
+      "invalid": 0,
+      "points": [
+        {
+          "amplitude_v": 0.5,
+          "source_v": 0.49934829232365413,
+          "gain": 0.999861054039523,
+          "gain_se": 2.9179861699614305e-05,
+          "h3": 0.00010757011952923098,
+          "h3_se": 1.785982669010455e-05
+        },
+        {
+          "amplitude_v": 1.0,
+          "source_v": 0.9983192119833643,
+          "gain": 0.9999608231400029,
+          "gain_se": 2.0347569521563722e-05,
+          "h3": 0.00018990390463732404,
+          "h3_se": 1.0716748909978977e-05
+        },
+        {
+          "amplitude_v": 1.4,
+          "source_v": 1.3972862962120285,
+          "gain": 1.0001247370931765,
+          "gain_se": 3.3748980830588755e-05,
+          "h3": 0.0003086275065579241,
+          "h3_se": 1.3769560499065829e-05
+        },
+        {
+          "amplitude_v": 1.6,
+          "source_v": 1.5968269167143605,
+          "gain": 1.0001759827800683,
+          "gain_se": 2.911774494834549e-05,
+          "h3": 0.00034689287882634846,
+          "h3_se": 1.0727118951760652e-05
+        },
+        {
+          "amplitude_v": 1.8,
+          "source_v": 1.7958744809469525,
+          "gain": 0.9975812444501235,
+          "gain_se": 6.23429466083206e-05,
+          "h3": 0.002686161980088653,
+          "h3_se": 5.420322321998318e-05
+        },
+        {
+          "amplitude_v": 1.9,
+          "source_v": 1.8953579838256966,
+          "gain": 0.9894775660053982,
+          "gain_se": 0.00010209685701392973,
+          "h3": 0.009821506640207162,
+          "h3_se": 9.57653719577955e-05
+        },
+        {
+          "amplitude_v": 1.95,
+          "source_v": 1.9445581226443283,
+          "gain": 0.9832515685478687,
+          "gain_se": 0.00010224214020676853,
+          "h3": 0.015075852565740394,
+          "h3_se": 9.486684253626082e-05
+        },
+        {
+          "amplitude_v": 2.0,
+          "source_v": 1.9942591091216038,
+          "gain": 0.9759433751887014,
+          "gain_se": 0.00010053750706502559,
+          "h3": 0.020975825894749413,
+          "h3_se": 9.269656917741555e-05
+        },
+        {
+          "amplitude_v": 2.05,
+          "source_v": 2.0441426077992375,
+          "gain": 0.9677715417937889,
+          "gain_se": 0.00011305505353302692,
+          "h3": 0.027296517726415077,
+          "h3_se": 0.00010713968097475193
+        },
+        {
+          "amplitude_v": 2.1,
+          "source_v": 2.0933329193763797,
+          "gain": 0.9590690937704148,
+          "gain_se": 0.00014568630167276998,
+          "h3": 0.03383598815780008,
+          "h3_se": 0.00014233880372273124
+        },
+        {
+          "amplitude_v": 2.15,
+          "source_v": 2.1431713882510386,
+          "gain": 0.9498179040011067,
+          "gain_se": 0.00018242851627553203,
+          "h3": 0.04052205087408041,
+          "h3_se": 0.0001839739606394639
+        },
+        {
+          "amplitude_v": 2.2,
+          "source_v": 2.192810422530169,
+          "gain": 0.9402360637899674,
+          "gain_se": 0.00022006699080187608,
+          "h3": 0.04719251713495975,
+          "h3_se": 0.00022671747088061117
+        },
+        {
+          "amplitude_v": 2.25,
+          "source_v": 2.242066917336157,
+          "gain": 0.9304630814322904,
+          "gain_se": 0.0002513754500322761,
+          "h3": 0.0538196758675168,
+          "h3_se": 0.00026323798485129013
+        },
+        {
+          "amplitude_v": 2.275,
+          "source_v": 2.26668101709261,
+          "gain": 0.9255231790898816,
+          "gain_se": 0.00026540956604214277,
+          "h3": 0.05708093128419775,
+          "h3_se": 0.000280251810652859
+        },
+        {
+          "amplitude_v": 2.3,
+          "source_v": 2.2914449466032134,
+          "gain": 0.9205126192448422,
+          "gain_se": 0.00027680754595767995,
+          "h3": 0.06030304577773929,
+          "h3_se": 0.0002943152960394656
+        }
+      ],
+      "characteristic": {
+        "n": {
+          "value": 2.248956435665293,
+          "se": 0.06119171613238964
+        },
+        "log_is": {
+          "value": -38.874523141645,
+          "se": 0.881660073643655
+        },
+        "v_ref": {
+          "value": 1.8585485796058077,
+          "se": 0.001080205487678677
+        },
+        "reference_current_a": 0.001,
+        "samples": 1443
+      },
+      "held_out": {
+        "fitted_on_v": 2.3,
+        "agree": false,
+        "agreements": [
+          {
+            "amplitude_v": 0.5,
+            "quantity": "G1",
+            "first": "measured",
+            "second": "predicted",
+            "a": {
+              "value": 0.999861054039523,
+              "se": 2.9179861699614305e-05
+            },
+            "b": {
+              "value": 0.9999999999698085,
+              "se": 1.3777136357758574e-10
+            },
+            "difference": -0.00013894593028551672,
+            "combined_se": 2.9179861699939545e-05,
+            "sigmas": 4.761706265585371,
+            "coverage": 2.0,
+            "agree": false
+          },
+          {
+            "amplitude_v": 1.0,
+            "quantity": "G1",
+            "first": "measured",
+            "second": "predicted",
+            "a": {
+              "value": 0.9999608231400029,
+              "se": 2.0347569521563722e-05
+            },
+            "b": {
+              "value": 0.9999999652979501,
+              "se": 1.2324485488390928e-07
+            },
+            "difference": -3.914215794720288e-05,
+            "combined_se": 2.0347942764051708e-05,
+            "sigmas": 1.9236420310929185,
+            "coverage": 2.0,
+            "agree": true
+          },
+          {
+            "amplitude_v": 1.4,
+            "quantity": "G1",
+            "first": "measured",
+            "second": "predicted",
+            "a": {
+              "value": 1.0001247370931765,
+              "se": 3.3748980830588755e-05
+            },
+            "b": {
+              "value": 0.9999867229132926,
+              "se": 2.9077713519755483e-05
+            },
+            "difference": 0.00013801417988390519,
+            "combined_se": 4.454780724839796e-05,
+            "sigmas": 3.0981138782957376,
+            "coverage": 2.0,
+            "agree": false
+          },
+          {
+            "amplitude_v": 1.6,
+            "quantity": "G1",
+            "first": "measured",
+            "second": "predicted",
+            "a": {
+              "value": 1.0001759827800683,
+              "se": 2.911774494834549e-05
+            },
+            "b": {
+              "value": 0.9997306304289636,
+              "se": 0.00027982130042849494
+            },
+            "difference": 0.0004453523511046553,
+            "combined_se": 0.0002813321937574349,
+            "sigmas": 1.5830123995287892,
+            "coverage": 2.0,
+            "agree": true
+          },
+          {
+            "amplitude_v": 1.8,
+            "quantity": "G1",
+            "first": "measured",
+            "second": "predicted",
+            "a": {
+              "value": 0.9975812444501235,
+              "se": 6.23429466083206e-05
+            },
+            "b": {
+              "value": 0.9957002461535315,
+              "se": 0.0006474508093688157
+            },
+            "difference": 0.0018809982965920513,
+            "combined_se": 0.0006504453809076842,
+            "sigmas": 2.8918620253204868,
+            "coverage": 2.0,
+            "agree": false
+          },
+          {
+            "amplitude_v": 1.9,
+            "quantity": "G1",
+            "first": "measured",
+            "second": "predicted",
+            "a": {
+              "value": 0.9894775660053982,
+              "se": 0.00010209685701392973
+            },
+            "b": {
+              "value": 0.9880768969098412,
+              "se": 0.0007321729771514688
+            },
+            "difference": 0.0014006690955569168,
+            "combined_se": 0.0007392570842967743,
+            "sigmas": 1.8946982386909652,
+            "coverage": 2.0,
+            "agree": true
+          },
+          {
+            "amplitude_v": 1.95,
+            "quantity": "G1",
+            "first": "measured",
+            "second": "predicted",
+            "a": {
+              "value": 0.9832515685478687,
+              "se": 0.00010224214020676853
+            },
+            "b": {
+              "value": 0.982388276441141,
+              "se": 0.0007643626495977823
+            },
+            "difference": 0.0008632921067276422,
+            "combined_se": 0.0007711703542889876,
+            "sigmas": 1.1194570718730366,
+            "coverage": 2.0,
+            "agree": true
+          },
+          {
+            "amplitude_v": 2.0,
+            "quantity": "G1",
+            "first": "measured",
+            "second": "predicted",
+            "a": {
+              "value": 0.9759433751887014,
+              "se": 0.00010053750706502559
+            },
+            "b": {
+              "value": 0.9754889747906507,
+              "se": 0.0007761101745547747
+            },
+            "difference": 0.0004544003980507805,
+            "combined_se": 0.0007825949101382483,
+            "sigmas": 0.5806329585896604,
+            "coverage": 2.0,
+            "agree": true
+          },
+          {
+            "amplitude_v": 2.05,
+            "quantity": "G1",
+            "first": "measured",
+            "second": "predicted",
+            "a": {
+              "value": 0.9677715417937889,
+              "se": 0.00011305505353302692
+            },
+            "b": {
+              "value": 0.9675786661325686,
+              "se": 0.0007608291015273216
+            },
+            "difference": 0.000192875661220282,
+            "combined_se": 0.000769182921586424,
+            "sigmas": 0.2507539569683631,
+            "coverage": 2.0,
+            "agree": true
+          },
+          {
+            "amplitude_v": 2.1,
+            "quantity": "G1",
+            "first": "measured",
+            "second": "predicted",
+            "a": {
+              "value": 0.9590690937704148,
+              "se": 0.00014568630167276998
+            },
+            "b": {
+              "value": 0.9589911340638771,
+              "se": 0.000724516790051192
+            },
+            "difference": 7.795970653767803e-05,
+            "combined_se": 0.0007390189967525682,
+            "sigmas": 0.10549080183358238,
+            "coverage": 2.0,
+            "agree": true
+          },
+          {
+            "amplitude_v": 2.15,
+            "quantity": "G1",
+            "first": "measured",
+            "second": "predicted",
+            "a": {
+              "value": 0.9498179040011067,
+              "se": 0.00018242851627553203
+            },
+            "b": {
+              "value": 0.9496597988493803,
+              "se": 0.0006786034279157693
+            },
+            "difference": 0.00015810515172631767,
+            "combined_se": 0.0007026967880455443,
+            "sigmas": 0.22499768664955147,
+            "coverage": 2.0,
+            "agree": true
+          },
+          {
+            "amplitude_v": 2.2,
+            "quantity": "G1",
+            "first": "measured",
+            "second": "predicted",
+            "a": {
+              "value": 0.9402360637899674,
+              "se": 0.00022006699080187608
+            },
+            "b": {
+              "value": 0.9398789239952747,
+              "se": 0.0006377707663757533
+            },
+            "difference": 0.00035713979469265134,
+            "combined_se": 0.000674671053835948,
+            "sigmas": 0.5293539609593105,
+            "coverage": 2.0,
+            "agree": true
+          },
+          {
+            "amplitude_v": 2.25,
+            "quantity": "G1",
+            "first": "measured",
+            "second": "predicted",
+            "a": {
+              "value": 0.9304630814322904,
+              "se": 0.0002513754500322761
+            },
+            "b": {
+              "value": 0.9298131856142919,
+              "se": 0.0006141535718703944
+            },
+            "difference": 0.0006498958179984582,
+            "combined_se": 0.0006636069821212651,
+            "sigmas": 0.9793384269722747,
+            "coverage": 2.0,
+            "agree": true
+          },
+          {
+            "amplitude_v": 2.275,
+            "quantity": "G1",
+            "first": "measured",
+            "second": "predicted",
+            "a": {
+              "value": 0.9255231790898816,
+              "se": 0.00026540956604214277
+            },
+            "b": {
+              "value": 0.9246804358792251,
+              "se": 0.0006112563393043074
+            },
+            "difference": 0.0008427432106564714,
+            "combined_se": 0.0006663906887752718,
+            "sigmas": 1.2646383343160295,
+            "coverage": 2.0,
+            "agree": true
+          }
+        ]
+      },
+      "precision": {
+        "n": {
+          "value": 2.248956435665293,
+          "se": 0.06119171613238964
+        },
+        "log_is": {
+          "value": -38.874523141645,
+          "se": 0.881660073643655
+        },
+        "v_ref_v": {
+          "value": 1.8585485796058077,
+          "se": 0.001080205487678677
+        },
+        "reference_current_a": 0.001,
+        "samples": 1443
+      },
+      "systematics": {
+        "terms": [
+          {
+            "term": "series resistance",
+            "size": "4 ohm",
+            "n": -0.0002320921803655729,
+            "v_ref_v": 0.0022883804008442254
+          },
+          {
+            "term": "instrument zero, its standard error",
+            "size": "0.0191 mV, 0.00915 mV",
+            "n": -0.00026425967224552593,
+            "v_ref_v": 3.5433144873753264e-06
+          },
+          {
+            "term": "instrument zero, its change during the series",
+            "size": "-0.0376 mV, 0.276 mV",
+            "n": 0.009124517631360352,
+            "v_ref_v": -5.285092469642372e-05
+          },
+          {
+            "term": "relative gain of the channels (open reference)",
+            "size": "1.00014",
+            "n": 0.004251763794681285,
+            "v_ref_v": -0.00043247747960006855
+          },
+          {
+            "term": "resolution of the range (half a step)",
+            "size": "0.305 mV",
+            "n": 0.006090280921087654,
+            "v_ref_v": -5.2079847803643275e-05
+          }
+        ],
+        "total": {
+          "n": 0.011770706819180186,
+          "v_ref_v": 0.002330072899116094
+        }
+      },
+      "validity": {
+        "residuals": {
+          "bins": [
+            {
+              "current_a": 2.3302868439106348e-05,
+              "mean_residual_v": 0.0009687571677750323,
+              "se_v": 0.0001383442343194143
+            },
+            {
+              "current_a": 0.0001007970791066714,
+              "mean_residual_v": 0.004658413783890232,
+              "se_v": 0.00024934458389395844
+            },
+            {
+              "current_a": 0.0003155623619981082,
+              "mean_residual_v": 0.010743075994399711,
+              "se_v": 0.00023184178059743691
+            },
+            {
+              "current_a": 0.0005947645519810886,
+              "mean_residual_v": 0.016060473162019508,
+              "se_v": 0.00011288077825770621
+            },
+            {
+              "current_a": 0.0010009223945273184,
+              "mean_residual_v": 0.019266176818480012,
+              "se_v": 0.000111734354292502
+            },
+            {
+              "current_a": 0.0015308056970053776,
+              "mean_residual_v": 0.022077952646801038,
+              "se_v": 0.00010991501547456153
+            },
+            {
+              "current_a": 0.0021973270140486847,
+              "mean_residual_v": 0.024899425224307797,
+              "se_v": 0.0001701399724355016
+            },
+            {
+              "current_a": 0.003061737147151566,
+              "mean_residual_v": 0.02780355844513477,
+              "se_v": 0.0004834642008192219
+            }
+          ],
+          "chi2": 117590.85562573704,
+          "dof": 6,
+          "p": 0.0,
+          "largest_mean_residual_v": 0.02780355844513477,
+          "passed": false
+        },
+        "polarities": {
+          "positive": {
+            "n": {
+              "value": 2.60300246525374,
+              "se": 0.01033921708513709
+            },
+            "log_is": {
+              "value": -34.983364882584866,
+              "se": 0.11302911128120896
+            },
+            "v_ref": {
+              "value": 1.8892869359139377,
+              "se": 0.0001686391336432971
+            },
+            "reference_current_a": 0.001,
+            "samples": 660
+          },
+          "negative": {
+            "n": {
+              "value": 2.3807877362779273,
+              "se": 0.008259924034560998
+            },
+            "log_is": {
+              "value": -36.60976181558661,
+              "se": 0.10472908187312968
+            },
+            "v_ref": {
+              "value": 1.8281027979450948,
+              "se": 0.00015453908167289464
+            },
+            "reference_current_a": 0.001,
+            "samples": 783
+          },
+          "v_ref_agreement": {
+            "quantity": "v_ref",
+            "first": "positive",
+            "second": "negative",
+            "a": {
+              "value": 1.8892869359139377,
+              "se": 0.0001686391336432971
+            },
+            "b": {
+              "value": 1.8281027979450948,
+              "se": 0.00015453908167289464
+            },
+            "difference": 0.06118413796884292,
+            "combined_se": 0.00022873890172041882,
+            "sigmas": 267.48461896361897,
+            "coverage": 2.0,
+            "agree": false
+          },
+          "n_agreement": {
+            "quantity": "n",
+            "first": "positive",
+            "second": "negative",
+            "a": {
+              "value": 2.60300246525374,
+              "se": 0.01033921708513709
+            },
+            "b": {
+              "value": 2.3807877362779273,
+              "se": 0.008259924034560998
+            },
+            "difference": 0.22221472897581274,
+            "combined_se": 0.013233508793600779,
+            "sigmas": 16.791822368627383,
+            "coverage": 2.0,
+            "agree": false
+          },
+          "passed": false
+        },
+        "even_harmonics": {
+          "amplitudes": [
+            {
+              "amplitude_v": 0.5,
+              "h2": 2.226978362614865e-05,
+              "h4": 0.0001261024811976091,
+              "h6": 0.00015283869321100921
+            },
+            {
+              "amplitude_v": 1.0,
+              "h2": 0.0001572315375250139,
+              "h4": 1.3677003589262308e-05,
+              "h6": 1.0569616061346202e-05
+            },
+            {
+              "amplitude_v": 1.4,
+              "h2": 0.0004200632211299634,
+              "h4": 0.0002270427167456014,
+              "h6": 0.00011741264880051525
+            },
+            {
+              "amplitude_v": 1.6,
+              "h2": 0.00032166118778659454,
+              "h4": 0.00021048144062091876,
+              "h6": 0.00012815562582805075
+            },
+            {
+              "amplitude_v": 1.8,
+              "h2": 0.0016395862996219372,
+              "h4": 0.0009699888300488945,
+              "h6": 0.0009460728204814981
+            },
+            {
+              "amplitude_v": 1.9,
+              "h2": 0.0034228184569741163,
+              "h4": 0.0021414339069437487,
+              "h6": 0.0013888450628473281
+            },
+            {
+              "amplitude_v": 1.95,
+              "h2": 0.004179882347970966,
+              "h4": 0.002462659194501515,
+              "h6": 0.0012750793696388713
+            },
+            {
+              "amplitude_v": 2.0,
+              "h2": 0.004802532304426197,
+              "h4": 0.0026447904025986247,
+              "h6": 0.0010409591678229096
+            },
+            {
+              "amplitude_v": 2.05,
+              "h2": 0.005385753611978761,
+              "h4": 0.0027199524683937165,
+              "h6": 0.000757888792133823
+            },
+            {
+              "amplitude_v": 2.1,
+              "h2": 0.005890640924985508,
+              "h4": 0.0027177902675265034,
+              "h6": 0.0004189690193589058
+            },
+            {
+              "amplitude_v": 2.15,
+              "h2": 0.006395397523268994,
+              "h4": 0.0026996722805590055,
+              "h6": 0.00011748292172094684
+            },
+            {
+              "amplitude_v": 2.2,
+              "h2": 0.006817095285283171,
+              "h4": 0.002629559172414609,
+              "h6": 0.00014739544788404293
+            },
+            {
+              "amplitude_v": 2.25,
+              "h2": 0.007136582013695645,
+              "h4": 0.0025078935701427604,
+              "h6": 0.00041100031875160043
+            },
+            {
+              "amplitude_v": 2.275,
+              "h2": 0.007276184258695431,
+              "h4": 0.0024409537126431403,
+              "h6": 0.0005355430625254207
+            },
+            {
+              "amplitude_v": 2.3,
+              "h2": 0.007425386188329342,
+              "h4": 0.002359714428785548,
+              "h6": 0.0006581071302520216
+            }
+          ],
+          "chi2": 23076.465831756195,
+          "dof": 90,
+          "p": 0.0,
+          "passed": false
+        },
+        "checks": {
+          "residuals": false,
+          "polarities": false,
+          "even_harmonics": false,
+          "held_out": false
+        },
+        "valid": false,
+        "verdict": "model not valid for these data",
+        "reasons": [
+          "the residuals check failed",
+          "the polarities check failed",
+          "the even harmonics check failed",
+          "the held out check failed"
+        ]
+      },
+      "asymmetry": {
+        "v_ref_difference_v": 0.06118413796884292,
+        "v_ref_difference_se_v": 0.00022873890172041882,
+        "asymmetric": true,
+        "even_harmonics": [
+          {
+            "amplitude_v": 0.5,
+            "h2": 2.226978362614865e-05,
+            "h4": 0.0001261024811976091,
+            "h6": 0.00015283869321100921
+          },
+          {
+            "amplitude_v": 1.0,
+            "h2": 0.0001572315375250139,
+            "h4": 1.3677003589262308e-05,
+            "h6": 1.0569616061346202e-05
+          },
+          {
+            "amplitude_v": 1.4,
+            "h2": 0.0004200632211299634,
+            "h4": 0.0002270427167456014,
+            "h6": 0.00011741264880051525
+          },
+          {
+            "amplitude_v": 1.6,
+            "h2": 0.00032166118778659454,
+            "h4": 0.00021048144062091876,
+            "h6": 0.00012815562582805075
+          },
+          {
+            "amplitude_v": 1.8,
+            "h2": 0.0016395862996219372,
+            "h4": 0.0009699888300488945,
+            "h6": 0.0009460728204814981
+          },
+          {
+            "amplitude_v": 1.9,
+            "h2": 0.0034228184569741163,
+            "h4": 0.0021414339069437487,
+            "h6": 0.0013888450628473281
+          },
+          {
+            "amplitude_v": 1.95,
+            "h2": 0.004179882347970966,
+            "h4": 0.002462659194501515,
+            "h6": 0.0012750793696388713
+          },
+          {
+            "amplitude_v": 2.0,
+            "h2": 0.004802532304426197,
+            "h4": 0.0026447904025986247,
+            "h6": 0.0010409591678229096
+          },
+          {
+            "amplitude_v": 2.05,
+            "h2": 0.005385753611978761,
+            "h4": 0.0027199524683937165,
+            "h6": 0.000757888792133823
+          },
+          {
+            "amplitude_v": 2.1,
+            "h2": 0.005890640924985508,
+            "h4": 0.0027177902675265034,
+            "h6": 0.0004189690193589058
+          },
+          {
+            "amplitude_v": 2.15,
+            "h2": 0.006395397523268994,
+            "h4": 0.0026996722805590055,
+            "h6": 0.00011748292172094684
+          },
+          {
+            "amplitude_v": 2.2,
+            "h2": 0.006817095285283171,
+            "h4": 0.002629559172414609,
+            "h6": 0.00014739544788404293
+          },
+          {
+            "amplitude_v": 2.25,
+            "h2": 0.007136582013695645,
+            "h4": 0.0025078935701427604,
+            "h6": 0.00041100031875160043
+          },
+          {
+            "amplitude_v": 2.275,
+            "h2": 0.007276184258695431,
+            "h4": 0.0024409537126431403,
+            "h6": 0.0005355430625254207
+          },
+          {
+            "amplitude_v": 2.3,
+            "h2": 0.007425386188329342,
+            "h4": 0.002359714428785548,
+            "h6": 0.0006581071302520216
+          }
+        ],
+        "dc": [
+          {
+            "amplitude_v": 0.5,
+            "dc_v": 0.0006932397610566897
+          },
+          {
+            "amplitude_v": 1.0,
+            "dc_v": 0.0011750473616406482
+          },
+          {
+            "amplitude_v": 1.4,
+            "dc_v": 0.001975841619584656
+          },
+          {
+            "amplitude_v": 1.6,
+            "dc_v": 0.0010564914279738412
+          },
+          {
+            "amplitude_v": 1.8,
+            "dc_v": 0.0022734696363328494
+          },
+          {
+            "amplitude_v": 1.9,
+            "dc_v": 0.004957074514893639
+          },
+          {
+            "amplitude_v": 1.95,
+            "dc_v": 0.006182719997917469
+          },
+          {
+            "amplitude_v": 2.0,
+            "dc_v": 0.006148669990902245
+          },
+          {
+            "amplitude_v": 2.05,
+            "dc_v": 0.007016635626585439
+          },
+          {
+            "amplitude_v": 2.1,
+            "dc_v": 0.007813405792991883
+          },
+          {
+            "amplitude_v": 2.15,
+            "dc_v": 0.008764948718872161
+          },
+          {
+            "amplitude_v": 2.2,
+            "dc_v": 0.009719122781592473
+          },
+          {
+            "amplitude_v": 2.25,
+            "dc_v": 0.010323665180661808
+          },
+          {
+            "amplitude_v": 2.275,
+            "dc_v": 0.010712299579849894
+          },
+          {
+            "amplitude_v": 2.3,
+            "dc_v": 0.0110419655577702
+          }
+        ]
+      }
+    }
+  },
+  "verdict": false,
+  "invalid": [],
+  "candidate_answer": null,
+  "comparison": null,
+  "evidence": {
+    "file": "evidence.json",
+    "summary": "Attempts: 1, correct 0 of 1\n  completed: 1\n  failed: 0\n  inconclusive: 0\n  invalid: 0\n  missing: 0\nadaptive-segment-1 [adaptive, cycle 1]: completed, not correct, candidate's report none (unverified) (complete after 53 measurements)\nclaim campaign: failed (this circuit, live mode, seed 0)"
+  }
+}

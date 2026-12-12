@@ -415,6 +415,40 @@ but part 2's closes the Issue.
    `tests/unit/test_glossary_definitions.py`: 264 passed), and the
    end-to-end test runs in the full run of the pull request.
 
+7. **Part 2, the F160 findings C7 and C8 (routed here on 2026-12-09,
+   Issue #676), by CSS only.** On a phone the lesson header sets the
+   place, the methods, and the difficulty as term and value on one row;
+   the outcomes, Previous, and Next keep the full width; the title follows
+   the framed contents at `space-3`. Hiding Previous and Next on a phone
+   (the pager repeats them) was tried and dropped: the no-script check of
+   `tests/e2e/test_built_site.py` rejects text hidden at 320 CSS px, and no
+   check is weakened. Measured on the CI site of `main` with this
+   stylesheet, at 375 CSS px, the first paragraph of the lesson moves up by
+   12 to 195 px (T4 1767 to 1663, T11 2569 to 2374, EM9 2692 to 2558):
+   far less than the 300 to 500 px the site report estimated with the
+   hidden rows. A wide result table, display equation, or listing shows a
+   scroll shade at the edge where more waits; the table's caption stays at
+   the box's left edge at its width (no caption is cut on the 28 pages
+   measured, against every wide one before); a number no longer breaks at
+   its exponent; cells take half the side padding on a phone. The markup
+   remedies (the outcomes behind a disclosure, the completion box moved,
+   the caption outside the box) were not taken: they change
+   F174's header or an existing assertion (Level 3), and the owner asked
+   to see what the CSS gives first.
+8. **Part 2, the supporting pages and the introductions.** The eight
+   supporting pages carry `body-classes: pbc-reading-column`; the
+   introductions take the shared rules by their own class
+   `pbc-introduction` in the stylesheet, so F163's page sources are not
+   touched. A real single-page render (`site/contribute.qmd`) confirmed that the
+   class reaches `<body>`. The contents box above the title, which the
+   supporting pages now show on a phone like a lesson, holds at most
+   14rem and scrolls inside: the evidence map's 124 entries were 778 px
+   tall. A link in a result table wraps between words (the theme's
+   `word-break` set the evidence map's claims one syllable per line).
+9. **Part 2, MD10 and AE7** carry the capstone header class and the kind
+   line on the CI site of `main` and take the template (seen at 375, 768,
+   and 1280 CSS px); nothing of F127 was needed for them.
+
 ## The owner's decisions (2026-12-06)
 
 The questions of the plan, answered by the owner on Issue #675 on

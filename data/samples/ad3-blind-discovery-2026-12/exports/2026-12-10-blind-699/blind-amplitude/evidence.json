@@ -1,0 +1,135 @@
+{
+  "format": 1,
+  "record": {
+    "task": "Say which of F0, F6 is in the box at the amplitude port, that the allowed measurements cannot tell, or that none fits, from at most 14 development readings.",
+    "hypothesis": "the registered rule's outcome, scored on the withheld settings",
+    "assumptions": [
+      "The box is one of the series RLC configurations RLC-1 to RLC-6 of the registration of Issue #644, drawn by lot under the registration of Issue #699 and sealed; the product does not know which.",
+      "The channels and their noise are the device's; each reading's SEs are its capture's."
+    ],
+    "protocol_version": "f148-registration-1",
+    "split": {
+      "development": "sines within (0.2, 1.6) (amplitude)",
+      "withheld": "sines outside the development band or above A_dev, and square waves; registered in registration 9"
+    },
+    "seeds": [
+      0,
+      1000000
+    ],
+    "budgets": {
+      "readings": 14,
+      "looks": 11
+    },
+    "code": "07c797172905013cc7d92be2227199227278d7684c348dba70b55b370d5f0398",
+    "configuration": "976a52fd15fc285cf39b0fd2646a1d5d07ac731f312526b714654bb3f1ad4acc",
+    "environment": {
+      "python": "3.14.7",
+      "numpy": "2.5.5",
+      "system": "Darwin"
+    }
+  },
+  "cycles": [
+    {
+      "number": 1,
+      "reason": "first cycle"
+    }
+  ],
+  "attempts": [
+    {
+      "id": "development-F0",
+      "candidate": "F0",
+      "cycle": 1,
+      "status": "completed",
+      "diagnostics": [],
+      "artifacts": [
+        {
+          "name": "development readings and trace",
+          "path": "development.json",
+          "sha256": "85183a7707ff70a700112e4dd39433a4d72941bf3e3638ae9d9377584474482a",
+          "kind": "raw"
+        }
+      ],
+      "prior": []
+    },
+    {
+      "id": "development-F6",
+      "candidate": "F6",
+      "cycle": 1,
+      "status": "completed",
+      "diagnostics": [],
+      "artifacts": [
+        {
+          "name": "development readings and trace",
+          "path": "development.json",
+          "sha256": "85183a7707ff70a700112e4dd39433a4d72941bf3e3638ae9d9377584474482a",
+          "kind": "raw"
+        }
+      ],
+      "prior": []
+    }
+  ],
+  "evaluations": [],
+  "reports": [],
+  "claims": [],
+  "frozen": [
+    {
+      "candidate": "F0",
+      "version": "1",
+      "cycle": 1,
+      "digest": "1d667d0b25ea366819e9eb2191ae5005cbe5f15cb054f0ad594d24ea4361dff8",
+      "artifacts": [
+        {
+          "name": "frozen candidate",
+          "path": "candidate-F0.json",
+          "sha256": "05552e40f63e320f8bfeb080fde6be477806e7210245b630b5d671d0e8007093",
+          "kind": "derived"
+        }
+      ]
+    }
+  ],
+  "finals": [
+    {
+      "candidate": "F0",
+      "version": "1",
+      "cycle": 1,
+      "digest": "1d667d0b25ea366819e9eb2191ae5005cbe5f15cb054f0ad594d24ea4361dff8",
+      "evaluation": {
+        "attempt": "final evaluation of F0",
+        "evaluator": "pbc.products.discovery_lab withheld evaluation, version 2 (the addendum to registration 8.2)",
+        "correct": false,
+        "metrics": {
+          "1.7 V": 787.9177939888143,
+          "1.8 V": 585.6701784990976,
+          "1.9 V": 857.2974986172495,
+          "2 V": 1376.6000159127188
+        },
+        "resources": {
+          "withheld settings": 4
+        },
+        "depends_on": [
+          {
+            "name": "withheld measurements",
+            "path": "withheld.json",
+            "sha256": "762bae3a353a4a276a2dc1a59be51760e50b453021e944fae37c09ab630456a6",
+            "kind": "raw"
+          },
+          {
+            "name": "frozen candidate",
+            "path": "candidate-F0.json",
+            "sha256": "05552e40f63e320f8bfeb080fde6be477806e7210245b630b5d671d0e8007093",
+            "kind": "derived"
+          }
+        ],
+        "code": "07c797172905013cc7d92be2227199227278d7684c348dba70b55b370d5f0398",
+        "configuration": "976a52fd15fc285cf39b0fd2646a1d5d07ac731f312526b714654bb3f1ad4acc"
+      },
+      "isolation": [
+        "The candidate's only tool, measure_response, is bounded to the development space and has no waveform argument; a withheld setting is refused by the tool and again by the development bench before the instrument.",
+        "The frozen candidates entered the ledger before the evaluator's bench existed; the evaluator measured each withheld setting once, after the freeze, with its own noise seed.",
+        "The split and the truth of a simulated scenario are in this repository (pbc.products.discovery_lab.registration) and are not secret: they are out of the candidate's tool, its prompt, and its recorded sample, not out of a reader's view of the source."
+      ],
+      "status": "completed",
+      "diagnostics": []
+    }
+  ]
+}

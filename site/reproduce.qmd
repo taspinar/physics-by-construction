@@ -3,6 +3,7 @@ title: "Run the code"
 description: >-
   What to install to run a lesson's experiment, to replay an agent lesson, or
   to check a proof, and what to do when a step fails.
+body-classes: pbc-reading-column
 ---
 
 Every figure and every number of a lesson comes from code in the

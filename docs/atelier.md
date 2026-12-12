@@ -201,7 +201,14 @@ kept.
   where the page has room. The table of contents is in the right margin
   from 768 CSS px (the theme's breakpoint) and, below that width, in a
   framed box above the title, never hidden; there it marks no current
-  section, since the reader is at the top. The
+  section, since the reader is at the top, holds at most 14rem and scrolls
+  inside for a page of many sections (the evidence map), and the title
+  follows it at `space-3`. Below 576 CSS px the lesson header gives more
+  of the first screen to the lesson (F127, part 2; the F160 finding C7):
+  the place, the methods, and the difficulty stand as term and value side
+  by side; the outcomes, Previous, and Next keep the full width. Nothing
+  is hidden at any width (the no-script check reads the same text at
+  320 CSS px), and the header's markup is F174's, unchanged. The
   "Run this experiment" section and its anchor are untouched (ADR 016).
 - **Capstone page** (F127; `.agents/plans/675-rollout-plan.md`, section 2).
   One template, recognised on every capstone, existing and future: a
@@ -262,7 +269,18 @@ kept.
   the caption under the plate in the body face, the figure-status label at
   its start as today (F28).
 - **Result tables** (F36). On the plate; numerals tabular and right
-  aligned; header row in SemiBold over a rule; no zebra stripes.
+  aligned, a number never broken across lines; header row in SemiBold over
+  a rule; no zebra stripes. The plate is the table's scroll box, which
+  holds the caption and the table; the caption stays at the box's left edge
+  at its width, so it reads whole while a wide table scrolls (F127, part 2;
+  the F160 finding C8). Below 576 CSS px the cells take half the side
+  padding.
+- **The scroll cue** (F127, part 2). A box that scrolls sideways (a result
+  table, a display equation, a code listing) shows a soft shade at an edge
+  where more content waits, in ink at 24 % over the box's ground, and none
+  at an end that is reached or on a box that fits. It is the box's own
+  background (covers that move with the content over shades that stay with
+  the box): no script, no markup, nothing for a screen reader to skip.
 - **Claim labels, figure status.** The chips of F44, in the body face, with
   their own colours; the figure status is no longer set in capitals.
 - **"Go deeper", self-checks, hints, learning box, assumptions.** Their
@@ -453,7 +471,12 @@ measure, the title block, the contents above the title on a phone, the
 space above a section) with the front-matter line `body-classes:
 pbc-reading-column`, which selects them with the same specificity; the
 rules only a lesson needs (the header's box) select a lesson alone, so they
-never reach such a page. The lesson source checks still admit that line in
+never reach such a page. Since F127's part 2 the eight supporting pages
+carry that line (About, the glossary, the evidence map, Run the code, How
+we verify the science, Contribute, For educators, and the component sample
+page), and the introductions take the same shared rules by their own class
+`pbc-introduction`, with no line and no text changed; Home and the atlas
+keep their own templates. The lesson source checks still admit that line in
 a lesson with exactly that value, where it changes nothing. F123 applied
 the column to "Numerical integrators" by that line, which F127 removed.
 
@@ -687,5 +710,36 @@ with display equations, and the sample page) in Chromium:
 - The sample's title was first an `h3`: it took Quarto's heading opacity
   and a section anchor in cobalt on the navy; it is a paragraph now, so
   the sample adds no heading and no link on the dark ground.
+
+The automated detector of Impeccable did not run (ADR 019).
+
+**The supporting pages, the phone layout, and wide tables** (F127, part
+2; impeccable at 08d5b470, frontend-design at dbd4588f), from screenshots
+at 1280, 768, and 375 CSS px in Chromium of Home, the atlas, two
+introductions, the lesson types of part 1, the seven capstones, and the
+eight supporting pages:
+
+- Impeccable's adapt playbook ("progressive disclosure", "prioritise
+  primary content"; adaptation is not scaling): on a phone the lesson
+  header was two screens of metadata before the first sentence. The CSS
+  sets the short rows as term and value on one line; the outcomes, which
+  the reader needs before starting, stay whole. Leaving Previous and Next
+  to the pager by hiding them on a phone was tried and dropped: the
+  no-script check rightly rejects text a phone does not show. The CSS
+  gains 12 to 195 px; the larger remedies (the outcomes behind a
+  disclosure, the completion box moved) change F174's header and are the
+  owner's to decide.
+- Impeccable's craft floor ("browser surfaces": the scrollbars) and Read
+  mode (tables "in the standard forms readers already know"): an overlay
+  scrollbar shows only while scrolling, so a wide table gave no sign that
+  it continued. The shade at the edge is the box's own background, set
+  in ink over the box's ground, with no colour and no motion.
+- Frontend Design's "structural devices encode information": the shade
+  appears only where more content waits and vanishes at the end, so it
+  says something; a box that fits shows none.
+- Impeccable's harden playbook (real content at every width): the evidence
+  map's 124 sections made the contents box 778 px tall on a phone, and its
+  claims broke inside words; the box scrolls inside at 14rem, and table
+  links wrap between words.
 
 The automated detector of Impeccable did not run (ADR 019).

@@ -1,0 +1,139 @@
+{
+  "format": 1,
+  "record": {
+    "task": "Say which of F1, F2 is in the box at the transfer port, that the allowed measurements cannot tell, or that none fits, from at most 24 development readings.",
+    "hypothesis": "the registered rule's outcome, scored on the withheld settings",
+    "assumptions": [
+      "The box is one of the configurations of the registration of Issue #644, drawn by lot and sealed; the product does not know which.",
+      "The channels and their noise are the device's; each reading's SEs are its capture's."
+    ],
+    "protocol_version": "f148-registration-1",
+    "split": {
+      "development": "sines within (1000.0, 80000.0) (frequency)",
+      "withheld": "sines outside the development band or above A_dev, and square waves; registered in registration 9"
+    },
+    "seeds": [
+      0,
+      1000000
+    ],
+    "budgets": {
+      "readings": 24,
+      "looks": 21
+    },
+    "code": "4d92f74bc2a46d14679c6345b5efb18baed4fec1ca898fa32848631edf846fd9",
+    "configuration": "b56f5826d5a6833e6d5f4a00012be3c8e8a2c90a280ca3e31175553770d3d659",
+    "environment": {
+      "python": "3.14.7",
+      "numpy": "2.5.5",
+      "system": "Darwin"
+    }
+  },
+  "cycles": [
+    {
+      "number": 1,
+      "reason": "first cycle"
+    }
+  ],
+  "attempts": [
+    {
+      "id": "development-F1",
+      "candidate": "F1",
+      "cycle": 1,
+      "status": "completed",
+      "diagnostics": [],
+      "artifacts": [
+        {
+          "name": "development readings and trace",
+          "path": "development.json",
+          "sha256": "1831ff6b461174cf313c8c522840056eaf854d8ec125dc276a12d352b8e96460",
+          "kind": "raw"
+        }
+      ],
+      "prior": []
+    },
+    {
+      "id": "development-F2",
+      "candidate": "F2",
+      "cycle": 1,
+      "status": "completed",
+      "diagnostics": [],
+      "artifacts": [
+        {
+          "name": "development readings and trace",
+          "path": "development.json",
+          "sha256": "1831ff6b461174cf313c8c522840056eaf854d8ec125dc276a12d352b8e96460",
+          "kind": "raw"
+        }
+      ],
+      "prior": []
+    }
+  ],
+  "evaluations": [],
+  "reports": [],
+  "claims": [],
+  "frozen": [
+    {
+      "candidate": "F2",
+      "version": "1",
+      "cycle": 1,
+      "digest": "e265838a4913b9d64c37816d9e5476a0a022a5c28639a55418f6abfe9c23ae15",
+      "artifacts": [
+        {
+          "name": "frozen candidate",
+          "path": "candidate-F2.json",
+          "sha256": "44514d7b8cf800d2b11700c267e19334cb681aa499a21e1a0815ac4d90a6f04f",
+          "kind": "derived"
+        }
+      ]
+    }
+  ],
+  "finals": [
+    {
+      "candidate": "F2",
+      "version": "1",
+      "cycle": 1,
+      "digest": "e265838a4913b9d64c37816d9e5476a0a022a5c28639a55418f6abfe9c23ae15",
+      "evaluation": {
+        "attempt": "final evaluation of F2",
+        "evaluator": "pbc.products.discovery_lab withheld evaluation, version 2 (the addendum to registration 8.2)",
+        "correct": false,
+        "metrics": {
+          "sine 90000 Hz at out": 400487.2449531213,
+          "sine 105584 Hz at out": 465846.6606888445,
+          "sine 123868 Hz at out": 475124.7887033019,
+          "sine 145317 Hz at out": 389172.87118986715,
+          "sine 170480 Hz at out": 227904.67817400768,
+          "sine 200000 Hz at out": 514903.92029607296,
+          "square 5000 Hz at out": 58.92291821139456,
+          "square 12500 Hz at out": 64.11475847740367
+        },
+        "resources": {
+          "withheld settings": 8
+        },
+        "depends_on": [
+          {
+            "name": "withheld measurements",
+            "path": "withheld.json",
+            "sha256": "bed059235e04af0c9cda02d6c0678f4a042a081ca1fdcb37dcfca3ff0b1c9539",
+            "kind": "raw"
+          },
+          {
+            "name": "frozen candidate",
+            "path": "candidate-F2.json",
+            "sha256": "44514d7b8cf800d2b11700c267e19334cb681aa499a21e1a0815ac4d90a6f04f",
+            "kind": "derived"
+          }
+        ],
+        "code": "4d92f74bc2a46d14679c6345b5efb18baed4fec1ca898fa32848631edf846fd9",
+        "configuration": "b56f5826d5a6833e6d5f4a00012be3c8e8a2c90a280ca3e31175553770d3d659"
+      },
+      "isolation": [
+        "The candidate's only tool, measure_response, is bounded to the development space and has no waveform argument; a withheld setting is refused by the tool and again by the development bench before the instrument.",
+        "The frozen candidates entered the ledger before the evaluator's bench existed; the evaluator measured each withheld setting once, after the freeze, with its own noise seed.",
+        "The split and the truth of a simulated scenario are in this repository (pbc.products.discovery_lab.registration) and are not secret: they are out of the candidate's tool, its prompt, and its recorded sample, not out of a reader's view of the source."
+      ],
+      "status": "completed",
+      "diagnostics": []
+    }
+  ]
+}
