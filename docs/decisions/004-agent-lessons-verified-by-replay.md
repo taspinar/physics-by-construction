@@ -2,10 +2,19 @@
 
 ## Status
 
+**Status:** Accepted
+
+**Accepted:** 2026-10-06, merge commit 4858ce0 of pull request #1.
+
 Accepted with the approval of the project bootstrap planning. The sandboxed
 opt-in that "Alternatives considered" leaves to a new ADR is decided in
 [ADR 010](010-coding-agent-exercises-on-the-learners-machine.md)
 (2026-10-09), outside the harness; the decisions below are unchanged.
+
+Extended by [ADR 022](022-part-b-method-paths-with-capstone-products.md)
+(2026-11-01): an operation of a Part B product on an instrument is an
+allowlisted tool of the harness (ADR 022 decision 5); the decisions below
+are unchanged.
 
 Date: 2026-10-06
 

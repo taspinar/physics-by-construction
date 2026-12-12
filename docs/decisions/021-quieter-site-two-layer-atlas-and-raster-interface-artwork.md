@@ -2,6 +2,10 @@
 
 ## Status
 
+**Status:** Accepted, amended by ADR 022 and by its dated notes of 2026-11-04, 2026-11-10, 2026-11-11, 2026-11-12, and 2026-11-13
+
+**Accepted:** 2026-10-30, merge commit e58d2ac of pull request #347.
+
 Proposed with the planning of the change cycle `site-navigation-and-atlas`
 (`docs/changes/site-navigation-and-atlas.md`, human-supplied, 2026-10-30;
 requirements decisions 40 and 41, re-approved on 2026-10-30); accepted when

@@ -7,14 +7,15 @@ session of 2026-12-05 on `feature/676-docs-plan` at 86ac4b6 (`main`), which
 changed only this file (and the Git-ignored handoff note, completion record,
 and summary), called no provider, and ran no heavy verification.
 
-**State of the plan (2026-12-06).** The plan was merged with pull request
+**State of the plan (2026-12-11).** The plan was merged with pull request
 680 (fa8aa57). The owner answered every question on 2026-12-06 (see
 "Decisions of the owner"); the questions are no longer open, and the
 sections below follow the answers. **D1 is carried out** on
 `feature/676-module-map`, in one pull request with this update of the plan
-(see "D1 as delivered"). **D2 (D2a, D2b) and D3 (D3a, D3b) are not
-started**: they follow after F148 (#642) and F151 (#667) are finished, on
-the owner's instruction.
+(see "D1 as delivered"). **D2a is carried out** on
+`feature/676-d2a-history-and-records`, started by the owner on 2026-12-11
+together with the records of the F160 assessment (see "D2a as
+delivered"). **D2b and D3 (D3a, D3b) are not started.**
 
 A path in backticks exists on this branch. A path written without backticks
 and marked *(new, Dn)* is one that feature Dn creates.
@@ -501,6 +502,83 @@ G9, and G13.
    The body text of a decision does not change. Level 3.
 
 Level of D2a: **3** (the ADRs).
+
+### D2a as delivered (2026-12-11, `feature/676-d2a-history-and-records`)
+
+The owner started D2a on 2026-12-11 (Issue #676, comment of that day),
+with the records of the F160 assessment added to its scope. Base:
+953d714 (`main`). What the pull request holds, and where it departs from
+the text above, with the reason:
+
+- **The history** (point 1): 23 files in docs/roadmap-history/ and a
+  README that lists each file with its line range and repeats the command.
+  Besides the nine "State at" sections and the eleven phase sections, the
+  preamble (lines 1 to 32), the overview (1386 to 1767), and everything
+  after the phases (12924 to 13835) are copied too, so that **every line of
+  the roadmap at 953d714 is in exactly one file** and D2b may remove any
+  section the current state does not need without a further copy. Each
+  file was compared with `git show 953d714:docs/roadmap.md | sed -n
+  'a,bp'` and is identical apart from its two added lines.
+- **The test of the history** (point 2), `tests/unit/test_roadmap_history.py`:
+  the form of the two added lines, the number of copied lines against the
+  range, that the files of one commit cover its lines once with no gap or
+  overlap, no feature heading twice in the history, every feature of the
+  history still a heading of the roadmap (decision Q3 (a)), the README
+  listing every file, and the SHA-256 of every file as it was copied. The
+  last check is the protection the Issue's comment asks for ("Protect the
+  history folders"): a change to the history fails a test instead of
+  passing as an ordinary edit. Adding the folder to the protected list of
+  `.agents/policies/guardrails.conf` was not done: that list is the Level 3
+  paths of ADR 020 decision 1, and a new entry would need an addendum to
+  that decision, which is outside D2a; it is the owner's to decide.
+- **The slot counts** (point 3): `src/pbc/authoring/roadmap.py`
+  (`uv run python -m pbc.authoring.roadmap [--write]`) and
+  `tests/unit/test_roadmap_slot_counts.py`, with the skip condition of
+  point 3. Four numbers: core slots (116), core slots filled (116 at
+  953d714), core slots open (0), lesson directories (127). The roadmap is
+  not changed: the test skips on it until D2b adds the region. `--write`
+  appends the region when there is none; the planner moves the markers
+  where the region belongs, and the next `--write` keeps them there.
+- **The ADR status lines** (point 5): every ADR's section "Status" begins
+  with `**Status:** ` in the fixed words and an `**Accepted:** ` line with
+  the date of the merge commit, the commit, and the pull request (for
+  ADR 014 decisions 1 to 10, accepted by pull request #186; for ADR 017
+  decisions 7 and 8 only, by pull request #184, with the status
+  `Proposed, not accepted`); each of the ten `### Addendum` sections has its
+  own line there. A record of which a part is superseded is `Superseded in
+  part by ...` and may also name what amends it (003, 005, 008, 012, 014,
+  018, 020): one of the four words alone would drop either fact. The dated
+  amendment notes inside a decision or a status (ADR 014, 021, 022) are
+  named in the status line, not given a line each: they are not addenda
+  with a heading. The prose of the status sections is kept as it was
+  written; no decision text changed. The README of `docs/decisions/` has
+  the column "Status and acceptance", a paragraph on the fixed words, the
+  template's status line, the row of ADR 014 corrected to its accepted
+  decisions (P8), the "Proposed ..." prefixes of rows 017 and 020 to 023
+  removed, and the row of ADR 020 naming its addendum of 2026-12-06 as
+  accepted. The back-references of ADR 022 (A21): ADR 004, 007, and 010
+  name ADR 022 as extending them, in their status sections and their rows.
+  A new test, `tests/unit/test_decision_status.py`, checks the lines and
+  the column.
+- **The F160 records**: the files of the assessment directory of
+  2026-12-09 copied unchanged to `docs/reviews/f160/` (the group files,
+  the overview, the rubric, the reader brief, the checks, the site
+  investigation, the decision list and the three plans of that day, and
+  `register/register-all.csv` with its README as they stood on
+  2026-12-11), with a README of the directory. Not copied: the four partial
+  registers, the routing check, and the brief of the register.
+- **The path check**: `scripts/check-docs.sh` does not read the files of
+  docs/roadmap-history/ and `docs/reviews/f160/`, except their READMEs (the
+  copies' relative links were written for `docs/`, and the records name
+  files of their day); `tests/check-docs-test.sh` covers it. The command
+  line in `scripts/verify.conf` is unchanged.
+- `docs/project-map.md` has a row for each of the two directories; the
+  module map has the line of `pbc.authoring.roadmap`.
+- **Verification in the session**: no `--targeted` run and no full run (the
+  Issue's rule of 2026-12-11: two other implementer sessions run beside
+  this one). Run instead: pytest on the new and the affected tests,
+  `ruff`, `scripts/check-docs.sh`, and `tests/check-docs-test.sh`. The
+  full verification is `pr_ci`, pending.
 
 ### D2b — the change cycle
 

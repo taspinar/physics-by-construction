@@ -2,6 +2,10 @@
 
 ## Status
 
+**Status:** Accepted, amended by ADR 014, ADR 016, ADR 018, ADR 020, ADR 021, ADR 022, and ADR 023
+
+**Accepted:** 2026-10-06, merge commit 4858ce0 of pull request #1.
+
 Accepted with the approval of the project bootstrap planning. Extended by
 [ADR 007](007-real-datasets-as-declared-inputs.md) (2026-10-09), which adds
 dataset samples as a second kind of committed input a build cannot

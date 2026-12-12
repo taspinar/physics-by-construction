@@ -41,6 +41,7 @@ One line per module, from the first sentence of its docstring, written by
 - `pbc.authoring.provenance`: The provenance of a chain of verified bases (ADR 017 decisions 1, 2, 3, and 5), specified and prototyped by F120.
 - `pbc.authoring.repository`: The repository a page is built from: its location, address, and commit.
 - `pbc.authoring.reproduce`: The content of a lesson's last section: how to run its experiment.
+- `pbc.authoring.roadmap`: The slot counts of the roadmap, generated from the curriculum file and the lessons.
 - `pbc.authoring.route`: The route of a change, for "How we verify the science" (Issue #469).
 - `pbc.authoring.selection`: The selection of a verification run against a base (ADR 014 decisions 2-5).
 - `pbc.authoring.store`: The execution store of a site build (ADR 014 decisions 3, 6 and 9).

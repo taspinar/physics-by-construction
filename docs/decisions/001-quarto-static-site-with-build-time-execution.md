@@ -2,6 +2,10 @@
 
 ## Status
 
+**Status:** Accepted
+
+**Accepted:** 2026-10-06, merge commit 4858ce0 of pull request #1.
+
 Accepted with the approval of the project bootstrap planning.
 
 Date: 2026-10-06

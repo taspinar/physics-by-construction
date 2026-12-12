@@ -2,6 +2,10 @@
 
 ## Status
 
+**Status:** Accepted, amended by ADR 020
+
+**Accepted:** 2026-10-15, merge commit 553214c of pull request #179.
+
 **Current rules: see [`docs/process.md`](../process.md) (Issue #404,
 2026-11-07); this ADR is the history of the decision.** The text below is
 kept as it was written. In force from this record: decisions 1, 2, and 5, and

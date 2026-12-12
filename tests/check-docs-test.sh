@@ -359,6 +359,42 @@ if grep -Fq "test_task.py" "$repo.out"; then
   fail "a path that exists from the nested project's root was reported"
 fi
 
+# The kept records are not read: the history of the roadmap and the records
+# of the F160 assessment hold links written for another directory and paths
+# of their day. The README of each directory is read.
+repo="$(setup_repo records)"
+mkdir -p "$repo/docs/roadmap-history" "$repo/docs/reviews/f160/checks"
+printf '# History\nSee [the plan](plans/gone.md) and `docs/gone.md`.\n' \
+  >"$repo/docs/roadmap-history/phase-01.md"
+printf '# Records\nSee `docs/also-gone.md`.\n' >"$repo/docs/reviews/f160/checks/x.md"
+printf '# The history\n[Phase 1](phase-01.md)\n' >"$repo/docs/roadmap-history/README.md"
+printf '# The records\n' >"$repo/docs/reviews/f160/README.md"
+git -C "$repo" add .
+git -C "$repo" commit -qm "Records"
+check "$repo"
+[[ "$status" -eq 0 ]] || {
+  cat "$repo.out" >&2
+  fail "a kept record of the history or the assessment was read"
+}
+printf 'The phases are in `docs/roadmap-history/phase-02.md`.\n' \
+  >>"$repo/docs/roadmap-history/README.md"
+printf 'See `docs/reviews/f160/missing.md`.\n' >>"$repo/docs/reviews/f160/README.md"
+git -C "$repo" commit -qam "Name missing files in the READMEs"
+check "$repo"
+[[ "$status" -eq 1 ]] || fail "a missing path in the README of a kept directory was accepted"
+grep -Fq "docs/roadmap-history/README.md names docs/roadmap-history/phase-02.md" "$repo.out" ||
+  fail "the README of the history was not read"
+grep -Fq "docs/reviews/f160/README.md names docs/reviews/f160/missing.md" "$repo.out" ||
+  fail "the README of the records was not read"
+# Another directory under docs/reviews/ is read as before.
+mkdir -p "$repo/docs/reviews/other"
+printf 'See `docs/gone.md`.\n' >"$repo/docs/reviews/other/x.md"
+git -C "$repo" add .
+git -C "$repo" commit -qm "Another review"
+check "$repo"
+grep -Fq "docs/reviews/other/x.md names docs/gone.md" "$repo.out" ||
+  fail "a document outside the kept directories was not read"
+
 # Refusals.
 repo="$(setup_repo refusals)"
 check "$repo" --later

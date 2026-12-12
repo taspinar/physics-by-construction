@@ -2,6 +2,10 @@
 
 ## Status
 
+**Status:** Superseded in part by ADR 021
+
+**Accepted:** 2026-10-17, merge commit e4c2727 of pull request #214.
+
 Proposed with the planning of the change cycle `scientific-atelier-atlas`;
 accepted when that planning is approved. Amends one decision of an ADR:
 condition 2 of the replay-fixture decision of

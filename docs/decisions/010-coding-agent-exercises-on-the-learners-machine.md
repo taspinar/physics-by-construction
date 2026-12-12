@@ -2,6 +2,10 @@
 
 ## Status
 
+**Status:** Accepted
+
+**Accepted:** 2026-10-09, merge commit fdaba67 of pull request #40.
+
 Accepted with the approval of the planning of the change cycle
 `physics-next-phase` (2026-10-09). Adds the explicit, sandboxed
 opt-in that ADR 004 said would need a new ADR; ADR 004's harness is
@@ -11,6 +15,11 @@ unchanged. Extended by
 and never run an agent covers the agent skills of the development
 workflow, which no workflow, script, check, build step, or CI job
 invokes, installs, or fetches; the decisions below are unchanged.
+
+Extended by [ADR 022](022-part-b-method-paths-with-capstone-products.md)
+(2026-11-01): the Agentic Coding Template of a Part B product is a
+coding-agent workflow on the learner's machine (ADR 022 decision 7); the
+decisions below are unchanged.
 
 Date: 2026-10-09
 

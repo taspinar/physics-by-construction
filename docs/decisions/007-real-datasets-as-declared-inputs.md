@@ -2,6 +2,12 @@
 
 ## Status
 
+**Status:** Accepted, amended by its addendum of 2026-11-08 (Issue #417)
+
+**Accepted:** 2026-10-09, merge commit fdaba67 of pull request #40.
+
+**Addendum (Issue #417, 2026-11-08):** Accepted on 2026-11-08, merge commit 73c89b7 of pull request #427.
+
 Accepted with the approval of the planning of the change cycle
 `physics-next-phase` (2026-10-09). Extends ADR 002 (a second kind of
 committed input a build cannot regenerate). Since
@@ -14,6 +20,10 @@ this record are unchanged. The addendum of 2026-11-08 (Issue #417), at
 the end of the decisions, records the owner's decisions on two further
 licences and on the readers of four formats; the decisions above are
 unchanged and are read with it.
+
+Extended by [ADR 022](022-part-b-method-paths-with-capstone-products.md)
+(2026-11-01): a captured hardware trace enters the repository only as a
+declared dataset (ADR 022 decision 5); the decisions below are unchanged.
 
 Date: 2026-10-09
 
