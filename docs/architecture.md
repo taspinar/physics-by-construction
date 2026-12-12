@@ -1432,9 +1432,13 @@ MD10, the System Discovery Lab), `benchmarking` (AE1 to AE6 and AE7, the
 Scientific Agent Testbench), and `autonomous-research` (RR1 to RR7 and
 RR8, the Scientific Research Workspace); the labels are the planner's
 proposal, approved by the owner with F136 (unresolved question 20). After
-the core slots come the extension slots: AI6, D1, D3, D4, and D5, which
-keep their published lessons and their meaning, and AI8 and R5, planned
-and filled only if the owner schedules F97 or F110. Only AI8, D4, and R5
+the core slots come the extension slots: AI6, D14, D1, D3, D4, and D5,
+which keep their published lessons and their meaning, and AI8 and R5,
+planned and filled only if the owner schedules F97 or F110. D14 is the
+one new extension label: since the owner's decision of 2026-12-09 (Issue
+#708; ADR 013, addendum to decision 8) it is the eighth extension slot,
+the first of `law-discovery`'s, filled by `equations-from-noisy-trajectories`,
+the Part B lesson that had no slot. Only AI8, D4, and R5
 are the requirements' deliberate extensions (video-based inference,
 gravity discovery, materials discovery). For AI6, D1, D3, and D5 only the
 published lesson is optional depth: their outcomes belong to core slots
@@ -1452,9 +1456,10 @@ path view, the atlas, the lesson header, and Home read the extension flag
 and the `product capstone` kind from the curriculum file; the four sequence
 descriptions and the concept-to-slot associations of the map manifest are
 updated in the same change, never written into a page. The path's
-recommended order (Path 1 to 2 to 3 to 4; since the owner's decision of
-2026-12-09, Issue #708, `autonomous-research` before `benchmarking`, whose
-lessons build on it) is a reading route, not a prerequisite: each lesson's prerequisites are its own front matter,
+recommended order (the order of `site/curriculum.yaml`: since the owner's
+decision of 2026-12-09, Issue #708, Path 1, 2, 4, then 3, with
+`autonomous-research` before `benchmarking`, whose lessons build on it;
+Path 1 to 2 to 3 to 4 before it) is a reading route, not a prerequisite: each lesson's prerequisites are its own front matter,
 validated as a graph (ADR 013 decision 8), and point only at published
 lessons.
 
@@ -3173,8 +3178,9 @@ says so, with its date; the decisions of 2026-11-15 are Issue #543):
   the viewport, and that the layout is the same with the files blocked.
 - **The curriculum outgrows the capacity decision** (Part B products).
   The revised curriculum reaches about 127 lessons when complete (116 core
-  slots, five published extension lessons, five Lean lessons beyond the
-  baseline with F22, and the unslotted noise lesson), past the 110 lessons
+  slots, six published extension lessons, the noise lesson among them in
+  D14 since the owner's decision of 2026-12-09 (Issue #708), and five
+  Lean lessons beyond the baseline with F22), past the 110 lessons
   of the owner's decision of 2026-10-24 (Issue #278; the `build` job at
   120 minutes since the decision of 2026-11-04, Issue #373, 90 before). At 39 to 46 seconds per
   lesson plus preparation, a full run of 127 lessons is projected

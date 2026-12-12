@@ -114,6 +114,12 @@ There are no administrator or signed-in learner roles.
    active experiments, scientific agent evaluation and improvement, and
    reproducible research with agents, under their existing stable keys)
    over the same lessons, never as duplicate pages.
+
+   *Note of the owner's decision of 2026-12-09 (https://github.com/taspinar/physics-by-construction/issues/708#issuecomment-7565970528).* The method
+   paths are read in the order of `site/curriculum.yaml`, the one reading
+   route: reproducible research with agents comes before scientific agent
+   evaluation and improvement, whose lessons build on it.
+
    Since decision 36 the same page is also the course atlas, and since
    decision 40 a two-layer navigation page: twelve sequence cards (the
    eight courses and the four method paths) and the lessons of the
@@ -2160,6 +2166,15 @@ change.
     recommended, never required, and each path is independently accessible
     at its declared prerequisites, with one curated independent-entry
     starter of already-verified lower-level components.
+
+    *Note of the owner's decision of 2026-12-09 (https://github.com/taspinar/physics-by-construction/issues/708#issuecomment-7565970528).* The didactic
+    order of the method paths puts reproducible research with agents
+    (`autonomous-research`) before scientific agent evaluation and
+    improvement (`benchmarking`), whose lessons build on it; the order in
+    which `site/curriculum.yaml` lists the paths and their slots is the one
+    reading route that every page shows, Previous and Next included
+    (ADR 013, addendum to decision 8).
+
     - *Curriculum* (the change request's section 3): reliable scientific
       agents and experiment automation (`reasoning`, B1.1 to B1.8 and the
       capstone B1.C, Autonomous Physics Lab, 9 slots); physical model

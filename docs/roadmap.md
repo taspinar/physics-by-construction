@@ -1048,7 +1048,9 @@ open as a possible next step.
   The front matter is that map, and the lesson source check validates it
   as a graph (ADR 013 decision 8). Each Phase 9 lesson feature states its
   prerequisites in its plan from the lessons published when it starts;
-  the recommended order Path 1 to 2 to 3 to 4 is never a prerequisite, a
+  the recommended order (Path 1 to 2 to 3 to 4; since the owner's decision
+  of 2026-12-09, Issue #708, the order of the curriculum file, with
+  `autonomous-research` before `benchmarking`) is never a prerequisite, a
   planned lesson is never named as one, and a path's independent-entry
   starter replaces an earlier product. The first exercises use mechanics
   and numerical methods (published), the lab product the RLC circuit of
@@ -1718,7 +1720,7 @@ all derived from lesson front matter; there is no second list.
 | **Physics courses** (by subject) | Mechanics. Later candidates: waves and optics (bridged by the wave-flume and optics datasets), Lagrangian and Hamiltonian mechanics, statistical physics, electromagnetism, fluid dynamics. | One course, implicit | `course` in every lesson (F37); a second course only through F15 with the human's explicit choice. F15 yields one course. A measured-data lab whose subject F15 does not choose waits for a later course feature, which takes the next unused ID when the human asks for it; the only other route is a `mechanics` framing its Issue justifies under ADR 008 decision 3. **Since `final-curriculum` (ADR 013):** the eight courses `mechanics`, `thermodynamics`, `waves`, `electromagnetism`, `fluids`, `quantum`, `astrophysics`, `materials` with fixed identifiers, each a strand with the same identifier created by its first lesson feature (F70, F71, F72, F73, F89, F91, F94); the reference curriculum in the curriculum file, filled by `slot` (F62); F15 dropped; a lab's home is its subject's course, and the `mechanics` framing of a lab of another subject is no longer a route. |
 | **Methods** (cross-cutting, not subjects) | Simulation, LLM agents in the harness, agent-based modelling, formal verification in Lean, measured data, coding agents on the learner's machine. | Four strands in one linear path | `methods` tags, one method path per method on the learning-path page, related-lesson links (F37); no method becomes a course. |
 | **Strands** (URL groups and ordering) | `mechanics`, `agents-llm`, `agents-abm`, `lean`. | Unchanged | Unchanged identifiers and addresses; display titles may be refined (for example "AI-assisted research" for `agents-llm`). A measured-data lab of the mechanics course takes the next order in the `mechanics` strand; a lesson about a method lives in that method's strand. No lesson is placed by a method tag alone (ADR 008 decision 4). **Since `final-curriculum` (ADR 013):** one strand per course in curriculum order, then the three method strands; the lessons of the four method paths live in `agents-llm`. |
-| **Method paths** (since `final-curriculum`, ADR 013) | Physics reasoning and scientific agents (AI0 to AI8), scientific law discovery (D1 to D13), physics agent benchmarking (EV1 to EV5), autonomous scientific research (R1 to R6). | Not shown; six published lessons belong to them | A facet of the slot: a secondary view of the path page over the same canonical pages (F62, F64); never a course, a strand, or a page of its own. **Since `part-b-scientific-products-and-research` (ADR 022):** under the same keys, reliable scientific agents and experiment automation (SA1 to SA9), physical model discovery through active experiments (MD1 to MD10), scientific agent evaluation and improvement (AE1 to AE7), and reproducible research with agents (RR1 to RR8), each ending in a product capstone; extension slots (AI6, AI8, D1, D3, D4, D5, R5) as optional depth outside the core (F136). |
+| **Method paths** (since `final-curriculum`, ADR 013) | Physics reasoning and scientific agents (AI0 to AI8), scientific law discovery (D1 to D13), physics agent benchmarking (EV1 to EV5), autonomous scientific research (R1 to R6). | Not shown; six published lessons belong to them | A facet of the slot: a secondary view of the path page over the same canonical pages (F62, F64); never a course, a strand, or a page of its own. **Since `part-b-scientific-products-and-research` (ADR 022):** under the same keys, reliable scientific agents and experiment automation (SA1 to SA9), physical model discovery through active experiments (MD1 to MD10), scientific agent evaluation and improvement (AE1 to AE7), and reproducible research with agents (RR1 to RR8), each ending in a product capstone; extension slots (AI6, AI8, D1, D3, D4, D5, R5) as optional depth outside the core (F136). **Since the owner's decision of 2026-12-09 (Issue #708, ADR 013 addendum to decision 8):** the paths are read in the order of the curriculum file, `autonomous-research` before `benchmarking`, whose lessons build on it; an eighth extension slot, D14 of `law-discovery`, holds `equations-from-noisy-trajectories`. |
 
 Rules that follow: a lab belongs to one primary course and links to its
 agent, measured-data, and Lean extensions instead of being duplicated; no
@@ -13217,8 +13219,9 @@ core slots.
 | D5 | `law-discovery` | Unknown physical worlds | Published, `unknown-physical-worlds` (F99) |
 | R5 | `autonomous-research` | Agent-driven materials discovery | Planned; F110, only when the owner asks |
 
-The lesson `equations-from-noisy-trajectories` (F67) stays without a slot
-and is counted with the lessons beyond the core.
+At this cycle the lesson `equations-from-noisy-trajectories` (F67) stayed
+without a slot and was counted with the lessons beyond the core; since the
+owner's decision of 2026-12-09 it fills D14 (the note below).
 
 *Note of the owner's decision of 2026-12-09 (https://github.com/taspinar/physics-by-construction/issues/708#issuecomment-7565970528).* The lesson
 `equations-from-noisy-trajectories` no longer stays without a slot: it

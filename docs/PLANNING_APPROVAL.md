@@ -1,11 +1,10 @@
 # Planning Approval
 
 Status: Approved
-Approved at: 2026-11-14T03:20:00Z
-Planning branch: planning/teaching-by-construction
-Change request: docs/changes/teaching-by-construction.md
-Final review: round 6, PASS, by claude (opus)
-Planning fingerprint: 6882548ab3a94417eb66a1faf71e16b39278cb6b
+Approved at: 2026-12-12T09:54:18Z
+Planning branch: planning/reapproval-2026-12-12
+Final review: round 2, PASS WITH MINOR FINDINGS, by claude (opus)
+Planning fingerprint: 72ac65ce6e710cc0564a093ec04bd6bb184f7369
 
 Recorded by `scripts/finish-planning.sh`. The approval covers these planning
 documents. A change to the description, the requirements, a change request, or the
@@ -87,94 +86,93 @@ under its own review. This approval covers the documents including them.
 - 3b6b5ab Course Atlas: inline expanding courses, simpler introduction, lesson rows and progress (#483) (#486)
 - b2e5079 Home: the hero is the double-pendulum illustration, wider, with the left side faded into the page (#487) (#490)
 - d1ac6a8 Planning teaching-by-construction: name the skills README as the README of .agents/skills/, so the structural checks pass without the skills (CI on 5d35ecf, test_skills_boundary)
+- 6e784eb F174: the compact lesson header and the reproduction disclosure (#518) (#521)
+- 9012619 F172: figure status, credits and portable provenance, the pilot on AST8, MAT6 and the RLC lab (#524) (#526)
+- a53018c F175: code presentation, exact selections, the generated signature, the Source link, and annotated highlighting (#529) (#530)
+- b361d89 Compact code display: one-line function header, a short label for a generated header, no Selected-lines paragraph, (...) for omitted lines, and a Full function on GitHub link (#536) (#541) (Issue #536; review: round 1, PASS, by codex (gpt-6-luna))
+- 0cdde75 Figure status and credit rollout: every dataset figure declares its provenance, status and credit off the chart area, the subtle branding, and the declared checks (#531) (#540) (Issue #531; review: round 1, PASS, by codex (gpt-6-luna))
+- Note: docs/PROJECT_REQUIREMENTS.md:2577: *Note of the owner's decision of 2026-11-15 (https://github.com/taspinar/physics-by-construction/issues/543#issuecomment-6902942907).* Questions 10 and 23 are
+- Note: docs/PROJECT_REQUIREMENTS.md:2621: *Note of the owner's decision of 2026-11-15 (https://github.com/taspinar/physics-by-construction/issues/543#issuecomment-6902942907).* Not approved by the
+- Note: docs/PROJECT_REQUIREMENTS.md:2630: *Note of the owner's decision of 2026-11-15 (https://github.com/taspinar/physics-by-construction/issues/543#issuecomment-6902942907).* Answered with question
+- Note: docs/PROJECT_REQUIREMENTS.md:2643: *Note of the owner's decision of 2026-11-15 (https://github.com/taspinar/physics-by-construction/issues/543#issuecomment-6902942907).* Still open after the
+- Note: docs/PROJECT_REQUIREMENTS.md:2660: *Note of the owner's decision of 2026-11-15 (https://github.com/taspinar/physics-by-construction/issues/543#issuecomment-6902942907).* Parked: the interactive
+- Note: docs/PROJECT_REQUIREMENTS.md:2687: *Note of the owner's decision of 2026-11-13 (https://github.com/taspinar/physics-by-construction/issues/508#issuecomment-6865116429).* Decided on the desk
+- Note: docs/PROJECT_REQUIREMENTS.md:2694: *Note of the owner's decision of 2026-11-13 (https://github.com/taspinar/physics-by-construction/issues/508#issuecomment-6865116429).* A maximum of EUR 1,000.
+- Note: docs/PROJECT_REQUIREMENTS.md:2733: *Note of the owner's decision of 2026-11-15 (https://github.com/taspinar/physics-by-construction/issues/543#issuecomment-6902942907).* The `build` timeout is
+- Note: docs/PROJECT_REQUIREMENTS.md:2750: *Note of the owner's decision of 2026-11-15 (https://github.com/taspinar/physics-by-construction/issues/543#issuecomment-6902942907).* Parked: #385 and F179
+- Note: docs/roadmap.md:31: *Note of the owner's decision of 2026-11-15 (https://github.com/taspinar/physics-by-construction/issues/543#issuecomment-6902942907).* Every statement in this roadmap that bounds the lesson count, a full run, or the `build` timeout at 110 lessons, or measures a full run against a projection to 110 lessons, is superseded history wherever it stands, with or without a note beside it: the limit is 127 lessons, the complete planned curriculum, with the one `build` job's timeout at 150 minutes (requirements question 23, Issue #543; `docs/release-readiness.md`, "Capacity at 109 lessons: the timeout raised to 150 minutes"). Same-machine lesson shards (F113) stay paused, a possible next step, and incremental `main` (ADR 017) is not approved. Those statements stay as the record of their day: among them the ADR 014 bullet of "Architecture decisions of this change cycle", the bound of #278, the criteria of F61 and F113, the capacity gate of Phase 9, the option "Keep the cap at 110", and the outcomes of wave C0 and of the Capacity row.
+- Note: docs/roadmap.md:201: *Note of the owner's decision of 2026-11-15 (https://github.com/taspinar/physics-by-construction/issues/543#issuecomment-6902942907).* The timeout at 110
+- Note: docs/roadmap.md:897: *Note of the owner's decision of 2026-11-15 (https://github.com/taspinar/physics-by-construction/issues/543#issuecomment-6902942907).* The bound of #278 (the `build` job at 90 minutes for up to 110 lessons) is history: the limit is 127 lessons with the `build` timeout at 150 minutes (requirements question 23, Issue #543).
+- Note: docs/roadmap.md:987: *Note of the owner's decision of 2026-11-15 (https://github.com/taspinar/physics-by-construction/issues/543#issuecomment-6902942907).* The row of F113
+- Note: docs/roadmap.md:1062: *Note of the owner's decision of 2026-11-15 (https://github.com/taspinar/physics-by-construction/issues/543#issuecomment-6902942907).* The bound of the
+- Note: docs/roadmap.md:1070: *Note of the owner's decision of 2026-11-13 (https://github.com/taspinar/physics-by-construction/issues/508#issuecomment-6865116429).* Since then questions 17 and 18 are decided on #508 on 2026-11-13: the Analog Discovery 3 Pro Bundle, at most EUR 1,000; F140's physical pilot starts when the owner confirms that the device is available.
+- Note: docs/roadmap.md:1221: *Note of the owner's decision of 2026-11-13 (https://github.com/taspinar/physics-by-construction/issues/508#issuecomment-6865116429).* The Issue's wait is over for the decision:
+- Note: docs/roadmap.md:1311: *Note of the owner's decision of 2026-11-15 (https://github.com/taspinar/physics-by-construction/issues/543#issuecomment-6902942907).* Superseded
+- Note: docs/roadmap.md:1326: *Note of the owner's decision of 2026-11-13 (https://github.com/taspinar/physics-by-construction/issues/508#issuecomment-6865116429).* Questions 17 and 18
+- Note: docs/roadmap.md:1337: *Note of the owner's decision of 2026-11-15 (https://github.com/taspinar/physics-by-construction/issues/543#issuecomment-6902942907).* Question 14: F128 is
+- Note: docs/roadmap.md:1343: *Note of the owner's decision of 2026-11-15 (https://github.com/taspinar/physics-by-construction/issues/543#issuecomment-6902942907).* Question 23: a higher
+- Note: docs/roadmap.md:1366: *Note of the owner's decision of 2026-11-15 (https://github.com/taspinar/physics-by-construction/issues/543#issuecomment-6902942907).* What question 23 means
+- Note: docs/roadmap.md:1373: *Note of the owner's decision of 2026-11-15 (https://github.com/taspinar/physics-by-construction/issues/543#issuecomment-6902942907).* Question 24: #385 and F179
+- Note: docs/roadmap.md:1695: *Note of the owner's decision of 2026-11-15 (https://github.com/taspinar/physics-by-construction/issues/543#issuecomment-6902942907).* F128 (question 14) and F179
+- Note: docs/roadmap.md:4945: *Note of the owner's decision of 2026-11-15 (https://github.com/taspinar/physics-by-construction/issues/543#issuecomment-6902942907).* A possible next step
+- Note: docs/roadmap.md:5136: *Note of the owner's decision of 2026-11-15 (https://github.com/taspinar/physics-by-construction/issues/543#issuecomment-6902942907).* The projections to 110 lessons and the four shards at 110 in this block are the design of their day: the full run now fits the one `build` job's timeout of 150 minutes up to 127 lessons (requirements question 23, Issue #543), and F113 stays paused, a possible next step. If it resumes, its plan projects to 127 lessons against the timeout of that day.
+- Note: docs/roadmap.md:7691: *Note of the owner's decision of 2026-11-15 (https://github.com/taspinar/physics-by-construction/issues/543#issuecomment-6902942907).* Not approved
+- Note: docs/roadmap.md:8808: *Note of the owner's decision of 2026-11-15 (https://github.com/taspinar/physics-by-construction/issues/543#issuecomment-6902942907).* Parked (requirements
+- Note: docs/roadmap.md:10082: *Note of the owner's decision of 2026-11-13 (https://github.com/taspinar/physics-by-construction/issues/508#issuecomment-6865116429).* Those decisions are taken:
+- Note: docs/roadmap.md:10097: *Note of the owner's decision of 2026-11-15 (https://github.com/taspinar/physics-by-construction/issues/543#issuecomment-6902942907).* The bound is 127 lessons
+- Note: docs/roadmap.md:10156: *Note of the owner's decision of 2026-11-13 (https://github.com/taspinar/physics-by-construction/issues/508#issuecomment-6865116429).* That decision is taken:
+- Note: docs/roadmap.md:10454: *Note of the owner's decision of 2026-11-13 (https://github.com/taspinar/physics-by-construction/issues/508#issuecomment-6865116429).* Questions 17 and 18 are
+- Note: docs/roadmap.md:12865: *Note of the owner's decision of 2026-11-15 (https://github.com/taspinar/physics-by-construction/issues/543#issuecomment-6902942907).* Parked (requirements
+- Note: docs/roadmap.md:13409: *Note of the owner's decision of 2026-11-15 (https://github.com/taspinar/physics-by-construction/issues/543#issuecomment-6902942907).* The outcome of wave C0 above, "a full run that fits the timeout at 110 lessons (open: F113 paused, ADR 017 proposed, the interim gate under question 10)", is superseded history: the full run fits the one `build` job's timeout of 150 minutes up to 127 lessons, the complete planned curriculum (requirements question 23, Issue #543). F113 stays paused, a possible next step, and ADR 017 is not approved; the waves' order is unchanged.
+- Note: docs/roadmap.md:13512: *Note of the owner's decision of 2026-11-15 (https://github.com/taspinar/physics-by-construction/issues/543#issuecomment-6902942907).* The capacity gate of these
+- Note: docs/roadmap.md:13548: *Note of the owner's decision of 2026-11-15 (https://github.com/taspinar/physics-by-construction/issues/543#issuecomment-6902942907).* Questions 23 and 24 are
+- 4ae82a3 F171 follow-up: the credit line of a measured figure wraps within the figure width (#557)
+- 973c687 F141: Path 1 foundations, SA1 the experiment specification and SA2 building and verifying scientific simulation tools (#564)
+- f28e09d F150: Path 3, AE4 independent scoring and sealed evaluation, AE5 robustness and statistical uncertainty, AE6 failure analysis and reviewer evaluation (#577)
+- 8f378ac F146: Path 2, unknown systems and competing models, system identification, noise and identifiability (MD1, MD2, MD3, MD5) (#573)
+- b812666 F142: Path 1, SA3 connecting simulators and instruments, SA4 measurement quality and multimodal observations (#572)
+- d424a41 F144: Path 1, SA7 counterexamples and physical constraints, SA8 traceable explanations and experiment reports (#576)
+- d5ee9ec F147: Path 2, MD4 state selection, MD6 hidden variables and failures of known laws, MD8 active experimental design, MD9 generalisation across systems (#583)
+- 4322d58 F143: Path 1, SA5 a bounded experiment agent, SA6 adaptive and resumable measurement campaigns (#582)
+- 011522a F153: Path 4, RR4 reproducible and resumable research pipelines, RR5 multi-agent investigation and scientific review (#588)
+- fa7be81 F152: Path 4, RR1 generating and selecting research ideas, RR2 from a question to a research plan, RR3 literature, novelty, and evidence maps (#587)
+- 6c6d528 Follow-up bundle: the review follow-ups of F141, F142, F143, F150, F152 and F153 (#600)
+- dcc9b5f F154: Path 4, RR6 discrepancies, ablations, and follow-up experiments, RR7 independently checkable reports and research memory (#599)
+- 84d1477 F140: the physical pilot with the Analog Discovery 3: live adapter, current envelope, watchdog, dataset ad3-rlc-pilot, and a go (#607)
+- b3bf1d7 F22: agent-assisted theorem proving (lean/06, A proof an agent proposed) (#612)
+- 62ca436 Follow-up bundle 2: RR6 specification identity (#606), live-export replay processing (#608), starter pin, docstring units parser (#611)
+- 802c4a9 F145 part 1: the Autonomous Physics Lab product (three protocols, campaigns, square wave in the instrument contract) (#616)
+- f6859ae F155 part 1: the Research Workspace and the COBE-FIRAS reproduction track (#621)
+- 0e293d6 F155 part 3: the capstone page RR8 and the learner material of the Scientific Research Workspace (#640)
+- ebd6ee0 F148 part 1: the System Discovery Lab on the simulator, with the registered results as computed (#645)
+- 30b79fa Issue 662: ADR 022 decision 8 admits a second location for the registered results of a follow-up, with the committed-artifact check, its tests, and the documents (one total of 8 MiB over all products and locations; no results file added) (#665)
+- c9298d2 Issue 667, part 1: the Scientific Agent Testbench product (Level 3) (#670)
+- a86c585 Issue 642, part 2: the recorded data sets and the transfer scenario of the Discovery Lab (F148), their registered results, and the ADR 022 amendment (Level 3) (#683)
+- 2028d7e Issue 676, D1: the descriptive module map docs/modules/, its generator and checks, and the addendum to ADR 020 decision 1 (Level 3) (#685)
+- 8bd6dcb Issue 695 (early draft): the time limit of CI job code from 45 to 60 minutes (Level 3) (#696)
+- 3d95963 Issue 667, part 2: the live evaluation, the capstone page AE7 of the Scientific Agent Testbench (F151), the learner documents, and the starter with a pending pin (Level 3) (#688)
+- Note: docs/roadmap.md:11959: *Note of the owner's decision of 2026-12-09 (https://github.com/taspinar/physics-by-construction/issues/708#issuecomment-7565970528).* F163's remaining
+- Note: docs/roadmap.md:13223: *Note of the owner's decision of 2026-12-09 (https://github.com/taspinar/physics-by-construction/issues/708#issuecomment-7565970528).* The lesson
 
 ## Review rounds
 
-- Round 1: PASS WITH MINOR FINDINGS, 4 finding(s), by claude (opus)
+- Round 1: CHANGES REQUIRED, 3 finding(s), by claude (opus)
 - Round 2: PASS WITH MINOR FINDINGS, 1 finding(s), by claude (opus)
-- Round 3: PASS WITH MINOR FINDINGS, 1 finding(s), by claude (opus)
-- Round 4: PASS WITH MINOR FINDINGS, 1 finding(s), by claude (opus)
-- Round 5: PASS, 0 finding(s), by claude (opus)
-- Round 6: PASS, 0 finding(s), by claude (opus)
+
+## Notes of owner decisions
+
+Added in this cycle; each records a decision the owner had already taken, with
+the URL of the comment, and changes no requirement.
+
+- docs/PROJECT_REQUIREMENTS.md:118: *Note of the owner's decision of 2026-12-09 (https://github.com/taspinar/physics-by-construction/issues/708#issuecomment-7565970528).* The method
+- docs/PROJECT_REQUIREMENTS.md:2170: *Note of the owner's decision of 2026-12-09 (https://github.com/taspinar/physics-by-construction/issues/708#issuecomment-7565970528).* The didactic
+
+## Suggestions for the next cycle
+
+Suggestions of the final review round; they needed no revision round.
+
+- S1 ADR 013's addendum to decision 8 now amends ADR 022 decisions 1 and 2, but ADR 013's status does not name ADR 022. In a later cycle, add one clause to ADR 013's status or to its addendum item 5 saying that it amends ADR 022 decisions 1 and 2 (the new extension label D14).
 
 ## Findings that were not adopted
 
-- Round 4, REJECT: S1 [suggestion] Concerns the approved requirements: the header list of post-approval owner decisions does not mention the owner's 2026-11-13 confirmation of the narrowed V2 credit clause. The finding concerns the header of docs/PROJECT_REQUIREMENTS.md. Under the revision contract the planner may not change the approved requirements, so this cannot be adopted as a planning change. It also needs no product decision, so escalation is not warranted. The planning itself is already correct. Decision 44's V2 bullet records the owner's 2026-11-13 confirmation inline ('Ja, bevestigd', supervisor session), and I37, the architecture's V2 section and F173 criterion 1 all agree with it. As the review notes, the header's approval timestamp and its list of post-approval owner decisions are refreshed when the owner re-approves this planning. That re-approval brings the header up to date without anyone editing the requirements outside the approval flow. This is the review's second recommended option.
-
-## Amendments after the approval
-
-The review rounds above cover the planning as it was first approved. Each
-amendment below changed only the architecture or the ADRs, or added dated
-notes of decisions the owner had already taken.
-
-- 2026-11-18T02:57:55Z: before the amendment below, merged work had updated the architecture or the ADRs since the approval, each change under its own review:
-  - 6e784eb F174: the compact lesson header and the reproduction disclosure (#518) (#521)
-  - 9012619 F172: figure status, credits and portable provenance, the pilot on AST8, MAT6 and the RLC lab (#524) (#526)
-  - a53018c F175: code presentation, exact selections, the generated signature, the Source link, and annotated highlighting (#529) (#530)
-  - b361d89 Compact code display: one-line function header, a short label for a generated header, no Selected-lines paragraph, (...) for omitted lines, and a Full function on GitHub link (#536) (#541) (Issue #536; review: round 1, PASS, by codex (gpt-6-luna))
-  - 0cdde75 Figure status and credit rollout: every dataset figure declares its provenance, status and credit off the chart area, the subtle branding, and the declared checks (#531) (#540) (Issue #531; review: round 1, PASS, by codex (gpt-6-luna))
-- 2026-11-18T02:57:55Z, feature/543-owner-decisions-of-2026: Owner decisions of 2026-11-15 on questions 14, 17, 18, 23, 24 (Issue #543), with every active 110-lesson gate marked superseded in the roadmap, the architecture and ADRs 003, 014 and 022 (review rounds 1 to 4), and the roadmap's waits for questions 17 and 18 noted as decided (review round 5) (changed: docs/PROJECT_REQUIREMENTS.md, docs/architecture.md, docs/decisions/003-single-verification-entry-point-and-ci-budget.md, docs/decisions/014-verification-proportional-to-the-change.md, docs/decisions/022-part-b-method-paths-with-capstone-products.md, docs/roadmap.md). Approved by the project owner with `finish-planning.sh --amend`, without an independent planning review.
-  - Note: docs/PROJECT_REQUIREMENTS.md:2577: *Note of the owner's decision of 2026-11-15 (https://github.com/taspinar/physics-by-construction/issues/543#issuecomment-6902942907).* Questions 10 and 23 are
-  - Note: docs/PROJECT_REQUIREMENTS.md:2621: *Note of the owner's decision of 2026-11-15 (https://github.com/taspinar/physics-by-construction/issues/543#issuecomment-6902942907).* Not approved by the
-  - Note: docs/PROJECT_REQUIREMENTS.md:2630: *Note of the owner's decision of 2026-11-15 (https://github.com/taspinar/physics-by-construction/issues/543#issuecomment-6902942907).* Answered with question
-  - Note: docs/PROJECT_REQUIREMENTS.md:2643: *Note of the owner's decision of 2026-11-15 (https://github.com/taspinar/physics-by-construction/issues/543#issuecomment-6902942907).* Still open after the
-  - Note: docs/PROJECT_REQUIREMENTS.md:2660: *Note of the owner's decision of 2026-11-15 (https://github.com/taspinar/physics-by-construction/issues/543#issuecomment-6902942907).* Parked: the interactive
-  - Note: docs/PROJECT_REQUIREMENTS.md:2687: *Note of the owner's decision of 2026-11-13 (https://github.com/taspinar/physics-by-construction/issues/508#issuecomment-6865116429).* Decided on the desk
-  - Note: docs/PROJECT_REQUIREMENTS.md:2694: *Note of the owner's decision of 2026-11-13 (https://github.com/taspinar/physics-by-construction/issues/508#issuecomment-6865116429).* A maximum of EUR 1,000.
-  - Note: docs/PROJECT_REQUIREMENTS.md:2733: *Note of the owner's decision of 2026-11-15 (https://github.com/taspinar/physics-by-construction/issues/543#issuecomment-6902942907).* The `build` timeout is
-  - Note: docs/PROJECT_REQUIREMENTS.md:2750: *Note of the owner's decision of 2026-11-15 (https://github.com/taspinar/physics-by-construction/issues/543#issuecomment-6902942907).* Parked: #385 and F179
-  - Note: docs/roadmap.md:31: *Note of the owner's decision of 2026-11-15 (https://github.com/taspinar/physics-by-construction/issues/543#issuecomment-6902942907).* Every statement in this roadmap that bounds the lesson count, a full run, or the `build` timeout at 110 lessons, or measures a full run against a projection to 110 lessons, is superseded history wherever it stands, with or without a note beside it: the limit is 127 lessons, the complete planned curriculum, with the one `build` job's timeout at 150 minutes (requirements question 23, Issue #543; `docs/release-readiness.md`, "Capacity at 109 lessons: the timeout raised to 150 minutes"). Same-machine lesson shards (F113) stay paused, a possible next step, and incremental `main` (ADR 017) is not approved. Those statements stay as the record of their day: among them the ADR 014 bullet of "Architecture decisions of this change cycle", the bound of #278, the criteria of F61 and F113, the capacity gate of Phase 9, the option "Keep the cap at 110", and the outcomes of wave C0 and of the Capacity row.
-  - Note: docs/roadmap.md:201: *Note of the owner's decision of 2026-11-15 (https://github.com/taspinar/physics-by-construction/issues/543#issuecomment-6902942907).* The timeout at 110
-  - Note: docs/roadmap.md:897: *Note of the owner's decision of 2026-11-15 (https://github.com/taspinar/physics-by-construction/issues/543#issuecomment-6902942907).* The bound of #278 (the `build` job at 90 minutes for up to 110 lessons) is history: the limit is 127 lessons with the `build` timeout at 150 minutes (requirements question 23, Issue #543).
-  - Note: docs/roadmap.md:987: *Note of the owner's decision of 2026-11-15 (https://github.com/taspinar/physics-by-construction/issues/543#issuecomment-6902942907).* The row of F113
-  - Note: docs/roadmap.md:1062: *Note of the owner's decision of 2026-11-15 (https://github.com/taspinar/physics-by-construction/issues/543#issuecomment-6902942907).* The bound of the
-  - Note: docs/roadmap.md:1070: *Note of the owner's decision of 2026-11-13 (https://github.com/taspinar/physics-by-construction/issues/508#issuecomment-6865116429).* Since then questions 17 and 18 are decided on #508 on 2026-11-13: the Analog Discovery 3 Pro Bundle, at most EUR 1,000; F140's physical pilot starts when the owner confirms that the device is available.
-  - Note: docs/roadmap.md:1221: *Note of the owner's decision of 2026-11-13 (https://github.com/taspinar/physics-by-construction/issues/508#issuecomment-6865116429).* The Issue's wait is over for the decision:
-  - Note: docs/roadmap.md:1311: *Note of the owner's decision of 2026-11-15 (https://github.com/taspinar/physics-by-construction/issues/543#issuecomment-6902942907).* Superseded
-  - Note: docs/roadmap.md:1326: *Note of the owner's decision of 2026-11-13 (https://github.com/taspinar/physics-by-construction/issues/508#issuecomment-6865116429).* Questions 17 and 18
-  - Note: docs/roadmap.md:1337: *Note of the owner's decision of 2026-11-15 (https://github.com/taspinar/physics-by-construction/issues/543#issuecomment-6902942907).* Question 14: F128 is
-  - Note: docs/roadmap.md:1343: *Note of the owner's decision of 2026-11-15 (https://github.com/taspinar/physics-by-construction/issues/543#issuecomment-6902942907).* Question 23: a higher
-  - Note: docs/roadmap.md:1366: *Note of the owner's decision of 2026-11-15 (https://github.com/taspinar/physics-by-construction/issues/543#issuecomment-6902942907).* What question 23 means
-  - Note: docs/roadmap.md:1373: *Note of the owner's decision of 2026-11-15 (https://github.com/taspinar/physics-by-construction/issues/543#issuecomment-6902942907).* Question 24: #385 and F179
-  - Note: docs/roadmap.md:1695: *Note of the owner's decision of 2026-11-15 (https://github.com/taspinar/physics-by-construction/issues/543#issuecomment-6902942907).* F128 (question 14) and F179
-  - Note: docs/roadmap.md:4945: *Note of the owner's decision of 2026-11-15 (https://github.com/taspinar/physics-by-construction/issues/543#issuecomment-6902942907).* A possible next step
-  - Note: docs/roadmap.md:5136: *Note of the owner's decision of 2026-11-15 (https://github.com/taspinar/physics-by-construction/issues/543#issuecomment-6902942907).* The projections to 110 lessons and the four shards at 110 in this block are the design of their day: the full run now fits the one `build` job's timeout of 150 minutes up to 127 lessons (requirements question 23, Issue #543), and F113 stays paused, a possible next step. If it resumes, its plan projects to 127 lessons against the timeout of that day.
-  - Note: docs/roadmap.md:7691: *Note of the owner's decision of 2026-11-15 (https://github.com/taspinar/physics-by-construction/issues/543#issuecomment-6902942907).* Not approved
-  - Note: docs/roadmap.md:8808: *Note of the owner's decision of 2026-11-15 (https://github.com/taspinar/physics-by-construction/issues/543#issuecomment-6902942907).* Parked (requirements
-  - Note: docs/roadmap.md:10082: *Note of the owner's decision of 2026-11-13 (https://github.com/taspinar/physics-by-construction/issues/508#issuecomment-6865116429).* Those decisions are taken:
-  - Note: docs/roadmap.md:10097: *Note of the owner's decision of 2026-11-15 (https://github.com/taspinar/physics-by-construction/issues/543#issuecomment-6902942907).* The bound is 127 lessons
-  - Note: docs/roadmap.md:10156: *Note of the owner's decision of 2026-11-13 (https://github.com/taspinar/physics-by-construction/issues/508#issuecomment-6865116429).* That decision is taken:
-  - Note: docs/roadmap.md:10454: *Note of the owner's decision of 2026-11-13 (https://github.com/taspinar/physics-by-construction/issues/508#issuecomment-6865116429).* Questions 17 and 18 are
-  - Note: docs/roadmap.md:12865: *Note of the owner's decision of 2026-11-15 (https://github.com/taspinar/physics-by-construction/issues/543#issuecomment-6902942907).* Parked (requirements
-  - Note: docs/roadmap.md:13409: *Note of the owner's decision of 2026-11-15 (https://github.com/taspinar/physics-by-construction/issues/543#issuecomment-6902942907).* The outcome of wave C0 above, "a full run that fits the timeout at 110 lessons (open: F113 paused, ADR 017 proposed, the interim gate under question 10)", is superseded history: the full run fits the one `build` job's timeout of 150 minutes up to 127 lessons, the complete planned curriculum (requirements question 23, Issue #543). F113 stays paused, a possible next step, and ADR 017 is not approved; the waves' order is unchanged.
-  - Note: docs/roadmap.md:13512: *Note of the owner's decision of 2026-11-15 (https://github.com/taspinar/physics-by-construction/issues/543#issuecomment-6902942907).* The capacity gate of these
-  - Note: docs/roadmap.md:13548: *Note of the owner's decision of 2026-11-15 (https://github.com/taspinar/physics-by-construction/issues/543#issuecomment-6902942907).* Questions 23 and 24 are
-- 2026-12-09T22:31:03Z: before the amendment below, merged work had updated the architecture or the ADRs since the approval, each change under its own review:
-  - 4ae82a3 F171 follow-up: the credit line of a measured figure wraps within the figure width (#557)
-  - 973c687 F141: Path 1 foundations, SA1 the experiment specification and SA2 building and verifying scientific simulation tools (#564)
-  - f28e09d F150: Path 3, AE4 independent scoring and sealed evaluation, AE5 robustness and statistical uncertainty, AE6 failure analysis and reviewer evaluation (#577)
-  - 8f378ac F146: Path 2, unknown systems and competing models, system identification, noise and identifiability (MD1, MD2, MD3, MD5) (#573)
-  - b812666 F142: Path 1, SA3 connecting simulators and instruments, SA4 measurement quality and multimodal observations (#572)
-  - d424a41 F144: Path 1, SA7 counterexamples and physical constraints, SA8 traceable explanations and experiment reports (#576)
-  - d5ee9ec F147: Path 2, MD4 state selection, MD6 hidden variables and failures of known laws, MD8 active experimental design, MD9 generalisation across systems (#583)
-  - 4322d58 F143: Path 1, SA5 a bounded experiment agent, SA6 adaptive and resumable measurement campaigns (#582)
-  - 011522a F153: Path 4, RR4 reproducible and resumable research pipelines, RR5 multi-agent investigation and scientific review (#588)
-  - fa7be81 F152: Path 4, RR1 generating and selecting research ideas, RR2 from a question to a research plan, RR3 literature, novelty, and evidence maps (#587)
-  - 6c6d528 Follow-up bundle: the review follow-ups of F141, F142, F143, F150, F152 and F153 (#600)
-  - dcc9b5f F154: Path 4, RR6 discrepancies, ablations, and follow-up experiments, RR7 independently checkable reports and research memory (#599)
-  - 84d1477 F140: the physical pilot with the Analog Discovery 3: live adapter, current envelope, watchdog, dataset ad3-rlc-pilot, and a go (#607)
-  - b3bf1d7 F22: agent-assisted theorem proving (lean/06, A proof an agent proposed) (#612)
-  - 62ca436 Follow-up bundle 2: RR6 specification identity (#606), live-export replay processing (#608), starter pin, docstring units parser (#611)
-  - 802c4a9 F145 part 1: the Autonomous Physics Lab product (three protocols, campaigns, square wave in the instrument contract) (#616)
-  - f6859ae F155 part 1: the Research Workspace and the COBE-FIRAS reproduction track (#621)
-  - 0e293d6 F155 part 3: the capstone page RR8 and the learner material of the Scientific Research Workspace (#640)
-  - ebd6ee0 F148 part 1: the System Discovery Lab on the simulator, with the registered results as computed (#645)
-  - 30b79fa Issue 662: ADR 022 decision 8 admits a second location for the registered results of a follow-up, with the committed-artifact check, its tests, and the documents (one total of 8 MiB over all products and locations; no results file added) (#665)
-  - c9298d2 Issue 667, part 1: the Scientific Agent Testbench product (Level 3) (#670)
-  - a86c585 Issue 642, part 2: the recorded data sets and the transfer scenario of the Discovery Lab (F148), their registered results, and the ADR 022 amendment (Level 3) (#683)
-  - 2028d7e Issue 676, D1: the descriptive module map docs/modules/, its generator and checks, and the addendum to ADR 020 decision 1 (Level 3) (#685)
-  - 8bd6dcb Issue 695 (early draft): the time limit of CI job code from 45 to 60 minutes (Level 3) (#696)
-  - 3d95963 Issue 667, part 2: the live evaluation, the capstone page AE7 of the Scientific Agent Testbench (F151), the learner documents, and the starter with a pending pin (Level 3) (#688)
-- 2026-12-09T22:31:03Z, feature/708-lesson-order-and-introductions: Issue 708: dated notes of the owner's decisions of 2026-12-09 (slot D14, path order, F163 delivery) and the ADR 013 addendum (changed: docs/architecture.md, docs/decisions/008-courses-and-methods-over-stable-strands.md, docs/decisions/013-eight-courses-and-the-reference-curriculum.md, docs/roadmap.md). Approved by the project owner with `finish-planning.sh --amend`, without an independent planning review.
-  - Note: docs/roadmap.md:11959: *Note of the owner's decision of 2026-12-09 (https://github.com/taspinar/physics-by-construction/issues/708#issuecomment-7565970528).* F163's remaining
-  - Note: docs/roadmap.md:13223: *Note of the owner's decision of 2026-12-09 (https://github.com/taspinar/physics-by-construction/issues/708#issuecomment-7565970528).* The lesson
+None.
