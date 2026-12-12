@@ -1,10 +1,11 @@
 # Planning Approval
 
 Status: Approved
-Approved at: 2026-12-12T09:54:18Z
-Planning branch: planning/reapproval-2026-12-12
-Final review: round 2, PASS WITH MINOR FINDINGS, by claude (opus)
-Planning fingerprint: 72ac65ce6e710cc0564a093ec04bd6bb184f7369
+Approved at: 2026-12-12T17:44:53Z
+Planning branch: planning/current-state-and-history
+Change request: docs/changes/current-state-and-history.md
+Final review: round 4, PASS WITH MINOR FINDINGS, by claude (opus)
+Planning fingerprint: 68a2c125e3001542f7d0855c8912410cad0a744b
 
 Recorded by `scripts/finish-planning.sh`. The approval covers these planning
 documents. A change to the description, the requirements, a change request, or the
@@ -156,23 +157,35 @@ under its own review. This approval covers the documents including them.
 
 ## Review rounds
 
-- Round 1: CHANGES REQUIRED, 3 finding(s), by claude (opus)
-- Round 2: PASS WITH MINOR FINDINGS, 1 finding(s), by claude (opus)
+- Round 1: PASS WITH MINOR FINDINGS, 3 finding(s), by claude (opus)
+- Round 2: PASS WITH MINOR FINDINGS, 3 finding(s), by claude (opus)
+- Round 3: PASS WITH MINOR FINDINGS, 2 finding(s), by claude (opus)
+- Round 4: PASS WITH MINOR FINDINGS, 2 finding(s), by claude (opus)
+
+## Escalations confirmed as resolved
+
+- Round 1: S2 Requirements "Rules in force" cites ADR 017 decision 7 for the pull-request selection rule
+- Round 2: S2 Approved requirements: the "Rules in force" list still cites ADR 017 decision 7 for the pull-request selection rule (escalated in round 1, still unresolved)
 
 ## Notes of owner decisions
 
 Added in this cycle; each records a decision the owner had already taken, with
 the URL of the comment, and changes no requirement.
 
-- docs/PROJECT_REQUIREMENTS.md:118: *Note of the owner's decision of 2026-12-09 (https://github.com/taspinar/physics-by-construction/issues/708#issuecomment-7565970528).* The method
-- docs/PROJECT_REQUIREMENTS.md:2170: *Note of the owner's decision of 2026-12-09 (https://github.com/taspinar/physics-by-construction/issues/708#issuecomment-7565970528).* The didactic
+- docs/roadmap.md:749: *Note of the owner's decision of 2026-11-15 (https://github.com/taspinar/physics-by-construction/issues/543#issuecomment-6902942907).* A possible next step
+- docs/roadmap.md:940: *Note of the owner's decision of 2026-11-15 (https://github.com/taspinar/physics-by-construction/issues/543#issuecomment-6902942907).* The projections to 110 lessons and the four shards at 110 in this block are the design of their day: the full run now fits the one `build` job's timeout of 150 minutes up to 127 lessons (requirements question 23, Issue #543), and F113 stays paused, a possible next step. If it resumes, its plan projects to 127 lessons against the timeout of that day.
+- docs/roadmap.md:946: *Note of the owner's decision of 2026-11-15 (https://github.com/taspinar/physics-by-construction/issues/543#issuecomment-6902942907).* Not approved
+- docs/roadmap.md:1069: *Note of the owner's decision of 2026-11-15 (https://github.com/taspinar/physics-by-construction/issues/543#issuecomment-6902942907).* Parked (requirements
 
 ## Suggestions for the next cycle
 
 Suggestions of the final review round; they needed no revision round.
 
-- S1 ADR 013's addendum to decision 8 now amends ADR 022 decisions 1 and 2, but ADR 013's status does not name ADR 022. In a later cycle, add one clause to ADR 013's status or to its addendum item 5 saying that it amends ADR 022 decisions 1 and 2 (the new extension label D14).
+- S1 Approved requirements: the "Rules in force" list still cites ADR 017 decision 7 for the pull-request selection rule (escalated in rounds 1 and 2, still open). The owner corrects the citation to "decision 30, ADR 014" in this cycle or carries it to the next cycle. The planning documents are not blocked.
+- S2 Accepted ADRs, and one kept roadmap note, still point to roadmap sections that this cycle moved to docs/roadmap-history/. Leave the ADRs unchanged in this cycle, as P7 requires. Name this class in the D3a/D3b follow-up (roadmap item 5, or the owner's action list in "Open decisions of the owner"), so the references get a dated note or addendum when the history folders are protected.
 
 ## Findings that were not adopted
 
-None.
+- Round 1, DEFER: S1 [suggestion] Architecture still treats F129 as an active pilot after its retirement by decision 45 (c). Valid. The architecture still refers to F129 as a pilot in the coverage rows (line 2857 and the 'Teaching by construction' row), in the atelier heading (line 1058), and in the asset-class and display-form text, but the roadmap and the decision 38 note record F129 as retired. P6 does not allow these edits in this cycle. The cleanup belongs to the D3a reduction of the architecture (#676). Because MIN1 is adopted, the D3a follow-up list in the roadmap will name the F129 references too, so they are not lost.
+- Round 1, ESCALATE: S2 [suggestion] Requirements "Rules in force" cites ADR 017 decision 7 for the pull-request selection rule. The finding is right. A pull request choosing what to verify by content digest (what it changes and what depends on it) is ADR 014 decisions 1 to 4 (and 10). ADR 017 decision 7 covers the agent's local targeted run and the verification tiers. But the pointer sits in the "Rules in force" list of docs/PROJECT_REQUIREMENTS.md, and the planner may not change the approved requirements except to add notes of owner decisions. Correcting the citation (decision 30 and ADR 014, keeping ADR 017 decision 7 only for the tiers bullet) needs the owner to edit the requirements text in this change cycle.
+- Round 2, ESCALATE: S2 [suggestion] Approved requirements: the "Rules in force" list still cites ADR 017 decision 7 for the pull-request selection rule (escalated in round 1, still unresolved). Fixing the citation means editing a line of docs/PROJECT_REQUIREMENTS.md (the Capacity bullet in "Rules in force"). The planning reviser may not change the requirements. It may only add notes of owner decisions, and no owner decision exists to cite here, because this is a wrong citation, not a stale requirement. Like S2 in round 1, this stays with the owner: they can correct the citation to decision 30 and ADR 014 (decisions 1 to 4 and 10) in this cycle, or carry it to the next cycle. The planning documents (architecture, ADRs) already cite ADR 014 for selection by content digest, so the planning work is not blocked.

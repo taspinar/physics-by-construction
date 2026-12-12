@@ -1,11 +1,12 @@
 # Project Requirements
 
 Status: Approved
-Approved at: 2026-11-13T21:44:25Z
-Owner decisions recorded in the text since that approval (dated notes):
-Issues #462 (2026-11-10), #481, #482 and #483 (2026-11-11), and #487
-(2026-11-12 and 2026-11-13); re-approved by the planning re-approval of
-2026-11-13 (`planning/reapproval-2026-11-13`).
+Approved at: 2026-12-12T12:37:09Z
+Owner decisions recorded in the text since the approval of 2026-11-13
+(dated notes): Issues #462 (2026-11-10), #481, #482 and #483
+(2026-11-11), and #487 (2026-11-12 and 2026-11-13); re-approved by the
+planning re-approval of 2026-11-13 (`planning/reapproval-2026-11-13`).
+Changed by the change cycle `current-state-and-history` (decision 45).
 
 Project Grill owns the Draft content. `scripts/start-planning.sh` records human
 approval before project architecture and roadmap planning begins.
@@ -23,8 +24,56 @@ and `docs/changes/part-b-scientific-products-and-research.md`
 (human-supplied, 2026-11-01), and `docs/changes/textbook-layer.md`
 (human-supplied, 2026-11-03), and
 `docs/changes/teaching-by-construction.md` (human-supplied, 2026-11-13,
-revised draft v3 with the owner's Appendix A), plus the decisions recorded
-in "Major product decisions" below.
+revised draft v3 with the owner's Appendix A), and
+`docs/changes/current-state-and-history.md` (human-supplied, 2026-12-12),
+plus the decisions recorded in "Major product decisions" below.
+
+## Rules in force
+
+The rules that hold now, each with the decision, ADR, or document that
+sets it; the numbers are in `docs/process.md`, which is kept current. The
+sections below remain the full statement, including their history
+(change cycle `current-state-and-history`, decision 45).
+
+- **Scope until PBC 1.0**: no new large feature; the existing product is
+  corrected and finished; PBC 1.0 is declared on the criteria of
+  decision 45 (b).
+- **Lessons**: every lesson is assessed and, where an accepted finding
+  justifies it, corrected under F160 (decision 45 (a)); the teaching rules
+  hold for new and revised lessons (decision 44 as amended by decision
+  45); a change of scientific content is Level 3 under ADR 020 and stays
+  outside F160.
+- **Capacity**: at most 127 published lessons, the complete planned
+  curriculum (question 23); every push to `main` executes and checks every
+  lesson (question 9 stays open); a pull request verifies what it changes
+  and what depends on it (decision 30, ADR 017 decision 7).
+- **CI timeouts**: `build` 150 minutes (question 23, 2026-11-15); `code`
+  60 minutes (Issue #695, 2026-12-07); the other check jobs 45 minutes
+  (`docs/process.md`, "Budgets").
+- **Verification tiers**: targeted, base, and full, run last (ADR 017
+  decision 7; `docs/development.md`, "Verification").
+- **Risk levels and evidence**: Levels 1 to 3 and the gate of each
+  acceptance criterion (decision 39, ADR 020); `complete` means every
+  criterion `met` or `not_applicable` (decision 39 as amended by
+  decision 45).
+- **Merges**: only the owner initiates and authorises a merge, possibly
+  through `scripts/merge-feature.sh` (decision 39 as amended by
+  decision 45).
+- **Agent skills**: audited, pinned, and project-local in
+  `.agents/skills/`, guidance and never evidence (decision 38, ADR 019,
+  ADR 023, the README of .agents/skills); a lesson plan selects
+  `pbc-physics-teaching` or records why not (decision 44).
+- **Lesson homes and addresses**: a Part B lesson lives in the strand of
+  its primary subject, and every published URL is kept (Issue #676,
+  decision B1 of 2026-12-05).
+- **Method paths**: read in the order reasoning, law discovery,
+  autonomous research, benchmarking, recommended and never required
+  (decision 42 as amended by decision 45).
+- **The site**: static, no accounts, no analytics or tracking, no backend
+  or runtime secrets (decisions 4, 11, 13; "Non-goals").
+- **Datasets**: the feasibility gate before any lesson commitment
+  (decision 18); the project's measured datasets are published with a DOI
+  before 1.0 (decision 45 (b), criterion 6).
 
 ## Project goal
 
@@ -109,11 +158,12 @@ There are no administrator or signed-in learner roles.
    each gains a lesson), with AI-assisted research and formal verification
    exposed as cross-cutting methods through tags, related lessons, and
    cross-links rather than as physics subjects. A secondary view shows the
-   four physics-and-AI method paths (since decision 42: reliable scientific
-   agents and experiment automation, physical model discovery through
-   active experiments, scientific agent evaluation and improvement, and
-   reproducible research with agents, under their existing stable keys)
-   over the same lessons, never as duplicate pages.
+   four physics-and-AI method paths (since decision 42, in the reading
+   order of decision 45: reliable scientific agents and experiment
+   automation, physical model discovery through active experiments,
+   reproducible research with agents, and scientific agent evaluation and
+   improvement, under their existing stable keys and B-numbers) over the
+   same lessons, never as duplicate pages.
 
    *Note of the owner's decision of 2026-12-09 (https://github.com/taspinar/physics-by-construction/issues/708#issuecomment-7565970528).* The method
    paths are read in the order of `site/curriculum.yaml`, the one reading
@@ -1126,6 +1176,11 @@ Later phases (in scope for the project, out of scope for the MVP):
   unchanged by that decision. The full run at 110 lessons and the retrieval
   of the base by a pull request from a fork are unmeasured and stay
   outstanding; no budget statement rests on an estimate.
+  *Superseded by decision 45 (2026-12-12):* the limit is 127 lessons, the
+  complete planned curriculum, with the `build` timeout of 150 minutes
+  (question 23, 2026-11-15) and the `code` timeout of 60 minutes
+  (2026-12-07, Issue #695); the other check jobs keep 45 minutes
+  (`docs/process.md`, "Budgets").
 - Verification simplification under review (decision 35): the rule that
   every push to `main` executes and checks every lesson stands until the
   decision record of decision 35 is accepted. That record may let a push
@@ -1535,6 +1590,10 @@ Decided during the change cycle `final-curriculum` (2026-10-12), from
     what stays
     unconditional, and how the three executions per lesson reduce; it
     follows F58 and precedes the first block of new lessons.
+    *Superseded by decision 45 (2026-12-12):* "holds at 110 lessons" now
+    reads up to the limit of 127 lessons, with the `build` timeout of
+    150 minutes (question 23, 2026-11-15) and the `code` timeout of
+    60 minutes (2026-12-07, Issue #695).
 31. **Delivery and quality.** The planner produces a dependency-ordered
     backlog with Issues created just in time, each independently
     demonstrable; no rule that a slot is a feature, shared environments,
@@ -1850,6 +1909,10 @@ one oversized styling feature.
     project-owned PBC Physics Teaching skill, which is not a visual skill;
     a lesson feature's plan selects it or records why it is not useful,
     under the same workflow contract; the rest stands.
+    *Amended by decision 45 (2026-12-12):* the bounded pilot of "one
+    existing mechanics concept with Diagram Design against a simpler
+    verified SVG" (F129) is not carried out as a pilot, and F129 is
+    retired (decision 45 (c)); the rest of this decision stands.
 
 Recommended defaults adopted in this change cycle (reversible during
 planning): the planner allocates the feature identifiers of the delivery
@@ -1913,9 +1976,10 @@ never in flight together.
       record with its three statuses and their present meaning. Each
       criterion names the gate that clears it (`implementation`,
       `pr_ci`, `owner_approval`, or `post_merge`) and is `met`,
-      `not_met`, or `pending`; `pending` names one of the last three
-      gates and is never allowed for `implementation`. `complete` keeps
-      one meaning: every acceptance criterion met; a record with a
+      `not_met`, `not_applicable`, or `pending`; `pending` names one of
+      the last three gates and is never allowed for `implementation`.
+      `complete` keeps one meaning: every acceptance criterion `met` or
+      `not_applicable` (amended by decision 45); a record with a
       pending criterion is `partial`. Three readiness points are derived
       from the record, never stored: ready for a pull request (every
       implementation criterion met), ready for merge (additionally CI
@@ -1965,9 +2029,10 @@ never in flight together.
       agent's own login, a flag, or a statement in chat as the owner's
       approval, and the merge-gate verification is tested with a forged
       assertion that it refuses. Until the identity, the code-owner rule,
-      and the ruleset change exist, the present practice continues: an
-      agent merges a Level 3 change only after the owner's explicit word
-      in the conversation and states the head commit it applies to.
+      and the ruleset change exist, the present practice continues: only
+      the owner initiates and authorises a merge, possibly through
+      `scripts/merge-feature.sh` (amended by decision 45, from Issue #676,
+      decision B2 of 2026-12-05).
     - *Verification.* Intermediate rounds of a Level 3 change may use
       targeted partial verification (`verify.sh --only <group>` for the
       groups the changed paths touch, plus the unit tests of the changed
@@ -2162,7 +2227,10 @@ change.
 
 42. **Part B as four method paths that end in scientific software
     products.** The progression is experiment execution, model discovery,
-    system evaluation, reproducible research; Path 1 to 2 to 3 to 4 is
+    reproducible research, system evaluation; the reading route reasoning,
+    law discovery, autonomous research, benchmarking (Path 1 to 2 to 4 to
+    3, since benchmarking builds on autonomous research; amended by
+    decision 45, from the owner's decision of 2026-12-09 on Issue #708) is
     recommended, never required, and each path is independently accessible
     at its declared prerequisites, with one curated independent-entry
     starter of already-verified lower-level components.
@@ -2396,6 +2464,10 @@ decisions 36 to 42 beyond what decision 43 says.
       its own Issue. (*Amended by decision 44, 2026-11-13:* the didactic
       pilots on M1, M3, and M5, and at most one approved calibration
       lesson, revise their sequence without changing their science.)
+      (*Amended by decision 45, 2026-12-12:* "a rewrite of the published
+      lessons" no longer excludes F160, which assesses every lesson and
+      corrects it where an accepted finding justifies it, as decision
+      45 (a) states.)
     - *For the planner* (not requirement questions): the address of the
       introductions (a flat tree per sequence or a tree under the existing
       course path; the change request recommends the flat form, within
@@ -2473,6 +2545,9 @@ of them changes.
       as gaps; at most one further lesson redesign follows, as its own
       Issue, only with an identified learner-facing problem and the
       owner's approval of its scope. No mass migration of lessons.
+      (*Amended by decision 45, 2026-12-12:* the extended F160 of
+      decision 45 (a) assesses all lessons and corrects them where an
+      accepted finding justifies it.)
     - *Figure language (V1)*: an audit of six figure classes, then a
       bounded style pilot that extends the existing design tokens and
       figure settings rather than adding a palette; the two palettes (the
@@ -2563,6 +2638,9 @@ of them changes.
       scoped course reviews. *Amends decision 43* only in that the three
       pilot lessons, and at most one approved calibration lesson, are
       revised in sequence; their scientific content is unchanged.
+      (*Amended by decision 45, 2026-12-12:* "Lessons outside the pilots
+      are not rewritten as a consequence" no longer holds for F160, which
+      applies the principles to every lesson under decision 45 (a).)
     - *Unchanged*: the asset classes of decisions 37 and 41 and ADR 021 (no
       new raster permission, no AVIF), every scientific, reproducibility,
       attribution, accessibility, performance, determinism, and
@@ -2583,11 +2661,159 @@ of them changes.
       fresh measurements and costed options of questions 23 and 24.
     - *Acceptance*: the criteria of the change request's section 15 apply.
 
+Decided during the change cycle `current-state-and-history` (2026-12-12),
+from `docs/changes/current-state-and-history.md` (human-supplied,
+2026-12-12; part D2b of Issue #676) and the owner's answers recorded here.
+The change records the owner's decisions of 2026-12-05 to 2026-12-12 on
+Issues #676, #708, and #675 (the request's section 2), which are binding
+and not reopened. It adds no large feature: the existing product is
+corrected and finished (the scope freeze of 2026-12-09). Decisions 30,
+38, 39, 42, 43, and 44, "Primary use cases and journeys", and "Runtime and
+deployment constraints" change only where their amendment notes say;
+nothing else of them changes. A short section "Rules in force" lists the
+rules that hold now, and the open questions are a table.
+
+45. **The finishing scope up to PBC 1.0.**
+    - *(a) F160 extended*: all 127 lessons are assessed one by one (done
+      read-only on 2026-12-09, the records in `docs/reviews/f160/`) with
+      the editorial voice guide, the `pbc-physics-teaching` skill, the
+      `pbc-scientific-visualization` skill where a figure is concerned,
+      and the code-presentation rules, under the rubric of
+      `docs/reviews/f160/rubric.md` as calibrated (a finding is a
+      weakness, its evidence, an action, and what stays, with a priority
+      and a status; no numerical score); every lesson is assessed
+      explicitly on its introduction, natural and interesting language,
+      physical intuition, the understandability of the mathematics, the
+      relevance of displayed code, and the reading experience and visual
+      coherence of the rendered page, not the sources alone. Every lesson
+      is corrected where an accepted finding justifies it, and every
+      lesson has a fitting introduction; good passages and lessons
+      stay. Restructuring is allowed (moving existing figures,
+      experiments, explanations, and derivations; a better teaching order;
+      necessary conceptual bridges) when the scientific content and
+      results stay, as are new conceptual diagrams and new visualisations
+      of existing results; a small restructuring needs no Issue or cycle
+      of its own; no number of diagrams and no share of code is required.
+      Code that shows physics, mathematics, numerical methods, or a
+      relevant analysis stays; table formatting and purely graphical code
+      may go behind Source links. The triage rule of 2026-12-09 applies
+      (confirmed errors, concrete didactic improvements, irrelevant code,
+      missing conclusions, and demonstrable display problems are
+      corrected; subjective preferences without clear added value and
+      optional extensions may be rejected or deferred; the owner sees the
+      exceptions, the scientific escalations, the architecture decisions,
+      and the cases with several solutions), and every finding gets a
+      disposition in the register. New experiments, models, or lessons, a
+      changed registration, and a changed scientific claim stay outside
+      F160, separately scoped under the existing risk procedures (Level 3
+      for a changed claim, ADR 020); scientific and central corrections
+      go to their own Issues (#706, #707, #708, #709). Corrections are
+      made in batches of 4 to 10 lessons per pull request by complexity,
+      a starting point rather than a rule, with the required review and
+      verification of each pull request; one pull request per working day
+      is a planning assumption, not a limit. Every revision pull request
+      records the diff of the executed outputs; no new permanent
+      verification gate is added. The owner accepts the result
+      didactically and visually per course or method path, not per batch:
+      thirteen groups, the eight courses, the four method paths, and the
+      Lean lessons as a group of their own (owner's answer, 2026-12-12).
+      The working register is a tracked file outside the frozen
+      `docs/reviews/f160/`, updated by each batch pull request; the copy
+      in `docs/reviews/f160/register/` stays the record of 2026-12-11
+      (owner's answer, 2026-12-12). No correction merges before this
+      change is approved; their preparation may run in parallel. All
+      scientific and verification guarantees stay. This replaces "with no
+      separate large migration" of the owner's decision B4 (Issue #676,
+      2026-12-05), and amends decision 43 ("a rewrite of the published
+      lessons"), decision 44 ("Lessons outside the pilots are not
+      rewritten as a consequence" and the T3 line "No mass migration of
+      lessons"), as their notes say.
+    - *(b) PBC 1.0* is declared when: (1) F112 has run and declares the
+      curriculum complete; (2) F160 is closed: every lesson assessed
+      didactically and editorially, every accepted finding corrected,
+      every lesson with a fitting introduction; (3) F127 part 2 has the
+      owner's visual acceptance, including the mobile presentation of
+      #720 (owner's answer, 2026-12-12); (4) the documentation shows one
+      current state; (5) CI on `main` is green without a rerun; (6) the
+      measured datasets are published with a DOI; (7) the accessibility
+      audit is completed; (8) a tag, a release note, and a DOI policy
+      exist (question 7); and all four scientific products are usable.
+      The release work (the tag, the release note, the DOI policy, and
+      the remaining MVP steps of `docs/release-readiness.md`, the
+      accessibility audit included) is one new small feature with the
+      next free feature ID, not part of F112 (owner's answer,
+      2026-12-12). The loudspeaker measurement is a bonus and blocks
+      nothing; a negative or inconclusive scientific outcome blocks
+      nothing when it is reported correctly. Outside the required scope
+      of 1.0: F177, F178, F128, F97, F110, F113, F121, and F179. No new
+      large feature starts before 1.0.
+    - *(c) F129 retired.* Decision 38's bounded pilot of one existing
+      mechanics concept with Diagram Design against a simpler verified
+      SVG is not carried out. The question it was to answer, whether the
+      guidance reaches the material, was decided and applied: the
+      Diagram Design guidance is required wherever a conceptual diagram
+      is produced (ADR 019, ADR 023, the README of .agents/skills), eleven
+      merged features selected it, each reviewed against the rendered
+      result; the scientific-figure pilot went to F170 (closed complete);
+      and the extended F160 assesses every existing diagram under that
+      guidance and may record a before-and-after comparison of a diagram
+      it improves, with no separate pilot and no required diagram change.
+      The rest of decision 38 stands.
+    - *(d) Amended statements*: the `complete` status of decision 39 (a
+      criterion `met` or `not_applicable`); the merge statement of
+      decision 39 (only the owner initiates and authorises a merge,
+      Issue #676, decision B2); the reading order of the method paths in
+      decision 42 and "Primary use cases and journeys" (the owner's
+      decision of 2026-12-09 on Issue #708; still recommended, never
+      required; the path names, keys, and B-numbers stay; the sentence on
+      ACT's growing learner independence from Path 1 to Path 4 is left as
+      it is); the capacity statements of decision 30 and "Runtime and
+      deployment constraints" (127 lessons, `build` 150 minutes, `code`
+      60 minutes).
+    - *Routed outside this change* (taken as recommended in the change
+      request, section 6, choices 4 and 5): the verification sections of
+      `docs/architecture.md` are reduced in D3a; the authoring guide and
+      the teaching skill follow decision 45 (a) in a small Level 3 part
+      of D3 that merges before the first F160 batch.
+
 ## Unresolved questions
+
+The state of every question (change cycle `current-state-and-history`,
+decision 45). "Open" means the question is still to be decided; the
+numbered text below keeps each question with its notes, because other
+documents cite the numbers.
+
+| Question | Answered by | Date |
+|---|---|---|
+| 1. Default LLM provider | Settled in F09 (ADR 004) | — |
+| 2. LLM credentials in CI | Settled in the planning of F12 (ADR 006) | 2026-10-09 |
+| 3. Custom domain | Settled in F10: none for the first release | 2026-10-09 |
+| 4. ABM lesson in the MVP | Settled: F11, in the first release | 2026-10-08 |
+| 5. JIDAI B.V. as copyright holder | Open (only with a legal review) | — |
+| 6. Second course topic | Settled by the change cycle `final-curriculum` (decisions 23, 24) | 2026-10-12 |
+| 7. Release citation and DOI | Open; a criterion of PBC 1.0 (decision 45 (b), criterion 8), carried by the 1.0 release feature | — |
+| 8. Lean build under selective verification | Open; every pull request builds all Lean sources | — |
+| 9. Incremental `main` | Open, not approved (owner's decision on question 23) | 2026-11-15 |
+| 10. Timeout of an exceptional full run | Decided with question 23: `build` 150 minutes up to 127 lessons | 2026-11-15 |
+| 11. Scheduled full audits | Open; not authorised | — |
+| 12. Closing F113 | Open; F113 a possible follow-up, outside 1.0 | 2026-11-15 |
+| 13. Third-party skills that pass the audit | Answered by F122 (ADR 019, `.agents/skills/`) | 2026-10-18 |
+| 14. The validated interactive pendulum | Parked; F128 outside 1.0 | 2026-11-15 |
+| 15. A Manim pilot | Open; not scheduled | — |
+| 16. A contribution form without a GitHub account | Open; the owner's own decision | — |
+| 17. Instrument and accessories | Decided: Analog Discovery 3 Pro Bundle (#508); F140's go for the live adapter (`docs/products.md`) | 2026-11-13, 2026-11-22 |
+| 18. Acquisition budget | Decided: at most EUR 1,000, the owner buys (#508) | 2026-11-13 |
+| 19. Optional dependency packaging | Answered by `docs/products.md` (the decision record of F138's slice) | 2026-11-06 |
+| 20. Final curriculum labels and course homes | Answered with F136 (the Part B curriculum migration) | 2026-11-05 |
+| 21. Frontend of the local products | Answered by `docs/products.md` (the decision record of F138's slice) | 2026-11-06 |
+| 22. First reproduction paper and learner workload | Open | — |
+| 23. Capacity beyond 110 lessons | Decided: 127 lessons, `build` 150 minutes | 2026-11-15 |
+| 24. Reuse of a passed verification group | Parked; #385 and F179 outside 1.0 | 2026-11-15 |
 
 Questions 1 to 4 and 6 are settled. They keep their numbers, because other
 documents refer to them; questions 5, 7, 8, 9 to 12, 13 to 16, and 17 to
-24 are open.
+24 are open. (*Superseded by decision 45, 2026-12-12:* the table above
+states which questions are open now.)
 
 *Note of the owner's decision of 2026-11-15 (https://github.com/taspinar/physics-by-construction/issues/543#issuecomment-6902942907).* Questions 10 and 23 are
 decided, 14 and 24 are parked, and 17 and 18 were decided on #508 on
@@ -2703,6 +2929,9 @@ the curriculum mapping.
     spike: the Analog Discovery 3 Pro Bundle (DigiKey NL 471-060). Recorded
     by Issue #543 on 2026-11-15: the physical pilot of F140 starts only
     after the owner confirms the device is available.
+    (*Superseded by decision 45, 2026-12-12:* the physical pilot ran;
+    F140 recorded a go for the live adapter of the Analog Discovery 3
+    within its operating limits on 2026-11-22, `docs/products.md`.)
 18. **Acquisition budget.** The total hardware cost the owner accepts;
     no purchase is authorised until the owner decides it.
 
