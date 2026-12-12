@@ -410,7 +410,10 @@ else
     --diff-filter=d "$merge_base" -- "$sample_dir")
   # A kept record is a verbatim copy that no feature maintains (Issue #676,
   # D2a): the history of the roadmap and the records of the F160 assessment.
-  # Its text was written elsewhere and is frozen by a test of its digests;
+  # Its text was written elsewhere and is frozen by a test of its digests
+  # (tests/unit/test_roadmap_history.py and tests/unit/test_f160_records.py
+  # compare the exact set of files below each directory, of every type, but
+  # a README, with their SHA-256, so a changed, added, or removed file fails);
   # together the copies exceed the reviewer's input. Every file of the two
   # directories but its README is left out of the diff and listed like a
   # sample; the README, which says what was copied from where, stays in it.

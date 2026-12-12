@@ -18,9 +18,10 @@ Each file begins with two added lines, a heading and the line "Copied
 unchanged from `docs/roadmap.md` at <commit>, lines a to b."; the rest is
 byte-identical to those lines. `tests/unit/test_roadmap_history.py` checks
 that form, that the files of one commit cover its lines once, that no
-feature heading appears twice, and that no file differs from the SHA-256 it
-was copied with, so that a change to the history cannot pass as an ordinary
-edit; it does not read Git (decision Q4 (a) of
+feature heading appears twice, and that the files below this directory, of
+every type, a README excepted, are exactly the copies, each with the SHA-256
+it was copied with, so that a changed, added, or removed file cannot pass as
+an ordinary edit; it does not read Git (decision Q4 (a) of
 2026-12-06). To repeat a copy:
 
 ```sh

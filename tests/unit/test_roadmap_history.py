@@ -6,12 +6,12 @@ itself: CI does not depend on the full Git history (decision Q4 (a) of
 2026-12-06), and the commands that repeat each copy are in the directory's
 README and in the pull request that made it."""
 
-import hashlib
 import itertools
 import re
 from collections import defaultdict
 from pathlib import Path
 
+from support.kept_records import kept_files
 from support.paths import REPO_ROOT
 
 HISTORY = REPO_ROOT / "docs" / "roadmap-history"
@@ -146,7 +146,8 @@ FROZEN = {
 
 
 def test_no_history_file_changed_and_none_is_unlisted():
-    found = {
-        path.name: hashlib.sha256(path.read_bytes()).hexdigest() for path in copies()
-    }
-    assert found == FROZEN
+    """Every file under the directory but a README, of any type and in any
+    subdirectory, is one of FROZEN: scripts/review-feature.sh leaves all of
+    them out of the reviewer's diff, so a file that is not a copy, a
+    ``.csv`` or a file in a subdirectory, fails here too."""
+    assert kept_files(HISTORY) == FROZEN

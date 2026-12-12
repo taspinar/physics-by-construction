@@ -42,7 +42,7 @@ in `docs/workflow.md`.
 | `data/samples/<dataset>/` | The committed samples of datasets with a go decision, under the caps of 2 MB per file, 8 MB per dataset, 32 MB in all; `data/downloads/` is the ignored target of `scripts/fetch-data.sh` |
 | `docs/datasets/` | The feasibility dossier of each spiked dataset and `README.md` with the decision table and the recommendation for the first lab |
 | `docs/roadmap-history/` | The history of the roadmap: verbatim copies of `docs/roadmap.md` at one commit, kept as they were written and frozen by `tests/unit/test_roadmap_history.py`; [its README](roadmap-history/README.md) lists the files and the commands that made them |
-| `docs/reviews/f160/` | The records of the read-only F160 assessment of 2026-12-09 and the findings register of that day, kept as they were written ([README](reviews/f160/README.md)) |
+| `docs/reviews/f160/` | The records of the read-only F160 assessment of 2026-12-09 and the findings register of that day, kept as they were written and frozen by `tests/unit/test_f160_records.py` ([README](reviews/f160/README.md)) |
 | `lean/` | The Lean project: `lean-toolchain`, `lakefile.toml`, and `lake-manifest.json` pin Lean and Mathlib; proofs live in `PhysicsByConstruction/`; exercise stubs with `sorry` live in `Exercises/`, outside the library (ADR 011); `AxiomAudit.lean` is the audit run by `scripts/check-lean.sh` |
 | `pyproject.toml`, `uv.lock`, `.python-version` | The Python toolchain pins, including Quarto and the browser for the site checks |
 | `LICENSE`, `LICENSE-CONTENT` | MIT for code, CC BY 4.0 for lesson text and figures |

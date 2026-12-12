@@ -5,6 +5,11 @@ and calibrated on 2026-12-09 (F160; Issues #676, #706, #707), copied on
 2026-12-11 from the working directory where it was written. The owner agreed
 this location on 2026-12-09. The files are moved, not revised: no finding is
 reworded, and every file is byte-identical to its source of that day.
+`tests/unit/test_f160_records.py` holds that: it compares the exact set of
+files below this directory, of every type, a README excepted, with the
+SHA-256 each was copied with, so that a changed, added, or removed file
+fails. The review of a change leaves these files out of the reviewer's diff
+(`scripts/review-feature.sh`), so the test is what keeps them.
 
 The records are review records, not maintained documentation. A path, a
 line number, or a file name in them is what it was on the day of the
