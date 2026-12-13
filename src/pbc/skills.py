@@ -6,7 +6,10 @@ validate, never as instructions: every skill the README of the directory
 lists has a directory, and every directory is listed; each has a ``SKILL.md``
 that names it and a provenance record with the required fields whose digest
 matches the files; and every skill a feature plan under ``.agents/plans/``
-names exists, at the revision the plan gives. ``--digest <directory>`` prints
+names exists, at the revision the plan gives: the recorded revision or
+digest, or a digest the record lists under ``previous_digests``, so that the
+plan of a finished feature keeps the revision it was made with when the
+skill changes later. ``--digest <directory>`` prints
 the digest of a skill directory, for the record of a moved pin.
 """
 
@@ -123,6 +126,19 @@ def check_provenance(root: Path, name: str, directory: Path) -> tuple[list[str],
     audit = record.get("audit")
     if audit and not (root / str(audit)).is_file():
         out.append(f"skill {name}: the audit {audit} does not exist")
+    previous = record.get("previous_digests")
+    if previous is not None:
+        if not isinstance(previous, list) or not all(
+            isinstance(item, str) and DIGEST.fullmatch(item) for item in previous
+        ):
+            out.append(
+                f"skill {name}: previous_digests in {where} is not a list of "
+                "SHA-256 digests"
+            )
+        elif str(record.get("digest", "")) in previous:
+            out.append(
+                f"skill {name}: previous_digests in {where} lists the current digest"
+            )
     recorded = str(record.get("digest", ""))
     if recorded:
         actual = digest(directory)
@@ -202,6 +218,10 @@ def check_plans(root: Path, records: dict[str, dict]) -> list[str]:
                 continue
             record = records[name]
             pins = (str(record.get("revision", "")), str(record.get("digest", "")))
+            # A finished feature's plan keeps the digest it was made with.
+            earlier = record.get("previous_digests")
+            if isinstance(earlier, list):
+                pins += tuple(str(item) for item in earlier)
             if revision and not any(pin.startswith(revision) for pin in pins):
                 out.append(
                     f"{where}: names {name}@{revision}, but {name} is at revision "

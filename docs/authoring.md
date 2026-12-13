@@ -490,7 +490,8 @@ or calibration covered it, so no example is named for it here.
 The examples are not finished models. `docs/teaching-calibration.md` records
 what each of four of them does well and where it falls short, and the rules
 below come from those gaps. Reading an example does not make it a pattern
-to copy, and no published lesson is rewritten to match another.
+to copy, and no lesson is rewritten to resemble another: a revision
+corrects a finding, never a difference of form.
 
 **A measured-data lab shows its first observation early.** The reader may
 see the phenomenon before the extended processing: the measurement as the
@@ -515,6 +516,20 @@ a Lean statement with its hypotheses, and the proof goal the learner faces,
 come before the attempt; then the hints in order; then the checked
 solution. A numeric instance comes after the statement it instances
 ("Lean exercises").
+
+**Which lessons the teaching rules hold for.** The teaching rules of this
+guide hold for **new and revised lessons**: the rules above, and among
+them the three that changed published practice, coupled formulas as an
+equation pair ("Equations"), the first observation early in a measured
+lab, and drawing code shown as a link ("Code"). Every published lesson is
+assessed against them under F160 (requirements decision 45 (a)) and
+corrected where an accepted finding justifies it, with specific attention
+to the didactic relevance of displayed code: code that shows physics,
+mathematics, numerical methods, or a relevant analysis stays; table
+formatting and purely graphical code may go behind Source links.
+Restructuring is allowed when the scientific content and the results stay.
+Outside F160, a feature applies the rules to the lessons it writes or
+revises, and to no other ("First use, and published lessons").
 
 ### The main route and the depth
 
@@ -1472,11 +1487,14 @@ anything repeated across them?
 
 ### First use, and published lessons
 
-The first use of the rubric is the review of the next feature that writes
-or revises a lesson. No published lesson is edited to meet the rubric: a
-weakness the rubric finds in a lesson outside the scope of the feature
-under review is recorded as an observation and gets a scope of its own
-only where there is a reason for one.
+The rubric is used in the review of every feature that writes or revises
+a lesson. Under F160 (requirements decision 45 (a)) every published lesson
+is assessed with it, as calibrated in `docs/reviews/f160/rubric.md`, and
+corrected where an accepted finding justifies it ("Which lessons the
+teaching rules hold for"). Outside F160, no published lesson is edited to
+meet the rubric: a weakness the rubric finds in a lesson outside the scope
+of the feature under review is recorded as an observation and gets a scope
+of its own only where there is a reason for one.
 
 ## Not verified
 
