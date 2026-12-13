@@ -69,10 +69,10 @@ is uniformity, not teaching.
 |---|---|---|
 | Model or simulation | Question, model and assumptions, method, a check against something known, what the result means, where it stops holding | A simulation shown before the learner knows what it should give |
 | Measured-data investigation | The lineage, visible in order: recorded and calibrated values, quality and cleaning, processing, the model, comparison or fit, residuals and uncertainty, the warranted conclusion | Agreement produced by a processing choice read as independent validation |
-| Engineering design or capstone | The brief, the constraints, and the success criteria before or beside the method; then a decision or trade-off summary | A chain of numerical checks with no design decision they serve |
+| Engineering design or capstone | The brief, the constraints, and the success criteria in words before the method, kept apart from the choices the design makes; then the decision, which recalls each requirement with the evidence that it is met | A chain of numerical checks with no design decision they serve; a requirement that exists only as a constant of the code, or arrives after the method that serves it |
 | AI agent or evaluation | The kind of evidence stated at once (written example, model transcript, tool replay, recorded run, held-out scoring, independent evaluation); what this lesson adds beyond the earlier agent protocols | A transcript read as a measurement of capability |
 | Agent-based model | The individual rule, the collective behaviour it produces, and the check that the behaviour comes from the rule and not from a parameter choice | Emergence asserted from one run |
-| Formal proof | Assumptions, theorem, the verified proof, and the exploratory numeric example kept apart; a first proof-writing step the learner can take | A numeric example offered as if it proved the theorem |
+| Formal proof | The assumptions and the theorem stated first; then the verified proof; the exploratory numeric example kept apart and after the statement it instances; a first proof-writing step the learner can take (in an exercise, the attempt at the goal Lean shows, then the hints in order) | A numeric example offered as if it proved the theorem, or shown before the statement it instances |
 
 A lesson may combine two (a measured lab with a model built first); name
 the main one and follow its journey.
@@ -253,16 +253,36 @@ the figure's reading depends on, the formatting behind the Source link.
 Why: those lines are the only visible calculation behind the comparison;
 a link alone would hide it.
 
-**Leave as it is (AST8,
+**A lineage left in order (AST8,
 `site/lessons/astrophysics/09-exoplanet-light-curves/index.qmd`).** The
 page follows the measured-data lineage in order (the model checked before
 the data, cleaning labelled as a selection, the curved baseline shown and
 justified, the fit, residuals against a simpler model, correlated
 uncertainties, the sensitivity to the normalisation, an independent
 check, and a conclusion that names what no number bounds), and its code
-blocks show the transformations the conclusions rest on. Why no change:
-moving sections or adding activities would make it resemble other
-lessons without making any step clearer.
+blocks show the transformations the conclusions rest on. Why the lineage
+stays in order: moving its steps or adding activities would make the
+lesson resemble others without making any step clearer. The verdict
+covers the lineage only, not the presentation, which is assessed like
+that of any lesson (`docs/teaching-calibration.md`, "Measured data: AST8,
+exoplanet light curves"): the first observation, reached only after the
+explanation and two listings, moves up without reordering the lineage;
+the coupled formulas joined in one display and a table-recording
+function shown whole are gaps under the guide's rules, not part of what
+stays. A good lineage is a reason to keep it, never a reason to leave a
+lesson outside the assessment.
+
+## Which lessons
+
+The skill serves every feature that writes or revises a lesson's teaching.
+Under F160 (requirements decision 45 (a)) that is every published lesson:
+each is assessed with this skill and corrected where an accepted finding
+justifies it, with specific attention to why each displayed code block is
+on the page (section 7). The scope of the guide's teaching rules, and what
+F160 may restructure, are stated once, in `docs/authoring.md`, "Which
+lessons the teaching rules hold for"; this file does not repeat them. An
+assessment judges a lesson against its own archetype and question: that it
+differs from another lesson is never a finding.
 
 ## Recording the use
 

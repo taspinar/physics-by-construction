@@ -291,6 +291,13 @@ diagnostic. The natural place is the review the skill's provenance
 record schedules "after the pilots F165 to F168 report", together with
 F116.
 
+*Made since (Issue #676, 2026-12-13):* the sharper rows for the capstone and
+the formal proof are in the skill, and its AST8 example says that the
+verdict covers the lineage and not the presentation. The plans that pinned
+the skill at `7f34987` keep that pin: the skill's provenance record lists
+the digest under `previous_digests`, and `skills-config` accepts a plan at a
+listed digest (the owner's decision of 2026-12-13).
+
 ## For F116
 
 What generalises from the four lessons, for the authoring guide, template,
@@ -346,5 +353,5 @@ not a redesign.
 over precomputed patterns, as Appendix B of the change request lists it;
 recorded, not proposed for a decision here.
 
-**The owner's decision** on this proposal is recorded on Issue #553; until
-then F169 does not start.
+**The owner's decision** on this proposal is recorded on Issue #553; F169
+(Issue #556) carried it out.

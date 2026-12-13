@@ -43,7 +43,8 @@ installed globally or fetched at run time.
   deliverable, or `Skills: none (<reason>)`, and states the expected
   artifact, the scientific validation, and the accessible fallback. A
   revision is a prefix of at least seven characters of the record's
-  `revision` or `digest`. The check fails a plan that names a skill this
+  `revision` or `digest`, or of a digest the record keeps under
+  `previous_digests`. The check fails a plan that names a skill this
   directory lacks or at another revision.
 - **The implementer** reads `.agents/skills/<name>/SKILL.md` of every
   selected skill, and the files it points to, before producing the
@@ -72,7 +73,10 @@ installed globally or fetched at run time.
    record and the files agree.
 
 The project-owned skills change by an ordinary reviewed pull request; the
-digest of each is updated with every change.
+digest of each is updated with every change, and the digest it replaces is
+added to the record's `previous_digests`, so that the plans of the features
+made with the earlier version keep the revision they were made with (the
+owner's decision of 2026-12-13, Issue #676).
 
 ## Discovery (F122 criterion 2)
 

@@ -21,7 +21,7 @@ assessment: >-
   Simulations with its published design studies. No diagram, figure, or
   passage of them is copied. Its examples are lessons and source files of
   this repository.
-reviewed: 2026-11-14
+reviewed: 2026-12-13
 update_policy: >-
   Changed by an ordinary pull request with the independent review, which
   confirms that it still restates no rule of the guides it points to and
@@ -29,4 +29,9 @@ update_policy: >-
   -m pbc.skills --digest .agents/skills/pbc-physics-teaching). Reviewed
   whenever docs/editorial-voice.md, docs/authoring.md, or ADR 023 changes
   a rule it points to, and after the pilots F165 to F168 report.
-digest: 7f34987155a20b3a0d4bf4312cbcf1932e88281660e58179b2cd1b2c1cdd68a0
+# The digests of earlier versions. The plans of the features made with one
+# keep it on their 'Skills:' line, and the check accepts it there.
+# 7f34987...: F164 (2026-11-14) to Issue #676, D3 part 1 (2026-12-13).
+previous_digests:
+  - 7f34987155a20b3a0d4bf4312cbcf1932e88281660e58179b2cd1b2c1cdd68a0
+digest: 4f28431d23e183bb5246df28b2a366e22d13c9b52d4a8468b508936be1d2498a

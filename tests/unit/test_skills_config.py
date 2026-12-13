@@ -203,6 +203,45 @@ def test_a_plan_at_the_recorded_revision_or_digest_passes(root):
     assert skills.check_repository(root) == []
 
 
+def previous(root, digests):
+    path = root / ".agents" / "skills" / "sample" / "PROVENANCE.yaml"
+    record = yaml.safe_load(path.read_text())
+    path.write_text(yaml.safe_dump({**record, "previous_digests": digests}))
+    return record
+
+
+def test_a_plan_at_a_previous_digest_passes(root):
+    earlier = "ab" * 32
+    previous(root, [earlier])
+    plan(root, f"Skills: sample@{earlier[:7]}")
+    assert skills.check_repository(root) == []
+
+
+def test_a_plan_at_a_digest_that_is_not_listed_still_fails(root):
+    previous(root, ["ab" * 32])
+    plan(root, "Skills: sample@cdcdcdc")
+    (problem,) = skills.check_repository(root)
+    assert problem.startswith(".agents/plans/9-feature.md: names sample@cdcdcdc")
+
+
+@pytest.mark.parametrize("digests", ["ab" * 32, ["abc"], [12]])
+def test_previous_digests_that_are_not_a_list_of_digests_fail(root, digests):
+    previous(root, digests)
+    assert skills.check_repository(root) == [
+        "skill sample: previous_digests in .agents/skills/sample/PROVENANCE.yaml "
+        "is not a list of SHA-256 digests"
+    ]
+
+
+def test_previous_digests_that_list_the_current_digest_fail(root):
+    record = previous(root, [])
+    previous(root, [record["digest"]])
+    assert skills.check_repository(root) == [
+        "skill sample: previous_digests in .agents/skills/sample/PROVENANCE.yaml "
+        "lists the current digest"
+    ]
+
+
 def test_a_plan_with_no_skill_or_a_quoted_example_passes(root):
     plan(root, "Skills: none (no visual deliverable)\n\n```\nSkills: unknown\n```")
     assert skills.check_repository(root) == []

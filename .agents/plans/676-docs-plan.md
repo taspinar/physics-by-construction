@@ -15,7 +15,10 @@ sections below follow the answers. **D1 is carried out** on
 (see "D1 as delivered"). **D2a is carried out** on
 `feature/676-d2a-history-and-records`, started by the owner on 2026-12-11
 together with the records of the F160 assessment (see "D2a as
-delivered"). **D2b and D3 (D3a, D3b) are not started.**
+delivered"). **D2b and D3 (D3a, D3b) are not started.** (Since: D2b
+merged with pull request 724; **D3, part 1** is carried out on
+`feature/676-d3-teaching-rules-scope`, started by the owner on
+2026-12-13; see "D3, part 1" under D3.)
 
 A path in backticks exists on this branch. A path written without backticks
 and marked *(new, Dn)* is one that feature Dn creates.
@@ -836,6 +839,45 @@ the protected changes are reviewed apart:
   with the full verification (`pr_ci` pending in a session).
 
 D3a goes first; D3b follows it.
+
+**D3, part 1 (started by the owner on 2026-12-13, branch
+`feature/676-d3-teaching-rules-scope`, Level 3).** Requirements decision 45
+routes point 6 outside the change cycle `current-state-and-history`, into
+a small Level 3 part that merges before the first F160 batch (roadmap,
+"The remaining work up to 1.0", item 3). Decision 45 (a) replaces B4's
+"with no separate large migration": under F160 every published lesson is
+assessed and corrected where an accepted finding justifies it. This part
+takes out of D3a and D3b exactly:
+
+- `docs/authoring.md`: one paragraph, "Which lessons the teaching rules
+  hold for", after the rules of "Archetype examples", states the scope
+  (new and revised lessons; every published lesson assessed and corrected
+  under F160; the code that stays and the code that may go behind Source
+  links; restructuring with the science and results unchanged). The two
+  sentences that excluded published lessons ("no published lesson is
+  rewritten to match another"; "No published lesson is edited to meet the
+  rubric") are brought in line with decision 45 (a); the second keeps its
+  rule outside F160.
+- The teaching skill (W7): the capstone and formal-proof rows of the
+  archetype table follow the guide's order; the AST8 example says that its
+  verdict covers the lineage, not the presentation; a section "Which
+  lessons" points to the guide's scope paragraph.
+- Its digest renewed. `skills-config` compares every plan's `Skills:` pin
+  with the current digest, and 27 `Skills:` lines in 26 plans of delivered
+  features named `pbc-physics-teaching@7f34987`. They keep that pin (the
+  owner's decision of 2026-12-13, option (b)): the record gains the field
+  `previous_digests` with `7f34987…`, and `src/pbc/skills.py` accepts a
+  plan at a listed digest and checks the field (a list of SHA-256 digests,
+  never the current one); tests in `tests/unit/test_skills_config.py`;
+  the README of .agents/skills says so.
+- `docs/teaching-calibration.md` (W8): "until then F169 does not start"
+  becomes "F169 carried it out", and a note under "The skill after the
+  calibration" records that its deferred rows are now made.
+
+No lesson and no ADR changes: no ADR sentence contradicts the scope (ADR
+019 decision 6 conditions retroactive change on the owner's approval,
+which decision 45 gives). The rest of point 6 is done; D3a and D3b keep
+the other points.
 
 **Checks and tests that must keep passing:** `docs-references` (now also
 over code and pages, from D1), `skills-config`, `lesson-checks` (the
