@@ -119,9 +119,10 @@ Human approval can be added later for:
 ### Code owners
 
 `.github/CODEOWNERS` lists the paths that need the owner: the rules for
-agents, the policies, the CI workflows, and the decision records. It ships
-with the placeholder `@YOUR_GITHUB_USERNAME`. Replace it with your account,
-or with a team; until then the file names nobody and has no effect.
+agents, the policies, the CI workflows, and the decision records. In this
+repository it names the owner's account (the template ships it with a
+placeholder for the account, to be replaced). Its line for `/infra/` names a
+directory that holds no file here; it takes effect only if one is added.
 
 The file takes effect only when the ruleset of `main` requires a review from
 code owners. For one developer that would mean approving your own pull
@@ -181,19 +182,25 @@ setting, and never holds the identity's credentials:
     policy that an agent never changes a setting holds it back; such a token
     turns that policy into a lock.
 
-Until these exist, the present practice continues: an agent merges a Level
-3 change only after your explicit word in the conversation, naming the head
-commit, and `./scripts/merge-feature.sh` merges no pull request that needs
-you (`docs/development.md`, "The merge approval gate").
+Until these exist, the present practice continues: only you initiate and
+authorise a merge, on GitHub or by starting `./scripts/merge-feature.sh`
+yourself (decision B2 of 2026-12-05, Issue #676), and
+`./scripts/merge-feature.sh` merges no pull request that needs you
+(`docs/development.md`, "The merge approval gate").
 
 ------------------------------------------------------------------------
 
 ## 4. Required status checks
 
-The template ships one CI job, `verify`, which runs
-`./scripts/verify.sh --all`. Add it to the `main` ruleset as a required status
-check: enable "Require status checks to pass" and add `verify`. GitHub lists a
-check only after it ran once, so open a first pull request before adding it.
+This repository's CI (`.github/workflows/ci.yml`) runs the check jobs
+`code`, `workflow`, the three `integration-*` jobs, `build`, and the three
+parts of `e2e`, each `./scripts/verify.sh --all --only <group>`; the job
+`verify` runs no check itself and passes only when every needed job
+succeeded; `deploy` and `base` run on a push to `main` (`docs/process.md`,
+"CI: the jobs and the required check"). `verify` is the one required status
+check: enable "Require status checks to pass" in the `main` ruleset and add
+`verify`. GitHub lists a check only after it ran once, so open a first pull
+request before adding it.
 
 Without a required check a pull request can be merged while CI fails.
 `./scripts/doctor.sh` warns when `main` has no such rule, and
@@ -408,7 +415,7 @@ template.
 -   [ ] Deletion of `main` blocked
 -   [ ] Force pushes blocked
 -   [ ] Pull Request required before merge
--   [ ] `@YOUR_GITHUB_USERNAME` replaced in `.github/CODEOWNERS`
+-   [ ] The account placeholder of the template replaced in `.github/CODEOWNERS` (done here)
 -   [ ] In a team: code owner review required for the paths in `CODEOWNERS`
 -   [ ] With agents: the owner's second identity named in `CODEOWNERS` for
     the Level 3 paths, code owner review required with zero approvals,

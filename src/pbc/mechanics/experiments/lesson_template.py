@@ -15,7 +15,9 @@ import matplotlib.pyplot as plt
 import numpy as np
 from matplotlib.figure import Figure
 
+from pbc.authoring import FIGURE_COLOURS
 from pbc.experiment import Experiment, main
+from pbc.figure_language import LINE, MARKER, figsize, figure_style, finish
 from pbc.mechanics.kinematics import State, Trajectory, constant_acceleration, simulate
 
 # region: setup
@@ -37,21 +39,31 @@ def braking_cart() -> tuple[Trajectory, Trajectory]:
 
 
 def draw_replace_with_a_name(computed: Trajectory, exact: Trajectory) -> Figure:
-    """One function per figure: it draws the figure and returns it."""
-    fig, ax = plt.subplots(figsize=(6.4, 3.6))
-    ax.plot(computed.t, exact.x, color="#00429d", label="exact")
-    ax.plot(
-        computed.t,
-        computed.x,
-        color="#93003a",
-        linestyle="--",
-        marker="o",
-        label="computed",
-    )
-    ax.set_xlabel("time (s)")
-    ax.set_ylabel("position (m)")
-    ax.legend()
-    return fig
+    """One function per figure: it draws the figure in the figure language
+    (``docs/authoring.md``, "Figure language") and returns it."""
+    with figure_style():
+        fig, ax = plt.subplots(figsize=figsize("line"))
+        ax.plot(
+            computed.t,
+            exact.x,
+            color=FIGURE_COLOURS[0],
+            linewidth=LINE["model"],
+            label="exact",
+        )
+        ax.plot(
+            computed.t,
+            computed.x,
+            color=FIGURE_COLOURS[1],
+            linewidth=LINE["data"],
+            linestyle="--",
+            marker="o",
+            markersize=MARKER,
+            label="computed",
+        )
+        ax.set_xlabel("time (s)")
+        ax.set_ylabel("position (m)")
+        ax.legend()
+    return finish(fig)
 
 
 def largest_error(computed: Trajectory, exact: Trajectory) -> None:

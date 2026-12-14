@@ -100,7 +100,8 @@ lives behind a link. Only a derivation that is truly optional moves to a
 section of its own after the worked examples, linked from here. Label a
 statement a reader could take for a result with its claim type
 (`observational`, `experimentally-supported`, `numerically-verified`, or
-`formal-theorem`; the guide defines each). `scope` and `evidence` are optional.
+`formal-theorem`; the guide defines each). `scope` is optional; `evidence` is
+required and names the cell, register key, or Lean theorem that supports it.
 
 [The computed position is ahead of the exact one at every time step after the start, and the gap grows with time.]{.claim type="numerically-verified" scope="constant braking, the steps shown" evidence="fig-replace-with-a-name"}
 

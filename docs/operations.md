@@ -27,7 +27,7 @@ GitHub Pages provides: no SLA and no on-call.
 | `lean-build` fails with "Mathlib is not complete after fetching its build cache" | The Mathlib cache server is unreachable and the CI cache had no copy | Re-run the job when the server is back. Verification never compiles Mathlib from source. |
 | `preflight` reports a browser build that is not installed, in CI | A new Playwright version and a cache miss | The setup step installs it; re-run. Locally, run the install command the hint shows. |
 | CI is much slower than usual | A cache was evicted (GitHub keeps 10 GB per repository) | None needed: the next run on `main` saves the caches again. |
-| A CI run exceeds its 12 minute budget repeatedly | A lesson or check became expensive | Follow the order in ADR 003: first reduce the cost, then split the job. Dropping a check needs a new ADR. |
+| A CI job approaches its timeout repeatedly (the timeouts and the capacity boundary are in `docs/process.md`, "Budgets") | A lesson or check became expensive | An exceeded wall-clock budget is a measurement for the owner's decision, never a failed gate (ADR 020 decision 6): record the durations and bring them to the owner at the re-assessment points of `docs/process.md`. A budget is never met by changing scientific content, and dropping a check needs a new ADR. |
 
 ## Caches in CI
 

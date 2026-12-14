@@ -3,5 +3,7 @@ application with a reproduction track and an original-investigation track.
 
 Part 1 holds the workspace and the reproduction track of the COBE FIRAS
 spectrum fit; the command line is ``python -m pbc.products.research_workspace``
-(``docs/products.md``, "The Scientific Research Workspace, part 1").
+(the record of part 1,
+``docs/products-history/06-research-workspace-part-1-f155.md``; the
+current state is in ``docs/products.md``).
 """

@@ -1,11 +1,10 @@
 """The slot counts of the roadmap, generated from the curriculum file (Issue #676, D2a).
 
 The roadmap's region ``slot-counts`` is checked against the counts that
-``site/curriculum.yaml`` and the lessons' front matter give. The check skips
-only while the roadmap is the one before the change cycle of D2b (no region,
-and a section "State at the change cycle ..."); from the cycle's pull request
-on, a roadmap without the region fails, and so does a region whose counts do
-not match."""
+``site/curriculum.yaml`` and the lessons' front matter give. A roadmap without
+the region fails, and so does a region whose counts do not match. The check
+never skips: its skip for the roadmap before the change cycle of D2b was
+removed in D3a, since that cycle merged (pull request 724)."""
 
 from pathlib import Path
 
@@ -30,11 +29,6 @@ def counts() -> SlotCounts:
 
 def test_the_roadmap_states_the_counts_of_the_sources(counts: SlotCounts):
     text = ROADMAP.read_text(encoding="utf-8")
-    if roadmap.before_the_cycle(text):
-        pytest.skip(
-            "the roadmap before the change cycle of D2b: no region yet, and"
-            " its dated state sections are still in it"
-        )
     assert roadmap.problems(text, counts) == []
 
 

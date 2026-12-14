@@ -17,17 +17,17 @@ does not compile cannot be merged.
 
 ## Status
 
-The publishing and verification pipeline and the lesson format are in place,
-and the site has twenty-five lessons in five strands. The mechanics course has
-eight: kinematics, Newton's laws, projectile motion with drag, the
-harmonic oscillator, the comparison of numerical integrators, energy
-conservation, momentum and collisions, and the capstone Kepler orbit. The
-thermodynamics course has three: random walks and diffusion, the kinetic
-theory of gases, and entropy from ensembles. One
-lesson has an AI agent run an experiment, one builds a gas from many simple
-agents with a local rule, and one proves in Lean what the simulations
-showed. The plan for the rest is in
-[docs/roadmap.md](docs/roadmap.md).
+The publishing and verification pipeline and the lesson format are in place.
+The site teaches eight physics courses (from classical mechanics to
+condensed matter and materials physics), four method paths that end in
+local scientific products (reliable scientific agents, physical model
+discovery, reproducible research with agents, and the evaluation of
+scientific agents), and lessons that prove in Lean what the simulations
+showed. The courses, the paths, and their slots are listed in
+[`site/curriculum.yaml`](site/curriculum.yaml); the learning path page of
+the [site](https://taspinar.github.io/physics-by-construction/) shows every
+published lesson in its order. The current state and the remaining work are
+in [docs/roadmap.md](docs/roadmap.md).
 
 ## Repository layout
 

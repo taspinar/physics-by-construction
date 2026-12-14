@@ -18,7 +18,9 @@ together with the records of the F160 assessment (see "D2a as
 delivered"). **D2b and D3 (D3a, D3b) are not started.** (Since: D2b
 merged with pull request 724; **D3, part 1** is carried out on
 `feature/676-d3-teaching-rules-scope`, started by the owner on
-2026-12-13; see "D3, part 1" under D3.)
+2026-12-13; see "D3, part 1" under D3. **D3a** is carried out on
+`feature/676-d3a-docs`, started by the owner on 2026-12-14; see "D3a as
+delivered" under D3.)
 
 A path in backticks exists on this branch. A path written without backticks
 and marked *(new, Dn)* is one that feature Dn creates.
@@ -878,6 +880,119 @@ No lesson and no ADR changes: no ADR sentence contradicts the scope (ADR
 019 decision 6 conditions retroactive change on the owner's approval,
 which decision 45 gives). The rest of point 6 is done; D3a and D3b keep
 the other points.
+
+**D3a as delivered (2026-12-14, branch `feature/676-d3a-docs`, Level 2).**
+Started on the owner's instruction of 2026-12-14 (the Issue's current
+task). D3a takes, besides the points of D3 assigned to it above, what the
+approved planning routed to it after this plan was written: the owner's
+decision 5 of 2026-12-09 as requirements decision 45 and the roadmap
+("The remaining work up to 1.0", item 5) record it: the split of
+`docs/products.md` into the current state and a history folder, the
+reduction of the verification sections of `docs/architecture.md` to the
+invariants with pointers (decision 45, "Routed outside this change"),
+the statements of `docs/architecture.md` that decision 45 (d) amended,
+and F129's removal as a pending pilot. The protection of the history
+folders is a line of `.agents/policies/guardrails.conf` and stays in D3b.
+
+- **Point 1 (budgets, G1, G2, G3, G6, G13).** `docs/process.md` states it
+  is the one place of the numbers; line 91's "120 min" is 150; the
+  capacity paragraph names 127 lessons and the re-assessment points of
+  ADR 014's note of 2026-11-15 instead of 95 lessons and 80 minutes;
+  "Where the ADRs and the scripts disagree" is current (item 1 names 150
+  and D3b; item 7, ADR 012's job table, left the list since ADR 012's
+  status records it; the old item 8 names the note of 2026-11-15). The
+  page, payload, and data budgets moved from `docs/architecture.md` into
+  its "Budgets". `docs/operations.md` follows ADR 020 decision 6;
+  `docs/development.md` and `docs/release-readiness.md` lose the
+  "30-second budget". After review 01 (M1), the current budgets, timeouts,
+  the 127-lesson boundary, and the re-assessment points are no longer
+  restated in `docs/development.md` ("Budgets", the check table, the
+  store), `docs/release-readiness.md` (the opening of "CI time against the
+  budget"; the dated sections stay as history), `docs/architecture.md`
+  (the reproduction tests, the heavy-tools rule, the introduction pages,
+  two risks, the "CI time budget" row), and `docs/authoring.md` ("Limits",
+  the site-checks row): each refers to `docs/process.md`. The ADR status
+  paragraphs stay for D3b.
+- **Point 2 (G8, G9, G12, G14, G15, G16).** `docs/workflow.md` refers to
+  `docs/process.md` for the triage rule, shows the conditional close in
+  the text and in both diagrams, and names `docs-references`;
+  `docs/project-map.md` too. `complete` with `not_applicable` in
+  `docs/architecture.md` and `docs/development.md` ("Done").
+  `docs/development.md` describes the fixed feedback groups of
+  `scripts/lib/risk.sh`. `docs/content-proposals.md` names the feature
+  plan, not `start-planning.sh`.
+- **Point 3 (G5, G10).** `README.md` states the courses and paths and
+  points to `site/curriculum.yaml` and the path page, with no count.
+  `docs/repository-setup.md`: the code-owners file as it is here (and the
+  empty `/infra/` line), this repository's CI jobs and the one required
+  check, and the merge practice of B2. Template-owned text otherwise kept.
+- **Point 4.** The slot-count test runs unskipped. `before_the_cycle` in
+  `src/pbc/authoring/roadmap.py`, its use in the module's command, and its
+  own test stay: `src/pbc/authoring` is a shared input (a change makes the
+  targeted run a full run), and removing a test function reads as the
+  trigger "test removed" (Level 3). D3b, a full run at Level 3 anyway,
+  removes the function, its test, and the stale sentence of the module's
+  docstring.
+- **Point 5 (W1 to W6).** The template says `evidence` is required. W2
+  already holds: the guide's excerpt example selects lines 13 to 17, the
+  code, with the digest the source gives. The figure example shows
+  `result.show(label)` with `fig-status`, no computation, no
+  `plt.show()`. The components table gives `type=` and `evidence=`. The
+  image rule is ADR 021's. The caption and alt rule is the check's (every
+  word with a decimal, an exponent, or two digits in a row; no
+  exceptions there). The `pbc-scientific-visualization` skill's sentence
+  on numbers in a caption is protected and goes to D3b.
+- **Points 7 and 8, unprotected parts.** B1 in `docs/authoring.md`
+  ("Create a lesson") and `docs/architecture.md` (the placement rule); B2
+  in `docs/process.md`, `docs/workflow.md`, `docs/repository-setup.md`,
+  `docs/development.md`, and `docs/architecture.md`.
+- **Point 9 (A10 to A14).** `docs/products.md` is the current state
+  (2,160 to 256 lines): the decisions in force from the records, the
+  instrument contract, the first protocol, the starters and their pins,
+  and one section per product. Its 2,160 lines at 3cf4ca6 are copied
+  verbatim into `docs/products-history/` (twenty files, every line once,
+  the README with the command), frozen by
+  `tests/unit/test_products_history.py`. A11 (EM8's dataset gate) is
+  corrected in the kept contract; A12 is a line of the desk spike's
+  record, now history; A14: the Part B section of
+  `docs/architecture.md` no longer calls itself a target and names the
+  four products. A10: the architecture's row of the learner's instrument
+  follows the module (the SDK the learner installs, `ctypes`); the
+  comment of `pyproject.toml` stays for D3b. The docstring of
+  `pbc.products.research_workspace` cites its record in the history.
+- **Point 10 (W14).** The template experiment draws in the figure
+  language (`figure_style`, `figsize("line")`, `FIGURE_COLOURS`, `LINE`,
+  `MARKER`, `finish`); its unit test passes.
+- **`docs/architecture.md`** (3,230 to 2,888 lines). The three
+  verification sections keep their titles (cited by code, ADR 020, and
+  the roadmap history) and state the invariants with pointers to
+  `docs/process.md`; the verification matrix stays as ADR 020's standing
+  reference; their former text is cited at 3cf4ca6. Decision 45 (d):
+  `complete` (`met` or `not_applicable`); the present practice of the
+  merge gate (B2); the progression of the Part B introduction in the
+  order of `site/curriculum.yaml`. F129: the coverage rows of decisions
+  38 and 44, the atelier heading, "Agent skills in the workflow", and the
+  conceptual-diagram row of "Verified display forms". A7: F117's
+  experiment check and F170/F171's figure language as delivered. A8: the
+  "21 to 31 minutes" sentences point to `docs/process.md`; the risk "A
+  full run outgrows the job timeout" states the current boundary.
+- **The low findings** (criterion 1). Rechecked against the tree: the
+  dead reference to the learner path script (A17) was removed by D1; ADR
+  022's count of 126 no longer occurs; the dataset README's F50 text is
+  gone; `tests/support` has its row in the project map; the hard-coded
+  colours (W14) are point 10. Two remain for D3b, both protected:
+  `AGENTS.md` does not name `docs/process.md`; the skill sentence of W6.
+  The change requests' status lines ("Proposed", "Draft") are the record
+  of each request as it was submitted, in the planning scope, and are
+  dropped. The low findings the audit named only by identifier, without
+  text, cannot be rechecked and are dropped.
+- **Left to D3b** (Level 3): the addenda of B1 (ADR 013) and B2 (ADR
+  020); the ADR status paragraphs of point 1; `AGENTS.md` (`complete`,
+  `docs/process.md`) and `.agents/policies/autonomy.md`; the guardrails
+  comment (Q8) and the protection of `docs/roadmap-history/`,
+  `docs/reviews/f160/`, and `docs/products-history/`; the comment of
+  `pyproject.toml` (A10); the scientific-visualization skill's caption
+  sentence (W6); #721; `before_the_cycle` (point 4).
 
 **Checks and tests that must keep passing:** `docs-references` (now also
 over code and pages, from D1), `skills-config`, `lesson-checks` (the

@@ -28,7 +28,7 @@ flowchart TD
   planpr["Planning PR merged<br/>docs/ and PLANNING_APPROVAL.md"]
   issue["Feature Issue<br/>create-feature-issue.sh F01"]
   feature["Feature work<br/>start-feature.sh … publish-feature.sh"]
-  featurepr["Feature PR merged<br/>Closes the feature Issue"]
+  featurepr["Feature PR merged<br/>Closes the feature Issue when complete"]
 
   idea --> planning --> planpr --> issue --> feature --> featurepr
   featurepr -- next roadmap feature --> issue
@@ -199,15 +199,17 @@ flowchart TD
   intermediate rounds and ends with one full verification and a full review
   of its final tree, and the owner's approval of the exact commit.
 - When the triage has no `FIX_NOW` findings, only deferred and accepted ones,
-  you can finish directly. Minor and suggestion findings of a Level 1 or 2
-  change are triaged mechanically, without a question: deferred with a
-  follow-up Issue, or accepted.
-- `publish-feature.sh` pushes the branch and opens the pull request that
-  closes the Issue. Follow its checks on the pull request and merge it
-  yourself, after they passed, or let an agent merge it with
-  `merge-feature.sh <issue>`, which applies GitHub's decision only and, for a
-  pull request that needs you, your identity's approving review of exactly
-  its head. When `main` requires a passing check, GitHub
+  you can finish directly. When the triage is mechanical and when it is full
+  is stated once, in `docs/process.md`, "Review, triage, and the commit";
+  `scripts/triage-review.sh` and `.agents/prompts/triage-reviewer.md` carry
+  it out.
+- `publish-feature.sh` pushes the branch and opens the pull request, which
+  closes the Issue only when the completion record is `complete`. Follow its
+  checks on the pull request and merge it after they passed: only you
+  initiate and authorise a merge, on GitHub or by starting
+  `merge-feature.sh <issue>` yourself, which applies GitHub's decision only
+  and, for a pull request that needs you, your identity's approving review
+  of exactly its head (decision B2 of 2026-12-05, Issue #676). When `main` requires a passing check, GitHub
   enforces that; otherwise the script warns that nothing does. A failed check
   means a fix in the worktree and another round: review, finish, publish.
 - After the merge, remove the worktree and its branch with
@@ -266,7 +268,7 @@ flowchart LR
   tr --> gh["follow-up Issues for DEFER<br/>comment with both reports"]
   at["apply-triage.sh<br/>verifies the result"] --> fixes["fixes for FIX_NOW"]
   ff["finish-feature.sh<br/>verifies the result"] --> commit["commit with the changes, review round,<br/>manual steps, and a reference to the Issue"]
-  pr["publish-feature.sh<br/>CI runs verify.sh"] --> prgh["pull request that closes the Issue"]
+  pr["publish-feature.sh<br/>CI runs verify.sh"] --> prgh["pull request; it closes the Issue<br/>only when the record is complete"]
 
   classDef repo fill:#E1F5EE,stroke:#0F6E56,color:#085041
   classDef local fill:#F1EFE8,stroke:#5F5E5A,color:#444441
@@ -344,7 +346,7 @@ exits with status 3.
 | Script | When to use it |
 |---|---|
 | `doctor.sh` | Once after creating a repository from the template, and whenever a tool may be missing |
-| `check-docs.sh` | To check that the Markdown files name files that exist; add it to `scripts/verify.conf` to run it with every verification |
+| `check-docs.sh` | To check that the Markdown files, the docstrings and comments of the code, and the page sources name files that exist; every verification runs it as the check `docs-references` of `scripts/verify.conf` |
 | `verify.sh` | Any time; runs the checks in `scripts/verify.conf`, and is run by `review-feature.sh`, `apply-triage.sh`, `finish-feature.sh`, and CI. A pass is recorded for the content it verified, with its tier, and `verify.sh --reuse` skips a second run on identical content. `verify.sh --targeted` is the targeted run (ADR 017 decision 7): the selection CI will make, from the base of the latest successful run on `main`, then the checks that need no site build; the review, the triage, and the finish gate on `verify.sh --reuse --targeted`, and a change the selection cannot bound to lessons needs the full run, which the targeted run names. The workflow self-tests run only when a workflow file changed; `verify.sh --all`, which CI uses, always runs them |
 | `check-review.sh <review-json>` | To see whether a review still matches the content it covers |
 | `finish-planning.sh --check` | To see whether the planning approval still matches the planning documents |
