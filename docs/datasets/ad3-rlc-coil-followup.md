@@ -8,7 +8,7 @@ This dossier states what was measured, what was recorded, and what the registere
 
 ## The files, and the split between the repository and the archive
 
-The complete record is two folders, 51 files: `2026-11-28-coil-loss` (the session) and `2026-11-26-pilot-input-diagnostic` (the one diagnostic sweep made before the freeze, which the registration discloses under "Known before the freeze" and which no rule reads). They go to a Zenodo record with a DOI. The owner reserved the DOI `10.5281/zenodo.24622131` in the Zenodo draft on 2026-11-28; the declaration `data/publish/ad3-rlc-coil-followup.toml` carries it, and the card's `archive` entry gives the archive's size and digest. The owner checks the draft's metadata and files and publishes it.
+The complete record is two folders, 51 files: `2026-11-28-coil-loss` (the session) and `2026-11-26-pilot-input-diagnostic` (the one diagnostic sweep made before the freeze, which the registration discloses under "Known before the freeze" and which no rule reads). They are in the Zenodo record with the DOI `10.5281/zenodo.24622131`; the declaration `data/publish/ad3-rlc-coil-followup.toml` carries it, and the card's `archive` entry gives the archive's size and digest. The record is published (confirmed published on 2026-12-13).
 
 | In the repository (`data/samples/ad3-rlc-coil-followup/`) | Only in the archive |
 |---|---|
@@ -169,6 +169,6 @@ The repository part is 2.4 MB, none of it sent to a reader's browser. The refere
 
 ## Open items
 
-- The DOI: the owner reserves it in the Zenodo draft; the supervisor writes it into the declaration, runs the packager again, and updates the card's `archive` entry and the test's constant.
+- The DOI: none open; it is in the declaration, the card's `archive` entry, and the test's constant, and the Zenodo record is published (confirmed published on 2026-12-13).
 - The owner confirms CC BY 4.0 for this dataset on Issue #619 before the merge.
 - The cause of the meter's readings is not established. A new measurement of the parts would be a new registration; nothing of it is planned here.

@@ -19,7 +19,7 @@
 # step 1 (its handoff note and completion record), no measurement; it is not
 # part of the dataset. The originals stay unchanged on the owner's machine.
 #
-# `doi` was reserved by the owner in the Zenodo draft on 2026-12-11; it is
+# `doi` is the DOI of the published Zenodo record (confirmed published on 2026-12-13); it is
 # also the DOI constant of tests/unit/test_data_ad3_led_v2_2026_12.py.
 
 [dataset]
