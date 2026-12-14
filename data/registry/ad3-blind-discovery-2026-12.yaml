@@ -108,7 +108,7 @@ archive:
   file: ad3-blind-discovery-2026-12-1.0.0.zip
   bytes: 956378
   sha256: 81b16450a8090bb8bb0e54a6d6056f14abb2a0ae29ccd87cf5455fc004c6e25b
-  doi: 10.5281/zenodo.25084912 (https://doi.org/10.5281/zenodo.25084912; reserved by the owner in the Zenodo draft on 2026-12-11, also the
+  doi: 10.5281/zenodo.25084912 (https://doi.org/10.5281/zenodo.25084912; the Zenodo record is published, confirmed published on 2026-12-13, also the
     field doi of data/publish/ad3-blind-discovery-2026-12.toml)
   note: Documentation only; no check, test, or build step reads the archive or Zenodo. Made by pbc.data.publish
     from the declaration; the same folders give the same bytes.

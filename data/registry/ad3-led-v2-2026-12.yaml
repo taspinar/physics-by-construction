@@ -106,7 +106,7 @@ archive:
   file: ad3-led-v2-2026-12-1.0.0.zip
   bytes: 2652459
   sha256: b6b35cc57c6455fb7692c1bfd67f0fe1f64d9f048309c278ace7b7d261b71215
-  doi: 10.5281/zenodo.25084716 (https://doi.org/10.5281/zenodo.25084716; reserved by the owner in the Zenodo draft on 2026-12-11, also the
+  doi: 10.5281/zenodo.25084716 (https://doi.org/10.5281/zenodo.25084716; the Zenodo record is published, confirmed published on 2026-12-13, also the
     field doi of data/publish/ad3-led-v2-2026-12.toml)
   note: Documentation only; no check, test, or build step reads the archive or Zenodo. Made by pbc.data.publish
     from the declaration; the same folders give the same bytes.

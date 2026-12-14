@@ -10,7 +10,7 @@
 #       --exports <the folder of the two folders> --out <empty folder> \
 #       --install data/samples/ad3-rlc-coil-followup
 #
-# `doi` is the DOI the owner reserved in the Zenodo draft on 2026-11-28
+# `doi` is the DOI of the published Zenodo record (confirmed published on 2026-12-13)
 # (tests/unit/test_data_ad3_rlc_coil_followup.py holds it as one constant);
 # a change of it changes the README and CITATION.cff, so the packager is
 # run again and the card's archive digest follows.

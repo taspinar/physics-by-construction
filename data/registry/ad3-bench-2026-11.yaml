@@ -99,7 +99,7 @@ archive:
   file: ad3-bench-2026-11-1.0.0.zip
   bytes: 38048799
   sha256: c47d840007c5c5762933417d522a4ab1523e87e353cfdde11b0c24cfcc18286d
-  doi: 10.5281/zenodo.24578221 (https://doi.org/10.5281/zenodo.24578221; reserved by the owner in the Zenodo draft on 2026-11-27, also the field doi of data/publish/ad3-bench-2026-11.toml)
+  doi: 10.5281/zenodo.24578221 (https://doi.org/10.5281/zenodo.24578221; the Zenodo record is published, confirmed published on 2026-12-13, also the field doi of data/publish/ad3-bench-2026-11.toml)
   note: Documentation only; no check, test, or build step reads the archive or Zenodo. Made by pbc.data.publish
     from the declaration; the same exports give the same bytes.
 samples:

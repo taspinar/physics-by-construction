@@ -17,7 +17,7 @@
 # The originals stay unchanged on the owner's machine. The product wrote the
 # device as AD3-001 in both sessions, so no field is replaced.
 #
-# `doi` was reserved by the owner in the Zenodo draft on 2026-12-11; it is
+# `doi` is the DOI of the published Zenodo record (confirmed published on 2026-12-13); it is
 # also the DOI constant of tests/unit/test_data_ad3_blind_discovery_2026_12.py.
 
 [dataset]

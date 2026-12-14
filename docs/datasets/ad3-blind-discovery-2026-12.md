@@ -8,7 +8,7 @@ This dossier states what was measured, what the product recorded, and what the r
 
 ## The files, and the split between the repository and the archive
 
-The complete record is two folders, 34 files: `2026-12-08-blind-644` (the session folder of Issue #644 with its note, `note.txt`) and `2026-12-10-blind-699` (the session folder of Issue #699 with its note, `note-699.json`). They are copies of the owner's folders, renamed, with the notes added byte for byte; the originals stay unchanged on the owner's machine. They go to the Zenodo record [10.5281/zenodo.25084912](https://doi.org/10.5281/zenodo.25084912), reserved by the owner on 2026-12-11 and published by the owner.
+The complete record is two folders, 34 files: `2026-12-08-blind-644` (the session folder of Issue #644 with its note, `note.txt`) and `2026-12-10-blind-699` (the session folder of Issue #699 with its note, `note-699.json`). They are copies of the owner's folders, renamed, with the notes added byte for byte; the originals stay unchanged on the owner's machine. They are in the Zenodo record [10.5281/zenodo.25084912](https://doi.org/10.5281/zenodo.25084912), published by the owner (confirmed published on 2026-12-13).
 
 | In the repository (`data/samples/ad3-blind-discovery-2026-12/`) | Only in the archive |
 |---|---|
@@ -120,5 +120,5 @@ The repository part is 0.21 MB, none of it sent to a reader's browser. The refer
 
 ## Open items
 
-- The DOI 10.5281/zenodo.25084912 was reserved by the owner on 2026-12-11 and written into the declaration, the test's constant, the card, and the samples by a second run of the packager on the copies. The owner checks the draft and publishes it.
+- The DOI 10.5281/zenodo.25084912 was written into the declaration, the test's constant, the card, and the samples by a second run of the packager on the copies on 2026-12-11. The Zenodo record is published (confirmed published on 2026-12-13).
 - The samples are 39,877 bytes below the cap after this part: a further committed dataset needs room made first.

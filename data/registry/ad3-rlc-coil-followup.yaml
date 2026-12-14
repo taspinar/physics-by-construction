@@ -126,8 +126,8 @@ archive:
   file: ad3-rlc-coil-followup-1.0.0.zip
   bytes: 1194223
   sha256: 624021d45a9fe30ca6b6d4337a824a476e7678b14f098996197225b81acc5dde
-  doi: 10.5281/zenodo.24622131 (reserved by the owner in the Zenodo draft on 2026-11-28; the owner checks the
-    draft's metadata and files and publishes it)
+  doi: 10.5281/zenodo.24622131 (the Zenodo record is published, confirmed published on
+    2026-12-13)
   note: Documentation only; no check, test, or build step reads the archive or Zenodo. Made by pbc.data.publish
     from the declaration; the same input gives the same bytes.
 samples:

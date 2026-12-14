@@ -8,7 +8,7 @@
 #       --exports <the folder of the 29 export folders> --out <empty folder> \
 #       --install data/samples/ad3-bench-2026-11
 #
-# `doi` is the DOI the owner reserved in the Zenodo draft on 2026-11-27
+# `doi` is the DOI of the published Zenodo record (confirmed published on 2026-12-13)
 # (tests/unit/test_data_ad3_bench_2026_11.py asserts it); a change of it
 # changes the README and CITATION.cff, so the packager is run again and the
 # card's archive digest follows.
