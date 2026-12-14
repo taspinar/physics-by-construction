@@ -157,7 +157,7 @@ Outside the boundary, with the direction of dependency:
 | External notebook services | Learner's browser | Optional outbound links only; none are planned. |
 | Upstream repositories of the agent skills (Impeccable, Anthropic Frontend Design, Diagram Design) (scientific atelier, ADR 019) | The maintainer, at audit time | Read once per audit; the approved copy is pinned in the repository at its upstream revision. Never contacted by the site, the build, CI, or a running agent. |
 | Agentic Coding Template (`taspinar/agentic-coding-template`) (Part B products, ADR 022) | A learner's guided route to building a capstone product, on the learner's machine | A pinned, demonstrated revision named by the product's guided route; never a site, build, or CI dependency, and never evidence of scientific truth (ADR 010). |
-| A learner's own instrument and its driver (Part B products, ADR 022) | The live adapter of the Autonomous Physics Lab and the System Discovery Lab, on the learner's machine | Optional; the driver is in an optional dependency group; never contacted by the site, the build, or CI; supported only after the physical pilot (F140). |
+| A learner's own instrument and its driver (Part B products, ADR 022) | The live adapter of the Autonomous Physics Lab and the System Discovery Lab, on the learner's machine | Optional; the device's SDK is the learner's own installation with the vendor's software, loaded with `ctypes` and never a Python package in the lock (`src/pbc/instruments/analog_discovery.py`); never contacted by the site, the build, or CI; supported since F140's physical pilot (go of 2026-11-22, `docs/products.md`). |
 | External scientific-agent and research repositories (AI-Scientist, Agent Laboratory, Robin, Aviary, PaperQA, Bluesky, Bluesky Adaptive, QCoDeS, PySINDy, PySR, Jobflow, Atomate2, R&D-Agent, ShinkaEvolve) (Part B products) | The maintainer, as design references; an integration only when a feature chooses it with evidence | Guidance only; any reuse is pinned, licence-checked, attributed, and an optional dependency (requirements, "External integrations"). |
 
 The published site itself depends on nothing at runtime except GitHub Pages
@@ -356,9 +356,14 @@ course, including a measured-data lab or an applied capstone of that
 course, lives in the course's strand directory and takes the next free
 order there (a mechanics lesson after whatever mechanics lesson landed
 last, so F46 and F60 each took the next order when they landed, not a fixed
-number); a lesson whose subject is the method itself, which includes the
-lessons of the four method paths, lives in the method's strand directory
-(`agents-llm`, `agents-abm`, `lean`). The strand directory of a course is
+number); a lesson whose subject is the method itself lives in the
+method's strand directory (`agents-llm`, `agents-abm`, `lean`). A lesson of
+the four method paths (Part B) lives in the strand of its primary subject:
+a physics course's strand when its subject is that physics (twelve Part B
+lessons live in `mechanics` and `electromagnetism`), `agents-llm` when its
+subject is the method, and a product capstone page in `agents-llm`; every
+existing address is kept (the owner's decision B1 of 2026-12-05, Issue
+#676; the addendum to ADR 013 decision 2 that records it follows). The strand directory of a course is
 created by the first roadmap feature that publishes a lesson of that course
 (ADR 013 decision 2, in place of ADR 008 decision 4), never by a
 placeholder; no lesson is placed by a method tag alone. A strand's display
@@ -521,7 +526,7 @@ ADR 009):
 | Python code | (a) An executable cell that the build runs, or (b) an excerpt included by reference from `src/pbc/` at build time, optionally a named region with line annotations (F35). Since ADR 023 (teaching by construction, F175): an excerpt may be an exact selection of several ranges of one object with visible omission markers and source line numbers, and may omit a docstring the prose states (marked); a signature may be generated from the source at build time and labelled so; simplified teaching code is allowed only as code the build executes exactly as shown, labelled, with its checks and a Source link. Reviewer-checked code that nothing executes falls under "Anything else". |
 | Program output and numbers | Output of an executed cell, including values computed inline. Tabular results are rendered as semantic tables with units and a caption by a helper, not as console dumps (F36). |
 | Figures | Produced by an executed cell during the build, with alt text, explicit dimensions, labelled axes with units, a legend where there is more than one series, and a status label. A measured-versus-model figure shows residuals or uncertainties where relevant. Since ADR 016 and F117 the cell draws the figure by calling the lesson's figure-writing function, the one the experiment entry point calls, and shows the file it wrote, so that one encoder produces the page's figure and the learner's. |
-| Conceptual diagrams (next phase, F32 to F34; the conceptual-illustration class of ADR 018) | Drawn by code in an executed cell (`pbc.authoring.diagrams` or Matplotlib), labelled `conceptual`, never presented as a numerical or experimental result. Image files are never committed; a third-party diagram is cited and linked, not rehosted. Since the scientific atelier the approved Diagram Design guidance of ADR 019 informs the drawing; its science and semantics are checked independently of any skill. Requirements decision 37 also permits an authored committed SVG for this class; ADR 018 decision 2 keeps lessons code-drawn as a planning choice within that permission, because every check of a lesson's figure (the figure-status label, the figure-writing pattern with the experiment and reproduction checks, the lesson-directory layout) acts on executed cells. An authored conceptual SVG in a lesson is a later decision, in an ADR that would add this display form, a layout rule, and a wider committed-artifact exemption; until then this row governs. |
+| Conceptual diagrams (next phase, F32 to F34; the conceptual-illustration class of ADR 018) | Drawn by code in an executed cell (`pbc.authoring.diagrams` or Matplotlib), labelled `conceptual`, never presented as a numerical or experimental result. Image files are never committed; a third-party diagram is cited and linked, not rehosted. Since the scientific atelier the approved Diagram Design guidance of ADR 019 informs the drawing, required wherever a conceptual diagram is produced (requirements decision 45 (c), which retired F129's separate pilot); its science and semantics are checked independently of any skill. Requirements decision 37 also permits an authored committed SVG for this class; ADR 018 decision 2 keeps lessons code-drawn as a planning choice within that permission, because every check of a lesson's figure (the figure-status label, the figure-writing pattern with the experiment and reproduction checks, the lesson-directory layout) acts on executed cells. An authored conceptual SVG in a lesson is a later decision, in an ADR that would add this display form, a layout rule, and a wider committed-artifact exemption; until then this row governs. |
 | Interface artwork (scientific atelier, ADR 018; since the site navigation, ADR 021) | The current rule (ADR 021): visual identity, navigation, and atmosphere in the chrome and on non-lesson pages (Home and its hero, the atlas, course and method-path introductions, module and capstone openings, About, the informational pages); computed, authored, or made with an image model; an SVG drawn by code at build time, an authored SVG, or a derived WebP (PNG where the feature records why), the last two committed under `site/assets/` and named in the provenance register with its origin (script path, author, or image model with prompt and date), licence or terms (none in the register for the files of the Home hero that `site/hero.yaml` declares, ADR 021 decision 2 as amended on 2026-11-12; the published hero image is under the site's content licence, CC BY 4.0, the owner's decision of 2026-11-13 on Issue #487), and the hash of its master; no formula, number, or text in its pixels; no physical-fidelity requirement; never in a lesson's body and never presented as a result, so it carries no caption of a result and no number; never stock, copied, or externally hosted; its alternative text names what it is or marks it decorative. The authored SVG and the registered raster are the committed inputs a build cannot regenerate (I6): the committed-artifact check exempts a tracked `.svg` under `site/assets/` only when the provenance register names it with an author and a licence, and, since ADR 021, a registered derived `.webp` or `.png` there; it keeps rejecting an unregistered image, every other image type, and every image outside `site/assets/` (ADR 018 amending ADR 002, widened by ADR 021; F123, F133). History: before ADR 021, ADR 018 decision 2 allowed interface artwork only as visual identity and navigation (the project mark, the course areas and small illustrations of the atlas, the openings of courses, modules, and capstones), produced by code at build time or as an authored SVG with its author and licence, and never as a raster. |
 | Animations (scientific atelier, ADR 018) | Allowed in any class when pedagogically justified: generated by the build or driven by data the build computed, with a meaningful static alternative in the page, starting paused or respecting the reduced-motion preference, with play, pause, and reset controls and with units and sensible parameter limits where it has parameters; mandatory in no lesson; never rendered in CI as a routine step. A widget that computes in the browser (the validated interactive pendulum, F128, if decided) is tested against reference values from `src/pbc`, as the row above says. |
 | Lean code | An excerpt included by reference from a file in `lean/` that `lake build` compiled. |
@@ -590,8 +595,8 @@ pinning") with a fix hint.
    outside the budget; never the environment of the checkout), writes the
    figure files of the built page byte for byte (the one encoder of
    `pbc.experiment` produced both) and its numbers at their displayed
-   precision, within the budget of a lesson (a warning from 30 seconds, a failure at
-   its limit, 60 by default); and the internal
+   precision, within the budget of a lesson (`docs/process.md`, "Budgets"); and the
+   internal
    render of each page in a fresh clone regenerates the published page.
    These two are the tests marked `same_machine` of the check
    `site-checks-reproduction` in the group `build` (ADR 016 decision 4,
@@ -663,8 +668,8 @@ reproduction is always a lesson this run executed. ADR 014 decision 11
 had a full run in CI execute the lessons in same-machine lesson shards of
 at most 32 lessons with one assembly (F113); that decision is **paused**
 since 2026-10-15 (requirements decision 35, ADR 017 proposed), and a full
-run is the one `build` job of ADR 012, measured at 21 to 31 minutes with
-thirty-two lessons ("CI pipeline and time budget"). No check is dropped.
+run is the one `build` job of ADR 012, under the timeout and the capacity
+boundary of `docs/process.md`, "Budgets". No check is dropped.
 
 **Three local tiers (four workstreams, ADR 017 decision 7, F119).** What an
 agent or maintainer runs before a pull request depends on the change, and
@@ -693,8 +698,8 @@ A pass is recorded with its tier, the base, and the selection;
 `scripts/finish-feature.sh` gate on `./scripts/verify.sh --reuse --targeted`
 and record them in the review and the commit message. CI builds and
 validates the site on every pull request and push and stays the publication
-gate. The experiment check of ADR 016 decision 4 joins the render script
-when F117 delivers the entry points.
+gate. The experiment check of ADR 016 decision 4 joined the render script
+with F117, which delivered the entry points.
 
 **The experiment of a lesson (four workstreams, ADR 016, F117).** Every
 lesson declares a runnable experiment entry point that calls its
@@ -735,7 +740,7 @@ a full run it is a fourth execution of every lesson in the `build` job
 (a fifth before F119 removed the third build); the switch that adds it to
 `scripts/verify.conf` waited for the owner's interim full-run timeout
 (decided 2026-10-15, ADR 014 status) or for F119's consolidation (applied),
-so it is F117's to flip (ADR 016, "Consequences"; F117 criterion 8). The
+and F117 made it (ADR 016, "Consequences"; F117 criterion 8). The
 page reproduction stays an internal check; the audit of F118 recorded its
 coverage. The footer of the page lists the
 entry point's commands, the commit, and the files, under "Run this
@@ -862,7 +867,7 @@ lesson model with these additions (requirements decision 26, non-goals,
    physical validation.
 4. **Required path on the pinned stack, heavy tools optional.** The
    deterministic path of every lesson runs on NumPy and SciPy within the
-   page budget (a warning from 30 seconds, a limit of 60), with small meshes, regionally cropped grids, and
+   page budget (`docs/process.md`, "Budgets"), with small meshes, regionally cropped grids, and
    bounded tests. FEniCSx, Gmsh, GeoClaw, Clawpack, Dedalus, REBOUND, QuTiP,
    PySR, and the like are optional local comparators. What such a tool
    produces for a page (a reference solution on a mesh, a reference
@@ -1055,7 +1060,7 @@ Delivered by F13 (progress and self-checks) and F14 (recommendations):
   cookie, on a request that is not a plain read, or on stored state in any
   request (I16).
 
-### The scientific atelier: pages, asset classes, and the atlas (scientific atelier, ADR 018, ADR 019, F122 to F129)
+### The scientific atelier: pages, asset classes, and the atlas (scientific atelier, ADR 018, ADR 019, F122 to F128; F129 retired)
 
 The change cycle `scientific-atelier-atlas` (requirements decisions 36 to
 38) changes how the site looks, how it is navigated, what kinds of visual
@@ -1192,10 +1197,16 @@ features of the day proceed in parallel worktrees under the interim
 full-run gate.
 
 **Agent skills in the workflow** (ADR 019). `.agents/skills/` holds the
-audited, pinned skills (Impeccable, Anthropic Frontend Design, Diagram
-Design, as the audit of F122 decides each: vendored, adapted, or dropped)
-and the project-owned PBC Scientific Visualization skill, each with a
-provenance record. A feature plan classifies every new visual deliverable
+audited, pinned skills (Impeccable, Anthropic Frontend Design, and Diagram
+Design, as the audit of F122 admitted them) and the project-owned PBC
+Scientific Visualization and PBC Physics Teaching skills (ADR 023), each
+with a provenance record (the README of .agents/skills lists them). The
+Diagram Design guidance is required wherever a conceptual diagram is
+produced; decision 38's bounded pilot of it on one mechanics concept (F129)
+is not carried out: requirements decision 45 (c) retired it, since eleven
+merged features selected the guidance and were reviewed against the
+rendered result, the scientific-figure pilot went to F170, and F160
+assesses every existing diagram under that guidance. A feature plan classifies every new visual deliverable
 and names the skills it selects or why none applies; the implementer's
 completion evidence links the artifact to its source and names the skill
 and revision; the reviewer verifies the rendered or generated artifact
@@ -1391,14 +1402,20 @@ reports; F133 and F135 change what every lesson page displays.
 The change cycle `part-b-scientific-products-and-research` (requirements
 decision 42 and the amendments of decisions 23, 25, 26, 28, and 31;
 `docs/changes/part-b-scientific-products-and-research.md`) reorganises the
-four method paths around one progression (experiment execution, model
-discovery, system evaluation, reproducible research), each ending in a
-capstone that delivers a usable local software product. The site stays
+four method paths around one progression, in the order of
+`site/curriculum.yaml` (experiment execution, model discovery, reproducible
+research, system evaluation: reasoning, law discovery, autonomous
+research, benchmarking, since the owner's decision of 2026-12-09 on Issue
+#708, requirements decision 42 as amended by decision 45 (d)), each ending
+in a capstone that delivers a usable local software product. The site stays
 static: products are applications the learner runs on their own machine,
 and the site teaches them through ordinary lesson pages. Part A, the Lean
 strand, the atlas's design, the lesson model, the verified display forms,
-the selection, and the learner-state contract do not change. Until the
-named features deliver it, this section is a target.
+the selection, and the learner-state contract do not change. The named
+features are delivered: the four products exist under `products/` and
+`src/pbc/products/` (`physics_lab`, `discovery_lab`, `testbench`,
+`research_workspace`), each with its capstone page; `docs/products.md`
+states their current state.
 
 **The curriculum** (F136, ADR 022 decisions 1 to 4). The Part B part of
 the curriculum file becomes 34 core slots under the four existing path
@@ -1730,8 +1747,7 @@ CSS) and is verified by the full run its targeted run reports. A batch
 feature changes the headers of its sequences' lessons, so it runs at
 least `--base`. The introduction pages execute no lesson and add little
 to the build; they are not lessons and do not count toward the capacity
-gate (127 lessons since the owner's decision of 2026-11-15, Issue #543;
-110 before).
+boundary (`docs/process.md`, "Budgets").
 
 ### Teaching by construction: the teaching skill, the code a lesson shows, figure provenance, and the reading experience (teaching by construction, ADR 023, F164 to F178)
 
@@ -1974,22 +1990,25 @@ byte, until its own review; the lesson checks list it as
 `UNDECLARED_MODEL_INPUTS`. `label_status` and `add_credit` remain for
 that picture only.
 
-**Figure language** (V1, F170 and F171). An audit of six figure classes
-(trajectory, multi-series numerical comparison, phase space, convergence
-on log–log axes, heatmap or field, measured versus model with residuals)
-at desktop and phone widths, then a bounded style pilot that extends
-`FIGURE_SETTINGS` in `pbc.experiment` and the tokens of
-`pbc.authoring.design` (or one helper module beside them) rather than
-adding a palette: typography reconciled with the site's fonts available
+**Figure language** (V1, F170 and F171; delivered). F170 audited six
+figure classes (trajectory, multi-series numerical comparison, phase
+space, convergence on log–log axes, heatmap or field, measured versus
+model with residuals) at desktop and phone widths and piloted the style;
+F171 revised it for phones and opted in the figures that
+`docs/authoring.md`, "Figure language", lists (the owner's decisions on
+Issue #544). The style is one helper module beside `FIGURE_SETTINGS`,
+`pbc.figure_language`, built on the tokens of `pbc.authoring.design`
+rather than a new palette, and `pbc.figure_audit` measures the figures at
+desktop and phone widths. A figure opts in inside its `draw_` function;
+every other figure keeps `FIGURE_SETTINGS`. The language covers: typography reconciled with the site's fonts available
 to the pinned runner, axis and label hierarchy, light grids where
 useful, line widths, sequential and diverging colormaps chosen by data
 semantics, direct labels where they help. The two palettes stay, under
 one documented usage rule: `FIGURE_COLOURS` for lesson figures and the
 Okabe–Ito `pbc.data.plotting.COLOURS` for measured data, neither
 recoloured for branding. A global change of the shared settings changes
-every figure: it is the owner's decision after the pilot (F171) and a
-full run with the artifact and reproduction comparisons; the pilot itself
-changes only its sample figures.
+every figure: it stays the owner's decision and a full run with the
+artifact and reproduction comparisons.
 
 **The reading experience** (U1a to U1d, F174). The lesson header keeps
 visible the title, the position in its course, difficulty and method, a
@@ -2235,314 +2254,99 @@ is attached to the workflow run for review before merge.
 
 ### CI pipeline and time budget
 
-The rules in force for verification, CI, the budgets, the risk levels, and
-review are summarised with their ADR decisions in `docs/process.md` (Issue
-#404); this section and the two below describe the system and its history.
+The rules in force, with every timeout, budget, and capacity boundary in
+numbers, are in `docs/process.md` ("CI: the jobs and the required check",
+"Budgets", "The verification architecture"), with their decisions in ADR
+003, 012, 014, 015, 017 (decisions 7 and 8), and 020. This section and the
+two below state what the pipeline guarantees and point there. Their
+earlier text, with the measured runs of 2026-10-12 to 2026-10-19 and the
+paused designs in full, is kept in Git (`git show
+3cf4ca6:docs/architecture.md`, the sections of these three titles); the
+measurements are recorded in `docs/release-readiness.md`.
 
-One workflow, triggered by `pull_request` and by `push` to `main`:
-
-- **The jobs that run checks** (always; ADR 012): `code`, `workflow`, the
-  three `integration-*` jobs (the integration tests in the three parts of
-  `docs/verification-audit.md`, each job preparing only what its part needs:
-  Quarto, the browser, the Lean packages; F119), and `build` start together;
-  the three `e2e` jobs wait for `build`. `build` also makes the comparisons of bytes with the built site
-  (the second build, the reproduction of every lesson), which need the
-  machine of the build. Each checks out, prepares its runner with
-  what its checks need (uv, the Lean toolchain, the `.lake` packages with
-  Mathlib's build products, the browser), and runs its groups with
-  `./scripts/verify.sh --all --only <groups>`. `build` uploads the site
-  artifact with the checksums of its files; the jobs after it download that
-  site and compare it with the checksums before they check it.
-  Workflow-level permissions: `contents: read`. ADR 014 decision 11 (F113,
-  **paused** since 2026-10-15 by requirements decision 35; the rest of
-  this paragraph is the paused target) made `build` a matrix of same-machine lesson
-  shards (shares of the lessons; the `e2e-pages` jobs keep their own
-  division of the built-site tests in `tests/e2e/shards.json`), each
-  executing at most 32 lessons twice and reproducing them against its
-  own render, and an `assemble` job after the lesson shards renders every
-  page from their executed results without executing a scientific cell
-  of any lesson (it runs only the context cells of ADR 014 decision 9,
-  if F61 keeps them as executed cells, and its runner holds the Lean
-  build record they read), checks
-  the determinism of that render on its own machine, requires that each
-  lesson page equals the page its lesson shard reproduced, and uploads
-  the one site; the `e2e` jobs then wait for `assemble`. At 110 lessons
-  that is four lesson shards; the script derives the number from the
-  lesson count and a test keeps the workflow's lesson shards equal to it.
-  (F113's design, paused since 2026-10-15 and not in the workflow: a full
-  run is one `build` job, at 150 minutes up to 127 lessons since the
-  owner's decision of 2026-11-15, Issue #543.)
-- **verify** (always, also after a failure): passes only when every job
-  above succeeded.
-- **deploy job** (only `push` to `main`, after verify succeeds): publish the
-  uploaded artifact with the GitHub Pages actions. Permissions: `pages: write`
-  and `id-token: write` only. No long-lived credentials.
-
-`verify` is the one required status check in the `main` ruleset. No path
-filters: every pull request runs every check, and every group of checks
-runs in exactly one job. In the final curriculum (ADR 014, F61) a pull
-request run retrieves the base published by the latest successful run on
-`main` (the executed results of every lesson, their input digests, and the
-identity of the checks) with a read-only permission on earlier runs. It
-accepts the base only when the run that produced it is a `push` run on
-`refs/heads/main` whose `verify` concluded with success, established from
-that run's recorded event, branch, and conclusion and never from the
-artifact's name or recency, since pull request runs upload artifacts too;
-the base's contents are data, and nothing in it is executed or read as
-configuration. The lesson checks of the `build` and `e2e` jobs run on the lessons and
-pages the verification script selects from it; when the checks themselves
-changed, when a shared input changed, or when a lesson's inputs cannot be
-followed, the pull request is a full run. A run on `main` runs without a
-base, verifies everything, and publishes the next base after `verify`
-passed.
-
-Budget (required by the requirements; rationale in ADR 003):
-
-| Measure | Budget |
-|---|---|
-| Typical pull request, warm caches, wall clock | 20 minutes or less, with a base (ADR 014), by the owner's decision of 2026-10-14 (ADR 015, requirements decision 34; 12 minutes before it); 15 minutes is a non-blocking target, and every measurement records the duration and whether the target was met; the acceptance criterion of F61 at the lesson count of its day and projected to 110 lessons |
-| Cold caches (for example after a Mathlib bump) | 25 minutes or less, for a pull request |
-| Run on `main`, or any full run | Verifies everything; grows with the curriculum; no wall-clock budget, but every job of it fits the job timeout at 127 lessons, the complete planned curriculum (ADR 014, decision 7; 110 lessons before the owner's decision of 2026-11-15, Issue #543) |
-| One job of a full run | 35 minutes with cold caches, leaving 10 minutes of the timeout for a runner slower than any measured (history: the 35-minute budget is the planning budget of a typical full run; the 45-minute timeout it was set against is superseded: the `build` job has a timeout of 150 minutes up to 127 lessons since the owner's decision of 2026-11-15, 120 minutes up to 110 lessons from 2026-11-04, 90 minutes from 2026-10-24); a shard of the build holds at most 32 lessons, about 27 minutes at 41 seconds per lesson over about 5 minutes of fixed cost, both derived from the slowest run F58 measured (the cold `build` job, 20 min 27 s at twenty-two lessons), so about 8 minutes under the budget on that runner; the shard size is confirmed or lowered by the per-lesson cost F61 and F113 measure on the slowest runner of their runs (ADR 014, decisions 7 and 11; F113). Since 2026-10-15: F113 is paused, the one `build` job carries thirty-two lessons in 21 to 31 minutes (measured, below), and the timeout and lesson count of an exceptional full run are the owner's decision on F118's record (requirements, unresolved question 10) |
-| Job timeout | 45 minutes per job; 60 minutes for the job `code` since the owner's decision of 2026-12-07 (Issue #695: the unit suite took 31 to 37 minutes on `main` and was cancelled at the 45-minute limit at about 92 % of `tests/unit` on pull request #692; splitting the unit tests over several jobs is a later follow-up); and for the one `build` job of a full run 150 minutes since the owner's decision of 2026-11-15 (Issue #543, requirements question 23: fourteen push runs on `main` at 109 lessons, 2026-11-13 to 2026-11-15, took 52 to 93 minutes in the `build` job, median 69, the slowest 78 % of 120, and 127 lessons are projected at about 108 minutes, a projection, a margin of about 42 minutes; the owner's interim full-run gate: up to 127 lessons, the lessons needed to complete the planned curriculum, as a planning boundary that no check enforces; capacity is reassessed before the next lesson batch if a complete run on `main` approaches 125 minutes, repeated runs show too little margin, or verification failures point to a capacity problem; the accepted cost is a run on `main` of up to about 150 minutes and a later publication after a merge, while pull requests are not affected; the run IDs and the derivation of 127 are in `docs/release-readiness.md`, "Capacity at 109 lessons: the timeout raised to 150 minutes"); 120 minutes from 2026-11-04 (Issue #373: a complete run on `main` at 94 lessons, `683a8b3`, took 75 minutes in the `build` job, 83 % of 90, and 110 lessons were projected at about 88 minutes; up to 110 lessons, with the re-decision point of a run approaching 100 minutes; superseded history); 90 minutes from 2026-10-24 (Issue #278, decided again earlier at a run approaching 80 minutes; superseded history); 60 minutes from 2026-10-15, approved for up to 45 lessons and, by the decision of 2026-10-21, for up to 64 lessons (superseded history); 30 in ADR 003; raised by the owner on 2026-10-11, kept by ADR 012, decision 9, and by ADR 014, decision 7, which bounds a full run with shards instead of raising it); unchanged by ADR 015; the timeout of the one job of an exceptional full run is reconsidered from measurements under ADR 017 and unresolved question 10 |
-| Unit tests | 2 minutes or less |
-| Lean build after the Mathlib cache is in place | 3 minutes or less |
-| One lesson page, executed | A warning from 30 seconds; a failure at the 60-second default limit (ADR 020 decision 6, addendum 2026-11-05) |
-| One full site build | 3 minutes or less |
-
-Mathlib is never compiled from source in CI; if its cache cannot be fetched
-the job fails (ADR 003, decision 4).
-
-**Measured state (F58, 2026-10-12).** With twenty-two lessons a run takes 18
-to 25 minutes in parallel jobs, against 31 to 43 minutes in the single job
-before; the runs are in `docs/release-readiness.md`, "Parallel jobs (F58)".
-Both responses of ADR 003, decision 6, are applied (F10 made checks cheaper,
-F58 runs them in parallel jobs behind the one required check, ADR 012), and
-the wall clock is still over the budget of 12 minutes (the budget of that
-date; 20 minutes since ADR 015): every lesson is
-executed three times in a run, and the comparisons of bytes with the built
-site have to run on the machine of the build. The project owner decided on
-2026-10-12 that the 12 minutes become an acceptance criterion of the feature
-that makes verification proportional to what a pull request changes (ADR
-012, decision 8): that feature is F61, with ADR 014 as its decision record,
-and it precedes the first block of new lessons. Until then every page adds
-to the executed and checked time, and the per-check budgets stay the guard.
-The `build` job of a full run, which holds the three executions of every
-lesson, took 20 min 27 s with cold caches at twenty-two lessons; at the
-measured cost it leaves the full-run budget of 35 minutes at about 40
-lessons and would need about 80 minutes at 110. F113 splits it into
-same-machine lesson shards before the lesson count reaches the lesson-shard
-size of 32;
-F61 records the projection and the count.
-Dropping a check, adding path filters, or moving a check to a schedule
-stays unavailable: ADR 014 selects by content, in the verification script,
-and fails safe.
-
-**Measured state (F61 and the full runs at thirty-two lessons,
-2026-10-15).** With a base, a pull request that changes one lesson took
-13 min 50 s to 14 min 43 s with twenty-two lessons (three measurement pull
-requests of 2026-10-14, `docs/release-readiness.md`), against 22 min 56 s
-and 25 min 00 s without a base: all three inside the 20-minute budget of
-ADR 015 and under its 15-minute target, by 17 to 70 seconds. The three
-ran at the same time on separate runners, not consecutively, so the
-record of three consecutive runs that F61 criterion 1 asks for is still
-owed (ADR 015, "Consequences"). What remains is fixed cost: about 100 s of
-runner preparation in each of eight jobs, the Lean build in full, and the
-checks that are not per lesson, of which `integration` (10 min 48 s to
-14 min 29 s) is the longest job. The full run on `main` with thirty-two
-lessons (runs 38621916706, 38639021950, 38659296393, and 38687330455 of
-2026-10-14 and 2026-10-15, read from the Actions API; cache state not
-read) took 27 min 20 s to 40 min 48 s wall clock with a `build` job of
-21 min 07 s to 31 min 15 s, within the 35-minute planning budget and the
-45-minute timeout on those runners; the variation between runs of one
-size exceeds the growth from 28 to 32 lessons, so the cost per lesson is
-left to F118 to separate. The roadmap's full-run gate (no lesson feature
-past 32 lessons before F113) is reached with F113 paused; the interim
-gate is the owner's decision under unresolved question 10 on F118's
-record (decided the same day: 60 minutes for the one `build` job, up to
-45 lessons, so the 32-lesson sentence is history). The `build` job of a full run executed every lesson in the site
-build, in the determinism build, in the build of the preview test
-(`test_a_second_build_gives_byte_identical_previews`, a third build
-through the same helper), and in the reproduction in a fresh clone: four
-executions, where ADR 014 counts three. F118 found the third build a
-duplicate of the determinism check with identical coverage, and F119
-removed it with a regression test (2026-10-15): a lesson executes three
-times in a full run since, and F119 also divided the `integration` job
-(10 min 48 s to 16 min 08 s, the longest fixed job) into three parts. The
-measurement after the change (three consecutive one-lesson pull requests
-against ADR 015, one full run) is owed and goes to
-`docs/release-readiness.md`. The experiment check of F117 (ADR 016
-decision 4) would be a fourth execution: its expected cost on the `build`
-job is derived from the reproduction time (about 11 min 13 s for
-thirty-two lessons in one fast run, execution and render together; the
-check repeats the execution, not the render) and not measured; its
-preconditions (the owner's interim timeout, F119's consolidation) hold,
-and the first full run after it is measured (F117 criterion 8). The first
-run on `main` after the merge of F117 (39010505705, 2026-10-17; cache
-state not read) had a `build` job of 17 min 11 s with the experiment check
-in it and failed in the `code` job on a stochastic unit test of the gas
-lesson (Issue #206), so it published no base and deployed nothing; the
-record of F117's criterion 8 is the first passing full run after the
-switch.
+- **One workflow**, on every `pull_request` and every `push` to `main`. The
+  jobs that run checks (`code`, `workflow`, the three `integration-*` jobs,
+  and `build`) start together; the three `e2e` jobs wait for `build`. Each
+  prepares only what its checks need and runs
+  `./scripts/verify.sh --all --only <groups>`; every group runs in exactly
+  one job (ADR 012). Workflow-level permissions: `contents: read`.
+- **The comparisons of bytes stay in `build`** (the determinism build and
+  the reproduction of every lesson), which needs the machine of the build
+  (ADR 012 decision 4). `build` uploads the site with the checksums of its
+  files; the jobs after it compare the downloaded site with them before
+  they check it.
+- **`verify`** runs always, also after a failure, and passes only when
+  every needed job succeeded. It is the one required status check of
+  `main`. No path filters: every pull request runs every check.
+- **`deploy`** runs only on a `push` to `main` after `verify` succeeded
+  and publishes exactly the uploaded artifact, with `pages: write` and
+  `id-token: write` only and no long-lived credential; `base` publishes
+  the collected base.
+- **The base** (ADR 014, ADR 020 decision 7). A pull request run retrieves
+  the base of the latest `push` run on `refs/heads/main` whose `verify`
+  succeeded, established from that run's recorded event, branch, and
+  conclusion and never from an artifact's name or recency; the base's
+  contents are data, never executed or read as configuration. The lesson
+  checks run on the lessons the verification script selects from it; a
+  changed check, a shared input, or a lesson whose inputs cannot be
+  followed gives a full run. A run on `main` takes no base, verifies
+  everything, and publishes the next base after `verify` passed.
+- **Mathlib is never compiled from source in CI**; if its cache cannot be
+  fetched the job fails (ADR 003 decision 4).
+- **Budgets are measurements, not gates.** An exceeded wall-clock budget
+  is a measurement for the owner's decision, never a failed gate and never
+  met by changing scientific content (ADR 020 decision 6); dropping a
+  check, adding path filters, or moving a check to a schedule stays
+  unavailable (ADR 003 decision 6, ADR 017 decision 8). The page, payload,
+  and data budgets the checks enforce are listed in `docs/process.md`,
+  "Budgets".
+- **The lesson shards of ADR 014 decision 11 (F113)** are paused since
+  2026-10-15 and not in the workflow: a full run is the one `build` job
+  (`docs/process.md`, "Proposals, not rules").
 
 ### Verification simplification under review (four workstreams, requirements decision 35, ADR 017 proposed)
 
-This section is a target under review, not a description of the
-repository, and it becomes one only if the owner accepts ADR 017 on the
-evidence of F118 and F120. Until then every push to `main` executes and
-checks every lesson (ADR 014 decision 4, invariant I26). **Paused since
-2026-10-19** (change cycle `risk-proportionate-workflow`, requirements
-decision 39, ADR 020 decision 8): ADR 017 decisions 1 to 6 and 9 are not
-justified by lead-time evidence and stay proposed; F120 is finished (its
-evidence in `docs/incremental-main-evidence.md`, pull request #224, Issue
-#196 closed), F121 is not started, F113 stays paused and open, and they
-are reopened only at the owner's triggers (since the decision of
-2026-11-15, Issue #543, the `build` job at 150 minutes for up to 127
-lessons: capacity reassessed before the next lesson batch if a complete
-run on `main` approaches 125 minutes, repeated runs show too little
-margin, or verification failures point to a capacity problem; F113 a
-possible next step, F121 and ADR 017 not approved by it; the former points
-of 42 and 44 lessons, of 55 and 60 lessons, of 75 and 95 lessons or a run
-approaching 80 minutes, and a run approaching 100 minutes under the
-decision of 2026-11-04, are superseded history). Decisions 7 and 8, accepted and applied, are the tiers the
-workflow uses.
+ADR 017 decisions 1 to 6 and 9 (incremental `main` from a chain of
+verified bases; an exceptional full run) are proposals, paused by ADR 020
+decision 8 and not approved (`docs/process.md`, "Proposals, not rules";
+requirements, question 9). Until the owner accepts them every push to
+`main` executes and checks every lesson (ADR 014 decision 4, invariant
+I26). The evidence of F120 is `docs/incremental-main-evidence.md`; the
+chain's provenance format is prototyped in
+`src/pbc/authoring/provenance.py`, which nothing calls. If the proposal is
+ever accepted, the weaker guarantee it states for the owner holds: an
+inherited result was executed on an earlier commit of `main` with
+byte-identical inputs under the same checks and recorded environment, not
+on the published commit, and a selective run that passes is not evidence
+that a full run on the same commit would.
 
-- **Incremental `main` from a chain of verified bases** (ADR 017 decisions
-  1 to 5; F120 for the evidence, F121 for the delivery; the evidence of
-  F120 is `docs/incremental-main-evidence.md`, and the chain's provenance
-  format is specified and prototyped in `src/pbc/authoring/provenance.py`,
-  which nothing calls). A push to `main`
-  retrieves the previous verified base of `main` under the same provenance
-  rule as a pull request and inherits a lesson's executed results only when
-  its input digest, the check identity, and an execution-environment
-  identity (runner image, pins, browser, fonts and system libraries,
-  locale, CPU model and flags, as the evidence classifies them) equal the
-  base's; anything that cannot be established executes; a shared input, a
-  changed check, an unreadable base, or a lesson without a digest executes
-  everything. Every page is rendered and checked on the current commit;
-  the site's provenance record names, per lesson, the run and commit that
-  executed its results; `deploy` publishes exactly the verified artifact.
-  A chain restarts from a complete execution, expires with the artifact
-  retention, and is bounded in age and depth by values the owner approves.
-- **An exceptional full run** (ADR 017 decision 6): one `build` job,
-  invocable by a manual dispatch and automatic whenever reuse cannot be
-  established or the pins, the image, or the checks changed, under a
-  timeout the owner approves from measurements at the lesson count of the
-  day; lesson shards only if measurements, reliability, or a latency
-  requirement demonstrably justify them; no scheduled audit unless the
-  owner approves one on its stated defect, cost, and residual risk.
-- **Proportional local verification by agents** (ADR 017 decision 7,
-  **accepted 2026-10-15 and applied by F119**; the paragraph "Three local
-  tiers" under "Inside one verification run" describes the repository),
-  in three tiers that the selection decides. For an ordinary change, the
-  targeted run, an option of `./scripts/verify.sh`: the checks that need
-  no site build, the experiment check and the single-page render of the
-  changed lessons, the Lean build for changed proofs, and the computation
-  of the selection CI will make from a base fetched read-only from the
-  latest successful run on `main`; it builds no site, runs no determinism
-  build and no built-site check, and without an acceptable base it
-  reports that CI will run everything instead of selecting. For a change
-  that alters what other pages display of a lesson (the front matter of
-  the path and the headers, a new lesson), `./scripts/verify.sh --base`,
-  which renders every page from the base's results and checks the pages
-  whose bytes differ. For the change types no selection bounds (the
-  shared inputs of ADR 014 decision 4 and the files of the check
-  identity), the full `./scripts/verify.sh`. The finish and the review of
-  a feature record the tier, its pass, and with a base the base and the
-  selection; `./scripts/verify.sh` without options still runs everything,
-  and CI builds and validates the publishable site on every run and stays
-  the publication gate. Decisions 7 and 8 do not depend on incremental
-  `main`, and ADR 017's status provides for their separate acceptance on
-  F118's evidence (a dated status line naming the accepted decisions and
-  the evidence). Decision 7 amends on acceptance ADR 012 decision 1 (a
-  partial run verifies nothing and records nothing; a run without
-  options is what a developer and the review workflow run), ADR 005
-  decision 3, and ADR 003 decision 1 as ADR 005 decision 5 restates it
-  (every product check runs locally on every run): a recorded targeted
-  run becomes the finish and review evidence of an ordinary change,
-  while only a run without options is a verification of the content.
-  Since the acceptance, `scripts/finish-feature.sh`,
-  `scripts/review-feature.sh`, and `scripts/apply-triage.sh` gate on
-  `./scripts/verify.sh --reuse --targeted`.
-- **Removals by coverage only** (ADR 017 decision 8, **accepted 2026-10-15
-  and applied by F119**; F118 for the evidence): the preview test's third
-  build is consolidated into the determinism check with a regression test,
-  `integration` is divided into three parts that run every test once, and
+Decisions 7 and 8 were accepted on 2026-10-15 and applied by F119:
+
+- **Proportional local verification** (decision 7): the targeted run, the
+  run with `--base`, and the full run, which the selection decides
+  ("Three local tiers" under "Inside one verification run";
+  `docs/process.md`, "The verification entry point and its tiers"). The
+  finish, the review, and the triage gate on
+  `./scripts/verify.sh --reuse --targeted`; a run without options still
+  runs everything and is the only verification of the content; CI builds
+  and validates the site on every run and stays the publication gate.
+- **Removals by coverage only** (decision 8): the preview test's third
+  build went into the determinism check with a regression test,
+  `integration` runs in three parts that run every test once, and
   `tests/integration` left the check identity with a completeness test;
-  the other inputs of the identity stay, as the audit showed they affect
-  two or more domains or certify reused pages; no independent scientific
-  check is removed.
-- **The weaker guarantee**, stated in ADR 017 for the owner: an inherited
-  result was executed on an earlier commit of `main` with byte-identical
-  inputs under the same checks and recorded environment, not on the
-  published commit; an input the digest does not follow, or an
-  environment difference the identity does not capture, is caught when
-  the lesson next executes rather than at every merge; a selective run
-  that passes is not evidence that a full run on the same commit would.
-
-Per-page and per-lesson budgets that the next phase adds:
-
-| Measure | Budget | Checked by |
-|---|---|---|
-| Executed time of a measured-data lesson page | As any lesson: a warning from 30 seconds, a limit of 60; the sample size is chosen for it | Site build (F51) |
-| Committed dataset sample | 2 MB per file, 8 MB per dataset, 32 MB for all of `data/samples/` | Dataset check (F50, ADR 007) |
-| Initial payload of a page (HTML, CSS, fonts, static figures, embedded widget data), measured for the page opened on its own, so shared files count for every page | 3 MB transferred | Built-site check (F44) |
-| The Learning path page together with the preview of every lesson it shows | 4 MB (the decision of 2026-10-23, Issue #264; 3 MB before that). With PNG previews the page measured 4,022,544 bytes at 75 lessons, and the budget was 4.5 MB for a time (owner's decision of 2026-10-28, Issue #318). Issue #319 measured what contributes and made the previews lossless WebP, every pixel kept in about half the bytes: at 74 lessons the page is 2,089,970 bytes (HTML about 741 KB; the shared style sheets, scripts and fonts the rest) and its previews 1,038,930 bytes (1,893,798 as PNG), 3,128,900 in all; each lesson adds about 7 KB of HTML and 14 to 16 KB of preview, about 3.9 MB at 110 lessons. The budget is a fixed number, not one that grows with the lesson count. Every other page keeps the 3 MB above | Built-site check (F63) |
-| Search index (`search.json`), fetched when a reader searches | 3.5 MB uncompressed, for the planned curriculum (derivation and checkpoints below) | Built-site check (F41) |
-| Optional data a page loads on demand (animation frames, field data, the short motion clips of the video-reasoning lesson) | 3 MB per page, from the site's own origin, only after a user action, never required to read the page | Built-site check (F43) |
-| Reference artifact of an optional tool (a mesh, a reference solution, a reference waveform), as a `modelled-reference` sample | The sample caps above | Dataset check (F50, ADR 007) |
-| Everything a page can load | 5 MB | Built-site check (F43) |
-| The self-hosted fonts of the atelier, counted in the initial payload of every page (scientific atelier, ADR 018) | Within the 3 MB above, with the sizes of the complete initial page recorded; a face that does not fit is subset or dropped | Built-site check (F123) |
-| The map enhancement of the atlas: its modules and anything it loads after a user action, measured apart from the page's initial payload (scientific atelier, ADR 018) | What loads with the page within the initial budget; on-demand data within the on-demand budget, from the site's own origin | Built-site check (F126) |
-
-Derivation of the search index budget (owner's decision of 2026-10-19,
-Issue #223). The index holds the prose of the pages, not their code (F41), and
-no longer the Learning path page, which is navigation and repeats the lesson
-summaries (`site/search-index.py`). A lesson adds 20.6 KB on average (mean of
-38 lessons; median 19.6, p90 33.1, maximum 38.7 KB). The planned 119 lessons
-at the mean are 2.79 MB with the Learning path page and about 2.53 MB without
-it, so the budget of 3.5 MB leaves a margin of 38 percent. The pessimistic
-case, every lesson as large as the p90, is 4.0 MB without the Learning path
-page and exceeds the budget, which is why the checkpoints below exist. Search
-time, measured with Quarto's Fuse options (`ignoreLocation: true`,
-`threshold: 0.1`) on arm64 Node 22, grows about 39 ms per MB: the median query
-takes 37 ms at 0.94 MB, 77 ms at 2.0 MB, 106 ms at 2.75 MB, 137 ms at 3.5 MB;
-that is 98 ms at the expected size and 137 ms at the budget. Parsing the JSON
-takes at most 6 ms, and the transfer is about a quarter of the file (gzip
-264 KB at 947 KB). A phone is assumed to be 4 to 6 times slower; that is not
-measured.
-
-Checkpoints: measure the index and the projection to 119 lessons again at 60
-lessons and at 90 lessons. If the projection exceeds the budget, the owner
-decides before it is reached between a summary index (titles, headings and the
-beginning of each section, which would change the F41 criterion that a query
-finds a lesson by a term in its body) and a further increase of the budget.
+  no independent scientific check is removed.
 
 ### The verification matrix and the risk-proportionate workflow (risk-proportionate workflow, requirements decision 39, ADR 020)
 
-The current rules of the workflow are stated in `docs/process.md`; this
-section records how they came about and what a verification executes.
+The rules of the workflow are stated in `docs/process.md` ("Risk levels",
+"Evidence: the completion record", "Review, triage, and the commit", "The
+owner's approval and the merge"); this section is the standing reference
+of what a verification executes (ADR 020) and of the invariants of the
+workflow.
 
-This section is the standing reference of what a verification executes
-and of the rules the agent workflow follows in proportion to the risk of a
-change. The matrix describes the repository; the workflow rules are a
-target until F130 and F131 deliver them, and features in progress finish
-under the contracts they started with, except that the protected list of
-`.agents/policies/guardrails.conf` and the code-owner rule apply at the
-merge gate to every pull request finished after F130's merge, because
-the gate reads the list from the base branch and GitHub enforces the
-rule at the merge (ADR 020, Status). On 2026-10-19 the owner accepted, by
-approving the round 4 revision of this planning's review (11:42 UTC),
-that the merge approval gate is the one exception to the rule of
-requirements decision 39 that a feature in progress finishes under the
-contracts it started with; the requirements are not edited for it (ADR
-020, Status).
-
-**The verification matrix**, read from `scripts/verify.conf`,
-`scripts/check-determinism.sh`, `tests/e2e/test_lessons.py`, and the CI
-logs of the run on `main` 39079012220 (2026-10-17, 38 lessons, 29 min 12 s
-from creation to deployment). In a full run every lesson is executed five
-times, three of them inside a page:
+**The verification matrix.** In a full run every lesson is executed five
+times, three of them inside a page (read from `scripts/verify.conf`,
+`scripts/check-determinism.sh`, and `tests/e2e/test_lessons.py`):
 
 | Execution of a lesson | Check (`scripts/verify.conf`) | Job | Where |
 |---|---|---|---|
@@ -2552,166 +2356,76 @@ times, three of them inside a page:
 | The experiment, run through the learner path in a fresh clone and compared with the built page's figures and numbers | `site-checks-reproduction` (the experiment check, `same_machine`) | `build` | The experiment entry point |
 | The experiment, in the unit test of its entry point | `unit-tests` | `code` | The unit tests |
 
-Measured on that run (job start to job end): `build` 20 min 40 s, of
-which the reproduction is 9 min 35 s (from the CI logs as the change
-request read them; not re-read by this planning); `code` 4 min 00 s;
-`workflow` 4 min 14 s; the three `integration` jobs 6 min 17 s to 9 min
-18 s, 22 min 02 s in all; the three `e2e` jobs 4 min 26 s to 8 min 02 s,
-17 min 20 s in all. Run in parallel, the critical path of CI is `build`
-and then the `e2e` jobs; run sequentially on one machine, a complete
-verification is about 68 minutes (about 4 `code`, 4 `workflow`, 22
-`integration`, 21 `build`, 17 `e2e`), and `./scripts/verify.sh --only
-code,integration-other` about 13. The eight complete runs on `main` from
-2026-10-17 to 2026-10-19 at 38 lessons took 29 to 39 minutes of wall
-clock, below the 45-minute trigger of the owner's re-assessment. A
-targeted run (`./scripts/verify.sh --targeted`, the groups `default` and
-`code`) performs, for each selected lesson, a single-page render and the
-lesson's experiment in a fresh clone through `lesson-pages` (comparable
-to the third and fourth rows, but against the working tree and outside
-`site-checks-reproduction`) and the unit tests of the fifth row; it
-performs no site build, no determinism build, and no check of a built
-site. A run with `--base` performs every row for the selected lessons and
-renders the rest from the base.
+A targeted run (`./scripts/verify.sh --targeted`, the groups `default`
+and `code`) performs, for each selected lesson, a single-page render and
+the lesson's experiment in a fresh clone through `lesson-pages`
+(comparable to the third and fourth rows, but against the working tree
+and outside `site-checks-reproduction`) and the unit tests of the fifth
+row; it performs no site build, no determinism build, and no check of a
+built site. A run with `--base` performs every row for the selected
+lessons and renders the rest from the base.
 
-**Three risk levels** (ADR 020 decision 1). Every change carries the
-highest of: the minimum its paths imply (Level 1: documentation and
-process files outside the ADRs and the planning documents, such as
-`.agents/plans/`, handoffs, and summaries; Level 2: lessons, `src/`,
-tests, and scripts that are not Level 3; Level 3: the paths ADR 020
-decision 1 names directly as the one authoritative list: the ADRs; the
-planning documents `docs/PROJECT_REQUIREMENTS.md` and `docs/roadmap.md`;
-the CI workflows and `.github/CODEOWNERS` itself; the gate (the workflow
-scripts and `scripts/lib/`, the reviewer contract
-`.agents/prompts/reviewer.md`, the schemas, the policies, `AGENTS.md`,
-`.agents/agents.conf`, `scripts/verify.sh`); the triage of a review
-(`scripts/triage-review.sh`, `scripts/apply-triage.sh`); the four check
-scripts (`scripts/check-lean.sh`, `scripts/check-lesson-pages.sh`,
-`scripts/check-determinism.sh`, `scripts/fetch-built-site.sh`); the
-digest, the selection, and the execution store
-(`src/pbc/authoring/digest.py`, `src/pbc/authoring/selection.py`,
-`src/pbc/authoring/store.py`); the base and its provenance
-(`scripts/fetch-base.sh`, `scripts/collect-base.sh`,
-`src/pbc/authoring/provenance.py`); the build and the deployment
-(`scripts/build-site.sh`, `src/pbc/authoring/lean.py`, the deploy job);
-the skills `.agents/skills/`;
-and the approval requests `.agents/approvals/`, which are code-owned
-but do not count in the path minimum, so that a request never raises
-the level of the change it belongs to. By the addendum of 2026-11-08 to
-that decision (Issue #412) this document and the other prompts are
-sensitive, not protected, and Level 2 by path: an ordinary change to them
-gets an independent review, and a trigger in their content makes the
-change Level 3. By the addendum of 2026-11-10 to that decision (Issue
-#465, D1 to D7 of #446) the triage scripts, the four check scripts, the
-execution store, and the Lean reader join the list; `scripts/verify.conf`
-leaves it and is read by the builtin rule of `scripts/lib/guardrails.sh`
-(an added check sensitive and Level 2 by path, a changed or removed line
-protected and Level 3); and `src/pbc/authoring/evidence.py`,
-`src/pbc/data/check.py`, `src/pbc/skills.py`,
-`src/pbc/verification/checks.py`, `tests/e2e/conftest.py`, and
-`data/registry/` are sensitive, Level 2 by path. On 2026-10-19
-`.agents/policies/guardrails.conf` protects only `scripts/verify.sh`
-beyond its always protected set and lists this document as sensitive;
-F130 brings its protected list in line with the ADR's list, so that
-"the protected paths of `guardrails.conf`" in the requirements is that
-list from F130's merge); any escalation trigger its nature
-hits wherever the files are (a changed scientific claim, which is a
-change to or a removal of a claim `main` already publishes, so that a
-new lesson's own claims leave it at Level 2 with independent scientific
-review; weakened test strength; security; a verification guarantee;
-dependency selection); and
-the level the agent or the reviewer assesses. The scripts detect the
-mechanically detectable triggers on the diff, among them a removed or
-changed `{.claim ...}` span or div of a published page, compared as its
-text with the whitespace normalised (ADR 020, the addendum of 2026-11-10
-to decision 1); the agent names the rest in
-the completion record; the independent reviewer assesses them with the
-impact classification it already fills. A level is raised at any time and
-lowered only by the owner's authorization verified at the merge gate: an
-authorization may lower a trigger reading or an assessed level, never
-the path minimum, which GitHub enforces through `CODEOWNERS` whatever is
-recorded; the change keeps its required level at finish, review, triage,
-and verification until the owner's explicit word names the level
-requested, the scripts then record the required level, the requested
-level, and the head, the identity's approving review of that head is the
-verification, and a refused lowering is redone at the required level
-before the merge.
+**Risk levels** (ADR 020 decision 1, its addenda of 2026-11-08 and
+2026-11-10; `docs/process.md`, "Risk levels"). Every change carries the
+highest of the minimum its paths imply (the protected paths of
+`.agents/policies/guardrails.conf` and the builtin list of
+`scripts/lib/guardrails.sh` are Level 3; this document and the prompts
+other than the reviewer contract are sensitive and Level 2), the
+escalation triggers its nature hits wherever the files are (a changed or
+removed scientific claim that `main` publishes, weakened test strength,
+security, a verification guarantee, dependency selection), and the level
+the agent or the reviewer assesses. A level is raised at any time and
+lowered only by the owner's authorization verified at the merge gate,
+never below the path minimum, which GitHub enforces through `CODEOWNERS`.
 
 **The evidence lifecycle** (ADR 020 decision 2). The completion record
 stays the single record; each criterion names the gate that clears it
 (`implementation`, `pr_ci`, `owner_approval`, `post_merge`) and is `met`,
 `not_met`, `not_applicable`, or `pending` for one of the last three
-gates. `complete` means every criterion met. Ready for a pull request,
-ready for merge, and done are derived from the record, never stored. A
-record whose only unmet criteria are pending for later gates is committed
-and published without an owner exception, its pull request does not close
-the Issue, pending CI blocks the merge and not the publication, and
+gates. `complete` means every criterion `met` or `not_applicable`
+(requirements decision 39 as amended by decision 45 (d)). Ready for a
+pull request, ready for merge, and done are derived from the record,
+never stored. A record whose only unmet criteria are pending for later
+gates is committed and published, its pull request does not close the
+Issue, pending CI blocks the merge and not the publication, and
 outstanding post-merge evidence keeps the Issue open and never blocks the
 merge.
 
-**Owner approval at the merge gate** (ADR 020 decision 3, mechanism A of
-the change request). A Level 3 change and a lowered level need an
-approving review of the pull request by a second GitHub identity that
-only the owner holds, naming the head it applies to; the ruleset of
-`main` requires a code-owner review with zero required approving reviews,
-and `.github/CODEOWNERS` assigns the Level 3 paths of ADR 020 decision 1
-to that identity, among them the approval requests
-`.agents/approvals/<issue>.md` (a committed request that a Level 3 change
-by trigger or assessment, and every lowering request, writes so that the
-pull request touches a code-owned path; for a lowering it names the
-required level, the level requested, the reason, and the owner's word
-that let the agent proceed, and it is never read by a script as the
-owner's decision) and `.github/CODEOWNERS` itself,
-so that the code-owners file cannot change without the identity. GitHub
-refuses the merge without it; the workflow scripts only record what is
-required and the head it applies to, and no script accepts an
-agent-written assertion, a comment or review by the agent's own login, a
-file, a flag, or a statement in chat as the owner's approval. The owner
-creates the identity, changes the ruleset and `CODEOWNERS`, and verifies
-the setup with a test pull request; until then the present practice
-continues (the owner's explicit word in the conversation, naming the
-head). On 2026-10-19 the ruleset `protect main` requires a pull request
-with zero approving reviews and no code-owner review, the check `verify`,
-and has no bypass actors, and `CODEOWNERS` names only the owner's login.
+**Owner approval at the merge gate** (ADR 020 decision 3, mechanism A).
+A Level 3 change and a lowered level need an approving review of exactly
+the head of the pull request by a second GitHub identity that only the
+owner holds; `.github/CODEOWNERS` assigns the Level 3 paths, among them
+the approval requests `.agents/approvals/<issue>.md` and the code-owners
+file itself, to that identity, and the ruleset of `main` requires a
+code-owner review with zero required approving reviews. GitHub refuses
+the merge without it; no script accepts an agent-written assertion, a
+comment or review by the agent's own login, a file, a flag, or a
+statement in chat as the owner's approval. Until the owner has set this
+up (`docs/process.md`, "The owner's approval and the merge"), the present
+practice is that only the owner initiates and authorises a merge,
+possibly through `scripts/merge-feature.sh`, which merges only on
+GitHub's decision and refuses every pull request that needs the owner
+(the owner's decision B2 of 2026-12-05, Issue #676; requirements
+decision 39 as amended by decision 45 (d)).
 
 **Review and verification in proportion to the level** (ADR 020
-decisions 4 and 5). Level 1: no independent review. Level 2: an initial
-full review, then a traceable chain of delta reviews (each recording the
-tree it compared against and the tree it reviewed; stable finding
-identifiers; the disposition of every earlier finding; a full review
-whenever the delta's reach is not certain: a Level 3 path, a trigger, a
-shared input, an exported interface, a file with an unresolved finding,
-or an undecidable importer search; no changed-lines threshold and no
-impact graph); minor and suggestion findings triaged mechanically with a
-follow-up Issue per deferral. Level 3: a full review in every round and a
-full triage per finding; intermediate fix rounds may run
-`./scripts/verify.sh --only <group>` for the groups their paths touch as
-feedback that is never evidence; the final acceptance is a complete
-verification of the final tree, a full review made after it (never one
-made with `--unverified`), and the full CI. At every level the tier of
-ADR 017 decision 7 applies, the targeted tier stays refused when the
-check identity differs, and CI runs everything on every pull request and
-push. The completion record and the handoff note are part of the review
-fingerprint.
+decisions 4 and 5). Level 1: no independent review. Level 2: a full
+review, then a traceable chain of delta reviews, with a full review
+whenever the delta's reach is not certain. Level 3: a full review in
+every round and a full triage; intermediate rounds take feedback from a
+partial run that is never evidence; the final acceptance is a complete
+verification of the final tree, a full review made after it, and the
+full CI. At every level the tier of ADR 017 decision 7 applies, the
+targeted tier stays refused when the check identity differs, and CI runs
+everything on every pull request and push. The completion record and the
+handoff note are part of the review fingerprint.
 
 **Budgets and the time log** (ADR 020 decisions 6 and 7). An exceeded
-wall-clock budget is a measurement for the owner at the chosen
-re-assessment points (since the owner's decision of 2026-11-15, Issue
-#543, the `build` job at 150 minutes for up to 127 lessons: capacity
-reassessed before the next lesson batch if a complete run on `main`
-approaches 125 minutes, repeated runs show too little margin, or
-verification failures point to a capacity problem, with the job's duration
-and the run's total duration reported separately; the former points of 42
-and 44 lessons, of 55 and 60 lessons, of 75 and 95 lessons or a run
-approaching 80 minutes, and a run approaching 100 minutes under the
-decision of 2026-11-04, are superseded history); it starts no
-mandatory optimisation and never changes scientific content; hard checks
-keep failing, with the table of limits `scripts/lesson-budgets.conf`: a lesson
-page that takes 30 seconds or more passes with a warning and one that takes
-its limit (60 seconds, or its own larger one) fails (addendum of 2026-11-05).
-`./scripts/verify.sh` appends one line per run (timestamp, tier, tree,
-duration, result) to a per-machine log outside the worktrees, never
-committed and read by no gate; `scripts/fetch-base.sh` does not fetch
-again when the latest accepted run on `main` is the one recorded.
+wall-clock budget is a measurement for the owner at the re-assessment
+points of `docs/process.md`; hard checks keep failing, with the table of
+limits `scripts/lesson-budgets.conf`. `./scripts/verify.sh` appends one
+line per run to a per-machine log outside the worktrees, never committed
+and read by no gate.
 
 **Unchanged, and Level 3 to touch** (ADR 020 decision 9): the complete CI
 run on every pull request and push, the aggregate required check `verify`
@@ -2720,9 +2434,7 @@ selection, the base provenance with the stamped ref of F61 M3 and the
 check identity with the safe fall-back to executing everything,
 independent review by a different model for Levels 2 and 3, no scientific
 check removed without coverage evidence, and the invariants I1 to I32. No
-new mandatory agent and no new mandatory reporting gate; the evaluation
-of the pilot (five features after F131, two after F130) reads existing
-artifacts and the time log.
+new mandatory agent and no new mandatory reporting gate.
 
 ### Deployment and recovery
 
@@ -2824,7 +2536,7 @@ Choices the requirements left to planning, and where they are settled:
 |---|---|---|
 | Site technology | Quarto, build-time execution, MathML equations | ADR 001 |
 | Generated artifacts: regenerate or commit | Regenerate on every build, never commit. Agent replay fixtures, the replay traces of a Part B product at its declared fixture location (ADR 022), dataset samples, provenance-registered authored interface-artwork SVGs and, since ADR 021, provenance-registered derived raster interface artwork (WebP, or PNG where recorded) under `site/assets/` are committed inputs, checked on every build | ADR 002, 004, 007, 018, 021, 022 |
-| CI time budget | 20 minutes typical for the wall clock of a pull request run with warm caches, 15 minutes as a non-blocking target (12 minutes until the owner's decision of 2026-10-14), 25 minutes with cold caches, 45 minute timeout per job (30 in ADR 003, raised on 2026-10-11; `code` 60 minutes since 2026-12-07, Issue #695, and `build` as the row "Job timeout" gives it); parallel jobs behind one aggregate check | This document; ADR 003; ADR 012; ADR 015; F58, F61 |
+| CI time budget | A wall-clock budget for a typical pull request run with warm and with cold caches, a non-blocking target, and a timeout per job, with the numbers in `docs/process.md`, "Budgets" (their history in ADR 003, ADR 015, and `docs/release-readiness.md`); parallel jobs behind one aggregate check | `docs/process.md`; ADR 003; ADR 012; ADR 015; F58, F61 |
 | Python packages | NumPy, SciPy, Matplotlib, PyYAML, pytest, Ruff; minimal data readers of F50 in `pbc.data` (no new dependency), extended by F51 | Toolchains table |
 | Exact mechanics lesson list | Eight lessons in the MVP; 17 slots in the reference curriculum (final curriculum) | `docs/roadmap-history/overview.md`, "MVP lesson list"; `docs/roadmap.md`, "Slot mapping" |
 | Agent-based-modelling lesson in the MVP or after (unresolved question 4) | Delivered as F11 and included in the first release | `docs/roadmap.md`, `docs/release-readiness.md` |
@@ -2853,8 +2565,8 @@ Choices the requirements left to planning, and where they are settled:
 | The quieter site (decision 40) | A four-item menu with the secondary pages in the footer; the Course Atlas as twelve sequence cards with the open sequence's lessons, in native exclusive disclosures with one address module; the map's relationships as data on the lesson pages; Home as a landing page with a randomised hero from one data file and examples chosen by code; "Run the code" with three routes; "How we verify the science"; the glossary on demand and "Suggest an improvement" through GitHub's forms; the sequences' descriptions and illustrations in the atlas manifest | ADR 021; F132 to F135; "The quieter site" |
 | Visual freedom on non-lesson pages (decision 41) | Classes by claim; interface artwork as SVG or a committed derived WebP from a script, an author, or an image model, registered with origin, licence (none in the register for the files of the Home hero that `site/hero.yaml` declares, ADR 021 decision 2 as amended on 2026-11-12; the published hero image is under the site's content licence, CC BY 4.0, the owner's decision of 2026-11-13 on Issue #487), and master hash, admitted by the committed-artifact check only through its entry; committed rather than rendered at build time, with a regeneration check on demand where a script exists | ADR 021; I6; I30; F133 |
 | The textbook layer (decision 43) | Introductions at the flat address `/courses/<sequence-id>/`, generated from one prose file per sequence beside the atlas manifest; the learning journey in one prose file beside the manifest, used by About (by the atlas too until Issue #483); Home's copy in one file and its hero image, picked from four Part A illustrations until Issue #482, since then one illustration at three widths with `srcset` and no script, since Issue #487 the owner's double pendulum; pilot on mechanics and the law-discovery path after F136, the other sequences in four batch features with their own identifiers, the book review F160 with its identifier now; no new ADR, ADR 021 decision 4 amended by a dated note | `docs/roadmap-history/phase-10.md`; "The textbook layer" |
-| Teaching by construction (decision 44; amendments of decisions 32, 38, and 43 and of the UX expectation on displayed code) | The project-owned `pbc-physics-teaching` skill in the governed set, selected by a lesson feature's plan or its non-use recorded; didactic pilots on M1, M3, M5 and a source-only calibration on four archetypes before F116; exact source by default with exact selections, a generated signature, and executed teaching code as the only derived forms; one visible figure status and credit on the page with portable PNG provenance from the dataset card; a figure-style pilot on six classes; a compact header and reproduction disclosure; at most two F07 interactions; feature identifiers F164 to F179; U1's header before F127, and the figure pilot absorbing F129's scientific-figure pilot | ADR 023; I36, I37; "Teaching by construction"; `docs/roadmap-history/phase-11.md` |
-| Governed visual agent skills (decision 38) | Audited, pinned, project-local skills at `.agents/skills/`, a project-owned scientific-visualization skill, the planner, implementer, reviewer, and verification contract, bounded pilots, no mandatory review agent | ADR 019; I32; F122, F129 |
+| Teaching by construction (decision 44; amendments of decisions 32, 38, and 43 and of the UX expectation on displayed code) | The project-owned `pbc-physics-teaching` skill in the governed set, selected by a lesson feature's plan or its non-use recorded; didactic pilots on M1, M3, M5 and a source-only calibration on four archetypes before F116; exact source by default with exact selections, a generated signature, and executed teaching code as the only derived forms; one visible figure status and credit on the page with portable PNG provenance from the dataset card; a figure-style pilot on six classes (F170, which took the scientific-figure part of decision 38); a compact header and reproduction disclosure; at most two F07 interactions; feature identifiers F164 to F179; U1's header before F127 | ADR 023; I36, I37; "Teaching by construction"; `docs/roadmap-history/phase-11.md` |
+| Governed visual agent skills (decision 38) | Audited, pinned, project-local skills at `.agents/skills/`, a project-owned scientific-visualization skill, the planner, implementer, reviewer, and verification contract, no mandatory review agent; the bounded pilots retired (F129, requirements decision 45 (c)): the Diagram Design guidance is required wherever a conceptual diagram is produced, and F160 assesses every existing diagram under it | ADR 019; I32; F122 |
 | Fonts of the atelier | Self-hosted with their licences, counted in the initial payload, subset or dropped when they do not fit | This document; ADR 018; F123 |
 | Part B as four method paths ending in products (decision 42; amendments of decisions 23, 25, 26, and 31) | 34 core slots with new per-path labels, extension slots for the optional depth outside the 116 core slots, the kind `product capstone`, the migration by front matter, and the products as learner-run local applications in `pbc.products` and `products/` with a pinned starter, an instrument contract, an evidence contract, and an offline route verified in CI | ADR 022; this document, "Part B: method paths that end in local scientific products"; F136 to F155 |
 | Bounded optional hardware (amendment of decision 28) | Local, optional, first two capstones only, behind `pbc.instruments` with the safety envelope outside the model; one device after the feasibility spike and the physical pilot; Part A's labs unchanged | ADR 022; I34; F140 |
@@ -2914,11 +2626,11 @@ says so, with its date; the decisions of 2026-11-15 are Issue #543):
   The link is labelled accordingly (F08).
 - **Automated accessibility checks cover only part of WCAG 2.1 AA.** A manual
   audit is part of each release gate.
-- **Page time grows with content.** Every lesson may spend up to 60 seconds of
-  execution (a warning from 30 seconds, a failure at the 60-second default limit) and its share of the built-site checks; F58 ran the checks in
+- **Page time grows with content.** Every lesson may spend execution time up
+  to its limit (the budget of a lesson page, `docs/process.md`, "Budgets") and its share of the built-site checks; F58 ran the checks in
   parallel, and F61 (ADR 014) makes a pull request pay only for what it
-  changed. A measured-data lesson must choose its sample size for the 30
-  second warning threshold, which may mean a coarser or shorter sample than the full
+  changed. A measured-data lesson must choose its sample size for the
+  warning threshold, which may mean a coarser or shorter sample than the full
   dataset; a finite-element or tsunami lesson chooses its mesh and grid for
   it.
 - **Rendering without execution still costs time.** With a base, Quarto
@@ -2932,74 +2644,20 @@ says so, with its date; the decisions of 2026-11-15 are Issue #543):
   decision 1 changes the digest, and `main` always runs in full, so a
   missed input delays a failure to the merge at worst and never to the
   published site.
-- **A full run outgrows the job timeout.** The job that executes every
-  lesson needs about 80 minutes at 110 lessons against a 45-minute
-  timeout, and a run on `main` that times out publishes nothing. ADR 014
-  decision 11 splits it into same-machine lesson shards of at most 32
-  lessons with one assembly (F113), due before the lesson count reaches that
-  size; F61 records the projection. If the hosted runners show that a
-  page rendered from the same executed results differs between machines,
-  the assembly's comparison fails the run rather than publishing a page
-  that was not reproduced, and the fallback is an explicit revision of
-  the timeout, never a tolerance. Since 2026-10-15 F113 is paused at
-  exactly thirty-two lessons, with the `build` job measured at 21 to 31
-  minutes, and the owner has set the interim gate (ADR 014 status,
-  2026-10-15): the one `build` job is allowed 60 minutes for up to 45
-  lessons, lesson features proceed within it (two are in open pull
-  requests, "Repository state"), and the gate is reassessed before the
-  count reaches 45 lessons. The owner extended it on 2026-10-21 (ADR 014
-  status, Issue #253) to 64 lessons with the 60 minutes unchanged: 64 is
-  a planning boundary that no check enforces, capacity is re-measured at
-  55 lessons, and the next decision is the owner's by 60 lessons at the
-  latest, or earlier if the `build` job approaches 55 minutes, repeated
-  runs show too little margin, or verification failures point to a
-  capacity problem (superseded history: these points are replaced by those
-  of the decision of 2026-10-24 below). The `build` job's own duration and the run's total
-  duration (from its creation to its last update, with the preparation
-  and the deployment) are reported separately. The owner raised it on
-  2026-10-24 (ADR 014 status, Issue #278) to 110 lessons, the whole
-  reference curriculum, with the `build` job's timeout raised from 60 to
-  90 minutes and every other job at 45: from the measured 39 to 46
-  seconds per lesson over about 2 minutes of preparation (F120,
-  `docs/incremental-main-evidence.md`), the `build` job at 110 lessons is
-  projected at about 73 to 86 minutes. 110 is a planning
-  boundary that no check enforces; capacity is re-measured at 75 and at
-  95 lessons, and the next decision is the owner's earlier if a complete
-  run on `main` approaches 80 minutes, repeated runs show too little
-  margin, or verification failures point to a capacity problem
-  (superseded history: these points and the 90 minutes are replaced by the
-  decision of 2026-11-04 below). The accepted cost then: a run on `main`
-  could last up to about 90 minutes, so the publication after a merge
-  comes later; pull requests are not affected, since they pay for what
-  they change (F61). On 2026-11-04 (ADR 014 status, Issue #373) the owner
-  raised the `build` job's timeout from 90 to 120 minutes, every other job
-  at 45: a complete run on `main` at 94 lessons (`683a8b3`) took 75
-  minutes in the `build` job, 83 % of 90, about 48 seconds per lesson
-  with the preparation included, and 110 lessons are projected at about
-  88 minutes (a projection), so 90 minutes left no margin; the points of
-  75 and 95 lessons are reached. 110 lessons stay a planning boundary that
-  no check enforces, the next decision is the owner's earlier if a
-  complete run on `main` approaches 100 minutes, and a run on `main` can
-  now last up to about 120 minutes (superseded history: the 110 lessons,
-  the 120 minutes and the point of 100 are replaced by the decision of
-  2026-11-15 below). The routes past it are
-  F121 (inherited results on `main`, if the owner accepts ADR 017) or
-  F113 resumed; both stay paused and neither is started by the
-  extensions. The
-  80 minutes at 110 lessons projected from the 2026-10-12 cost are
-  superseded by the projection of 73 to 86 minutes from the measured runs
-  (2026-10-24). On 2026-11-15 (Issue #543, requirements question 23) the
-  owner raised the `build` job's timeout from 120 to 150 minutes and the
-  lesson limit from 110 to 127, the lessons needed to complete the
-  planned curriculum: at 109 lessons the job took 52 to 93 minutes in
-  fourteen runs on `main`, and the slowest projects to about 108 minutes
-  at 127 lessons (a projection). 127 is a planning boundary that no check
-  enforces; capacity is reassessed before the next lesson batch if a
-  complete run on `main` approaches 125 minutes, repeated runs show too
-  little margin, or verification failures point to a capacity problem;
-  a run on `main` can now last up to about 150 minutes. Full verification
-  on every push to `main` stays; F113 stays a possible next step, and
-  F121 and ADR 017 are not approved by that decision.
+- **A full run outgrows the job timeout.** The one `build` job executes
+  every lesson, and a run on `main` that times out publishes nothing. The
+  timeout and the capacity boundary, a planning boundary that no check
+  enforces, are in `docs/process.md`, "Budgets", and so are the
+  points at which the owner decides again. Full verification on every push
+  to `main` stays; the routes past the boundary are F113 resumed (ADR 014
+  decision 11, the lesson shards) or F121 (ADR 017), both paused and
+  neither approved. If the hosted runners ever showed that a page rendered
+  from the same executed results differs between machines, a comparison
+  fails the run rather than publishing a page that was not reproduced,
+  and the fallback is an explicit revision of the timeout, never a
+  tolerance. The history of the earlier timeouts and lesson boundaries
+  (60, 90, and 120 minutes; 45, 64, and 110 lessons) is in ADR 014's
+  amendment notes and `docs/release-readiness.md`.
 - **Inherited results are a weaker guarantee than execution on the
   published commit.** If the owner accepts ADR 017, an input the digest
   does not follow or an environment difference the identity does not
@@ -3084,10 +2742,8 @@ says so, with its date; the decisions of 2026-11-15 are Issue #543):
   claims an agent will succeed.
 - **The redesign makes every shared change a full run.** The tokens, the
   templates, the fonts, and the generators are shared inputs of ADR 014
-  decision 4, so each pull request of the atelier executes every lesson
-  (the `build` job of a full run took 21 to 31 minutes at thirty-two
-  lessons before the experiment check of F117 joined it, and 17 min 11 s
-  with it in the one run measured, 39010505705). The slices are cut to
+  decision 4, so each pull request of the atelier executes every lesson,
+  under the timeout of `docs/process.md`, "Budgets". The slices are cut to
   change the shared inputs in few pull requests; a feature never claims a
   targeted-only tier for a shared change.
 - **Fonts could break the payload budget.** The initial payload of the

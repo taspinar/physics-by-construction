@@ -214,27 +214,19 @@ address. Update the URLs in `README.md` and `docs/deployment.md`.
 
 ## CI time against the budget
 
-**How these measurements are used** (ADR 020 decision 6, from F130). An
-exceeded wall-clock budget recorded here, the 20 minutes of a pull request
-(ADR 015), the planning budget of a full run, or a complete run on `main`
-above 45 minutes, is a measurement for the owner's decision, not a failed
-gate and not a mandate to optimise. The owner decides at the re-assessment
-points of the decision of 2026-11-15 (Issue #543, requirements question
-23), which raises the `build` job's timeout from 120 to 150 minutes and the
-interim full-run gate from 110 lessons to 127, the lessons needed to
-complete the planned curriculum: reassess capacity before the next lesson
-batch when a complete run on `main` approaches 125 minutes, repeated runs
-show too little margin, or verification failures point to a capacity
-problem, with the `build` job's duration and the run's total duration
-reported separately (the 120 minutes and the point of a run approaching
-100 minutes of the decision of 2026-11-04, Issue #373, and the former
-points, 42 and 44 lessons or a complete run on `main` above 45 minutes, 55
-and 60 lessons or a `build` job approaching 55 minutes under the decision
-of 2026-10-21, and 75 and 95 lessons, both reached, or a complete run
-approaching 80 minutes under the decision of 2026-10-24, are superseded
-history), choosing from the responses of ADR 003 decision 6. A budget is never met by
-changing scientific content, and the hard 30-second budget of a lesson page
-keeps failing, with its exception table `scripts/lesson-budgets.conf`. Local
+**How these measurements are used** (ADR 020 decision 6, from F130). The
+budgets, the job timeouts, the capacity boundary, and the re-assessment
+points in force are stated in `docs/process.md`, "Budgets" and "The
+verification architecture"; this document records measurements and, as
+dated history, the decisions that set or replaced them (the latest,
+"Capacity at 109 lessons: the timeout raised to 150 minutes" below). An
+exceeded wall-clock budget recorded here is a measurement for the owner's
+decision, not a failed gate and not a mandate to optimise; the owner
+decides at the re-assessment points, choosing from the responses of ADR 003
+decision 6, with the `build` job's duration and the run's total duration
+reported separately. A budget is never met by changing scientific content,
+and the budget of a lesson page keeps failing, with its exception table
+`scripts/lesson-budgets.conf`. Local
 runs leave their durations in the time log of `./scripts/verify.sh`
 (`docs/development.md`, "Verification"), which the evaluation of ADR 020
 decision 10 reads.

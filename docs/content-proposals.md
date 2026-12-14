@@ -85,8 +85,10 @@ credentials, through the provider in `.agents/agents.conf`.
    `docs/authoring.md`). Edit the body, not a comment: the review and triage
    scripts hand the agents the Issue title and body only, so criteria that
    live in a comment never reach the reviewer.
-2. Plan if the lesson is not small: `./scripts/start-planning.sh`, or write
+2. Plan if the lesson is not small: write the feature plan
    `.agents/plans/<issue>-<slug>.md` on the feature branch.
+   (`./scripts/start-planning.sh` is for a change of the planning documents,
+   not for a lesson.)
 3. `./scripts/start-feature.sh <issue>` starts the implementer agent in its
    own worktree.
 4. `./scripts/review-feature.sh <issue>` runs the independent review and

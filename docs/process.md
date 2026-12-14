@@ -1,8 +1,11 @@
 # The process: verification, risk, and review, as they stand
 
-The rules in force on 2026-11-07. Each names its ADR decision and the script
-or file that carries it out; where an ADR and a script disagree the last
-section says so and decides nothing. The ADRs (003, 005, 012, 014, 015, 017,
+The rules in force, brought up to date on 2026-12-14 (Issue #676, D3a).
+Each names its ADR decision and the script or file that carries it out;
+where an ADR and a script disagree the last section says so and decides
+nothing. This document is the one place that states the budgets, the
+timeouts, and the capacity boundary in numbers; the ADRs and the other
+documents refer to it. The ADRs (003, 005, 012, 014, 015, 017,
 019, 020) stay the record of each decision and rank above this document
 (`AGENTS.md`, "Source precedence"); a rule changes only through an ADR. How to
 run the commands is in `docs/development.md`, the invariants in
@@ -69,14 +72,17 @@ One settled division of the work between CI and the maintainer's machine
 
 **The next capacity step, F113 and the paused part of ADR 017: deferred**
 (the owner's decision of 2026-11-08, Issue #412), neither rejected nor done.
-The measured reason: a full run takes 94 to 140 minutes, the `build` chain is
-57 percent of it, and 22 percent of the full runs failed in the heavy period
-of 2026-11-04 to 08 (#236, #389). Issue #430 runs independent groups of
+The measured reason, on 2026-11-08: a full run took 94 to 140 minutes, the
+`build` chain 57 percent of it, and 22 percent of the full runs failed in
+the heavy period of 2026-11-04 to 08 (#236, #389). Issue #430 runs independent groups of
 `verify.sh` at the same time; F113 splits the heavy lesson build in CI, which
-is a different step. The capacity agreement of #278 stays. The question is
-decided again at the first of three points: 95 lessons; a full run on `main`
-that approaches 80 minutes; or repeated runs that leave too little margin.
-The decisions of ADR 017 are not changed.
+is a different step. The capacity boundary is 127 lessons, the complete
+planned curriculum, with `build` at 150 minutes (the owner's decision of
+2026-11-15, Issue #543; ADR 014's amendment note of that day). The question
+is decided again before the next lesson batch when a complete run on
+`main` approaches 125 minutes, repeated runs show too little margin,
+verification failures point to a capacity problem, or a lesson feature
+would take the count past 127. The decisions of ADR 017 are not changed.
 
 ## CI: the jobs and the required check
 
@@ -89,7 +95,7 @@ below (all except `verify`, `deploy` and `base`) run
   `code` 60 min since 2026-12-07 (Issue #695).
 - `build`: Lean build, site build, determinism build, reproduction; fetches
   the base on a pull request, uploads the site, collects the base on `main`;
-  120 min.
+  150 min (see "Budgets").
 - `e2e` (three parts): the `e2e-*` groups on the downloaded site, compared
   with its record first (`scripts/fetch-built-site.sh`); 45 min.
 - `verify` runs no check itself: `scripts/ci-aggregate.sh` passes only when every needed job
@@ -120,10 +126,26 @@ and that every job that runs checks does so only through the entry point.
   2026-11-05, Issue #383; `scripts/check-lesson-pages.sh`,
   `tests/support/budgets.py`).
 
+The page, payload, and data budgets that the checks enforce (moved here
+from `docs/architecture.md` in Issue #676, D3a):
+
+| Measure | Budget | Checked by |
+|---|---|---|
+| Executed time of a measured-data lesson page | As any lesson: a warning from 30 seconds, a limit of 60; the sample size is chosen for it | Site build (F51) |
+| Committed dataset sample | 2 MB per file, 8 MB per dataset, 32 MB for all of `data/samples/` | Dataset check (F50, ADR 007) |
+| Initial payload of a page (HTML, CSS, fonts, static figures, embedded widget data), measured for the page opened on its own, so shared files count for every page | 3 MB transferred | Built-site check (F44) |
+| The Learning path page together with the preview of every lesson it shows | 4 MB, a fixed number that does not grow with the lesson count (the owner's decision of 2026-10-23, Issue #264); the previews are lossless WebP since Issue #319. Every other page keeps the 3 MB above | Built-site check (F63) |
+| Search index (`search.json`), fetched when a reader searches | 3.5 MB uncompressed, for the planned curriculum (the owner's decision of 2026-10-19, Issue #223; its derivation is in the Git history of `docs/architecture.md`, at 3cf4ca6) | Built-site check (F41) |
+| Optional data a page loads on demand (animation frames, field data, the short motion clips of the video-reasoning lesson) | 3 MB per page, from the site's own origin, only after a user action, never required to read the page | Built-site check (F43) |
+| Reference artifact of an optional tool (a mesh, a reference solution, a reference waveform), as a `modelled-reference` sample | The sample caps above | Dataset check (F50, ADR 007) |
+| Everything a page can load | 5 MB | Built-site check (F43) |
+| The self-hosted fonts of the atelier, counted in the initial payload of every page (scientific atelier, ADR 018) | Within the 3 MB above, with the sizes of the complete initial page recorded; a face that does not fit is subset or dropped | Built-site check (F123) |
+| The map enhancement of the atlas: its modules and anything it loads after a user action, measured apart from the page's initial payload (scientific atelier, ADR 018) | What loads with the page within the initial budget; on-demand data within the on-demand budget, from the site's own origin | Built-site check (F126) |
+
 An exceeded wall-clock budget is a measurement for the owner's decision,
 never a failed gate, and is never met by changing scientific content (ADR 020
-decision 6); ADR 014's note of 2026-11-04 sets the owner's re-assessment
-points (a complete run on `main` near 100 minutes, too little margin).
+decision 6); the owner's re-assessment points are those of "The
+verification architecture" above (ADR 014's amendment note of 2026-11-15).
 
 ## Risk levels
 
@@ -185,7 +207,9 @@ gets an independent review of the complete feature; the merge approval gate
 names it as sensitive in the reviewer's context; the reviewer, a different
 model, reports a weakened guarantee as the trigger "verification
 guarantees", which makes it Level 3; and the owner reads every pull request
-before it is merged, since no agent merges. The reviewer contract and the
+before it is merged, since only the owner initiates and authorises a merge,
+possibly through `scripts/merge-feature.sh` (decision B2 of 2026-12-05,
+Issue #676; requirements decision 39 as amended by decision 45 (d)). The reviewer contract and the
 schemas, which define that review and what its record must hold, stay
 protected.
 
@@ -359,9 +383,11 @@ third was accepted and is not yet implemented.
 
 Listed, not resolved:
 
-1. `build` timeout: the status lines of ADR 003, 012, and 015 say 60 minutes;
-   `.github/workflows/ci.yml` and its test say 120 (ADR 014's note of
-   2026-11-04).
+1. `build` timeout: the status paragraphs of ADR 003, 012, 014, and 015 say
+   120 minutes, the decision text of ADR 015 says 60;
+   `.github/workflows/ci.yml` and its test say 150 (ADR 014's amendment note
+   of 2026-11-15). The second part of Issue #676's corrections (D3b)
+   reduces those status paragraphs to a reference to this document.
 2. Lesson page budget: ADR 014's note of 2026-11-04, ADR 003 decision 5, and
    ADR 014 decision 3 name 30 seconds; `scripts/lesson-budgets.conf` warns
    from 30 s and fails at 60 s (ADR 020's addendum of 2026-11-05).
@@ -370,16 +396,20 @@ Listed, not resolved:
    `default`, `code`, and `integration-other`.
 4. ADR 020 decision 3 lets an agent merge a Level 3 change on the owner's
    explicit word until the identity exists; `scripts/merge-feature.sh` never
-   merges such a pull request.
+   merges such a pull request, and the owner decided on 2026-12-05 that only
+   the owner initiates and authorises a merge (decision B2, Issue #676;
+   requirements decision 45 (d)). The addendum to ADR 020 that records it
+   follows in D3b.
 5. ADR 020 decision 4 triages minor and suggestion findings mechanically per
    finding; `scripts/triage-review.sh` does so only when all findings are
    minor or suggestion.
 6. ADR 020 decision 1 names documentation, plans, handoffs, and summaries as
    Level 1; `scripts/lib/risk.sh` also reads a top-level Markdown file as
    Level 1 (`AGENTS.md` stays Level 3 by its path).
-7. ADR 012 decision 3 lists one `integration` job and no `base` job;
-   `.github/workflows/ci.yml` has three integration jobs and a `base` job
-   (ADR 014 decision 2 describes the publication without naming a job).
-8. ADR 020 decisions 6 and 8 name the re-assessment points 42 and 44 lessons
-   and a run above 45 minutes; `scripts/lesson-budgets.conf` and
-   `docs/architecture.md` name those of ADR 014's note of 2026-11-04.
+7. ADR 020 decisions 6 and 8 name the re-assessment points 42 and 44 lessons
+   and a run above 45 minutes; `scripts/lesson-budgets.conf` and this
+   document name those of ADR 014's amendment note of 2026-11-15.
+
+ADR 012 decision 3's table (one `integration` job, no `base` job) is no
+longer listed: ADR 012's status records it as superseded by the jobs of
+F119.

@@ -42,6 +42,7 @@ in `docs/workflow.md`.
 | `data/samples/<dataset>/` | The committed samples of datasets with a go decision, under the caps of 2 MB per file, 8 MB per dataset, 32 MB in all; `data/downloads/` is the ignored target of `scripts/fetch-data.sh` |
 | `docs/datasets/` | The feasibility dossier of each spiked dataset and `README.md` with the decision table and the recommendation for the first lab |
 | `docs/roadmap-history/` | The history of the roadmap: verbatim copies of `docs/roadmap.md` at one commit, kept as they were written and frozen by `tests/unit/test_roadmap_history.py`; [its README](roadmap-history/README.md) lists the files and the commands that made them |
+| `docs/products-history/` | The history of the products document: verbatim copies of `docs/products.md` at one commit (the decision records of F138, F140, and F139 and the dated record of every part of the four products), kept as they were written and frozen by `tests/unit/test_products_history.py`; [its README](products-history/README.md) lists the files and the command that made them |
 | `docs/reviews/f160/` | The records of the read-only F160 assessment of 2026-12-09 and the findings register of that day, kept as they were written and frozen by `tests/unit/test_f160_records.py` ([README](reviews/f160/README.md)) |
 | `lean/` | The Lean project: `lean-toolchain`, `lakefile.toml`, and `lake-manifest.json` pin Lean and Mathlib; proofs live in `PhysicsByConstruction/`; exercise stubs with `sorry` live in `Exercises/`, outside the library (ADR 011); `AxiomAudit.lean` is the audit run by `scripts/check-lean.sh` |
 | `pyproject.toml`, `uv.lock`, `.python-version` | The Python toolchain pins, including Quarto and the browser for the site checks |
@@ -139,7 +140,7 @@ the website describes the current template.
 | `docs/deployment.md`, `docs/operations.md` | Deployment and operations of the project | You |
 | `docs/release-readiness.md` | The record of the MVP release checks that CI cannot make | You |
 | `docs/coding-agent-workflow.md` | The coding-agent workflow (F141, ADR 010): the specification format of a coding task, the sandbox profile, the budget, the review rubric, what the site verifies, the example task of SA2, and the boundary test of I24; reused by F22 and by the products' guided route; its section 11 holds the profile for Lean, the review rubric for a formal statement, and the security review of F22 | The implementer of F141; you |
-| `docs/products.md` | The Part B products: the instrument contract, the Autonomous Physics Lab slice, the starter and its pin, the decision record of F138 (questions 19 and 21), the record of F140's desk spike (a recommendation on questions 17 and 18, the conditions of use, the purchase options, the first experimental phase, and possible extensions), and the record of F140's physical pilot (the go, the evidence, failure handling, operating limits, the comparison with Bluesky and QCoDeS, and the cost) | You |
+| `docs/products.md` | The current state of the Part B products: the decisions in force from their records (questions 17 to 19 and 21, F140's go, F139's narrower go), the instrument contract, the first protocol of the Autonomous Physics Lab, the starters and their pins, and one section per product; the records themselves are in `docs/products-history/` | You |
 | `docs/verification-audit.md` | The audit of what verification executes and compares, the check identity, `integration`, and local build obligations, with the proposal for the full-run timeout | You |
 | `docs/incremental-main-evidence.md` | The staged evidence for incremental `main` (F120, ADR 017): the same-commit comparison, the fail-closed cases by test, the chain's provenance format, the environment identity with the byte comparison across runners, and the costs | You |
 
@@ -147,7 +148,7 @@ the website describes the current template.
 
 | Script | Purpose |
 |---|---|
-| `scripts/check-docs.sh` | Checks that the tracked Markdown files, the docstrings and comments of the Python and JavaScript files, and the prose of the page sources name files that exist: relative links, and paths in backticks into a tracked directory. `--later` names paths that come later. The template runs it in its verification; a project can add it to `scripts/verify.conf` |
+| `scripts/check-docs.sh` | Checks that the tracked Markdown files, the docstrings and comments of the Python and JavaScript files, and the prose of the page sources name files that exist: relative links, and paths in backticks into a tracked directory. `--later` names paths that come later. Every verification runs it as the check `docs-references` of `scripts/verify.conf` |
 | `scripts/start-planning.sh` | Project Grill, requirements approval, and project planning in a planning worktree |
 | `scripts/review-planning.sh` | Independent, read-only review of the planning documents |
 | `scripts/revise-planning.sh` | The planner's decision per planning finding, then the revision |

@@ -28,7 +28,12 @@ check.
    order (ADR 013). A lesson about the physics of a course lives in the
    strand of that course (a measured-data lab of the mechanics course is a
    mechanics lesson); a lesson about a method itself lives in the strand of
-   the method. Either way it names its course. The strand directory of a
+   the method. A lesson of a method path (Part B) lives in the strand of its
+   primary subject: a physics course's strand when its subject is that
+   physics, `agents-llm` when its subject is the method, and a product
+   capstone page in `agents-llm`; every existing address is kept (the
+   owner's decision B1 of 2026-12-05, Issue #676). Either way it names its
+   course. The strand directory of a
    course that has no lesson yet is created by the first lesson of that
    course, never by a placeholder. The slot is the lesson's place in the
    reference curriculum, `site/curriculum.yaml`: take the slot the lesson
@@ -961,22 +966,19 @@ of every format 2 lesson.
 A figure is drawn by an executed cell. Image files are never part of a
 lesson.
 
-A lesson with an experiment draws the figure in a `draw_` function of its
-experiment and the cell shows it with `result.show(label)` (see "The
-experiment of a lesson"); the options of the cell below are the same.
+A lesson draws the figure in a `draw_` function of its experiment, which
+sets the size, the axes, and the colours on the figure it returns, and the
+cell only shows it with `result.show(label)` (see "The experiment of a
+lesson"): the cell computes nothing and calls no `plt.show()`.
 
 ````markdown
 ```{python}
+#| echo: false
 #| label: fig-ball-thrown-up
 #| fig-cap: "Height of the ball: explicit Euler against the exact motion."
+#| fig-status: simulated
 #| fig-alt: "Line plot of height against time. The exact motion is a parabola. The explicit Euler points start on it and then lie above it, by a distance that grows with time."
-import matplotlib.pyplot as plt
-
-fig, ax = plt.subplots(figsize=(6.4, 3.6))
-ax.plot(trajectory.t, trajectory.x)
-ax.set_xlabel("time (s)")
-ax.set_ylabel("height (m)")
-plt.show()
+result.show("fig-ball-thrown-up")
 ```
 ````
 
@@ -985,8 +987,11 @@ plt.show()
 - `fig-alt` is required. Describe what the figure shows to a reader who
   cannot see it: the kind of plot, the axes, and what the curves do. Do not
   type computed values into it.
-- Set the size with `figsize`; the build writes the width and height into
-  the page, so the page does not shift when the image loads.
+- `fig-status` is required: one of the vocabulary of "Figure status"
+  (`simulated` for a figure the experiment computes).
+- Set the size with `figsize` in the `draw_` function; the build writes the
+  width and height into the page, so the page does not shift when the image
+  loads.
 - Label the axes with units. Do not tell curves apart by colour alone: vary
   the line style or the marker as well.
 
@@ -1302,9 +1307,13 @@ fails on an SVG there without an entry, an entry without its file, an entry
 without an author and a licence or a module, an unknown field, and a module
 that does not import. The mark is the navigation bar's `logo` in `site/_quarto.yml`; Quarto writes
 it without dimensions, so the post-render step `site/mark.py` adds them.
-The committed-artifact check admits a committed SVG
-only there and only with an authored entry; a raster, every other image type,
-and an image anywhere else stay rejected (ADR 018 decision 2).
+The committed-artifact check admits a committed image
+only there: an SVG with an authored entry, and a WebP (or a PNG where the
+plan records why) of interface artwork that the register names with a
+complete raster entry (ADR 021 decision 2, which amends ADR 018 decision 2).
+An unregistered raster, every other image type, and every image file
+outside `site/assets/`, a lesson directory included, stay rejected: a lesson
+never holds an image file.
 
 **Conceptual diagrams.** A diagram that shows an idea, not a result, is
 drawn by an executed cell with the helpers of `pbc.authoring.diagrams`:
@@ -1320,7 +1329,7 @@ answers. Nothing is stored as an image file.
 | Component | Markup |
 |---|---|
 | What you'll learn, assumptions | `.learn-box`, `.assumptions` div with a bold first line and a list |
-| Claim label | `[text]{.claim data-type="observational"}` (span) or a `.claim` div; the four types of `pbc.authoring.CLAIM_TYPES` |
+| Claim label | `[text]{.claim type="observational" evidence="..."}` (span) or a `.claim` div with the same attributes; the four types of `pbc.authoring.CLAIM_TYPES` (the lesson source check reads `type`, not `data-type`) |
 | Figure status | `[simulated]{.figure-status data-status="simulated"}` at the start of the caption; the five statuses of `FIGURE_STATUSES` |
 | Result table | The markup of `pbc.authoring.table`: `div.table-scroll` with `tabindex="0"`, `role="region"`, and an `aria-label`, around a `table.result-table` with a `caption`; numeric cells carry `.num` |
 | Annotated excerpt | `.annotated-excerpt` div: the listing, then an ordered list of notes |
@@ -1622,19 +1631,25 @@ lesson. It is never an image file: the build makes it.
 
 In a format 2 lesson a number that the program computed reaches the prose
 through an inline expression, like everywhere else (see "Numbers"). The check
-reports a word with a digit in the prose, and a decimal or multi-digit number
-in the alt text or caption of a figure, unless it is
+reports a word with a digit in the prose unless it is
 
 - inside math or inline code, a heading, or material marked "not verified";
 - in the statement of an exercise (not in its solution): the given values of
   the problem;
 - marked as a given value in the prose: `[0.1 s]{.given}`.
 
+The alt text and the caption of a figure (`fig-alt`, `fig-cap`) have no such
+exceptions: the check reports every word in them that holds a decimal, an
+exponent, or two digits in a row, wherever it stands, math and `{.given}`
+included. Describe the shape there and leave the values to the table or the
+prose.
+
 A method or a symbol whose name holds a digit (Runge-Kutta 4, `RK45`) counts
 as a number in prose. Write the name without the digit ("the classical
 Runge-Kutta method", "the fourth-order method"), put the exact identifier in
-code font, or mark it `{.given}`; in a table cell, a caption, or math the name
-is free. (A finding of the M5 editorial pass, F30.)
+code font, or mark it `{.given}`; in a table cell or math the name is free,
+and in a figure's caption or alt text a single digit is (a name with two
+digits in a row is not). (A finding of the M5 editorial pass, F30.)
 
 A unit with an exponent (`yr²/AU³`, `m/s²`) counts as a number in prose too.
 Write it in math (`$\mathrm{yr}^2/\mathrm{AU}^3$`), where it is free. A
@@ -2320,7 +2335,7 @@ variable and change `PROVIDER` in `src/pbc/agents/providers.py`; the lesson
 page explains it. Only that provider's key is needed then. Beside the
 OpenAI client, the clients for Claude (`anthropic`) and for a local model
 (`local`) exist (#615); the Physics Lab's recordings choose one with
-`--provider` (`docs/products.md`), while `PROVIDER` stays `"openai"`.
+`--provider` (`products/physics-lab/README.md`), while `PROVIDER` stays `"openai"`.
 
 ## Coding-agent exercises
 
@@ -2834,9 +2849,10 @@ check. It lives outside `site/` and `src/`.
 
 ## Limits
 
-- A lesson page executes and renders in under 60 seconds: that is the limit,
-  and the verification fails at 60 seconds. From 30 seconds it passes with a
-  warning (`scripts/lesson-budgets.conf`; a listed exception has its own limit).
+- A lesson page executes and renders within the budget of a lesson page
+  (`docs/process.md`, "Budgets"): the verification fails at the limit, and
+  from the warning threshold it passes with a warning
+  (`scripts/lesson-budgets.conf`; a listed exception has its own limit).
   Reduce the problem size when a computation takes longer.
 - Lessons are in English.
 - The page must read completely with JavaScript turned off, not scroll
@@ -2849,7 +2865,7 @@ check. It lives outside `site/` and `src/`.
 |---|---|
 | `lesson-checks` (`tests/lessons`) | Front matter outside the schema; a Lean module that the page shows and `lean-modules` does not list, or that it lists without showing or without a file; a missing or empty required section; a lesson without the `lesson_header()` cell before its first heading; an exercise without a solution; a last section without `reproduce_this()` or with another heading than the one of the kind of the lesson; a lesson without `lesson.experiment`, or with an experiment that is not at its place, not imported by the page, or without its unit test; an outside prerequisite that names no glossary entry, an entry that no lesson assumes or whose definition is not one to three sentences, a missing or unknown course, a lesson without a method, a number of outcomes outside two to five, a related lesson that does not exist or is a prerequisite, a duplicate id, a gap or duplicate in the orders of a strand, a slot that does not exist, is claimed twice, or is homed in another course, a prerequisite that does not exist, comes later in its own strand, or forms a cycle, a curriculum file outside its schema; code that is neither an executed `{python}` cell nor marked "not verified"; the markup of a verified display form of code written by hand (`forged-excerpt`); a figure cell without `fig-alt`; an image file in a page; for a format 2 lesson, a missing or empty `limits` section, a number of self-checks other than one (or one without a solution), choices that break the rules of "Self-checks and progress", a claim of an unknown type, a claim without `evidence` or whose evidence names no executed cell, register or card key, Lean theorem, or recorded run, a figure without a valid `fig-status`, a `go-deeper` key that the register lacks, a URL typed in the source, and a hand-typed number in prose or alt text; a register entry with a missing or malformed field, a duplicate key, or no lesson using it that is not reserved; a generated artifact or a stray file under `site/` or `src/`. |
 | `site-build` | A cell that raises, including the header cell of a lesson whose path is inconsistent; an equation that cannot become MathML. |
-| `site-checks` (`tests/e2e`) | A learner-state script with a request, another origin, or storage other than local storage; a request, cookie, or write that carries or keeps learner state outside local storage; a self-check that is not usable with scripts disabled; stored data of another version that is not discarded; progress controls without keyboard operation or that fail the accessibility scan (`tests/e2e/test_learner_state.py`); A lesson without a built page or a required section; a lesson the home page does not lead to without JavaScript; a format 2 page whose cell printed a block of numbers; a header whose course, methods, outcomes, prerequisites, "Before you begin" list, related lessons, or previous and next links differ from the front matter; a glossary page that lacks an entry or does not link the lessons that assume it; an evidence map that lacks a claim, lists it more than once, or links an element the lesson page does not have once; a path page that does not list every lesson under its course and each of its methods; a lesson address that existed before the courses and no longer resolves; an excerpt that differs from its source, a Python object or a region of a Lean file, a selection whose omission markers or line numbers are not those of the file, a generated signature that is not the function's, or an excerpt without a Source link to its object's lines at one commit; a cell or inline expression that was not executed; "not verified" material without a visible label; a last section whose heading or commands are not those of the kind of the lesson, or that names a render; an experiment that fails, takes 60 seconds or longer (its lesson limit; a warning from 30), or writes a figure file or a number that is not the published page's; the internal render of a page in a clone that does not regenerate the published page; a widget script that makes a request, names another origin, or uses browser storage, or a widget that writes to cookies or storage when operated; a widget that does not respond to its controls, cannot be operated by keyboard, shows values that differ from `pbc`, or moves the page when it loads; a lesson whose last line lacks the three "Suggest an improvement" links with its address, a "Before you begin" definition that does not open without scripts, or a Contribute page without the three forms (`tests/e2e/test_glossary_and_improvement.py`); and the checks every page gets (images, links, JavaScript, widths, accessibility). |
+| `site-checks` (`tests/e2e`) | A learner-state script with a request, another origin, or storage other than local storage; a request, cookie, or write that carries or keeps learner state outside local storage; a self-check that is not usable with scripts disabled; stored data of another version that is not discarded; progress controls without keyboard operation or that fail the accessibility scan (`tests/e2e/test_learner_state.py`); A lesson without a built page or a required section; a lesson the home page does not lead to without JavaScript; a format 2 page whose cell printed a block of numbers; a header whose course, methods, outcomes, prerequisites, "Before you begin" list, related lessons, or previous and next links differ from the front matter; a glossary page that lacks an entry or does not link the lessons that assume it; an evidence map that lacks a claim, lists it more than once, or links an element the lesson page does not have once; a path page that does not list every lesson under its course and each of its methods; a lesson address that existed before the courses and no longer resolves; an excerpt that differs from its source, a Python object or a region of a Lean file, a selection whose omission markers or line numbers are not those of the file, a generated signature that is not the function's, or an excerpt without a Source link to its object's lines at one commit; a cell or inline expression that was not executed; "not verified" material without a visible label; a last section whose heading or commands are not those of the kind of the lesson, or that names a render; an experiment that fails, reaches its lesson limit (`docs/process.md`, "Budgets"; a warning before it), or writes a figure file or a number that is not the published page's; the internal render of a page in a clone that does not regenerate the published page; a widget script that makes a request, names another origin, or uses browser storage, or a widget that writes to cookies or storage when operated; a widget that does not respond to its controls, cannot be operated by keyboard, shows values that differ from `pbc`, or moves the page when it loads; a lesson whose last line lacks the three "Suggest an improvement" links with its address, a "Before you begin" definition that does not open without scripts, or a Contribute page without the three forms (`tests/e2e/test_glossary_and_improvement.py`); and the checks every page gets (images, links, JavaScript, widths, accessibility). |
 | `determinism` | A page that differs between two builds. |
 
 Fix the lesson when a check fails. Do not weaken a check to make a lesson

@@ -141,12 +141,14 @@ runs `./scripts/verify.sh --reuse` and takes only a full pass, and the latest
 review must have been made on a full pass of that tree, after it. Its
 intermediate rounds take quick feedback from a partial run instead,
 `./scripts/verify.sh --only <groups>` for the groups the changed paths touch
-plus the unit tests of the changed modules (typically `code` and
-`integration-other`, about 26 minutes against about 100 for the full run on
-this machine, measured for Issue #389): `apply-triage.sh`
-runs the groups `default`, `code`, and `integration-other` for a fix round
-of a Level 3 change, and `review-feature.sh --feedback` reviews an
-intermediate round on them. A partial run records nothing and is never
+plus the unit tests of the changed modules. The scripts run the fixed
+groups `default`, `code`, and `integration-other`, whatever the changed
+paths (`RISK_FEEDBACK_CANDIDATES` in `scripts/lib/risk.sh`, about 13
+minutes against about 68 for the full run by the comment there; ADR 020
+decision 5 names the groups the paths touch, `docs/process.md`, "Where the
+ADRs and the scripts disagree", item 3): `apply-triage.sh` runs them for a
+fix round of a Level 3 change, and `review-feature.sh --feedback` reviews
+an intermediate round on them. A partial run records nothing and is never
 evidence; a review made with `--feedback` or `--unverified` is never the
 final review. When a full pass is recorded for exactly the content, for
 example by the implementer's own last run, `--feedback` takes it instead of
@@ -169,45 +171,28 @@ log is per machine, never committed, and read by no gate: the evaluation of
 ADR 020 decision 10 reads it afterwards. A log that cannot be written
 changes nothing about the run.
 
-**Budgets** (ADR 020 decision 6 and its addendum of 2026-11-05). One rule
-for every lesson page, from one file, `scripts/lesson-budgets.conf`: a render
-or an experiment that takes less than 30 seconds passes silently; from 30
-seconds up to the limit it passes with a warning, shown in the report of the
-check and never failing it; at the limit or above it fails. The limit is 60
-seconds, or the larger one a line of that file gives a lesson with its reason
-and the owner's approval (today only `agents-abm/01`, 90 seconds). Both
-checks read the file, the shell check `scripts/check-lesson-pages.sh` (whole
-seconds) and the reproduction tests (`tests/support/budgets.py`), and a test
-shows that they judge alike. A new or a raised line, or a raised number, is
-the escalation trigger "a budget widened". A budget is never met by changing
-scientific content. A wall-clock budget of a
-whole run, the 20 minutes of a pull request (ADR 015), the planning budget
-of a full run, or a complete run on `main` above 45 minutes, is a
-measurement for the owner when it is exceeded, not a failed gate and not a
-mandate to optimise: the owner decides at the re-assessment points, choosing
-from the responses of ADR 003 decision 6. The interim full-run gate covered
-110 lessons, the whole reference curriculum (the owner's decision of
-2026-10-24, ADR 014 status, Issue #278), and from the owner's decision of
-2026-11-04 (Issue #373) the `build` job's timeout was 120 minutes, in place
-of the 90 minutes of 2026-10-24: a complete run on `main` at 94 lessons
-(`683a8b3`) took 75 minutes in the `build` job, 83 % of 90, and 110
-lessons are projected at about 88 minutes (a projection). Since the
-owner's decision of 2026-11-15 (Issue #543, requirements question 23) the
-timeout is 150 minutes and the gate covers 127 lessons, the lessons needed
-to complete the planned curriculum: fourteen complete runs on `main` at 109
-lessons took 52 to 93 minutes in the `build` job, and 127 lessons are
-projected at about 108 minutes (a projection). Capacity is reassessed before
-the next lesson batch when a complete run on `main` approaches 125 minutes,
-repeated runs show too little margin, or verification failures point to a
-capacity problem, with the job's duration and the run's total duration
-reported separately (the former points of 42 and 44 lessons, of 55 and 60
-lessons under the decision of 2026-10-21, a run approaching 80 minutes under
-the decision of 2026-10-24, and a run approaching 100 minutes under the
-decision of 2026-11-04, are superseded history). The 127 lessons are a
-planning boundary, not a check. The owner accepted the cost: a run on `main`
-can last up to about 150 minutes, so the publication after a merge comes later; a pull request is not
-affected, since it pays for what it changes. `docs/release-readiness.md` records the
-measurements.
+**Budgets** (ADR 020 decision 6 and its addendum of 2026-11-05). The
+numbers, the warning and the limit of a lesson page, the wall-clock budget
+of a pull request, the job timeouts, the capacity boundary, and the points
+at which the owner reassesses capacity, are stated in `docs/process.md`,
+"Budgets" and "The verification architecture"; this paragraph says how the
+checks apply them. The thresholds of a lesson page come from one file,
+`scripts/lesson-budgets.conf`: a render or an experiment below the warning
+passes silently; from the warning up to the limit it passes with a warning,
+shown in the report of the check and never failing it; at the limit or
+above it fails. A line of that file gives one lesson a larger limit, with
+its reason and the owner's approval. Both checks read the file, the shell
+check `scripts/check-lesson-pages.sh` (whole seconds) and the reproduction
+tests (`tests/support/budgets.py`), and a test shows that they judge alike.
+A new or a raised line, or a raised number, is the escalation trigger "a
+budget widened". A budget is never met by changing scientific content. An
+exceeded wall-clock budget of a whole run is a measurement for the owner,
+not a failed gate and not a mandate to optimise: the owner decides at the
+re-assessment points, choosing from the responses of ADR 003 decision 6. A
+run on `main` executes every lesson, so the publication after a merge comes
+later; a pull request is not affected, since it pays for what it changes.
+`docs/release-readiness.md` records the measurements and, as dated history,
+the former timeouts, lesson gates, and re-assessment points.
 
 The checks are declared in `scripts/verify.conf`, and the workflow self-tests
 in `scripts/verify-workflow.conf`. They run in this order:
@@ -224,9 +209,9 @@ in `scripts/verify-workflow.conf`. They run in this order:
 | `lean-build` | `scripts/check-lean.sh`: takes Mathlib from its build cache and never compiles it from source, builds every module under `lean/PhysicsByConstruction/`, then audits every declaration. A declared `axiom`, a `sorry`, or any axiom besides Lean's three standard ones fails the check. A passed check writes `lean/.lake/pbc-build-record.json` (the versions and a checksum of every module), which the pages of the `lean` strand read; a failed check removes it. |
 | `check-tests-quarto`, `check-tests-browser`, `check-tests-other` | Three checks that together are pytest on `tests/integration`: every check fails on an input that violates it, a lesson made from the template passes, and the CI workflow keeps its permission boundaries. The first names the files that build fixture sites with Quarto, the second the files that need the browser, and the third runs every other file, so a new file runs without a change; CI runs them in three jobs that prepare only what each part needs (`docs/verification-audit.md`, "Division into independent parts"). `tests/integration/test_site_check_division.py` proves by collection that every test runs exactly once. |
 | `lesson-checks` | pytest on `tests/lessons`: the lesson sources follow the format of `docs/authoring.md`. Front matter follows the schema, the required sections and the generated header are present, the lessons form one learning path (unique ids, orders without gaps or duplicates, prerequisites that exist, come earlier, and form no cycle), displayed code is an executed cell or marked "not verified", figure cells have alternative text, and no generated artifact is committed under `site/`, `src/`, or `products/`, where only `products/<product>/fixtures/<name>.json`, a product's replay traces, is exempt (ADR 022 decision 8). |
-| `lesson-pages` | `scripts/check-lesson-pages.sh`: in the targeted run, the single-page render of each selected lesson in a clone of the working tree with its own locked environment (so the page reads the clone's files, as a reader's clone would), within the budget of a lesson page (a warning at 30 seconds and a limit of 60 seconds by default, both set once in `scripts/lesson-budgets.conf`, which also lists the lessons with a limit of their own, 90 seconds at most, each with its reason; an exception needs a reason and the owner's approval), after the Lean build in the clone when a selected lesson displays Lean modules, and after the Lean build of the checkout when a file under `lean/` changed; then the experiment of each selected lesson with a reader's commands, in one learner environment of the clone (`uv sync --locked --no-dev`), within the budget, compared with the page it rendered (figure files byte for byte, numbers at their displayed precision). In a run that builds the site it has nothing to do and says so: the build, the determinism check, and the reproduction cover every lesson. |
+| `lesson-pages` | `scripts/check-lesson-pages.sh`: in the targeted run, the single-page render of each selected lesson in a clone of the working tree with its own locked environment (so the page reads the clone's files, as a reader's clone would), within the budget of a lesson page (`docs/process.md`, "Budgets"; set once in `scripts/lesson-budgets.conf`, which also lists the lessons with a limit of their own, each with its reason; an exception needs a reason and the owner's approval), after the Lean build in the clone when a selected lesson displays Lean modules, and after the Lean build of the checkout when a file under `lean/` changed; then the experiment of each selected lesson with a reader's commands, in one learner environment of the clone (`uv sync --locked --no-dev`), within the budget, compared with the page it rendered (figure files byte for byte, numbers at their displayed precision). In a run that builds the site it has nothing to do and says so: the build, the determinism check, and the reproduction cover every lesson. |
 | `site-build` | `scripts/build-site.sh`: Quarto executes every page in the locked environment and renders `site/_site/`. A failing cell or an equation that cannot become MathML fails the build. |
-| `site-checks-*` | Four checks that together are pytest on `tests/e2e` ("The checks of the built site" below), on the built site served under its sub-path: nothing is loaded from another origin, no cookie is set, images have alt text and dimensions, internal links resolve, pages are readable without JavaScript and a script adds no content to them (except inside an element with `data-enhancement`, an `id`, and static content of its own), do not scroll sideways at phone, tablet, or desktop width and keep every image on the screen, and the axe-core scan finds no WCAG 2.1 A or AA violation. For lessons: every lesson has a built page with the required sections, the home page leads to every lesson without JavaScript, the learning path page and every lesson header show what the front matter says (order, difficulty, prerequisites, previous and next), excerpts are identical to their source in `src/pbc` or in `lean/` (for a Lean excerpt, the region between its anchors; for a selection, each part, with its file line numbers and omission markers; a generated signature, the function's), every excerpt ends with a Source link that opens its object's lines at one commit, the formal proofs lesson states the commit, Lean, and Mathlib versions and links to the proofs at the built commit, "not verified" material shows its label, the last section of each lesson is headed by its activity and lists the commands from a clone to its experiment and no render, the experiment of each lesson, run with those commands in one learner environment per run (`uv sync --locked --no-dev` in a fresh clone), writes the published figure files byte for byte and the published numbers at their displayed precision within the lesson's time limit (a warning at 30 seconds, a failure at the 60-second default limit or at the 90-second limit of a lesson with an exception), and the internal render of each page in a fresh clone regenerates the published page. |
+| `site-checks-*` | Four checks that together are pytest on `tests/e2e` ("The checks of the built site" below), on the built site served under its sub-path: nothing is loaded from another origin, no cookie is set, images have alt text and dimensions, internal links resolve, pages are readable without JavaScript and a script adds no content to them (except inside an element with `data-enhancement`, an `id`, and static content of its own), do not scroll sideways at phone, tablet, or desktop width and keep every image on the screen, and the axe-core scan finds no WCAG 2.1 A or AA violation. For lessons: every lesson has a built page with the required sections, the home page leads to every lesson without JavaScript, the learning path page and every lesson header show what the front matter says (order, difficulty, prerequisites, previous and next), excerpts are identical to their source in `src/pbc` or in `lean/` (for a Lean excerpt, the region between its anchors; for a selection, each part, with its file line numbers and omission markers; a generated signature, the function's), every excerpt ends with a Source link that opens its object's lines at one commit, the formal proofs lesson states the commit, Lean, and Mathlib versions and links to the proofs at the built commit, "not verified" material shows its label, the last section of each lesson is headed by its activity and lists the commands from a clone to its experiment and no render, the experiment of each lesson, run with those commands in one learner environment per run (`uv sync --locked --no-dev` in a fresh clone), writes the published figure files byte for byte and the published numbers at their displayed precision within the lesson's time limit (a warning before it; `docs/process.md`, "Budgets"), and the internal render of each page in a fresh clone regenerates the published page. |
 | `determinism` | `scripts/check-determinism.sh`: builds a fresh copy of the site sources a second time and requires byte-identical output. |
 | Workflow self-tests | The shell tests of the agentic development workflow in `tests/*-test.sh`. Run in CI always, and locally only when a workflow file changed; see "Workflow self-tests" below. |
 
@@ -495,7 +480,7 @@ What the selection controls (ADR 014 decision 3):
   digest of every lesson), `site/_pages.json` (the checksum of every file of
   the built site with the build commit normalised, `pbc.authoring.pages`),
   and `site/_timings.json` (the seconds of every page, compared with the
-  30-second budget of a lesson page). The store, the digests, and the page
+  budget of a lesson page, `docs/process.md`, "Budgets"). The store, the digests, and the page
   record are the files of a base; a restored entry must be plain files and
   JSON, or the base is not used.
 - **The determinism check** copies the sources without the store and builds
@@ -1179,7 +1164,8 @@ Three readiness points are derived from the record, never stored:
   is current and covers the implementation, no major finding is open, and
   for Level 3 the owner's approval of the exact commit is verified at the
   merge gate. Pending CI blocks the merge, never the pull request.
-- **Done**: every criterion met, so `complete`; the Issue closes then.
+- **Done**: every criterion met or not applicable, so `complete`; the
+  Issue closes then.
   Outstanding post-merge evidence keeps the Issue open and never blocks the
   merge.
 
@@ -2079,7 +2065,9 @@ identity that only you hold and no agent ever uses; GitHub enforces it at
 the merge through the ruleset of `main` and `.github/CODEOWNERS`. No script
 accepts an agent-written assertion, a comment or review by the agent's own
 login, a file, a flag, or a statement in a conversation as your approval
-(`tests/merge-feature-test.sh`). An agent or a queue that merges uses
+(`tests/merge-feature-test.sh`). Only you initiate and authorise a merge
+(the owner's decision B2 of 2026-12-05, Issue #676); when you start it
+through the script, use
 
 ```bash
 ./scripts/merge-feature.sh 12
@@ -2106,8 +2094,8 @@ review decision; your identity's approving review of the head decides then.
 It merges with `--match-head-commit`, so
 content pushed after the approval is never merged on it. Until your identity
 exists, the gate configuration has no such line, and the script merges no
-such pull request: the present practice continues, and you merge it, or tell the agent
-in the conversation, naming the head commit, that it may merge it.
+such pull request: the present practice continues, and you merge it
+yourself.
 
 **In this project the CI job is not installed.** It uses the trigger
 `pull_request_target`, which invariant I15 of `docs/architecture.md` rules
