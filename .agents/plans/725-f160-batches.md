@@ -511,5 +511,29 @@ changes of scientific content, and no scientific correction in F160
 ## 8. State of the plan
 
 Part 0 written on 2026-12-13 and brought in line with the owner's
-decisions the same day. Next: part 1, the tracked register (its own pull
-request under #725); then the batch Issues, B01 first.
+decisions the same day. Part 1 carried out on 2026-12-14: the tracked
+register `docs/reviews/f160-register/register.csv` and its README. Next:
+the batch Issues, B01 first.
+
+**What part 1 found that the plan did not foresee.** The 83 rows of route
+`675` were checked on the site built from `main` at 69747ac (CI run
+49120570252), with one-off browser measurements at 375 and 1280 CSS px over
+all 127 lessons. 41 were closed with #718, 26 routed to #720, and 14 to
+#719. Two exceptions:
+
+- *#719's scope.* #718's scroll cue covers tables, display equations, and
+  source listings. Excerpt selections (`.excerpt-selection`, whose inner
+  listing is transparent) and printed output (`pre` without a class) still
+  scroll without it. The 14 rows whose open part is these boxes are routed
+  to #719, the open follow-up of that cue. That widens #719 from the cue's
+  ground colour to its coverage, and the pull request says so for the
+  owner.
+- *Two rows that fit neither Issue* were `proposed`, route `owner`.
+  SA9-10.2 is a line break between inline maths and the punctuation that
+  follows it, still found on 23 lessons at 1280 px. W8-10.1 is the raw
+  `nan` cell, which only a change of the executed table removes, and that
+  is outside F160. The owner decided all three points on 2026-12-14 (comment on #725):
+  #719 is widened to the 14 rows; SA9-10.2 is routed to #730, a central
+  fix after F160 with #719 and #720; W8-10.1 keeps its computed table and
+  goes to B04, which adds one sentence that explains the `nan` (B04 now
+  holds 63 rows, the register 883 batch rows).

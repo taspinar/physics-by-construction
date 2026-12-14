@@ -1,0 +1,54 @@
+# The tracked register of F160
+
+[register.csv](register.csv) is the working register of F160 (Issue #725):
+one row per finding of the assessment of 2026-12-09, kept up to date by the
+pull requests of F160. Part 1 of the Issue's plan,
+`.agents/plans/725-f160-batches.md` (section 3), created it on 2026-12-14
+from the working register outside the repository, as it stood on
+2026-12-12. The copy in `docs/reviews/f160/register/` stays the record of
+2026-12-11 and is not updated; its [README](../f160/register/README.md)
+explains the columns and the status words, which are the same here.
+
+**What part 1 changed against that working register.**
+
+- The column `batch` was added (B01 to B11; the batches and their lessons
+  are in the plan, section 2). It is set for the 883 rows with route `F160`
+  and disposition `correct`: the 882 rows of the eleven work packages of
+  2026-12-12, and W8-10.1, given to B04 by the owner (below). It is empty
+  for every other row. X715-1 reads `B09;B10;B11`: each of the
+  three batches rewords its own agent lessons. Rows are sorted by batch,
+  then by `id`, so each batch's rows form one block.
+- The 111 central rows of Issues #707 and #708 (routes `707-A`, `707-B`,
+  `707-C`, `674`) were `verified` with their merged pull requests, #711 and
+  #713; they are `closed`.
+- The 83 rows of route `675` were checked against the site built from
+  `main` at 69747ac (CI run 49120570252), at 375 and 1280 CSS px. 41 are
+  `closed` with pull request #718 as solved centrally (wide tables,
+  captions, numbers, display equations). 26 are routed to #720 (the
+  opening on a phone, and two figure rows). 14 are routed to #719 (the
+  excerpt selections and printed output that still scroll without the
+  cue; the owner widened #719 to them on 2026-12-14). Two rows fitted
+  neither Issue; the owner decided both on 2026-12-14 (comment on #725):
+  W8-10.1 keeps its computed table, and B04 adds one sentence that explains
+  the raw `nan` cell; SA9-10.2 is routed to #730, a central fix after F160.
+  Each row's `status_note` gives its outcome and what was measured.
+- Every row of the batches is still `accepted`; the rows' text is unchanged.
+
+**Status rules while batches run in parallel** (plan, section 3):
+
+- A batch's pull request changes only the rows whose `batch` is exactly its
+  own. It sets each one to `implemented`, to `closed` (rejected under the
+  triage rule, a duplicate, or solved centrally when the current page no
+  longer shows the problem), or to `deferred` (after 1.0), with a
+  `status_note` of one line, and puts the batch Issue's number in `issue`.
+  A row routed out of F160 gets the new Issue's number in `issue`, and its
+  `route` is changed to that Issue.
+- Before its final verification, a batch brings its branch up to the
+  current `main`. A conflict here is resolved by taking `main`'s lines for
+  every row outside the batch and the branch's lines for its own rows.
+- After a batch merges, the supervisor sets its `implemented` rows to
+  `closed` and fills `pr`, in one commit that changes only the register, on
+  the branch of the next F160 pull request. That step closes X715-1 once
+  B09, B10, and B11 have all merged.
+- `verified` is not used for batch rows.
+- The book read adds its findings as rows with the prefix `BR-`.
