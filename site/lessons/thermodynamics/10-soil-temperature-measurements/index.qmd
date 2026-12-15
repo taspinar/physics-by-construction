@@ -33,7 +33,7 @@ lesson:
 
 ```{python}
 #| echo: false
-from pbc.authoring import data_card, excerpt, lesson_header, reproduce_this
+from pbc.authoring import data_card, excerpt, lesson_header, reproduce_this, source_link
 from pbc.data.reference import dwd_soil
 from pbc.thermodynamics import periodic_conduction
 from pbc.thermodynamics.experiments import soil_temperature_measurements as experiment
@@ -55,6 +55,31 @@ the heat equation describe how the daily and the yearly wave of temperature
 travel into the soil? What diffusivity does the soil have, and how well do
 the measurements know it? And where does a model of a uniform ground stop
 being good enough?
+
+## One summer week in the ground {#first-observation}
+
+Before any model, here is what the thermometers recorded at five depths
+during one summer week, hour by hour; the record and its processing are
+described under "The measurement" below:
+
+```{python}
+#| label: fig-soil-record
+#| echo: false
+#| fig-cap: "Each warm day sends a wave of temperature into the ground: it is largest near the surface, smaller and later at each greater depth, and has all but vanished at the deepest sensor, which drifts slowly with the season."
+#| fig-alt: "Line plot of soil temperature against time over seven days, five lines for five depths in different colours and line styles. The shallowest line swings up and down once a day, strongly on the last three days; the next lines swing less and their peaks come later; the two deepest lines are almost flat, one slowly falling and rising, the other nearly constant."
+#| fig-status: processed
+#| fig-dataset: dwd-potsdam-soil-temperature
+result.show("fig-soil-record")
+```
+
+```{python}
+#| echo: false
+source_link(experiment.draw_soil_record, figure=True)
+```
+
+The readings are what the thermometers recorded; nothing is fitted in this
+figure. The heat equation predicts its pattern in words: smaller, later,
+deeper. The rest of the lab measures it.
 
 ## Assumptions
 
@@ -240,27 +265,8 @@ result.table("record")
 same mean at every depth.]{.claim type="observational"
 scope="station 03987 Potsdam, the readings at 00, 06, 12, 18 h of 2015 to 2024 as published"
 evidence="record dwd-potsdam-soil-temperature"} The deep ground swings far
-less than the surface, around the same mean. One summer week, hour by hour,
-shows the daily wave:
-
-```{python}
-#| echo: false
-excerpt(experiment.draw_soil_record)
-```
-
-```{python}
-#| label: fig-soil-record
-#| echo: false
-#| fig-cap: "Each warm day sends a wave of temperature into the ground: it is largest near the surface, smaller and later at each greater depth, and has all but vanished at the deepest sensor, which drifts slowly with the season."
-#| fig-alt: "Line plot of soil temperature against time over seven days, five lines for five depths in different colours and line styles. The shallowest line swings up and down once a day, strongly on the last three days; the next lines swing less and their peaks come later; the two deepest lines are almost flat, one slowly falling and rising, the other nearly constant."
-#| fig-status: processed
-#| fig-dataset: dwd-potsdam-soil-temperature
-result.show("fig-soil-record")
-```
-
-The readings are what the thermometers recorded; nothing is fitted in this
-figure. The heat equation predicts its pattern in words: smaller, later,
-deeper. The rest of the lab measures it.
+less than the surface, around the same mean, as the week of the first
+figure showed.
 
 ### The harmonics of one year and of one day
 
@@ -449,15 +455,18 @@ evidence="diffusivity dwd-potsdam-soil-temperature"} No correlation shows
 that would make the errors too small; with ten years, and only five
 summers, the check could not find a weak one.
 
-**What the errors do not contain.** The table has a third column of
-errors: the standard error of the straight line from the scatter of the
-depths about it, as `fit_curve` gives it. It treats the departures of the
-depths from the line as if they were random. If they changed from year to
-year like the weather, averaging ten years would shrink them, and the line
-through the mean wave would have about the error of the mean. It has more,
-in all four rows: the departures persist from year to year, and belong to
-the ground. The third column measures how far the depths depart from a
-uniform soil, and the next section takes that up directly.
+**What the errors do not contain.** The departures of the depths from
+the straight line persist from year to year: they belong to the ground, not
+to the weather. The diffusivity table shows it by comparing two of its
+columns. "Standard error, between periods" is the error of the mean over
+the years or summers used so far. "Standard error, scatter about the line"
+is the error `fit_curve` gives the line through the mean wave from the
+scatter of the depths about it, as if those departures were random. If they
+changed from year to year like the weather, averaging ten years would
+shrink them, and the second column would be about as small as the first. It
+is larger, in all four rows. So the second column measures how far the
+depths depart from a uniform soil, which the between-period error does not
+contain, and the next section takes that up directly.
 
 ### Where the uniform soil fails
 

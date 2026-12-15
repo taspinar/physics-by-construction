@@ -307,6 +307,44 @@ ROLLOUT_LIST_B_AND_TYPES = tuple(
 ROLLOUT += ROLLOUT_LIST_B_AND_TYPES
 
 
+# F160, batch B01 (Issue #734): the thermodynamics figures redrawn in the
+# figure language with the same values.
+ROLLOUT_F160_B01 = tuple(
+    (f"pbc.{module}", label)
+    for module, label in (
+        ("thermodynamics.experiments.particles_in_a_box", "fig-relaxation"),
+        ("thermodynamics.experiments.particles_in_a_box", "fig-speeds"),
+        ("thermodynamics.experiments.random_walks_and_diffusion", "fig-msd"),
+        (
+            "thermodynamics.experiments.kinetic_theory_of_gases",
+            "fig-speed-distribution",
+        ),
+        (
+            "thermodynamics.experiments.ising_model_and_phase_transitions",
+            "fig-ising-magnetisation",
+        ),
+        (
+            "thermodynamics.experiments.ising_model_and_phase_transitions",
+            "fig-binder-crossing",
+        ),
+        ("thermodynamics.experiments.molecular_dynamics", "fig-equipartition"),
+        (
+            "thermodynamics.experiments.heat_engines_and_thermodynamic_cycles",
+            "fig-cycles-pv",
+        ),
+        (
+            "thermodynamics.experiments.thermal_engineering_of_an_ai_accelerator",
+            "fig-package-sensitivity",
+        ),
+        (
+            "thermodynamics.experiments.thermal_engineering_of_an_ai_accelerator",
+            "fig-package-temperature",
+        ),
+    )
+)
+ROLLOUT += ROLLOUT_F160_B01
+
+
 @dataclass(frozen=True)
 class Audit:
     """What a reader meets in one figure."""

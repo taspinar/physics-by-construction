@@ -57,8 +57,8 @@ learn:
     sampler against an exact case, and estimate a critical temperature
     with the shift that the size of the lattice causes ({slot:T4}).
   - >-
-    Move interacting particles by Newton's laws, and test the conservation
-    of energy, equipartition, and the pressure from the motion
+    Move interacting particles by Newton's laws, test the conservation of
+    energy and equipartition, and compute the pressure from the motion
     ({slot:T5}).
   - >-
     Integrate heat and work around the cycles of idealised engines and

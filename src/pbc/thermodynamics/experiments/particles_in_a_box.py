@@ -33,7 +33,9 @@ from pbc.abm.gas import (
     virial_correction,
 )
 from pbc.abm.gas import run as run_gas
+from pbc.authoring import FIGURE_COLOURS
 from pbc.experiment import Experiment, main
+from pbc.figure_language import LINE, figsize, figure_style, finish
 
 # region: setup
 SEEDS = range(12)  # twelve independent runs, fixed before they are made
@@ -108,15 +110,29 @@ def relaxation_history(experiment: Experiment):
 
 def draw_relaxation(times, ratio_history) -> Figure:
     """The ratio of the moments against time."""
-    fig, ax = plt.subplots(figsize=(6.4, 3.6))
-    ax.plot(
-        times, ratio_history, color="#00429d", marker="o", markersize=3, label="gas"
-    )
-    ax.axhline(2.0, color="#93003a", linestyle="--", label="Maxwell distribution")
-    ax.set_xlabel("time (s)")
-    ax.set_ylabel(r"$\langle v^4\rangle / \langle v^2\rangle^2$")
-    ax.legend()
-    return fig
+    with figure_style():
+        fig, ax = plt.subplots(figsize=figsize("line"))
+        ax.plot(
+            times,
+            ratio_history,
+            color=FIGURE_COLOURS[0],
+            marker="o",
+            markersize=3,
+            label="gas",
+        )
+        ax.axhline(
+            2.0,
+            color=FIGURE_COLOURS[1],
+            linestyle="--",
+            linewidth=LINE["model"],
+            label="Maxwell distribution",
+        )
+        ax.set_xlabel("time (s)")
+        ax.set_ylabel(r"$\langle v^4\rangle / \langle v^2\rangle^2$")
+        # Room above the Maxwell value, so that its line is not on the frame.
+        ax.set_ylim(top=2.05)
+        ax.legend(loc="lower right")
+    return finish(fig, grid=True)
 
 
 def kinetic_theory_check(experiment: Experiment):
@@ -177,19 +193,28 @@ def draw_speeds(measurements) -> Figure:
     kt = temperature(pooled, 1.0)
     v = np.linspace(0.0, pooled.max(), 200)
 
-    fig, ax = plt.subplots(figsize=(6.4, 3.6))
-    ax.hist(pooled, bins=40, density=True, color="#9ecae1", label="gas")
-    ax.plot(
-        v,
-        rayleigh_pdf(v, kt, 1.0),
-        color="#93003a",
-        linestyle="--",
-        label="Maxwell distribution",
-    )
-    ax.set_xlabel("speed (m/s)")
-    ax.set_ylabel("probability density (s/m)")
-    ax.legend()
-    return fig
+    with figure_style():
+        fig, ax = plt.subplots(figsize=figsize("line"))
+        ax.hist(
+            pooled,
+            bins=40,
+            density=True,
+            color=FIGURE_COLOURS[0],
+            alpha=0.3,
+            label="gas",
+        )
+        ax.plot(
+            v,
+            rayleigh_pdf(v, kt, 1.0),
+            color=FIGURE_COLOURS[1],
+            linestyle="--",
+            linewidth=LINE["model"],
+            label="Maxwell distribution",
+        )
+        ax.set_xlabel("speed (m/s)")
+        ax.set_ylabel("probability density (s/m)")
+        ax.legend(loc="upper right")
+    return finish(fig)
 
 
 def denser_gas(experiment: Experiment) -> None:

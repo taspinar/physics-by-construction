@@ -34,7 +34,7 @@ lesson:
 
 ```{python}
 #| echo: false
-from pbc.authoring import data_card, excerpt, lesson_header, reproduce_this
+from pbc.authoring import data_card, excerpt, lesson_header, reproduce_this, source_link
 from pbc.data.reference import trackpy_bulk_water
 from pbc.thermodynamics import brownian
 from pbc.thermodynamics.experiments import brownian_motion_tracking as experiment
@@ -59,6 +59,29 @@ Does the mean squared displacement grow in proportion to the time, as the
 walk predicts? What diffusion coefficient does it give, and how well is it
 known? And does it agree with the one that Einstein's theory predicts from
 the temperature, the viscosity of water, and the size of the spheres?
+
+## One frame of the video {#first-observation}
+
+Before any tracking, here is what the record is: a corner of the first frame
+of the video, as recorded. The record and its processing are described
+under "The measurement" below.
+
+```{python}
+#| label: fig-frame
+#| echo: false
+#| fig-cap: "The measurement is a picture: dark blurred spots, a few pixels across, on a bright and uneven field. Nothing on it is a position until a program decides where each spot is."
+#| fig-alt: "A square grey-scale image of a corner of one video frame, with axes in pixels and a grey-level colour bar. About two dozen small dark spots are scattered over a lighter background whose brightness varies in patches; the image is coarse and slightly blocky."
+#| fig-status: measured
+#| fig-dataset: trackpy-bulk-water
+result.show("fig-frame")
+```
+
+```{python}
+#| echo: false
+source_link(experiment.draw_frame, figure=True)
+```
+
+The grey levels are the record's, shown in grey.
 
 ## Assumptions
 
@@ -199,7 +222,7 @@ locates with an error. Each is analysed as the lab analyses the data.
 ```{python}
 #| label: camera-check-run
 #| echo: false
-excerpt(experiment.camera_check)
+excerpt(experiment.camera_check, lines=(5, 41), digest="93a08e1f7816")
 ```
 
 ```{python}
@@ -234,25 +257,8 @@ scale and nothing else: no temperature, no exposure time, no objective, no
 tolerance of the sphere size. The lab uses the first forty frames, a little
 over one and a half seconds. The repository commits no image outside the
 site's assets, so the green channel of the first three frames is committed
-as an array of its grey levels, unchanged. Here is a corner of the first
-frame as recorded:
-
-```{python}
-#| echo: false
-excerpt(experiment.draw_frame)
-```
-
-```{python}
-#| label: fig-frame
-#| echo: false
-#| fig-cap: "The measurement is a picture: dark blurred spots, a few pixels across, on a bright and uneven field. Nothing on it is a position until a program decides where each spot is."
-#| fig-alt: "A square grey-scale image of a corner of one video frame, with axes in pixels and a grey-level colour bar. About two dozen small dark spots are scattered over a lighter background whose brightness varies in patches; the image is coarse and slightly blocky."
-#| fig-status: measured
-#| fig-dataset: trackpy-bulk-water
-result.show("fig-frame")
-```
-
-The grey levels are the record's, shown in grey. The frames also carry the
+as an array of its grey levels, unchanged; the first figure showed a
+corner of the first frame. The frames also carry the
 traces of a compression of the video before it was published, which the
 record does not mention: the dossier finds the edges of square blocks of
 eight pixels in them. What the tracking makes
@@ -278,11 +284,6 @@ matter.
 ### The tracks and the drift
 
 ```{python}
-#| echo: false
-excerpt(experiment.draw_tracks)
-```
-
-```{python}
 #| label: fig-tracks
 #| echo: false
 #| fig-cap: "Each sphere wanders around where it started, and the whole sample also moves slowly in one direction: the drift, which the analysis has to remove before it can measure the wandering."
@@ -290,6 +291,11 @@ excerpt(experiment.draw_tracks)
 #| fig-status: processed
 #| fig-dataset: trackpy-bulk-water
 result.show("fig-tracks")
+```
+
+```{python}
+#| echo: false
+source_link(experiment.draw_tracks, figure=True)
 ```
 
 The tracks are this project's processing of the frames, drift included as
@@ -312,7 +318,7 @@ replacement, the bootstrap.
 
 ```{python}
 #| echo: false
-excerpt(trackpy_bulk_water.analyse)
+excerpt(trackpy_bulk_water.analyse, lines=(17, 38), digest="9552dfcd709f")
 ```
 
 ```{python}
@@ -383,7 +389,7 @@ the temperature, the viscosity and the radius. How well they agree beyond
 that the record cannot say. Between the two rows the viscosity of water
 falls by about `{python} result["eta-per-kelvin"]` per cent for each kelvin,
 so the difference between them is the five kelvin the record does not
-decide. A difference of six per cent could be a cooler room, spheres a few
+decide. A difference of that size could be a cooler room, spheres a few
 per cent larger than nominal, or slower diffusion near the glass; the lab
 cannot tell these apart.
 
@@ -484,7 +490,14 @@ processing range is larger, and it is the one that limits the result.
 The camera formula predicts a straight line, and the measured curve bends.
 Could the bend come from the blur and the error anyway? The formula ties
 the intercept to the correlation of successive steps: both come from
-$D\tau_e/3 - \sigma^2$. The data give both.
+$D\tau_e/3 - \sigma^2$. The data give both. The rest of the analysis
+measures the correlation of successive steps, and the shape of the steps
+that the next figure shows:
+
+```{python}
+#| echo: false
+excerpt(trackpy_bulk_water.analyse, lines=(39, 55), digest="f8346aa0b9aa")
+```
 
 [The intercept, `{python} result["intercept"]` $\mu\mathrm{m^2}$, is below
 the `{python} result["blur-floor"]` that blur over a whole frame could cause
@@ -529,14 +542,13 @@ does not separate them; its $D$ is the mean over the population it tracked.
 The random walk of the diffusion lesson describes the latex spheres of this
 video: after the drift of the sample is removed, their mean squared
 displacement grows in proportion to the time, and its slope gives
-$D = $ `{python} result["d"]` ± `{python} result["d-err"]`
+$D =$ `{python} result["d"]` ± `{python} result["d-err"]`
 $\mu\mathrm{m^2/s}$ with a statistical error of a few per cent and a
 dependence on the processing that is larger. Stokes–Einstein, from the
 temperature, the viscosity and the radius alone, predicts a number of the
-same size; whether it predicts this number more closely than its own values
-at two room temperatures differ, the record cannot decide, because it does
-not give the temperature. The
-data also show what the model leaves out: the line does not pass through
+same size. How close the two are cannot be decided: between the two assumed
+temperatures the prediction changes by more than the gap between it and the
+measurement at the cooler one, and the record does not give the temperature. The data also show what the model leaves out: the line does not pass through
 the origin, it bends at short lags in a way that blur and noise do not
 explain, and the spheres do not all walk alike.
 

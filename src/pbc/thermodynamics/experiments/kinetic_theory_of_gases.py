@@ -16,7 +16,9 @@ import numpy as np
 from matplotlib.figure import Figure
 
 from pbc.abm.gas import SPEED, mean_and_error, measure
+from pbc.authoring import FIGURE_COLOURS
 from pbc.experiment import Experiment, main
+from pbc.figure_language import LINE, figsize, figure_style, finish
 from pbc.thermodynamics.kinetic import (
     fractions_below,
     mean_speed,
@@ -97,19 +99,21 @@ def draw_speed_distribution(measurements) -> Figure:
     kt = float(np.mean([m.kt for m in measurements]))
     v = np.linspace(0.0, pooled.max(), 300)
 
-    fig, ax = plt.subplots(figsize=(6.4, 3.6))
-    ax.plot(v, fractions_below(pooled, v), color="#00429d", label="gas")
-    ax.plot(
-        v,
-        speed_cdf(v, kt, MASS),
-        color="#93003a",
-        linestyle="--",
-        label="Maxwell distribution",
-    )
-    ax.set_xlabel("speed (m/s)")
-    ax.set_ylabel("fraction of discs slower")
-    ax.legend()
-    return fig
+    with figure_style():
+        fig, ax = plt.subplots(figsize=figsize("line"))
+        ax.plot(v, fractions_below(pooled, v), color=FIGURE_COLOURS[0], label="gas")
+        ax.plot(
+            v,
+            speed_cdf(v, kt, MASS),
+            color=FIGURE_COLOURS[1],
+            linestyle="--",
+            linewidth=LINE["model"],
+            label="Maxwell distribution",
+        )
+        ax.set_xlabel("speed (m/s)")
+        ax.set_ylabel("fraction of discs slower")
+        ax.legend(loc="lower right")
+    return finish(fig, grid=True)
 
 
 def mean_speed_check(experiment: Experiment, measurements):

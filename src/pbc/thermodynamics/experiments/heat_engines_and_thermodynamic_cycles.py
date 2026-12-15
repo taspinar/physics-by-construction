@@ -18,7 +18,7 @@ from matplotlib.figure import Figure
 
 from pbc.authoring import FIGURE_COLOURS
 from pbc.experiment import Experiment, main
-from pbc.figure_language import TEXT, figsize, figure_style, finish
+from pbc.figure_language import LINE, TEXT, figsize, figure_style, finish
 from pbc.thermodynamics.cycles import (
     Gas,
     R,
@@ -185,8 +185,7 @@ def refinement(experiment: Experiment) -> float:
 
 def draw_cycles_pv() -> Figure:
     """The Carnot, Otto, and Stirling cycles in the p-V plane, log-log, one
-    panel each, with the two isotherms of the reservoirs."""
-    fig, axes = plt.subplots(1, 3, figsize=(7.2, 3.2), sharex=True, sharey=True)
+    panel each, stacked, with the two isotherms of the reservoirs."""
     styles = {
         "Carnot": ("-", FIGURE_COLOURS[0]),
         "Otto": ("--", FIGURE_COLOURS[1]),
@@ -194,43 +193,49 @@ def draw_cycles_pv() -> Figure:
     }
     engines = cycles(201)
     v = np.geomspace(V_SMALL, V_LARGE, 300)
-    for ax, (name, (line, colour)) in zip(axes, styles.items(), strict=True):
-        for temperature in (HOT, COLD):
+    with figure_style():
+        fig, axes = plt.subplots(
+            3, 1, figsize=figsize("measured"), sharex=True, sharey=True
+        )
+        for ax, (name, (line, colour)) in zip(axes, styles.items(), strict=True):
+            for temperature in (HOT, COLD):
+                ax.plot(
+                    1e3 * v,
+                    1e-3 * gas.pressure(v, temperature),
+                    color=FIGURE_COLOURS[2],
+                    linestyle=":",
+                    linewidth=LINE["guide"],
+                )
+            volume = np.concatenate([leg.volume for leg in engines[name]])
+            temperature = np.concatenate([leg.temperature for leg in engines[name]])
             ax.plot(
-                1e3 * v,
-                1e-3 * gas.pressure(v, temperature),
-                color=FIGURE_COLOURS[2],
-                linestyle=":",
-                linewidth=0.8,
+                1e3 * volume,
+                1e-3 * gas.pressure(volume, temperature),
+                color=colour,
+                linestyle=line,
+                linewidth=LINE["data"],
             )
-        volume = np.concatenate([leg.volume for leg in engines[name]])
-        temperature = np.concatenate([leg.temperature for leg in engines[name]])
-        ax.plot(
-            1e3 * volume,
-            1e-3 * gas.pressure(volume, temperature),
-            color=colour,
-            linestyle=line,
-            linewidth=1.8,
-        )
-        ax.set_title(name, fontsize="medium")
-        ax.set_xscale("log")
-        ax.set_yscale("log")
-        ax.set_xticks([10, 30, 100], labels=["10", "30", "100"])
-        ax.set_yticks([20, 50, 100, 200, 500], labels=["20", "50", "100", "200", "500"])
-        ax.minorticks_off()
-        ax.set_xlabel("volume (L)")
-    for temperature, offset in ((HOT, 8), (COLD, -14)):
-        axes[0].annotate(
-            f"{temperature:.0f} K",
-            (1e3 * V_LARGE, 1e-3 * gas.pressure(V_LARGE, temperature)),
-            xytext=(-34, offset),
-            textcoords="offset points",
-            color=FIGURE_COLOURS[2],
-            fontsize="small",
-        )
-    axes[0].set_ylabel("pressure (kPa)")
-    fig.tight_layout()
-    return fig
+            ax.set_title(name, loc="right", fontsize=TEXT["note"], pad=2)
+            ax.set_xscale("log")
+            ax.set_yscale("log")
+            ax.set_xticks([10, 30, 100], labels=["10", "30", "100"])
+            ax.set_yticks([20, 100, 500], labels=["20", "100", "500"])
+            ax.minorticks_off()
+            # The isotherms named at the small volumes, above the hot one and
+            # below the cold one, clear of the cycles in the middle.
+            for temperature, offset, va in ((HOT, 3, "bottom"), (COLD, -11, "top")):
+                ax.annotate(
+                    f"{temperature:.0f} K",
+                    (1e3 * V_SMALL, 1e-3 * gas.pressure(V_SMALL, temperature)),
+                    xytext=(2, offset),
+                    textcoords="offset points",
+                    va=va,
+                    color=FIGURE_COLOURS[2],
+                    fontsize=TEXT["note"],
+                )
+        axes[-1].set_xlabel("volume (L)")
+        axes[1].set_ylabel("pressure (kPa)")
+    return finish(fig)
 
 
 def draw_otto_against_carnot() -> Figure:

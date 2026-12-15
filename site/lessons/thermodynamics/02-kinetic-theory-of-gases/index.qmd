@@ -30,7 +30,7 @@ lesson:
 
 ```{python}
 #| echo: false
-from pbc.authoring import excerpt, lesson_header, reproduce_this
+from pbc.authoring import excerpt, lesson_header, reproduce_this, source_link
 from pbc.thermodynamics import kinetic
 from pbc.thermodynamics.experiments import kinetic_theory_of_gases as experiment
 
@@ -52,7 +52,7 @@ derives what the distribution has to be, from two properties of the collisions.
 Then it measures the whole curve, not one moment, at the temperature the
 simulated gas has reached, and compares it with the derived curve at several
 points. The checks are numerical checks of a model against a theory, with the
-tolerance of the gas lesson. No real gas is measured here.
+simpler tolerance of the gas lesson. No real gas is measured here.
 
 ## Assumptions
 
@@ -96,7 +96,19 @@ $f = h(v_x)\,h(v_y)$. A function of $v_x^2 + v_y^2$ that is also a product of
 a function of $v_x$ and a function of $v_y$ must be an exponential of the
 square: taking the logarithm, $\ln g(v_x^2 + v_y^2) = \ln h(v_x) + \ln h(v_y)$,
 and putting $v_y = 0$ and then differentiating shows that $\ln h$ is a
-constant minus a constant times $v_x^2$. So each component is Gaussian with
+constant minus a constant times $v_x^2$. In two steps: putting $v_y = 0$ gives
+$\ln h(v_x) = \ln g(v_x^2) - \ln h(0)$, so with $a = v_x^2$, $b = v_y^2$ and $\phi(a) = \ln g(a) - 2\ln h(0)$ the
+logarithm of the product reads
+
+$$
+\phi(a + b) = \phi(a) + \phi(b).
+$$
+
+Differentiating with respect to $a$ gives $\phi'(a + b) = \phi'(a)$ for every
+$b \ge 0$, so $\phi'$ is a constant, and $a = b = 0$ gives $\phi(0) = 0$:
+$\phi(a) = -\beta a$, and $\ln h(v_x) = \ln h(0) - \beta v_x^2$. The constant
+$\beta$ must be positive, or the density would grow without limit at high
+speeds and could not be normalised. So each component is Gaussian with
 mean zero,
 
 $$
@@ -140,7 +152,7 @@ which the distribution says the fractions $p = 0.1, 0.25, 0.5, 0.75, 0.9$ lie,
 and counts the fraction of the gas that is really below each. If the distribution
 is right, the counted fraction is $p$. The count is made in each independent
 run, and the mean over the runs is compared with $p$ in units of its standard
-error, with the tolerance of the gas lesson: agreement within $4$ standard
+error, with the simpler tolerance of the gas lesson: agreement within $4$ standard
 errors, a chosen tolerance, not a law. With six runs the standard error is itself
 uncertain, so chance alone exceeds four standard errors in about one case in a
 hundred at one point, and a failure at several points is a reason to look at the
@@ -186,7 +198,7 @@ excerpt(experiment, region="setup")
 
 ```{python}
 #| echo: false
-excerpt(experiment.quantile_check)
+excerpt(experiment.quantile_check, lines=(5, 14), digest="4845898004d8")
 ```
 
 ```{python}
@@ -211,7 +223,7 @@ error a mistaken definition of the temperature would make.
 
 ```{python}
 #| echo: false
-excerpt(experiment.wrong_temperature)
+excerpt(experiment.wrong_temperature, lines=(4, 10), digest="3a9f3553dd0c")
 ```
 
 ```{python}
@@ -228,11 +240,6 @@ right value. A smaller error may not be seen.
 ### The curve and the mean speed
 
 ```{python}
-#| echo: false
-excerpt(experiment.draw_speed_distribution)
-```
-
-```{python}
 #| label: fig-speed-distribution
 #| echo: false
 #| fig-cap: "The distribution function of the measured speeds follows the Maxwell distribution function at the temperature of the gas; the two curves are close all along, and the checks above say how close."
@@ -241,13 +248,19 @@ excerpt(experiment.draw_speed_distribution)
 result.show("fig-speed-distribution")
 ```
 
-The pooled speeds of the six runs are used for the picture only, which the fifth
+```{python}
+#| echo: false
+source_link(experiment.draw_speed_distribution, figure=True)
+```
+
+The dashed curve is drawn at the mean temperature of the six runs. The pooled
+speeds of the six runs are used for the picture only, which the fifth
 assumption allows for a picture and not for a standard error. The figure and the
 table agree: the gas follows the curve.
 
 ```{python}
 #| echo: false
-excerpt(experiment.mean_speed_check)
+excerpt(experiment.mean_speed_check, lines=(4, 8), digest="2f2f91b4491e")
 ```
 
 ```{python}
@@ -260,6 +273,12 @@ The mean speed is larger than the most probable speed, as the long tail of the
 density requires, and the measured mean agrees with the predicted one: their ratio
 is `{python} result["ratio-mean"]`, `{python} result["ratio-distance"]`
 standard errors from one.
+
+So the opening question has its answer. The shape of the distribution follows
+from two properties alone, that the plane has no preferred direction and that
+the two components are independent, and the temperature is the only scale left
+in it; the gas of the first lesson, whose rules know nothing of either, obeys
+it at five points of the curve and in its mean speed.
 
 ## Limits {#limits}
 
@@ -314,7 +333,7 @@ the same curve in units of $\sqrt{k_BT/m}$.
 
 ```{python}
 #| echo: false
-excerpt(experiment.hot_gas)
+excerpt(experiment.hot_gas, lines=(3, 5), digest="8104f952006c")
 ```
 
 ```{python}
@@ -337,7 +356,7 @@ fractions below the quantile speeds are far from the predicted ones.
 
 ```{python}
 #| echo: false
-excerpt(experiment.before_relaxation)
+excerpt(experiment.before_relaxation, lines=(4, 5), digest="ae8ccac9da65")
 ```
 
 ```{python}

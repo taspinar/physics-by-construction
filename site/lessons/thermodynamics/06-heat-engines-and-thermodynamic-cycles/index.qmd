@@ -30,7 +30,7 @@ lesson:
 
 ```{python}
 #| echo: false
-from pbc.authoring import excerpt, lesson_header, reproduce_this
+from pbc.authoring import excerpt, lesson_header, reproduce_this, source_link
 from pbc.thermodynamics import cycles
 from pbc.thermodynamics.experiments import heat_engines_and_thermodynamic_cycles as experiment
 
@@ -58,7 +58,9 @@ at $600\,\mathrm{K}$ and $300\,\mathrm{K}$; quantities are in SI units.
 
 1. **An ideal gas.** $pV = nRT$, with a molar heat capacity at constant volume
    $c_v = \tfrac52 R$, independent of temperature, as for air near room
-   temperature. Real working gases deviate, and burning fuel changes their
+   temperature: equipartition, as in the kinetic-theory and
+   molecular-dynamics lessons, gives each molecule $\tfrac12 k_BT$ for each of
+   its three directions of motion and two axes of rotation. Real working gases deviate, and burning fuel changes their
    composition.
 2. **Quasi-static legs.** Each leg is slow enough that the gas is in
    equilibrium at every point and its state is a point of the p-V plane. There
@@ -81,7 +83,8 @@ at $600\,\mathrm{K}$ and $300\,\mathrm{K}$; quantities are in SI units.
 When the gas expands by $dV$ against its own pressure it does the work
 $\delta W = p\,dV$; over a leg, $W = \int p\,dV$, the area under the path. In a
 reversible process the heat taken in is $\delta Q = T\,dS$, with the entropy of
-the ideal gas
+the ideal gas, whose volume term is the count of the entropy lesson (doubling
+the volume adds $k_B\ln 2$ per molecule)
 
 $$
 S = n c_v \ln T + nR\ln V + \text{const}.
@@ -183,7 +186,7 @@ excerpt(experiment, region="engines")
 
 ```{python}
 #| echo: false
-excerpt(experiment.first_law)
+excerpt(experiment.first_law, lines=(5, 10), digest="5cf0051c5eaf")
 ```
 
 ```{python}
@@ -205,21 +208,21 @@ measures.
 
 ```{python}
 #| echo: false
-excerpt(experiment.comparison)
-```
-
-```{python}
-#| echo: false
-excerpt(experiment.draw_cycles_pv)
+excerpt(experiment.comparison, lines=(4, 20), digest="92e69d4e37a2")
 ```
 
 ```{python}
 #| label: fig-cycles-pv
 #| echo: false
 #| fig-cap: "Three engines between the same two isotherms: the Carnot cycle takes in and gives out heat only along them, the Otto cycle crosses between them along constant volumes, and the Stirling cycle follows them and crosses at constant volume. The enclosed area is the work per cycle."
-#| fig-alt: "Three log-log panels of pressure against volume, each with two dotted straight lines for the isotherms of the hot and the cold reservoir. Left: a thin quadrilateral whose upper and lower sides lie on the two isotherms and whose other sides are steeper adiabats. Middle: a thin quadrilateral of two parallel adiabats joined by two vertical sides, lying between the isotherms. Right: a wide quadrilateral whose upper and lower sides lie on the isotherms, joined by two vertical sides."
+#| fig-alt: "Three stacked log-log panels of pressure against volume, each with two dotted straight lines for the isotherms of the hot and the cold reservoir, labelled with their temperatures at the small volumes. Top, Carnot: a thin quadrilateral whose upper and lower sides lie on the two isotherms and whose other sides are steeper adiabats. Middle, Otto: a thin quadrilateral of two parallel adiabats joined by two vertical sides, lying between the isotherms. Bottom, Stirling: a wide quadrilateral whose upper and lower sides lie on the isotherms, joined by two vertical sides."
 #| fig-status: simulated
 result.show("fig-cycles-pv")
+```
+
+```{python}
+#| echo: false
+source_link(experiment.draw_cycles_pv, figure=True)
 ```
 
 ```{python}
@@ -254,7 +257,7 @@ excerpt(experiment, region="refinement")
 
 ```{python}
 #| echo: false
-excerpt(experiment.refinement)
+excerpt(experiment.refinement, lines=(5, 11), digest="f2f7659bfc79")
 ```
 
 ```{python}
@@ -271,11 +274,13 @@ work, the integral of the curved $p(V)$.
 
 The Otto efficiency grows with the compression ratio. Between fixed reservoirs,
 though, compression alone heats the gas, and at
-$r = (T_h/T_c)^{1/(\gamma-1)}$ it reaches $T_h$ before any heat is added.
+$r = (T_h/T_c)^{1/(\gamma-1)}$ it reaches $T_h$ before any heat is added. The
+sweep below computes the balance of the Otto cycle from its sampled path at
+a range of compression ratios below that limit; the rest of the function draws it.
 
 ```{python}
 #| echo: false
-excerpt(experiment.draw_otto_against_carnot)
+excerpt(experiment.draw_otto_against_carnot, lines=(4, 9), digest="7ba294c08650")
 ```
 
 ```{python}
@@ -391,7 +396,7 @@ $\eta = 1 - r^{1-\gamma} = 1 - T_c/T_h$, the Carnot efficiency, with no work.
 
 ```{python}
 #| echo: false
-excerpt(experiment.monatomic_otto)
+excerpt(experiment.monatomic_otto, lines=(5, 6), digest="b611ef9c298e")
 ```
 
 ```{python}

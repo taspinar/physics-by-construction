@@ -30,7 +30,7 @@ lesson:
 
 ```{python}
 #| echo: false
-from pbc.authoring import excerpt, lesson_header, reproduce_this
+from pbc.authoring import excerpt, lesson_header, reproduce_this, source_link
 from pbc.thermodynamics import entropy
 from pbc.thermodynamics.experiments import entropy_from_ensembles as experiment
 
@@ -48,8 +48,9 @@ detail is a microstate. Only a few numbers, such as how many particles are in
 the left half, are visible in a measurement, and many microstates belong to each
 such macrostate. The entropy is the logarithm of that count, and the spreading
 is the gas moving to the macrostates that have the most microstates. This lesson
-builds the smallest model with that structure, two halves and a few
-distinguishable particles that are shuffled at random, a random walk of the
+builds the smallest model with that structure, the Ehrenfest urn model: two
+halves and a few distinguishable particles that are shuffled at random, a
+random walk of the
 number on the left, as in the diffusion lesson, and computes the entropy
 of an ensemble of copies of it. There is a case with a closed form: the entropy of
 the ensemble at equilibrium is the logarithm of the number of all microstates.
@@ -168,20 +169,15 @@ $K$ the number of macrostates observed. This is the correction of Miller and
 Madow; it assumes that every macrostate that matters is observed many times. An
 estimate is a number with an error and a bias, and the check below treats both.
 
-### What the tolerance means
-
-With $k$ independent runs the mean of a quantity estimates it and the standard
-error $s/\sqrt{k}$ says how far the mean is likely to be from the value for
-unlimited runs. A result agrees within $4$ standard errors if the difference is at
-most four times the standard error, a chosen tolerance that catches a model wrong
-by more than that and no smaller one. With six runs the standard error is itself
-uncertain, so chance alone exceeds four standard errors in about one case in a
-hundred at one comparison.
+The checks use the rule of the random-walk lesson, four standard errors over
+six independent runs. What is new here is the bias: the rule covers the
+scatter between runs, not a shortfall that every run shares, so the last check
+corrects the bias before it applies the rule.
 
 ## Code
 
-The model is `pbc.thermodynamics.entropy`. The ensemble steps all its boxes at
-once from a seeded generator.
+The model is `pbc.thermodynamics.entropy`. The ensemble of urns,
+`ehrenfest_ensemble`, steps all its boxes at once from a seeded generator.
 
 ```{python}
 #| echo: false
@@ -251,7 +247,7 @@ value closely already at ten particles, and the entropy of the largest macrostat
 differs from $N\ln 2$ by a term that is small compared with $N\ln 2$ for a
 thousand particles. Entropy is a count on a logarithmic scale.
 
-### The ensemble heats up to its equilibrium
+### The entropy of the ensemble rises
 
 Six runs of an ensemble of five thousand boxes of twelve particles, each started
 with every particle on the left. The ensemble entropy is estimated from the
@@ -265,18 +261,13 @@ excerpt(experiment, region="ensemble")
 
 ```{python}
 #| echo: false
-excerpt(experiment.ensemble_runs)
+excerpt(experiment.ensemble_runs, lines=(5, 14), digest="569a58dd5990")
 ```
 
 ```{python}
 #| label: ensemble-runs
 #| echo: false
 result.table("ensemble-runs")
-```
-
-```{python}
-#| echo: false
-excerpt(experiment.draw_entropy_growth)
 ```
 
 ```{python}
@@ -288,13 +279,18 @@ excerpt(experiment.draw_entropy_growth)
 result.show("fig-entropy-growth")
 ```
 
+```{python}
+#| echo: false
+source_link(experiment.draw_entropy_growth, figure=True)
+```
+
 The ensemble starts in one microstate and its entropy is zero. The model moves it
 towards the equilibrium and the entropy rises towards $N\ln 2$, along the curve
 of the exact distribution, which does not decrease at any step.
 
 ```{python}
 #| echo: false
-excerpt(experiment.mean_check)
+excerpt(experiment.mean_check, lines=(5, 9), digest="fbf094e344cf")
 ```
 
 ```{python}
@@ -324,7 +320,7 @@ excerpt(experiment, region="late")
 
 ```{python}
 #| echo: false
-excerpt(experiment.equilibrium_check)
+excerpt(experiment.equilibrium_check, lines=(5, 23), digest="48c774c77ef6")
 ```
 
 ```{python}
@@ -347,6 +343,13 @@ shrinks as fast, because the entropy is at its maximum, where the first-order
 fluctuations of the frequencies drop out. The shortfall therefore stays many
 standard errors long and has to be corrected, not averaged away.
 
+This answers the opening question for the model. The spreading is a one-way
+street because the entropy rose into the macrostates that hold the most
+microstates: the shuffle has no preferred direction, but almost every
+microstate it can reach has the particles spread over both halves. A return to
+all particles on the left is allowed, only rare, and the limits below say how
+rare, and what a shuffle leaves out of a real gas.
+
 ## Limits {#limits}
 
 - **A closed form for a toy model.** The check compares a computed entropy with
@@ -363,7 +366,7 @@ standard errors long and has to be corrected, not averaged away.
   deterministic, reversible laws the rise of the entropy of a coarse description
   needs the further argument of the coarse-graining, and the model does not
   address it.
-- **Recurrence.** With twelve particles the ensemble returns to a state with
+- **Recurrence.** With twelve particles each box returns to a state with
   all particles on the left every few thousand steps on average, so the model does
   not forbid the reverse of the spreading, it makes it rare. The odds fall as
   $2^{-N}$, so for a mole of particles the return is not seen in any time.
@@ -421,7 +424,7 @@ $M > N/(2\times 10^{-3})$, so six thousand boxes at least.
 
 ```{python}
 #| echo: false
-excerpt(experiment.boxes_for_a_thousandth)
+excerpt(experiment.boxes_for_a_thousandth, lines=(4, 10), digest="4b532134d19b")
 ```
 
 ```{python}
@@ -444,13 +447,18 @@ $t = \ln(N/2)/(-\ln(1-1/N))$ steps.
 
 ```{python}
 #| echo: false
-excerpt(experiment.approach_to_the_middle)
+excerpt(experiment.approach_to_the_middle, lines=(5, 9), digest="33b5da374568")
 ```
 
 ```{python}
 #| echo: false
 result.table("approach-to-the-middle")
 ```
+
+The formula and the ensemble agree to within a few steps. The formula is the
+exact mean of the model, while one ensemble of four thousand boxes has a mean
+that fluctuates around it, so the step at which that mean first comes within
+one particle of $N/2$ can fall a little earlier or later.
 :::
 :::
 

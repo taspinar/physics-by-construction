@@ -30,7 +30,7 @@ lesson:
 
 ```{python}
 #| echo: false
-from pbc.authoring import excerpt, lesson_header, reproduce_this
+from pbc.authoring import excerpt, lesson_header, reproduce_this, source_link
 from pbc.thermodynamics import ising
 from pbc.thermodynamics.experiments import ising_model_and_phase_transitions as experiment
 
@@ -102,6 +102,9 @@ $$
 
 the chain keeps the Boltzmann distribution once it has it, and, if it can reach
 every configuration, reaches it from any start. This is detailed balance. The
+random shuffle of the entropy lesson was the simplest such chain, with every
+microstate equally likely at equilibrium; here the equilibrium is the
+Boltzmann distribution, and the chain has to favour low energies. The
 Metropolis rule meets it: propose to flip one spin, which changes the energy by
 $\Delta E = 2Js_i h_i$ with $h_i$ the sum of its four neighbours, and accept the
 flip with probability $\min(1, e^{-\Delta E/k_BT})$. Since $h_i$ is one of
@@ -120,10 +123,15 @@ at every temperature; the lattice flips between the two signs, rarely when it
 is cold. The order is measured by $\langle|m|\rangle$ instead. The heat capacity
 and the susceptibility per spin are fluctuations,
 
+::: {.equation-pair}
 $$
-C = \frac{L^2\left(\langle e^2\rangle - \langle e\rangle^2\right)}{k_BT^2}, \qquad
+C = \frac{L^2\left(\langle e^2\rangle - \langle e\rangle^2\right)}{k_BT^2},
+$$
+
+$$
 \chi = \frac{L^2\left(\langle m^2\rangle - \langle |m|\rangle^2\right)}{k_BT},
 $$
+:::
 
 with $e$ the energy per spin.
 
@@ -131,9 +139,15 @@ with $e$ the energy per spin.
 
 For the infinite lattice Onsager found the critical temperature,
 
+::: {.equation-pair}
 $$
-\sinh\frac{2J}{k_BT_c} = 1, \qquad k_BT_c = \frac{2J}{\ln(1+\sqrt2)} \approx 2.269\,J,
+\sinh\frac{2J}{k_BT_c} = 1,
 $$
+
+$$
+k_BT_c = \frac{2J}{\ln(1+\sqrt2)} \approx 2.269\,J,
+$$
+:::
 
 and the spontaneous magnetisation below it,
 
@@ -224,7 +238,7 @@ excerpt(experiment, region="exact")
 
 ```{python}
 #| echo: false
-excerpt(experiment.exact_check)
+excerpt(experiment.exact_check, lines=(5, 21), digest="67aae577a2a9")
 ```
 
 ```{python}
@@ -252,7 +266,7 @@ excerpt(experiment, region="curve")
 
 ```{python}
 #| echo: false
-excerpt(experiment.magnetisation_table)
+excerpt(experiment.magnetisation_table, lines=(5, 17), digest="9bc091d3a000")
 ```
 
 ```{python}
@@ -262,17 +276,17 @@ result.table("magnetisation")
 ```
 
 ```{python}
-#| echo: false
-excerpt(experiment.draw_magnetisation)
-```
-
-```{python}
 #| label: fig-ising-magnetisation
 #| echo: false
-#| fig-cap: "Below the critical temperature the magnetisation of every lattice follows Onsager's curve; near and above it the finite lattices keep a magnetisation that the infinite lattice does not have, and less of it the larger they are."
+#| fig-cap: "Well below the critical temperature the magnetisation of every lattice follows Onsager's curve; near and above it the finite lattices keep a magnetisation that the infinite lattice does not have, and less of it the larger they are."
 #| fig-alt: "Line plot of the mean absolute magnetisation against the temperature. A solid curve, Onsager's solution, falls slowly from near one and drops vertically to zero at a dotted vertical line marking the exact critical temperature. Points with error bars for three lattice sizes lie on the solid curve at low temperature; near the critical temperature they bend away from it and decrease smoothly above it, the smallest lattice highest and the largest lowest."
 #| fig-status: simulated
 result.show("fig-ising-magnetisation")
+```
+
+```{python}
+#| echo: false
+source_link(experiment.draw_magnetisation, figure=True)
 ```
 
 [At temperatures up to $2.1\,J/k_B$ the mean absolute magnetisation of the
@@ -292,7 +306,7 @@ The peak of the susceptibility shows the same effect from the other side:
 
 ```{python}
 #| echo: false
-excerpt(experiment.susceptibility_peaks)
+excerpt(experiment.susceptibility_peaks, lines=(4, 9), digest="a6fd23370416")
 ```
 
 ```{python}
@@ -318,12 +332,15 @@ excerpt(experiment, region="binder")
 
 ```{python}
 #| echo: false
-excerpt(experiment.crossing_check)
+excerpt(experiment.crossing_check, lines=(5, 13), digest="b304cf0c5eab")
 ```
+
+The cumulants drawn in the figure, with their errors, are computed inside its
+drawing function, by the jackknife over the runs of each size:
 
 ```{python}
 #| echo: false
-excerpt(experiment.draw_binder_crossing)
+excerpt(experiment.draw_binder_crossing, lines=(6, 7), digest="63cc12ae7661")
 ```
 
 ```{python}
@@ -350,11 +367,10 @@ The crossing of the two smallest lattices lies
 `{python} result["crossing-first"]` per cent below the exact value, that of the
 two larger ones `{python} result["crossing-last"]` per cent below it. Both
 deviations are several standard errors, so they are not noise: they are the
-finite-size shift of the crossing, which shrinks as the lattices grow. A
-statement of $T_c$ from these lattices alone is a statement of a value that
-moves upwards with size, and its distance from the exact
-`{python} result["critical-temperature"]` is the size of that shift, not
-the statistical error.
+finite-size shift of the crossing, which shrinks as the lattices grow. Put
+plainly, the crossings estimate $T_c$ from below and rise towards Onsager's
+`{python} result["critical-temperature"]` as the lattices grow; their
+present distance from it is the finite-size shift, not a statistical error.
 
 ## Limits {#limits}
 
@@ -437,7 +453,7 @@ $k_BT_c = 2J/\ln(1+\sqrt2)$.
 
 ```{python}
 #| echo: false
-excerpt(experiment.critical_point)
+excerpt(experiment.critical_point, lines=(5, 5), digest="8b224d4c068c")
 ```
 
 ```{python}
@@ -459,7 +475,7 @@ error:
 
 ```{python}
 #| echo: false
-excerpt(experiment.small_lattice_peak)
+excerpt(experiment.small_lattice_peak, lines=(4, 9), digest="c2844550116c")
 ```
 
 ```{python}
@@ -468,8 +484,8 @@ result.table("small-lattice-peak")
 ```
 
 Both peaks are above $T_c$, and the larger lattice's is closer to it and
-higher. The shift is a property of the finite lattice, present without any
-sampling at all.
+higher: the same finite-size shift as the peaks of the susceptibility in the
+second worked example, here present without any sampling at all.
 :::
 :::
 

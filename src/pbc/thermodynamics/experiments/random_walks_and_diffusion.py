@@ -17,7 +17,9 @@ import numpy as np
 from matplotlib.figure import Figure
 
 from pbc.abm.gas import mean_and_error
+from pbc.authoring import FIGURE_COLOURS
 from pbc.experiment import Experiment, main
+from pbc.figure_language import LINE, figsize, figure_style, finish
 from pbc.thermodynamics.diffusion import (
     diffusion_coefficient,
     fraction_within,
@@ -67,19 +69,21 @@ def msd_run(experiment: Experiment):
 
 def draw_msd(msd) -> Figure:
     """The mean squared displacement against time, with the step rule."""
-    fig, ax = plt.subplots(figsize=(6.4, 3.6))
-    ax.plot(times, msd, color="#00429d", label="walkers")
-    ax.plot(
-        times,
-        4.0 * predicted_d * times,
-        color="#93003a",
-        linestyle="--",
-        label="step rule: 4 D t",
-    )
-    ax.set_xlabel("time (s)")
-    ax.set_ylabel(r"$\langle r^2\rangle$ (m$^2$)")
-    ax.legend()
-    return fig
+    with figure_style():
+        fig, ax = plt.subplots(figsize=figsize("line"))
+        ax.plot(times, msd, color=FIGURE_COLOURS[0], label="walkers")
+        ax.plot(
+            times,
+            4.0 * predicted_d * times,
+            color=FIGURE_COLOURS[1],
+            linestyle="--",
+            linewidth=LINE["model"],
+            label="step rule: 4 D t",
+        )
+        ax.set_xlabel("time (s)")
+        ax.set_ylabel(r"$\langle r^2\rangle$ (m$^2$)")
+        ax.legend(loc="upper left")
+    return finish(fig, grid=True)
 
 
 def diffusion_check(experiment: Experiment, msds):

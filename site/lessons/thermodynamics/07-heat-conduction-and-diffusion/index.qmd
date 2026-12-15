@@ -47,12 +47,9 @@ and the temperature has to be computed as a field.
 This lesson starts from that simplest model, Newton's lumped cooling, and
 shows when it fails by comparing it with the heat equation for a slab, solved
 on a grid by the explicit finite-difference scheme and against the exact
-solution. The scheme then gets the scrutiny any numerical method needs: its
-energy balance, the time step beyond which it explodes, and how fast its error
-falls as the grid and the step are refined, all measured rather than quoted.
-It ends with a plate heated along one edge, by the same scheme in two
-dimensions and by a direct sparse solve of its steady state; the next lesson
-replaces that grid by finite elements.
+solution. What is at stake is whether a computed temperature field can be
+trusted to design with, so the scheme's own errors are measured rather than
+quoted.
 
 ## Assumptions
 
@@ -148,8 +145,9 @@ the four neighbours, and the weight of the centre is $1 - 4r$.
 
 At a convective end the scheme needs a value outside the grid. A ghost node
 $T_{-1}$ is chosen so that the centred difference across the end satisfies the
-boundary condition, $T_{-1} = T_1 - 2\Delta x\,(h/k)(T_0 - T_f)$, and the end
-node is then updated like the others. Its weight is $1 - 2r(1 + h\Delta x/k)$,
+boundary condition, $T_{-1} = T_1 - 2\Delta x\,(h/k)(T_0 - T_f)$, with $T_0$
+here the end node, not the initial temperature, and the end node is then
+updated like the others. Its weight is $1 - 2r(1 + h\Delta x/k)$,
 so a convective end asks for a slightly smaller step.
 
 ### Stability
@@ -220,7 +218,7 @@ excerpt(experiment, region="slab")
 
 ```{python}
 #| echo: false
-excerpt(experiment.lumped_against_slab)
+excerpt(experiment.lumped_against_slab, lines=(5, 26), digest="35b9e5b0a7c4")
 ```
 
 ```{python}
@@ -257,7 +255,7 @@ through the ends, step by step:
 
 ```{python}
 #| echo: false
-excerpt(experiment.energy_balance)
+excerpt(experiment.energy_balance, lines=(4, 6), digest="bca859b06ac2")
 ```
 
 ```{python}
@@ -271,7 +269,8 @@ through its faces is `{python} result["energy-gap"]`.]{.claim
 type="numerically-verified" scope="explicit scheme with ghost-node convective
 ends, middle Biot number" evidence="energy-balance"} That is round-off: the
 interior differences cancel in pairs, and the ghost node turns the boundary
-condition into exactly the heat $h\,(T_0 - T_f)\,\Delta t$ per step.
+condition into exactly the heat $h\,(T_0 - T_f)\,\Delta t$ per step, with $T_0$ the
+end node.
 
 ### The stability limit, measured
 
@@ -282,7 +281,7 @@ excerpt(experiment, region="stability")
 
 ```{python}
 #| echo: false
-excerpt(experiment.stability)
+excerpt(experiment.stability, lines=(5, 13), digest="8e005bc3385e")
 ```
 
 ```{python}
@@ -327,7 +326,7 @@ excerpt(experiment, region="convergence")
 
 ```{python}
 #| echo: false
-excerpt(experiment.grid_convergence)
+excerpt(experiment.grid_convergence, lines=(5, 15), digest="863f3b39b1eb")
 ```
 
 ```{python}
@@ -341,11 +340,12 @@ as $\Delta x^2$ and the fitted order is `{python} result["grid-order"]`. To see
 the time error alone, take one sine mode on a fixed grid and compare with the
 exact solution of the grid's own ordinary differential equations, in which the
 mode decays as $e^{-\lambda_h t}$ with
-$\lambda_h = (4\alpha/\Delta x^2)\sin^2\!\big(\pi\Delta x/(2\ell)\big)$:
+$\lambda_h = (4\alpha/\Delta x^2)\sin^2\!\big(\pi\Delta x/(2\ell)\big)$, with
+$\ell = 2L$ the length of the grid:
 
 ```{python}
 #| echo: false
-excerpt(experiment.time_convergence)
+excerpt(experiment.time_convergence, lines=(5, 25), digest="114ff51e8455")
 ```
 
 ```{python}
@@ -370,8 +370,9 @@ step.]{.claim type="numerically-verified" scope="the convective slab against
 its exact series at fixed r; one sine mode against the semi-discrete solution"
 evidence="grid-convergence time-convergence fig-heat-convergence"} The
 reference lines are drawn below the data for comparison; they are not fits. The
-first order in time is why the scheme is usually run near its stability limit:
-there the time error and the space error are of the same size.
+first order in time costs less than it seems: stability ties $\Delta t$ to
+$\Delta x^2$, so at a stable step the time error is already as small as the
+space error, and running near the limit gives away no accuracy.
 
 ### A plate heated along one edge
 
@@ -487,7 +488,7 @@ $r \le 1/\big(2(1 + h\Delta x/k)\big)$, and $\Delta t = r\,\Delta x^2/\alpha$:
 
 ```{python}
 #| echo: false
-excerpt(experiment.largest_step)
+excerpt(experiment.largest_step, lines=(4, 6), digest="2f4ec8d3ab00")
 ```
 
 ```{python}
@@ -515,7 +516,7 @@ the exact series agrees:
 
 ```{python}
 #| echo: false
-excerpt(experiment.cooling_time)
+excerpt(experiment.cooling_time, lines=(4, 10), digest="0e2776ef6eb0")
 ```
 
 ```{python}
