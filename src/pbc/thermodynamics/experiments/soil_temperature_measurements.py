@@ -495,11 +495,11 @@ def draw_soil_record(hourly: Readings) -> Figure:
             label=f"{100 * z:.0f} cm, measured",
         )
         role(line, series.status)
-    bottom.set_xlabel(f"days from {WEEK_START} 00 h (MESS_DATUM) [d]")
+    bottom.set_xlabel(f"days from {WEEK_START} 00 h (station time) [d]")
     bottom.set_ylabel("soil temperature [degC]")
     bottom.set_title("Hourly readings, one summer week", fontsize=10)
-    bottom.set_ylim(10, 44)
-    bottom.legend(fontsize=6.5, ncols=3, loc="upper center")
+    bottom.set_ylim(10, 46)
+    bottom.legend(fontsize=8.5, ncols=3, loc="upper center")
     return fig
 
 

@@ -30,7 +30,7 @@ lesson:
 
 ```{python}
 #| echo: false
-from pbc.authoring import excerpt, lesson_header, reproduce_this
+from pbc.authoring import excerpt, lesson_header, reproduce_this, source_link
 from pbc.thermodynamics import molecular
 from pbc.thermodynamics.experiments import molecular_dynamics as experiment
 
@@ -97,10 +97,10 @@ the total momentum are zero. With the cut-off, $u$ is replaced by the
 shifted-force potential
 
 $$
-u_{\mathrm{sf}}(r) = u(r) - u(r_c) - (r - r_c)\,u'(r_c), \qquad r < r_c,
+u_{\mathrm{sf}}(r) = u(r) - u(r_c) - (r - r_c)\,u'(r_c),
 $$
 
-which is zero beyond $r_c$. Both $u_{\mathrm{sf}}$ and its derivative are
+for $r < r_c$, and zero beyond $r_c$. Both $u_{\mathrm{sf}}$ and its derivative are
 continuous at $r_c$: a pair crossing the cut-off feels no jump in its energy or
 its force. A potential that is only truncated would jump there, and every
 crossing would add a small error to the energy that the time step cannot
@@ -112,8 +112,14 @@ The integrator of the mechanics course that keeps the energy best is velocity
 Verlet:
 
 $$
-\mathbf v_{n+1/2} = \mathbf v_n + \frac{\Delta t}{2m}\mathbf F_n, \quad
-\mathbf r_{n+1} = \mathbf r_n + \Delta t\,\mathbf v_{n+1/2}, \quad
+\mathbf v_{n+1/2} = \mathbf v_n + \frac{\Delta t}{2m}\mathbf F_n,
+$$
+
+$$
+\mathbf r_{n+1} = \mathbf r_n + \Delta t\,\mathbf v_{n+1/2},
+$$
+
+$$
 \mathbf v_{n+1} = \mathbf v_{n+1/2} + \frac{\Delta t}{2m}\mathbf F_{n+1}.
 $$
 
@@ -219,7 +225,7 @@ excerpt(experiment, region="energy")
 
 ```{python}
 #| echo: false
-excerpt(experiment.energy_check)
+excerpt(experiment.energy_check, lines=(5, 13), digest="f5a1dbf451e4")
 ```
 
 ```{python}
@@ -229,17 +235,17 @@ result.table("energy-check")
 ```
 
 ```{python}
-#| echo: false
-excerpt(experiment.draw_energy_drift)
-```
-
-```{python}
 #| label: fig-energy-drift
 #| echo: false
 #| fig-cap: "The total energy fluctuates about its start without drifting away, with sharp spikes at close encounters of two particles, and the fluctuation falls by four each time the step is halved, as the reference line of slope two."
-#| fig-alt: "Two stacked panels. Top: the change of the energy per particle against the time for three time steps; each curve fluctuates about zero with occasional spikes, the largest step with the largest fluctuation, and none drifts away. Bottom: log-log plot of the fluctuation against the time step, three points lying along a dotted reference line of slope two."
+#| fig-alt: "Four stacked panels. The top three show the change of the energy per particle against the time, one panel for each of the three time steps, each on its own vertical scale; each curve fluctuates about zero with occasional spikes at the same moments, the scale shrinking as the step shrinks, and none drifts away. Bottom: log-log plot of the fluctuation against the time step, three points lying along a dotted reference line of slope two."
 #| fig-status: simulated
 result.show("fig-energy-drift")
+```
+
+```{python}
+#| echo: false
+source_link(experiment.draw_energy_drift, figure=True)
 ```
 
 [The fluctuation of the total energy of velocity Verlet falls with the time step
@@ -267,12 +273,7 @@ excerpt(experiment, region="mixture")
 
 ```{python}
 #| echo: false
-excerpt(experiment.equipartition_check)
-```
-
-```{python}
-#| echo: false
-excerpt(experiment.draw_equipartition)
+excerpt(experiment.equipartition_check, lines=(5, 20), digest="d82e61dde814")
 ```
 
 ```{python}
@@ -282,6 +283,11 @@ excerpt(experiment.draw_equipartition)
 #| fig-alt: "Line plot of the kinetic temperature against the time, averaged over the runs. A solid curve for the light particles starts high and falls; a dashed curve for the heavy particles starts near zero and rises; they meet within a few time units and then fluctuate about the same value. A dotted vertical line marks where the averages start."
 #| fig-status: simulated
 result.show("fig-equipartition")
+```
+
+```{python}
+#| echo: false
+source_link(experiment.draw_equipartition, figure=True)
 ```
 
 ```{python}
@@ -305,9 +311,13 @@ starting lattice and settled into each other's wells.
 
 ### Thermodynamic observables
 
+Before reading the table, decide: will the attraction between neighbours pull
+the pressure below that of an ideal gas at the same density and temperature,
+or will the repulsive cores push it above?
+
 ```{python}
 #| echo: false
-excerpt(experiment.pressure_table)
+excerpt(experiment.pressure_table, lines=(5, 12), digest="e172173e6cee")
 ```
 
 ```{python}
@@ -318,10 +328,14 @@ result.table("observables")
 
 The potential energy per particle is negative: neighbours sit mostly in the
 attractive well. The pressure from the virial is above that of an ideal gas at
-the same density and temperature, so at this temperature, well above the
-depth of the well, the repulsive cores dominate the interaction term. These
-are numbers for this model fluid, its cut-off, and its small size, and the
-lesson makes no comparison with a measured fluid.
+the same density and temperature, so at this temperature, above the depth of
+the well, the repulsive cores dominate the interaction term.
+
+Both conditions of the opening hold for this fluid: velocity Verlet keeps its
+energy to a bounded error of second order, and the motion shares the energy
+equally between light and heavy particles. Its averages therefore mean what
+thermodynamics says they mean, and the pressure follows from the motion
+alone, with no wall to push on.
 
 ## Limits {#limits}
 
@@ -388,7 +402,7 @@ it?
 ::: {.solution}
 ```{python}
 #| echo: false
-excerpt(experiment.larger_steps)
+excerpt(experiment.larger_steps, lines=(4, 10), digest="6539234f7bd0")
 ```
 
 ```{python}

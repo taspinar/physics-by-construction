@@ -30,7 +30,7 @@ lesson:
 ```{python}
 #| echo: false
 from pbc.abm import acceptance, gas
-from pbc.authoring import excerpt, lesson_header, reproduce_this
+from pbc.authoring import excerpt, lesson_header, reproduce_this, source_link
 from pbc.thermodynamics.experiments import particles_in_a_box as experiment
 
 result = experiment.run()
@@ -51,14 +51,12 @@ and collides elastically with a disc it touches, the collision of the momentum
 and collisions lesson. No rule mentions pressure, temperature, or a
 distribution of speeds.
 
-The lesson then measures these from the whole. The pressure on the walls is
-the impulse the walls gave, per second and per length. The distribution of
-speeds is read off the discs. Both can be predicted by kinetic theory, so the
-model has something to be checked against: collisions that start from discs of
-one speed should produce the Maxwell distribution, and the walls should feel
-the pressure of the gas law. The checks are statistical, because the model is
-random; the lesson states the tolerance and says what it means. They are
-numerical checks of a model against a theory. No real gas is measured here.
+Kinetic theory gives the model something to be checked against: collisions
+that start from discs of one speed should produce the Maxwell distribution,
+and the walls should feel the pressure of the gas law. The checks are
+statistical, because the model is random, and the lesson states their
+tolerance; they are numerical checks of a model against a theory, and no real
+gas is measured here.
 
 ## Assumptions
 
@@ -75,20 +73,14 @@ numerical checks of a model against a theory. No real gas is measured here.
 3. **The gas is dilute.** The area of the discs is a small fraction
    $\varphi$ of the area their centres can reach. Collisions then involve two
    discs at a time, and the first correction to the ideal gas law, the area
-   the discs exclude, is enough. This is the first term of a series in
-   $\varphi$; the test of the code compares the pressure with this one term
-   at the packing fraction used, within a stated allowance for what the
-   term leaves out and the statistical error. A dense gas needs more of
-   the series, and a collision of three discs at once is outside the model.
-4. **The time step resolves a collision.** The program moves all discs by
-   $\Delta t$, then collides the pairs that overlap and approach each other,
-   one pair after the other. A disc therefore overlaps another by up to the
-   distance it moves in one step, and a collision is placed at the end of the
-   step, not at the moment of contact. The step must be small against the
-   diameter, or two discs pass through each other. The first worked example
-   prints the distance a disc moves in a step as a fraction of the diameter.
-   A collision placed late also lowers the pressure a little, and the
-   comparison with theory allows for it.
+   the discs exclude, is enough; what that correction leaves out is allowed
+   for in "What the tolerance means". A dense gas needs further corrections, and a
+   collision of three discs at once is outside the model.
+4. **The time step resolves a collision.** A disc moves only a small part
+   of its diameter in one step $\Delta t$, or two discs pass through each
+   other; a collision is made at the end of the step, not at the moment of
+   contact. The first worked example prints that part, and "What the
+   tolerance means" allows for the pressure the late collision loses.
 5. **The gas has relaxed before it is measured.** The start is not a Maxwell
    distribution. Every disc is first given the same speed in a random
    direction; the mean velocity is then removed, so that the gas has no
@@ -104,12 +96,9 @@ numerical checks of a model against a theory. No real gas is measured here.
    different seeds, never from the number of discs or snapshots.
 7. **Randomness is seeded.** A random number generator created from a seed
    makes the start of a run, so a run is a function of its inputs and the
-   page is the same at every build on one machine. The collisions amplify
-   every difference, so on another machine, whose floating-point libraries
-   round differently, a run of the same seed soon follows another path: it
-   is, in effect, another sample of the same gas. The digits can then
-   differ, and the check is built so that its verdict does not (see "What
-   the tolerance means").
+   page is the same at every build on one machine. Another machine may
+   round differently and draw, in effect, another sample of the same gas;
+   "What the tolerance means" says why the verdict does not change.
 
 ## Explanation
 
@@ -342,7 +331,7 @@ excerpt(experiment, region="setup")
 
 ```{python}
 #| echo: false
-excerpt(experiment.relaxation_history)
+excerpt(experiment.relaxation_history, lines=(4, 14), digest="7c5620e532fd")
 ```
 
 ```{python}
@@ -352,17 +341,17 @@ result.table("relaxation-history")
 ```
 
 ```{python}
-#| echo: false
-excerpt(experiment.draw_relaxation)
-```
-
-```{python}
 #| label: fig-relaxation
 #| echo: false
 #| fig-cap: "The ratio of the moments starts near one, because all discs have the same speed, and reaches the Maxwell value before the measurement begins. Nothing in the rules asks for it."
-#| fig-alt: "Line plot of the ratio against time in seconds. The solid line starts near one and rises quickly, then fluctuates around a dashed horizontal line at two for the rest of the time."
+#| fig-alt: "Line plot of the ratio against time in seconds. The solid line with dots starts near one and rises quickly, then climbs slowly towards a dashed horizontal line at two and stays just below it."
 #| fig-status: simulated
 result.show("fig-relaxation")
+```
+
+```{python}
+#| echo: false
+source_link(experiment.draw_relaxation, figure=True)
 ```
 
 [Starting from one speed, the gas approaches the Maxwell value of the moment
@@ -382,7 +371,7 @@ Now the measurement. Each of the twelve seeds runs a gas, relaxes it for
 
 ```{python}
 #| echo: false
-excerpt(experiment.kinetic_theory_check)
+excerpt(experiment.kinetic_theory_check, lines=(4, 17), digest="b7bef22746ec")
 ```
 
 ```{python}
@@ -391,8 +380,10 @@ excerpt(experiment.kinetic_theory_check)
 result.table("kinetic-theory-check")
 ```
 
-The kinetic energy is the same in every run, because the collisions and bounces
-conserve it and every run starts with the same.
+Every run starts with the same kinetic energy, and the collisions and bounces
+conserve it, so every run has the same temperature and the same ideal
+pressure: the spread of the pressure between the runs is the spread of the
+impulse on the walls alone.
 
 [The moment ratio of the relaxed gas agrees with the Maxwell value two, and
 the pressure with the virial prediction that includes the area of the discs,
@@ -415,11 +406,6 @@ somewhat below $1 + 2\varphi$ at this time step, and a difference of that size
 is inside the allowance.
 
 ```{python}
-#| echo: false
-excerpt(experiment.draw_speeds)
-```
-
-```{python}
 #| label: fig-speeds
 #| echo: false
 #| fig-cap: "The pooled speeds of the twelve relaxed runs follow the Maxwell curve at the measured temperature; the agreement is judged by eye here, and by the moment ratio in the table."
@@ -428,9 +414,21 @@ excerpt(experiment.draw_speeds)
 result.show("fig-speeds")
 ```
 
-The histogram pools the speeds of all discs of the twelve runs, which is allowed
-for a picture and not for the standard error: the discs of one run are not
-independent (the sixth assumption).
+```{python}
+#| echo: false
+source_link(experiment.draw_speeds, figure=True)
+```
+
+The curve is drawn at the temperature of the pooled speeds. The histogram pools
+the speeds of all discs of the twelve runs, which is allowed for a picture and
+not for the standard error, since the discs of one run are not independent
+(the sixth assumption).
+
+So the opening question has its answer in this model. No rule mentions a
+pressure or a curve of speeds, yet many collisions turn one speed into the
+Maxwell distribution, and the impulses on the walls add up to the pressure of
+kinetic theory within the stated tolerance, which is tight enough to see the
+area the discs take up.
 
 ## Limits {#limits}
 
@@ -490,7 +488,7 @@ the side the centres can reach, so $N = \varphi L_\text{free}^2 / (\pi r^2)$.
 
 ```{python}
 #| echo: false
-excerpt(experiment.denser_gas)
+excerpt(experiment.denser_gas, lines=(4, 6), digest="180f9fcc6bd4")
 ```
 
 ```{python}
@@ -520,7 +518,7 @@ excerpt(experiment.final_speeds)
 
 ```{python}
 #| echo: false
-excerpt(experiment.same_seed)
+excerpt(experiment.same_seed, lines=(4, 4), digest="b4002f3b64f0")
 ```
 
 ```{python}

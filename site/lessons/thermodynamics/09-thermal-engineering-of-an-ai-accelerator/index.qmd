@@ -234,7 +234,7 @@ meshes of [4 mm]{.given} down to [0.5 mm]{.given}:
 
 ```{python}
 #| echo: false
-excerpt(experiment.cosine_mode)
+excerpt(experiment.cosine_mode, lines=(5, 18), digest="d07935f1f355")
 ```
 
 ```{python}
@@ -261,7 +261,7 @@ refined, with the heat balance of every solution:
 
 ```{python}
 #| echo: false
-excerpt(experiment.mesh_study)
+excerpt(experiment.mesh_study, lines=(5, 20), digest="49962e87a7df")
 ```
 
 ```{python}
@@ -285,7 +285,7 @@ conductivity per triangle is what the elements add. Its own refinement:
 
 ```{python}
 #| echo: false
-excerpt(experiment.insert_refinement)
+excerpt(experiment.insert_refinement, lines=(6, 19), digest="d13a2c6ae61f")
 ```
 
 ```{python}
@@ -321,7 +321,7 @@ excerpt(package.cross_section)
 
 ```{python}
 #| echo: false
-excerpt(experiment.section_check)
+excerpt(experiment.section_check, lines=(6, 17), digest="393daebf1da9")
 ```
 
 ```{python}
@@ -440,7 +440,7 @@ computed, and the best one is recomputed with its neighbours on a finer mesh:
 
 ```{python}
 #| echo: false
-excerpt(experiment.layout_search)
+excerpt(experiment.layout_search, lines=(6, 20), digest="e10530e709d4")
 ```
 
 ```{python}
@@ -500,8 +500,8 @@ result.table("sensitivity")
 ```{python}
 #| label: fig-package-sensitivity
 #| echo: false
-#| fig-cap: "The compute power moves the hottest junction most, then the cold-plate coefficient; the finite differences give the same changes as the elements for the copper design (left), and the inserts make the spreader's own conductivity matter little (right)."
-#| fig-alt: "Two horizontal bar charts, inputs listed on the vertical axis, change of the hottest junction in kelvin on a linear horizontal axis centred on zero. Hatched bars for a decrease by a fifth, solid bars for an increase. The bars for compute-die power are longest in both panels, those of the cold-plate coefficient next. In the left panel crosses for the finite differences sit at the ends of the bars."
+#| fig-cap: "The compute power moves the hottest junction most, then the cold-plate coefficient; the finite differences give the same changes as the elements for the copper design (top), and the inserts make the spreader's own conductivity matter little (bottom)."
+#| fig-alt: "Two horizontal bar charts, one above the other, inputs listed on the vertical axis, change of the hottest junction in kelvin on a linear horizontal axis centred on zero. Hatched bars for a decrease by a fifth, solid bars for an increase. The bars for compute-die power are longest in both panels, those of the cold-plate coefficient next. In the upper panel crosses for the finite differences sit at the ends of the bars."
 #| fig-status: simulated
 result.show("fig-package-sensitivity")
 ```
@@ -516,12 +516,18 @@ flow, 1 mm spacing" evidence="sensitivity fig-package-sensitivity"}
 
 ### The trade-off and the recommendation
 
+The rule of the decision is stated before the result: of the designs that
+meet every constraint, take the coolest; designs whose hottest junctions
+differ by less than the plate model's gap to the cross-section are not told
+apart, and of those the lightest is taken. The selection below shows the
+check of each constraint and this rule.
+
 Every one of the `{python} result["scenario-count"]` scenarios against every
 constraint:
 
 ```{python}
 #| echo: false
-excerpt(experiment.trade_off)
+excerpt(experiment.trade_off, lines=[(25, 39), (56, 57), (76, 80)], digest="bfa8576ce31c")
 ```
 
 ```{python}
@@ -530,20 +536,17 @@ excerpt(experiment.trade_off)
 result.table("trade-off")
 ```
 
+Of them, `{python} result["feasible-count"]` designs meet every constraint,
+and the rule chooses among those.
+
 ```{python}
 #| label: fig-package-temperature
 #| echo: false
-#| fig-cap: "The plain aluminium spreader on the nominal flow lets hot spots form under the compute dies; copper inserts and the full flow spread and remove the heat, and the hottest junction stays below the limit."
-#| fig-alt: "Two false-colour maps of the plate temperature on one colour scale with a colour bar, x and y in millimetres. Dashed white rectangles outline the two compute dies and four memory stacks; in the right map dotted rectangles outline the copper inserts around the compute dies. The left map shows two bright hot spots under the compute dies; the right map is much cooler and more even."
+#| fig-cap: "The plain aluminium spreader on the nominal flow lets hot spots form under the compute dies (top); copper inserts and the full flow spread and remove the heat, and the hottest junction stays below the limit (bottom)."
+#| fig-alt: "Two false-colour maps of the plate temperature, one above the other, on one colour scale with a colour bar beneath them, x and y in millimetres. Dashed white rectangles outline the two compute dies and four memory stacks; in the lower map dotted rectangles outline the copper inserts around the compute dies. The upper map shows two bright hot spots under the compute dies; the lower map is much cooler and more even."
 #| fig-status: simulated
 result.show("fig-package-temperature")
 ```
-
-The rule of the decision is stated before the result: of the
-`{python} result["feasible-count"]` designs that meet every constraint, take the
-coolest; designs whose hottest junctions differ by less than the plate
-model's gap to the cross-section are not told apart, and of those the
-lightest is taken.
 
 ::: {.claim type="numerically-verified" scope="the hypothetical package and its constraints; the eleven scenarios of the table, 1 mm spacing" evidence="trade-off cross-section sensitivity"}
 **Recommendation: `{python} result["recommended"]`.** Its hottest junction is
@@ -602,9 +605,8 @@ very points the limit is about.
   model or a measurement would supply; the coolant's warming along the plate
   is left out.
 - **No optional reference tool.** A three-dimensional finite-element or CFD
-  solution (FEniCSx, a commercial code) would test the plate model further.
-  Its output would enter as a declared `modelled-reference` input with a
-  dataset card, as the architecture requires; this lesson has none.
+  solution (FEniCSx, a commercial code) would test the plate model further;
+  this lesson uses none.
 - **A crude optimisation.** The search covers one layout parameter on a [2 mm]{.given}
   grid and sweeps for the thickness and the cooling; a real design would
   optimise more parameters together, with the costs of pump power, material,
@@ -665,7 +667,7 @@ burst.
 ::: {.solution}
 ```{python}
 #| echo: false
-excerpt(experiment.burst)
+excerpt(experiment.burst, lines=(5, 24), digest="de6638eb5772")
 ```
 
 ```{python}
@@ -674,7 +676,10 @@ result.table("burst")
 ```
 
 No: the hottest junction crosses the limit within the first second and
-approaches the steady value of the higher power. The design's margin is a
+approaches the steady value of the higher power. The first row already lies
+above the steady value at full power: as at switch-on, the junction jumps with
+the power, because the contact and the half plate above the middle plane store
+no heat. The design's margin is a
 steady margin; a burst needs either a lower power ceiling, a capacity that
 buys time (a thicker spreader, a vapour chamber), or a controller that
 throttles the dies.
@@ -694,7 +699,7 @@ times its rise in temperature.
 ::: {.solution}
 ```{python}
 #| echo: false
-excerpt(experiment.coolant_rise)
+excerpt(experiment.coolant_rise, lines=(4, 9), digest="09cd9b1d8573")
 ```
 
 ```{python}

@@ -199,7 +199,7 @@ excerpt(experiment.solve_manufactured)
 
 ```{python}
 #| echo: false
-excerpt(experiment.manufactured_convergence)
+excerpt(experiment.manufactured_convergence, lines=(5, 12), digest="b774d581c003")
 ```
 
 ```{python}
@@ -216,7 +216,8 @@ manufactured solution on the unit square, structured meshes of four to
 sixty-four cells per side" evidence="manufactured fig-fem-convergence"} A wrong
 sign in the convective edge, a factor missing in the load, or a misplaced
 entry in the assembly would break one of these orders; the exact solution
-needs no trust in the solver.
+needs no trust in the solver. The top panel of the convergence figure, at the
+end of the pipe example, draws these errors against the mesh size.
 
 ### The five-point grid, recovered
 
@@ -240,7 +241,7 @@ same rate, by different routes:
 
 ```{python}
 #| echo: false
-excerpt(experiment.fd_against_fem)
+excerpt(experiment.fd_against_fem, lines=(5, 25), digest="a0b7b8a9bbad")
 ```
 
 ```{python}
@@ -277,7 +278,7 @@ excerpt(mesh.annulus)
 
 ```{python}
 #| echo: false
-excerpt(experiment.inspect_meshes)
+excerpt(experiment.inspect_meshes, lines=(4, 22), digest="bc8349e8b817")
 ```
 
 ```{python}
@@ -324,7 +325,7 @@ excerpt(experiment.heat_flows)
 
 ```{python}
 #| echo: false
-excerpt(experiment.pipe_refinement)
+excerpt(experiment.pipe_refinement, lines=(5, 24), digest="eccc993b4ca7")
 ```
 
 ```{python}
@@ -372,9 +373,7 @@ the one before; the trend is second order.
 - **No optional reference tool was used.** Gmsh and FEniCSx are the usual
   tools for meshing and for finite elements at scale. They are not
   dependencies of the site, and this lesson needs neither: the manufactured
-  and the exact pipe solutions are the references. A reference solution from
-  such a tool would be a declared `modelled-reference` input with a dataset
-  card, as the architecture requires; this lesson has none.
+  and the exact pipe solutions are the references.
 - **Linear triangles, scalar problems, steady state.** The solver has no
   quadratic elements, no time stepping, and no vector unknowns such as the
   displacements of elasticity; later lessons extend it where they need to.
@@ -450,7 +449,7 @@ meshes graded towards the thin wire, follow the exact values:
 
 ```{python}
 #| echo: false
-excerpt(experiment.critical_radius)
+excerpt(experiment.critical_radius, lines=(5, 12), digest="04130b0f8316")
 ```
 
 ```{python}
@@ -481,7 +480,7 @@ Scale the layers by the ratio of the present error to the target:
 
 ```{python}
 #| echo: false
-excerpt(experiment.gradient_mesh)
+excerpt(experiment.gradient_mesh, lines=(5, 8), digest="43e720d82320")
 ```
 
 ```{python}

@@ -29,7 +29,7 @@ lesson:
 
 ```{python}
 #| echo: false
-from pbc.authoring import excerpt, lesson_header, reproduce_this
+from pbc.authoring import excerpt, lesson_header, reproduce_this, source_link
 from pbc.thermodynamics import diffusion
 from pbc.thermodynamics.experiments import random_walks_and_diffusion as experiment
 
@@ -46,13 +46,13 @@ that speed have to do with the knocks?
 This lesson builds the smallest model of the knocks: a walker that takes one
 step of a fixed length in a random direction, again and again, each step
 independent of the last. It is the state and the update rule of the kinematics
-lesson, with a random velocity in place of a given one. No rule mentions spreading. The lesson then measures
-how far many walkers have gone from the start, finds that the square of the
-distance grows in proportion to the time, and reads off a diffusion
-coefficient. The step rule predicts that coefficient, so the measurement has
-something to be checked against. The checks are statistical, because the walk
-is random, and they use the tolerance of the gas lesson: four standard errors
-over independent runs. The data are simulated; no real ink is measured.
+lesson, with a random velocity in place of a given one. No rule mentions
+spreading, yet the walk lets you answer both questions: how the distance of a
+crowd from its start grows with time, and how the speed of that growth follows
+from the length and the rate of the steps. The answers are checked
+statistically, because the walk is random: they use the simpler tolerance that
+the gas lesson describes, four standard errors over six independent runs. The
+data are simulated; no real ink is measured.
 
 ## Assumptions
 
@@ -201,18 +201,13 @@ excerpt(experiment, region="setup")
 
 ```{python}
 #| echo: false
-excerpt(experiment.msd_run)
+excerpt(experiment.msd_run, lines=(4, 9), digest="a3e00861d61b")
 ```
 
 ```{python}
 #| label: msd-run
 #| echo: false
 result.table("msd-run")
-```
-
-```{python}
-#| echo: false
-excerpt(experiment.draw_msd)
 ```
 
 ```{python}
@@ -224,6 +219,11 @@ excerpt(experiment.draw_msd)
 result.show("fig-msd")
 ```
 
+```{python}
+#| echo: false
+source_link(experiment.draw_msd, figure=True)
+```
+
 The table and the figure show one thing: the squared distance is proportional
 to the time, and the line is the one the step rule gives, $4Dt$ with
 $D = \ell^2/(4\tau)$, not one fitted to the data. The data are
@@ -233,11 +233,13 @@ simulated, and the check is the prediction of the model that made them.
 
 Each of the six runs gives its own coefficient from the slope of its own
 $\langle r^2\rangle$. The mean over the runs and its standard error are
-compared with the prediction.
+compared with the prediction, and also with a coefficient twice as large, a
+prediction known to be wrong: a check that cannot fail shows nothing, and the
+wrong value shows that this one can.
 
 ```{python}
 #| echo: false
-excerpt(experiment.diffusion_check)
+excerpt(experiment.diffusion_check, lines=(5, 8), digest="7b160431ccaa")
 ```
 
 ```{python}
@@ -272,7 +274,7 @@ count.
 
 ```{python}
 #| echo: false
-excerpt(experiment.radial_check)
+excerpt(experiment.radial_check, lines=(4, 15), digest="3b7bb27b750a")
 ```
 
 ```{python}
@@ -362,7 +364,7 @@ by construction rather than by measurement.
 
 ```{python}
 #| echo: false
-excerpt(experiment.doubled_step)
+excerpt(experiment.doubled_step, lines=(4, 16), digest="387d453e4326")
 ```
 
 ```{python}
@@ -384,7 +386,7 @@ so $D = \ell^2/(2\tau)$, twice the value in the plane for the same step.
 
 ```{python}
 #| echo: false
-excerpt(experiment.on_a_line)
+excerpt(experiment.on_a_line, lines=(4, 17), digest="521ca011dc01")
 ```
 
 ```{python}

@@ -18,6 +18,7 @@ program to write the figures and numbers of the page:
 from dataclasses import replace
 from functools import partial
 from itertools import pairwise
+from textwrap import fill
 
 import matplotlib.pyplot as plt
 import numpy as np
@@ -29,7 +30,16 @@ from scipy.linalg import eigh
 from pbc.authoring import FIGURE_COLOURS
 from pbc.experiment import Experiment, main
 from pbc.fem.transient import midpoints, theta_march
-from pbc.figure_language import LINE, TEXT, figsize, figure_style, finish
+from pbc.figure_language import (
+    INK,
+    LINE,
+    SEQUENTIAL,
+    TEXT,
+    figsize,
+    figure_style,
+    finish,
+)
+from pbc.figure_language import WIDTH as WIDTH_FIGURE
 from pbc.thermodynamics.conduction import (
     Material,
     growth_per_step,
@@ -1022,49 +1032,57 @@ def draw_package_temperature() -> Figure:
     solved = [(title, p, *solve(p)[:2]) for title, p in designs]
     low = min(t.min() for *_, t in solved)
     high = max(t.max() for *_, t in solved)
-    fig, axes = plt.subplots(1, 2, figsize=(7.4, 3.2), sharey=True)
-    for ax, (title, p, system, temperature) in zip(axes, solved, strict=True):
-        image = ax.tripcolor(
-            Triangulation(*(1e3 * system.mesh.nodes.T), system.mesh.triangles),
-            temperature,
-            shading="gouraud",
-            cmap="viridis",
-            vmin=low,
-            vmax=high,
+    with figure_style():
+        fig, axes = plt.subplots(2, 1, figsize=figsize("pair"), sharex=True)
+        for ax, (title, p, system, temperature) in zip(axes, solved, strict=True):
+            image = ax.tripcolor(
+                Triangulation(*(1e3 * system.mesh.nodes.T), system.mesh.triangles),
+                temperature,
+                shading="gouraud",
+                cmap=SEQUENTIAL,
+                vmin=low,
+                vmax=high,
+            )
+            for die in p.dies:
+                r = die.region
+                ax.add_patch(
+                    Rectangle(
+                        (1e3 * r.x0, 1e3 * r.y0),
+                        1e3 * (r.x1 - r.x0),
+                        1e3 * (r.y1 - r.y0),
+                        fill=False,
+                        edgecolor="white",
+                        linestyle="--",
+                        linewidth=LINE["guide"],
+                    )
+                )
+            for r in p.inserts:
+                ax.add_patch(
+                    Rectangle(
+                        (1e3 * r.x0, 1e3 * r.y0),
+                        1e3 * (r.x1 - r.x0),
+                        1e3 * (r.y1 - r.y0),
+                        fill=False,
+                        edgecolor="white",
+                        linestyle=":",
+                        linewidth=LINE["model"],
+                    )
+                )
+            ax.set_aspect("equal")
+            ax.margins(0.0)
+            # A field keeps its full frame, in the rule's grey.
+            for spine in ax.spines.values():
+                spine.set_visible(True)
+            ax.set_title(title.replace(", ", ",\n", 1), fontsize=TEXT["note"])
+            ax.set_ylabel("y (mm)")
+        axes[-1].set_xlabel("x (mm)")
+        fig.colorbar(
+            image,
+            ax=axes,
+            location="bottom",
+            label="plate temperature (°C), false colour",
         )
-        for die in p.dies:
-            r = die.region
-            ax.add_patch(
-                Rectangle(
-                    (1e3 * r.x0, 1e3 * r.y0),
-                    1e3 * (r.x1 - r.x0),
-                    1e3 * (r.y1 - r.y0),
-                    fill=False,
-                    edgecolor="white",
-                    linestyle="--",
-                    linewidth=0.9,
-                )
-            )
-        for r in p.inserts:
-            ax.add_patch(
-                Rectangle(
-                    (1e3 * r.x0, 1e3 * r.y0),
-                    1e3 * (r.x1 - r.x0),
-                    1e3 * (r.y1 - r.y0),
-                    fill=False,
-                    edgecolor="white",
-                    linestyle=":",
-                    linewidth=1.2,
-                )
-            )
-        ax.set_aspect("equal")
-        ax.set_title(title, fontsize="small")
-        ax.set_xlabel("x (mm)")
-    axes[0].set_ylabel("y (mm)")
-    fig.colorbar(
-        image, ax=axes, label="plate temperature (°C) (false colour)", shrink=0.85
-    )
-    return fig
+    return finish(fig)
 
 
 def draw_package_transient(curves, gaps) -> Figure:
@@ -1283,50 +1301,54 @@ def draw_package_layout(curves) -> Figure:
 
 def draw_package_sensitivity(fem, fd, ins) -> Figure:
     """Tornado charts: the change of the hottest junction for each input at
-    minus and plus 20 per cent; the copper design by both methods, and the
-    design with inserts by the elements."""
-    fig, (left, right) = plt.subplots(1, 2, figsize=(7.6, 3.6), sharex=True)
-    titles = (
-        f"copper, {1e3 * thickest('copper'):.2f} mm",
-        f"copper inserts, {1e3 * THICKNESS_LIMIT:.2f} mm",
-    )
-    for ax, rows, title in ((left, fem, titles[0]), (right, ins, titles[1])):
-        names = [row[0] for row in rows]
-        y = np.arange(len(rows))[::-1]
-        ax.barh(
-            y,
-            [row[1] for row in rows],
-            color=FIGURE_COLOURS[0],
-            hatch="//",
-            edgecolor="white",
-            label="-20 %, elements",
+    minus and plus 20 per cent; the copper design by both methods (top), and
+    the design with inserts by the elements (bottom)."""
+    with figure_style():
+        fig, (top, bottom) = plt.subplots(
+            2,
+            1,
+            figsize=(WIDTH_FIGURE, round(WIDTH_FIGURE * 1.75, 2)),
+            sharex=True,
+            gridspec_kw={"height_ratios": [len(fem), len(ins)]},
         )
-        ax.barh(
-            y,
-            [row[2] for row in rows],
-            color=FIGURE_COLOURS[1],
-            label="+20 %, elements",
+        titles = (
+            f"copper, {1e3 * thickest('copper'):.2f} mm",
+            f"copper inserts, {1e3 * THICKNESS_LIMIT:.2f} mm",
         )
-        ax.set_yticks(y, labels=names, fontsize="small")
-        ax.axvline(0.0, color=FIGURE_COLOURS[2], linewidth=0.8)
-        ax.set_title(title, fontsize="small")
-        ax.set_xlabel("change of the hottest junction (K)")
-    y = np.arange(len(fd))[::-1]
-    left.plot(
-        [row[1] for row in fd],
-        y,
-        marker="x",
-        color="black",
-        linestyle="none",
-        label="finite differences",
-    )
-    left.plot([row[2] for row in fd], y, marker="x", color="black", linestyle="none")
-    handles, labels = left.get_legend_handles_labels()
-    fig.legend(
-        handles, labels, frameon=False, fontsize="small", loc="lower center", ncol=3
-    )
-    fig.tight_layout(rect=(0.0, 0.08, 1.0, 1.0))
-    return fig
+        for ax, rows, title in ((top, fem, titles[0]), (bottom, ins, titles[1])):
+            names = [fill(row[0], 16) for row in rows]
+            y = np.arange(len(rows))[::-1]
+            ax.barh(
+                y,
+                [row[1] for row in rows],
+                color=FIGURE_COLOURS[0],
+                hatch="//",
+                edgecolor="white",
+                label="-20 %, elements",
+            )
+            ax.barh(
+                y,
+                [row[2] for row in rows],
+                color=FIGURE_COLOURS[1],
+                label="+20 %, elements",
+            )
+            ax.set_yticks(y, labels=names)
+            ax.axvline(0.0, color=FIGURE_COLOURS[2], linewidth=LINE["axis"])
+            ax.set_title(title, loc="right", fontsize=TEXT["note"])
+        bottom.set_xlabel("change of the hottest junction (K)")
+        y = np.arange(len(fd))[::-1]
+        top.plot(
+            [row[1] for row in fd],
+            y,
+            marker="x",
+            color=INK,
+            linestyle="none",
+            label="finite differences",
+        )
+        top.plot([row[2] for row in fd], y, marker="x", color=INK, linestyle="none")
+        handles, labels = top.get_legend_handles_labels()
+        fig.legend(handles, labels, loc="outside lower center", ncols=1)
+    return finish(fig)
 
 
 def burst(experiment: Experiment) -> None:

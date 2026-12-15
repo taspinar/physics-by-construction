@@ -22,6 +22,7 @@ from scipy.optimize import brentq
 from pbc.abm.gas import mean_and_error
 from pbc.authoring import FIGURE_COLOURS
 from pbc.experiment import Experiment, main
+from pbc.figure_language import LINE, MARKER, TEXT, figsize, figure_style, finish
 from pbc.thermodynamics.ising import (
     critical_temperature,
     crossing,
@@ -179,42 +180,48 @@ def susceptibility_peaks(experiment: Experiment, runs) -> None:
 def draw_magnetisation(runs) -> Figure:
     """<|m|> against the temperature for three sizes, with Onsager's curve."""
     fine = np.linspace(temperatures[0], temperatures[-1], 400)
-    fig, ax = plt.subplots(figsize=(6.4, 3.8))
-    ax.plot(
-        fine,
-        onsager_magnetisation(fine),
-        color=FIGURE_COLOURS[2],
-        linewidth=1.4,
-        label="Onsager, infinite lattice",
-    )
-    for (marker, line, colour), size in zip(SIZE_STYLES, sizes, strict=True):
-        means = np.abs(runs[size]).mean(axis=0)
-        ax.errorbar(
-            temperatures,
-            means.mean(axis=1),
-            yerr=means.std(axis=1, ddof=1) / np.sqrt(CURVE_REPLICAS),
-            color=colour,
-            marker=marker,
-            markersize=4,
-            linestyle=line,
-            linewidth=1.0,
-            capsize=2,
-            label=f"L = {size}",
+    with figure_style():
+        fig, ax = plt.subplots(figsize=figsize("line", legend=4))
+        ax.plot(
+            fine,
+            onsager_magnetisation(fine),
+            color=FIGURE_COLOURS[2],
+            linewidth=LINE["model"],
+            label="Onsager, infinite lattice",
         )
-    ax.axvline(
-        critical_temperature(), color=FIGURE_COLOURS[2], linestyle=":", linewidth=1.0
-    )
-    ax.annotate(
-        "exact $T_c$",
-        (critical_temperature(), 0.05),
-        xytext=(6, 0),
-        textcoords="offset points",
-        color=FIGURE_COLOURS[2],
-    )
-    ax.set_xlabel(r"temperature $T$ ($J/k_B$)")
-    ax.set_ylabel(r"mean absolute magnetisation $\langle|m|\rangle$")
-    ax.legend(frameon=False, loc="upper right")
-    return fig
+        for (marker, line, colour), size in zip(SIZE_STYLES, sizes, strict=True):
+            means = np.abs(runs[size]).mean(axis=0)
+            ax.errorbar(
+                temperatures,
+                means.mean(axis=1),
+                yerr=means.std(axis=1, ddof=1) / np.sqrt(CURVE_REPLICAS),
+                color=colour,
+                marker=marker,
+                markersize=MARKER,
+                linestyle=line,
+                linewidth=LINE["guide"],
+                capsize=2,
+                label=f"L = {size}",
+            )
+        ax.axvline(
+            critical_temperature(),
+            color=FIGURE_COLOURS[2],
+            linestyle=":",
+            linewidth=LINE["guide"],
+        )
+        ax.annotate(
+            "exact $T_c$",
+            (critical_temperature(), 0.05),
+            xytext=(6, 0),
+            textcoords="offset points",
+            color=FIGURE_COLOURS[2],
+            fontsize=TEXT["note"],
+        )
+        ax.set_xlabel(r"temperature $T$ ($J/k_B$)")
+        ax.set_ylabel("mean absolute\nmagnetisation " r"$\langle|m|\rangle$")
+        # Four entries: under the plot, in one column.
+        fig.legend(loc="outside lower center", ncols=1)
+    return finish(fig)
 
 
 def binder_runs():
@@ -281,36 +288,41 @@ def crossing_check(experiment: Experiment, moments) -> list:
 def draw_binder_crossing(moments) -> Figure:
     """The Binder cumulant against the temperature for three sizes, with the
     exact Tc."""
-    fig, ax = plt.subplots(figsize=(6.4, 3.6))
-    for (marker, line, colour), size in zip(SIZE_STYLES, binder_sizes, strict=True):
-        value, error = jackknife(cumulant, moments[size])
-        ax.errorbar(
-            binder_temperatures,
-            value,
-            yerr=error,
-            color=colour,
-            marker=marker,
-            markersize=4,
-            linestyle=line,
-            linewidth=1.0,
-            capsize=2,
-            label=f"L = {size}",
+    with figure_style():
+        fig, ax = plt.subplots(figsize=figsize("line"))
+        for (marker, line, colour), size in zip(SIZE_STYLES, binder_sizes, strict=True):
+            value, error = jackknife(cumulant, moments[size])
+            ax.errorbar(
+                binder_temperatures,
+                value,
+                yerr=error,
+                color=colour,
+                marker=marker,
+                markersize=MARKER,
+                linestyle=line,
+                linewidth=LINE["guide"],
+                capsize=2,
+                label=f"L = {size}",
+            )
+        ax.axvline(
+            critical_temperature(),
+            color=FIGURE_COLOURS[2],
+            linestyle=":",
+            linewidth=LINE["guide"],
         )
-    ax.axvline(
-        critical_temperature(), color=FIGURE_COLOURS[2], linestyle=":", linewidth=1.2
-    )
-    ax.annotate(
-        "exact $T_c$",
-        (critical_temperature(), 0.03),
-        xycoords=("data", "axes fraction"),
-        xytext=(6, 0),
-        textcoords="offset points",
-        color=FIGURE_COLOURS[2],
-    )
-    ax.set_xlabel(r"temperature $T$ ($J/k_B$)")
-    ax.set_ylabel("Binder cumulant $U$ (dimensionless)")
-    ax.legend(frameon=False, loc="upper right")
-    return fig
+        ax.annotate(
+            "exact $T_c$",
+            (critical_temperature(), 0.03),
+            xycoords=("data", "axes fraction"),
+            xytext=(6, 0),
+            textcoords="offset points",
+            color=FIGURE_COLOURS[2],
+            fontsize=TEXT["note"],
+        )
+        ax.set_xlabel(r"temperature $T$ ($J/k_B$)")
+        ax.set_ylabel("Binder cumulant $U$\n(dimensionless)")
+        ax.legend(loc="upper right")
+    return finish(fig)
 
 
 def below(value: float, bound: float = 1e-12) -> str:

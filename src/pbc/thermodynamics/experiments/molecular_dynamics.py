@@ -16,12 +16,12 @@ from functools import partial
 import matplotlib.pyplot as plt
 import numpy as np
 from matplotlib.figure import Figure
-from matplotlib.ticker import NullFormatter, NullLocator
+from matplotlib.ticker import MaxNLocator, NullFormatter, NullLocator
 
 from pbc.abm.gas import mean_and_error
 from pbc.authoring import FIGURE_COLOURS
 from pbc.experiment import Experiment, main
-from pbc.figure_language import LINE, figsize, figure_style, finish
+from pbc.figure_language import LINE, TEXT, WIDTH, figsize, figure_style, finish
 from pbc.thermodynamics.molecular import (
     initial_velocities,
     shifted_force,
@@ -134,13 +134,20 @@ def energy_check(experiment: Experiment, runs) -> tuple[list, float]:
 
 
 def draw_energy_drift(runs, fluctuations) -> Figure:
-    """Top: the change of the total energy per particle against the time,
-    for the three time steps. Bottom: its fluctuation against the time step,
-    log-log, with a reference line of slope two."""
+    """Top: the change of the total energy per particle against the time, one
+    panel for each of the three time steps, each on its own scale so that none
+    hides another. Bottom: its fluctuation against the time step, log-log,
+    with a reference line of slope two."""
     with figure_style():
-        fig, (top, bottom) = plt.subplots(2, 1, figsize=figsize("pair", legend=3))
-        for (line, colour, marker), dt, run in zip(
-            STEP_STYLES, time_steps, runs, strict=True
+        fig, axes = plt.subplots(
+            4,
+            1,
+            figsize=(WIDTH, round(WIDTH * 1.75, 2)),
+            gridspec_kw={"height_ratios": [1, 1, 1, 2.4]},
+        )
+        *tops, bottom = axes
+        for (line, colour, marker), dt, run, top in zip(
+            STEP_STYLES, time_steps, runs, tops, strict=True
         ):
             top.plot(
                 run.times,
@@ -148,8 +155,14 @@ def draw_energy_drift(runs, fluctuations) -> Figure:
                 color=colour,
                 linestyle=line,
                 linewidth=LINE["guide"],
-                label=f"step {dt:g}",
             )
+            top.set_title(f"step {dt:g}", loc="right", fontsize=TEXT["note"], pad=2)
+            top.ticklabel_format(axis="y", style="sci", scilimits=(0, 0))
+            top.yaxis.get_offset_text().set_fontsize(TEXT["tick"])
+            top.yaxis.set_major_locator(MaxNLocator(3, symmetric=True))
+            if top is not tops[-1]:
+                top.tick_params(labelbottom=False)
+            top.sharex(tops[0])
             bottom.loglog(
                 dt,
                 fluctuations[time_steps.index(dt)],
@@ -157,8 +170,8 @@ def draw_energy_drift(runs, fluctuations) -> Figure:
                 marker=marker,
                 linestyle="none",
             )
-        top.set_xlabel(r"time ($\sigma\sqrt{m/\epsilon}$)")
-        top.set_ylabel(r"$(E(t) - E(0))/N$ ($\epsilon$)")
+        tops[-1].set_xlabel(r"time ($\sigma\sqrt{m/\epsilon}$)")
+        tops[1].set_ylabel(r"$(E(t) - E(0))/N$ ($\epsilon$)")
         steps = np.array([time_steps[-1], time_steps[0]])
         reference = fluctuations[-1] * (steps / time_steps[-1]) ** 2
         bottom.loglog(
@@ -174,9 +187,6 @@ def draw_energy_drift(runs, fluctuations) -> Figure:
         bottom.set_xlabel("time step (reduced units)")
         bottom.set_ylabel(r"fluctuation of $E/N$ ($\epsilon$)")
         bottom.legend(loc="lower right")
-        # The steps over the noisy energy: the top panel's three entries
-        # under the plot.
-        fig.legend(*top.get_legend_handles_labels(), loc="outside lower center")
     return finish(fig)
 
 
@@ -245,33 +255,37 @@ def draw_equipartition(runs) -> Figure:
     time, averaged over the runs."""
     times = runs[0].times
     t = np.mean([run.temperatures.mean(axis=2) for run in runs], axis=0)
-    fig, ax = plt.subplots(figsize=(6.4, 3.6))
-    ax.plot(
-        times,
-        t[:, 0],
-        color=FIGURE_COLOURS[1],
-        label=f"light particles (mass {LIGHT_MASS:g})",
-    )
-    ax.plot(
-        times,
-        t[:, 1],
-        color=FIGURE_COLOURS[0],
-        linestyle="--",
-        label=f"heavy particles (mass {HEAVY_MASS:g})",
-    )
-    ax.axvline(SETTLED, color=FIGURE_COLOURS[2], linestyle=":", linewidth=1.0)
-    ax.annotate(
-        "averages from here",
-        (SETTLED, 0.05),
-        xycoords=("data", "axes fraction"),
-        xytext=(4, 0),
-        textcoords="offset points",
-        color=FIGURE_COLOURS[2],
-    )
-    ax.set_xlabel(r"time ($\sigma\sqrt{m/\epsilon}$)")
-    ax.set_ylabel(r"kinetic temperature ($\epsilon/k_B$)")
-    ax.legend(frameon=False, loc="upper right")
-    return fig
+    with figure_style():
+        fig, ax = plt.subplots(figsize=figsize("line"))
+        ax.plot(
+            times,
+            t[:, 0],
+            color=FIGURE_COLOURS[1],
+            label=f"light particles (mass {LIGHT_MASS:g})",
+        )
+        ax.plot(
+            times,
+            t[:, 1],
+            color=FIGURE_COLOURS[0],
+            linestyle="--",
+            label=f"heavy particles (mass {HEAVY_MASS:g})",
+        )
+        ax.axvline(
+            SETTLED, color=FIGURE_COLOURS[2], linestyle=":", linewidth=LINE["guide"]
+        )
+        ax.annotate(
+            "averages\nfrom here",
+            (SETTLED, 0.05),
+            xycoords=("data", "axes fraction"),
+            xytext=(4, 0),
+            textcoords="offset points",
+            color=FIGURE_COLOURS[2],
+            fontsize=TEXT["note"],
+        )
+        ax.set_xlabel(r"time ($\sigma\sqrt{m/\epsilon}$)")
+        ax.set_ylabel("kinetic temperature\n" r"($\epsilon/k_B$)")
+        ax.legend(loc="upper right")
+    return finish(fig, grid=True)
 
 
 def pressure_table(experiment: Experiment, runs) -> None:
