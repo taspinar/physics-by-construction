@@ -21,6 +21,7 @@ from scipy.optimize import brentq
 
 from pbc.authoring import FIGURE_COLOURS, diagrams
 from pbc.experiment import Experiment, main
+from pbc.figure_language import LINE, figsize, figure_style, finish
 from pbc.mechanics.drag import linear_drag
 from pbc.mechanics.dynamics import State, newton, simulate
 from pbc.mechanics.energy import energy_drift, mechanical_energy
@@ -208,6 +209,10 @@ def draw_pendulum_energy(runs: dict) -> Figure:
         )
         if integrator.name == "explicit Euler":
             ax.set_yscale("log")
+        else:
+            # The relative energy in plain numbers, without an offset: the
+            # Runge-Kutta panel would otherwise read "1e-6 + 9.9999e-1".
+            ax.ticklabel_format(axis="y", useOffset=False)
         ax.set_title(integrator.name, fontsize=10)
     for ax in axes[1]:
         ax.set_xlabel("time (swings)")
@@ -376,23 +381,36 @@ def over_the_top(runs: dict, separatrix: float):
 
 
 def draw_pendulum_over_the_top(runs: dict) -> Figure:
-    """The angle against time near the top, explicit Euler and Verlet."""
-    fig, ax = plt.subplots(figsize=(6.4, 3.6))
-    for integrator, style in ((verlet, "-"), (euler, "--")):
-        trajectory = runs[integrator.name]
-        ax.plot(
-            trajectory.t,
-            np.degrees(trajectory.x[:, 0] / length),
-            color="#00429d" if integrator is verlet else "#93003a",
-            linestyle=style,
-            label=integrator.name,
+    """The angle against time near the top, explicit Euler and Verlet: the
+    whole run above, the same curves within 200 degrees of the bottom below."""
+    with figure_style():
+        fig, (whole, near) = plt.subplots(
+            2, 1, figsize=figsize("pair", legend=3), sharex=True
         )
-    ax.axhline(180, color="#555555", linewidth=0.8, linestyle=":")
-    ax.axhline(-180, color="#555555", linewidth=0.8, linestyle=":")
-    ax.set_xlabel("time (s)")
-    ax.set_ylabel("angle (degrees)")
-    ax.legend(loc="upper left")
-    return fig
+        for ax in (whole, near):
+            for integrator, style in ((verlet, "-"), (euler, "--")):
+                trajectory = runs[integrator.name]
+                ax.plot(
+                    trajectory.t,
+                    np.degrees(trajectory.x[:, 0] / length),
+                    color=FIGURE_COLOURS[0 if integrator is verlet else 1],
+                    linestyle=style,
+                    label=integrator.name,
+                )
+            for top in (180, -180):
+                ax.axhline(
+                    top,
+                    color=FIGURE_COLOURS[2],
+                    linewidth=LINE["guide"],
+                    linestyle=":",
+                    label="the top, plus or minus 180 degrees" if top > 0 else None,
+                )
+            ax.set_ylabel("angle (degrees)")
+        near.set_ylim(-200, 200)
+        near.set_xlabel("time (s)")
+        handles, labels = whole.get_legend_handles_labels()
+        fig.legend(handles, labels, loc="outside lower center", ncols=1)
+    return finish(fig)
 
 
 def one_per_cent_longer(experiment: Experiment):

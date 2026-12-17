@@ -47,7 +47,6 @@ planet_mass = 3.0e-6  # solar masses: the Earth
 gravity = newton(planet_mass, central_gravity(gm, planet_mass))
 potential = gravitational_potential(gm, planet_mass)
 FLOOR = 1e-12  # below this, a conserved quantity is shown as a bound
-# endregion: setup
 
 
 def at_perihelion(a, e):
@@ -57,12 +56,11 @@ def at_perihelion(a, e):
     return State(t=0.0, x=[r, 0.0], v=[0.0, np.sqrt(gm * (1 + e) / r)])
 
 
-# region: example
 start = at_perihelion(1.0, 0.5)
 ellipse = orbital_elements(start, gm)
 metres_per_second = au / Julian_year  # one AU per year
 perihelion_speed = np.linalg.norm(start.v) * metres_per_second / 1e3  # km/s
-# endregion: example
+# endregion: setup
 
 # region: step-counts
 step_counts = [200, 400, 800, 1600, 3200]
@@ -75,9 +73,9 @@ n_orbits, steps_per_orbit = 1000, 100
 def draw_orbit_conserved_vectors() -> Figure:
     """The eccentricity and angular momentum vectors of the exact and of a
     turned orbit, as a sketch."""
-    fig, axes = plt.subplots(1, 2, figsize=(6.4, 3.2))
+    fig, axes = plt.subplots(1, 2, figsize=(6.4, 3.5))
     eccentricity, semi_latus = 0.6, 1.0
-    turn_simulated = np.radians(25.0)
+    turn_simulated = np.radians(-25.0)  # clockwise, as velocity Verlet turns
     theta = np.linspace(0.0, 2.0 * np.pi, 300)
     radius = semi_latus / (1.0 + eccentricity * np.cos(theta))
     for ax, name, turn in zip(
@@ -86,7 +84,7 @@ def draw_orbit_conserved_vectors() -> Figure:
         (0.0, turn_simulated),
         strict=True,
     ):
-        diagrams.frame(ax, (-2.9, 1.3), (-2.1, 1.9))
+        diagrams.frame(ax, (-2.9, 1.3), (-2.1, 2.3))
         ax.plot(
             radius * np.cos(theta),
             radius * np.sin(theta),
@@ -113,7 +111,7 @@ def draw_orbit_conserved_vectors() -> Figure:
         diagrams.circle(ax, (-2.6, -1.8), 0.17, colour=2)
         diagrams.circle(ax, (-2.6, -1.8), 0.04, colour=2, filled=True)
         diagrams.text(ax, (-2.3, -1.8), "$\\mathbf{h}$", ha="left", colour=2)
-        diagrams.text(ax, (-2.9, 1.6), name, ha="left")
+        diagrams.text(ax, (-2.9, 2.05), name, ha="left")
     fig.tight_layout()
     return fig
 

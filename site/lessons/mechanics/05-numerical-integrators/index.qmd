@@ -65,17 +65,9 @@ answers differ by method, and they are not a ranking: a method that is
 best for an accurate position after two periods is not the one to trust
 with the energy over a thousand. The lesson ends with the rule that follows.
 
-The lesson takes the shortest route to that rule. The four update rules come
-first, each with the code that carries it out, together with what each does
-to the order and to the energy. The integrator explorer then lets you make
-the step coarser yourself and see which rules hold on. The worked examples
-measure the three questions one at a time. The derivations behind the energy
-results, which use complex numbers and two-by-two matrices, are in a section
-of their own, [The energy of one step, in depth](#energy-in-depth), one link
-away. Everything rests on the oscillator of the previous lesson, with a
-smooth force and a fixed step below each method's stability limit, and with
-cost counted in evaluations of the force; the complete list is under
-[Assumptions](#assumptions).
+The derivations behind the energy results, which use complex numbers and
+two-by-two matrices, are in a section of their own,
+[The energy of one step, in depth](#energy-in-depth), one link away.
 
 ## Four update rules {#explanation}
 
@@ -389,14 +381,14 @@ most of its energy. Surviving is not the same as being accurate. Make the
 step finer, and the order of each method decides how fast it closes in on
 the exact curve; the worked examples measure that.
 
-The runs behind the figure and the tables come from the cell below, which
+The runs behind the figure and the tables come from `explorer_data`, which
 calls the integrators shown above for every method at nine step counts when
 the page is built. The script of the figure draws these results and computes no
 physics of its own.
 
 ```{python}
 #| echo: false
-excerpt(experiment.run, region="explorer")
+source_link(experiment.explorer_data, text="Source of the runs")
 ```
 
 ```{python}
@@ -682,16 +674,16 @@ between `{python} result["verlet-lowest"]` and
 `{python} result["verlet-highest"]`, a band of about
 $\omega^2 \Delta t^2 / 4$ = `{python} result["verlet-band"]`. Runge-Kutta loses
 `{python} result["rk4-loss-per-step-ppm"]` parts per million per step, a steady
-drain that no refinement of the digits of the step changes in sign. Over a
-thousand periods the difference between bounded and steady shows plainly.
-The three methods that can be run that far use
-`{python} result["long-n"]` steps per period; explicit
+drain that no refinement of the digits of the step changes in sign.
+
+Does staying within an energy band also keep a method in time with the exact
+oscillation? Decide before reading the table. Over a thousand periods the
+difference between bounded and steady shows plainly. The three methods that
+can be run that far use `{python} result["long-n"]` steps per period; explicit
 Euler would multiply the energy by ten to the power
 `{python} result["euler-digits"]`
-and is left out. Before reading the table, consider whether staying within an
-energy band also keeps a method in time with the exact oscillation. Compare the
-energy columns with the largest state error: they test different reasons to
-trust the simulation.
+and is left out. Compare the energy columns with the largest state error:
+they test different reasons to trust the simulation.
 
 ```{python}
 #| echo: false
@@ -908,10 +900,9 @@ the largest state error of velocity Verlet over the thousand periods is
 `{python} result["verlet-long-error"]` m, the whole width of the orbit
 of amplitude one metre, so at some time the state was on the far side of the
 orbit from the exact one, although its energy is within
-`{python} result["verlet-lowest-per-cent"]` per cent of the start. The first assumption
-that fails is the one about what "accurate" means: bounded energy error and
-small position error are different properties, and the first does not imply
-the second.
+`{python} result["verlet-lowest-per-cent"]` per cent of the start. Bounded
+energy error and small position error are different properties, and the first
+does not imply the second.
 :::
 :::
 

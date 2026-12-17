@@ -31,7 +31,7 @@ lesson:
 
 ```{python}
 #| echo: false
-from pbc.authoring import excerpt, lesson_header, reproduce_this
+from pbc.authoring import excerpt, lesson_header, reproduce_this, source_link
 from pbc.mechanics import integrators, orbit
 from pbc.mechanics.experiments import kepler_orbit as experiment
 
@@ -41,8 +41,11 @@ lesson_header()
 
 The Earth returns to the same point of its path once a year, and has done so
 for as long as anyone has recorded it. Why does the path close at all? A
-force that depends on the distance alone could just as well send a planet
-spiralling in or out. And once a computer is asked to follow the planet,
+force that depends on the distance alone conserves the energy and the angular
+momentum, and those keep a bound planet between two distances from the
+centre, but in general its path is then a rosette that never closes, each
+loop turned against the last. A closed path needs a third conserved quantity,
+which the inverse-square force has and most other forces do not. And once a computer is asked to follow the planet,
 a second question appears: for how many orbits does a simulation keep the
 planet on the ellipse it started on? Neither question needs a new idea of
 mechanics. Two bodies attract each other with a pairwise force, and the
@@ -102,7 +105,7 @@ goes wrong when it does not hold.
    the SI astronomical unit and the Julian year of `scipy.constants`. The
    functions take $G$ or $GM$ as an argument, so nothing in the code depends
    on the choice.
-7. **One orbit and one step for the long-run results.** The thousand-orbit
+7. **One ellipse and one step for the long-run results.** The thousand-orbit
    results are for an eccentricity of one half and a hundred steps per orbit;
    the lesson varies the step, not the eccentricity, and states nothing about
    other eccentricities beyond what the derivations say.
@@ -128,12 +131,16 @@ and the second body feels $-\mathbf F$. The accelerations are
 $\ddot{\mathbf x}_1 = \mathbf F / m_1$ and $\ddot{\mathbf x}_2 = -\mathbf F / m_2$,
 so the relative position obeys
 
+::: {.equation-pair}
 $$
 \ddot{\mathbf r} = \ddot{\mathbf x}_1 - \ddot{\mathbf x}_2
 = \Bigl(\frac{1}{m_1} + \frac{1}{m_2}\Bigr)\mathbf F = \frac{\mathbf F}{\mu},
-\qquad
+$$
+
+$$
 \frac{1}{\mu} = \frac{1}{m_1} + \frac{1}{m_2},
 $$
+:::
 
 with the reduced mass $\mu$ of the momentum lesson. Since $m_1 m_2 / \mu =
 m_1 + m_2 = M$, the factor $\mu$ cancels the product of the masses and
@@ -160,8 +167,10 @@ $\varepsilon = \tfrac12 |\mathbf v|^2 - GM/r$, with $\mathbf v = \dot{\mathbf r}
 and it is constant because its rate of change vanishes:
 
 $$
-\dot\varepsilon = \mathbf v\cdot\dot{\mathbf v} + \frac{GM}{r^3}\,\mathbf r\cdot\mathbf v
-= -\frac{GM}{r^3}\,\mathbf v\cdot\mathbf r + \frac{GM}{r^3}\,\mathbf r\cdot\mathbf v = 0 .
+\begin{aligned}
+\dot\varepsilon &= \mathbf v\cdot\dot{\mathbf v} + \frac{GM}{r^3}\,\mathbf r\cdot\mathbf v \\
+&= -\frac{GM}{r^3}\,\mathbf v\cdot\mathbf r + \frac{GM}{r^3}\,\mathbf r\cdot\mathbf v = 0 .
+\end{aligned}
 $$
 
 The force is also **central**, directed along $\mathbf r$, and a central
@@ -180,19 +189,23 @@ A third constant gives the shape. Differentiate $\mathbf v \times \mathbf h$,
 using that $\mathbf h$ is constant and the identity for a triple product:
 
 $$
+\begin{aligned}
 \frac{d}{dt}\,(\mathbf v \times \mathbf h)
-= \dot{\mathbf v} \times (\mathbf r \times \mathbf v)
-= -\frac{GM}{r^3}\bigl(\mathbf r\,(\mathbf r\cdot\mathbf v) - \mathbf v\,r^2\bigr)
-= GM\Bigl(\frac{\mathbf v}{r} - \frac{\mathbf r\,(\mathbf r\cdot\mathbf v)}{r^3}\Bigr)
-= GM\,\frac{d}{dt}\frac{\mathbf r}{r} .
+&= \dot{\mathbf v} \times (\mathbf r \times \mathbf v) \\
+&= -\frac{GM}{r^3}\bigl(\mathbf r\,(\mathbf r\cdot\mathbf v) - \mathbf v\,r^2\bigr) \\
+&= GM\Bigl(\frac{\mathbf v}{r} - \frac{\mathbf r\,(\mathbf r\cdot\mathbf v)}{r^3}\Bigr) \\
+&= GM\,\frac{d}{dt}\frac{\mathbf r}{r} .
+\end{aligned}
 $$
 
 So $\mathbf v\times\mathbf h - GM\,\mathbf r/r$ is constant. Written as a
 dimensionless vector, this is the **eccentricity vector**
 
 $$
-\mathbf e = \frac{\mathbf v \times \mathbf h}{GM} - \frac{\mathbf r}{r}
-= \frac{|\mathbf v|^2\,\mathbf r - (\mathbf r\cdot\mathbf v)\,\mathbf v}{GM} - \frac{\mathbf r}{r},
+\begin{aligned}
+\mathbf e &= \frac{\mathbf v \times \mathbf h}{GM} - \frac{\mathbf r}{r} \\
+&= \frac{|\mathbf v|^2\,\mathbf r - (\mathbf r\cdot\mathbf v)\,\mathbf v}{GM} - \frac{\mathbf r}{r},
+\end{aligned}
 $$
 
 and $e = |\mathbf e|$ is the eccentricity. Take the dot product with
@@ -200,9 +213,11 @@ $\mathbf r$, and use $\mathbf r\cdot(\mathbf v\times\mathbf h) =
 \mathbf h\cdot(\mathbf r\times\mathbf v) = h^2$:
 
 $$
-\mathbf e\cdot\mathbf r = \frac{h^2}{GM} - r
-\quad\Longrightarrow\quad
-r = \frac{h^2 / GM}{1 + e\cos\theta},
+\begin{aligned}
+\mathbf e\cdot\mathbf r &= \frac{h^2}{GM} - r
+\\ \quad\Longrightarrow\quad
+r &= \frac{h^2 / GM}{1 + e\cos\theta},
+\end{aligned}
 $$
 
 where $\theta$ is the angle from $\mathbf e$ to $\mathbf r$. This is the
@@ -214,7 +229,10 @@ $\theta = \pi$. The two distances are $a(1-e)$ and $a(1+e)$ for the
 semi-major axis $a$, so their sum is $2a$:
 
 $$
-2a = \frac{h^2}{GM}\Bigl(\frac{1}{1+e} + \frac{1}{1-e}\Bigr) = \frac{2h^2}{GM\,(1-e^2)} .
+\begin{aligned}
+2a &= \frac{h^2}{GM}\Bigl(\frac{1}{1+e} + \frac{1}{1-e}\Bigr) \\
+&= \frac{2h^2}{GM\,(1-e^2)} .
+\end{aligned}
 $$
 
 The size of $\mathbf e$ follows from squaring its definition, with
@@ -222,21 +240,29 @@ $|\mathbf v\times\mathbf h|^2 = |\mathbf v|^2 h^2$ (the two are
 perpendicular) and the same dot product once more:
 
 $$
-e^2 = \frac{|\mathbf v|^2 h^2}{(GM)^2} - \frac{2h^2}{GM\,r} + 1
-= 1 + \frac{2\,\varepsilon\,h^2}{(GM)^2} ,
+\begin{aligned}
+e^2 &= \frac{|\mathbf v|^2 h^2}{(GM)^2} - \frac{2h^2}{GM\,r} + 1 \\
+&= 1 + \frac{2\,\varepsilon\,h^2}{(GM)^2} ,
+\end{aligned}
 $$
 
 so $e < 1$ is the same statement as $\varepsilon < 0$: a bound orbit is an
 ellipse. Putting $1 - e^2 = -2\varepsilon h^2/(GM)^2$ into the expression for
 $a$ gives the elements of the orbit in terms of the two constants,
 
+::: {.equation-pair}
 $$
 a = -\,\frac{GM}{2\varepsilon},
-\qquad
+$$
+
+$$
 e = \sqrt{1 + \frac{2\,\varepsilon\,h^2}{(GM)^2}},
-\qquad
+$$
+
+$$
 T = 2\pi\sqrt{\frac{a^3}{GM}} .
 $$
+:::
 
 The period is the area of the ellipse divided by the rate $h/2$ at which
 it is swept out. The ellipse is a circle of radius $a$ squeezed in one
@@ -244,7 +270,10 @@ direction by the factor $b/a$, with the semi-minor axis $b = a\sqrt{1-e^2}$,
 so its area is $\pi a b$ and, with $h^2 = GM\,a\,(1-e^2)$,
 
 $$
-T = \frac{\pi a b}{h/2} = \frac{2\pi a^2\sqrt{1-e^2}}{\sqrt{GM\,a\,(1-e^2)}} = 2\pi\sqrt{\frac{a^3}{GM}} :
+\begin{aligned}
+T &= \frac{\pi a b}{h/2} = \frac{2\pi a^2\sqrt{1-e^2}}{\sqrt{GM\,a\,(1-e^2)}} \\
+&= 2\pi\sqrt{\frac{a^3}{GM}} :
+\end{aligned}
 $$
 
 **Kepler's third law**, $T^2 \propto a^3$, with a constant that depends on
@@ -265,11 +294,15 @@ by the **eccentric anomaly** $u$, the angle of the point on the circle that
 the ellipse was squeezed from. In the frame of the ellipse, with $\hat{\mathbf P}$
 along the perihelion and $\hat{\mathbf Q}$ a quarter turn ahead,
 
+::: {.equation-pair}
 $$
 \mathbf r = a\,(\cos u - e)\,\hat{\mathbf P} + b\sin u\,\hat{\mathbf Q},
-\qquad
+$$
+
+$$
 r = a\,(1 - e\cos u),
 $$
+:::
 
 (the second follows from the first by squaring). The area swept from the
 perihelion is that of the circular sector of radius $a$ at the centre,
@@ -279,11 +312,15 @@ If the body is at perihelion at $t_0$, this area equals $(h/2)(t - t_0)$
 with $h = 2\pi a b/T = n\,a\,b$, which gives
 **Kepler's equation**,
 
+::: {.equation-pair}
 $$
 u - e\,\sin u = n\,(t - t_0) + \ell_0,
-\qquad
+$$
+
+$$
 n = \frac{2\pi}{T},
 $$
+:::
 
 whose right side, the mean anomaly $\ell$, grows uniformly in time. For a
 perihelion start $\ell_0 = 0$; for an arbitrary starting state the area
@@ -319,11 +356,13 @@ then the position by $\Delta t\,\mathbf v_{n+1}$, which is parallel to
 $\mathbf v_{n+1}$:
 
 $$
+\begin{aligned}
 \mathbf r_{n+1} \times \mathbf v_{n+1}
-= (\mathbf r_n + \Delta t\,\mathbf v_{n+1}) \times \mathbf v_{n+1}
-= \mathbf r_n \times \mathbf v_{n+1}
-= \mathbf r_n \times (\mathbf v_n + \Delta t\,\mathbf a(\mathbf r_n))
-= \mathbf r_n \times \mathbf v_n .
+&= (\mathbf r_n + \Delta t\,\mathbf v_{n+1}) \times \mathbf v_{n+1} \\
+&= \mathbf r_n \times \mathbf v_{n+1} \\
+&= \mathbf r_n \times (\mathbf v_n + \Delta t\,\mathbf a(\mathbf r_n)) \\
+&= \mathbf r_n \times \mathbf v_n .
+\end{aligned}
 $$
 
 The angular momentum is conserved **exactly** at every step, for every step
@@ -336,11 +375,13 @@ is parallel to $\mathbf r_{n+1}$ and drops out of the cross product with it, and
 $\mathbf a_n$ is parallel to $\mathbf r_n$:
 
 $$
+\begin{aligned}
 \mathbf r_{n+1} \times \mathbf v_{n+1}
-= \mathbf r_{n+1} \times \mathbf w
-= (\mathbf r_n + \Delta t\,\mathbf w) \times \mathbf w
-= \mathbf r_n \times \mathbf v_n + \tfrac12\Delta t\,\mathbf r_n \times \mathbf a_n
-= \mathbf r_n \times \mathbf v_n .
+&= \mathbf r_{n+1} \times \mathbf w \\
+&= (\mathbf r_n + \Delta t\,\mathbf w) \times \mathbf w \\
+&= \mathbf r_n \times \mathbf v_n + \tfrac12\Delta t\,\mathbf r_n \times \mathbf a_n \\
+&= \mathbf r_n \times \mathbf v_n .
+\end{aligned}
 $$
 
 Explicit Euler and the classical Runge-Kutta method have no such property:
@@ -355,11 +396,11 @@ method keeps the orbit on an ellipse of nearly the right size and shape, and
 that ellipse turns slowly. The simulated perihelion **precesses**, by an
 angle per orbit that should be of the order of the method, $\Delta t^2$ for
 velocity Verlet; the worked example measures it. This is the orbital form of
-the phase lag of the pendulum lesson, the error the energy does not see, and
+the phase lag of the energy lesson, the error the energy does not see, and
 the eccentricity vector measures it directly. The Runge-Kutta orbit
-precesses far less and shrinks instead. Its energy decreases by a small
-fixed fraction at every step (the factor of the integrators lesson), and a
-lower energy means a smaller $a$ in $a = -GM/2\varepsilon$, hence a shorter
+precesses far less and shrinks instead. Its energy decreases by a nearly
+fixed fraction every orbit, most of it near the perihelion (the drain of the
+integrators lesson), and a lower energy means a smaller $a$ in $a = -GM/2\varepsilon$, hence a shorter
 period by Kepler's third law, so that orbit falls steadily ahead of the real
 one.
 
@@ -369,17 +410,17 @@ cannot turn, and the eccentricity vector $\mathbf e$, which points to the
 perihelion and is the one that a symplectic method lets turn:
 
 ```{python}
-#| echo: false
-excerpt(experiment.draw_orbit_conserved_vectors)
-```
-
-```{python}
 #| label: fig-orbit-conserved-vectors
 #| echo: false
 #| fig-cap: "The exact orbit, left, keeps the direction of the eccentricity vector e and the angular momentum h for ever. A symplectic method, right, keeps h and the size and shape of the ellipse, but turns e, so the whole ellipse turns a little with every orbit; the dotted ellipse is the exact one."
 #| fig-status: conceptual
 #| fig-alt: "Two panels, each with an ellipse, a dot at one focus, a red arrow from the dot to the near end of the ellipse for the eccentricity vector, and a circle with a dot in the lower left corner for the angular momentum pointing out of the page. In the left panel the arrow points along the horizontal axis. In the right panel the ellipse and the arrow are turned by a small angle against the dotted exact ellipse."
 result.show("fig-orbit-conserved-vectors")
+```
+
+```{python}
+#| echo: false
+source_link(experiment.draw_orbit_conserved_vectors, figure=True)
 ```
 
 The sketch exaggerates the turn so that it can be seen; the size of the
@@ -500,7 +541,8 @@ at the perihelion, takes the elements of the orbit from the state, and runs
 two orbits with each method at [100 steps per orbit]{.given} against the exact
 motion. The table lists the largest distance from the exact position, the
 relative energy drift of the energy lesson, and the relative spread of the
-angular momentum.
+angular momentum; `shown` writes a spread below the floor of round-off as a
+bound.
 
 ```{python}
 #| echo: false
@@ -509,17 +551,7 @@ excerpt(experiment, region="setup")
 
 ```{python}
 #| echo: false
-excerpt(experiment.at_perihelion)
-```
-
-```{python}
-#| echo: false
-excerpt(experiment, region="example")
-```
-
-```{python}
-#| echo: false
-excerpt(experiment.shown)
+source_link(experiment.shown, text="Source of shown")
 ```
 
 ```{python}
@@ -534,7 +566,7 @@ excerpt(experiment.position_error)
 
 ```{python}
 #| echo: false
-excerpt(experiment.four_methods_two_orbits)
+excerpt(experiment.four_methods_two_orbits, lines=(1, 16), digest="de8c8501f33e")
 ```
 
 ```{python}
@@ -559,17 +591,17 @@ before: the classical Runge-Kutta method is the method for an accurate position
 over a short run.
 
 ```{python}
-#| echo: false
-excerpt(experiment.draw_orbit_four_methods)
-```
-
-```{python}
 #| label: fig-orbit-four-methods
 #| echo: false
 #| fig-cap: "Two orbits with each method at the same step, against the exact ellipse, with the star at the origin. Explicit Euler spirals out of the picture; the two symplectic methods stay on ellipses of about the right size that are turned against the exact one; the classical Runge-Kutta method cannot be told from it."
 #| fig-status: simulated
 #| fig-alt: "Four panels of y against x in astronomical units with equal axes, each with the exact orbit as a dotted ellipse and a marker at the origin for the star. Explicit Euler spirals outward far beyond the ellipse. Symplectic Euler traces an ellipse of about the right size that is visibly turned from the exact one. Velocity Verlet lies close to the exact ellipse, slightly turned. The classical Runge-Kutta method lies on the exact ellipse to within the width of the line."
 result.show("fig-orbit-four-methods")
+```
+
+```{python}
+#| echo: false
+source_link(experiment.draw_orbit_four_methods, figure=True)
 ```
 
 The figure draws the runs of the table against the exact motion of
@@ -584,7 +616,7 @@ excerpt(experiment, region="step-counts")
 
 ```{python}
 #| echo: false
-excerpt(experiment.observed_orders)
+excerpt(experiment.observed_orders, lines=[(1, 10), (18, 24)], digest="260e046fad2a")
 ```
 
 ```{python}
@@ -629,7 +661,7 @@ excerpt(experiment.perihelion_direction)
 
 ```{python}
 #| echo: false
-excerpt(experiment.thousand_orbits)
+excerpt(experiment.thousand_orbits, lines=(1, 38), digest="e4e5bd83e854")
 ```
 
 ```{python}
@@ -639,17 +671,17 @@ result.table("thousand-orbits")
 ```
 
 ```{python}
-#| echo: false
-excerpt(experiment.draw_orbit_thousand)
-```
-
-```{python}
 #| label: fig-orbit-thousand
 #| echo: false
 #| fig-cap: "The semi-major axis of the ellipse the body is on, and the direction of its perihelion, at the end of every orbit. Velocity Verlet keeps the size of the ellipse and turns it at a steady rate; the classical Runge-Kutta method holds the direction and shrinks the ellipse at a steady rate."
 #| fig-status: simulated
-#| fig-alt: "Two panels against the orbit number. Top: the semi-major axis in astronomical units. The velocity Verlet curve stays close to one throughout. The Runge-Kutta curve falls steadily in a nearly straight line. Bottom: the direction of the perihelion in degrees. The velocity Verlet curve falls in a straight line through several full turns. The Runge-Kutta curve stays close to zero."
+#| fig-alt: "Two panels against the orbit number. Top: the semi-major axis in astronomical units. The velocity Verlet curve stays close to one throughout, a little above it, with a comb of narrow dips back to one at regular intervals. The Runge-Kutta curve falls steadily in a nearly straight line. Bottom: the direction of the perihelion in degrees. The velocity Verlet curve falls in a straight line through several full turns. The Runge-Kutta curve stays close to zero."
 result.show("fig-orbit-thousand")
+```
+
+```{python}
+#| echo: false
+source_link(experiment.draw_orbit_thousand, figure=True)
 ```
 
 The two methods fail in opposite ways. [Velocity Verlet's energy band is as
@@ -660,7 +692,13 @@ of the truth for the whole run.]{.claim type="numerically-verified"
 scope="the example orbit at this step" evidence="thousand-orbits fig-orbit-thousand"}
 What it gets wrong is the direction of the ellipse, which turns at a steady
 rate and has gone round `{python} result["verlet-turns"]`
-times. [The classical Runge-Kutta method holds the direction but loses energy at
+times. The comb of narrow dips in its curve is the energy band seen through a
+sample taken once per orbit: the sample falls at the same time of every orbit
+of the exact period, the simulated ellipse is a little larger, so its orbit
+a little longer, and it turns, so the sampled point moves round the ellipse
+from one sample to the next; each time it comes near the perihelion, where
+the computed energy returns to its starting value, the curve dips.
+[The classical Runge-Kutta method holds the direction but loses energy at
 every step, so its ellipse shrinks by
 `{python} result["rk4-axis-loss"]` per cent in a thousand orbits, and
 with it the period.]{.claim type="numerically-verified" scope="the example
@@ -671,7 +709,7 @@ is the measure of how much it is not. The cell measures it against the step.
 
 ```{python}
 #| echo: false
-excerpt(experiment.precession_against_step)
+excerpt(experiment.precession_against_step, lines=(1, 11), digest="88238aa3eb4a")
 ```
 
 ```{python}
@@ -687,7 +725,7 @@ everything else about the method, and a run that needs the perihelion to
 stay put to a given angle over a given number of orbits chooses its step from
 this table. The position error of a symplectic method grows linearly in time,
 as the phase lag of the pendulum did, with the energy in its band all the
-while. The figure and the tables are one run of one orbit; the precession
+while. The figure and the tables are one run of one ellipse; the precession
 rate for other eccentricities was not measured.
 
 ### Two bodies
@@ -701,7 +739,7 @@ $G(m_1 + m_2)$. The centre of mass starts at rest at the origin.
 
 ```{python}
 #| echo: false
-excerpt(experiment.two_body_simulation)
+excerpt(experiment.two_body_simulation, lines=(1, 46), digest="7a3b968b74e3")
 ```
 
 ```{python}
@@ -711,17 +749,17 @@ result.table("two-body-simulation")
 ```
 
 ```{python}
-#| echo: false
-excerpt(experiment.draw_two_bodies)
-```
-
-```{python}
 #| label: fig-two-bodies
 #| echo: false
 #| fig-cap: "The two bodies about their common centre of mass over five orbits: the planet's ellipse and, magnified a thousandfold, the star's, which has the same shape on the opposite side."
 #| fig-status: simulated
 #| fig-alt: "Plot of y against x in astronomical units with equal axes. A large ellipse, the planet's orbit, has its perihelion on the right of the origin and its aphelion on the left. A small ellipse of the same shape but opposite orientation, drawn magnified a thousand times, lies at the origin: the star's orbit about the centre of mass, which is marked with a cross."
 result.show("fig-two-bodies")
+```
+
+```{python}
+#| echo: false
+source_link(experiment.draw_two_bodies, figure=True)
 ```
 
 [The two simulations agree, as they must: the same method and the same step
@@ -742,10 +780,20 @@ amplitude gives for the mass of the planet. The lesson does not need it; it
 shows only the motion that the method measures.
 :::
 
+So the question of the opening has its answer. The exact orbit closes because
+the inverse-square force conserves a third quantity, the eccentricity vector,
+which holds the perihelion in place; the energy and the angular momentum
+alone would allow a rosette. A simulation keeps the orbit closed only as
+well as it keeps that vector, and the two good methods fail in opposite
+ways: velocity Verlet keeps the size and the shape of the ellipse and lets
+its perihelion turn, and the classical Runge-Kutta method keeps the direction
+and lets the ellipse shrink. Neither failure shows in the quantity that the
+method keeps, which is why a long run is checked against all three.
+
 ## Limits {#limits}
 
 What this lesson shows is a statement about one force law and four fixed-step
-methods on one orbit, not about orbital mechanics in general.
+methods on one ellipse, not about orbital mechanics in general.
 
 - The exact motion and the formulas for $a$, $e$, and $T$ are specific to the
   two-body problem. Generic three-body motion follows no fixed Keplerian
@@ -786,8 +834,7 @@ angular momentum at round-off and the semi-major axis within
 the start. A planet on an ellipse of the right size and shape but turned by
 that angle is at the wrong place at the wrong time, although every
 conserved quantity that the earlier lessons monitor says the run is healthy.
-The first assumption that fails is the one about what "accurate" means:
-bounded energy and exact angular momentum say that the state lies on a
+Bounded energy and exact angular momentum say that the state lies on a
 slightly wrong ellipse, not that it lies where the exact motion is.
 :::
 :::
@@ -806,7 +853,7 @@ interpolated within the step, as the period of the pendulum was.
 
 ```{python}
 #| echo: false
-excerpt(experiment.third_law)
+excerpt(experiment.third_law, lines=(1, 16), digest="47891b4c5655")
 ```
 
 ```{python}
@@ -840,7 +887,7 @@ excerpt(experiment, region="escape")
 
 ```{python}
 #| echo: false
-excerpt(experiment.escape)
+excerpt(experiment.escape, lines=(1, 22), digest="baa8455f603b")
 ```
 
 ```{python}
@@ -869,7 +916,7 @@ estimate for a circular orbit, the planet's speed times $m_2 / M$.
 ::: {.solution}
 ```{python}
 #| echo: false
-excerpt(experiment.sun_and_jupiter)
+excerpt(experiment.sun_and_jupiter, lines=(1, 41), digest="112112211872")
 ```
 
 ```{python}

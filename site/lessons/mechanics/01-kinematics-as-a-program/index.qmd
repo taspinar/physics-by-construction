@@ -519,9 +519,9 @@ In exact arithmetic yes: the error is proportional to the time step, so every
 halving halves it, at twice the work. A computer does not calculate exactly.
 Every step rounds its result, and with more and smaller steps these small
 rounding errors add up. At some time step the rounding error becomes as large
-as the error of the method, and halving the step further no longer helps. The
-first assumption of the lesson that fails is the fifth one: round-off is
-negligible only for time steps that are not too small.
+as the error of the method, and halving the step further no longer helps.
+That is the fifth assumption: round-off is negligible only for time steps that
+are not too small.
 :::
 :::
 
