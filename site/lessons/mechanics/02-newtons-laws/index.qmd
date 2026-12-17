@@ -29,7 +29,7 @@ lesson:
 
 ```{python}
 #| echo: false
-from pbc.authoring import excerpt, lesson_header, reproduce_this
+from pbc.authoring import excerpt, lesson_header, reproduce_this, source_link
 from pbc.mechanics import drag, dynamics
 from pbc.mechanics.experiments import newtons_laws as experiment
 
@@ -156,17 +156,17 @@ force does not stay the same during a fall. The sketch shows three moments
 of one fall.
 
 ```{python}
-#| echo: false
-excerpt(experiment.draw_forces_on_a_falling_particle)
-```
-
-```{python}
 #| label: fig-forces-on-a-falling-particle
 #| echo: false
 #| fig-cap: "Forces on a falling particle. The weight stays the same; the drag grows with the velocity, so the net force shrinks to zero."
 #| fig-status: conceptual
 #| fig-alt: "Sketch of the same falling particle at three moments, from left to right: just released, speeding up, and at terminal speed. A solid arrow for the weight points down and has the same length each time. A dashed arrow for the drag points up and is absent at release, medium in the middle, and as long as the weight on the right. A dotted arrow for the velocity points down and grows in the same way as the drag."
 result.show("fig-forces-on-a-falling-particle")
+```
+
+```{python}
+#| echo: false
+source_link(experiment.draw_forces_on_a_falling_particle, figure=True)
 ```
 
 The arrow lengths are drawn by eye, not measured. At release the net force
@@ -233,13 +233,19 @@ uses only the resulting force laws.
 The update rule can be solved exactly too. Substituting the acceleration into
 the velocity update and subtracting $\mathbf{v}_T$ on both sides gives
 
+::: {.equation-pair}
 $$
 \mathbf{v}_{n+1} - \mathbf{v}_T
 = \Bigl(1 - \frac{\Delta t}{\tau}\Bigr)\,(\mathbf{v}_n - \mathbf{v}_T),
-\qquad\text{so}\qquad
+$$
+
+$$
 \mathbf{v}_n = \mathbf{v}_T + (\mathbf{v}_0 - \mathbf{v}_T)\,
 \Bigl(1 - \frac{\Delta t}{\tau}\Bigr)^{n}.
 $$
+:::
+
+The second follows from the first, applied $n$ times.
 
 The computed velocity approaches the terminal velocity geometrically, by the
 factor $1 - \Delta t/\tau$ per step, where the exact solution uses the factor
@@ -252,19 +258,7 @@ first-order method.
 Before reading on, predict from the factor $1 - \Delta t/\tau$ what the
 computed velocity does for a large step. On which side of the terminal
 velocity does each new value land, and for which steps does it stay on one
-side? For
-$\Delta t > \tau$ the factor is negative: the computed velocity jumps past
-the terminal velocity and back, alternating sides. For $\Delta t > 2\tau$ the
-factor is less than $-1$, and the alternation grows without bound. The exact
-solution does nothing of the kind, because $e^{-\Delta t/\tau}$ is positive
-and below one for every step: the real velocity approaches the terminal
-velocity from one side and never crosses it. This is **instability**, and it is a property
-of the method and the step, not of the physics. [Explicit Euler on linear
-drag converges to the terminal velocity only for $\Delta t < 2\tau$, and
-alternates around it for $\Delta t > \tau$.]{.claim
-type="numerically-verified" scope="linear drag, explicit Euler"
-evidence="large-step-velocity"} The first exercise runs into it on
-purpose.
+side? The worked example "Too large a step" answers with a run.
 
 ## The program {#code}
 
@@ -309,10 +303,9 @@ excerpt(drag.linear_drag)
 The stepper has the signature `step(state, acceleration, dt)`. This is the
 **stepping interface** of the course: a later lesson adds steppers with the
 same signature, and the simulation loop below accepts any of them through its
-`step` argument. Explicit Euler is the only one so far:
-
-The table gives the inputs, the output, and their units; the listing shows
-only the update, and each marked line has a note below it:
+`step` argument. Explicit Euler is the only one so far; the table gives its
+inputs, its output, and their units, and the listing shows only the update,
+with a note below it for each marked line:
 
 ```{python}
 #| echo: false
@@ -367,7 +360,7 @@ excerpt(experiment, region="setup")
 
 ```{python}
 #| echo: false
-excerpt(experiment.falling_particle)
+excerpt(experiment.falling_particle, lines=(1, 5), digest="85d6dd6b6508")
 ```
 
 ```{python}
@@ -397,17 +390,17 @@ exactly what the analysis of the method says it does, which is a stronger
 statement than "the error is small".
 
 ```{python}
-#| echo: false
-excerpt(experiment.draw_fall_with_linear_drag)
-```
-
-```{python}
 #| label: fig-fall-with-linear-drag
 #| echo: false
 #| fig-cap: "Velocity of the falling particle: the coarse explicit Euler steps stay on the same side of the exact curve and close in on the terminal speed (dotted) a little faster than the exact solution does."
 #| fig-status: simulated
 #| fig-alt: "Line plot of velocity in metres per second against time in seconds. The exact curve rises from zero and bends over towards a dotted horizontal line, the terminal speed, which it approaches without crossing. The explicit Euler points start on the exact curve and lie slightly above it, the gap largest early on and closing later."
 result.show("fig-fall-with-linear-drag")
+```
+
+```{python}
+#| echo: false
+source_link(experiment.draw_fall_with_linear_drag, figure=True)
 ```
 
 The figure shows what the formula predicted: the simulated curve never crosses
@@ -428,7 +421,7 @@ excerpt(experiment.final_errors)
 
 ```{python}
 #| echo: false
-excerpt(experiment.convergence)
+excerpt(experiment.convergence, lines=(1, 5), digest="8d1900d445df")
 ```
 
 ```{python}
@@ -441,6 +434,44 @@ error reaches `{python} result["last-order"]` at the smallest step. Unlike the
 constant acceleration of the first lesson, where the ratio was exactly two,
 the order here approaches one gradually, because the dropped terms contain
 higher powers of $\Delta t / \tau$ as well.
+
+### Too large a step
+
+The time constant of the falling particle is `{python} result["tau-whole"]` s.
+The explanation asked what the factor $1 - \Delta t/\tau$ does to a step
+larger than that. The cell runs explicit Euler for ten steps of [3 s]{.given} and ten of
+[5 s]{.given} and records the computed velocities:
+
+```{python}
+#| echo: false
+excerpt(experiment.large_steps, lines=(1, 3), digest="2ae0416ba1a1")
+```
+
+```{python}
+#| label: large-step-velocity
+#| echo: false
+result.table("large-step-velocity")
+```
+
+With $\Delta t = 3$ s the factor is $-0.5$: the velocity jumps past the
+terminal speed, then back below it, with the overshoot halving every step.
+With $\Delta t = 5$ s the factor is $-1.5$: the same alternation, but growing
+by half every step, without bound. In general, for $\Delta t > \tau$ the
+factor is negative and the computed velocity alternates sides; for
+$\Delta t > 2\tau$ it is less than $-1$, and the alternation grows. The exact
+solution does nothing of the kind, because $e^{-\Delta t/\tau}$ is positive
+and below one for every step: the real velocity approaches the terminal
+velocity from one side and never crosses it. This is **instability**, and it is a property
+of the method and the step, not of the physics. [Explicit Euler on linear
+drag converges to the terminal velocity only for $\Delta t < 2\tau$, and
+alternates around it for $\Delta t > \tau$.]{.claim
+type="numerically-verified" scope="linear drag, explicit Euler"
+evidence="large-step-velocity"}
+
+The first column settles at the terminal speed, the wrong way round but
+settling. The second leaves it further behind at every step. Nothing in the
+physics does this; the particle simply falls. A simulation that shows it is
+reporting its own time step, not the motion.
 
 ### A throw in the plane
 
@@ -466,17 +497,17 @@ the simulated and the exact position along the way is
 `{python} result["largest-gap"]` m.
 
 ```{python}
-#| echo: false
-excerpt(experiment.draw_throw_with_linear_drag)
-```
-
-```{python}
 #| label: fig-throw-with-linear-drag
 #| echo: false
 #| fig-cap: "Linear drag turns the symmetric parabola into a path that peaks earlier and falls more steeply; the explicit Euler points sit on the exact drag curve."
 #| fig-status: simulated
 #| fig-alt: "Plot of height against horizontal distance, both in metres. The drag-free parabola is symmetric and reaches furthest. The exact curve with linear drag rises less high, peaks earlier, and comes down more steeply, landing well short of the parabola. The explicit Euler points lie on the drag curve to within the thickness of the line."
 result.show("fig-throw-with-linear-drag")
+```
+
+```{python}
+#| echo: false
+source_link(experiment.draw_throw_with_linear_drag, figure=True)
 ```
 
 With drag the path is no longer a parabola: it rises less, peaks earlier, and
@@ -499,8 +530,8 @@ lesson shows how to trust a simulation without it.
 - The time step is never taken small enough to show round-off, and the
   second-order error terms are only argued, not isolated.
 - The spring of the last exercise shows that explicit Euler misbehaves on an
-  oscillation, but the lesson does not derive by how much; the next lesson
-  does.
+  oscillation, but the lesson does not derive by how much; the harmonic
+  oscillator lesson does.
 
 ::: {.exercise .self-check}
 A simulation of the falling particle with a time step of three time
@@ -551,36 +582,22 @@ constant.
 ## Exercises
 
 ::: {.exercise}
-**Too large a step.** The time constant of the falling particle is
-`{python} result["tau-whole"]` s. Should the falling particle ever lie
-alternately above and below its terminal velocity? Then predict from the
-factor $1 - \Delta t/\tau$ what explicit Euler computes for the velocity with
-a time step of 3 s and with one of 5 s, and run both for ten steps and look at
-the sequence of computed velocities.
+**The step that lands at once.** The worked example "Too large a step"
+used steps above the time constant. For which time step does explicit Euler
+put the velocity of the particle released from rest on the terminal velocity
+after a single step, and what does it compute after that? Does the exact
+solution ever reach the terminal velocity?
 
 ::: {.solution}
 The computed difference to the terminal velocity is multiplied by
-$1 - \Delta t/\tau$ at every step. With $\Delta t = 3$ s the factor is
-$-0.5$: the velocity jumps past the terminal speed, then back below it, with
-the overshoot halving every step. With $\Delta t = 5$ s the factor is
-$-1.5$: the same alternation, but growing by half every step, without bound.
-
-```{python}
-#| echo: false
-excerpt(experiment.large_steps)
-```
-
-```{python}
-#| label: large-step-velocity
-#| echo: false
-result.table("large-step-velocity")
-```
-
-The first column settles at the terminal speed, the wrong way round but
-settling. The second leaves it further behind at every step. Nothing in the
-physics does this; the particle simply falls. The instability belongs to the
-method, and a simulation that shows it is reporting its own time step, not
-the motion.
+$1 - \Delta t/\tau$ at every step, so for $\Delta t = \tau$ the factor is
+zero: the first step lands on the terminal velocity, and every later step
+stays there, because the difference it multiplies is zero. The exact
+difference is multiplied by $e^{-\Delta t/\tau}$, which is never zero: the
+real particle comes ever closer to the terminal velocity and never reaches
+it. A step equal to the time constant gives the right limit at once and
+skips the whole approach to it, which is why a correct end value is no proof
+that the step was small enough.
 :::
 :::
 

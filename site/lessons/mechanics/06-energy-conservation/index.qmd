@@ -30,7 +30,7 @@ lesson:
 
 ```{python}
 #| echo: false
-from pbc.authoring import excerpt, lesson_header, reproduce_this
+from pbc.authoring import excerpt, lesson_header, reproduce_this, source_link
 from pbc.mechanics import energy, pendulum
 from pbc.mechanics.experiments import energy_conservation as experiment
 
@@ -38,11 +38,13 @@ result = experiment.run()
 lesson_header()
 ```
 
-A pendulum released from the side swings back and forth, and the first
-lesson of this course taught one way to check a simulation of such a motion:
-compare it with the exact solution. Every check so far did that: the
-parabola of the first lesson, the fall with linear drag, the cosine of the
-oscillator. Most forces have no such solution, and the pendulum is the
+A pendulum released from the side swings back and forth, and the earlier
+lessons of this course taught two ways to check a simulation of such a
+motion. The first compares it with an exact solution: the parabola of the
+first lesson, the fall with linear drag, the cosine of the oscillator. The
+second, in the projectile lesson, had no exact solution and used the
+limiting cases that have one and the convergence of a result as the step
+shrinks. Most forces have no exact solution, and the pendulum is the
 simplest of them. Let the angle grow beyond a few degrees and the restoring
 force is no longer proportional to the displacement, the period depends on
 the amplitude, and no combination of elementary functions gives the angle as
@@ -57,10 +59,12 @@ motion. A simulation has no such law. Whether it keeps the energy, feeds it
 in, or drains it depends on the method and the step, as the previous lesson
 showed on the oscillator, where the exact result could be derived. This
 lesson turns that into a diagnostic: the drift of the energy over a run, one
-number computed from the trajectory alone, which shrinks at the order of the
-method and which catches a simulation that has changed the physics. The
-lesson also shows what the energy cannot see, because a diagnostic is only
-as good as its blind spots are known.
+number computed from the trajectory alone. It adds what the earlier checks
+lack: it is read during the run, at every step, it needs no second run at a
+finer step to compare with, and it sees at once when a simulation has
+changed the kind of motion, not only its digits. The lesson also shows what
+the energy cannot see, because a diagnostic is only as good as its blind
+spots are known.
 
 ## Assumptions
 
@@ -274,15 +278,11 @@ is the largest fraction of the initial energy by which the run has strayed.
 It needs no exact solution, costs one evaluation of the potential per
 state, and needs $E_0 \neq 0$, which holds here because the bob is released
 from rest above the lowest point. The previous lesson derived what to expect
-of it on the oscillator, and this lesson measures it on the pendulum, where
-nothing is derived. For explicit Euler the runs below show it growing with the length of the
-run and never returning, and a later part derives why. For the symplectic methods,
-at a fixed step small enough for the method to be stable on the motion, the
-oscillator result is a band that does not grow; whether the pendulum
-behaves alike is a question for the measurement, and the lesson claims the
-band only for the runs it makes. The theory that predicts such a band for
-smooth potentials (backward error analysis) holds for times that are long
-but not infinite, and is outside this lesson.
+of it on the oscillator; on the pendulum nothing is derived, and the runs
+below measure it. For explicit Euler the expectation is a drift that grows
+with the length of the run and never returns, and a later part derives why.
+For the symplectic methods, at a fixed step small enough for the method to
+be stable, it is a band that does not grow.
 
 If the drift of a method of order $p$ were governed by the error of the
 method, halving the step would divide it by $2^p$ or more. The drift of a
@@ -296,17 +296,17 @@ The three behaviours that the runs below measure can be told apart before
 any run, by what the energy does as the run gets longer:
 
 ```{python}
-#| echo: false
-excerpt(experiment.draw_energy_bands)
-```
-
-```{python}
 #| label: fig-energy-bands
 #| echo: false
 #| fig-cap: "Three ways in which the energy of a simulation can stray, drawn as a sketch against the length of the run. Drift grows without limit, a band oscillates inside fixed bounds however long the run, and a slow loss falls steadily. Only a growth that never stops is a failure of the whole run; a band is a bounded error."
 #| fig-status: conceptual
 #| fig-alt: "Sketch of the energy minus its starting value against time. A grey horizontal band surrounds zero. One straight line rises steadily and leaves the band. One dashed curve oscillates up and down inside the band for the whole time. One dash-dotted straight line falls slowly."
 result.show("fig-energy-bands")
+```
+
+```{python}
+#| echo: false
+source_link(experiment.draw_energy_bands, figure=True)
 ```
 
 The sketch is not data; it fixes what the word "drift" will mean when the
@@ -486,7 +486,7 @@ excerpt(experiment.forward_crossings)
 
 ```{python}
 #| echo: false
-excerpt(experiment.period_table)
+excerpt(experiment.period_table, lines=(1, 18), digest="eb2921d6aa21")
 ```
 
 ```{python}
@@ -513,17 +513,17 @@ amplitude both are far off, as an expansion in a small amplitude must be.
 The shape of the swing changes with the period:
 
 ```{python}
-#| echo: false
-excerpt(experiment.draw_pendulum_swings)
-```
-
-```{python}
 #| label: fig-pendulum-swings
 #| echo: false
 #| fig-cap: "The swing of the pendulum stays a cosine only at small amplitude. A larger amplitude lengthens the period and flattens the tops, as the bob lingers where it is slow; the curves are normalised by their amplitude and plotted against the small-angle period."
 #| fig-alt: "Line plot of the angle divided by the amplitude against time in small-angle periods, over three periods. The curve for the smallest amplitude is a cosine that completes a period at one. The curve for the middle amplitude has a longer period and flatter tops. The curve for the largest amplitude has a much longer period, with wide flat tops near plus and minus one and fast passages through zero."
 #| fig-status: simulated
 result.show("fig-pendulum-swings")
+```
+
+```{python}
+#| echo: false
+source_link(experiment.draw_pendulum_swings, figure=True)
 ```
 
 The figure is the simulation of the table, from the same runs; the legend
@@ -544,7 +544,7 @@ excerpt(experiment, region="example")
 
 ```{python}
 #| echo: false
-excerpt(experiment.twenty_swings)
+excerpt(experiment.twenty_swings, lines=(1, 14), digest="d4538eb898b9")
 ```
 
 ```{python}
@@ -556,9 +556,12 @@ The period of this swing is `{python} result["swing"]` s, or
 `{python} result["swing-in-t0"]` small-angle periods, and the run takes
 `{python} result["n-steps"]` steps of `{python} result["step"]` s.
 
+The figure divides the energy of every state by the first, method by
+method:
+
 ```{python}
 #| echo: false
-excerpt(experiment.draw_pendulum_energy)
+excerpt(experiment.draw_pendulum_energy, lines=(4, 9), digest="73e6f722689e")
 ```
 
 ```{python}
@@ -589,12 +592,7 @@ observed order is the logarithm to base two of the ratio of successive drifts.
 
 ```{python}
 #| echo: false
-excerpt(experiment, region="step-counts")
-```
-
-```{python}
-#| echo: false
-excerpt(experiment.drift_orders)
+excerpt(experiment.drift_orders, lines=[(1, 16), (22, 27)], digest="d499714cd34a")
 ```
 
 ```{python}
@@ -611,10 +609,13 @@ when the step halves]{.claim type="numerically-verified"
 scope="pendulum at the amplitude of the example, over the four steps of the table"
 evidence="drift-orders"}: the observed order of that method is
 about `{python} result["rk4-order"]`,
-more than its order. For the oscillator the previous lesson derived that one
-step multiplies the energy by a factor that differs from one by a power of
-the step one higher than the order of the method, and a number of steps
-proportional to the inverse step then gives the power the table shows. The
+more than its order. For the oscillator the previous lesson derived the
+factor by which one step multiplies the energy: for explicit Euler it differs
+from one by the square of the step, one power above the order of the method,
+and for the classical Runge-Kutta method by the sixth power, two above its
+order. A number of steps proportional to the inverse step takes one power
+away, so the drift falls with the first power of the step for explicit Euler
+and with the fifth for Runge-Kutta, the power the table shows. The
 pendulum has the same pattern, but for it the lesson only measures it. The orders are those of the methods, or better, measured
 without a formula for the motion. This is the convergence test for a force
 without a closed form, and the drift at the finest step is the accuracy of
@@ -630,7 +631,7 @@ at the step of the runs, at half that step, and at a quarter of it.
 
 ```{python}
 #| echo: false
-excerpt(experiment.step_energy_gain)
+excerpt(experiment.step_energy_gain, lines=(1, 20), digest="d42df71fdee5")
 ```
 
 ```{python}
@@ -661,18 +662,13 @@ exact period the passages fall as the swings go by.
 
 ```{python}
 #| echo: false
-excerpt(experiment.period_lag)
+excerpt(experiment.period_lag, lines=(1, 13), digest="a16759c3d0a6")
 ```
 
 ```{python}
 #| label: period-lag
 #| echo: false
 result.table("period-lag")
-```
-
-```{python}
-#| echo: false
-excerpt(experiment.run, region="bottom-speed")
 ```
 
 [The lag grows in proportion to the number of swings for both symplectic
@@ -705,7 +701,7 @@ reports the largest energy and the largest angle each one reaches.
 
 ```{python}
 #| echo: false
-excerpt(experiment.near_the_top)
+excerpt(experiment.near_the_top, lines=(1, 23), digest="3f4eeaf5003b")
 ```
 
 ```{python}
@@ -719,22 +715,17 @@ excerpt(experiment.over_the_top)
 ```
 
 ```{python}
-#| echo: false
-excerpt(experiment.run, region="over-the-top")
-```
-
-```{python}
-#| echo: false
-excerpt(experiment.draw_pendulum_over_the_top)
-```
-
-```{python}
 #| label: fig-pendulum-over-the-top
 #| echo: false
-#| fig-cap: "Explicit Euler does not turn back at the far end: it winds round and round, a motion that the pendulum with this energy cannot have, while velocity Verlet swings between the two release angles."
-#| fig-alt: "Line plot of the angle in degrees against time in seconds. The velocity Verlet curve oscillates between plus and minus the release angle, with long flat stretches near the extremes. The explicit Euler curve follows it down through the bottom, then fails to turn back on the far side, passes the dotted line below it, and decreases without limit, winding round and round, to a very large negative angle by the end."
+#| fig-cap: "Explicit Euler does not turn back at the far end: it winds round and round, a motion that the pendulum with this energy cannot have, while velocity Verlet swings between the two release angles. The upper panel shows the whole run, the lower one the same curves up to a little past the top on either side."
+#| fig-alt: "Two stacked line plots of the angle in degrees against time in seconds, with dotted lines at the top, half a turn either way from the bottom. Upper panel, the whole run: the velocity Verlet curve is a narrow oscillation near zero on this scale, and the explicit Euler curve falls away and decreases without limit, winding round and round, to a very large negative angle by the end. Lower panel, the same curves up to a little past the top on either side: velocity Verlet oscillates between plus and minus the release angle, with long flat stretches near the extremes; explicit Euler follows it down through the bottom, then fails to turn back on the far side and leaves the panel through the dotted line below."
 #| fig-status: simulated
 result.show("fig-pendulum-over-the-top")
+```
+
+```{python}
+#| echo: false
+source_link(experiment.draw_pendulum_over_the_top, figure=True)
 ```
 
 Explicit Euler adds energy at every step, by the amount the previous example
@@ -760,8 +751,10 @@ freedom, and four fixed-step methods.
   small energy drift next to a position error that grows with every swing;
   an exact period, or another independent quantity, is needed to see it.
 - The bands of the symplectic methods are measured for twenty swings at the
-  steps of the tables. The theory that would extend them to longer runs, or
-  to steps outside the stable range, is not derived here, and the
+  steps of the tables. The theory that would extend them to longer runs
+  (backward error analysis, which predicts such a band for smooth
+  potentials over times that are long but not infinite), or to steps
+  outside the stable range, is not derived here, and the
   oscillator derivation of the previous lesson does not carry over to the
   pendulum in general.
 - The observed order of the classical Runge-Kutta method is measured on one
@@ -798,9 +791,8 @@ times narrower than that of symplectic Euler, and a lag of about the same
 size. To tell the two runs apart, compare a quantity that depends on time,
 such as the times of the passages through the bottom against the exact
 period, which this lesson did, or the two runs against each other at the
-same time. The assumption that fails is the one about what the energy
-measures: it is one necessary condition on the motion, not a statement
-that the motion is right.
+same time. The energy is one necessary condition on the motion, not a
+statement that the motion is right.
 :::
 :::
 
@@ -821,7 +813,7 @@ the difference between the first two answers comes from.
 
 ```{python}
 #| echo: false
-excerpt(experiment.one_per_cent_longer)
+excerpt(experiment.one_per_cent_longer, lines=(1, 14), digest="9eb9a22504d7")
 ```
 
 ```{python}
@@ -855,7 +847,7 @@ run, by the trapezoidal rule on the simulated velocities.
 
 ```{python}
 #| echo: false
-excerpt(experiment.damped_budget)
+excerpt(experiment.damped_budget, lines=(1, 27), digest="52c24bde21d6")
 ```
 
 ```{python}
@@ -887,7 +879,7 @@ twenty.
 
 ```{python}
 #| echo: false
-excerpt(experiment.steps_for_a_drift)
+excerpt(experiment.steps_for_a_drift, lines=(1, 7), digest="78de8fcb0c51")
 ```
 
 ```{python}

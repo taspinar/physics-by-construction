@@ -66,8 +66,8 @@ learn:
     and see what a symplectic step preserves ({slot:M10}, {slot:M11}).
   - >-
     Read a resonance curve, simulate many bodies and rigid bodies that turn,
-    and compare a calculation with a real signal ({slot:M12}, {slot:M13},
-    {slot:M17}, {slot:M16}).
+    and compare a calculation with a measured pendulum and a real signal
+    ({slot:M12}, {slot:M13}, {slot:M17}, {slot:M15}, {slot:M16}).
 
 order:
   - >-
@@ -87,8 +87,9 @@ order:
     {slot:M11}), driven oscillators ({slot:M12}), many bodies ({slot:M13}),
     and rotation ({slot:M17}).
   - >-
-    The labs on measured data come last on purpose: they ask you to compare
-    what you calculate with a signal that was recorded, which is a harder
+    The labs on measured data, {slot:M15} and {slot:M16}, come last on
+    purpose: they ask you to compare what you calculate with a signal that
+    was recorded, which is a harder
     question than comparing it with a formula.
 
 method:

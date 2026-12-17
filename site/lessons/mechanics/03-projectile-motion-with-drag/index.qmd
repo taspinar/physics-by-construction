@@ -30,7 +30,7 @@ lesson:
 
 ```{python}
 #| echo: false
-from pbc.authoring import excerpt, lesson_header, reproduce_this
+from pbc.authoring import excerpt, lesson_header, reproduce_this, source_link
 from pbc.mechanics import drag, projectile
 from pbc.mechanics.experiments import projectile_with_drag as experiment
 
@@ -51,13 +51,9 @@ formula. With drag there is no textbook answer, and the best angle depends
 on the ball. A simulation can give one, but it is only worth as much as our
 reason to trust the simulation.
 
-So the lesson keeps that question in view and works towards it in three
-steps. It first throws one tennis ball with and without drag and looks at
-what the air takes away. It then checks the simulation in the limiting cases
-that do have exact answers, without drag and in a long fall, and by
-refinement: a result that keeps changing as the time step shrinks is not a
-result yet, and the rate at which it stops changing says how far it is from
-the limit. Only then does it ask the simulation for the best angle. The ball
+So the lesson works towards that question in three steps: a first look at
+one throw, then the checks that say whether the simulation can be trusted,
+then the answer. The ball
 of the model has no spin, flies through still air, and has a drag
 coefficient that does not change; Assumptions (below) lists each assumption
 with what goes wrong when it does not hold, and Limits (below) says what the
@@ -110,17 +106,14 @@ The two laws differ in how fast the drag grows with the speed.
 result.show("fig-drag-against-speed")
 ```
 
+```{python}
+#| echo: false
+source_link(experiment.draw_drag_against_speed, figure=True)
+```
+
 The sketch has no scale, and where the curves cross depends on $b$ and $c$.
 It carries the shape: doubling the speed doubles a linear drag and
 quadruples a quadratic one.
-
-The sketch is drawn by the function below; it draws the two shapes and
-computes nothing the lesson uses.
-
-```{python}
-#| echo: false
-excerpt(experiment.draw_drag_against_speed)
-```
 
 ### A first look: one throw with and without drag {#one-throw}
 
@@ -144,10 +137,15 @@ launch is `{python} result["reynolds"]`, in the Newtonian drag regime, where
 a constant drag coefficient is a reasonable model, and the
 largest stable time step at the launch speed is
 `{python} result["stable-step"]` s, far above the time step
-`{python} result["dt"]` s used here. That bound is $m/(c\,v)$, derived under
-Assumptions (below, item five): a small change of the speed meets a drag that,
-to first order in the change, grows linearly with it, so the stability limit
-of linear drag from the previous lesson applies.
+`{python} result["dt"]` s used here. That bound is $m/(c\,v)$. Stability is
+about whether a small error grows from step to step, so only the drag's
+response to a small change $\delta v$ of the speed matters, and to first
+order in $\delta v$ that response is linear:
+$c\,(v + \delta v)^2 \approx c\,v^2 + 2c\,v\,\delta v$. Near a speed
+$v$ the change therefore obeys
+$\mathrm{d}\,\delta v/\mathrm{d}t \approx -(2c\,v/m)\,\delta v$, which
+is linear drag with the time constant $\tau = m/(2c\,v)$, so the result of
+the previous lesson says the step must stay below $2\tau = m/(c\,v)$.
 
 The next cell simulates the throw with and without drag and tabulates what a
 thrower would want to know. The two simulated balls differ in one thing
@@ -159,7 +157,7 @@ program shows all three.
 
 ```{python}
 #| echo: false
-excerpt(experiment.throws)
+excerpt(experiment.throws, lines=(1, 8), digest="d2bb72dca297")
 ```
 
 ```{python}
@@ -187,18 +185,15 @@ The paths show where the range goes:
 result.show("fig-throw-with-and-without-drag")
 ```
 
+```{python}
+#| echo: false
+source_link(experiment.draw_throw_with_and_without_drag, figure=True)
+```
+
 The path with drag is not a parabola. It comes down more steeply than it went
 up, because the drag has eaten most of the horizontal velocity by then, and
 it lands at a steeper angle and a lower speed than it was thrown with. The
 previous lesson found the same lopsided shape with linear drag.
-
-The figure is drawn by the function below, which only plots the two flights
-the table was read from:
-
-```{python}
-#| echo: false
-excerpt(experiment.draw_throw_with_and_without_drag)
-```
 
 Two questions now stand between this picture and the answer to the
 launch-angle question. Drag shortened this throw, but does it shorten steep
@@ -267,11 +262,17 @@ has no closed form.
    it does, two steps determine both unknowns.
    Subtracting $R(\Delta t/2) = R^* + C\,\Delta t/2$ from $R(\Delta t)$ gives
    $C\,\Delta t/2 = R(\Delta t) - R(\Delta t/2)$, and inserting it back gives
+
+   ::: {.equation-pair}
    $$
    R^* \approx 2\,R(\Delta t/2) - R(\Delta t),
-   \qquad
+   $$
+
+   $$
    R(\Delta t/2) - R^* \approx R(\Delta t) - R(\Delta t/2).
    $$
+   :::
+
    This is **Richardson extrapolation**. The first formula estimates the
    limit, the second the error of the finer result, both from the simulation
    alone. This check removes a different doubt from the first: not whether
@@ -337,15 +338,9 @@ goes wrong when it does not hold.
    The landing point is interpolated linearly within the last step, which
    adds an error proportional to the square of the step, below the method's
    own. As in the previous lesson, a step that is too large makes the method
-   unstable. Stability is about whether a small error grows from step to
-   step, so only the drag's response to a small change $\delta v$ of the
-   speed matters, and to first order in $\delta v$ that response is linear:
-   $c\,(v + \delta v)^2 \approx c\,v^2 + 2c\,v\,\delta v$. Near a speed
-   $v$ the change therefore obeys
-   $\mathrm{d}\,\delta v/\mathrm{d}t \approx -(2c\,v/m)\,\delta v$, which
-   is linear drag with the time constant $\tau = m/(2c\,v)$, so the result of
-   the previous lesson says the step must stay below $2\tau = m/(c\,v)$. The
-   first look puts a number on it, far above every step used.
+   unstable: near a speed $v$ the step must stay below $m/(c\,v)$, which the
+   first look derives from the linearised drag and puts a number on, far
+   above every step used.
 6. **Round-off is negligible.** The steps are far above the resolution of
    double-precision numbers, so the errors in the tables are the errors of the
    method.
@@ -419,7 +414,7 @@ the time step.
 
 ```{python}
 #| echo: false
-excerpt(experiment.drag_free_convergence)
+excerpt(experiment.drag_free_convergence, lines=(1, 8), digest="abc52bb5c83b")
 ```
 
 ```{python}
@@ -442,7 +437,7 @@ Richardson estimate of the limit from each pair of steps.
 
 ```{python}
 #| echo: false
-excerpt(experiment.richardson)
+excerpt(experiment.richardson, lines=(1, 10), digest="c329a42d13a6")
 ```
 
 ```{python}
@@ -461,11 +456,13 @@ estimated error of the finer of the two results it compares. The
 Richardson estimate assumes that the error is proportional to the time step;
 the observed orders are the check of that assumption, not a proof. On
 logarithmic axes the error of the direct results against the extrapolated
-limit is a straight line of slope one:
+limit is a straight line of slope one. The figure's function computes that
+error from the finest Richardson estimate, and its reference line from the
+horizontal velocity times the step:
 
 ```{python}
 #| echo: false
-excerpt(experiment.draw_convergence_of_the_range)
+excerpt(experiment.draw_convergence_of_the_range, lines=(4, 17), digest="2d00d2159480")
 ```
 
 ```{python}
@@ -492,15 +489,13 @@ With the simulation checked and its error known, the cell computes the range
 for launch angles from $10^\circ$ to
 $80^\circ$, with and without drag, using a step at which the convergence table
 puts the error well below a decimetre, and then finds the angle of the longest
-throw to a tenth of a degree with a one-dimensional minimiser from SciPy.
+throw to a tenth of a degree with a one-dimensional minimiser from SciPy,
+which locates the angle to within $0.05^\circ$; the notes under `best_angle`
+say what its arguments do.
 The step `scan_dt` lies between two rows of the convergence table, and the
 error is proportional to the step, so the error of the throw of that table
 at this step lies between the differences of those two rows: it is about
-`{python} result["scan-error-cm"]` cm. The minimiser, `minimize_scalar`,
-looks for the smallest value of a function of one variable; `best_angle`
-gives it the range with the opposite sign, so its minimum is the longest
-throw, `bounds` keeps the search between $20^\circ$ and $60^\circ$, and
-`xatol` is how closely it must locate the angle, $0.05^\circ$.
+`{python} result["scan-error-cm"]` cm.
 The grid draws the curves of the figure below, at a spacing far too coarse
 to place the peak to a tenth of a degree; the best angle in the table comes
 from the minimiser, which evaluates the range at whatever angles it needs,
@@ -513,12 +508,25 @@ excerpt(experiment, region="scan")
 
 ```{python}
 #| echo: false
-excerpt(experiment.best_angle)
+excerpt(
+    experiment.best_angle,
+    notes={
+        "lambda a: -projectile_range(speed, a, ball_mass, drag, scan_dt),": (
+            "The range with the opposite sign: `minimize_scalar` looks for the"
+            " smallest value of a function of one variable, so its minimum is"
+            " the longest throw."
+        ),
+        "bounds=(20.0, 60.0),": "The search stays between these launch angles, in degrees.",
+        'options={"xatol": 0.05},': (
+            "How closely the minimiser must locate the angle, in degrees."
+        ),
+    },
+)
 ```
 
 ```{python}
 #| echo: false
-excerpt(experiment.longest_throws)
+excerpt(experiment.longest_throws, lines=(1, 12), digest="fc6abd00ecb9")
 ```
 
 ```{python}
@@ -550,19 +558,19 @@ a question for a measurement, as Limits says.
 result.show("fig-range-against-angle")
 ```
 
+```{python}
+#| echo: false
+source_link(experiment.draw_range_against_angle, figure=True)
+```
+
+The curves are drawn from the grid's ranges; the dashed line marks
+$45^\circ$ and is not a result.
+
 The curve with drag is not only lower but lopsided: it falls off more
 steeply towards high angles. How far the best angle moves below $45^\circ$
 depends on the ratio of the launch speed to the terminal speed: a ball thrown
 much more slowly than its terminal speed hardly notices the air, and the
 third exercise puts numbers on that.
-
-The curves are drawn from the grid's ranges by the function below; the
-dashed line marks $45^\circ$ and is not a result:
-
-```{python}
-#| echo: false
-excerpt(experiment.draw_range_against_angle)
-```
 
 So the answer to the question we started with: for this tennis ball, thrown
 at about its terminal speed, the longest throw is flatter than $45^\circ$, at
@@ -678,7 +686,7 @@ little more than three halvings.
 
 ```{python}
 #| echo: false
-excerpt(experiment.refine)
+excerpt(experiment.refine, lines=(1, 22), digest="e9aec5bc3cc8")
 ```
 
 ```{python}
@@ -706,9 +714,15 @@ the tennis ball and explain the difference with the ratio of launch speed to
 terminal speed.
 
 ::: {.solution}
+The function simulates both balls at $45^\circ$ and the drag-free throw, and
+finds the steel ball's best angle; its table then gives, for each ball, the
+square of the launch speed over the terminal speed, which is the drag over
+the weight at launch, and the share of the drag-free range that the drag
+takes away.
+
 ```{python}
 #| echo: false
-excerpt(experiment.steel_and_tennis)
+excerpt(experiment.steel_and_tennis, lines=(1, 9), digest="6c8e6e89b129")
 ```
 
 ```{python}

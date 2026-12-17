@@ -29,7 +29,7 @@ lesson:
 
 ```{python}
 #| echo: false
-from pbc.authoring import excerpt, lesson_header, reproduce_this
+from pbc.authoring import excerpt, lesson_header, reproduce_this, source_link
 from pbc.mechanics import oscillator
 from pbc.mechanics.experiments import harmonic_oscillator as experiment
 
@@ -51,12 +51,11 @@ and its mass would swing between the same two turning points forever. The
 simulated mass swings further out at every turn. Where does the extra energy
 come from? Not from a force: the only force is the spring's, and it only
 trades energy between the motion and the spring. It comes from the step
-itself, and this time the amount can be computed exactly. From the update rule alone, one step multiplies the energy of the
-oscillator by $1 + \omega^2\,\Delta t^2$, whatever the state and however
-small the step. We derive that factor, see the program reproduce it to
-round-off, and measure what it costs to keep the growth small. The next
-lesson replaces the method; a later lesson in the formal proofs strand
-proves the identity.
+itself, and this time the amount can be computed exactly, from the update
+rule alone. We derive it, see the program reproduce it to round-off, and
+measure what it costs to keep the growth small. The next lesson replaces
+the method; a later lesson in the formal proofs strand proves the
+identity.
 
 ## Assumptions
 
@@ -89,22 +88,28 @@ goes wrong when it does not hold.
    is $2\pi/(\omega\,\Delta t) \approx 6$ steps per period, and the
    simulation says nothing about the oscillator.
 6. **Round-off is negligible.** The identity is checked below to the
-   resolution of double-precision numbers, and the longest run on this page
-   stays far above it, so that the deviations shown are round-off and the
-   growth shown is the method.
+   resolution of double-precision numbers. The energy growth of the longest
+   run on this page is orders of magnitude above that resolution, so the
+   deviations of the ratios from the factor are round-off, and the growth is
+   the method.
 
 ## A mass on a spring {#explanation}
 
 A particle of mass $m$ on a spring with the spring constant $k$ feels the
-force $F = -k\,x$, so Newton's second law reads
+force $F = -k\,x$, so Newton's second law reads, as written and divided by
+the mass,
 
+::: {.equation-pair}
 $$
 m\,\frac{\mathrm{d}^2 x}{\mathrm{d}t^2} = -k\,x,
-\qquad\text{or}\qquad
+$$
+
+$$
 \frac{\mathrm{d}^2 x}{\mathrm{d}t^2} = -\omega^2\,x
 \quad\text{with}\quad
 \omega = \sqrt{\frac{k}{m}}.
 $$
+:::
 
 The equation asks for a function whose second derivative is the function
 itself times $-\omega^2$. Differentiate $\cos(\omega t)$ twice and you get
@@ -112,11 +117,15 @@ $-\omega^2\cos(\omega t)$ back; the same holds for $\sin(\omega t)$, and so
 for any mixture of the two. The two mixing constants are what is needed to
 match a starting position and a starting velocity, so
 
+::: {.equation-pair}
 $$
 x(t) = x_0 \cos(\omega t) + \frac{v_0}{\omega}\,\sin(\omega t),
-\qquad
+$$
+
+$$
 v(t) = -x_0\,\omega\,\sin(\omega t) + v_0 \cos(\omega t)
 $$
+:::
 
 solves the equation from any initial position $x_0$ and velocity $v_0$; at
 $t = 0$ it gives $x_0$ and $v_0$. The motion repeats after the **period**
@@ -157,17 +166,17 @@ asks nothing of the method but one number per step. A simulation that
 leaves the ellipse has changed the energy, which the physics does not do.
 
 ```{python}
-#| echo: false
-excerpt(experiment.draw_oscillator_energy_ellipse)
-```
-
-```{python}
 #| label: fig-oscillator-energy-ellipse
 #| echo: false
 #| fig-cap: "The exact motion in phase space is one ellipse of constant energy, traversed clockwise."
 #| fig-status: conceptual
 #| fig-alt: "Sketch of an ellipse in the plane of position, horizontal, and velocity, vertical. Arrows on the ellipse point clockwise: to the right above the horizontal axis and to the left below it. Dots mark the two ends of the ellipse on the position axis, labelled turning point with all the energy in the spring, and the top of the ellipse, labelled passing the centre with all the energy in motion."
 result.show("fig-oscillator-energy-ellipse")
+```
+
+```{python}
+#| echo: false
+source_link(experiment.draw_oscillator_energy_ellipse, figure=True)
 ```
 
 The ellipse is the curve $\tfrac{1}{2} m v^2 + \tfrac{1}{2} k x^2 = E$,
@@ -180,11 +189,15 @@ below are compared with this curve.
 The update rule of the previous lessons, with the acceleration
 $-\omega^2 x$, is
 
+::: {.equation-pair}
 $$
 x_{n+1} = x_n + v_n\,\Delta t,
-\qquad
+$$
+
+$$
 v_{n+1} = v_n - \omega^2\,x_n\,\Delta t.
 $$
+:::
 
 Before the algebra, look at what this rule does on the ellipse above. Both
 lines use the rates at the start of the step, so the point moves in a
@@ -236,10 +249,9 @@ $$
 = \sqrt{1 + h^2}
 \begin{pmatrix} \cos\varphi & \sin\varphi \\ -\sin\varphi & \cos\varphi \end{pmatrix}
 \begin{pmatrix} x_n \\ y_n \end{pmatrix},
-\qquad \tan\varphi = h.
 $$
 
-Each step is a stretch by $\sqrt{1 + h^2}$, whose square is the energy factor
+with $\tan\varphi = h$. Each step is a stretch by $\sqrt{1 + h^2}$, whose square is the energy factor
 found above, and a rotation by the angle $\varphi = \arctan h$. The exact
 motion rotates by $h$ per step, and $\arctan h < h$ for $h > 0$, so the
 computed oscillation is slightly slow as well as growing.
@@ -314,7 +326,7 @@ excerpt(experiment, region="setup")
 
 ```{python}
 #| echo: false
-excerpt(experiment.three_periods)
+excerpt(experiment.three_periods, lines=(1, 5), digest="63a3c2afcf63")
 ```
 
 ```{python}
@@ -333,17 +345,17 @@ the amplitude is
 of the one metre it started with.
 
 ```{python}
-#| echo: false
-excerpt(experiment.draw_oscillator_position)
-```
-
-```{python}
 #| label: fig-oscillator-position
 #| echo: false
 #| fig-cap: "The simulated oscillation grows at every swing while the exact one keeps its amplitude: explicit Euler adds energy at each step, and its peaks also fall a little late."
 #| fig-status: simulated
 #| fig-alt: "Line plot of position in metres against time in seconds over three periods. The exact motion is a cosine of constant amplitude. The explicit Euler curve starts on it and swings further out at every oscillation, and its peaks fall slightly later than the exact ones."
 result.show("fig-oscillator-position")
+```
+
+```{python}
+#| echo: false
+source_link(experiment.draw_oscillator_position, figure=True)
 ```
 
 ### The orbit in phase space
@@ -353,17 +365,17 @@ velocity. The exact motion is the ellipse of constant energy; the simulation
 starts on it and spirals outward.
 
 ```{python}
-#| echo: false
-excerpt(experiment.draw_oscillator_phase_space)
-```
-
-```{python}
 #| label: fig-oscillator-phase-space
 #| echo: false
 #| fig-cap: "In phase space the exact orbit closes on the ellipse of constant energy, while explicit Euler never closes: it crosses to a larger ellipse at every turn."
 #| fig-status: simulated
 #| fig-alt: "Plot of velocity in metres per second against position in metres. The exact motion is a closed ellipse through the starting point, at maximum position and zero velocity. The explicit Euler curve starts at the same point and spirals outward, each turn wider than the last."
 result.show("fig-oscillator-phase-space")
+```
+
+```{python}
+#| echo: false
+source_link(experiment.draw_oscillator_phase_space, figure=True)
 ```
 
 The axes are scaled so that the exact orbit is a circle: along the vertical
@@ -405,11 +417,13 @@ evidence="euler-energy-ratios"} This is a stronger statement than
 a small error. The program does exactly what the algebra says, including when
 the step is large, and the energy of the simulated oscillator can be written
 down for any step without running it. On a logarithmic axis the energy is a
-straight line whose slope is proportional to the step:
+straight line whose slope is proportional to the step. The figure's function
+runs the oscillator again at three steps and divides the energy of every state
+by the initial energy:
 
 ```{python}
 #| echo: false
-excerpt(experiment.draw_oscillator_energy_growth)
+excerpt(experiment.draw_oscillator_energy_growth, lines=(4, 6), digest="110bb04e700a")
 ```
 
 ```{python}
@@ -433,7 +447,7 @@ and watches the logarithm of the energy growth after three periods halve.
 
 ```{python}
 #| echo: false
-excerpt(experiment.energy_growth)
+excerpt(experiment.energy_growth, lines=(1, 11), digest="5ca250fa4ddb")
 ```
 
 ```{python}
@@ -452,15 +466,13 @@ but it does not disappear: the step size sets only how fast it shows.
 
 We began with a spring that came back further out than it started. No
 force put the energy in: the step of explicit Euler moves along the tangent
-of the orbit, so it leaves the ellipse of constant energy at every step, and
-the program reproduces the factor to round-off. Here the energy, which the
-physics conserves, could be checked at every step. Here, for explicit Euler
-on a linear spring, the drift changes with the time step, and the physics does
-not know the time step, so the drift belongs to the method. Whether the same
-check would serve for another method or another force is a possibility that
-needs further checks; this lesson does not show it. And a method that feeds energy in can hide a real loss,
-as the second exercise shows. What it costs to hold the growth to one
-per cent is the first exercise.
+of the orbit, so it leaves the ellipse of constant energy at every step, by
+the factor $1 + \omega^2 \Delta t^2$, and the program reproduces that factor
+to round-off. The physics does not know the time step, yet the drift changes
+with it, so the drift belongs to the method: a finer step slows it and never
+removes it. The remedy is therefore not a smaller step but a different
+step, one whose update does not leave the ellipse along its tangent, and the
+next lesson compares the methods that take it.
 
 ## Limits {#limits}
 
@@ -570,18 +582,7 @@ $$
 x(t) = e^{-\gamma t}\Bigl(\cos(\omega_d t) + \frac{\gamma}{\omega_d}\,\sin(\omega_d t)\Bigr),
 $$
 
-as substitution into $m\ddot x = -k x - b \dot x$ confirms. Its velocity is
-$-(\omega_d + \gamma^2/\omega_d)\,e^{-\gamma t}\sin(\omega_d t)$, so the
-peaks fall at $t = n\pi/\omega_d$ and there $|x| = e^{-\gamma t}$ exactly:
-the curve $e^{-\gamma t}$ passes through the peaks, and over one undamped
-period $T$ it shrinks by the factor $e^{-bT/(2m)}$. The motion as a whole is
-bounded by the slightly larger envelope
-$\sqrt{1 + (\gamma/\omega_d)^2}\,e^{-\gamma t}$, which it touches just after
-each peak, where the cosine and sine terms combine. The damped oscillation is
-slightly slower than the undamped one, $\omega_d < \omega$, so each peak
-falls a little later than the start of its window of the undamped period,
-and the largest excursion in that window is $e^{-\gamma t}$ at the later
-peak time, a little below its value at the window boundary. The last column
+as substitution into $m\ddot x = -k x - b \dot x$ confirms. The last column
 of the table is the largest excursion of this exact motion in each window of
 the undamped period, the same measure as the simulated columns, taken on a
 fine grid.
@@ -608,7 +609,7 @@ excerpt(experiment.amplitudes)
 
 ```{python}
 #| echo: false
-excerpt(experiment.damped_excursions)
+excerpt(experiment.damped_excursions, lines=(1, 7), digest="a3387f9a5a89")
 ```
 
 ```{python}
@@ -628,6 +629,19 @@ decay; halving it again brings it closer to the real motion. A simulation
 of a damped oscillator whose amplitude does not change is reporting its
 time step, and the only way to catch it is to change the step and look
 again.
+
+Where the peaks of the real motion lie, for the last column: its velocity is
+$-(\omega_d + \gamma^2/\omega_d)\,e^{-\gamma t}\sin(\omega_d t)$, so the
+peaks fall at $t = n\pi/\omega_d$ and there $|x| = e^{-\gamma t}$ exactly:
+the curve $e^{-\gamma t}$ passes through the peaks, and over one undamped
+period $T$ it shrinks by the factor $e^{-bT/(2m)}$. The motion as a whole is
+bounded by the slightly larger envelope
+$\sqrt{1 + (\gamma/\omega_d)^2}\,e^{-\gamma t}$, which it touches just after
+each peak, where the cosine and sine terms combine. The damped oscillation is
+slightly slower than the undamped one, $\omega_d < \omega$, so each peak
+falls a little later than the start of its window of the undamped period,
+and the largest excursion in that window is $e^{-\gamma t}$ at the later
+peak time, a little below its value at the window boundary.
 :::
 :::
 

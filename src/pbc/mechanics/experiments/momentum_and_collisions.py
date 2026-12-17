@@ -503,8 +503,8 @@ def energy_transfer(experiment: Experiment) -> None:
 
 
 def pass_through(experiment: Experiment) -> None:
-    """Exercise 2: equal spheres below and above the speed at which they
-    pass through each other; record the table."""
+    """Exercise 1, second part: equal spheres below and above the speed at
+    which they pass through each other; record the table."""
     bound = diameter * np.sqrt(exercise_stiffness / reduced_mass(1.0, 1.0))
     rows = []
     for fraction in (0.5, 0.9, 1.1, 1.5):
@@ -564,7 +564,7 @@ def cradle_final(row_stiffness, gap):
 
 
 def cradle(experiment: Experiment) -> float:
-    """Exercise 3: the row of three spheres for touching spheres at three
+    """Exercise 2: the row of three spheres for touching spheres at three
     stiffnesses and for a gap; record the table and return the largest
     spread of the touching rows around their mean, in m/s."""
     rows = [(1e4, gap, *cradle_final(1e4, gap)) for gap in (0.0, 0.02)]
@@ -589,7 +589,7 @@ def cradle(experiment: Experiment) -> float:
 
 
 def centre_of_mass_frame(experiment: Experiment):
-    """Exercise 4: the speeds of unequal spheres in a glancing collision, in
+    """Exercise 3: the speeds of unequal spheres in a glancing collision, in
     the laboratory and in the frame of the centre of mass; record the table
     and return the velocity of the centre of mass, in m/s."""
     pair_masses = [1.0, 2.0]

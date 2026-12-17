@@ -29,7 +29,7 @@ lesson:
 
 ```{python}
 #| echo: false
-from pbc.authoring import excerpt, lesson_header, reproduce_this
+from pbc.authoring import excerpt, lesson_header, reproduce_this, source_link
 from pbc.mechanics import particles
 from pbc.mechanics.experiments import momentum_and_collisions as experiment
 
@@ -50,15 +50,10 @@ every molecular simulation.
 Every lesson so far simulated one particle under forces that came from
 outside it. This lesson puts several particles on the stepping interface of
 the Newton's laws lesson, with the forces between them given once per pair,
-and shows that the conservation of the total momentum is then not an
+and the stake is that the conservation of the total momentum is then not an
 approximation of the simulation but an identity of it, exact to round-off
-for every method of the course. A collision is then not a new kind of
-interaction but a brief, strong force: a stiff spring that pushes only while
-two bodies overlap. The outcome of an elastic collision between hard spheres
-is derived from momentum and energy alone, and the lesson measures how, and
-how fast, the simulated soft spheres approach it as the spring stiffens and
-the step shrinks with it. The many-particle gas of the agent-based modelling
-strand is built from these pieces.
+for every method of the course, while a collision becomes a brief, strong
+force: a stiff spring that pushes only while two bodies overlap.
 
 ## Assumptions
 
@@ -74,7 +69,7 @@ goes wrong when it does not hold.
 2. **No external force.** The particles act on each other and on nothing
    else, so the total momentum is constant and the centre of mass moves in
    a straight line. With gravity or walls added, the momentum changes by
-   the external impulse; the capstone lesson keeps the model, and the
+   the external impulse; the Kepler orbit lesson keeps the model, and the
    agent-based modelling strand adds the walls.
 3. **The pairwise force is conservative: central, along the line between
    the pair, with a magnitude that depends on the distance alone,**
@@ -96,7 +91,7 @@ goes wrong when it does not hold.
 5. **The step resolves the contact.** The duration of a contact is
    $\pi\sqrt{\mu/k}$, derived below, and the step is a small fraction of
    it. A step comparable with the contact time gives outgoing speeds that
-   are wrong by a large factor, as the table of the head-on collision shows,
+   are wrong by a large factor, as the table of steps per contact shows,
    and the force has a kink where the spheres touch, so the error does not
    shrink smoothly with the step.
 6. **Round-off is negligible.** The conservation checks below are bounds far
@@ -125,18 +120,22 @@ the motion separates completely. Writing $\mathbf r = \mathbf x_1 -
 \mathbf x_2$ for the position of the first relative to the second,
 subtracting the two equations of motion gives
 
+::: {.equation-pair}
 $$
 \ddot{\mathbf r}
 = \frac{\mathbf F_{12}}{m_1} - \frac{\mathbf F_{21}}{m_2}
 = \Bigl(\frac{1}{m_1} + \frac{1}{m_2}\Bigr) \mathbf F_{12}
 = \frac{\mathbf F_{12}}{\mu},
-\qquad
+$$
+
+$$
 \mu = \frac{m_1 m_2}{m_1 + m_2}.
 $$
+:::
 
 The relative motion is that of one particle of the **reduced mass** $\mu$
 under the pair force. Two masses on a spring oscillate with
-$\omega = \sqrt{k/\mu}$, and the capstone lesson turns two bodies under
+$\omega = \sqrt{k/\mu}$, and the Kepler orbit lesson turns two bodies under
 gravity into one body about a fixed centre by the same step.
 
 ### The discrete third law
@@ -177,11 +176,15 @@ sphere to the first, so the collision changes the velocities by an impulse
 $j\,\mathbf n$ with a number $j$ to be found, and the components across
 $\mathbf n$ are untouched:
 
+::: {.equation-pair}
 $$
 \mathbf v_1' = \mathbf v_1 - \frac{j}{m_1}\,\mathbf n,
-\qquad
+$$
+
+$$
 \mathbf v_2' = \mathbf v_2 + \frac{j}{m_2}\,\mathbf n .
 $$
+:::
 
 Any $j$ conserves the momentum; the equal and opposite impulses are the
 third law. The component of the relative velocity along $\mathbf n$ is
@@ -196,11 +199,15 @@ which is zero, for an **elastic** collision, at $j = 0$ (no collision) and at
 $j = 2\mu\,w$. The second root is the collision: it gives $w' = -w$, the
 component of the relative velocity along $\mathbf n$ reverses, and
 
+::: {.equation-pair}
 $$
 \mathbf v_1' = \mathbf v_1 - \frac{2 m_2}{m_1 + m_2}\,\bigl[(\mathbf v_1 - \mathbf v_2)\cdot\mathbf n\bigr]\,\mathbf n,
-\qquad
+$$
+
+$$
 \mathbf v_2' = \mathbf v_2 + \frac{2 m_1}{m_1 + m_2}\,\bigl[(\mathbf v_1 - \mathbf v_2)\cdot\mathbf n\bigr]\,\mathbf n.
 $$
+:::
 
 Three consequences. Head on with equal masses the spheres exchange
 velocities. A light sphere hitting a heavy one at rest has
@@ -219,17 +226,17 @@ of the impulse, and the offset $b$ of the incoming path. The lower one is the
 centre of mass of two unequal masses.
 
 ```{python}
-#| echo: false
-excerpt(experiment.draw_collision_geometry)
-```
-
-```{python}
 #| label: fig-collision-geometry
 #| echo: false
 #| fig-cap: "Above, a collision at first touch: the moving sphere, blue, comes in along a path that misses the centre of the target by the offset b, the centres are a distance D apart, and the target leaves along the line of centres. Below, the centre of mass of two unequal masses lies on the line between them, nearer the heavy one, and moves at the constant velocity that the total momentum fixes."
 #| fig-status: conceptual
 #| fig-alt: "Two diagrams. The upper one shows two circles touching. A blue circle comes in from the left along a horizontal arrow that lies a distance b above the horizontal through the centre of a red circle. A dashed line joins the two centres, and a red arrow leaves the red circle along that line, down and to the right. The lower one shows a large blue dot and a small red dot joined by a line, a tick mark for the centre of mass close to the large dot, and an arrow above it pointing right for the constant velocity."
 result.show("fig-collision-geometry")
+```
+
+```{python}
+#| echo: false
+source_link(experiment.draw_collision_geometry, figure=True)
 ```
 
 Both are sketches. The upper answers why the offset decides the angle: the
@@ -287,16 +294,17 @@ of the earlier lessons, unchanged. The listings in this section are read
 from the file when the site is built.
 
 The state of $n$ particles in $d$ dimensions is one vector of length
-$n d$; two helpers convert between it and one row per particle:
+$n d$; two helpers, `stack` and `unstack`, convert between it and one row per
+particle.
 
 ```{python}
 #| echo: false
-excerpt(particles.stack)
+source_link(particles.stack, text="Source of stack")
 ```
 
 ```{python}
 #| echo: false
-excerpt(particles.unstack)
+source_link(particles.unstack, text="Source of unstack")
 ```
 
 The acceleration of the system from the masses and one pairwise force. The
@@ -328,30 +336,32 @@ excerpt(
 )
 ```
 
-The quantities of the whole system, with the masses of the particles:
+The quantities of the whole system are the sums of the explanation over the
+particles, each weighted by its mass: the centre of mass, the total momentum,
+the kinetic energy, and the reduced mass of a pair.
 
 ```{python}
 #| echo: false
-excerpt(particles.centre_of_mass)
+source_link(particles.centre_of_mass, text="Source of the centre of mass")
 ```
 
 ```{python}
 #| echo: false
-excerpt(particles.total_momentum)
+source_link(particles.total_momentum, text="Source of the total momentum")
 ```
 
 ```{python}
 #| echo: false
-excerpt(particles.kinetic_energy)
+source_link(particles.kinetic_energy, text="Source of the kinetic energy")
 ```
 
 ```{python}
 #| echo: false
-excerpt(particles.reduced_mass)
+source_link(particles.reduced_mass, text="Source of the reduced mass")
 ```
 
-The two pair forces of this lesson, the potential of the contact, and the
-energy of a system of pairs:
+The two pair forces of this lesson, the spring of the first example and the
+soft sphere of the collisions:
 
 ```{python}
 #| echo: false
@@ -363,18 +373,21 @@ excerpt(particles.spring_pair)
 excerpt(particles.soft_sphere)
 ```
 
+The potential of the contact, $\tfrac{1}{2} k\,\delta^2$ while the spheres
+overlap, and the energy of a system of pairs, the sum of that potential over
+its pairs:
+
 ```{python}
 #| echo: false
-excerpt(particles.soft_sphere_potential)
+source_link(particles.soft_sphere_potential, text="Source of the contact potential")
 ```
 
 ```{python}
 #| echo: false
-excerpt(particles.pair_potential_energy)
+source_link(particles.pair_potential_energy, text="Source of the pair energy")
 ```
 
-The hard-sphere result to compare with, and the moment and direction of
-first contact for two spheres on straight paths:
+The hard-sphere result to compare with:
 
 ```{python}
 #| echo: false
@@ -398,9 +411,13 @@ excerpt(
 )
 ```
 
+The moment of first contact for two spheres on straight paths is the earlier
+of the two times at which the distance of their centres equals the sum of the
+radii, and its direction is the line of centres at that moment:
+
 ```{python}
 #| echo: false
-excerpt(particles.first_contact)
+source_link(particles.first_contact, text="Source of the first contact")
 ```
 
 ## Worked examples
@@ -408,9 +425,10 @@ excerpt(particles.first_contact)
 ### Two masses on a spring
 
 Two masses joined by a spring, drifting across the plane, are the simplest
-system with an internal force and a total momentum. The setup is given in
-the cell: the spring starts stretched, and the relative velocity is along the
-spring, so the pair does not rotate.
+system with an internal force, and the explanation predicts that every method
+keeps their total momentum and moves their centre of mass on a straight line,
+however inaccurate it is otherwise. The cell starts the spring stretched, with
+the relative velocity along it, so the pair does not rotate.
 
 ```{python}
 #| echo: false
@@ -431,7 +449,7 @@ which differs from machine to machine and is not displayed.
 
 ```{python}
 #| echo: false
-excerpt(experiment.pair_conservation)
+excerpt(experiment.pair_conservation, lines=(1, 27), digest="fa5126048e9d")
 ```
 
 ```{python}
@@ -461,17 +479,17 @@ step, [which shows that the two-particle simulation reproduces the one-particle
 problem of the reduced mass]{.claim type="numerically-verified" scope="spring pair, fourth-order method" evidence="fig-pair-on-a-spring"}.
 
 ```{python}
-#| echo: false
-excerpt(experiment.draw_pair_on_a_spring)
-```
-
-```{python}
 #| label: fig-pair-on-a-spring
 #| echo: false
 #| fig-cap: "The centre of mass moves in a straight line while the lighter mass swings through a larger path than the heavier one around it, in the ratio of the masses; the positions are marked at equal time intervals."
 #| fig-alt: "Plot of y against x in metres. Two wavy paths run from left to right, one for each mass, oscillating towards and away from each other about a straight dotted line, the centre of mass, which lies closer to the heavier path than to the lighter one. Dots along each path mark equal time intervals."
 #| fig-status: simulated
 result.show("fig-pair-on-a-spring")
+```
+
+```{python}
+#| echo: false
+source_link(experiment.draw_pair_on_a_spring, figure=True)
 ```
 
 The paths are the fourth-order simulation of the cell above. Seen from the
@@ -483,10 +501,11 @@ the table checked.
 
 ### A head-on collision
 
-A sphere meets a heavier one moving towards it; the numbers are set in the
-cell, and the paragraph after it states them. The table the cell builds
-shows the outcome for hard spheres and for soft spheres run with velocity
-Verlet at a fixed number of steps per contact.
+A sphere meets a heavier one moving towards it, and the soft spheres should
+leave with the hard-sphere velocities of the explanation when the step
+resolves the contact. The cell, whose numbers the paragraph after it states,
+runs them with velocity Verlet at a fixed number of steps per contact; its
+table shows the outcome for hard and for soft spheres.
 
 ```{python}
 #| echo: false
@@ -500,7 +519,7 @@ excerpt(experiment.collide)
 
 ```{python}
 #| echo: false
-excerpt(experiment.head_on)
+excerpt(experiment.head_on, lines=(1, 8), digest="d16b0375b1d9")
 ```
 
 ```{python}
@@ -520,17 +539,17 @@ the formula of the explanation and the simulation, which does not use it,
 agree.
 
 ```{python}
-#| echo: false
-excerpt(experiment.draw_head_on_collision)
-```
-
-```{python}
 #| label: fig-head-on-collision
 #| echo: false
 #| fig-cap: "During the brief contact the kinetic energy of the pair is lent to the compression and given back, while the total stays flat; the spheres leave with reversed relative velocity."
 #| fig-alt: "Two panels sharing the time axis in seconds. Top: the position of each sphere in metres; the two lines approach, meet, and separate at reversed slopes. Bottom: the kinetic energy dips sharply during the brief contact while the contact energy rises by the same amount in a bump; the total energy stays a flat line throughout."
 #| fig-status: simulated
 result.show("fig-head-on-collision")
+```
+
+```{python}
+#| echo: false
+source_link(experiment.draw_head_on_collision, figure=True)
 ```
 
 The energies are the kinetic energy of the simulated velocities and the
@@ -543,7 +562,7 @@ $\omega\Delta t = \pi/N$ for $N$ steps per contact.
 
 ```{python}
 #| echo: false
-excerpt(experiment.steps_per_contact)
+excerpt(experiment.steps_per_contact, lines=(1, 35), digest="b5f108936932")
 ```
 
 ```{python}
@@ -572,9 +591,11 @@ simulation follows from it.
 
 ### Off centre, and the hard-sphere limit
 
-Two equal spheres with the combined diameter of the head-on collision. One is at
-rest; the other approaches along a line that misses the centre of the first
-by half the diameter. For hard spheres the geometry fixes the line of
+Off centre, equal spheres should still leave at a right angle, because that
+follows from momentum and energy alone, while their deflection should approach
+the hard-sphere one only as the contact stiffens. One sphere is at rest; the
+other, with the combined diameter of the head-on collision, approaches along a
+line that misses the centre of the first by half the diameter. For hard spheres the geometry fixes the line of
 centres at contact. The moving sphere comes in along the $x$ axis with its
 centre at height $b$ above the other's, and at first touch the centres are
 a distance $D$ apart, so the line of centres makes the angle
@@ -619,17 +640,17 @@ result.table("stiffness-sweep")
 ```
 
 ```{python}
-#| echo: false
-excerpt(experiment.draw_glancing_collision)
-```
-
-```{python}
 #| label: fig-glancing-collision
 #| echo: false
-#| fig-cap: "A stiffer contact bends the paths less, so they leave closer to the straight hard-sphere paths; the circles mark the spheres at first contact."
+#| fig-cap: "A softer contact (dashed) turns the paths more gradually and less far than a stiffer one (solid), which leaves close to the straight hard-sphere paths (grey, dotted); the moving sphere is crimson, the target blue, and the circles mark the spheres at first contact."
 #| fig-alt: "Plot of y against x in metres with equal axes. The moving sphere comes in from the left along a horizontal line; the target sits at the origin. Two circles touch at the point of first contact. After it, the hard-sphere paths leave as straight dotted lines, one upward and one downward at a right angle to each other. The soft-sphere paths for the softer contact bend away more gradually and leave at shallower angles; the paths for the stiffer contact lie close to the hard-sphere lines."
 #| fig-status: simulated
 result.show("fig-glancing-collision")
+```
+
+```{python}
+#| echo: false
+source_link(experiment.draw_glancing_collision, figure=True)
 ```
 
 [The spheres leave at a right angle for every stiffness, to within
@@ -672,7 +693,7 @@ spheres in a model of a few particles, not about collisions in general.
 - Round-off is checked against a bound, not characterised.
 
 ::: {.exercise .self-check}
-The total momentum is constant, within the bound, in every row of the table of the head-on collision, even with one step per contact. Does it follow
+The total momentum is constant, within the bound, in every row of the table of steps per contact, even with one step per contact. Does it follow
 that the simulated collision is correct?
 
 ::: {.solution}
@@ -715,7 +736,7 @@ excerpt(experiment, region="exercises")
 
 ```{python}
 #| echo: false
-excerpt(experiment.energy_transfer)
+excerpt(experiment.energy_transfer, lines=(1, 20), digest="bdd625aa0d75")
 ```
 
 ```{python}
@@ -736,7 +757,7 @@ below and above the bound.
 
 ```{python}
 #| echo: false
-excerpt(experiment.pass_through)
+excerpt(experiment.pass_through, lines=(1, 27), digest="30e56bed3f79")
 ```
 
 ```{python}
@@ -746,9 +767,14 @@ result.table("pass-through")
 ```
 
 Below the bound the first sphere stops and the second carries on with the
-whole speed; above it the order of the spheres is swapped and they emerge
-moving forward, which is the barrier of the contact potential being
-crossed.
+whole speed. Above it the spheres pass through each other: the order is
+swapped, the first sphere ends ahead with about its own speed and the second
+nearly at rest, within a few hundredths of the initial speed. Passing
+through, with the contact energy given back, the exact outcome is the first
+sphere at its initial velocity and the second at rest; the small remainder
+is the error of the step where the force jumps as the centres pass each
+other. Crossing the barrier of the contact potential is a property of the
+model.
 :::
 :::
 
@@ -772,7 +798,7 @@ excerpt(experiment.cradle_final)
 
 ```{python}
 #| echo: false
-excerpt(experiment.cradle)
+excerpt(experiment.cradle, lines=(1, 8), digest="5d520ac84a2c")
 ```
 
 ```{python}
@@ -810,7 +836,7 @@ because the frames move relative to each other.
 
 ```{python}
 #| echo: false
-excerpt(experiment.centre_of_mass_frame)
+excerpt(experiment.centre_of_mass_frame, lines=(1, 34), digest="d28274586b07")
 ```
 
 ```{python}
@@ -824,7 +850,7 @@ The velocity of the centre of mass is
 centre-of-mass frame each sphere keeps its speed to the accuracy of the
 simulation and only changes direction, which is what "elastic" means once
 the motion of the pair as a whole is taken out. This is the frame in which
-the capstone lesson looks at two bodies under gravity.
+the Kepler orbit lesson looks at two bodies under gravity.
 :::
 :::
 
