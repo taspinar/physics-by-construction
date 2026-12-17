@@ -33,7 +33,7 @@ lesson:
 
 ```{python}
 #| echo: false
-from pbc.authoring import excerpt, lesson_header, reproduce_this
+from pbc.authoring import excerpt, lesson_header, reproduce_this, source_link
 from pbc.data import flume
 from pbc.waves import water
 from pbc.waves.experiments import wave_flume_lab as experiment
@@ -89,6 +89,10 @@ $$
 \omega^2 = g k \tanh(k h) .
 $$
 
+The depth enters because the water under a wave moves too, and its motion
+dies away downwards over about a wavelength divided by $2\pi$. A short wave
+never reaches the bed; a long one does, and the bed slows it.
+
 It follows from the equations of an incompressible, irrotational flow with a
 free surface, linearised in the height of the wave. Two limits show what it
 says. For a long wave, $k h \ll 1$, $\tanh(kh) \approx kh$ and the relation is
@@ -98,11 +102,16 @@ short wave, $k h \gg 1$, $\tanh(kh) \approx 1$ and $\omega^2 = g k$: the depth
 no longer matters. Between the two the phase speed of a crest and the group
 speed of the energy are
 
+::: {.equation-pair}
 $$
-c = \frac{\omega}{k}, \qquad
+c = \frac{\omega}{k},
+$$
+
+$$
 c_g = \frac{\mathrm{d}\omega}{\mathrm{d}k}
 = \frac{c}{2}\left(1 + \frac{2kh}{\sinh 2kh}\right) ,
 $$
+:::
 
 and both depend on the frequency: the water is dispersive.
 
@@ -187,6 +196,29 @@ spread of the phase. The committed sample holds the first part of each record;
 the card says how it was cut. The solvers' files hold one simulated record per
 gauge: they are modelled references, and the page never draws them as data.
 
+```{python}
+#| label: fig-records
+#| echo: false
+#| fig-cap: "The measured mean surface elevation at three of the twenty gauges: the first, one on the crest of the bar, and the first behind it, with the arrival of the front (dotted) and the window of the analysis (shaded). The wave reaches the far gauges later and changes shape behind the bar."
+#| fig-alt: "Three stacked panels of surface elevation in millimetres against time in seconds. Each starts flat, shows a small first swell, then a regular train of waves. The dotted arrival line and the shaded window move to later times from the top panel to the bottom one. In the second panel the crests are sharper than the troughs, and the third shows a secondary bump between crests."
+#| fig-status: processed
+#| fig-dataset: aalborg-submerged-bar
+#| fig-artifact: processed-measured
+result.show("fig-records")
+```
+
+```{python}
+#| echo: false
+source_link(experiment.draw_records, figure=True)
+```
+
+The dotted line and the shaded band mark the arrival of the front and the
+window of the analysis; both are defined below. The band of one standard
+uncertainty is drawn but is thinner than the line: the five repetitions agree
+to a fraction of a millimetre. The shape tells the
+first part of the story. Before the bar the wave is close to a sine; on the
+bar its crests sharpen; behind it a second bump travels between the crests.
+
 The geometry comes from the solvers' input files in the archive: the gauge
 positions of the i-VoF probe definitions, which the D-SPH definition repeats
 at the same twenty positions, the depth `{python} result["depth"]` cm, the bar,
@@ -216,27 +248,6 @@ excerpt(experiment, region="windows")
 excerpt(experiment.arrival_time)
 ```
 
-```{python}
-#| echo: false
-excerpt(experiment.draw_records)
-```
-
-```{python}
-#| label: fig-records
-#| echo: false
-#| fig-cap: "The measured mean surface elevation at three of the twenty gauges: the first, one on the crest of the bar, and the first behind it, with the arrival of the front (dotted) and the window of the analysis (shaded). The wave reaches the far gauges later and changes shape behind the bar."
-#| fig-alt: "Three stacked panels of surface elevation in millimetres against time in seconds. Each starts flat, shows a small first swell, then a regular train of waves. The dotted arrival line and the shaded window move to later times from the top panel to the bottom one. In the second panel the crests are sharper than the troughs, and the third shows a secondary bump between crests."
-#| fig-status: processed
-#| fig-dataset: aalborg-submerged-bar
-#| fig-artifact: processed-measured
-result.show("fig-records")
-```
-
-The band of one standard uncertainty is drawn but is thinner than the line:
-the five repetitions agree to a fraction of a millimetre. The shape tells the
-first part of the story. Before the bar the wave is close to a sine; on the
-bar its crests sharpen; behind it a second bump travels between the crests.
-
 ### The front travels at the group speed {#arrival}
 
 The front of a wave train carries its energy, so it should travel at the
@@ -252,12 +263,17 @@ excerpt(experiment.arrival_run)
 ```{python}
 #| label: fig-arrival
 #| echo: false
-#| fig-cap: "The arrival of the front at every gauge against position, with the travel times along the bed at the group speed, the phase speed, and the long-wave speed of linear theory, each shifted by its best offset, and the residuals below."
+#| fig-cap: "The arrival of the front at every gauge against position, with the travel times along the bed at the group speed, the phase speed, and the long-wave speed of linear theory, each shifted by its best offset, and the residuals below. Only the travel at the group speed follows the whole flume."
 #| fig-alt: "Two stacked panels sharing a position axis. The upper panel shows measured arrival times as dots rising with position, and three straight-ish lines; the dashed line of the group speed passes through the dots, the other two are too steep at the start and too shallow at the end. The lower panel shows the residuals: the group-speed residuals stay near zero, the other two run from negative at the first gauges to positive at the last."
 #| fig-status: processed
 #| fig-dataset: aalborg-submerged-bar
 #| fig-artifact: processed-measured
 result.show("fig-arrival")
+```
+
+```{python}
+#| echo: false
+source_link(experiment.draw_arrival, figure=True)
 ```
 
 [The front of the wave train reaches the twenty gauges at the times of
@@ -302,14 +318,9 @@ result.table("phase-table")
 The table is the text alternative of the next figure.
 
 ```{python}
-#| echo: false
-excerpt(experiment.draw_phase)
-```
-
-```{python}
 #| label: fig-phase
 #| echo: false
-#| fig-cap: "The measured phase of the fundamental relative to the first gauge minus two predictions accumulated along the bed, brought into one cycle: linear dispersion (dots) and the wave equation without dispersion (open squares); the three solvers' phases minus the measured one; and the bed with the gauges."
+#| fig-cap: "The measured phase of the fundamental relative to the first gauge minus two predictions accumulated along the bed, brought into one cycle: linear dispersion (dots) and the wave equation without dispersion (open squares); the three solvers' phases minus the measured one; and the bed with the gauges. The measured phase stays on linear dispersion at every gauge, while the wave equation drifts away from it."
 #| fig-alt: "Three stacked panels sharing a position axis along the flume. In the upper panel the dots of linear dispersion stay on the zero line at every gauge, while the open squares climb steadily away from zero with distance and jump to the bottom edge at the last gauge, where the difference wraps around. The middle panel shows three dashed series of the solvers close to zero; one of them drifts below zero after the bar. The lower panel shows the bed: flat, a ramp up to a flat crest, a steeper ramp down, flat again, with tick marks for the gauges."
 #| fig-status: processed
 #| fig-dataset: aalborg-submerged-bar
@@ -317,11 +328,17 @@ excerpt(experiment.draw_phase)
 result.show("fig-phase")
 ```
 
+```{python}
+#| echo: false
+source_link(experiment.draw_phase, figure=True)
+```
+
 Over the `{python} result["total-phase"]` radians that linear theory
 accumulates from the first gauge to the last, the measured phase never leaves
 it by more than `{python} result["worst-linear"]` radians; the root-mean-square
-difference is `{python} result["rms-linear"]` radians. The wave equation falls
-behind gauge after gauge: its difference grows with distance to
+difference is `{python} result["rms-linear"]` radians. The wave equation runs
+ahead gauge after gauge: its crests are too fast, so the phase it accumulates
+falls short, and its difference grows with distance to
 `{python} result["worst-long"]` radians at the last gauge, almost half a cycle.
 The standard errors of the repetitions, from `{python} result["sigma-low"]` to
 `{python} result["sigma-high"]` milliradians, are smaller than the markers.
@@ -369,6 +386,9 @@ excerpt(experiment.cluster_fit)
 result.table("cluster-table")
 ```
 
+The scatter column of the crest reads `nan`, not a number: two gauges fix a
+straight line exactly and leave no scatter to estimate it from.
+
 The two uncertainties differ by more than ten times. With the errors of the
 repetitions the reduced chi-square of the line before the bar is
 `{python} result["chi2-before"]`: the experiment repeats far better than the
@@ -377,10 +397,11 @@ repetition. Part of the wave is reflected by the bar and by the beach, and the
 sum of the incident and the reflected wave has a phase that wobbles about the
 straight line along the flume. The page therefore takes the scatter as the
 uncertainty, which is the larger one. The predictions have uncertainties of
-their own, which are smaller: the gravity of the other solver changes the
-wavenumber of the flat bed by `{python} result["spread-gravity"]` milliradians
-per metre, a depth wrong by three millimetres by
-`{python} result["spread-depth"]`, and the two solvers' bars change the phase
+their own, which are smaller: the gravity of the i-VoF solver,
+$g = 9.82\ \mathrm{m/s^2}$ against the $9.81\ \mathrm{m/s^2}$ of the page,
+changes the wavenumber of the flat bed by `{python} result["spread-gravity"]`
+milliradians per metre, a depth wrong by three millimetres by
+`{python} result["spread-depth"]` milliradians per metre, and the two solvers' bars change the phase
 accumulated to the last gauge by at most `{python} result["spread-bars"]`
 radians.
 
@@ -445,6 +466,11 @@ excerpt(experiment.propagation_run)
 #| fig-dataset: aalborg-submerged-bar
 #| fig-artifact: processed-measured
 result.show("fig-waveform")
+```
+
+```{python}
+#| echo: false
+source_link(experiment.draw_waveform, figure=True)
 ```
 
 ::: {.widget-controls}

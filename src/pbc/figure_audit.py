@@ -344,6 +344,19 @@ ROLLOUT_F160_B01 = tuple(
 )
 ROLLOUT += ROLLOUT_F160_B01
 
+# F160, batch B04 (Issue #737): the waves figures redrawn in the figure
+# language with the same values.
+ROLLOUT_F160_B04 = tuple(
+    (f"pbc.{module}", label)
+    for module, label in (
+        ("waves.experiments.interference_and_resonance", "fig-superposition"),
+        ("waves.experiments.sound_and_the_doppler_effect", "fig-sweep"),
+        ("waves.experiments.inverse_optics", "fig-pulls"),
+        ("waves.experiments.inverse_optics", "fig-degeneracy"),
+    )
+)
+ROLLOUT += ROLLOUT_F160_B04
+
 
 @dataclass(frozen=True)
 class Audit:

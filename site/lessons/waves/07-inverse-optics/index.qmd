@@ -32,7 +32,7 @@ lesson:
 
 ```{python}
 #| echo: false
-from pbc.authoring import excerpt, lesson_header, reproduce_this
+from pbc.authoring import excerpt, lesson_header, reproduce_this, source_link
 from pbc.waves import inverse
 from pbc.waves.experiments import inverse_optics as experiment
 
@@ -54,8 +54,10 @@ formula, as it would be for a real measurement, so the model is not the
 generator. The fit is checked as a procedure, not as a single number: it is
 repeated on many independent data sets, and the errors it states must match
 the scatter it shows. Then the lesson looks for the limits of what the
-intensity identifies. A measured diffraction image takes the place of the
-synthetic one in a planned measured-data lab of this course.
+intensity identifies. The Lycopodium diffraction lab at the end of the course
+meets a measured pattern, the halo of a layer of spores, whose record lacks a
+calibration of its scale: it leaves only a ratio, the same kind of limit as
+the one this lesson finds.
 
 ## Assumptions
 
@@ -86,10 +88,15 @@ wavelength $\lambda$, give in the far field the intensity of the previous
 lesson. With an amplitude $A$ and a background $b$ the expected number of
 photons in the direction $s = \sin\theta$ is
 
+::: {.equation-pair}
 $$
 \mu(s) = A\,\mathrm{sinc}^2\!\left(\frac{a s}{\lambda}\right)\cos^2\!\left(\frac{\pi d s}{\lambda}\right) + b,
-\qquad \mathrm{sinc}\,x = \frac{\sin \pi x}{\pi x}.
 $$
+
+$$
+\mathrm{sinc}\,x = \frac{\sin \pi x}{\pi x}.
+$$
+:::
 
 A pixel at the height $y$ on a detector at the distance $L$ sees the direction
 $s = y/\sqrt{y^2 + L^2}$. The number of photons it counts is a Poisson number of
@@ -192,7 +199,7 @@ excerpt(experiment.expected_counts)
 
 ```{python}
 #| echo: false
-excerpt(experiment.fit_run)
+excerpt(experiment.fit_run, lines=(4, 14), digest="444c53517a57")
 ```
 
 ```{python}
@@ -202,17 +209,17 @@ result.table("fit-run")
 ```
 
 ```{python}
-#| echo: false
-excerpt(experiment.draw_fit)
-```
-
-```{python}
 #| label: fig-fit
 #| echo: false
 #| fig-cap: "Synthetic photon counts of a double slit on a row of pixels, from the exact sum of wavelets with Poisson noise, and the fitted Fraunhofer model; below, the residuals in units of their standard deviation, which scatter about zero with no structure."
 #| fig-alt: "Two stacked panels against the direction on the detector. The top panel shows grey points of counts forming bright fringes under a broad envelope with weaker side lobes; a dashed line of the fitted model runs through them. The bottom panel shows the residuals as a band of points scattered evenly about a horizontal line at zero, mostly within two or three units."
 #| fig-status: simulated
 result.show("fig-fit")
+```
+
+```{python}
+#| echo: false
+source_link(experiment.draw_fit, figure=True)
 ```
 
 [The width and the separation of the slits estimated from one synthetic
@@ -227,8 +234,7 @@ much smaller, `{python} result["separation-relative"]` per cent of the separatio
 separation more precisely than the envelope fixes the width. The chi-square
 per degree of freedom is `{python} result["chi2-dof"]` for
 `{python} result["dof"]` degrees of freedom, as expected for a model that
-describes the data within their noise. The data are simulated, and the check
-is the geometry they were made from.
+describes the data within their noise.
 
 ### Are the errors honest?
 
@@ -237,7 +243,7 @@ from the same expected counts.
 
 ```{python}
 #| echo: false
-excerpt(experiment.pulls_run)
+excerpt(experiment.pulls_run, lines=(5, 27), digest="4c0599a9de75")
 ```
 
 ```{python}
@@ -247,17 +253,17 @@ result.table("pulls-run")
 ```
 
 ```{python}
-#| echo: false
-excerpt(experiment.draw_pulls)
-```
-
-```{python}
 #| label: fig-pulls
 #| echo: false
 #| fig-cap: "The pulls of the width and of the separation, the error of each estimate over its standard error (dimensionless), over many independent synthetic data sets, as histograms of the probability density per unit pull (dimensionless) on a pull axis from minus four to four, against the unit normal distribution they follow if the fit is unbiased and its errors honest."
 #| fig-alt: "Two histograms of the probability density per unit pull, dimensionless, against the pull, the dimensionless error over the standard error, from minus four to four, one for the width and one, hatched, for the separation. Each is bell-shaped and centred on zero, and a dashed unit normal curve follows the bars closely."
 #| fig-status: simulated
 result.show("fig-pulls")
+```
+
+```{python}
+#| echo: false
+source_link(experiment.draw_pulls, figure=True)
 ```
 
 ```{python}
@@ -277,7 +283,7 @@ sum at a finite distance, and the Fraunhofer model leaves a bias that a fit to
 the expected counts without noise shows directly: `{python} result["bias-width"]`
 standard errors in the width and `{python} result["bias-separation"]` in the separation,
 too small to see in the pulls. With more light or a closer detector it would
-not stay so. The data are simulated, and the check is the unit normal.
+not stay so.
 
 ### The wavelength cannot be fitted with the slits
 
@@ -287,7 +293,7 @@ wavelength known and with the wavelength free.
 
 ```{python}
 #| echo: false
-excerpt(experiment.degeneracy_run)
+excerpt(experiment.degeneracy_run, lines=(5, 24), digest="2253f87d92a5")
 ```
 
 ```{python}
@@ -296,15 +302,20 @@ excerpt(experiment.degeneracy_run)
 result.table("degeneracy-run")
 ```
 
+The map of the chi-square over the assumed wavelength and the separation is
+computed in the drawing function itself. For each pair it keeps the width in
+proportion to the wavelength, $a/\lambda$ as fitted, and holds the amplitude
+and the background at their fitted values:
+
 ```{python}
 #| echo: false
-excerpt(experiment.draw_degeneracy)
+excerpt(experiment.draw_degeneracy, lines=(4, 13), digest="0fe75942c4d4")
 ```
 
 ```{python}
 #| label: fig-degeneracy
 #| echo: false
-#| fig-cap: "The chi-square of the fit, in false colour on a logarithmic scale, over the assumed wavelength and the separation, with the width scaled with the wavelength. Its minimum is not a point but a valley along a line of constant separation over wavelength (dashed): the data fix only the ratio."
+#| fig-cap: "The chi-square of the fit, in false colour on a logarithmic scale, over the assumed wavelength and the separation, with the width scaled with the wavelength and the amplitude and the background held at the fit. Its minimum is not a point but a valley along a line of constant separation over wavelength (dashed): the data fix only the ratio."
 #| fig-alt: "False-colour map with the assumed wavelength on the horizontal axis and the separation on the vertical axis. Most of the map is bright, meaning a large chi-square. A narrow dark valley runs diagonally from the lower left to the upper right, and a dashed line of constant separation over wavelength runs along its bottom. A colour bar on the right gives the logarithm of the chi-square above its minimum."
 #| fig-status: simulated
 result.show("fig-degeneracy")
@@ -321,8 +332,7 @@ is `{python} result["singular-known"]` of the largest: the four parameters are
 identified. With the wavelength free it is `{python} result["singular-free"]`,
 round-off of the finite differences: one direction is invisible to the data.
 A grating measured in light of an uncertain wavelength has an uncertain period,
-however good the image. The data are simulated, and the check is the exact
-scaling of the model.
+however good the image.
 
 ### An aperture and its mirror image
 
@@ -330,7 +340,7 @@ Two slits of unequal width, and the same slits mirrored about their centre.
 
 ```{python}
 #| echo: false
-excerpt(experiment.mirror_run)
+excerpt(experiment.mirror_run, lines=(5, 17), digest="46e2b272abf4")
 ```
 
 ```{python}
@@ -349,7 +359,18 @@ far field requires. On the detector at a finite distance they differ, by
 `{python} result["mirror-near"]` of the peak: the Fresnel terms break the symmetry
 a little. In principle a fit with a near-field model could use that; in
 practice so small a difference is buried under the noise and under the errors
-of a real setup. The data are simulated, and the check is the symmetry.
+of a real setup.
+
+The three questions of the opening have their answers for this aperture. The
+width and the separation of the slits come from the fit, the separation more
+precisely, because the fringes fix it and only the envelope fixes the width.
+How sure the fit is, the pulls answer: its stated errors match its scatter
+over many data sets, so they can be trusted for data of this kind. What the
+pattern cannot tell is the size in metres without the wavelength, and which
+of two unequal slits is the wider. A real image would add what the synthetic
+one leaves out, read noise, uneven pixels, and an aperture that is not quite
+the model, and each of them would have to enter the model or the errors
+before a fit to it could be read the same way.
 
 ## Limits {#limits}
 

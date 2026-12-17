@@ -30,7 +30,7 @@ lesson:
 
 ```{python}
 #| echo: false
-from pbc.authoring import excerpt, lesson_header, reproduce_this
+from pbc.authoring import excerpt, lesson_header, reproduce_this, source_link
 from pbc.waves import modes, wave
 from pbc.waves.experiments import interference_and_resonance as experiment
 
@@ -45,13 +45,9 @@ glass sings when a singer holds the right pitch, and breaks when the pitch is
 held loudly. The lesson builds on one property of the wave equation of the
 previous lesson to explain all of them: its solutions add.
 
-The lesson uses the program of that lesson as the instrument. It builds a
-standing wave from two travelling ones, finds the notes of a plucked string
-in the spectrum of a simulation and compares them with the analytic
-frequencies, drives the string at a mode and away from it, and measures what
-the grid does to the frequencies, which is a small error in this case and a
-real effect in a physical chain of beads. It ends with two sources whose
-waves are added one by one and compared with the formula of the pattern.
+The program of that lesson is the instrument. One of its findings has two
+readings: the grid makes short waves slower than the equation says, which is
+an error of the program on a string and the physics of a chain of beads.
 
 ## Assumptions
 
@@ -93,7 +89,10 @@ A wave $\sin(kx - \omega t)$ travels to the right and $\sin(kx + \omega t)$ to
 the left, with $\omega = ck$. Their sum is, by the sum-to-product identity,
 
 $$
-\sin(kx - \omega t) + \sin(kx + \omega t) = 2\,\sin(kx)\,\cos(\omega t).
+\begin{aligned}
+&\sin(kx - \omega t) + \sin(kx + \omega t) \\
+&\quad = 2\,\sin(kx)\,\cos(\omega t).
+\end{aligned}
 $$
 
 This is a **standing wave**: a fixed shape $\sin kx$ whose size oscillates in
@@ -101,12 +100,16 @@ time, with points that never move, the **nodes**, where $\sin kx = 0$. On a
 string of length $L$ with both ends fixed, an end is a node, so $kL$ is a
 whole multiple of $\pi$:
 
+::: {.equation-pair}
 $$
 k_n = \frac{n\pi}{L},
-\qquad
+$$
+
+$$
 f_n = \frac{\omega_n}{2\pi} = \frac{n\,c}{2L},
 \qquad n = 1, 2, 3, \dots
 $$
+:::
 
 These are the **modes** of the string, and $f_1$ is the fundamental. The
 frequencies are whole multiples of the first, which is why a string sounds as
@@ -130,11 +133,16 @@ $\cos\Omega t$. The amplitude $a$ of the mode follows an oscillator driven
 at the frequency $\Omega$, as the harmonic oscillator of the mechanics
 course did,
 
+::: {.equation-pair}
 $$
 \ddot a + \omega_n^2\,a = \cos\Omega t
-\quad\Rightarrow\quad
+\quad\Rightarrow
+$$
+
+$$
 a(t) = \frac{\cos\Omega t - \cos\omega_n t}{\omega_n^2 - \Omega^2}
 $$
+:::
 
 for a start at rest. The size is bounded and set by the distance between the
 two frequencies. When $\Omega \to \omega_n$ the numerator and denominator
@@ -214,9 +222,11 @@ excerpt(wave.numerical_angular_frequency)
 ### Pulses pass through each other
 
 The string is [1 m]{.given} long with the wave speed [100 m/s]{.given}. Two
-pulses of the same shape are placed on it, one near each end and heading for
-the middle, one pointing up and one down. Both ends are fixed. The Courant
-number is one half, with four hundred cells.
+pulses of the same shape are placed on it at rest, one near each end, one
+pointing up and one down. Released at rest, each splits into two halves that
+run apart, as the pulse of the previous lesson did: the inner halves head for
+the middle, and the outer ones reflect from the ends. Both ends are fixed. The
+Courant number is one half, with four hundred cells.
 
 ```{python}
 #| echo: false
@@ -235,17 +245,17 @@ excerpt(experiment.superposition)
 ```
 
 ```{python}
+#| label: fig-superposition
 #| echo: false
-excerpt(experiment.draw_superposition)
+#| fig-cap: "Two pulses of opposite sign, released at rest, split into halves that run apart. The two inner halves meet in the middle between the second and the third time shown, and leave it each with its own shape and sign, as if the other had not been there; the outer halves come back from the fixed ends turned over."
+#| fig-alt: "Four stacked curves of displacement against position on a string, at increasing times. At the start a positive bump near the left and a negative bump near the right. At the second time each has split in two: an upward half and a downward half approach the middle from the two sides, and the outer halves have come back from the ends with their sign reversed. At the third time the upward half is in the right half of the string and the downward half in the left: they have passed through each other unchanged. At the last time the halves pair up, two downward ones in the left half and two upward ones in the right half."
+#| fig-status: simulated
+result.show("fig-superposition")
 ```
 
 ```{python}
-#| label: fig-superposition
 #| echo: false
-#| fig-cap: "Two pulses of opposite sign run towards each other. At the moment they overlap, the field is the sum and nearly cancels; afterwards each continues as if the other had not been there."
-#| fig-alt: "Four stacked curves of displacement against position on a string, at increasing times. In the top curve a positive bump near the left and a negative bump near the right. In the second they are closer. In the third they overlap in the middle and the sum is small. In the fourth the positive bump has moved to the right half and the negative to the left half."
-#| fig-status: simulated
-result.show("fig-superposition")
+source_link(experiment.draw_superposition, figure=True)
 ```
 
 [The field of two pulses released together equals the sum of the fields of
@@ -253,9 +263,10 @@ each released alone.]{.claim type="numerically-verified"
 scope="two Gaussian pulses, fixed ends, Courant number one half" evidence="superposition-run"}
 The largest difference between the two, over every node and every step of the
 run, is below `{python} result["linearity-bound"]`, which is round-off. The
-figure shows what that means: after they overlap, each pulse continues with
-its own shape and sign. The data are simulated, and the check is the linearity
-of the scheme, not a measurement of any real string.
+figure shows what that means: after the inner halves have met in the middle,
+each continues with its own shape and sign. The data in this lesson are
+simulated, and this check is the linearity of the scheme, not a measurement of
+any real string.
 
 ### The notes of a plucked string
 
@@ -271,18 +282,13 @@ excerpt(experiment, region="mode-tolerance")
 
 ```{python}
 #| echo: false
-excerpt(experiment.modes_run)
+excerpt(experiment.modes_run, lines=(4, 34), digest="4534f83843c2")
 ```
 
 ```{python}
 #| label: modes-run
 #| echo: false
 result.table("modes-run")
-```
-
-```{python}
-#| echo: false
-excerpt(experiment.draw_modes_spectrum)
 ```
 
 ```{python}
@@ -293,6 +299,15 @@ excerpt(experiment.draw_modes_spectrum)
 #| fig-status: simulated
 result.show("fig-modes-spectrum")
 ```
+
+```{python}
+#| echo: false
+source_link(experiment.draw_modes_spectrum, figure=True)
+```
+
+The figure draws the spectrum in which `spectrum_peaks` finds the peaks: the
+record times a Hann window, zero-padded to eight times its length, and
+transformed.
 
 [The peaks of the spectrum of a simulated plucked string lie at the analytic
 frequencies $n c / 2L$, and no peak lies at the third, which has a node at the
@@ -305,19 +320,19 @@ of `{python} result["mode-tolerance"]` per cent. The grid
 accounts for it: the frequencies of the scheme itself differ from the analytic
 ones by up to
 `{python} result["scheme-shift"]` per cent
-for these four modes, and the peaks of the record agree with those. The data
-are simulated; the check is the formula.
+for these four modes, and the peaks of the record agree with those.
 
 ### A push at a mode and away from it
 
 The same string is pushed with a force in the shape of the first mode, at the
-frequency of that mode and at seven tenths of it. The amplitude of the mode is
-read by projecting the field on the shape of the mode, and compared with the
-exact formula.
+frequency of that mode and at seven tenths of it. The push is the `forcing`
+argument of `solve`, which adds the force to every node at every step. The
+amplitude of the mode is read by projecting the field on the shape of the
+mode, and compared with the exact formula.
 
 ```{python}
 #| echo: false
-excerpt(experiment.resonance_run)
+excerpt(experiment.resonance_run, lines=(4, 35), digest="d66bdfba18c2")
 ```
 
 ```{python}
@@ -327,17 +342,17 @@ result.table("resonance-run")
 ```
 
 ```{python}
-#| echo: false
-excerpt(experiment.draw_resonance)
-```
-
-```{python}
 #| label: fig-resonance
 #| echo: false
 #| fig-cap: "The amplitude of the first mode of the driven string. At its own frequency the envelope grows in proportion to the time; away from it the amplitude beats at a fixed size. Dashed lines are the exact formulas."
 #| fig-alt: "Line plot of the amplitude against time over ten periods. One curve oscillates with an envelope that rises steadily to a few times its start. A second curve oscillates in beats with a small constant envelope. Dashed curves of the exact formulas lie on both."
 #| fig-status: simulated
 result.show("fig-resonance")
+```
+
+```{python}
+#| echo: false
+source_link(experiment.draw_resonance, figure=True)
 ```
 
 [A force at the frequency of a mode makes its amplitude grow in proportion to
@@ -364,7 +379,7 @@ excerpt(experiment, region="dispersion")
 
 ```{python}
 #| echo: false
-excerpt(experiment.dispersion_run)
+excerpt(experiment.dispersion_run, lines=(4, 25), digest="f0c73feaa39b")
 ```
 
 ```{python}
@@ -385,7 +400,8 @@ cent for the highest mode shown, which has barely
 `{python} result["cells-per-wavelength"]` cells per wavelength.
 
 A packet shows the second consequence. A packet with a carrier of
-[1.2 radians per cell]{.given} is released at rest on a longer string, and its
+[1.2 radians per cell]{.given} is released at rest on a finer grid of the
+same string, four hundred cells, and its
 right-going half travels for a few milliseconds; the speed of its centre is read from the displacement of the centre of its energy.
 
 ```{python}
@@ -409,8 +425,8 @@ of a method or a property of a medium depends on what the grid stands for.
 
 Two sources with the same phase, [five wavelengths]{.given} apart, are
 placed on a line. The waves $e^{\mathrm{i}kr}/r$ of the two are added at
-each of many points of a screen [20 km]{.given} away, in units of the
-wavelength, and the intensity is compared with the formula of the far field.
+each of many points of a screen [twenty thousand wavelengths]{.given} away,
+and the intensity is compared with the formula of the far field.
 
 ```{python}
 #| echo: false
@@ -424,17 +440,17 @@ excerpt(experiment.interference_run)
 ```
 
 ```{python}
-#| echo: false
-excerpt(experiment.draw_interference)
-```
-
-```{python}
 #| label: fig-interference
 #| echo: false
 #| fig-cap: "The intensity on a far screen of two coherent sources, in units of the intensity of one source: the waves added one by one (solid) and the cosine-squared formula (dashed). The dashed line at two is the sum of the two intensities."
 #| fig-alt: "Line plot of intensity against angle from minus point two to plus point two radians. A periodic series of bright humps reaching four and dark points reaching zero, regularly spaced. A dashed horizontal line at the value two lies in the middle between them, and a dashed curve lies on the solid curve."
 #| fig-status: simulated
 result.show("fig-interference")
+```
+
+```{python}
+#| echo: false
+source_link(experiment.draw_interference, figure=True)
 ```
 
 [The intensity of two coherent sources, found by adding their waves, follows
@@ -447,8 +463,15 @@ The largest difference between the summed intensity and the formula is
 formula reaches `{python} result["bright"]` at the bright fringes,
 at angles that satisfy $\sin\theta = m\lambda/d$, twice the sum of the two
 intensities. Energy is not created: the pattern averages to that sum and
-moves energy from the dark lines to the bright ones. The data are simulated;
-the check is the formula.
+moves energy from the dark lines to the bright ones.
+
+The singing glass, the guitar, and the pond are all the same statement:
+solutions add. Adding a travelling wave to its reflection gave the modes and
+their notes, adding a push to the motion in step with it gave a resonance
+that grows, and adding the waves of two sources gave the pattern. A real
+glass has loss, which the model leaves out: the push then builds the
+amplitude up only until the loss of a cycle equals what the push adds, and
+the glass breaks only if that height is more than it can bear.
 
 ## Limits {#limits}
 
@@ -456,8 +479,10 @@ the check is the formula.
   which limits a resonance to a finite height and width; the lesson shows the
   limit without loss, in which growth has no end.
 - **Frequencies from a finite record.** The spectrum has a finite resolution
-  and the peak is refined by a fit. The agreement is of the order of a tenth
-  of a per cent here and is not the accuracy of the scheme.
+  and the peak is refined by a fit. That is fine enough to resolve the
+  scheme's own frequencies, which the peaks match to one part in ten
+  thousand; the difference from the analytic frequencies is the scheme's
+  dispersion, and the tolerance it is held to is a chosen one.
 - **Dispersion by the grid is not a measurement of a medium.** The lesson
   measures the scheme's dispersion and states its form. That a chain of beads
   has the same form is derived, not measured.
@@ -527,7 +552,7 @@ excerpt(experiment.free_end)
 
 The peaks are at `{python} result["free-peaks"]` Hz and the
 formula gives `{python} result["free-expected"]` Hz. They are
-the odd multiples of the fundamental of a string half as long: the free end
+the odd multiples of the fundamental of a string twice as long: the free end
 is an antinode, and a quarter of a wavelength fits in the length for the first
 mode.
 :::

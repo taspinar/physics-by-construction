@@ -71,8 +71,8 @@ and the page says why.
    What remains of the interference is speckle: a grainy pattern on the
    halo, which the profiles show.
 3. **The far field.** The screen is far enough for the Fraunhofer pattern of
-   one spore. With spores of about `{python} result["x160-mean"]` µm
-   diameter in red light the far field begins within a few millimetres, so
+   one spore. With spores of about thirty micrometres in diameter in red
+   light the far field begins within a few millimetres, so
    any tabletop setup is far; the record does not give the distance.
 4. **One geometry for both photographs.** The ratio test below assumes that
    the two profiles share the same spatial scale and the same distance to
@@ -187,6 +187,45 @@ text, the tables re-encoded. Both are a processed measurement, so every
 figure of data on this page says processed. The data are the authors' under
 the licence the card names, and every figure carries the attribution.
 
+### The two line profiles {#profiles}
+
+The profiles are the first look at the halo itself, before the spores are
+measured or the model is built: a saturated centre and, on each side, a dim
+dark ring, smaller in violet light than in red. Each profile is the
+brightness along one horizontal line through the centre of the halo, one sample per pixel of the photograph, with the position $x$
+in a unit the record does not state. The red profile has
+`{python} result["red-rows"]` samples, `{python} result["red-step"]` apart
+in $x$; the violet one `{python} result["violet-rows"]`,
+`{python} result["violet-step"]` apart.
+
+```{python}
+#| label: fig-profiles
+#| echo: false
+#| fig-cap: "Both halos have a saturated centre and a faint dark ring, smaller for the violet laser than for the red one; the profiles are grainy with speckle on the scale of the ring itself. The narrow shaded band about each dotted marker is the range of the ring over the smoothing widths of the ring table below: a sensitivity of the analysis, not a statistical error."
+#| fig-alt: "Line plot of camera brightness against position across the halo, two profiles. The red profile is a narrow saturated spike in the middle, a flat shoulder on each side, and then a dip on each side marked by dotted vertical lines, with bumpy small rings beyond. The violet profile is a broad saturated hump that falls steeply to a smaller dip on each side, also marked by dotted lines, and then a slow decline. Each dotted line sits in a narrow shaded band, the range of the ring over the smoothing widths. A horizontal line near the top marks saturation."
+#| fig-status: processed
+#| fig-dataset: lycopodium-spore-diffraction
+#| fig-artifact: processed-measured
+result.show("fig-profiles")
+```
+
+```{python}
+#| echo: false
+source_link(experiment.draw_profiles, figure=True)
+```
+
+[The camera saturates the centre of both halos:
+`{python} result["red-saturated"]` samples of the red profile and
+`{python} result["violet-saturated"]` of the violet one reach a brightness
+of `{python} result["saturated"]` or more, out to a radius of
+`{python} result["red-core"]` and `{python} result["violet-core"]` in the
+unit of $x$.]{.claim type="observational"
+scope="the two line profiles of the record as published"
+evidence="fig-profiles lycopodium-spore-diffraction"} The brightness is
+what the camera made of the light, through a tone curve the record does not
+give. Out of the centre the red profile is flat for a while: its red channel
+is at its own limit. The lab therefore uses the positions of the rings only.
+
 ### The diameters under the microscope {#microscope}
 
 The tables give, for every particle, the diameter of the circle of the same
@@ -277,43 +316,6 @@ The figure is the model alone: it shows where the halo of these spores puts
 its rings in $q$. Where they land on the screen of the experiment depends on
 the distance and the unit the record lacks.
 
-### The two line profiles {#profiles}
-
-Each profile is the brightness along one horizontal line through the centre
-of the halo, one sample per pixel of the photograph, with the position $x$
-in a unit the record does not state. The red profile has
-`{python} result["red-rows"]` samples, `{python} result["red-step"]` apart
-in $x$; the violet one `{python} result["violet-rows"]`,
-`{python} result["violet-step"]` apart.
-
-```{python}
-#| label: fig-profiles
-#| echo: false
-#| fig-cap: "Both halos have a saturated centre and a faint dark ring, smaller for the violet laser than for the red one; the profiles are grainy with speckle on the scale of the ring itself. The narrow shaded band about each dotted marker is the range of the ring over the smoothing widths of the ring table below: a sensitivity of the analysis, not a statistical error."
-#| fig-alt: "Line plot of camera brightness against position across the halo, two profiles. The red profile is a narrow saturated spike in the middle, a flat shoulder on each side, and then a dip on each side marked by dotted vertical lines, with bumpy small rings beyond. The violet profile is a broad saturated hump that falls steeply to a smaller dip on each side, also marked by dotted lines, and then a slow decline. Each dotted line sits in a narrow shaded band, the range of the ring over the smoothing widths. A horizontal line near the top marks saturation."
-#| fig-status: processed
-#| fig-dataset: lycopodium-spore-diffraction
-#| fig-artifact: processed-measured
-result.show("fig-profiles")
-```
-
-```{python}
-#| echo: false
-source_link(experiment.draw_profiles, figure=True)
-```
-
-[The camera saturates the centre of both halos:
-`{python} result["red-saturated"]` samples of the red profile and
-`{python} result["violet-saturated"]` of the violet one reach a brightness
-of `{python} result["saturated"]` or more, out to a radius of
-`{python} result["red-core"]` and `{python} result["violet-core"]` in the
-unit of $x$.]{.claim type="observational"
-scope="the two line profiles of the record as published"
-evidence="fig-profiles lycopodium-spore-diffraction"} The brightness is
-what the camera made of the light, through a tone curve the record does not
-give. Out of the centre the red profile is flat for a while: its red channel
-is at its own limit. The lab therefore uses the positions of the rings only.
-
 ### The dark ring and how far to trust it {#ring}
 
 The analysis comes from the reference module of the dataset. It finds the
@@ -380,7 +382,8 @@ profile, carried through the fold.
 
 The ratio of the two radii is free of the distance and the unit. The radii
 of one width share the same choice of smoothing, so the honest comparison is
-the ratio at each width, the last column of the table above, rather than a
+the ratio at each width, the last column of the table of the ring radii,
+rather than a
 ratio of two radii with independent errors.
 
 The figure that makes the test plots the fold of each profile against its
