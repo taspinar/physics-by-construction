@@ -83,8 +83,8 @@ def solve(
     every: int = 1,
     forcing: Callable[[float], ArrayLike] | None = None,
 ) -> Solution:
-    """Advance the initial shape ``u0`` and the initial velocity ``v0``
-    (arrays on the grid) by ``n_steps`` steps of ``dt`` seconds.
+    """Advance the initial shape ``u0`` and the initial velocity ``v0``,
+    arrays on the grid, by ``n_steps`` steps of ``dt`` seconds.
 
     ``forcing``, if given, is a function of the time that returns the
     acceleration, u_tt - c^2 u_xx, that an outside force adds at every node

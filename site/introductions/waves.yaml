@@ -45,7 +45,8 @@ learn:
     ({slot:W1}).
   - >-
     Build modes and standing waves by superposition, show a resonance, and
-    measure the dispersion that a grid adds ({slot:W2}, {slot:W9}).
+    measure the dispersion that a grid adds ({slot:W2}); find the resonances
+    of open and closed pipes ({slot:W9}).
   - >-
     Compute the shift in pitch of a moving source and of a moving listener
     and check both Doppler formulas ({slot:W9}).

@@ -32,7 +32,7 @@ lesson:
 
 ```{python}
 #| echo: false
-from pbc.authoring import excerpt, lesson_header, reproduce_this
+from pbc.authoring import excerpt, lesson_header, reproduce_this, source_link
 from pbc.waves import polarisation
 from pbc.waves.experiments import polarisation_and_maluss_law as experiment
 
@@ -134,10 +134,16 @@ polarisers along $x$, $y$, $+45^\circ$, and $-45^\circ$, and two that pass
 the two circular states (a quarter-wave plate followed by a polariser at
 $\mp 45^\circ$):
 
+::: {.equation-pair}
 $$
-S_0 = I_x + I_y,\quad S_1 = I_x - I_y,\quad S_2 = I_{+45} - I_{-45},\quad
+S_0 = I_x + I_y,\quad S_1 = I_x - I_y,
+$$
+
+$$
+S_2 = I_{+45} - I_{-45},\quad
 S_3 = I_{\circlearrowleft} - I_{\circlearrowright}.
 $$
+:::
 
 For a pure state $S_1^2 + S_2^2 + S_3^2 = S_0^2$, and the **degree of
 polarisation** $\sqrt{S_1^2 + S_2^2 + S_3^2}/S_0$ is one; for unpolarised
@@ -147,8 +153,9 @@ $2\,\mathrm{Im}(E_x^*E_y)$, which the measurement is compared with.
 
 ### A chain of polarisers
 
-Crossed polarisers block everything. Put $N$ polarisers between them,
-each turned by $\pi/(2N)$ from the one before. Each passes $\cos^2(\pi/2N)$
+Crossed polarisers block everything. Behind a first polariser, put $N$ more,
+each turned by $\pi/(2N)$ from the one before, so that the last is crossed
+with the first. Each passes $\cos^2(\pi/2N)$
 of the light that reaches it, so the chain passes
 
 $$
@@ -162,6 +169,13 @@ how a twisted liquid crystal turns the polarisation of a screen.
 
 ### Wave plates and their wavelength
 
+A wave plate is a slab of a crystal with two refractive indices, such as the
+calcite of the previous lesson's assumptions or quartz: which index a
+component of the field meets depends on its direction in the crystal. The
+component along the **fast axis** meets the smaller index and travels faster.
+Behind the slab the two components differ in path by the difference of the
+indices times the thickness of the slab.
+
 A quarter-wave plate has $\Gamma = \pi/2$ at its design wavelength
 $\lambda_0$, and turns light polarised at $45^\circ$ to its axis into
 circular light: $S_3/S_0 = \sin\Gamma = 1$. The phase is a path difference
@@ -169,7 +183,8 @@ divided by the wavelength, $\Gamma(\lambda) = \Gamma_0\lambda_0/\lambda$, so
 at another wavelength the light is elliptical. A **zero-order** plate has
 $\Gamma_0 = \pi/2$; a cheaper, thicker **multi-order** plate has
 $\Gamma_0 = 2\pi m + \pi/2$, which is the same phase at $\lambda_0$ and
-changes $m$ times faster with the wavelength.
+changes $4m + 1$ times faster with the wavelength ($21$ times for the plate of
+order $m = 5$ below).
 
 ## Code
 
@@ -234,7 +249,7 @@ excerpt(experiment.transmitted)
 
 ```{python}
 #| echo: false
-excerpt(experiment.malus_run)
+excerpt(experiment.malus_run, lines=(5, 12), digest="d48d2209392f")
 ```
 
 ```{python}
@@ -244,17 +259,17 @@ result.table("malus-run")
 ```
 
 ```{python}
-#| echo: false
-excerpt(experiment.draw_malus)
-```
-
-```{python}
 #| label: fig-malus
 #| echo: false
 #| fig-cap: "The intensity behind an analyser, as a dimensionless fraction of the incident intensity, against its angle to the polarisation of the light, from zero to one hundred eighty degrees; the intensity axis is linear in the top panel and logarithmic in the bottom one. The curves are Malus's law for an ideal and for a leaky analyser, the markers the intensity measured from the sampled field. On the logarithmic scale the leaky analyser never goes dark: crossed, it passes its leak."
 #| fig-alt: "Two stacked panels of the transmitted intensity, a dimensionless fraction of the incident, against the analyser angle from zero to one hundred eighty degrees. On the linear top panel a single cosine-squared curve falls from one to zero at ninety degrees and rises back to one; markers of both analysers lie on it. On the bottom panel, whose intensity axis is logarithmic, the solid ideal curve plunges towards zero at ninety degrees, while the dashed leaky curve and its square markers level off at a floor."
 #| fig-status: simulated
 result.show("fig-malus")
+```
+
+```{python}
+#| echo: false
+source_link(experiment.draw_malus, figure=True)
 ```
 
 [The intensity behind an analyser at the angle $\theta$ to linearly
@@ -267,7 +282,8 @@ The largest difference from the closed forms is `{python} result["malus-gap"]`,
 round-off. On a linear scale the two analysers look the same; the leak shows
 only near the crossing, where the ideal analyser goes to zero and the leaky one
 stays at its leak. That floor is what limits a real measurement near the dark
-position. The data are simulated, and the check is the two closed forms.
+position. The data in this lesson are simulated, and each check is against a
+closed form.
 
 ### Unpolarised light
 
@@ -277,7 +293,7 @@ $90^\circ$, and then two crossed ones.
 
 ```{python}
 #| echo: false
-excerpt(experiment.unpolarised_run)
+excerpt(experiment.unpolarised_run, lines=(5, 28), digest="f0726bb75f96")
 ```
 
 ```{python}
@@ -297,8 +313,8 @@ errors of the closed forms. The degree of polarisation of the ensemble,
 measured with the six analysers, is `{python} result["ensemble-degree"]`; for a finite
 ensemble it is not zero but of the order of one over the square root of its
 size, `{python} result["ensemble-scale"]`. Two crossed polarisers block every state, so
-that case has no spread and is exact. The data are simulated, with a fixed
-seed, and the check is the closed forms.
+that case has no spread and is exact. The ensemble is drawn with a fixed
+seed, so the run is the same every time.
 
 ### A chain of polarisers
 
@@ -307,7 +323,7 @@ angle to the light, for every $N$ from one to sixty.
 
 ```{python}
 #| echo: false
-excerpt(experiment.chain_run)
+excerpt(experiment.chain_run, lines=(5, 15), digest="595d27a152e9")
 ```
 
 ```{python}
@@ -325,14 +341,18 @@ result.table("chain-run")
 result.show("fig-polariser-chain")
 ```
 
+```{python}
+#| echo: false
+source_link(experiment.draw_polariser_chain, figure=True)
+```
+
 [A chain of $N$ ideal polarisers that turns linear light by a right angle in
 equal steps transmits $\cos^{2N}(\pi/2N)$ of it.]{.claim
 type="numerically-verified" scope="ideal polarisers, from one to sixty"
 evidence="chain-run"}
 The largest difference is `{python} result["chain-gap"]`. One polariser at a
 right angle blocks everything; two pass `{python} result["chain-two"]`, and sixty
-pass `{python} result["chain-sixty"]`. The data are simulated, and the check is
-the closed form.
+pass `{python} result["chain-sixty"]`.
 
 ### Stokes parameters from six analysers
 
@@ -340,7 +360,7 @@ Five states of unit intensity are measured with the six analysers.
 
 ```{python}
 #| echo: false
-excerpt(experiment.stokes_run)
+excerpt(experiment.stokes_run, lines=(5, 23), digest="4e96a03c904c")
 ```
 
 ```{python}
@@ -356,8 +376,7 @@ evidence="stokes-run"}
 The largest difference is `{python} result["stokes-gap"]`. Each pure state has a
 degree of polarisation of one; the linear states have $S_3 = 0$ and the
 circular ones $S_1 = S_2 = 0$, and the elliptical state shares its power
-between the three. The data are simulated, and the check is the closed
-forms.
+between the three.
 
 ### A quarter-wave plate at other wavelengths
 
@@ -378,18 +397,13 @@ excerpt(experiment.circular_degree)
 
 ```{python}
 #| echo: false
-excerpt(experiment.wave_plate_run)
+excerpt(experiment.wave_plate_run, lines=(5, 15), digest="5dc9cbca6b29")
 ```
 
 ```{python}
 #| label: wave-plate-run
 #| echo: false
 result.table("wave-plate-run")
-```
-
-```{python}
-#| echo: false
-excerpt(experiment.draw_wave_plate)
 ```
 
 ```{python}
@@ -401,6 +415,11 @@ excerpt(experiment.draw_wave_plate)
 result.show("fig-wave-plate")
 ```
 
+```{python}
+#| echo: false
+source_link(experiment.draw_wave_plate, figure=True)
+```
+
 [Behind a quarter-wave plate of retardance $\Gamma(\lambda) = \Gamma_0\lambda_0/\lambda$,
 light polarised at $45^\circ$ to its axis has the degree of circular
 polarisation $\sin\Gamma(\lambda)$.]{.claim type="numerically-verified"
@@ -409,8 +428,17 @@ evidence="wave-plate-run"}
 The largest difference is `{python} result["plate-gap"]`. Across the visible
 the zero-order plate stays above `{python} result["zero-worst"]`, while the
 multi-order plate reaches `{python} result["multi-worst"]`: the opposite circular
-state. A multi-order plate works only near its design wavelength. The data
-are simulated, and the check is the sine of the retardance.
+state. A multi-order plate works only near its design wavelength.
+
+The sunglasses of the opening behave as the matrices say. Two crossed pairs
+go dark because the second passes only the part of the field along its axis,
+and the first left none there. A third pair between them, turned halfway,
+passes half of what reaches it, and the light it passes has a part along the
+last axis again: a quarter of the light that left the first pair gets through,
+as the chain of polarisers gives for two turns of half a right angle. Real
+elements set the limits: a polarising film leaks a little across its axis,
+so crossed pairs are never quite dark, and a wave plate does its job only
+near the wavelength it was made for.
 
 ## Limits {#limits}
 

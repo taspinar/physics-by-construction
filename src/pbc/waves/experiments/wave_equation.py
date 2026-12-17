@@ -235,21 +235,22 @@ def draw_cfl(runs) -> Figure:
     numbers."""
     with figure_style():
         fig, ax = plt.subplots(figsize=figsize("line", legend=5))
-        # The yellow of before (#c9a227, 2.4:1 against the plate) is the
-        # next palette colour not used here (S3).
-        for c, colour in zip(
+        # Palette colours only, and a line style for each number, so that the
+        # two flat lines (0.9 and 1) are told apart without colour (F160 B04).
+        for c, colour, style in zip(
             (0.9, 1.0, 1.02, 1.1, 1.5),
             (
-                "#4a7ab5",
+                FIGURE_COLOURS[2],
                 FIGURE_COLOURS[0],
                 FIGURE_COLOURS[3],
-                "#d9622b",
+                FIGURE_COLOURS[4],
                 FIGURE_COLOURS[1],
             ),
+            (":", "--", "-", "-.", "-"),
             strict=True,
         ):
             size = np.max(np.abs(runs[c].u), axis=1) / 1e-10
-            ax.semilogy(size, color=colour, label=f"C = {c}")
+            ax.semilogy(size, color=colour, linestyle=style, label=f"C = {c}")
         ax.set_xlabel("step")
         ax.set_ylabel("largest value\n(units of the start)")
         # Five entries: under the plot, in one column.

@@ -28,7 +28,7 @@ lesson:
 
 ```{python}
 #| echo: false
-from pbc.authoring import excerpt, lesson_header, reproduce_this
+from pbc.authoring import excerpt, lesson_header, reproduce_this, source_link
 from pbc.waves import modes, sound
 from pbc.waves.experiments import sound_and_the_doppler_effect as experiment
 
@@ -49,7 +49,8 @@ hear when the source or the listener moves? The pipe is computed on a grid and
 the frequencies are read from the simulation. The motion is computed from the
 moment at which each crest of the wave leaves the source, which does not use
 the formula of the shift, and the heard frequency is counted from the signal.
-The formulas are in the lesson to be compared with. Nothing here records a
+The formulas of the shift are derived as well, and the computed frequencies are
+compared with them. Nothing here records a
 sound or needs a microphone; the lesson is numerical, and its checks are the
 analytic limits.
 
@@ -212,7 +213,7 @@ excerpt(experiment, region="setup")
 
 ```{python}
 #| echo: false
-excerpt(experiment.pipe_run)
+excerpt(experiment.pipe_run, lines=(5, 43), digest="1410a231fb44")
 ```
 
 ```{python}
@@ -231,8 +232,7 @@ chosen tolerance of `{python} result["pipe-tolerance"]` per cent. The lowest
 resonance of the closed pipe is `{python} result["closed-lowest"]` Hz, half that of
 the open one at `{python} result["open-lowest"]` Hz, and its next resonance is
 `{python} result["closed-ratio"]` times the lowest, the odd
-multiple that a closed pipe has in place of the even one. The data are simulated, and the
-check is the analytic frequency.
+multiple that a closed pipe has in place of the even one.
 
 ### Sweeping the frequency of a push
 
@@ -243,7 +243,7 @@ recorded, for many values of $\Omega$. The grid has forty cells.
 
 ```{python}
 #| echo: false
-excerpt(experiment.sweep_run)
+excerpt(experiment.sweep_run, lines=(5, 48), digest="64e60ee7c22f")
 ```
 
 ```{python}
@@ -253,17 +253,17 @@ result.table("sweep-run")
 ```
 
 ```{python}
-#| echo: false
-excerpt(experiment.draw_sweep)
-```
-
-```{python}
 #| label: fig-sweep
 #| echo: false
 #| fig-cap: "The largest pressure in a closed pipe during a tenth of a second of driving, against the driving frequency. Peaks stand at the analytic resonances, marked by dashed lines, and the response between them is small."
-#| fig-alt: "Line plot of the response against driving frequency from sixty to nine hundred hertz. Four sharp peaks rise from a low background, near one hundred, three hundred twenty, five hundred forty and seven hundred fifty hertz. Dashed vertical lines mark the analytic resonances through the tops of the peaks."
+#| fig-alt: "Line plot of the response against driving frequency from sixty to about eight hundred hertz. Four sharp peaks rise from a low background, near one hundred, three hundred twenty, five hundred forty and seven hundred fifty hertz. Dashed vertical lines mark the analytic resonances through the tops of the peaks."
 #| fig-status: simulated
 result.show("fig-sweep")
+```
+
+```{python}
+#| echo: false
+source_link(experiment.draw_sweep, figure=True)
 ```
 
 [A pipe driven at a range of frequencies answers at its resonances, the
@@ -292,29 +292,15 @@ the frequency is counted from the zero crossings.
 excerpt(experiment, region="doppler")
 ```
 
-```{python}
-#| echo: false
-excerpt(experiment.at_rest)
-```
+Four one-line helpers of the experiment set up each case: `source_moving`
+and `observer_moving` give the position of the moving one against the time,
+starting at the stated distance and moving at the given speed, `at_rest` keeps
+the other at the origin, and `heard` counts the frequency of the received
+signal from its zero crossings with `measured_frequency`.
 
 ```{python}
 #| echo: false
-excerpt(experiment.source_moving)
-```
-
-```{python}
-#| echo: false
-excerpt(experiment.observer_moving)
-```
-
-```{python}
-#| echo: false
-excerpt(experiment.heard)
-```
-
-```{python}
-#| echo: false
-excerpt(experiment.doppler_run)
+excerpt(experiment.doppler_run, lines=(4, 11), digest="67aa25fe8d65")
 ```
 
 ```{python}
@@ -324,17 +310,17 @@ result.table("doppler-run")
 ```
 
 ```{python}
+#| label: fig-doppler
 #| echo: false
-excerpt(experiment.draw_doppler)
+#| fig-cap: "The ratio of the heard frequency to the emitted one against the speed of the source (solid line, circles) or of the listener (dashed line, squares) as a fraction of the speed of sound. The lines are the formulas and the markers are computed from the moment of emission. The two cases coincide at small speeds and part at large ones."
+#| fig-alt: "Plot of the frequency ratio against the speed as a fraction of the speed of sound, from minus point four to plus point four. Two rising curves, a solid one for the source that bends upward faster at positive speed, and a dashed one for the listener that is a straight line. Markers lie on both curves. A dotted line shows the first-order straight line, one plus the speed fraction, tangent to both at zero."
+#| fig-status: simulated
+result.show("fig-doppler")
 ```
 
 ```{python}
-#| label: fig-doppler
 #| echo: false
-#| fig-cap: "The ratio of the heard frequency to the emitted one against the speed of the source (blue) or of the listener (red) as a fraction of the speed of sound. The curves are the formulas and the markers are computed from the moment of emission. They coincide at small speeds and part at large ones."
-#| fig-alt: "Plot of the frequency ratio against the speed as a fraction of the speed of sound, from minus point four to plus point four. Two rising curves, one for the source that bends upward faster at positive speed, one for the listener that is a straight line. Markers lie on both curves. A dotted line shows the first-order straight line, one plus the speed fraction, tangent to both at zero."
-#| fig-status: simulated
-result.show("fig-doppler")
+source_link(experiment.draw_doppler, figure=True)
 ```
 
 [The frequency heard from a moving source follows $f_0 c/(c - v_s)$, and the
@@ -350,7 +336,17 @@ the source gives `{python} result["source-fastest"]` Hz and the listener
 two is the same. The medium
 decides which of the two moves. At small speeds the two curves and the straight
 line of the first order are the same within the thickness of the line, as the
-figure shows. The data are simulated, and the check is the two formulas.
+figure shows.
+
+The two questions of the opening have their answers. A pipe answers at the
+frequencies whose standing wave fits its ends: whole multiples of $c/2L$ for
+a pipe open at both ends, odd multiples of $c/4L$ for one closed at an end,
+which is why covering the holes of a flute, making the air column longer,
+lowers its note. A siren sounds higher while it approaches and lower while it
+recedes, because its motion changes the spacing of the crests in the air, and
+the drop in pitch as it passes is the step between the two. A listener who
+moves instead hears a different shift at the same relative speed, because the
+air is the reference for both.
 
 ## Limits {#limits}
 

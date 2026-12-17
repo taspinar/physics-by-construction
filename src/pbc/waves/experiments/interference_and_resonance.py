@@ -17,7 +17,7 @@ from matplotlib.figure import Figure
 
 from pbc.authoring import FIGURE_COLOURS
 from pbc.experiment import Experiment, main
-from pbc.figure_language import LINE, figsize, figure_style, finish
+from pbc.figure_language import LINE, TEXT, figsize, figure_style, finish
 from pbc.waves.modes import (
     centroid,
     measured_frequency,
@@ -84,16 +84,23 @@ def superposition():
 def draw_superposition(x, both) -> Figure:
     """The two pulses at four times, shifted for each time."""
     times = [0.0, 0.0025, 0.004, 0.0045]
-    fig, ax = plt.subplots(figsize=(6.4, 4.2))
-    for row, t in enumerate(times):
-        j = int(np.argmin(np.abs(both.t - t)))
-        ax.plot(x, both.u[j] - 2.4 * row, color="#00429d")
-        ax.text(1.02, -2.4 * row, f"{both.t[j] * 1000:.1f} ms", va="center")
-    ax.set_xlabel("position (m)")
-    ax.set_ylabel("displacement, shifted for each time")
-    ax.set_yticks([])
-    ax.set_xlim(0, 1.15)
-    return fig
+    with figure_style():
+        fig, ax = plt.subplots(figsize=figsize("line"))
+        for row, t in enumerate(times):
+            j = int(np.argmin(np.abs(both.t - t)))
+            ax.plot(x, both.u[j] - 2.4 * row, color=FIGURE_COLOURS[0])
+            ax.text(
+                1.02,
+                -2.4 * row,
+                f"{both.t[j] * 1000:.1f} ms",
+                va="center",
+                fontsize=TEXT["note"],
+            )
+        ax.set_xlabel("position (m)")
+        ax.set_ylabel("displacement, shifted\nfor each time\n(arbitrary units)")
+        ax.set_yticks([])
+        ax.set_xlim(0, 1.15)
+    return finish(fig)
 
 
 def modes_run(experiment: Experiment):

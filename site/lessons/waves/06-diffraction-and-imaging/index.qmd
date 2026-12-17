@@ -33,7 +33,7 @@ lesson:
 
 ```{python}
 #| echo: false
-from pbc.authoring import excerpt, lesson_header, reproduce_this
+from pbc.authoring import excerpt, lesson_header, reproduce_this, source_link
 from pbc.waves import diffraction
 from pbc.waves.experiments import diffraction_and_imaging as experiment
 
@@ -55,9 +55,9 @@ sources. No formula of a
 pattern is used; the formulas for the zeros and the maxima are compared with
 afterwards. The lesson then turns to what diffraction does to an instrument:
 it sets the smallest angle a telescope can separate and the closest
-wavelengths a grating can tell apart. Gratings return in a planned
-measured-data lab of this course, which is to infer a grating from a
-photograph of its pattern.
+wavelengths a grating can tell apart. A measured pattern comes at the end of
+the course, in the Lycopodium diffraction lab: the halo of a laser beam
+behind a layer of spores, whose rings give the size of the spores.
 
 ## Assumptions
 
@@ -239,18 +239,13 @@ excerpt(experiment.located)
 
 ```{python}
 #| echo: false
-excerpt(experiment.slits_run)
+excerpt(experiment.slits_run, lines=(5, 30), digest="571749b56706")
 ```
 
 ```{python}
 #| label: slits-run
 #| echo: false
 result.table("slits-run")
-```
-
-```{python}
-#| echo: false
-excerpt(experiment.draw_slits)
 ```
 
 ```{python}
@@ -262,6 +257,11 @@ excerpt(experiment.draw_slits)
 result.show("fig-slits")
 ```
 
+```{python}
+#| echo: false
+source_link(experiment.draw_slits, figure=True)
+```
+
 [The zeros of the sum of wavelets of one slit and of two slits lie at
 $m\lambda/a$ and $(m + \tfrac12)\lambda/d$ in $\sin\theta$, and the principal
 maxima of a grating at $m\lambda/d$, shifted only by a small fraction of
@@ -270,13 +270,18 @@ type="numerically-verified"
 scope="the far field of long slits, scalar waves, red light"
 evidence="slits-run"}
 The relative difference of the zeros is `{python} result["zero-gap"]`,
-within the chosen tolerance of `{python} result["zero-tolerance"]`. The maxima of
+within the chosen tolerance of `{python} result["zero-tolerance"]`. That
+agreement is exact whatever the number of pieces, because the sum over equal
+pieces is a geometric series with these very zeros: it checks the program and
+the search, not a limit of ever finer pieces. The physics of the envelope
+shows in the maxima of the grating. The maxima of
 the grating are pulled towards the centre by up to `{python} result["grating-shift"]`
 per cent of their width, because the envelope of one slit falls across each
 peak: a real effect, which a measurement of the orders of a grating has to
 allow for. At the fourth order the intensity is `{python} result["missing-order"]`
-of the centre, since the slits are a quarter of the period wide. The data are
-simulated, and the check is the closed forms.
+of the centre, since the slits are a quarter of the period wide. The patterns
+of this lesson are computed, not measured, and each check is against a
+closed form.
 
 ### The fringes on a screen
 
@@ -285,7 +290,7 @@ The zeros of the two slits are placed on a flat screen at the distance
 
 ```{python}
 #| echo: false
-excerpt(experiment.spacing_run)
+excerpt(experiment.spacing_run, lines=(4, 14), digest="e721b5296c52")
 ```
 
 ```{python}
@@ -301,8 +306,7 @@ evidence="spacing-run"}
 The mean spacing is `{python} result["spacing"]` mm, against
 $\lambda L/d =$ `{python} result["paraxial"]` mm, a difference of
 `{python} result["spacing-gap"]` per cent. The difference is that of the small-angle
-form; it grows as the square of the angle for fringes further out. The data
-are simulated, and the check is the formula.
+form; it grows as the square of the angle for fringes further out.
 
 ### The resolution of a telescope
 
@@ -317,18 +321,13 @@ excerpt(experiment, region="imaging")
 
 ```{python}
 #| echo: false
-excerpt(experiment.airy_run)
+excerpt(experiment.airy_run, lines=(5, 16), digest="09fd49fda6e3")
 ```
 
 ```{python}
 #| label: airy-run
 #| echo: false
 result.table("airy-run")
-```
-
-```{python}
-#| echo: false
-excerpt(experiment.draw_airy_rayleigh)
 ```
 
 ```{python}
@@ -340,6 +339,11 @@ excerpt(experiment.draw_airy_rayleigh)
 result.show("fig-airy-rayleigh")
 ```
 
+```{python}
+#| echo: false
+source_link(experiment.draw_airy_rayleigh, figure=True)
+```
+
 [The first zero of the Airy pattern, computed from its radial integral, is
 at $1.21967\,\lambda/D$, and two points at that separation give an image whose
 centre is below its peaks.]{.claim type="numerically-verified"
@@ -349,7 +353,7 @@ The zero is at `{python} result["airy-zero"]` $\lambda/D$, against
 `{python} result["airy-closed"]`. At the Rayleigh separation the centre of the image is
 `{python} result["rayleigh-dip"]` of its peak. At smaller separations the dip shrinks
 and then vanishes; there is no sharp limit, which is why the criterion is a
-convention. The data are simulated, and the check is the zero of $J_1$.
+convention.
 
 ### Separating the sodium doublet
 
@@ -369,18 +373,13 @@ excerpt(experiment.doublet_image)
 
 ```{python}
 #| echo: false
-excerpt(experiment.doublet_run)
+excerpt(experiment.doublet_run, lines=(4, 13), digest="1ed523cd64dd")
 ```
 
 ```{python}
 #| label: doublet-run
 #| echo: false
 result.table("doublet-run")
-```
-
-```{python}
-#| echo: false
-excerpt(experiment.draw_doublet)
 ```
 
 ```{python}
@@ -392,6 +391,11 @@ excerpt(experiment.draw_doublet)
 result.show("fig-doublet")
 ```
 
+```{python}
+#| echo: false
+source_link(experiment.draw_doublet, figure=True)
+```
+
 [A grating separates two wavelengths in the order $m$ when $mN$ reaches
 $\lambda/\Delta\lambda$.]{.claim type="numerically-verified"
 scope="the sodium doublet, the first order, three numbers of lit slits"
@@ -399,8 +403,7 @@ evidence="doublet-run"}
 The doublet needs $\lambda/\Delta\lambda =$ `{python} result["needed"]` slits in the
 first order. With that number the intensity between the lines falls to
 `{python} result["dip-limit"]` of the peaks, the same kind of dip as Rayleigh's; with
-fewer there is none, and with more the lines separate fully. The data are
-simulated, and the check is the resolving power.
+fewer there is none, and with more the lines separate fully.
 
 ### How far is far
 
@@ -410,7 +413,7 @@ compared with the far-field pattern.
 
 ```{python}
 #| echo: false
-excerpt(experiment.fraunhofer_run)
+excerpt(experiment.fraunhofer_run, lines=(5, 31), digest="49133e4eda08")
 ```
 
 ```{python}
@@ -420,17 +423,17 @@ result.table("fraunhofer-run")
 ```
 
 ```{python}
-#| echo: false
-excerpt(experiment.draw_fraunhofer_limit)
-```
-
-```{python}
 #| label: fig-fraunhofer-limit
 #| echo: false
 #| fig-cap: "The largest departure of the pattern at a finite distance from the far-field pattern, both intensities relative to the centre, against the Fresnel number, log-log; both axes are dimensionless. It falls as the square of the Fresnel number; the dotted reference line of slope two is drawn above the points."
 #| fig-alt: "Log-log plot of the largest departure of the intensity, relative to the centre and dimensionless, against the dimensionless Fresnel number from one hundredth to one. Markers joined by a line fall along a straight line; a dotted reference line of slope two runs parallel to it, a little above."
 #| fig-status: simulated
 result.show("fig-fraunhofer-limit")
+```
+
+```{python}
+#| echo: false
+source_link(experiment.draw_fraunhofer_limit, figure=True)
 ```
 
 [The pattern at a finite distance departs from the Fraunhofer pattern by
@@ -443,8 +446,17 @@ The fitted slope over the four smallest Fresnel numbers is
 `{python} result["departure-small"]` of the central intensity; at one it is
 `{python} result["departure-one"]` per cent, and the pattern is no longer the far-field
 one. A laser and a slit on a desk are therefore in the far field only for
-narrow slits or a distant wall. The data are simulated, and the check is
-the far-field pattern.
+narrow slits or a distant wall.
+
+The three observations of the opening are one calculation. The laser spot
+behind a slit spreads into patches because the wavelets of the slit cancel in
+the directions $m\lambda/a$, wider apart the narrower the slit. The fine
+curtain is a grating in two directions, whose orders fall at angles that
+depend on the wavelength, so a white street light spreads into a cross of
+colours. The star is the Airy pattern of the telescope's round aperture, a
+disc of a size set by $\lambda/D$ that no polishing removes. All three are
+far-field patterns, which holds for a distant wall, a distant street light,
+and the focus of a lens.
 
 ## Limits {#limits}
 
@@ -457,11 +469,11 @@ the far-field pattern.
   centimetres, the turbulence of the air, not diffraction, sets the limit.
 - **The criteria are conventions.** Rayleigh's criterion and the resolving
   power describe when an eye or a simple reading separates two peaks. A fit
-  of a model to a measured image can separate closer points, if the noise
-  allows it: that is the subject of the next lesson.
-- **Simulated patterns.** Nothing here is measured. A planned measured-data
-  lab of this course is to compare a photographed grating pattern with this
-  model.
+  of a model to a measured image can do better than a criterion read by eye;
+  the next lesson fits a model to a pattern and asks what it can tell.
+- **Simulated patterns.** Nothing here is measured. The Lycopodium
+  diffraction lab at the end of this course compares a photographed halo of
+  spores with the Airy pattern of this lesson.
 
 ::: {.exercise .self-check}
 A slit is made narrower. What happens to the diffraction pattern in the far
@@ -545,8 +557,8 @@ excerpt(experiment.eye)
 
 The smallest angle is `{python} result["eye-arcmin"]` minutes of arc, close to the
 resolution of a sharp eye, and the headlights merge at about
-`{python} result["eye-km"]` km. The spacing of the receptors in the retina is
-matched to this diffraction limit.
+`{python} result["eye-km"]` km. The spacing of the receptors in the fovea,
+the centre of the retina, is close to this diffraction limit.
 :::
 :::
 

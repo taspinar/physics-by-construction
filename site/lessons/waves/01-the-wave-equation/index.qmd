@@ -29,7 +29,7 @@ lesson:
 
 ```{python}
 #| echo: false
-from pbc.authoring import excerpt, lesson_header, reproduce_this
+from pbc.authoring import excerpt, lesson_header, reproduce_this, source_link
 from pbc.waves import wave
 from pbc.waves.experiments import wave_equation as experiment
 
@@ -45,14 +45,11 @@ asks which equation says so, and how a program that knows only values on a
 grid, at discrete times, can reproduce the travelling shape and its
 reflection.
 
-The lesson derives the **wave equation** for a string, turns it into a
-program with centred differences, and then checks the program in the only way
-a numerical method can be trusted: against a case whose exact solution is
-known. Two checks come out of that. The error shrinks as the square of the
-grid spacing, and it is not allowed to shrink at all unless the time step
-stays below a limit that depends on the grid, the **CFL limit**. The lesson
-shows the limit, measures how fast the scheme blows up beyond it, and compares
-the rate with a formula.
+A program of this kind can also fail in a way the string never does. Make
+its time step only slightly too long for its grid, and the string fills with a
+zigzag that grows at every step until the numbers overflow. Where that starts,
+and how fast the zigzag grows, can be predicted before the program runs, and
+the prediction is something to check, like the shape of the reflected pulse.
 
 ## Assumptions
 
@@ -85,8 +82,9 @@ the rate with a formula.
 Take a string of mass $\mu$ per unit length under the tension $T$, and let
 $u(x,t)$ be its displacement from rest. A short piece of length
 $\mathrm{d}x$ is pulled at both ends along the string, with the tension $T$.
-When the slope $\partial u/\partial x$ is small, the vertical components of
-the two pulls differ by $T\,\partial^2 u/\partial x^2\,\mathrm{d}x$, and that
+When the slope $\partial u/\partial x$ is small, the vertical component of
+each pull is the tension times the slope at its end, so the two differ by the
+tension times the change of the slope over the piece, $T\,\partial^2 u/\partial x^2\,\mathrm{d}x$, and that
 net force accelerates the mass $\mu\,\mathrm{d}x$ of the piece:
 
 $$
@@ -203,11 +201,18 @@ check.
 ## Code
 
 The scheme is `solve` in `pbc.waves.wave`. It advances the whole field at
-once with array operations and records the field every few steps.
+once with array operations and records the field every few steps. The listing
+shows the first step from the Taylor expansion and the leapfrog loop; it
+leaves out the checks of the arguments and the outside force that `solve` can
+add at every node, which this lesson does not use and the next one does.
 
 ```{python}
 #| echo: false
-excerpt(wave.solve)
+excerpt(
+    wave.solve,
+    lines=[(31, 44), (56, 59), (62, 71), (73, 78)],
+    digest="7122a1963ef0",
+)
 ```
 
 The exact solution and the growth factor are functions too, so that the page
@@ -254,17 +259,17 @@ excerpt(experiment.pulse_run)
 ```
 
 ```{python}
-#| echo: false
-excerpt(experiment.draw_pulse_reflections)
-```
-
-```{python}
 #| label: fig-pulse-reflections
 #| echo: false
 #| fig-cap: "The bump splits into two halves that run apart, and the one that reaches the fixed end at the right comes back turned upside down. Solid lines are the computed field at five times, dashed lines the exact solution, which they cover."
 #| fig-alt: "Five stacked curves of displacement against position along a string from zero to one metre. The top curve is a single bump near the left. Below it the bump has split in two halves that move apart, then the right half reaches the right end and a half of opposite sign, pointing down, appears to come back from it."
 #| fig-status: simulated
 result.show("fig-pulse-reflections")
+```
+
+```{python}
+#| echo: false
+source_link(experiment.draw_pulse_reflections, figure=True)
 ```
 
 [The computed field follows the exact solution of d'Alembert with a mirror
@@ -274,8 +279,9 @@ evidence="pulse-run"}
 The largest difference between the computed and the exact displacement, over
 the five times shown, is `{python} result["worst"]` in units of the pulse height.
 The pulse that arrives at the right end is turned upside down, which the
-figure shows and the sign of the continuation explains. The data are simulated;
-the check is the exact solution.
+figure shows and the sign of the continuation explains. The data in this
+lesson are simulated, and each check is against an exact solution or a
+formula.
 
 ### The error falls as the square of the spacing
 
@@ -284,7 +290,9 @@ The order is measured: halve the cell, keep the Courant number, compute the
 same time again, and compare the errors. The time is chosen so that the pulse
 has been reflected once. The comparison is made for the pulse and for a
 standing mode, the smooth shape $\sin(3\pi x/L)$, whose exact solution is a
-cosine in time.
+cosine in time. `final_error` runs the solver on one grid to the chosen time
+and returns the largest difference from the exact solution, which
+`pulse_reference` and `mode_reference` take from `pbc.waves.wave`.
 
 ```{python}
 #| echo: false
@@ -298,33 +306,13 @@ excerpt(experiment.final_error)
 
 ```{python}
 #| echo: false
-excerpt(experiment.pulse_reference)
-```
-
-```{python}
-#| echo: false
-excerpt(experiment.mode_shape)
-```
-
-```{python}
-#| echo: false
-excerpt(experiment.mode_reference)
-```
-
-```{python}
-#| echo: false
-excerpt(experiment.convergence)
+excerpt(experiment.convergence, lines=(1, 15), digest="a048c3ccf3d8")
 ```
 
 ```{python}
 #| label: convergence
 #| echo: false
 result.table("convergence")
-```
-
-```{python}
-#| echo: false
-excerpt(experiment.draw_convergence)
 ```
 
 ```{python}
@@ -336,6 +324,11 @@ excerpt(experiment.draw_convergence)
 result.show("fig-convergence")
 ```
 
+```{python}
+#| echo: false
+source_link(experiment.draw_convergence, figure=True)
+```
+
 [The error of the scheme falls as the second power of the grid spacing at a
 fixed Courant number.]{.claim type="numerically-verified"
 scope="a pulse and a standing mode, fixed ends, Courant number one half, grids of fifty to eight hundred cells"
@@ -345,8 +338,7 @@ three finest grids, and `{python} result["mode-order"]` for the mode. The pulse
 at the coarsest grid is still outside the regime where the Taylor expansion
 holds, because a cell is not small compared with the width of the pulse; the
 table shows the error of the pulse falling by less than a factor of four
-there. The check is the exact solution, and the order is a measured one: it
-is the slope of a fitted line, with the finite range of grids it was fitted
+there. The order is a measured one: it is the slope of a fitted line, with the finite range of grids it was fitted
 on.
 
 ### The CFL limit
@@ -365,7 +357,7 @@ excerpt(experiment, region="courants")
 
 ```{python}
 #| echo: false
-excerpt(experiment.cfl_run)
+excerpt(experiment.cfl_run, lines=(1, 16), digest="da02f36a216a")
 ```
 
 ```{python}
@@ -375,17 +367,17 @@ result.table("cfl-run")
 ```
 
 ```{python}
+#| label: fig-cfl
 #| echo: false
-excerpt(experiment.draw_cfl)
+#| fig-cap: "The largest value of the field at each step, in units of its starting size, for five Courant numbers. Up to one it stays at the level of the start; above one it grows by a fixed factor per step, a straight line on this logarithmic scale."
+#| fig-alt: "Semi-logarithmic plot of the largest value of the field against the step number, from zero to forty. Lines for the Courant numbers zero point nine and one are flat. Lines for one point zero two, one point one and one point five rise as straight lines, steeper for the larger number, and reach many orders of magnitude above the start."
+#| fig-status: simulated
+result.show("fig-cfl")
 ```
 
 ```{python}
-#| label: fig-cfl
 #| echo: false
-#| fig-cap: "The largest value of the field at each step, in units of its starting size, for four Courant numbers. Up to one it stays at the level of the start; above one it grows by a fixed factor per step, a straight line on this logarithmic scale."
-#| fig-alt: "Semi-logarithmic plot of the largest value of the field against the step number, from zero to forty. Lines for the Courant numbers one half and one are flat. Lines for one point zero two, one point one and one point five rise as straight lines, steeper for the larger number, and reach many orders of magnitude above the start."
-#| fig-status: simulated
-result.show("fig-cfl")
+source_link(experiment.draw_cfl, figure=True)
 ```
 
 [Up to a Courant number of one the field stays at the size of its start; above

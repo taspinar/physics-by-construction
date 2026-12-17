@@ -18,7 +18,7 @@ from matplotlib.figure import Figure
 
 from pbc.authoring import FIGURE_COLOURS
 from pbc.experiment import Experiment, main
-from pbc.figure_language import figsize, figure_style, finish
+from pbc.figure_language import LINE, figsize, figure_style, finish
 from pbc.waves.modes import measured_frequency, spectrum_peaks, triangle
 from pbc.waves.sound import (
     SPEED_OF_SOUND,
@@ -173,13 +173,16 @@ def sweep_run(experiment: Experiment):
 
 def draw_sweep(frequencies, response, closed) -> Figure:
     """The response of the closed pipe against the driving frequency."""
-    fig, ax = plt.subplots(figsize=(6.4, 3.6))
-    ax.plot(frequencies, response, color="#00429d")
-    for f in closed:
-        ax.axvline(f, color="#93003a", linestyle="--", linewidth=0.8)
-    ax.set_xlabel("driving frequency (Hz)")
-    ax.set_ylabel("largest pressure in the pipe (arbitrary units)")
-    return fig
+    with figure_style():
+        fig, ax = plt.subplots(figsize=figsize("line"))
+        ax.plot(frequencies, response, color=FIGURE_COLOURS[0])
+        for f in closed:
+            ax.axvline(
+                f, color=FIGURE_COLOURS[1], linestyle="--", linewidth=LINE["axis"]
+            )
+        ax.set_xlabel("driving frequency (Hz)")
+        ax.set_ylabel("largest pressure in\nthe pipe (arbitrary units)")
+    return finish(fig)
 
 
 def at_rest(t):
@@ -254,6 +257,7 @@ def draw_doppler(speeds, from_source, from_observer) -> Figure:
             v / SOUND,
             [observer_shift(F0, SOUND, s) / F0 for s in v],
             color=FIGURE_COLOURS[1],
+            linestyle="--",
             label="listener: formula",
         )
         ax.plot(

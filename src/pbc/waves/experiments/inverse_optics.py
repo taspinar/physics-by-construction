@@ -191,31 +191,41 @@ def draw_pulls(pulls) -> Figure:
     """Histograms of the pulls with the unit normal."""
     x = np.linspace(-4, 4, 401)
     normal = np.exp(-(x**2) / 2) / np.sqrt(2 * np.pi)
-    fig, axes = plt.subplots(1, 2, figsize=(7.2, 3.0), sharey=True)
-    for ax, i, name, colour, hatch in zip(
-        axes,
-        (0, 1),
-        ("width", "separation"),
-        FIGURE_COLOURS[:2],
-        ("", "//"),
-        strict=True,
-    ):
-        ax.hist(
-            pulls[:, i],
-            bins=np.linspace(-4, 4, 17),
-            density=True,
-            color=colour,
-            alpha=0.35,
-            hatch=hatch,
-            edgecolor=colour,
-            label=f"pulls of the {name}",
+    with figure_style():
+        # Two panels stacked, never side by side (the figure language).
+        fig, axes = plt.subplots(
+            2, 1, figsize=figsize("pair", legend=1), sharex=True, sharey=True
         )
-        ax.plot(x, normal, color=FIGURE_COLOURS[2], linestyle="--", label="unit normal")
-        ax.set_xlabel("pull (estimate - used) / standard error,\ndimensionless")
-        ax.legend(fontsize=7, loc="upper left")
-    axes[0].set_ylabel("probability density\n(per unit pull, dimensionless)")
-    fig.tight_layout()
-    return fig
+        for ax, i, name, colour, hatch in zip(
+            axes,
+            (0, 1),
+            ("width", "separation"),
+            FIGURE_COLOURS[:2],
+            ("", "//"),
+            strict=True,
+        ):
+            ax.hist(
+                pulls[:, i],
+                bins=np.linspace(-4, 4, 17),
+                density=True,
+                color=colour,
+                alpha=0.35,
+                hatch=hatch,
+                edgecolor=colour,
+            )
+            ax.plot(
+                x,
+                normal,
+                color=FIGURE_COLOURS[2],
+                linestyle="--",
+                linewidth=LINE["model"],
+                label="unit normal" if i == 0 else None,
+            )
+            ax.set_title(f"pulls of the {name}", loc="left")
+            ax.set_ylabel("probability density\n(per unit pull)")
+        axes[1].set_xlabel("pull: (estimate - used) /\nstandard error, dimensionless")
+        fig.legend(loc="outside lower center", ncols=1)
+    return finish(fig)
 
 
 def degeneracy_run(experiment: Experiment, s, counts, result):
@@ -271,27 +281,33 @@ def draw_degeneracy(s, counts, result) -> Figure:
             grid[i, j] = np.sum(
                 residuals((amplitude, background, w, d), s, counts, lam) ** 2
             )
-    fig, ax = plt.subplots(figsize=(6.4, 3.8))
-    image = ax.pcolormesh(
-        lams * 1e9,
-        seps * 1e6,
-        np.log10(grid - grid.min() + 1.0),
-        cmap="cividis",
-        shading="auto",
-    )
-    fig.colorbar(image, ax=ax, label="log10(chi^2 - smallest + 1), false colour")
-    ax.plot(
-        lams * 1e9,
-        separation * lams / WAVELENGTH * 1e6,
-        color=FIGURE_COLOURS[1],
-        linestyle="--",
-        label="d / lambda as fitted",
-    )
-    ax.set_ylim(seps[0] * 1e6, seps[-1] * 1e6)
-    ax.set_xlabel("assumed wavelength (nm)")
-    ax.set_ylabel("separation d (µm)")
-    ax.legend(fontsize=7, loc="upper left")
-    return fig
+    with figure_style():
+        fig, ax = plt.subplots(figsize=figsize("line", legend=1))
+        image = ax.pcolormesh(
+            lams * 1e9,
+            seps * 1e6,
+            np.log10(grid - grid.min() + 1.0),
+            cmap="cividis",
+            shading="auto",
+        )
+        fig.colorbar(
+            image,
+            ax=ax,
+            label=r"$\log_{10}(\chi^2 - \chi^2_{\min} + 1)$," "\nfalse colour",
+        )
+        ax.plot(
+            lams * 1e9,
+            separation * lams / WAVELENGTH * 1e6,
+            color=FIGURE_COLOURS[1],
+            linestyle="--",
+            linewidth=LINE["model"],
+            label=r"$d/\lambda$ as fitted",
+        )
+        ax.set_ylim(seps[0] * 1e6, seps[-1] * 1e6)
+        ax.set_xlabel("assumed wavelength (nm)")
+        ax.set_ylabel("separation d (µm)")
+        fig.legend(loc="outside lower center", ncols=1)
+    return finish(fig)
 
 
 def mirror_run(experiment: Experiment):

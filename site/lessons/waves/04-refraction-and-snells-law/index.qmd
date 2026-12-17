@@ -31,7 +31,7 @@ lesson:
 
 ```{python}
 #| echo: false
-from pbc.authoring import excerpt, lesson_header, reproduce_this
+from pbc.authoring import excerpt, lesson_header, reproduce_this, source_link
 from pbc.waves import refraction
 from pbc.waves.experiments import refraction_and_snells_law as experiment
 
@@ -67,8 +67,8 @@ course. Each result is then compared with the formula.
    a metal, has a complex index and the Fresnel amplitudes change.
 3. **Non-magnetic, isotropic media.** The magnetic permeability is that of
    vacuum and the index is the same for every direction of the field.
-   A crystal such as calcite has two indices, which is a subject of the next
-   lesson.
+   A crystal such as calcite has two indices, which the wave plates of the
+   next lesson rely on.
 4. **Plane waves and rays.** A ray is the normal of a plane wavefront, and
    a beam is wide compared with the wavelength. A beam narrower than a few
    wavelengths diffracts as it goes, which is the subject of a later lesson
@@ -90,7 +90,10 @@ A path that crosses the interface at the point $x$ and is straight in each
 medium takes the time
 
 $$
-T(x) = \frac{1}{c_0}\left(n_1\sqrt{h_1^2 + x^2} + n_2\sqrt{h_2^2 + (D - x)^2}\right).
+\begin{aligned}
+T(x) = \frac{1}{c_0}\Bigl(&n_1\sqrt{h_1^2 + x^2} \\
+&+ n_2\sqrt{h_2^2 + (D - x)^2}\Bigr).
+\end{aligned}
 $$
 
 Fermat's principle says that light follows the path of least time (more
@@ -121,7 +124,8 @@ the light is reflected.
 
 The fields of light obey Maxwell's equations, which at an interface without
 charges or currents require that the components of $\mathbf{E}$ and of
-$\mathbf{H}$ along the surface are the same on both sides. In a
+$\mathbf{H}$ along the surface are the same on both sides. These conditions
+belong to electromagnetism; this lesson uses them without deriving them. In a
 non-magnetic medium the magnetic field of a plane wave is proportional to
 $n$ times its electric field. Let an incident wave of unit amplitude produce
 a reflected wave $r$ and a transmitted wave $t$.
@@ -129,25 +133,46 @@ a reflected wave $r$ and a transmitted wave $t$.
 For light polarised **across** the plane of incidence, called s, the field
 is along the surface, and the two conditions are
 
+::: {.equation-pair}
 $$
-1 + r_s = t_s, \qquad n_1\cos\theta_1\,(1 - r_s) = n_2\cos\theta_2\, t_s .
+1 + r_s = t_s,
 $$
+
+$$
+n_1\cos\theta_1\,(1 - r_s) = n_2\cos\theta_2\, t_s .
+$$
+:::
+
+The minus sign comes from the direction of travel: the electric field, the
+magnetic field, and the direction of a plane wave form a right-handed set, so
+the reflected wave, which travels back, has its magnetic field reversed with
+respect to its electric field.
 
 For light polarised **in** the plane of incidence, called p, the magnetic
 field is along the surface:
 
+::: {.equation-pair}
 $$
-n_1 (1 + r_p) = n_2\, t_p, \qquad \cos\theta_1\,(1 - r_p) = \cos\theta_2\, t_p .
+n_1 (1 + r_p) = n_2\, t_p,
 $$
+
+$$
+\cos\theta_1\,(1 - r_p) = \cos\theta_2\, t_p .
+$$
+:::
 
 Each pair is a linear system of two equations for two unknowns. The program
 solves it at every angle. Solved by hand they give the closed forms
 
+::: {.equation-pair}
 $$
 r_s = \frac{n_1\cos\theta_1 - n_2\cos\theta_2}{n_1\cos\theta_1 + n_2\cos\theta_2},
-\qquad
+$$
+
+$$
 r_p = \frac{n_2\cos\theta_1 - n_1\cos\theta_2}{n_2\cos\theta_1 + n_1\cos\theta_2},
 $$
+:::
 
 with $t_s = 1 + r_s$ and $t_p = n_1(1 + r_p)/n_2$. The reflected power is
 $R = |r|^2$. The transmitted power is $T = (n_2\cos\theta_2)/(n_1\cos\theta_1)\,|t|^2$:
@@ -245,7 +270,7 @@ excerpt(experiment, region="media")
 
 ```{python}
 #| echo: false
-excerpt(experiment.least_time_run)
+excerpt(experiment.least_time_run, lines=(5, 25), digest="a042a7f3c13f")
 ```
 
 ```{python}
@@ -254,10 +279,10 @@ excerpt(experiment.least_time_run)
 result.table("least-time")
 ```
 
-```{python}
-#| echo: false
-excerpt(experiment.draw_refraction)
-```
+The rows from glass into air repeat those from air into glass with the two
+angles exchanged. A path of light can be run backwards: the source and the
+target here are at the same distance from the surface, so the least-time path
+from the target to the source is the same path, travelled the other way.
 
 ```{python}
 #| label: fig-refraction
@@ -266,6 +291,11 @@ excerpt(experiment.draw_refraction)
 #| fig-alt: "Plot of the angle of refraction against the angle of incidence, both from zero to ninety degrees. Two curves for air into water and air into glass rise below the diagonal and flatten towards the right. A third curve for glass into air rises above the diagonal and turns steeply up to ninety degrees at a dotted vertical line marked critical angle. Markers of the least-time paths lie on all three curves."
 #| fig-status: simulated
 result.show("fig-refraction")
+```
+
+```{python}
+#| echo: false
+source_link(experiment.draw_refraction, figure=True)
 ```
 
 [The path of least time across a flat interface refracts by Snell's law:
@@ -280,8 +310,9 @@ the precision with which the minimum of a smooth function can be located, the
 square root of the round-off. The figure shows the paths and the formula
 together. Going from glass into air no path has an angle of incidence beyond
 `{python} result["critical-glass"]` degrees, the critical angle: a path of least
-time to a target in the air never meets the surface more steeply than that.
-The data are simulated, and the check is Snell's law.
+time to a target in the air never meets the surface at a larger angle from
+the normal than that. The data in this lesson are simulated, and each check
+is against a formula or an exact solution.
 
 ### Reflection and transmission
 
@@ -291,7 +322,7 @@ angle is found as the zero of the solved $r_p$ by bisection.
 
 ```{python}
 #| echo: false
-excerpt(experiment.fresnel_run)
+excerpt(experiment.fresnel_run, lines=(6, 50), digest="0306a3a9f722")
 ```
 
 ```{python}
@@ -301,17 +332,17 @@ result.table("fresnel")
 ```
 
 ```{python}
-#| echo: false
-excerpt(experiment.draw_fresnel)
-```
-
-```{python}
 #| label: fig-fresnel
 #| echo: false
 #| fig-cap: "The reflected fraction of the power, a dimensionless number from zero to one, for light polarised across (R_s) and in (R_p) the plane of incidence, against the angle of incidence in degrees, from the solved boundary conditions. From air into glass, R_p vanishes at the Brewster angle. From glass into air, both rise to one at the critical angle and stay there."
 #| fig-alt: "Two stacked panels of the reflected fraction of the power, dimensionless from zero to one, against the angle of incidence in degrees. In the top panel, air into glass, both curves start at a small value at normal incidence; the solid R_s curve rises steadily to one at grazing incidence, the dashed R_p curve first falls to zero at a dotted line marked Brewster angle and then rises to one. In the bottom panel, glass into air, the same shapes are compressed: R_p touches zero at the Brewster line, and both curves jump to one at a dash-dotted line marked critical angle and stay flat at one beyond it."
 #| fig-status: simulated
 result.show("fig-fresnel")
+```
+
+```{python}
+#| echo: false
+source_link(experiment.draw_fresnel, figure=True)
 ```
 
 [The amplitudes solved from the boundary conditions are the Fresnel
@@ -324,8 +355,7 @@ per cent of the light, the faint reflection of a window. The Brewster angle is
 `{python} result["brewster-glass"]` degrees from air and
 `{python} result["brewster-inside"]` degrees from inside the glass. Beyond the critical
 angle the reflected fraction departs from one by `{python} result["total-gap"]`:
-the reflection is total, which is why an optical fibre keeps its light. The
-data are simulated, and the check is the closed forms.
+the reflection is total, which is why an optical fibre keeps its light.
 
 ### A pulse crossing into glass
 
@@ -346,7 +376,7 @@ excerpt(experiment.pulse)
 
 ```{python}
 #| echo: false
-excerpt(experiment.pulse_run)
+excerpt(experiment.pulse_run, lines=(6, 24), digest="978b25cd5071")
 ```
 
 ```{python}
@@ -356,17 +386,17 @@ result.table("pulse-run")
 ```
 
 ```{python}
-#| echo: false
-excerpt(experiment.draw_interface_pulse)
-```
-
-```{python}
 #| label: fig-interface-pulse
 #| echo: false
 #| fig-cap: "A pulse of the electric field that started in air, after it has met glass (shaded): a reflected pulse of opposite sign travels back, and a narrower transmitted pulse travels on. The grid values lie on the exact pulses."
 #| fig-alt: "Line plot of the electric field against position along a line. A dotted bell-shaped pulse at the start sits in the left, unshaded half. After the crossing, a smaller inverted pulse lies in the left half and a narrower upright pulse in the right, shaded half. Grid markers follow the exact solid curve closely."
 #| fig-status: simulated
 result.show("fig-interface-pulse")
+```
+
+```{python}
+#| echo: false
+source_link(experiment.draw_interface_pulse, figure=True)
 ```
 
 [The scheme with the mean slowness at the interface node converges to the
@@ -381,8 +411,16 @@ incident one, against $r =$ `{python} result["r-normal"]`, and the transmitted
 pulse `{python} result["transmitted"]`, against $t =$ `{python} result["t-normal"]`,
 both read from the area under each pulse. The reflection inverts the pulse,
 because glass is the denser medium. The power balances:
-$r^2 + (n_2/n_1)\,t^2 =$ `{python} result["flux-balance"]`. The data are
-simulated, and the check is the exact solution.
+$r^2 + (n_2/n_1)\,t^2 =$ `{python} result["flux-balance"]`.
+
+The opening asked how much the light bends and how much of it is reflected.
+It bends by Snell's law, which follows from nothing more than the shortest
+time of travel: the straw looks broken because the light from its lower part
+leaves the water bent away from the normal, and the eye traces it back along a
+straight line to a point higher than the straw. What is reflected follows
+from the fields at the surface, a few per cent at a window seen head-on,
+more at a slant, none of one polarisation at the Brewster angle, and all of
+it beyond the critical angle.
 
 ## Limits {#limits}
 
