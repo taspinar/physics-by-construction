@@ -32,7 +32,7 @@ lesson:
 
 ```{python}
 #| echo: false
-from pbc.authoring import excerpt, lesson_header, reproduce_this
+from pbc.authoring import excerpt, lesson_header, reproduce_this, source_link
 from pbc.electromagnetism import fdtd
 from pbc.electromagnetism.experiments import maxwells_equations_and_fdtd as experiment
 
@@ -79,12 +79,25 @@ measurement is compared with what the theory of the grid predicts.
 In a linear medium without free charges or currents, with
 $\mathbf{D} = \varepsilon\mathbf{E}$ and $\mathbf{B} = \mu_0\mathbf{H}$,
 
+::: {.equation-pair}
 $$
-\nabla\cdot(\varepsilon\mathbf{E}) = 0,\qquad
-\nabla\cdot\mathbf{H} = 0,\qquad
-\mu_0\,\frac{\partial\mathbf{H}}{\partial t} = -\nabla\times\mathbf{E},\qquad
+\nabla\cdot(\varepsilon\mathbf{E}) = 0,
+$$
+
+$$
+\nabla\cdot\mathbf{H} = 0,
+$$
+:::
+
+::: {.equation-pair}
+$$
+\mu_0\,\frac{\partial\mathbf{H}}{\partial t} = -\nabla\times\mathbf{E},
+$$
+
+$$
 \varepsilon\,\frac{\partial\mathbf{E}}{\partial t} = \nabla\times\mathbf{H}.
 $$
+:::
 
 The third is Faraday's law of the induction lesson in differential form; the
 fourth is Ampère's law with Maxwell's displacement current. The two
@@ -94,23 +107,31 @@ so if they hold at the start, the curl equations keep them.
 On a line, with $\mathbf{E} = E_z(x,t)\,\hat{z}$ and
 $\mathbf{H} = H_y(x,t)\,\hat{y}$, the curl equations become
 
+::: {.equation-pair}
 $$
 \mu_0\,\frac{\partial H_y}{\partial t} = \frac{\partial E_z}{\partial x},
-\qquad
+$$
+
+$$
 \varepsilon\,\frac{\partial E_z}{\partial t} = \frac{\partial H_y}{\partial x}.
 $$
+:::
 
 Differentiating the second in time and using the first gives the wave
 equation of the wave equation lesson,
 
+::: {.equation-pair}
 $$
 \frac{\partial^2 E_z}{\partial t^2} = \frac{1}{\mu_0\varepsilon}\,
 \frac{\partial^2 E_z}{\partial x^2},
-\qquad
+$$
+
+$$
 v = \frac{1}{\sqrt{\mu_0\varepsilon}} = \frac{c}{n},
 \quad c = \frac{1}{\sqrt{\mu_0\varepsilon_0}},
 \quad n = \sqrt{\varepsilon_r}.
 $$
+:::
 
 A wave travelling to the right has $H_y = -E_z/Z$ with the wave impedance
 $Z = \sqrt{\mu_0/\varepsilon}$, about $377\ \Omega$ in vacuum.
@@ -122,11 +143,17 @@ tangential $E$ and $H$ are continuous. With an incident field $E_i$, a
 reflected $E_r$, and a transmitted $E_t$, continuity of $E$ gives
 $E_i + E_r = E_t$ and continuity of $H$ gives $n_1(E_i - E_r) = n_2 E_t$:
 
+::: {.equation-pair}
 $$
 r = \frac{E_r}{E_i} = \frac{n_1 - n_2}{n_1 + n_2},
-\qquad
+$$
+
+$$
 t = \frac{E_t}{E_i} = \frac{2n_1}{n_1 + n_2},
-\qquad
+$$
+:::
+
+$$
 r^2 + \frac{n_2}{n_1}\,t^2 = 1.
 $$
 
@@ -139,13 +166,21 @@ Yee stores $E_z$ at the nodes $x_i = i\Delta x$ and $H_y$ halfway between
 them, and advances them half a step apart in time, so that every derivative
 is a centred difference over one cell:
 
+::: {.equation-pair}
 $$
-H^{n+1/2}_{i+1/2} = H^{n-1/2}_{i+1/2}
- + \frac{\Delta t}{\mu_0\Delta x}\left(E^n_{i+1} - E^n_i\right),
-\qquad
-E^{n+1}_i = E^n_i
- + \frac{\Delta t}{\varepsilon_i\Delta x}\left(H^{n+1/2}_{i+1/2} - H^{n+1/2}_{i-1/2}\right).
+\begin{aligned}
+H^{n+1/2}_{i+1/2} &= H^{n-1/2}_{i+1/2} \\
+&\quad + \frac{\Delta t}{\mu_0\Delta x}\left(E^n_{i+1} - E^n_i\right),
+\end{aligned}
 $$
+
+$$
+\begin{aligned}
+E^{n+1}_i &= E^n_i \\
+&\quad + \frac{\Delta t}{\varepsilon_i\Delta x}\left(H^{n+1/2}_{i+1/2} - H^{n+1/2}_{i-1/2}\right).
+\end{aligned}
+$$
+:::
 
 Both differences are accurate to second order. In two dimensions $E_z$ sits
 at the nodes, $H_x$ and $H_y$ on the edges between them, and the curl of each
@@ -188,19 +223,27 @@ $g = 2a^2 - 1 + 2a\sqrt{a^2 - 1}$ with $a = S/S_{\max}$.
 ## Code
 
 The model is `pbc.electromagnetism.fdtd`. The line, with a relative
-permittivity at every node and conducting ends:
+permittivity at every node and conducting ends. The listing shows the
+coefficients of the two updates, the step, and the energy the examples
+measure; it leaves out the checks of the arguments and the two helpers that
+give the number of nodes and their positions.
 
 ```{python}
 #| echo: false
-excerpt(fdtd.Line)
+excerpt(
+    fdtd.Line,
+    lines=[(1, 11), (26, 31), (42, 45), (51, 58)],
+    digest="7235187f2662",
+)
 ```
 
 The plane: the same two updates with the curl taken around each cell, and a
-conductivity that removes energy from $E_z$:
+conductivity that removes energy from $E_z$. The checks of the arguments and
+the loop that repeats the step are left out:
 
 ```{python}
 #| echo: false
-excerpt(fdtd.Plane)
+excerpt(fdtd.Plane, lines=[(1, 11), (31, 51)], digest="c152671a84f3")
 ```
 
 The theory of the grid that the runs are compared with:
@@ -250,12 +293,22 @@ result.table("wave-speed")
 ```
 
 ```{python}
+#| echo: false
+source_link(experiment.wave_speed, text="Source of the speed table")
+```
+
+```{python}
 #| label: fig-fdtd-dispersion
 #| echo: false
 #| fig-cap: "A pulse on the grid is slower than light by an amount that falls with the square of the cell size, in vacuum and in a dielectric."
 #| fig-alt: "Log-log plot of one minus the measured speed over the speed of light in the medium, against the cell size. Two straight lines of markers, circles for vacuum and squares for the dielectric, run parallel to a dotted reference line of slope two, the dielectric slightly above vacuum."
 #| fig-status: simulated
 result.show("fig-fdtd-dispersion")
+```
+
+```{python}
+#| echo: false
+source_link(experiment.draw_dispersion, figure=True)
 ```
 
 [The measured speed of the pulse agrees with the group velocity of the grid's
@@ -266,7 +319,9 @@ grid, and its gap to $c/n$ falls at the fitted order
 type="numerically-verified" scope="one-dimensional Yee scheme, Courant number
 one half, a carrier of ten to eighty cells per wavelength"
 evidence="wave-speed fig-fdtd-dispersion"} With eighty cells per wavelength the
-pulse is still `{python} result["speed-gap-fine"]` slower than light. The
+pulse is still up to `{python} result["speed-gap-fine"]` slower than light in
+its medium, the larger gap being the dielectric's; in vacuum it is a little
+smaller, as the figure shows. The
 small remaining gap to the grid's group velocity comes from the width of the
 pulse's spectrum: its components travel at slightly different speeds. The
 dielectric curve lies above the vacuum one because its Courant number,
@@ -299,9 +354,19 @@ result.show("fig-pulse-at-interface")
 ```
 
 ```{python}
+#| echo: false
+source_link(experiment.draw_interface, figure=True)
+```
+
+```{python}
 #| label: interface
 #| echo: false
 result.table("interface")
+```
+
+```{python}
+#| echo: false
+source_link(experiment.reflection, text="Source of the reflection table")
 ```
 
 [For the widest pulse the reflected and transmitted fields agree with the
@@ -344,9 +409,19 @@ result.show("fig-fdtd-stability")
 ```
 
 ```{python}
+#| echo: false
+source_link(experiment.draw_stability, figure=True)
+```
+
+```{python}
 #| label: stability-runs
 #| echo: false
 result.table("stability")
+```
+
+```{python}
+#| echo: false
+source_link(experiment.stability, text="Source of the stability table")
 ```
 
 [Below the limit, $S_{\max} =$ `{python} result["limit-1d"]` on the line and
@@ -374,10 +449,15 @@ excerpt(experiment, region="plane")
 ```{python}
 #| label: fig-fdtd-plane
 #| echo: false
-#| fig-cap: "The pulse spreads as a ring; where it meets the dielectric block, part of it returns as a reflected arc and part enters, slower, with a flatter front."
-#| fig-alt: "Two false-colour maps of the electric field in the plane, side by side, with a dashed rectangle marking the dielectric block on the right. Left: a thin circular ring around the starting point, not yet at the block. Right: a larger ring whose right side has entered the block, where its front lags behind and is flatter, and a faint arc reflected back towards the start."
+#| fig-cap: "The pulse spreads as a ring; where it meets the dielectric block (dashed), part of it returns as a reflected arc and part enters, slower, with a flatter front."
+#| fig-alt: "Two false-colour maps of the electric field in the plane, one above the other, with a dashed rectangle marking the dielectric block on the right. Top, at the earlier time: a thin circular ring around the starting point, not yet at the block. Bottom, at the later time: a larger ring whose right side has entered the block, where its front lags behind and is flatter, and a faint arc reflected back towards the start."
 #| fig-status: simulated
 result.show("fig-fdtd-plane")
+```
+
+```{python}
+#| echo: false
+source_link(experiment.draw_plane, figure=True)
 ```
 
 [Over the run the discrete divergence of $\mathbf{H}$ stays
@@ -387,6 +467,16 @@ H = 0" evidence="fig-fdtd-plane"} That is round-off: Yee's staggering keeps
 Gauss's law for the magnetic field by construction. The ring behind the
 front has the opposite sign; in two dimensions a pulse leaves a wake behind
 it, unlike a pulse on a line.
+
+The three questions of the opening are answered by the grid's own theory.
+Waves on the grid travel slower than light, by the amount its dispersion
+relation predicts, and the gap falls with the square of the cell. Pulses
+reflect and enter at an interface with the Fresnel coefficients, more closely
+the more cells resolve them, and keep their energy. The time step may grow up
+to the stability limit and not beyond, where the highest mode of the grid
+grows at the rate predicted for it. A solver is worth trusting when its errors
+are of this kind: known in advance, measured, and made as small as the
+problem needs by a finer grid.
 
 ## Limits {#limits}
 

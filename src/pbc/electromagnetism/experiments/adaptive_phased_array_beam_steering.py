@@ -766,7 +766,7 @@ def draw_grating_lobes(curves, measured) -> Figure:
     degrees = np.degrees(ANGLES)
     steer = np.radians(np.linspace(0.0, 70.0, 200))
     with figure_style():
-        fig, (top, bottom) = plt.subplots(2, 1, figsize=figsize("pair", legend=2))
+        fig, (top, bottom) = plt.subplots(2, 1, figsize=figsize("pair", legend=1))
         for (ratio, power), colour, line in zip(
             curves.items(), FIGURE_COLOURS[:2], ("-", "--"), strict=True
         ):
@@ -775,7 +775,7 @@ def draw_grating_lobes(curves, measured) -> Figure:
                 power,
                 color=colour,
                 linestyle=line,
-                label=f"d = {ratio:g} wavelength",
+                label=f"$d = {ratio:g}\\,\\lambda$",
             )
         top.set_ylim(-40, 3)
         top.set_xlim(-90, 90)
@@ -798,8 +798,15 @@ def draw_grating_lobes(curves, measured) -> Figure:
         bottom.set_xlabel("steered to (deg)")
         bottom.set_ylabel("onset spacing\n(wavelengths)")
         bottom.legend(loc="upper right")
-        # The patterns cover the top panel: its two entries under the plot.
-        fig.legend(*top.get_legend_handles_labels(), loc="outside lower center")
+        # The patterns cover the top panel: its two entries in one row just
+        # above it, beside the panel they name (EM9-6.2).
+        top.legend(
+            loc="lower center",
+            bbox_to_anchor=(0.5, 1.0),
+            ncols=2,
+            handlelength=1.5,
+            columnspacing=1.0,
+        )
     return finish(fig)
 
 

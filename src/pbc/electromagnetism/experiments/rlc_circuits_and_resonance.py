@@ -35,11 +35,9 @@ from pbc.figure_language import LINE, TEXT, figsize, figure_style, finish
 INDUCTANCE = 10e-3  # H
 CAPACITANCE = 100e-9  # F
 SOURCE = 5.0  # V, the step, and the amplitude of the sinusoidal source
-# endregion: circuit
-# region: step
 STEP_RESISTANCES = [100.0, None, 2000.0]  # ohm; None: the critical resistance
 STEP_TIME = 1.5e-3  # s
-# endregion: step
+# endregion: circuit
 # region: sweep
 RESISTANCE = 30.0  # ohm, for the resonance curve
 SWEEP = np.linspace(0.5, 1.5, 21)  # omega / omega_0

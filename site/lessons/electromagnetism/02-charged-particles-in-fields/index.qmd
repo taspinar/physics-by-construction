@@ -31,7 +31,7 @@ lesson:
 
 ```{python}
 #| echo: false
-from pbc.authoring import excerpt, lesson_header, reproduce_this
+from pbc.authoring import excerpt, lesson_header, reproduce_this, source_link
 from pbc.electromagnetism import motion
 from pbc.electromagnetism.experiments import charged_particles_in_fields as experiment
 
@@ -131,7 +131,8 @@ both $q$ and the sense of the turn change sign together.
 ### The Boris pusher
 
 The pusher keeps the position at whole steps and the velocity half a step
-later, as the leapfrog method of the mechanics course does. A step of length
+later, as velocity Verlet of the numerical integrators lesson does, a scheme
+also called leapfrog. A step of length
 $\Delta t$ is
 
 1. half a kick by the electric field: $\mathbf{v}^- = \mathbf{v}_{n-1/2} + \tfrac{q}{m}\mathbf{E}\,\tfrac{\Delta t}{2}$;
@@ -154,8 +155,13 @@ $$
 
 so that the pusher circles at its own frequency $\omega_B = \theta/\Delta t$,
 a little slower than $\omega_c$ by $\omega_c^3\Delta t^2/12$ to the lowest
-order. Its positions are the corners of a regular polygon with the side
-$v_\perp\Delta t$ and the angle $\theta$ between sides, which lie on a circle
+order. The tangent comes from the two cross products of the second step.
+Together they turn $\mathbf{v}^-$ about $\mathbf{B}$, and the factor that
+makes $\mathbf{s}$ out of $\mathbf{t}$ is the one the double-angle formula of
+the sine asks for when the tangent of the half-angle is the length of
+$\mathbf{t}$, the right side of the equation above. The angle is fixed by the
+step, not by the field alone. The pusher's positions are the corners of a
+regular polygon with the side $v_\perp\Delta t$ and the angle $\theta$ between sides, which lie on a circle
 of radius
 
 $$
@@ -221,7 +227,7 @@ excerpt(experiment, region="proton")
 
 ```{python}
 #| echo: false
-excerpt(experiment.cyclotron_run)
+excerpt(experiment.cyclotron_run, lines=(1, 27), digest="f6b297297471")
 ```
 
 ```{python}
@@ -258,7 +264,7 @@ excerpt(experiment, region="energy")
 
 ```{python}
 #| echo: false
-excerpt(experiment.energy_run)
+excerpt(experiment.energy_run, lines=(1, 31), digest="1d5617035b18")
 ```
 
 ```{python}
@@ -268,17 +274,17 @@ result.table("energy-run")
 ```
 
 ```{python}
-#| echo: false
-excerpt(experiment.draw_gyration)
-```
-
-```{python}
 #| label: fig-gyration
 #| echo: false
 #| fig-cap: "Five turns of a proton in a uniform magnetic field with eighty steps per turn. The Boris orbit (blue, solid) stays on the circle of the Larmor radius (dotted); explicit Euler (red, dashed) spirals outwards, gaining energy at every step."
 #| fig-alt: "Plot of the orbit in the plane across the field, in units of the Larmor radius. A dotted circle marks the exact orbit. The solid blue Boris orbit lies on it, turn after turn. The dashed red Euler orbit starts on the circle and spirals outwards in widening loops."
 #| fig-status: simulated
 result.show("fig-gyration")
+```
+
+```{python}
+#| echo: false
+source_link(experiment.draw_gyration, figure=True)
 ```
 
 [In a magnetic field the Boris pusher keeps the kinetic energy to round-off,
@@ -299,8 +305,10 @@ A field of [10 kV/m]{.given} along $y$ is added to the field of
 [1 T]{.given} along $z$. A proton and an electron start at rest and are
 followed for fifty turns of fifty steps each. The electron is put in fields a
 thousand times weaker, both of them, so that $E/B$ is the same and its circle
-is not too small to draw. The velocity of the centre of each orbit is fitted
-and compared with $\mathbf{E}\times\mathbf{B}/B^2$.
+is not too small to draw. The frequency of the turn is measured from the
+velocity relative to the drift, the velocity of the centre of each orbit is
+fitted with that frequency, and the fitted velocity is compared with
+$\mathbf{E}\times\mathbf{B}/B^2$.
 
 ```{python}
 #| echo: false
@@ -309,7 +317,7 @@ excerpt(experiment, region="crossed")
 
 ```{python}
 #| echo: false
-excerpt(experiment.drift_run)
+excerpt(experiment.drift_run, lines=(1, 25), digest="0cfc88b8090b")
 ```
 
 ```{python}
@@ -319,17 +327,17 @@ result.table("drift-run")
 ```
 
 ```{python}
-#| echo: false
-excerpt(experiment.draw_drift)
-```
-
-```{python}
 #| label: fig-drift
 #| echo: false
 #| fig-cap: "A proton (blue, solid) and an electron (red, dashed) that start at rest in crossed fields, over the same time. Both drift along x by the same distance, at right angles to both fields, while turning in opposite senses on opposite sides of the line where they started, which their arcs touch, as a point on a rolling wheel does."
-#| fig-alt: "Plot of position across the drift against position along it, in micrometres. The blue proton path is a row of tall arches above the starting line; the red electron path is a row of smaller, more numerous arches below it. Both paths end at the same distance to the right."
+#| fig-alt: "Plot of position across the drift against position along it, in micrometres. The blue proton path is two tall arches above the starting line; the red electron path is about four smaller arches below it. Both paths end at the same distance to the right."
 #| fig-status: simulated
 result.show("fig-drift")
+```
+
+```{python}
+#| echo: false
+source_link(experiment.draw_drift, figure=True)
 ```
 
 [In crossed uniform fields the centre of the orbit drifts with
@@ -342,8 +350,16 @@ below `{python} result["drift-tolerance"]`, and points along $x$ for both,
 though the proton turns clockwise and the electron counterclockwise, as the
 figure shows. The electron turns faster and on smaller arcs, yet in the same
 time it covers the same distance along $x$: the drift depends on the fields
-alone, not on the charge or the mass. The data are simulated, and the check is the drift
-formula.
+alone, not on the charge or the mass.
+
+The three questions of the opening have their answers. A proton in a field of
+a tesla turns at $qB/m$ on a circle of $mv/(qB)$, whatever its speed; an
+electric field across the magnetic one moves the centre of every circle at
+$E/B$, the same way for both signs of charge; and a pusher whose magnetic step
+is an exact rotation can run for any number of turns without inventing energy,
+where explicit Euler gains some at every step. Throughout, the fields were
+given and did not change in time. The next lesson lets the magnetic field
+change, and finds the electric field that the change itself makes.
 
 ## Limits {#limits}
 
@@ -469,7 +485,12 @@ excerpt(experiment.helix)
 
 The proton advances `{python} result["pitch-mm"]` mm along the field per turn, and
 the speed along the field times the period of the simulated turn gives
-`{python} result["expected-pitch-mm"]` mm. The motion along the field and the
+`{python} result["expected-pitch-mm"]` mm. The count of turns cancels from the
+comparison, so the equality says that the speed along the field stays at
+[30 km/s]{.given}, as the hint says it must. With the period of the physics, a
+turn at the cyclotron frequency, in place of the period of the simulated turn,
+the expected advance would come out a little shorter, by the pusher's slower
+turn of the first example. The motion along the field and the
 circle across it are independent, and together they make a helix: the path of
 the electrons that spiral down the field lines into an aurora.
 :::

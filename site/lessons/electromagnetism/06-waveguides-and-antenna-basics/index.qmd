@@ -34,7 +34,7 @@ lesson:
 
 ```{python}
 #| echo: false
-from pbc.authoring import excerpt, lesson_header, reproduce_this
+from pbc.authoring import excerpt, lesson_header, reproduce_this, source_link
 from pbc.electromagnetism import antennas, waveguides
 from pbc.electromagnetism.experiments import waveguides_and_antenna_basics as experiment
 
@@ -86,25 +86,42 @@ Take the guide along $z$, with walls at $x = 0, a$ and $y = 0, b$. A field
 travelling along the guide varies as $e^{j(\omega t - \beta z)}$. Inside, Maxwell's equations
 reduce to the Helmholtz equation for the longitudinal components,
 
+::: {.equation-pair}
 $$
 \left(\frac{\partial^2}{\partial x^2} + \frac{\partial^2}{\partial y^2}\right)\psi
 + k_c^2\,\psi = 0,
-\qquad
+$$
+
+$$
 k_c^2 = k^2 - \beta^2,
 \quad k = \frac{\omega}{c},
 $$
+:::
 
 and all the transverse components follow from $E_z$ and $H_z$. The walls
 split the solutions into two families: TM modes have $H_z = 0$ and
 $E_z = 0$ on the walls; TE modes have $E_z = 0$ and
 $\partial H_z/\partial n = 0$ on the walls. On a rectangle the equation
-separates, and
+separates: its solution is a product of a function of $x$ and a function of
+$y$, each a sine or a cosine of its coordinate. The walls let only a whole
+number of half-waves fit across each side, $m$ across the width $a$ and $n$
+across the height $b$, and that fixes the two wavenumbers across the guide.
+For a TM mode $E_z$ itself vanishes on the walls, so it is a sine in both
+directions, and a sine with no half-wave is zero everywhere: neither index
+may be zero. For a TE mode the slope of $H_z$ vanishes on the walls, so it is
+a cosine, and a cosine with no half-wave is a constant, allowed in one
+direction but not in both, where the mode would have no field across the
+guide at all. Together the two wavenumbers give
 
+::: {.equation-pair}
 $$
 k_c = \pi\sqrt{\left(\frac{m}{a}\right)^2 + \left(\frac{n}{b}\right)^2},
-\qquad
+$$
+
+$$
 f_c = \frac{c\,k_c}{2\pi},
 $$
+:::
 
 with $m + n > 0$ for TE$_{mn}$ and $m, n \ge 1$ for TM$_{mn}$. These are the
 eigenvalues of the cross-section, the resonances of a two-dimensional drum
@@ -139,10 +156,15 @@ A short piece of wire of length $dl$ with the current $I$, at the origin
 along $z$, radiates far away, in the direction at the angle $\theta$ from
 the wire,
 
+::: {.equation-pair}
 $$
 E_\theta = j\eta\,\frac{k\,I\,dl}{4\pi r}\,\sin\theta\;e^{-jkr},
-\qquad \eta = \sqrt{\mu_0/\varepsilon_0}.
 $$
+
+$$
+\eta = \sqrt{\mu_0/\varepsilon_0}.
+$$
+:::
 
 A piece at height $z$ is closer, for the direction $\theta$, by
 $z\cos\theta$, so its wave arrives with the extra phase $e^{jkz\cos\theta}$.
@@ -174,6 +196,16 @@ The modes in closed form, and the cross-section as a sparse eigenproblem:
 ```{python}
 #| echo: false
 excerpt(waveguides.cutoff_frequency)
+```
+
+The eigenproblem replaces each second derivative across the guide by a
+second difference, and the walls enter there: the TM field is held at zero on
+the walls, and the TE field is mirrored at them, so that its slope there is
+zero.
+
+```{python}
+#| echo: false
+excerpt(waveguides._second_difference)
 ```
 
 ```{python}
@@ -225,7 +257,7 @@ excerpt(experiment, region="guide")
 
 ```{python}
 #| echo: false
-excerpt(experiment.cutoffs)
+excerpt(experiment.cutoffs, lines=(1, 18), digest="b30a8e17fe5f")
 ```
 
 ```{python}
@@ -247,6 +279,11 @@ result.table("cutoff-convergence")
 #| fig-alt: "Log-log plot of the largest relative error of the cut-off frequencies against the cell size: four circle markers on a straight line parallel to a dotted reference line of slope two."
 #| fig-status: simulated
 result.show("fig-cutoff-convergence")
+```
+
+```{python}
+#| echo: false
+source_link(experiment.draw_cutoff_convergence, figure=True)
 ```
 
 [The eight lowest cut-off frequencies from the eigenproblem agree with the
@@ -287,8 +324,14 @@ excerpt(experiment.guide_run)
 result.show("fig-guide-field")
 ```
 
-From the steady state, the complex amplitude of $E_z$ on the centre line
-gives the wavenumber from the slope of its phase above the cut-off, and the
+```{python}
+#| echo: false
+source_link(experiment.draw_guide_field, figure=True)
+```
+
+The field computed is the one across the guide, $E_y$ of TE$_{10}$, which is
+the $E_z$ of the plane solver of the FDTD lesson. From the steady state, its
+complex amplitude on the centre line gives the wavenumber from the slope of its phase above the cut-off, and the
 attenuation from the slope of the logarithm of its size below it. The grid
 has a dispersion relation of its own, the one of the FDTD lesson with the
 transverse sine of the mode:
@@ -311,6 +354,11 @@ result.table("transmission")
 #| fig-alt: "Line plot against frequency, with a dotted vertical line at the cut-off. To the right a solid curve of the wavenumber rises from zero at the cut-off, with circle markers of the simulation on it. To the left a dashed curve of the attenuation falls to zero at the cut-off, with square markers on it."
 #| fig-status: simulated
 result.show("fig-guide-dispersion")
+```
+
+```{python}
+#| echo: false
+source_link(experiment.draw_dispersion, figure=True)
 ```
 
 [The measured wavenumber and attenuation agree with the dispersion relation
@@ -350,7 +398,7 @@ excerpt(experiment, region="antenna")
 
 ```{python}
 #| echo: false
-excerpt(experiment.patterns)
+excerpt(experiment.patterns, lines=(1, 27), digest="6fdd119a93b4")
 ```
 
 ```{python}
@@ -396,6 +444,11 @@ excerpt(experiment.two_elements)
 result.show("fig-dipole-patterns")
 ```
 
+```{python}
+#| echo: false
+source_link(experiment.draw_patterns, figure=True)
+```
+
 [For both feeds the direct superposition and the element pattern times the
 array factor differ by `{python} result["multiplication-gap"]` of the
 largest field.]{.claim type="numerically-verified" scope="two identical
@@ -405,6 +458,14 @@ the elements are identical and do not change each other's currents, the
 array's pattern separates into what one element does and where the elements
 are. Steering an array, the subject of the capstone, changes only the
 weights of the array factor.
+
+The two questions of the opening have their answers. The standard guide of the X band is
+[22.86 mm]{.given} wide so that its lowest cut-off lies below the X band and the next
+one, at twice that frequency, above it: inside the band one mode travels
+alone, and below the cut-off the field dies away within centimetres. A wire
+turns the wave into radiation that is the sum of the waves of its pieces,
+strongest across the wire and absent along it, and a row of wires adds the
+weights of the array factor to that sum.
 
 ## Limits {#limits}
 
@@ -490,7 +551,7 @@ $f = \sqrt{f_c^2 + (pc/2d)^2}$:
 
 ```{python}
 #| echo: false
-excerpt(experiment.cavity)
+excerpt(experiment.cavity, lines=(1, 10), digest="bb4134ccb3f0")
 ```
 
 ```{python}
@@ -516,7 +577,7 @@ $e^{-\alpha z}$ for $z$.
 ::: {.solution}
 ```{python}
 #| echo: false
-excerpt(experiment.evanescent_length)
+excerpt(experiment.evanescent_length, lines=(1, 6), digest="06c57fbbbe72")
 ```
 
 ```{python}

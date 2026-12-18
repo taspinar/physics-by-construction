@@ -143,8 +143,9 @@ def cutoffs(experiment: Experiment) -> tuple[list, list]:
 def guide_run(f: float):
     """The guide of width A, ACROSS cells wide, driven at ``f`` by a soft
     source with the TE10 profile, run to a steady state: return the
-    positions (m), the complex amplitude of E_z on the centre line, a
-    snapshot of E_z, and the time step."""
+    positions (m), the complex amplitude of the field across the guide, E_y
+    (the solver's E_z), on the centre line, a snapshot of it, and the time
+    step."""
     dx = A / ACROSS
     period = 1.0 / f
     per_period = int(np.ceil(SPEED_OF_LIGHT * period / (dx * COURANT)))
@@ -371,8 +372,8 @@ def draw_cutoff_convergence(spacings, errors) -> Figure:
 
 
 def draw_guide_field(snapshots) -> Figure:
-    """E_z in the first SHOWN_CELLS cells of the guide above and below the
-    cut-off, false colour centred on zero."""
+    """E_y (the solver's E_z) in the first SHOWN_CELLS cells of the guide
+    above and below the cut-off, false colour centred on zero."""
     fig, axes = plt.subplots(2, 1, figsize=(7.2, 3.6), sharex=True)
     shown = SHOWN_CELLS
     for ax, f in zip(axes, SHOWN, strict=True):
@@ -393,7 +394,7 @@ def draw_guide_field(snapshots) -> Figure:
         ax.set_ylabel("across (cm)")
     axes[-1].set_xlabel("distance along the guide from its closed end (cm)")
     bar = fig.colorbar(image, ax=axes)
-    bar.set_label("$E_z$ / its largest value\n(false colour, zero at the centre)")
+    bar.set_label("$E_y$ / its largest value\n(false colour, zero at the centre)")
     return fig
 
 

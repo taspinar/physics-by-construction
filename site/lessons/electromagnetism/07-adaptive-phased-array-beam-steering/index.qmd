@@ -34,7 +34,7 @@ lesson:
 
 ```{python}
 #| echo: false
-from pbc.authoring import excerpt, lesson_header, reproduce_this
+from pbc.authoring import excerpt, lesson_header, reproduce_this, source_link
 from pbc.electromagnetism import arrays
 from pbc.electromagnetism.experiments import adaptive_phased_array_beam_steering as experiment
 
@@ -210,18 +210,30 @@ $$
 
 of the gain toward the receiver, where $r$ is the steered beam's own
 field toward the interferer: a null in the sidelobes is almost free, a null
-inside the main lobe costs almost everything.
+inside the main lobe costs almost everything. The reason is in what the
+projection removes: the part of the weights along the interferer's steering
+vector, which is $r$ times that vector. Taking it away lowers the field
+toward the receiver by the factor $1 - r^2$, and the power of the weights by
+the same factor; the gain, the square of the field over the power, keeps
+$1 - r^2$ once.
 
 A real array realises each weight with an error: $w_n g_n$, with $g_n$ a
 small random change of amplitude and phase. If the errors are independent,
 with $\mathrm{E}\,g_n = \mu$ and $\mathrm{E}\,|g_n|^2 = s$, then exactly
 
 $$
-\mathrm{E}\,|\mathrm{AF}(\psi)|^2 = \mu^2\,|\mathrm{AF}_\text{ideal}(\psi)|^2
-+ (s - \mu^2) \sum_n |w_n|^2 .
+\begin{aligned}
+\mathrm{E}\,|\mathrm{AF}(\psi)|^2 &= \mu^2\,|\mathrm{AF}_\text{ideal}(\psi)|^2 \\
+&\quad + (s - \mu^2) \sum_n |w_n|^2 .
+\end{aligned}
 $$
 
-The beam loses the factor $\mu^2$, and a floor $(s - \mu^2)\sum|w_n|^2$
+The square of the sum is a sum over pairs of elements. For two different
+elements the errors are independent, so the mean of their product is $\mu$
+times $\mu$, and those pairs give $\mu^2$ times the ideal pattern; for an
+element paired with itself the mean is $s$ instead. The ideal pattern counts
+those pairs with $\mu^2$ as well, and the difference, $s - \mu^2$ for each
+element, is the second term. The beam loses the factor $\mu^2$, and a floor $(s - \mu^2)\sum|w_n|^2$
 fills every null and sidelobe. A $b$-bit phase shifter rounds the phase to
 steps of $\Delta = 2\pi/2^b$; if the rounding error is uniform on
 $(-\Delta/2, \Delta/2)$, $\mu = \sin(\Delta/2)/(\Delta/2)$ and $s = 1$. A
@@ -290,16 +302,18 @@ excerpt(arrays.expected_power)
 excerpt(arrays.realised_gain)
 ```
 
-The search for the peak and the onset of grating lobes:
+The search for the peak and the onset of grating lobes. Their docstrings say
+what each finds and how; the searches themselves, which pin the results to
+round-off, are behind the links:
 
 ```{python}
 #| echo: false
-excerpt(arrays.peak_direction)
+excerpt(arrays.peak_direction, lines=(1, 13), digest="39d791b25534")
 ```
 
 ```{python}
 #| echo: false
-excerpt(arrays.grating_onset)
+excerpt(arrays.grating_onset, lines=(1, 12), digest="11a7d7ffc2cf")
 ```
 
 ## Worked examples
@@ -358,6 +372,11 @@ result.show("fig-steered-pattern")
 ```
 
 ```{python}
+#| echo: false
+source_link(experiment.draw_steered_pattern, figure=True)
+```
+
+```{python}
 #| label: steering
 #| echo: false
 result.table("steering")
@@ -390,7 +409,7 @@ The bisection of the onset spacing, for each steering angle:
 
 ```{python}
 #| echo: false
-excerpt(experiment.grating_lobes)
+excerpt(experiment.grating_lobes, lines=(1, 15), digest="fbe3a0b5c877")
 ```
 
 ```{python}
@@ -400,6 +419,11 @@ excerpt(experiment.grating_lobes)
 #| fig-alt: "Two stacked panels. Top: two power patterns against direction, both peaking at the same angle; the dashed one has a second peak of full height on the far side of broadside, the solid one does not. Bottom: a curve of onset spacing in wavelengths falling with the steering angle, with square markers of the bisection on it."
 #| fig-status: simulated
 result.show("fig-grating-lobes")
+```
+
+```{python}
+#| echo: false
+source_link(experiment.draw_grating_lobes, figure=True)
 ```
 
 ```{python}
@@ -448,6 +472,11 @@ excerpt(experiment.taper_and_null, lines=[(6, 17), (37, 40), (43, 58)], digest="
 #| fig-alt: "Line plot of power in decibels against direction, with a horizontal dash-dotted line at the design level and a thin vertical line at the interferer. The solid tapered pattern has one main lobe and sidelobes that all touch the design line. The dashed pattern with the null follows the tapered one except for a deep notch at the interferer."
 #| fig-status: simulated
 result.show("fig-taper-and-null")
+```
+
+```{python}
+#| echo: false
+source_link(experiment.draw_taper_and_null, figure=True)
 ```
 
 ```{python}
@@ -508,6 +537,11 @@ result.table("quantisation")
 #| fig-alt: "Line plot of mean null depth in decibels against the number of phase-shifter bits: a straight falling line of the expectation with circle markers of the Monte Carlo mean on it."
 #| fig-status: simulated
 result.show("fig-quantisation")
+```
+
+```{python}
+#| echo: false
+source_link(experiment.draw_quantisation, figure=True)
 ```
 
 [Over `{python} result["draws"]` realised arrays per row, the mean gain
@@ -586,7 +620,7 @@ more bits buy little: the channel errors set the floor.
 
 ```{python}
 #| echo: false
-excerpt(experiment.band)
+excerpt(experiment.band, lines=[(1, 29), (49, 51)], digest="fdab38b2829b")
 ```
 
 ```{python}
@@ -643,16 +677,21 @@ and channel errors (one realised array, fixed):
 
 ```{python}
 #| echo: false
-excerpt(experiment.tracking)
+excerpt(experiment.tracking, lines=(1, 29), digest="3deeece56ad3")
 ```
 
 ```{python}
 #| label: fig-tracking-sequence
 #| echo: false
 #| fig-cap: "Six moments of the pass: the realised beam follows the receiver and keeps a notch at the interferer, until the receiver is too close to the interferer for a null to be worth its cost."
-#| fig-alt: "Six small power patterns against direction, in time order. In each a dashed vertical line marks the receiver and a dotted one the fixed interferer. The main lobe moves from the far left to the far right, always on the dashed line. In five panels the pattern dips at the dotted line; in the fifth, where the two lines nearly coincide, the main lobe covers both and there is no dip."
+#| fig-alt: "Six small power patterns against direction, in time order. In each a dashed vertical line marks the receiver and a dotted one the fixed interferer. The main lobe moves from the far left to the far right, always on the dashed line. In five of the six panels the pattern dips at the dotted line; in the fifth in time order, where the two lines nearly coincide, the main lobe covers both and there is no dip."
 #| fig-status: simulated
 result.show("fig-tracking-sequence")
+```
+
+```{python}
+#| echo: false
+source_link(experiment.draw_tracking_sequence, figure=True)
 ```
 
 ```{python}
@@ -662,6 +701,11 @@ result.show("fig-tracking-sequence")
 #| fig-alt: "Two stacked plots against time with a shaded vertical band in the middle where no null is placed. Top: the gain toward the receiver, nearly flat, with two short dips at the edges of the band. Bottom: the interferer's level below the receiver, scattered well under a dashed requirement line, except inside the band, where it jumps up to near zero."
 #| fig-status: simulated
 result.show("fig-tracking-history")
+```
+
+```{python}
+#| echo: false
+source_link(experiment.draw_tracking_history, figure=True)
 ```
 
 ```{python}
@@ -712,7 +756,9 @@ requirement by requirement:
 4. **The price of the null: met by the rule, at a cost.** The rule places
    a null only where it costs at most three decibels, and wherever it was
    placed on the pass of the one realised array tracked, the interferer
-   stayed below the requirement; other realisations were not tracked. While
+   stayed below the requirement; other realisations were not tracked, so
+   this criterion of the brief is judged on that one array, not on nineteen
+   in twenty as the null at the carrier is. While
    the receiver is between `{python} result["window-low"]` and
    `{python} result["window-high"]` degrees no null can be placed at that
    price, so the null requirement holds at a share
@@ -744,6 +790,10 @@ measured channel errors.
   exact only for independent errors. Plain rounding of a progressive
   phase, the drift of a whole column with temperature, or a failed element
   are correlated errors that it does not describe.
+- **One realised array on the pass.** The pass is tracked for one
+  realisation of the phase shifters and channel errors. Another
+  realisation may hold the null less well at some updates; the share of
+  realised arrays that meet the pass criterion was not computed.
 - **Narrow band.** Each frequency is computed alone; a wideband signal,
   dispersion in the feed, and the time a pulse takes to cross the array are
   left out.
@@ -833,7 +883,7 @@ main-beam power.
 ::: {.solution}
 ```{python}
 #| echo: false
-excerpt(experiment.bits_for_null)
+excerpt(experiment.bits_for_null, lines=(1, 23), digest="b7b2ff29535f")
 ```
 
 ```{python}

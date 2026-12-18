@@ -31,7 +31,7 @@ lesson:
 
 ```{python}
 #| echo: false
-from pbc.authoring import excerpt, lesson_header, reproduce_this
+from pbc.authoring import excerpt, lesson_header, reproduce_this, source_link
 from pbc.electromagnetism import fields
 from pbc.electromagnetism.experiments import electric_fields_and_potential as experiment
 
@@ -213,7 +213,7 @@ excerpt(experiment, region="gradient")
 
 ```{python}
 #| echo: false
-excerpt(experiment.gradient_run)
+excerpt(experiment.gradient_run, lines=(1, 16), digest="53be114f7544")
 ```
 
 ```{python}
@@ -248,7 +248,7 @@ excerpt(experiment, region="pair")
 
 ```{python}
 #| echo: false
-excerpt(experiment.dipole_run)
+excerpt(experiment.dipole_run, lines=(1, 18), digest="13ae1a0a0056")
 ```
 
 ```{python}
@@ -270,17 +270,17 @@ different kind of object; it is what a neutral pair looks like from a
 distance at which its size no longer shows.
 
 ```{python}
-#| echo: false
-excerpt(experiment.draw_dipole_field)
-```
-
-```{python}
 #| label: fig-dipole-field
 #| echo: false
 #| fig-cap: "The field of a pair of opposite charges in a plane through both, computed by superposition. Field lines leave the positive charge and end on the negative one; the equipotentials cross them at right angles, as minus the gradient of the potential must."
 #| fig-alt: "A square plot of the plane through two charges, a positive one above and a negative one below the centre. Blue curved lines run from the upper charge out and around to the lower charge, dense near the charges and spreading out far away. Thin grey closed curves, the equipotentials, surround each charge and cross the field lines at right angles. The pattern is symmetric about the line through both charges."
 #| fig-status: simulated
 result.show("fig-dipole-field")
+```
+
+```{python}
+#| echo: false
+source_link(experiment.draw_dipole_field, figure=True)
 ```
 
 The figure shows what the table measures: near the charges the lines are
@@ -302,7 +302,7 @@ excerpt(experiment, region="gauss")
 
 ```{python}
 #| echo: false
-excerpt(experiment.gauss_run)
+excerpt(experiment.gauss_run, lines=(1, 19), digest="8b3074a29b97")
 ```
 
 ```{python}
@@ -321,7 +321,16 @@ difference is below `{python} result["gauss-tolerance"]` of the largest
 charge. The sphere of the smallest radius holds no charge and has no net flux,
 though the field on it is far from zero; the charge of the last row, at two
 metres, adds nothing to any sphere smaller than that, and is counted only by
-the largest. The data are simulated, and the check is Gauss's law.
+the largest.
+
+One law for a single charge and one rule for adding fields were enough for
+all three answers. The summed field is minus the slope of the summed
+potential, a neutral pair looks like a dipole once its size no longer shows,
+and the flux through a sphere counts the charge inside it and nothing else.
+No closed form computed any of these fields; the dipole formula and Gauss's
+law entered only as what the program was compared with. Every charge here
+stood still, and the next lesson lets charges move through electric and
+magnetic fields.
 
 ## Limits {#limits}
 
@@ -431,8 +440,9 @@ excerpt(experiment.where_the_field_vanishes)
 
 The field along the line changes sign at `{python} result["zero-at"]` m from the
 larger charge. Equal strength needs $x/(0.3 - x) = 2$, the square root of the
-ratio of the charges, which gives `{python} result["balance"]` m. The point is
-closer to the smaller charge, where its weaker field is not yet outweighed.
+ratio of the charges, which gives `{python} result["balance"]` m. The point
+lies nearer the smaller charge: only there is its weaker field as strong as
+the field of the larger one.
 :::
 :::
 
@@ -449,7 +459,7 @@ Look at how sharp the field is on the part of the sphere nearest the charge.
 ::: {.solution}
 ```{python}
 #| echo: false
-excerpt(experiment.near_the_sphere)
+excerpt(experiment.near_the_sphere, lines=(1, 13), digest="fc9bb79fc4b1")
 ```
 
 ```{python}
