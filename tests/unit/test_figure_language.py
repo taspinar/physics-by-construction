@@ -138,20 +138,23 @@ def test_the_rollout_is_the_approved_list_and_opts_in():
     # them a sample, each drawn by a draw_ function that opts in
     # (figure_style, finish). The four that failed the gate stay out. F160
     # batch B01 (Issue #734) adds the ten thermodynamics figures it redrew,
-    # batch B04 (Issue #737) the four waves figures it redrew.
+    # batch B04 (Issue #737) the four waves figures it redrew, batch B03
+    # (Issue #736) the three mechanics figures it redrew.
     import inspect
 
     from pbc.figure_audit import (
         ROLLOUT_F160_B01,
+        ROLLOUT_F160_B03,
         ROLLOUT_F160_B04,
         ROLLOUT_LIST_B_AND_TYPES,
         SAMPLES,
     )
 
-    assert len(ROLLOUT) == len(set(ROLLOUT)) == 28 + 88 + 10 + 4
+    assert len(ROLLOUT) == len(set(ROLLOUT)) == 28 + 88 + 10 + 4 + 3
     assert len(ROLLOUT_LIST_B_AND_TYPES) == 88
     assert len(ROLLOUT_F160_B01) == 10
     assert len(ROLLOUT_F160_B04) == 4
+    assert len(ROLLOUT_F160_B03) == 3
     labels = {label for _, label in ROLLOUT_LIST_B_AND_TYPES}
     assert {"fig-drift", "fig-solar-system", "fig-limit-cycle"} <= labels
     assert "fig-airy-rayleigh" in labels

@@ -31,7 +31,7 @@ lesson:
 
 ```{python}
 #| echo: false
-from pbc.authoring import excerpt, lesson_header, reproduce_this
+from pbc.authoring import excerpt, lesson_header, reproduce_this, source_link
 from pbc.mechanics import nbody
 from pbc.mechanics.experiments import many_body_gravitation as experiment
 
@@ -221,36 +221,13 @@ excerpt(nbody.barycentric)
 
 ## Worked examples
 
-### Three bodies of the solar system
-
-The model has the Sun, Jupiter, and Saturn in astronomical units, years, and
-solar masses, in which $G = 4\pi^2$. Jupiter and Saturn start on circular
-speeds at their mean distances, a quarter turn apart.
+The examples are in astronomical units, years, and solar masses, in which
+$G = 4\pi^2$.
 
 ```{python}
 #| echo: false
 excerpt(experiment, region="setup")
 ```
-
-```{python}
-#| echo: false
-excerpt(experiment.solar_system)
-```
-
-```{python}
-#| label: fig-solar-system
-#| echo: false
-#| fig-cap: "The orbits of Jupiter and Saturn about the Sun over one orbit of Saturn (top), and the path of the Sun itself about the centre of mass, enlarged (bottom). The Sun is not fixed: it circles the centre of mass, pulled by both planets."
-#| fig-alt: "Two stacked panels. Top: two concentric near-circles, a dashed inner one for Jupiter and a dotted outer one for Saturn, around a dot at the centre for the Sun. Bottom: the path of the Sun on a scale a thousand times finer, a looping curve that circles a cross at the centre of mass, made of loops of different sizes as Jupiter and Saturn pull it in turn."
-#| fig-status: simulated
-result.show("fig-solar-system")
-```
-
-The top panel looks like two Kepler orbits; the bottom one shows what makes
-the problem many-body. The Sun moves about the centre of mass on a path of a
-few thousandths of an astronomical unit, the sum of its answers to both
-planets. Jupiter and Saturn also pull on each other, and their orbits change
-slowly: an exercise measures it.
 
 ### The two-body limit
 
@@ -262,7 +239,7 @@ three time steps.
 
 ```{python}
 #| echo: false
-excerpt(experiment.two_body_check)
+excerpt(experiment.two_body_check, lines=(6, 31), digest="62d341ba4d04")
 ```
 
 ```{python}
@@ -282,6 +259,36 @@ distance, or a body that acted on itself would break the agreement or the
 order. The acceleration is also tested against the pairwise forces of the
 collisions lesson for four bodies of different masses.
 
+### Three bodies of the solar system
+
+The model has the Sun, Jupiter, and Saturn. Jupiter and Saturn start on
+circular speeds at their mean distances, a quarter turn apart.
+
+```{python}
+#| echo: false
+excerpt(experiment.solar_system)
+```
+
+```{python}
+#| label: fig-solar-system
+#| echo: false
+#| fig-cap: "The orbits of Jupiter and Saturn about the Sun over one orbit of Saturn (top), and the path of the Sun itself about the centre of mass, enlarged (bottom). The Sun is not fixed: it circles the centre of mass, pulled by both planets."
+#| fig-alt: "Two stacked panels. Top: two concentric near-circles, a dashed inner one for Jupiter and a dotted outer one for Saturn, around a dot at the centre for the Sun. Bottom: the path of the Sun on a scale a thousand times finer, a looping curve that circles a cross at the centre of mass, made of loops of different sizes as Jupiter and Saturn pull it in turn."
+#| fig-status: simulated
+result.show("fig-solar-system")
+```
+
+```{python}
+#| echo: false
+source_link(experiment.draw_solar_system, figure=True)
+```
+
+The top panel looks like two Kepler orbits; the bottom one shows what makes
+the problem many-body. The Sun moves about the centre of mass on a path of a
+few thousandths of an astronomical unit, the sum of its answers to both
+planets. Jupiter and Saturn also pull on each other, and their orbits change
+slowly: an exercise measures it.
+
 ### Drift per integrator over twelve centuries
 
 The four integrators of the course run the Sun, Jupiter, and Saturn for twelve
@@ -298,7 +305,7 @@ excerpt(experiment, region="long-run")
 
 ```{python}
 #| echo: false
-excerpt(experiment.drift_per_integrator)
+excerpt(experiment.drift_per_integrator, lines=(6, 25), digest="9748cda79e1e")
 ```
 
 ```{python}
@@ -320,17 +327,17 @@ about ten times the first, and explicit Euler has lost the system within the
 first tenth, the planets spiralling outwards.
 
 ```{python}
-#| echo: false
-excerpt(experiment.draw_energy_drift)
-```
-
-```{python}
 #| label: fig-energy-drift
 #| echo: false
 #| fig-cap: "The relative error of the total energy of the Sun, Jupiter, and Saturn over twelve centuries, the largest within each five years, for the four integrators at one step. The symplectic methods stay in bands of constant width; the classical Runge-Kutta method starts far lower and grows steadily; explicit Euler is wrong within decades."
 #| fig-alt: "Log-scale plot of relative energy error against time in years. A solid curve for explicit Euler rises in the first decades to near one and stays there. A dashed curve for symplectic Euler is a flat band. A solid curve with circle markers for velocity Verlet is a lower flat band. A dotted curve with square markers for the classical Runge-Kutta method starts lowest and rises steadily, approaching the band of Verlet by the end."
 #| fig-status: simulated
 result.show("fig-energy-drift")
+```
+
+```{python}
+#| echo: false
+source_link(experiment.draw_energy_drift, figure=True)
 ```
 
 The figure is the table over time. At this step the classical Runge-Kutta
@@ -365,7 +372,7 @@ period with the start with the bodies relabelled.
 
 ```{python}
 #| echo: false
-excerpt(experiment.figure_eight)
+excerpt(experiment.figure_eight, lines=(6, 32), digest="154014bacfc8")
 ```
 
 ```{python}
@@ -388,21 +395,29 @@ integrator, whose energy error over the period is below the bound in the
 table. The total angular momentum of the figure-eight is zero, and stays so.
 
 ```{python}
-#| echo: false
-excerpt(experiment.draw_figure_eight)
-```
-
-```{python}
 #| label: fig-figure-eight
 #| echo: false
-#| fig-cap: "One period of the figure-eight orbit of three equal masses: one path, traced by all three bodies in turn. Filled markers show the bodies at the start, open markers a twelfth of a period later; each body runs along the same curve, a third of a period behind the next."
-#| fig-alt: "Plot of the plane of the motion with equal axes. A single grey curve in the shape of a figure eight lying on its side, crossing itself at the centre. Three filled markers, a circle, a square, and a triangle, sit at the start: one at the centre and one on each lobe. Three open markers of the same shapes sit a short way further along the curve."
+#| fig-cap: "One period of the figure-eight orbit of three equal masses: the path of each body, in its own colour and line style, and the three paths lie on one curve. Filled markers show the bodies at the start, open markers a twelfth of a period later; each body runs along the same curve, a third of a period behind the next."
+#| fig-alt: "Plot of the plane of the motion with equal axes. Three curves, a solid one, a dashed one, and a dotted one, lie on top of each other in the shape of a figure eight lying on its side, crossing itself at the centre. Three filled markers, a circle, a square, and a triangle, sit at the start: one at the centre and one on each lobe. Three open markers of the same shapes sit a short way further along the curve."
 #| fig-status: simulated
 result.show("fig-figure-eight")
 ```
 
+```{python}
+#| echo: false
+source_link(experiment.draw_figure_eight, figure=True)
+```
+
 The figure is the check made visible: the three paths are drawn separately and
 fall on one curve.
+
+So a simulation with nothing exact to compare it with can still be trusted, as
+far as three references reach. The code reduces to the Kepler motion when two
+bodies are left, with the order of its method. It keeps what the physics
+keeps, in the way the kick-and-drift argument predicted for each integrator.
+And it closes a known periodic orbit. For a long run the method to trust is
+the one whose error does not grow, even where another is more accurate at
+first.
 
 ## Limits {#limits}
 
@@ -498,7 +513,7 @@ proportional to the square of the step.
 ::: {.solution}
 ```{python}
 #| echo: false
-excerpt(experiment.halved_step)
+excerpt(experiment.halved_step, lines=(5, 13), digest="0ed4de48ec1b")
 ```
 
 ```{python}

@@ -16,6 +16,7 @@ from matplotlib.figure import Figure
 
 from pbc.authoring import FIGURE_COLOURS
 from pbc.experiment import Experiment, main
+from pbc.figure_language import LINE, MUTED, figsize, figure_style, finish
 from pbc.mechanics.drag import linear_drag
 from pbc.mechanics.dynamics import State, newton, simulate
 from pbc.mechanics.integrators import rk4_step
@@ -69,21 +70,28 @@ def closed_form_check(experiment: Experiment):
 
 def draw_transient(driven, exact) -> Figure:
     """The displacement from rest, simulated and exact."""
-    fig, ax = plt.subplots(figsize=(6.4, 3.6))
-    ax.plot(
-        driven.t,
-        driven.x[:, 0],
-        color=FIGURE_COLOURS[0],
-        linestyle="-",
-        label="simulation",
-    )
-    ax.plot(
-        driven.t, exact.x[:, 0], color=FIGURE_COLOURS[1], linestyle="--", label="exact"
-    )
-    ax.set_xlabel("time (s)")
-    ax.set_ylabel("displacement (m)")
-    ax.legend(loc="upper right")
-    return fig
+    with figure_style():
+        fig, ax = plt.subplots(figsize=figsize("line", legend=2))
+        ax.plot(
+            driven.t,
+            driven.x[:, 0],
+            color=FIGURE_COLOURS[0],
+            linestyle="-",
+            label="simulation",
+        )
+        ax.plot(
+            driven.t,
+            exact.x[:, 0],
+            color=FIGURE_COLOURS[1],
+            linestyle="--",
+            linewidth=LINE["model"],
+            label="exact",
+        )
+        ax.set_xlabel("time (s)")
+        ax.set_ylabel("displacement (m)")
+        # Under the plot: inside, the legend covered the oscillation.
+        fig.legend(loc="outside lower center", ncols=2)
+    return finish(fig)
 
 
 def resonance_curve(experiment: Experiment):
@@ -127,28 +135,35 @@ def resonance_curve(experiment: Experiment):
 def draw_resonance_curve(omegas, measured) -> Figure:
     """The resonance curve, closed form and simulated."""
     dense = np.linspace(0.4, 4.0, 600)
-    fig, ax = plt.subplots(figsize=(6.4, 3.6))
-    ax.plot(
-        dense,
-        steady_state_amplitude(mass, k, b, force, dense),
-        color=FIGURE_COLOURS[0],
-        linestyle="-",
-        label="closed form",
-    )
-    ax.plot(
-        omegas,
-        measured,
-        color=FIGURE_COLOURS[1],
-        marker="o",
-        linestyle="",
-        markersize=4,
-        label="simulation",
-    )
-    ax.axvline(w0, color="#57606a", linestyle=":", label="natural frequency")
-    ax.set_xlabel("driving frequency (rad/s)")
-    ax.set_ylabel("amplitude (m)")
-    ax.legend(loc="upper right")
-    return fig
+    with figure_style():
+        fig, ax = plt.subplots(figsize=figsize("line", legend=3))
+        ax.plot(
+            dense,
+            steady_state_amplitude(mass, k, b, force, dense),
+            color=FIGURE_COLOURS[0],
+            linestyle="-",
+            linewidth=LINE["model"],
+            label="closed form",
+        )
+        ax.plot(
+            omegas,
+            measured,
+            color=FIGURE_COLOURS[1],
+            marker="o",
+            linestyle="",
+            label="simulation",
+        )
+        ax.axvline(
+            w0,
+            color=MUTED,
+            linestyle=":",
+            linewidth=LINE["guide"],
+            label="natural frequency",
+        )
+        ax.set_xlabel("driving frequency (rad/s)")
+        ax.set_ylabel("amplitude (m)")
+        fig.legend(loc="outside lower center", ncols=1)
+    return finish(fig)
 
 
 def peak_and_width(experiment: Experiment, omegas, measured):

@@ -160,39 +160,41 @@ def conservation(experiment: Experiment):
 
 
 def draw_axis_path(motion) -> Figure:
-    """The tip of the axis seen from above: precession with nodding."""
+    """The centre of mass seen from above: precession with nodding."""
     axes = motion.axes()
-    fig, ax = plt.subplots(figsize=(6.4, 4.0))
-    ax.plot(
-        100 * arm * axes[:, 0],
-        100 * arm * axes[:, 1],
-        color=FIGURE_COLOURS[0],
-        linestyle="-",
-        linewidth=1.0,
-        label="tip of the axis",
-    )
-    ax.plot(
-        100 * arm * axes[0, 0],
-        100 * arm * axes[0, 1],
-        color=FIGURE_COLOURS[1],
-        marker="o",
-        linestyle="",
-        label="release",
-    )
-    ax.plot(
-        0.0,
-        0.0,
-        color="#57606a",
-        marker="+",
-        markersize=10,
-        linestyle="",
-        label="pivot",
-    )
-    ax.set_aspect("equal")
-    ax.set_xlabel("x of the centre of mass (cm)")
-    ax.set_ylabel("y of the centre of mass (cm)")
-    ax.legend(loc="lower center", bbox_to_anchor=(0.5, 1.0), ncols=3, fontsize="small")
-    return fig
+    with figure_style():
+        fig, ax = plt.subplots(figsize=figsize("square", legend=3))
+        ax.plot(
+            100 * arm * axes[:, 0],
+            100 * arm * axes[:, 1],
+            color=FIGURE_COLOURS[0],
+            linestyle="-",
+            linewidth=LINE["model"],
+            label="centre of mass",
+        )
+        ax.plot(
+            100 * arm * axes[0, 0],
+            100 * arm * axes[0, 1],
+            color=FIGURE_COLOURS[1],
+            marker="o",
+            linestyle="",
+            label="release",
+        )
+        ax.plot(
+            0.0,
+            0.0,
+            color=MUTED,
+            marker="+",
+            markersize=10,
+            linestyle="",
+            label="pivot",
+        )
+        ax.set_aspect("equal")
+        ax.set_xlabel("x of the centre of mass (cm)")
+        ax.set_ylabel("y of the centre of mass (cm)")
+        # Three entries: under the plot, in one column.
+        fig.legend(loc="outside lower center", ncols=1)
+    return finish(fig)
 
 
 def precession(experiment: Experiment):

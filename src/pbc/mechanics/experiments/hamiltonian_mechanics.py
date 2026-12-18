@@ -13,6 +13,7 @@ from functools import partial
 
 import matplotlib.pyplot as plt
 import numpy as np
+from matplotlib.colors import to_rgba
 from matplotlib.figure import Figure
 from scipy.constants import g
 
@@ -154,11 +155,18 @@ def closed_loop(x, v):
     return np.append(x, x[0]), np.append(v, v[0])
 
 
-def draw_phase_blob(x_start, v_start, images) -> Figure:
+def draw_phase_blob(x_start, v_start, images, rows) -> Figure:
     """The starting circle and its images after two periods, each named
-    beside its curve."""
+    beside its curve, and below them the area each curve encloses, relative
+    to the starting area, on one common scale (the values of the table)."""
+    areas = dict(rows)
     with figure_style():
-        fig, ax = plt.subplots(figsize=figsize("line"))
+        fig, (ax, bars) = plt.subplots(
+            2,
+            1,
+            figsize=figsize("stacked"),
+            gridspec_kw={"height_ratios": (3.0, 1.4)},
+        )
         curves = (
             ("start", (x_start, v_start), FIGURE_COLOURS[0], "-"),
             ("symplectic Euler", images["symplectic Euler"], FIGURE_COLOURS[1], "--"),
@@ -184,6 +192,30 @@ def draw_phase_blob(x_start, v_start, images) -> Figure:
                 direct_label(ax, x[right], v[right], name, colour, offset=(6.0, 0.0))
         ax.set_xlabel("angle (rad)")
         ax.set_ylabel("angular velocity (rad/s)")
+
+        # The enclosed areas, which the thin curves above do not show: one
+        # bar per curve, in its colour, with its line style as the edge, and
+        # named at its end.
+        hatches = {"-": "", "--": "//", ":": ".."}
+        for row, (name, _, colour, style) in enumerate(curves):
+            ratio = 1.0 if name == "start" else areas[name]
+            bars.barh(
+                row,
+                ratio,
+                height=0.6,
+                color=to_rgba(colour, 0.25),
+                edgecolor=colour,
+                linestyle=style,
+                hatch=hatches[style],
+            )
+            direct_label(bars, ratio, row, name, colour, offset=(6.0, 0.0))
+        bars.axvline(1.0, color=FIGURE_COLOURS[0], linewidth=0.8)
+        bars.set_yticks([])
+        bars.spines["left"].set_visible(False)
+        bars.invert_yaxis()
+        bars.set_xlim(0.0, 2.5)
+        bars.set_xticks([0.0, 1.0, 2.0])
+        bars.set_xlabel("enclosed area / starting area")
     return finish(fig)
 
 
@@ -423,7 +455,7 @@ def run() -> Experiment:
     experiment.number("verlet-area", rows[2][1], ".4f")
     experiment.number("rk4-area", abs(rows[3][1] - 1.0), ".0e")
     experiment.figure(
-        "fig-phase-blob", partial(draw_phase_blob, x_start, v_start, images)
+        "fig-phase-blob", partial(draw_phase_blob, x_start, v_start, images, rows)
     )
 
     se_run, rows = modified_oscillator(experiment)

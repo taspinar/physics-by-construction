@@ -32,7 +32,7 @@ lesson:
 
 ```{python}
 #| echo: false
-from pbc.authoring import data_card, excerpt, lesson_header, reproduce_this
+from pbc.authoring import data_card, excerpt, lesson_header, reproduce_this, source_link
 from pbc.mechanics import damped_pendulum
 from pbc.mechanics.experiments import pendulum_measurements as experiment
 
@@ -56,6 +56,33 @@ grow with its amplitude as the exact period says? Does the period follow
 $2\pi\sqrt{L/g}$ across the lengths? And how does the swing die away:
 exponentially, as the resonance lesson's drag says, or faster at large
 amplitude?
+
+## One swing of the shortest pendulum {#first-observation}
+
+Before any model, here is the start of the first recording of the shortest
+pendulum, as the encoder wrote it; the record, its card, and the window that
+the analysis uses are described under "The measurement" below:
+
+```{python}
+#| label: fig-record
+#| echo: false
+#| fig-cap: "The start of the record of the shortest pendulum in air: at rest, lifted slowly by hand, held, released, and swinging. The analysed window starts about two cycles after the release."
+#| fig-alt: "Angle against time over the first twenty seconds of a recording. The line is flat at zero, rises in a smooth ramp to a plateau, then, after a dotted vertical line marking the release, oscillates between positive and negative values of nearly the same size, the swings shrinking very slowly. A grey band covers the oscillation from shortly after the release to the right edge."
+#| fig-status: processed
+#| fig-dataset: xu-damped-pendulum
+#| fig-artifact: raw-measured
+result.show("fig-record")
+```
+
+```{python}
+#| echo: false
+source_link(experiment.draw_record, figure=True)
+```
+
+Nothing is fitted in this figure: the pendulum is lifted, let go, and its
+swing dies away slowly. How the period of each swing depends on its size and
+on the length, and how fast the swing dies away, is what the rest of the lab
+measures.
 
 ## Assumptions
 
@@ -105,8 +132,10 @@ $$
 At the amplitude $A$ the energy-conservation lesson found the exact period
 
 $$
-T(A) = 4\sqrt{\frac{L}{g}}\;K\!\left(\sin^2\frac{A}{2}\right)
-     = T_0\,\frac{2}{\pi}\,K\!\left(\sin^2\frac{A}{2}\right),
+\begin{aligned}
+T(A) &= 4\sqrt{\frac{L}{g}}\;K\!\left(\sin^2\frac{A}{2}\right) \\
+     &= T_0\,\frac{2}{\pi}\,K\!\left(\sin^2\frac{A}{2}\right),
+\end{aligned}
 $$
 
 with $K$ the complete elliptic integral of the first kind. Turned around,
@@ -255,29 +284,7 @@ each of the five lengths, and the three trials of the shortest length with
 the large paper baffle. The first trial of each length is read from its
 raw file, the others from the creators' cleaned files; every run is
 analysed over the same window of the recording, the rows that the creators'
-cleaning keeps, which starts after the release. The card labels the angle a
-raw measurement and the cleaned files processed measurements; every figure
-here selects part of the angle or derives from it, so every figure says
-processed. The record's licence, [Apache-2.0]{.given}, permits redistribution and
-derived figures; the card gives the attribution, which every figure
-carries, and the files are unchanged.
-
-```{python}
-#| echo: false
-excerpt(experiment.draw_record)
-```
-
-```{python}
-#| label: fig-record
-#| echo: false
-#| fig-cap: "The start of the record of the shortest pendulum in air: at rest, lifted slowly by hand, held, released, and swinging. The analysed window starts about two cycles after the release."
-#| fig-alt: "Angle against time over the first twenty seconds of a recording. The line is flat at zero, rises in a smooth ramp to a plateau, then, after a dotted vertical line marking the release, oscillates between positive and negative values of nearly the same size, the swings shrinking very slowly. A grey band covers the oscillation from shortly after the release to the right edge."
-#| fig-status: processed
-#| fig-dataset: xu-damped-pendulum
-#| fig-artifact: raw-measured
-result.show("fig-record")
-```
-
+cleaning keeps, which starts after the release.
 [The first record of the shortest pendulum holds
 `{python} result["rows"]` rows over `{python} result["record-seconds"]` s;
 the pendulum is released at `{python} result["release-time"]` s from
@@ -288,7 +295,9 @@ the pendulum is released at `{python} result["release-time"]` s from
 scope="the raw file len1_cond1_1 of the record, as published"
 evidence="fig-record xu-damped-pendulum"} The first cycle after the
 largest swing of each window is left out, in case the hand still touched
-the pendulum.
+the pendulum. Every figure here selects part of the angle or derives from
+it, so every figure says processed, and carries the attribution that the
+card gives under the record's licence, [Apache-2.0]{.given}.
 
 ### Period against amplitude
 
@@ -306,9 +315,17 @@ excerpt(experiment.amplitude_slope)
 result.table("amplitude-correction")
 ```
 
+The residual panel of the figure compares each cycle with the exact period
+of one pendulum, whose small-amplitude period is the mean over every cycle of
+the three trials:
+
 ```{python}
 #| echo: false
-excerpt(experiment.draw_period_amplitude)
+excerpt(
+    experiment.draw_period_amplitude,
+    lines=[(7, 11), (23, 26), (48, 59)],
+    digest="55c9a5018005",
+)
 ```
 
 ```{python}
@@ -384,7 +401,7 @@ the trials:
 
 ```{python}
 #| echo: false
-excerpt(experiment.length_models)
+excerpt(experiment.length_models, lines=(7, 42), digest="38607d9717a4")
 ```
 
 ```{python}
@@ -393,15 +410,22 @@ excerpt(experiment.length_models)
 result.table("length-models")
 ```
 
+The figure shows each trial and the mean of the trials as the excess of the
+effective length over the stated one, in millimetres:
+
 ```{python}
 #| echo: false
-excerpt(experiment.draw_length)
+excerpt(
+    experiment.draw_length,
+    lines=[(6, 6), (13, 16), (28, 28)],
+    digest="c72d8a7b6e7a",
+)
 ```
 
 ```{python}
 #| label: fig-length
 #| echo: false
-#| fig-cap: "Every pendulum swings like a simple pendulum longer than its stated length, by more at the short lengths than at the long ones. Neither a straight line nor the physical pendulum runs through the means within their error bars; both miss them by about a millimetre or less."
+#| fig-cap: "Every pendulum swings like a simple pendulum longer than its stated length, by more at the short lengths than at the long ones. Neither a straight line nor the physical pendulum runs through the means within their error bars; both miss them by up to one and a half millimetres, the size of the millimetre to which the record writes its lengths."
 #| fig-alt: "One panel: the effective length minus the stated length, in millimetres, against the stated length. Three markers per length lie close together and fall from about ten at the shortest length to about four at the longest, not quite smoothly; black diamonds with small error bars sit beside them. A dashed straight line falls across the panel, a dash-dot curve falls steeply and then levels off, and a dotted line lies along zero, far below all the points."
 #| fig-status: processed
 #| fig-dataset: xu-damped-pendulum
@@ -467,11 +491,6 @@ result.table("damping-rates")
 ```
 
 ```{python}
-#| echo: false
-excerpt(experiment.draw_damping)
-```
-
-```{python}
 #| label: fig-damping
 #| echo: false
 #| fig-cap: "In both settings the trials released higher die away faster than the exponential fitted to the first trial predicts; the law with a quadratic part follows them more closely. In air it still drifts away from them slowly; with the baffle both laws fall short in the first seconds, where the swing dies away fastest."
@@ -480,6 +499,11 @@ excerpt(experiment.draw_damping)
 #| fig-dataset: xu-damped-pendulum
 #| fig-artifact: processed-measured
 result.show("fig-damping")
+```
+
+```{python}
+#| echo: false
+source_link(experiment.draw_damping, figure=True)
 ```
 
 [In air, fitted to the first trial, the exponential leaves residuals of
@@ -539,11 +563,12 @@ trials'.
 ### What the lab shows
 
 The pendulum of the three earlier lessons survives the test where its
-assumptions hold and shows its limits where they do not. The exact period
-removes nearly all of the amplitude dependence of the measured period, as
-the energy-conservation lesson says it should, and leaves a slight rise
-with amplitude, a few per cent of the slope, that the record cannot
-explain. The small-angle period
+assumptions hold and shows its limits where they do not. For the shortest
+pendulum the exact period removes nearly all of the amplitude dependence of
+the measured period, as the energy-conservation lesson says it should, and
+leaves a slight rise with amplitude, a few per cent of the slope, that the
+record cannot explain; at the other lengths, as the data card notes, what it
+leaves has either sign. The small-angle period
 does not follow $2\pi\sqrt{L/g}$ of the stated lengths: every pendulum
 behaves as a simple pendulum some millimetres longer, as a body that is not
 a point mass would if the stated length ran to its centre of mass, and the periods are precise enough to show that the

@@ -33,7 +33,7 @@ lesson:
 
 ```{python}
 #| echo: false
-from pbc.authoring import excerpt, lesson_header, reproduce_this
+from pbc.authoring import excerpt, lesson_header, reproduce_this, source_link
 from pbc.mechanics import chaos
 from pbc.mechanics.experiments import double_pendulum_chaos as experiment
 
@@ -53,11 +53,9 @@ lesson is how to measure that, and how to tell a motion that is
 only complicated from one that is chaotic.
 
 The measure is the rate at which two nearby starts move apart: the **Lyapunov
-exponent**. The lesson builds the double pendulum on the stepping interface of
-the earlier lessons, trusts it for two independent reasons (the frequencies of
-its small oscillations and its energy), watches the separation of two starts in
-a regular and in a chaotic regime, and turns that into an estimate whose sign
-is checked in both. It ends with what the number does not say.
+exponent**. Its sign tells the two kinds of motion apart, and its size says
+how long a chaotic motion can be predicted from a start known to a given
+accuracy. What it cannot say is where the pendulum will be after that time.
 
 ## Assumptions
 
@@ -105,10 +103,12 @@ of the energy lesson with two entries instead of one.
 With $\Delta = \theta_1 - \theta_2$ the energy is
 
 $$
-E = \tfrac12 (m_1 + m_2)\, l_1^2\,\dot\theta_1^2
+\begin{aligned}
+E ={}& \tfrac12 (m_1 + m_2)\, l_1^2\,\dot\theta_1^2
   + \tfrac12 m_2\, l_2^2\,\dot\theta_2^2
-  + m_2\, l_1 l_2\, \dot\theta_1 \dot\theta_2 \cos\Delta
-  - (m_1 + m_2)\, g\, l_1 \cos\theta_1 - m_2\, g\, l_2 \cos\theta_2 .
+  + m_2\, l_1 l_2\, \dot\theta_1 \dot\theta_2 \cos\Delta \\
+  &- (m_1 + m_2)\, g\, l_1 \cos\theta_1 - m_2\, g\, l_2 \cos\theta_2 .
+\end{aligned}
 $$
 
 The cross term is why the double pendulum is not two pendulums side by side:
@@ -118,14 +118,18 @@ The angular accelerations that follow, from the Lagrangian of the next
 lesson, are
 
 $$
-\ddot\theta_1 = \frac{-g(2m_1 + m_2)\sin\theta_1 - m_2 g \sin(\theta_1 - 2\theta_2)
-  - 2\sin\Delta\; m_2\,(\dot\theta_2^2 l_2 + \dot\theta_1^2 l_1\cos\Delta)}
+\ddot\theta_1 = \frac{\begin{aligned}
+  &-g(2m_1 + m_2)\sin\theta_1 - m_2 g \sin(\theta_1 - 2\theta_2) \\
+  &- 2\sin\Delta\; m_2\,(\dot\theta_2^2 l_2 + \dot\theta_1^2 l_1\cos\Delta)
+  \end{aligned}}
   {l_1\,(2m_1 + m_2 - m_2\cos 2\Delta)},
 $$
 
 $$
-\ddot\theta_2 = \frac{2\sin\Delta\,\bigl(\dot\theta_1^2 l_1 (m_1 + m_2)
-  + g(m_1 + m_2)\cos\theta_1 + \dot\theta_2^2 l_2 m_2\cos\Delta\bigr)}
+\ddot\theta_2 = \frac{\begin{aligned}
+  &2\sin\Delta\,\bigl(\dot\theta_1^2 l_1 (m_1 + m_2) \\
+  &+ g(m_1 + m_2)\cos\theta_1 + \dot\theta_2^2 l_2 m_2\cos\Delta\bigr)
+  \end{aligned}}
   {l_2\,(2m_1 + m_2 - m_2\cos 2\Delta)} .
 $$
 
@@ -272,22 +276,12 @@ excerpt(experiment, region="setup")
 
 ```{python}
 #| echo: false
-excerpt(experiment.released)
-```
-
-```{python}
-#| echo: false
-excerpt(experiment.run_for)
-```
-
-```{python}
-#| echo: false
 excerpt(experiment.periods)
 ```
 
 ```{python}
 #| echo: false
-excerpt(experiment.modes_and_energy)
+excerpt(experiment.modes_and_energy, lines=(4, 12), digest="a00eb0b2b486")
 ```
 
 ```{python}
@@ -317,7 +311,7 @@ excerpt(experiment, region="starts")
 
 ```{python}
 #| echo: false
-excerpt(experiment.energy_drift)
+excerpt(experiment.energy_drift, lines=(4, 7), digest="105d82e60ab9")
 ```
 
 ```{python}
@@ -337,7 +331,7 @@ in the chaotic regime as in the regular one.
 ### Two starts that differ by a hair
 
 The cell starts a second pendulum [one hundred-millionth of a radian]{.given}
-away in the first angle and follows both for thirty seconds. The separation is
+away in the first angle and follows both for fifty seconds. The separation is
 the length of the difference of the four-component states: two angles in
 radians and two angular velocities in radians per second, with equal weight,
 so the distance is in units that measure time in seconds. A different time
@@ -370,17 +364,17 @@ excerpt(experiment.run, region="rate")
 ```
 
 ```{python}
+#| label: fig-separation
 #| echo: false
-excerpt(experiment.draw_separation)
+#| fig-cap: "The distance between two nearly identical starts, on a logarithmic axis. In the regular motion it grows slowly and stays far below the size of the motion; in the chaotic motion it grows along a straight line, an exponential, until it reaches the size of the motion and cannot grow any more. The dotted line has the slope of the Lyapunov exponent estimated below."
+#| fig-alt: "Line plot of the distance between two starts against time, with a logarithmic vertical axis. The curve of the regular start rises slowly and stays low with small wiggles. The curve of the chaotic start rises steeply along a straight line for about ten seconds, then levels off at a high value and fluctuates. A dotted straight line with a slope that matches the steep part is drawn through the start of the chaotic curve."
+#| fig-status: simulated
+result.show("fig-separation")
 ```
 
 ```{python}
-#| label: fig-separation
 #| echo: false
-#| fig-cap: "The distance between two nearly identical starts, on a logarithmic axis. In the regular motion it grows slowly and stays far below the size of the motion; in the chaotic motion it grows along a straight line, an exponential, until it reaches the size of the motion and cannot grow any more. The dashed line has the slope of the Lyapunov exponent estimated below."
-#| fig-alt: "Line plot of the distance between two starts against time, with a logarithmic vertical axis. The curve of the regular start rises slowly and stays low with small wiggles. The curve of the chaotic start rises steeply along a straight line for about ten seconds, then levels off at a high value and fluctuates. A dashed straight line with a slope that matches the steep part is drawn through the start of the chaotic curve."
-#| fig-status: simulated
-result.show("fig-separation")
+source_link(experiment.draw_separation, figure=True)
 ```
 
 The figure is the simulation of the two starts, with the line drawn from the
@@ -397,7 +391,7 @@ bounded.
 
 ```{python}
 #| echo: false
-excerpt(experiment.lyapunov_table)
+excerpt(experiment.lyapunov_table, lines=(4, 9), digest="b6df1b6b5981")
 ```
 
 ```{python}
@@ -427,7 +421,7 @@ $\lambda$ exactly, and the same code estimates it:
 
 ```{python}
 #| echo: false
-excerpt(experiment.known_exponent)
+excerpt(experiment.known_exponent, lines=(4, 11), digest="7475388fe8d4")
 ```
 
 ```{python}
@@ -449,7 +443,7 @@ trajectories of the chaotic start and the estimates of the exponent from them.
 
 ```{python}
 #| echo: false
-excerpt(experiment.step_halved)
+excerpt(experiment.step_halved, lines=(4, 16), digest="e41f52a1e2a5")
 ```
 
 ```{python}
@@ -478,7 +472,9 @@ claim: the first seconds as a trajectory, and the exponent as a statistic.
   computed here.
 - The estimator follows one direction of the separation, the largest. A
   system has one exponent per direction, and their sum says how a volume of
-  starts contracts or expands; the lesson on phase space returns to it.
+  starts contracts or expands. The lesson on Hamiltonian mechanics shows
+  that the flow of a system without friction keeps the size of such a patch
+  of starts, so its exponents cannot all be positive.
 - A Lyapunov exponent is not proof of chaos. A positive finite-time estimate
   can come from an unstable motion that leaves for infinity, or from a
   rescaling too coarse for the motion; the check here is that the estimate is
@@ -531,7 +527,7 @@ tolerance, and expect it to be of the order of the formula, not equal to it.
 ::: {.solution}
 ```{python}
 #| echo: false
-excerpt(experiment.prediction_horizon)
+excerpt(experiment.prediction_horizon, lines=(5, 11), digest="e463aff1953b")
 ```
 
 ```{python}
@@ -555,13 +551,15 @@ these angles does the sign of the behaviour change?
 
 ::: {.hint}
 Read each estimate at twenty-five and at fifty seconds. A regular start has
-an estimate that falls; a chaotic one holds.
+an estimate that falls towards zero, by about a half when the time doubles; a
+chaotic one stays near a value of order one per second, within a fluctuation
+of ten or twenty per cent.
 :::
 
 ::: {.solution}
 ```{python}
 #| echo: false
-excerpt(experiment.energy_scan)
+excerpt(experiment.energy_scan, lines=(4, 10), digest="887d1f0faf69")
 ```
 
 ```{python}
@@ -575,7 +573,10 @@ The estimate falls between twenty-five and fifty seconds by
 is a factor of `{python} result["jump"]` larger, and nearly steady
 (`{python} result["steady"]` change), at
 `{python} result["steady-angle"]` rad. Within these five starts the change from
-regular to chaotic is between the second and the third. The line is not sharp:
+regular to chaotic is between the second and the third. The size of the
+estimate tells the rows apart: the two largest angles are chaotic too, and the
+fall of the estimate at the largest is the fluctuation of an estimate over
+fifty seconds, not the fall of a regular start. The line is not sharp:
 the double pendulum has regular and chaotic starts at the same energy near the
 transition, a single estimate of fifty seconds can mistake a long regular
 episode for chaos, and a single pair of angles does not draw the boundary.

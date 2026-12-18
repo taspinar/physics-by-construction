@@ -32,7 +32,7 @@ lesson:
 
 ```{python}
 #| echo: false
-from pbc.authoring import excerpt, lesson_header, reproduce_this
+from pbc.authoring import excerpt, lesson_header, reproduce_this, source_link
 from pbc.mechanics import hamiltonian
 from pbc.mechanics.experiments import hamiltonian_mechanics as experiment
 
@@ -58,12 +58,8 @@ point or out without end, as a step that shrinks or grows area does. It does
 not by itself keep the energy bounded. What keeps it in a band is a modified
 energy, close to the true one, that a symplectic step approximately conserves
 (to the order at which its series is truncated) when the step is small against
-the time scale of the motion and the potential is smooth. The
-lesson derives the flow from the Lagrangian of the previous lesson, measures
-the area that each method keeps or changes, and checks the modified energy on
-two examples: the oscillator, where it is the conserved quantity of the earlier
-lessons and is exact, and the pendulum, where it stays in a far narrower band
-than the energy but is no longer exact.
+the time scale of the motion and the potential is smooth: exactly on the
+oscillator, and in a far narrower band than the energy on the pendulum.
 
 ## Assumptions
 
@@ -141,9 +137,9 @@ $$
 A flow without divergence moves a region of phase space without changing its
 area: Liouville's theorem. A blob of starting states is carried along, stretched
 into a long filament if the motion shears it, with the same area. The area is
-the product of the uncertainty in the position and in the momentum, so the
-flow cannot reduce both, and the oscillator's ellipse is a curve that the area
-of the blob cannot leave.
+never larger than the product of the region's extents in position and in
+momentum, so that product can never fall below the starting area: the flow
+cannot squeeze the blob small in both directions at once.
 
 ### Which steps preserve area
 
@@ -186,8 +182,11 @@ $\tilde H$ and therefore keeps the true energy $H$ within the difference
 $\tilde H - H$, which is small, of the order of the step, and does not grow.
 
 For symplectic Euler as written, the first term is
-$H_1 = -\tfrac12\,\dfrac{\partial H}{\partial q}\dfrac{\partial H}{\partial p}$,
-so for $H = p^2/2m + U(q)$ with $p/m = v$
+$H_1 = -\tfrac12\,\dfrac{\partial H}{\partial q}\dfrac{\partial H}{\partial p}$.
+The term is quoted from backward error analysis, the theory named in the
+Limits, and not derived here; on the oscillator the Lean lesson proves that the
+quantity it gives is left unchanged by every step, and the runs below check it.
+For $H = p^2/2m + U(q)$ with $p/m = v$ it gives
 
 $$
 \tilde E = E - \tfrac12\,\Delta t\;U'(x)\,v .
@@ -297,13 +296,11 @@ excerpt(experiment, region="pendulum")
 
 ```{python}
 #| echo: false
-excerpt(experiment.shown)
+excerpt(experiment.determinants, lines=(5, 14), digest="9fec9a1710fd")
 ```
 
-```{python}
-#| echo: false
-excerpt(experiment.determinants)
-```
+The table prints a deviation at the level of the numerical derivative as a
+bound, not as a number.
 
 ```{python}
 #| label: determinants
@@ -332,7 +329,7 @@ points with the starting area.
 
 ```{python}
 #| echo: false
-excerpt(experiment.blob)
+excerpt(experiment.blob, lines=(5, 18), digest="148b263cac1c")
 ```
 
 ```{python}
@@ -354,28 +351,24 @@ not exactly one. Both symplectic images are the same long thin shape, sheared by
 motion, with the area unchanged:
 
 ```{python}
-#| echo: false
-excerpt(experiment.closed_loop)
-```
-
-```{python}
-#| echo: false
-excerpt(experiment.draw_phase_blob)
-```
-
-```{python}
 #| label: fig-phase-blob
 #| echo: false
-#| fig-cap: "A circle of starting states of the pendulum and its image after two periods under symplectic Euler and under explicit Euler. The symplectic image is sheared into a thin shape and encloses the same area; the image under explicit Euler has been blown up and encloses a much larger area."
-#| fig-alt: "Plot of velocity against angle. A small solid circle marks the starting states. A dashed closed curve of about the same area but elongated and tilted shows the image under symplectic Euler. A dotted closed curve that encloses a much larger region around it shows the image under explicit Euler."
+#| fig-cap: "A circle of starting states of the pendulum and its image after two periods under symplectic Euler and under explicit Euler. Both images are sheared into closed curves too thin to show their areas, so the lower panel draws each enclosed area on one scale, relative to the starting area: symplectic Euler keeps the area, explicit Euler enlarges it, and its image has also been carried to larger velocities."
+#| fig-alt: "Two panels. Upper: plot of angular velocity against angle. A small solid circle at the lower right marks the starting states. A short, thin, dashed closed curve, tilted, above and to the left of it shows the image under symplectic Euler. A longer, thin, dotted closed curve further to the left and higher up shows the image under explicit Euler. Both images are so thin that the regions they enclose cannot be seen. Lower: horizontal bars of the enclosed area relative to the starting area, with a vertical line at one. The bars of the start (solid) and of symplectic Euler (dashed, hatched) both end at the line; the bar of explicit Euler (dotted) reaches well past it."
 #| fig-status: simulated
 result.show("fig-phase-blob")
 ```
 
-The figure is the images of the table. The thin shape is why a simulation of a
-flow that preserves area can still be sensitive: the preserved area is
-stretched in one direction and squeezed in the other, as in the previous
-lesson, where the stretching had a positive exponent.
+```{python}
+#| echo: false
+source_link(experiment.draw_phase_blob, figure=True)
+```
+
+The upper panel is the images of the table, and the lower panel their areas.
+The thin shape is why a simulation of a flow that preserves area can still be
+sensitive: the preserved area is stretched in one direction and squeezed in
+the other, as in the double-pendulum lesson, where the stretching had a
+positive exponent.
 
 ### The modified energy, exact on the oscillator
 
@@ -390,29 +383,14 @@ the spread of each, the largest relative deviation from its start.
 excerpt(experiment, region="oscillator")
 ```
 
-```{python}
-#| echo: false
-excerpt(experiment.potential)
-```
+Three one-line helpers of the experiment are used below: `potential` and
+`gradient` give the spring's potential energy and its derivative, and `spread`
+is the largest relative deviation of a series from its first value. The table
+prints a spread at the level of round-off as a bound, not as a number.
 
 ```{python}
 #| echo: false
-excerpt(experiment.gradient)
-```
-
-```{python}
-#| echo: false
-excerpt(experiment.spread)
-```
-
-```{python}
-#| echo: false
-excerpt(experiment.conserved)
-```
-
-```{python}
-#| echo: false
-excerpt(experiment.modified_oscillator)
+excerpt(experiment.modified_oscillator, lines=(5, 24), digest="3a599616fe5b")
 ```
 
 ```{python}
@@ -444,14 +422,12 @@ widths for a halved step.
 excerpt(experiment, region="pendulum-energy")
 ```
 
-```{python}
-#| echo: false
-excerpt(experiment.gradient_p)
-```
+The helper `gradient_p` is the derivative of the pendulum's potential energy,
+for a unit mass on a rod of one metre.
 
 ```{python}
 #| echo: false
-excerpt(experiment.modified_pendulum)
+excerpt(experiment.modified_pendulum, lines=(5, 25), digest="840ee46e0e93")
 ```
 
 ```{python}
@@ -470,11 +446,6 @@ The modified energy is conserved to a smaller band, not to round-off, which is
 what the second-order terms that were cut off say.
 
 ```{python}
-#| echo: false
-excerpt(experiment.draw_modified_energy_pendulum)
-```
-
-```{python}
 #| label: fig-modified-energy-pendulum
 #| echo: false
 #| fig-cap: "The energy and the modified energy of symplectic Euler on the pendulum over the first periods of the run at a hundred steps per period. The energy oscillates within a band that does not grow; the modified energy stays far closer to its starting value."
@@ -482,6 +453,20 @@ excerpt(experiment.draw_modified_energy_pendulum)
 #| fig-status: simulated
 result.show("fig-modified-energy-pendulum")
 ```
+
+```{python}
+#| echo: false
+source_link(experiment.draw_modified_energy_pendulum, figure=True)
+```
+
+So the band has two causes, and the lesson has measured both. Area
+preservation, which every step of a symplectic method has, rules out the
+spiral in or out that explicit Euler makes. The band itself comes from the
+modified energy that the step nearly conserves: exactly on the oscillator,
+where its series stops after one term, and to second order in the step on the
+pendulum, where it does not. That is the general reason behind the bounded
+energy that the numerical-integrators lesson saw and the Lean lesson proved
+for the spring.
 
 ## Limits {#limits}
 
@@ -549,7 +534,7 @@ to depend on the step and the amplitude.
 ::: {.solution}
 ```{python}
 #| echo: false
-excerpt(experiment.long_run)
+excerpt(experiment.long_run, lines=(6, 26), digest="bd8eeeec0a5f")
 ```
 
 ```{python}
@@ -579,7 +564,7 @@ energy, and which doubles it?
 ::: {.solution}
 ```{python}
 #| echo: false
-excerpt(experiment.sign_of_the_correction)
+excerpt(experiment.sign_of_the_correction, lines=(5, 9), digest="75f428cdbbf7")
 ```
 
 ```{python}

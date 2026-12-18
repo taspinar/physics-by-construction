@@ -31,10 +31,6 @@ from pbc.mechanics.integrators import rk4_step
 mass, length = 1.0, 1.0  # kg, m
 pendulum = double_pendulum(mass, mass, length, length)
 dt = 0.01  # s
-# endregion: setup
-# region: offset
-offset = 1e-8  # rad
-# endregion: offset
 
 
 def released(first, second):
@@ -44,6 +40,14 @@ def released(first, second):
 
 def run_for(start, duration):
     return simulate(start, pendulum, dt, round(duration / dt), step=rk4_step)
+
+
+# endregion: setup
+
+
+# region: offset
+offset = 1e-8  # rad
+# endregion: offset
 
 
 def periods(trajectory):
@@ -180,14 +184,16 @@ def draw_separation(regular_run, chaotic_run, regular_gap, chaotic_gap, rate) ->
         direct_label(
             ax, 32.0, 3e-1, "chaotic start", chaotic, offset=(0.0, 0.0), ha="center"
         )
+        # Below and right of the dotted line, clear of the axis and its
+        # tick labels (F160, M9-6.1).
         direct_label(
             ax,
-            10.5,
-            1e-1,
+            8.0,
+            1e-6,
             "slope of the\nexponent",
             MUTED,
-            offset=(-6.0, 0.0),
-            ha="right",
+            offset=(0.0, 0.0),
+            ha="left",
         )
     return finish(fig, grid=True)
 
