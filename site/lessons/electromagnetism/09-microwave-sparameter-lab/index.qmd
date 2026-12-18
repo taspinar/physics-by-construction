@@ -36,7 +36,7 @@ lesson:
 
 ```{python}
 #| echo: false
-from pbc.authoring import data_card, excerpt, lesson_header, reproduce_this
+from pbc.authoring import data_card, excerpt, lesson_header, reproduce_this, source_link
 from pbc.electromagnetism import two_port
 from pbc.electromagnetism.experiments import microwave_sparameter_lab as experiment
 
@@ -60,6 +60,13 @@ how much is reflected, and how much stays in it? Does a model of a few
 resistors and inductors, with a short line on either side, describe the
 measured amplitudes, and up to which frequency? And how well does the record
 itself say these numbers are known?
+
+The files give a first answer before any model is built. Averaged over their
+band, the pads labelled [3]{.given}, [6]{.given}, and [10 dB]{.given} lose
+`{python} result["loss-3"]`, `{python} result["loss-6"]`, and
+`{python} result["loss-10"]` dB: each more than its label. The files are
+calibrated observations, as the creators' calibration left them; the section
+on the record reads them in full.
 
 ## Assumptions
 
@@ -145,11 +152,15 @@ impedance parameters of the symmetric T are $Z_{11} = Z_\text{arm} +
 R_\text{shunt}$ and $Z_{21} = R_\text{shunt}$, and the S-parameters follow
 from them:
 
+::: {.equation-pair}
 $$
 S_{11} = \frac{(Z_{11} - Z_0)(Z_{11} + Z_0) - Z_{21}^2}{(Z_{11} + Z_0)^2 - Z_{21}^2},
-\qquad
+$$
+
+$$
 S_{21} = \frac{2 Z_{21} Z_0}{(Z_{11} + Z_0)^2 - Z_{21}^2}.
 $$
+:::
 
 The pad is matched, $S_{11} = 0$, when $R_\text{series} = Z_0 (k-1)/(k+1)$
 and $R_\text{shunt} = 2 Z_0 k/(k^2 - 1)$ with $k = 10^{L/20}$. The
@@ -168,11 +179,15 @@ network of three other values gives the same S-parameters.
 A reflection coefficient $\Gamma = S_{11}$ and the impedance $Z$ that the
 port presents are two descriptions of the same thing,
 
+::: {.equation-pair}
 $$
 z = \frac{Z}{Z_0} = \frac{1 + \Gamma}{1 - \Gamma},
-\qquad
+$$
+
+$$
 \Gamma = \frac{z - 1}{z + 1}.
 $$
+:::
 
 The Smith chart draws $\Gamma$ in its complex plane, inside the unit circle
 for a passive port, with the lines of constant resistance $r = \mathrm{Re}\,z$
@@ -218,7 +233,7 @@ off.
 
 ```{python}
 #| echo: false
-excerpt(experiment.matched_pad_check)
+excerpt(experiment.matched_pad_check, lines=(1, 14), digest="0fb2a655e7de")
 ```
 
 ```{python}
@@ -279,7 +294,7 @@ in the coaxial band.
 
 ```{python}
 #| echo: false
-excerpt(experiment.power_table)
+excerpt(experiment.power_table, lines=(1, 18), digest="f65de4bf42d4")
 ```
 
 ```{python}
@@ -316,21 +331,6 @@ do the first and come close to the second.
 excerpt(experiment.passivity)
 ```
 
-```{python}
-#| echo: false
-excerpt(experiment.draw_wideband)
-```
-
-```{python}
-#| label: fig-wideband
-#| echo: false
-#| fig-cap: "Every pad absorbs a large fraction of the power at every measured frequency, and none gives out more than it receives at any of them. Beyond the coaxial band the lumped model fitted inside it drifts away from the single sweep, to many times the difference between the two instruments."
-#| fig-alt: "Two stacked panels against frequency. Top: the absorbed fraction of four files as flat lines in different line styles; the three coaxial pads stop at the end of the coaxial band at three levels, well above a black line at zero, and the single sweep of the smallest pad continues across the whole axis and sinks slowly. Bottom, logarithmic vertical axis: the misfit of the fitted model against the single sweep, noisy and small inside a shaded band at the left, then rising steadily by more than a decade over the rest of the axis; a grey noisy line, the difference between the two instruments, lies inside the shaded band a little below the misfit there."
-#| fig-status: processed
-#| fig-dataset: npl-onwafer-sparameters
-result.show("fig-wideband")
-```
-
 [The fraction of the power absorbed is at least
 `{python} result["absorbed-min"]` at either port, at every frequency of the
 four files, and the largest singular value of $S$ is at most
@@ -339,9 +339,9 @@ combination of incident waves, with a wide margin.]{.claim
 type="observational" scope="the four committed files, both ports, every frequency to 220 GHz"
 evidence="passivity-check fig-wideband npl-onwafer-sparameters"} The margin matters
 because a calibration error can make a measured part appear to create
-energy; nothing here comes close. The top panel of the figure shows the
-absorbed fraction at port $1$; the bottom panel belongs to the fit and is
-read in the section after it.
+energy; nothing here comes close. The wideband figure, in the section
+"Beyond the fitted band", draws the absorbed fraction at port $1$ of all four
+files in its top panel, beside the misfit of the fit that the section reads.
 
 ### Two instruments on one pad
 
@@ -387,6 +387,14 @@ excerpt(experiment, region="fit-settings")
 excerpt(experiment.fit_pad)
 ```
 
+The misfit that the claim below and two of the figures report is the larger
+of the two differences, in $S_{11}$ and in $S_{21}$, at each frequency:
+
+```{python}
+#| echo: false
+excerpt(experiment.misfit)
+```
+
 ```{python}
 #| label: fit
 #| echo: false
@@ -410,8 +418,9 @@ For the [3 dB]{.given} pad it gives $R_\text{series} =$
 and $\tau =$ `{python} result["fit-tau"]` ps.]{.claim
 type="experimentally-supported"
 scope="the four-value lumped model, the coaxial files, 2.5-50 GHz; calibration error not included"
-evidence="fit fit-residuals npl-onwafer-sparameters"} The fit helper finds every value
-determined (its warnings: `{python} result["fit-warnings"]`). Without the
+evidence="fit fit-residuals npl-onwafer-sparameters"} Every value is determined by
+the data and no two of them are degenerate (warnings of the fit:
+`{python} result["fit-warnings"]`). Without the
 inductance, three values only, the rms residual of the [3 dB]{.given} pad is
 `{python} result["rms-without-l"]`, about `{python} result["rms-ratio-l"]`
 times larger: the rise of $|S_{11}|$ with frequency needs a reactance in
@@ -426,11 +435,6 @@ mismatch is the reflection that the measurement shows from the lowest
 frequency on.
 
 ```{python}
-#| echo: false
-excerpt(experiment.draw_transmission)
-```
-
-```{python}
 #| label: fig-transmission
 #| echo: false
 #| fig-cap: "The fitted T networks follow the measured transmission and reflection of all three pads; the misfit that remains is a smooth curve, largest at the lowest frequencies, not noise."
@@ -438,6 +442,11 @@ excerpt(experiment.draw_transmission)
 #| fig-status: calibrated
 #| fig-dataset: npl-onwafer-sparameters
 result.show("fig-transmission")
+```
+
+```{python}
+#| echo: false
+source_link(experiment.draw_transmission, figure=True)
 ```
 
 The solid lines are the calibrated files, unchanged; the dashed lines are
@@ -459,7 +468,14 @@ to `{python} result["correlation-high"]`, far from zero. A residual that
 moves smoothly with frequency counts as `{python} result["coax-points"]`
 independent samples in the standard error when the data hold far fewer
 independent pieces of information, so the standard errors are too small, and the lab does not use them as
-uncertainties.
+uncertainties. The correlation of the last column is averaged over the four
+sequences of residuals of each fit, the real and imaginary parts of
+$S_{11}$ and $S_{21}$:
+
+```{python}
+#| echo: false
+excerpt(experiment.neighbour_correlation)
+```
 
 The reduced chi-square says the same in another way. The fits weight every
 sample alike, because the files carry no uncertainty, so their own reduced
@@ -468,7 +484,15 @@ the lab takes the noise of one sample from the differences of the residuals
 at neighbouring frequencies, $\sigma^2 = \langle (r_{i+1} - r_i)^2 \rangle / 2$,
 which assumes noise independent from one frequency to the next and a misfit
 that changes little over one `{python} result["step"]` MHz step. That noise
-is `{python} result["noise-low"]` to `{python} result["noise-high"]`. The same
+is `{python} result["noise-low"]` to `{python} result["noise-high"]`, as
+computed here:
+
+```{python}
+#| echo: false
+excerpt(experiment.point_noise)
+```
+
+The same
 fit weighted by it, started at the fitted values, moves none of them, and
 its reduced chi-square, the last column of the residuals table, is
 [`{python} result["chi2-low"]` to `{python} result["chi2-high"]`, far above
@@ -482,7 +506,7 @@ calibration is right, which this noise does not include.
 
 ```{python}
 #| echo: false
-excerpt(experiment.sensitivity_table)
+excerpt(experiment.sensitivity_table, lines=(1, 24), digest="085bd2a80f42")
 ```
 
 ```{python}
@@ -512,11 +536,6 @@ band is fitted.
 ### The Smith chart
 
 ```{python}
-#| echo: false
-excerpt(experiment.draw_smith_chart)
-```
-
-```{python}
 #| label: fig-smith-chart
 #| echo: false
 #| fig-cap: "On the Smith chart the three pads sit close to the centre, a near match, slightly to the resistive side and moving into the inductive upper half with frequency; the single sweep of the 3 dB pad continues the same path to the top of its band, where it bends away."
@@ -524,6 +543,11 @@ excerpt(experiment.draw_smith_chart)
 #| fig-status: calibrated
 #| fig-dataset: npl-onwafer-sparameters
 result.show("fig-smith-chart")
+```
+
+```{python}
+#| echo: false
+source_link(experiment.draw_smith_chart, figure=True)
 ```
 
 At the lowest frequency each pad lies a little to the right of the centre,
@@ -543,6 +567,21 @@ same pad to `{python} result["single-max"]` GHz, so the model can be tested wher
 #| label: beyond-the-band
 #| echo: false
 excerpt(experiment.beyond_the_band)
+```
+
+```{python}
+#| label: fig-wideband
+#| echo: false
+#| fig-cap: "Every pad absorbs a large fraction of the power at every measured frequency, and none gives out more than it receives at any of them. Beyond the coaxial band the lumped model fitted inside it drifts away from the single sweep, to many times the difference between the two instruments."
+#| fig-alt: "Two stacked panels against frequency. Top: the absorbed fraction of four files as flat lines in different line styles; the three coaxial pads stop at the end of the coaxial band at three levels, well above a black line at zero, and the single sweep of the smallest pad continues across the whole axis and sinks slowly. Bottom, logarithmic vertical axis: the misfit of the fitted model against the single sweep, noisy and small inside a shaded band at the left, then rising steadily by more than a decade over the rest of the axis; a grey noisy line, the difference between the two instruments, lies inside the shaded band a little below the misfit there."
+#| fig-status: processed
+#| fig-dataset: npl-onwafer-sparameters
+result.show("fig-wideband")
+```
+
+```{python}
+#| echo: false
+source_link(experiment.draw_wideband, figure=True)
 ```
 
 [Against the single sweep, the [3 dB]{.given} fit's misfit is at most

@@ -357,6 +357,16 @@ ROLLOUT_F160_B04 = tuple(
 )
 ROLLOUT += ROLLOUT_F160_B04
 
+# F160, batch B05 (Issue #738): the electromagnetism figure redrawn in the
+# figure language with the same values.
+ROLLOUT_F160_B05 = tuple(
+    (f"pbc.{module}", label)
+    for module, label in (
+        ("electromagnetism.experiments.maxwells_equations_and_fdtd", "fig-fdtd-plane"),
+    )
+)
+ROLLOUT += ROLLOUT_F160_B05
+
 # F160, batch B03 (Issue #736): the mechanics figures redrawn in the figure
 # language with the same values.
 ROLLOUT_F160_B03 = tuple(

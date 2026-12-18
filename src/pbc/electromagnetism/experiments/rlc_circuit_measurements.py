@@ -454,7 +454,7 @@ def draw_resonance_detail(
         (
             hz(impedance_peak(tank)),
             "--",
-            "largest |Z| of the model, at 1/(2 pi sqrt(LC))",
+            "largest |Z| of the model",
             "simulated",
         ),
         (hz(tank.phase_zero_frequency), "-.", "phase zero of the model", "simulated"),

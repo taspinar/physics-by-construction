@@ -35,7 +35,16 @@ from pbc.electromagnetism.fdtd import (
 )
 from pbc.electromagnetism.fields import EPSILON_0
 from pbc.experiment import Experiment, main
-from pbc.figure_language import TEXT, figsize, figure_style, finish, reference_slope
+from pbc.figure_language import (
+    DIVERGING,
+    INK,
+    LINE,
+    TEXT,
+    figsize,
+    figure_style,
+    finish,
+    reference_slope,
+)
 from pbc.verification.estimates import fitted_order
 
 # region: pulse
@@ -419,41 +428,50 @@ def draw_stability(runs: dict) -> Figure:
 
 
 def draw_plane(grid: Plane, snapshots: list) -> Figure:
-    """E_z in the plane at two times, false colour centred on zero on one
-    scale, with the dielectric block outlined."""
-    fig, axes = plt.subplots(1, 2, figsize=(7.2, 3.4), sharey=True)
+    """E_z in the plane at two times, one above the other, false colour
+    centred on zero on one scale, with the dielectric block outlined."""
     side = 100 * grid.dx
     extent = (0.0, side * grid.nx, 0.0, side * grid.ny)
     i0, i1, j0, j1 = BLOCK
     scale = float(np.max(np.abs(snapshots[0])))
-    for ax, field, steps in zip(axes, snapshots, SNAPSHOTS, strict=True):
-        image = ax.imshow(
-            field.T / scale,
-            origin="lower",
-            extent=extent,
-            cmap="PuOr",
-            vmin=-1.0,
-            vmax=1.0,
-        )
-        ax.add_patch(
-            plt.Rectangle(
-                (side * i0, side * j0),
-                side * (i1 - i0),
-                side * (j1 - j0),
-                fill=False,
-                edgecolor="black",
-                linestyle="--",
+    with figure_style():
+        # The plane is wider than tall at the equal aspect: the taller canvas
+        # lets both panels and the colour bar take the full width.
+        fig, axes = plt.subplots(2, 1, figsize=figsize("measured"), sharex=True)
+        for ax, field, steps in zip(axes, snapshots, SNAPSHOTS, strict=True):
+            image = ax.imshow(
+                field.T / scale,
+                origin="lower",
+                extent=extent,
+                cmap=DIVERGING,
+                vmin=-1.0,
+                vmax=1.0,
             )
+            ax.add_patch(
+                plt.Rectangle(
+                    (side * i0, side * j0),
+                    side * (i1 - i0),
+                    side * (j1 - j0),
+                    fill=False,
+                    edgecolor=INK,
+                    linestyle="--",
+                    linewidth=LINE["guide"],
+                )
+            )
+            ax.set_title(f"after {steps} steps")
+            ax.set_ylabel("y (cm)")
+        axes[1].set_xlabel("x (cm)")
+        # The colour bar under the panels, so that each keeps the full width.
+        fig.colorbar(
+            image,
+            ax=axes,
+            location="bottom",
+            label=(
+                "$E_z$ / its largest value at the first time\n"
+                "(false colour, zero at the centre)"
+            ),
         )
-        ax.set_title(f"after {steps} steps", fontsize="medium")
-        ax.set_xlabel("x (cm)")
-    axes[0].set_ylabel("y (cm)")
-    bar = fig.colorbar(image, ax=axes, shrink=0.8)
-    bar.set_label(
-        "$E_z$ / its largest value at the first time\n"
-        "(false colour, zero at the centre)"
-    )
-    return fig
+    return finish(fig)
 
 
 def light_crossing(experiment: Experiment) -> None:

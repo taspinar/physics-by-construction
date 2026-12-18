@@ -251,9 +251,11 @@ def drift_run(experiment: Experiment) -> dict[str, tuple[Trajectory, float]]:
 
 
 def draw_drift(orbits: dict[str, tuple[Trajectory, float]]) -> Figure:
-    """The paths of the proton and the electron over four turns of the
+    """The paths of the proton and the electron over two turns of the
     proton."""
-    shown_time = 4 * orbits["proton"][1]  # four turns of the proton
+    # Two turns of the proton (about four of the electron), so that the arcs
+    # stay deep enough to read at the equal aspect on a phone.
+    shown_time = 2 * orbits["proton"][1]
     with figure_style():
         fig, ax = plt.subplots(figsize=figsize("line"))
         for (name, (orbit, _)), colour, style, below in zip(

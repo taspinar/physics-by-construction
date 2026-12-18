@@ -32,7 +32,7 @@ lesson:
 
 ```{python}
 #| echo: false
-from pbc.authoring import excerpt, lesson_header, reproduce_this
+from pbc.authoring import excerpt, lesson_header, reproduce_this, source_link
 from pbc.electromagnetism import induction
 from pbc.electromagnetism.experiments import faradays_law_and_induction as experiment
 
@@ -54,9 +54,9 @@ previous lesson and the induced electric field, integrated around the loop.
 It computes the flux, separately, by integrating the field over the surface
 the loop bounds, and differentiates it in time. Then it asks whether the two
 agree, for a loop that slides through a field that is not uniform, for a coil
-that turns, and for a loop at rest beside a field that grows. The surprises
-are in the last case: a loop can have a voltage where the field on its wire
-is nearly zero, and none where the electric field on it is strong.
+that turns, and for a loop at rest beside a field that grows. The last case
+holds a surprise about what a loop actually responds to: the field on its
+wire, or something else.
 
 ## Assumptions
 
@@ -185,12 +185,9 @@ excerpt(induction.flux_tube_fields)
 
 ## Worked examples
 
-A uniform field is a function that gives the same vector at every point:
-
-```{python}
-#| echo: false
-excerpt(experiment.uniform)
-```
+A uniform field is given to the program as a function, `uniform`, that
+returns the same vector at every point; the velocity of a wire that moves
+without turning is given the same way.
 
 ### A loop moving through a non-uniform field
 
@@ -219,7 +216,7 @@ excerpt(experiment.loop_at)
 
 ```{python}
 #| echo: false
-excerpt(experiment.moving_loop_run)
+excerpt(experiment.moving_loop_run, lines=(1, 13), digest="f2d7b07ad8b6")
 ```
 
 ```{python}
@@ -229,17 +226,17 @@ result.table("moving-loop-run")
 ```
 
 ```{python}
-#| echo: false
-excerpt(experiment.draw_moving_loop)
-```
-
-```{python}
 #| label: fig-moving-loop
 #| echo: false
 #| fig-cap: "A loop passing through a bump of field. Top: the flux through it rises and falls. Bottom: the EMF from the force on the charges of the wire (line) and minus the rate of change of the flux (markers) are one curve, negative while the flux grows and positive while it falls."
 #| fig-alt: "Two stacked plots against time. The upper one shows the flux as a single smooth hump centred at time zero. The lower one shows the EMF as a solid line that dips below zero before time zero, crosses zero at the peak of the flux, and rises above zero after it, antisymmetric about zero. Open circles for minus the rate of the flux lie on the line throughout."
 #| fig-status: simulated
 result.show("fig-moving-loop")
+```
+
+```{python}
+#| echo: false
+source_link(experiment.draw_moving_loop, figure=True)
 ```
 
 [The EMF of a loop moving through a static, non-uniform magnetic field,
@@ -255,7 +252,7 @@ difference. The sign is Lenz's: while the loop enters the field and its flux
 grows, the EMF is negative, in the sense that would drive a current whose own
 field opposes the growth. At the time zero the loop is centred on the peak,
 the flux is largest, and the two sides across the motion sit in equal fields,
-so the EMF is zero. The data are simulated, and the check is the flux rule.
+so the EMF is zero.
 
 ### A coil turning in a uniform field
 
@@ -273,7 +270,7 @@ excerpt(experiment, region="coil")
 
 ```{python}
 #| echo: false
-excerpt(experiment.coil_run)
+excerpt(experiment.coil_run, lines=(1, 30), digest="fbc55f9653b5")
 ```
 
 ```{python}
@@ -301,7 +298,10 @@ A tube of field of [2 cm]{.given} width along $z$ grows at
 [10 T/s]{.given}. Three square loops lie at rest in the plane across it: one
 around the tube, one beside it, and one across its edge. Their EMF is the line
 integral of the induced electric field alone, and is compared with minus the
-rate of change of their flux.
+rate of change of their flux. `tube_electric` is the induced field of the
+tube and `tube_magnetic_at` its magnetic field at a given time, its strength
+growing from one tesla at the stated rate; both take their values from
+`flux_tube_fields`.
 
 ```{python}
 #| echo: false
@@ -310,28 +310,18 @@ excerpt(experiment, region="tube")
 
 ```{python}
 #| echo: false
-excerpt(experiment.tube_magnetic_at)
+excerpt(experiment.tube_run, lines=(1, 14), digest="f2f372b50391")
 ```
 
-```{python}
-#| echo: false
-excerpt(experiment.tube_electric)
-```
-
-```{python}
-#| echo: false
-excerpt(experiment.tube_run)
-```
+Before the table, a prediction. The loop around the tube encloses nearly all
+of its flux; the loop beside it encloses almost none, but lies close to the
+tube, where the induced electric field circles strongly. Which loop has the
+larger EMF, and on which wire is the induced field stronger?
 
 ```{python}
 #| label: tube-run
 #| echo: false
 result.table("tube-run")
-```
-
-```{python}
-#| echo: false
-excerpt(experiment.draw_tube)
 ```
 
 ```{python}
@@ -343,6 +333,11 @@ excerpt(experiment.draw_tube)
 result.show("fig-tube")
 ```
 
+```{python}
+#| echo: false
+source_link(experiment.draw_tube, figure=True)
+```
+
 [For a loop at rest in a changing magnetic field, the line integral of the
 induced electric field around the loop equals minus the rate of change of the
 flux through it, for a loop around the field, beside it, and across its
@@ -352,14 +347,23 @@ evidence="tube-run"}
 In each row the EMF and minus the rate of the flux agree, to the chosen tolerance of
 `{python} result["faraday-tolerance"]` of the rate of the whole flux of the tube,
 `{python} result["total-mv"]` mV. The loop around the tube picks up nearly all
-of that, though on its wire the magnetic field is practically zero: the EMF
-counts the flux inside, not the field on the wire. The loop beside the tube
+of that, though on its wire the magnetic field is at most a tenth of its peak,
+and on most of it far less: the EMF counts the flux inside, not the field on
+the wire. The loop beside the tube
 sits in an induced field nearly as strong as on the others, as the last column shows, yet
 its EMF is
 `{python} result["beside-percent"]` per cent of
 the first one's, the share of the flux of the tube that leaks into it. The field
-pushes the charges forward on one side of that loop and back on the other. The
-data are simulated, and the check is the flux rule.
+pushes the charges forward on one side of that loop and back on the other.
+
+The three cases are the two terms of "Why it holds". The sliding loop and the
+turning coil get their EMF from $\mathbf{u}\times\mathbf{B}$ on the moving
+wire, the loops at rest from the induced electric field alone, and in each the
+force integrated around the wire equals minus the rate of the flux through it.
+One rule covers a generator and a transformer, though the force on the charges
+is a different one in each. The data of all three are simulated, computed
+from fields given in closed form; the next lesson computes the fields
+themselves, from the Maxwell equations, and lets them travel as waves.
 
 ## Limits {#limits}
 
@@ -488,7 +492,7 @@ induced field at its distance.
 ::: {.solution}
 ```{python}
 #| echo: false
-excerpt(experiment.further_out)
+excerpt(experiment.further_out, lines=(1, 26), digest="1aceef54fd7b")
 ```
 
 ```{python}

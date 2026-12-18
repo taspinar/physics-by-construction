@@ -32,7 +32,7 @@ lesson:
 
 ```{python}
 #| echo: false
-from pbc.authoring import data_card, excerpt, lesson_header, reproduce_this
+from pbc.authoring import data_card, excerpt, lesson_header, reproduce_this, source_link
 from pbc.electromagnetism import circuits
 from pbc.electromagnetism.experiments import rlc_circuit_measurements as experiment
 
@@ -56,6 +56,14 @@ parts carry printed values: [2.2 µF]{.given} for the capacitor,
 numbers, describe the measured spectrum? If not, which values of R, L, and C
 do, how well are they known, and what does the part of the spectrum that no
 choice of the three explains say about the model?
+
+The file answers one thing before any model is involved. Its highest
+impedance, `{python} result["peak-modulus"]` Ω, is at the sample
+`{python} result["peak-frequency"]` Hz, and its phase changes sign between
+the samples `{python} result["turn-low"]` Hz and `{python} result["turn-high"]` Hz:
+the circuit resonates there. The file is a processed measurement, the
+impedance as the instrument's software computed it from the voltage and the
+current; the section on the measured spectrum reads it in full.
 
 ## Assumptions
 
@@ -90,11 +98,15 @@ the currents add, so the reciprocals of the impedances, the admittances,
 add. The coil branch has the impedance $Z_L = R + j\omega L$ and the
 capacitor the admittance $j\omega C$, so
 
+::: {.equation-pair}
 $$
 \frac{1}{Z} = \frac{1}{R + j\omega L} + j\omega C,
-\qquad
+$$
+
+$$
 Z = \frac{R + j\omega L}{1 + j\omega C\,(R + j\omega L)}.
 $$
+:::
 
 At low frequency the capacitor carries almost no current and $Z \to R$, the
 coil's resistance. At high frequency the capacitor short-circuits the coil
@@ -169,7 +181,7 @@ against $|Z|$ at that root, and the largest $|Z|$ by the bounded search.
 
 ```{python}
 #| echo: false
-excerpt(experiment.characteristic_frequencies)
+excerpt(experiment.characteristic_frequencies, lines=(1, 16), digest="9bea8150681e")
 ```
 
 ```{python}
@@ -235,11 +247,6 @@ The figure draws the measured samples, the model with the printed values
 with the size of the relative residual of each model at every sample.
 
 ```{python}
-#| echo: false
-excerpt(experiment.draw_impedance_fit)
-```
-
-```{python}
 #| label: fig-impedance-fit
 #| echo: false
 #| fig-cap: "The measured impedance of the coil parallel to the capacitor follows the lumped model in shape. With the printed component values the model is a few per cent off everywhere and most off at the resonance; with fitted values it comes close, and the residual that remains is largest at the resonance."
@@ -247,6 +254,11 @@ excerpt(experiment.draw_impedance_fit)
 #| fig-status: processed
 #| fig-dataset: bayreuth-rlc-impedance
 result.show("fig-impedance-fit")
+```
+
+```{python}
+#| echo: false
+source_link(experiment.draw_impedance_fit, figure=True)
 ```
 
 The dots are the measurement, untouched apart from the order of the samples;
@@ -272,6 +284,11 @@ determine every parameter.
 
 ```{python}
 #| echo: false
+excerpt(experiment.relative_residual)
+```
+
+```{python}
+#| echo: false
 excerpt(experiment.fit_impedance)
 ```
 
@@ -290,8 +307,8 @@ standard errors are derived from the scatter of the residuals, because the
 record gives no uncertainty per point.]{.claim type="experimentally-supported"
 scope="the three-element lumped model, the whole band, the record's instrument error unknown and not included"
 evidence="fit bayreuth-rlc-impedance"}
-The helper finds every parameter determined (its warnings:
-`{python} result["fit-warnings"]`); the strongest correlation is
+Every parameter is determined by the data and no two of them are degenerate
+(warnings of the fit: `{python} result["fit-warnings"]`); the strongest correlation is
 `{python} result["lc-correlation"]`, between $L$ and $C$, because the
 resonance fixes their product better than either. All three values are well
 inside the factory tolerance. The record's own description of the coil says
@@ -318,11 +335,6 @@ by the data, not how close the model is to the circuit.
 ### The resonance, three ways
 
 ```{python}
-#| echo: false
-excerpt(experiment.draw_resonance_detail)
-```
-
-```{python}
 #| label: fig-resonance-detail
 #| echo: false
 #| fig-cap: "Around the resonance the sweep has only a few samples, and the highest measured sample is not where the fitted model peaks: the fitted model's largest impedance lies between two samples, and its phase crosses zero below that."
@@ -330,6 +342,11 @@ excerpt(experiment.draw_resonance_detail)
 #| fig-status: processed
 #| fig-dataset: bayreuth-rlc-impedance
 result.show("fig-resonance-detail")
+```
+
+```{python}
+#| echo: false
+source_link(experiment.draw_resonance_detail, figure=True)
 ```
 
 [The fitted model has its undamped resonance $1/(2\pi\sqrt{LC})$ at
@@ -358,7 +375,7 @@ the fit on the samples below and above the resonance separately.
 
 ```{python}
 #| echo: false
-excerpt(experiment.band_sensitivity)
+excerpt(experiment.band_sensitivity, lines=(1, 18), digest="d2076c6c3627")
 ```
 
 ```{python}
@@ -493,7 +510,9 @@ print(result.output("sweep-exercise"), end="")
 ```
 
 The highest measured sample of the lab lies within that distance of the
-model's peak, as it must if the model is right.
+model's peak. A peak bracketed by two samples guarantees only that the higher
+of the two is within one step of it; here the highest sample also happens to
+be the nearer one.
 :::
 :::
 
