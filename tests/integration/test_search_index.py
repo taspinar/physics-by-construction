@@ -33,8 +33,9 @@ def test_an_index_above_the_budget_is_a_violation(tmp_path: Path):
     assert "budget" in violations[0].detail
 
 
-def test_the_budget_is_three_and_a_half_megabytes():
-    assert site_checks.SEARCH_INDEX_BUDGET == 3_500_000
+def test_the_budget_is_three_and_three_quarter_megabytes():
+    # The owner's decision of 2026-12-18 (Issue #752), for the F160 text growth.
+    assert site_checks.SEARCH_INDEX_BUDGET == 3_750_000
 
 
 def test_an_entry_of_the_learning_path_page_is_a_violation(tmp_path: Path):
