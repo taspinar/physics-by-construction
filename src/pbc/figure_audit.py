@@ -357,6 +357,18 @@ ROLLOUT_F160_B04 = tuple(
 )
 ROLLOUT += ROLLOUT_F160_B04
 
+# F160, batch B03 (Issue #736): the mechanics figures redrawn in the figure
+# language with the same values.
+ROLLOUT_F160_B03 = tuple(
+    (f"pbc.{module}", label)
+    for module, label in (
+        ("mechanics.experiments.resonance", "fig-transient"),
+        ("mechanics.experiments.resonance", "fig-resonance-curve"),
+        ("mechanics.experiments.rotational_motion", "fig-axis-path"),
+    )
+)
+ROLLOUT += ROLLOUT_F160_B03
+
 
 @dataclass(frozen=True)
 class Audit:

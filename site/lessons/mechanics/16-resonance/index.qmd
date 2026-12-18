@@ -31,7 +31,7 @@ lesson:
 
 ```{python}
 #| echo: false
-from pbc.authoring import excerpt, lesson_header, reproduce_this
+from pbc.authoring import excerpt, lesson_header, reproduce_this, source_link
 from pbc.mechanics import resonance
 from pbc.mechanics.experiments import resonance as experiment
 
@@ -49,13 +49,9 @@ sinusoidally in time. The question of the lesson is what such a system does in
 the long run, how much it moves, at what delay behind the push, and how sharply
 it prefers one rhythm over the others.
 
-The lesson solves the problem in closed form, since the equation is linear,
-then simulates the response over a whole range of driving frequencies with the
-classical Runge-Kutta method and validates the simulated curve against the closed
-form: the resonance curve is a check of the program as much as a result of the
-physics. The code lives in `pbc.mechanics.resonance`, the reference solution of
-the damped driven oscillator that the coding-agent exercise on simulation
-development, built on the same equation, reuses.
+The equation is linear, so it has a closed form, and the simulated response
+over a whole range of driving frequencies is compared with it: the resonance
+curve is a check of the program as much as a result of the physics.
 
 ## Assumptions
 
@@ -65,8 +61,8 @@ goes wrong when it does not hold.
 1. **Hooke's law.** The spring force is proportional to the displacement, so
    the equation is linear and the response to a sinusoid is a sinusoid at the
    same frequency. A spring that stiffens or softens with the stretch bends the
-   resonance curve and can make it jump between two amplitudes; that belongs to
-   the lesson on nonlinear dynamics.
+   resonance curve and can make it jump between two amplitudes; that jump is
+   not treated in this course.
 2. **Linear drag.** The damping force is proportional to the velocity, as in the
    drag lesson at low speed. Friction of another kind, such as dry friction or
    quadratic drag, changes the shape of the peak and the closed form no longer
@@ -125,20 +121,28 @@ $(F_0/m)\,e^{i\Omega t}$ and look for the motion as the real part of
 $\tilde A\,e^{i\Omega t}$ with a complex amplitude $\tilde A$. Each derivative
 brings a factor of $i\Omega$, so
 
+::: {.equation-pair}
 $$
 \bigl(\omega_0^2 - \Omega^2 + 2 i\gamma\Omega\bigr)\,\tilde A = \frac{F_0}{m},
-\qquad
+$$
+
+$$
 \tilde A = \frac{F_0/m}{\omega_0^2 - \Omega^2 + 2 i\gamma\Omega}.
 $$
+:::
 
 The modulus of $\tilde A$ is the amplitude $A$ of the motion, and the argument
 is minus the delay of the motion behind the force, $x = A\cos(\Omega t - \delta)$:
 
+::: {.equation-pair}
 $$
 A(\Omega) = \frac{F_0/m}{\sqrt{(\omega_0^2 - \Omega^2)^2 + 4\gamma^2\Omega^2}},
-\qquad
+$$
+
+$$
 \delta(\Omega) = \operatorname{atan2}\bigl(2\gamma\Omega,\ \omega_0^2 - \Omega^2\bigr).
 $$
+:::
 
 For a slow drive, $\Omega \ll \omega_0$, the amplitude is the static
 displacement $F_0/k$ and the delay is zero: the mass follows the force. For a
@@ -168,11 +172,15 @@ $\tfrac12 b\,\Omega^2 A^2$, which is proportional to $A^2\Omega^2$. For weak
 damping the power falls to half its peak value at $\Omega \approx \omega_0 \pm
 \gamma$, so the full width at half power is
 
+::: {.equation-pair}
 $$
 \Delta\omega \approx 2\gamma = \frac{b}{m},
-\qquad
+$$
+
+$$
 Q = \frac{\omega_0}{\Delta\omega}.
 $$
+:::
 
 The quality factor is thus also the sharpness of the resonance: the peak
 frequency divided by its width. A tuner with a large $Q$ separates stations that
@@ -185,8 +193,10 @@ motion that fits the start, so that the position and the velocity are right at
 the first instant:
 
 $$
-x(t) = A\cos(\Omega t - \delta)
-+ e^{-\gamma t}\bigl(C_1\cos\omega_d t + C_2\sin\omega_d t\bigr).
+\begin{aligned}
+x(t) ={}& A\cos(\Omega t - \delta) \\
+&+ e^{-\gamma t}\bigl(C_1\cos\omega_d t + C_2\sin\omega_d t\bigr).
+\end{aligned}
 $$
 
 The two constants follow from $x_0$ and $v_0$ (the program does it). The free
@@ -299,7 +309,7 @@ excerpt(experiment, region="setup")
 
 ```{python}
 #| echo: false
-excerpt(experiment.closed_form_check)
+excerpt(experiment.closed_form_check, lines=(5, 10), digest="ac7f75f414fe")
 ```
 
 ```{python}
@@ -319,17 +329,17 @@ stated step" evidence="closed-form-check"}: the largest difference is
 steady state at the first instant, adds to it for a while as it decays.
 
 ```{python}
-#| echo: false
-excerpt(experiment.draw_transient)
-```
-
-```{python}
 #| label: fig-transient
 #| echo: false
 #| fig-cap: "The displacement of the driven oscillator from rest, simulated and exact. The motion starts at zero, swells while the free motion and the steady state add up, and settles into a steady oscillation at the driving frequency with the amplitude of the closed form."
 #| fig-alt: "Plot of displacement against time over forty seconds. A solid curve, the simulation, and a dashed curve, the exact motion, lie on top of each other. The oscillation starts at zero, grows to a larger swing within the first ten seconds with an irregular envelope, and then settles into a steady sinusoid of constant amplitude."
 #| fig-status: simulated
 result.show("fig-transient")
+```
+
+```{python}
+#| echo: false
+source_link(experiment.draw_transient, figure=True)
 ```
 
 The simulation and the exact curve are indistinguishable at this scale, as the
@@ -346,7 +356,7 @@ driving periods]{.given}. A third of the frequencies are printed.
 
 ```{python}
 #| echo: false
-excerpt(experiment.resonance_curve)
+excerpt(experiment.resonance_curve, lines=(5, 16), digest="2908eb04129a")
 ```
 
 ```{python}
@@ -361,14 +371,10 @@ classical Runge-Kutta method, amplitude read after eight decay times"
 evidence="resonance-curve"}: the largest relative difference of the amplitude is
 `{python} result["amplitude-difference"]` over all of them, and the
 largest difference of the phase is
-`{python} result["phase-difference"]` rad. The delay passes through
-a quarter of a turn, `{python} result["quarter-turn"]` rad, at the natural frequency, as
-derived.
-
-```{python}
-#| echo: false
-excerpt(experiment.draw_resonance_curve)
-```
+`{python} result["phase-difference"]` rad. At the natural frequency the
+derivation gives a delay of a quarter of a turn, `{python} result["quarter-turn"]`
+rad, and the simulated delay agrees with it within that largest difference of
+the phase.
 
 ```{python}
 #| label: fig-resonance-curve
@@ -377,6 +383,11 @@ excerpt(experiment.draw_resonance_curve)
 #| fig-alt: "Plot of amplitude in metres against driving frequency in radians per second. A solid smooth line rises from a low value on the left to a sharp peak near the middle, then falls to small values on the right. Round markers from the simulation lie on the line at every frequency. A vertical dotted line marks the natural frequency, just to the right of the peak."
 #| fig-status: simulated
 result.show("fig-resonance-curve")
+```
+
+```{python}
+#| echo: false
+source_link(experiment.draw_resonance_curve, figure=True)
 ```
 
 The figure is the table in full: the markers are the simulation at all
@@ -393,7 +404,7 @@ accurate to the spacing of the samples.
 
 ```{python}
 #| echo: false
-excerpt(experiment.peak_and_width)
+excerpt(experiment.peak_and_width, lines=(4, 12), digest="8b5a3d56902c")
 ```
 
 ```{python}
@@ -426,7 +437,7 @@ for one with [a quarter of the damping]{.given}.
 
 ```{python}
 #| echo: false
-excerpt(experiment.settling)
+excerpt(experiment.settling, lines=(4, 15), digest="bbdb7f7483de")
 ```
 
 ```{python}
@@ -449,8 +460,9 @@ the time it takes to reach it are bought together.
   of the linear model only.
 - The validation is of the program against the closed form of the same model,
   not against a measurement. A measured resonance would have noise, a
-  background, and a damping that is not linear; the pendulum and accelerometer
-  lab of the measured-data strand returns to it.
+  background, and a damping that is not linear. The pendulum lab of this
+  course tests the damping and the quality factor of this lesson on a measured
+  free decay, not on a driven resonance.
 - The peak height and position are read at the sampling of the frequencies, so
   they are accurate to the spacing of the samples, and the width by linear
   interpolation between them.
@@ -502,7 +514,7 @@ logarithm of their heights against their times.
 ::: {.solution}
 ```{python}
 #| echo: false
-excerpt(experiment.free_decay)
+excerpt(experiment.free_decay, lines=(4, 15), digest="a62fbd1d3652")
 ```
 
 ```{python}
@@ -529,7 +541,7 @@ For weak damping the peak height is the force amplitude divided by the product o
 ::: {.solution}
 ```{python}
 #| echo: false
-excerpt(experiment.doubled_damping)
+excerpt(experiment.doubled_damping, lines=(4, 10), digest="46dd0c3ff16a")
 ```
 
 ```{python}

@@ -31,7 +31,7 @@ lesson:
 
 ```{python}
 #| echo: false
-from pbc.authoring import excerpt, lesson_header, reproduce_this
+from pbc.authoring import excerpt, lesson_header, reproduce_this, source_link
 from pbc.mechanics import rigid_body
 from pbc.mechanics.experiments import rotational_motion as experiment
 
@@ -50,11 +50,10 @@ elementary mechanics, and it follows from one equation: torque is the rate of
 change of angular momentum.
 
 The question of the lesson is how a rigid body turns, and how fast a
-gyroscope precesses. The lesson builds the inertia tensor that connects the
-angular velocity of a body with its angular momentum, simulates a toy
-gyroscope in three dimensions, checks the simulation by the quantities the
-exact motion keeps and by its units, and checks the precession rate against
-the analytic limit of a fast top.
+gyroscope precesses. By its end the reader can say why the axis of the
+spinning top moves sideways instead of falling, and predict how fast it
+turns from its weight, its arm, and its spin, with a simulation in three
+dimensions to check the answer against.
 
 ## Assumptions
 
@@ -90,12 +89,16 @@ moves with $\mathbf v = \boldsymbol\omega \times \mathbf r$. The angular
 momentum of the body is the sum of $\mathbf r \times m\mathbf v$ over its
 parts, and with the identity of the double cross product,
 
+::: {.equation-pair}
 $$
 \mathbf L = \sum_k m_k\,\mathbf r_k \times (\boldsymbol\omega \times \mathbf r_k)
 = \mathsf I\,\boldsymbol\omega,
-\qquad
+$$
+
+$$
 \mathsf I = \sum_k m_k\bigl(|\mathbf r_k|^2\,\mathsf 1 - \mathbf r_k \mathbf r_k^{\mathsf T}\bigr).
 $$
+:::
 
 The **inertia tensor** $\mathsf I$ is a symmetric three-by-three matrix in
 $\mathrm{kg\,m^2}$. It has three perpendicular eigenvectors, the **principal
@@ -173,7 +176,9 @@ $\mathrm{kg\,m^2/s}$, and their ratio is in $1/\mathrm{s}$, a rate.
 
 This is a limit. The exact top can precess steadily at a constant tilt only at
 the rates that solve the equation of the tilt with $\ddot\theta =
-\dot\theta = 0$,
+\dot\theta = 0$. That equation comes from the Lagrangian of the top in its
+three angles, by the procedure of the Lagrangian lesson; it is quoted here,
+not derived, and the steady release below checks it:
 
 $$
 I_1\cos\theta\;\Omega^2 - I_3\omega_3\;\Omega + m g l = 0,
@@ -208,7 +213,9 @@ angles and turn the body frame into space; its angular momentum
 $\mathbf L$ is kept in space. The angular velocity follows from
 $\mathbf L$ through the inertia tensor turned into space, and the two
 equations of motion are $dq/dt = \tfrac12 (0, \boldsymbol\omega)\,q$ and
-$d\mathbf L/dt = \boldsymbol\tau$:
+$d\mathbf L/dt = \boldsymbol\tau$. The product in the first is the product
+of two quaternions, the operation that combines two rotations into one; the
+lesson uses it as a tool and does not teach it.
 
 ```{python}
 #| echo: false
@@ -275,7 +282,7 @@ excerpt(experiment, region="setup")
 
 ```{python}
 #| echo: false
-excerpt(experiment.inertia_of_a_disc)
+excerpt(experiment.inertia_of_a_disc, lines=(6, 13), digest="8646582eda71")
 ```
 
 ```{python}
@@ -311,7 +318,7 @@ excerpt(experiment, region="top")
 
 ```{python}
 #| echo: false
-excerpt(experiment.conservation)
+excerpt(experiment.conservation, lines=(6, 16), digest="71966ca83bc5")
 ```
 
 ```{python}
@@ -331,17 +338,17 @@ quantities are kept by the exact motion and drift in the simulation only by
 the error of the method, which is small at this step.
 
 ```{python}
-#| echo: false
-excerpt(experiment.draw_axis_path)
-```
-
-```{python}
 #| label: fig-axis-path
 #| echo: false
 #| fig-cap: "The centre of mass of the gyroscope seen from above over three seconds after its release. The axis does not fall: it precesses about the vertical through the pivot, and nods as it goes, the path coming to a cusp each time the axis momentarily stops."
-#| fig-alt: "Plot of the horizontal position of the centre of mass in centimetres, with equal axes. A curve starts at a marker on the right and runs anticlockwise almost all the way round a circle about a cross at the centre, in a chain of small arcs that meet the outer edge in sharp points, like the edge of a flower or a scalloped border."
+#| fig-alt: "Plot of the horizontal position of the centre of mass in centimetres, with equal axes. A curve starts at a marker on the right and runs anticlockwise almost all the way round a circle about a cross at the centre, in a chain of small arcs that bulge outwards and meet in sharp points on their inner side, towards the cross, like the edge of a flower or a scalloped border."
 #| fig-status: simulated
 result.show("fig-axis-path")
+```
+
+```{python}
+#| echo: false
+source_link(experiment.draw_axis_path, figure=True)
 ```
 
 The cusps are the release condition repeated: each time the nodding brings
@@ -362,7 +369,7 @@ excerpt(experiment, region="spins")
 
 ```{python}
 #| echo: false
-excerpt(experiment.precession)
+excerpt(experiment.precession, lines=(6, 13), digest="cda4ada7a5c3")
 ```
 
 ```{python}
@@ -385,17 +392,17 @@ slowest spin the top is barely a gyroscope: the limit is far off, and so is
 the steady rate, which the released top does not reach.
 
 ```{python}
-#| echo: false
-excerpt(experiment.draw_precession)
-```
-
-```{python}
 #| label: fig-precession-rate
 #| echo: false
 #| fig-cap: "The relative difference between the measured mean precession rate and the fast-top limit, against the spin, on log-log axes. It falls along the reference line of slope minus two: the faster the spin, the better the limit, with a correction that falls as the inverse square of the spin."
 #| fig-alt: "Log-log plot of the relative difference from the limit against the spin in radians per second. Round markers joined by a solid line fall in a straight line from the top left to the bottom right. A dotted reference line of slope minus two, drawn through the first marker, lies almost on top of them."
 #| fig-status: simulated
 result.show("fig-precession-rate")
+```
+
+```{python}
+#| echo: false
+source_link(experiment.draw_precession, figure=True)
 ```
 
 The reference line is drawn through the first point with the slope of the
@@ -410,7 +417,7 @@ gyroscope should precess at that rate without nodding.
 
 ```{python}
 #| echo: false
-excerpt(experiment.steady)
+excerpt(experiment.steady, lines=(5, 9), digest="ce2fd0c11b38")
 ```
 
 ```{python}
@@ -436,7 +443,7 @@ second must not change.
 
 ```{python}
 #| echo: false
-excerpt(experiment.other_units)
+excerpt(experiment.other_units, lines=(5, 16), digest="94df531dcd29")
 ```
 
 ```{python}
@@ -452,6 +459,14 @@ type="numerically-verified" scope="one spin, the two systems of units"
 evidence="other-units"}: every formula of the program combines its inputs
 in dimensionally consistent ways, as the units of the fast-top limit in the
 explanation do.
+
+So the top of the opening does not fall because the torque of its weight does
+not tip it: it changes the angular momentum, which lies along the spinning
+axis, by a horizontal step at right angles to it, and the axis follows the
+angular momentum round the vertical. The faster the spin, the larger the
+angular momentum and the slower it turns, at the weight times the arm over
+the spin's angular momentum, as the simulation confirmed. The bicycle wheel
+held by one end of its axle turns about the vertical for the same reason.
 
 ## Limits {#limits}
 
@@ -540,7 +555,7 @@ but the moment of inertia across the axis grows with the square of the arm.
 ::: {.solution}
 ```{python}
 #| echo: false
-excerpt(experiment.longer_arm)
+excerpt(experiment.longer_arm, lines=(4, 15), digest="430f660d6c55")
 ```
 
 ```{python}
@@ -571,7 +586,7 @@ $\boldsymbol\omega$ multiplied by the principal moments.
 ::: {.solution}
 ```{python}
 #| echo: false
-excerpt(experiment.tilted_spin)
+excerpt(experiment.tilted_spin, lines=(5, 18), digest="93351a83d3f3")
 ```
 
 ```{python}

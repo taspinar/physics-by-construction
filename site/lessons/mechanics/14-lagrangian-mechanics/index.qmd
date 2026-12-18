@@ -32,7 +32,7 @@ lesson:
 
 ```{python}
 #| echo: false
-from pbc.authoring import excerpt, lesson_header, reproduce_this
+from pbc.authoring import excerpt, lesson_header, reproduce_this, source_link
 from pbc.mechanics import lagrangian
 from pbc.mechanics.experiments import lagrangian_mechanics as experiment
 
@@ -47,8 +47,8 @@ forces nobody chooses: the push of the wire on the bead, the tension in the
 rod. They are whatever it takes to keep the motion on the curve, and they
 depend on the motion. The pendulum of the energy lesson avoided them by
 resolving the weight along the arc and keeping one coordinate. Doing that for
-a rod with a second rod hung from it, as the previous lesson did and only
-stated the result, is a page of geometry, and a slip in it is not visible.
+a rod with a second rod hung from it is a page of geometry, which the previous
+lesson skipped by stating the result; a slip in it would not be visible.
 
 This lesson replaces the geometry with a procedure. Write down the kinetic and
 the potential energy in whatever coordinates fit the system, form their
@@ -286,7 +286,7 @@ excerpt(experiment, region="setup")
 
 ```{python}
 #| echo: false
-excerpt(experiment.pendulum_check)
+excerpt(experiment.pendulum_check, lines=(5, 10), digest="5a2bcc454dab")
 ```
 
 ```{python}
@@ -305,7 +305,7 @@ amplitude:
 
 ```{python}
 #| echo: false
-excerpt(experiment.pendulum_period_check)
+excerpt(experiment.pendulum_period_check, lines=(4, 13), digest="517d8d38a8a3")
 ```
 
 ```{python}
@@ -331,7 +331,7 @@ Newton's law and compares the paths.
 ```{python}
 #| label: coupled-springs
 #| echo: false
-excerpt(experiment.coupled_springs)
+excerpt(experiment.coupled_springs, lines=[(6, 19), (34, 43)], digest="b86e86c68ce9")
 ```
 
 ```{python}
@@ -367,7 +367,7 @@ excerpt(experiment.planet_lagrangian)
 
 ```{python}
 #| echo: false
-excerpt(experiment.planet)
+excerpt(experiment.planet, lines=(5, 28), digest="bccb17691dbe")
 ```
 
 ```{python}
@@ -389,17 +389,17 @@ orbit equals the angular one, which is the statement that the orbit does not
 precess.
 
 ```{python}
-#| echo: false
-excerpt(experiment.draw_planet_orbit)
-```
-
-```{python}
 #| label: fig-planet-orbit
 #| echo: false
 #| fig-cap: "The orbit of the planet from the Euler-Lagrange equations in polar coordinates, drawn in Cartesian axes. The path closes on itself after one period, an ellipse with the attracting centre at one focus, as the period from the semi-major axis requires."
 #| fig-alt: "Plot of the orbit in the plane with equal axes. A closed elongated ellipse with a point marking the centre of attraction near one end of the ellipse, inside it, and a marker for the starting point at the far end of the ellipse."
 #| fig-status: simulated
 result.show("fig-planet-orbit")
+```
+
+```{python}
+#| echo: false
+source_link(experiment.draw_planet_orbit, figure=True)
 ```
 
 The figure is the simulation of the table, from the same run, and the closing
@@ -420,7 +420,7 @@ excerpt(experiment, region="double-pendulum")
 
 ```{python}
 #| echo: false
-excerpt(experiment.double_pendulum_check)
+excerpt(experiment.double_pendulum_check, lines=(5, 19), digest="3a52272760d3")
 ```
 
 ```{python}
@@ -434,9 +434,15 @@ Euler-Lagrange equations of its Lagrangian]{.claim type="numerically-verified"
 scope="unequal masses and rods, two hundred random states and a regular
 start" evidence="double-pendulum-check"}. That removes the caveat of the
 previous lesson: its equations were checked by the linear modes and the energy,
-and now also by an independent derivation, the nonlinear terms included. The
-agreement is to the accuracy of the central differences, so a mistake smaller
-than that would not show.
+and now also by an independent derivation, the nonlinear terms included.
+
+The procedure answers the question of the opening. From one function of the
+energies it gave the equations of every system here with no force of
+constraint in them: the pendulum without the tension of its rod, the springs,
+the planet in the coordinates that fit it, and the double pendulum, in whose
+closed form of the previous lesson it found nothing wrong. It found nothing
+to the accuracy of the central differences, and a mistake smaller than that
+would not show.
 
 ## Limits {#limits}
 
@@ -509,7 +515,7 @@ excerpt(experiment.atwood)
 
 ```{python}
 #| echo: false
-excerpt(experiment.atwood_machine)
+excerpt(experiment.atwood_machine, lines=(4, 5), digest="dc7439c20c60")
 ```
 
 ```{python}
@@ -540,7 +546,7 @@ subtracting nearly equal numbers.
 ::: {.solution}
 ```{python}
 #| echo: false
-excerpt(experiment.difference_steps)
+excerpt(experiment.difference_steps, lines=(5, 20), digest="312527edbf8e")
 ```
 
 ```{python}

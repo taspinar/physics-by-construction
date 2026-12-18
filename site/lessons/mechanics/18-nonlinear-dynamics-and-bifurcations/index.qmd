@@ -31,7 +31,7 @@ lesson:
 
 ```{python}
 #| echo: false
-from pbc.authoring import excerpt, lesson_header, reproduce_this
+from pbc.authoring import excerpt, lesson_header, reproduce_this, source_link
 from pbc.mechanics import bifurcation
 from pbc.mechanics.experiments import nonlinear_dynamics_and_bifurcations as experiment
 
@@ -100,11 +100,16 @@ $$
 The Euler-Lagrange equation of the Lagrangian lesson, with a drag that slows
 the bead along the hoop at the rate $2\gamma\dot\theta$, gives
 
+::: {.equation-pair}
 $$
 \ddot\theta = \sin\theta\,\bigl(\Omega^2\cos\theta - \Omega_c^2\bigr)
 - 2\gamma\,\dot\theta,
-\qquad \Omega_c^2 = \frac{g}{R}.
 $$
+
+$$
+\Omega_c^2 = \frac{g}{R}.
+$$
+:::
 
 The first term is the outward pull of the rotation, the second the weight.
 
@@ -122,11 +127,17 @@ of the right-hand side. With $f(\theta) = \sin\theta\,(\Omega^2\cos\theta -
 
 $$
 \ddot\delta = f'(\theta_e)\,\delta - 2\gamma\,\dot\delta,
-\qquad
+$$
+
+::: {.equation-pair}
+$$
 f'(0) = \Omega^2 - \Omega_c^2,
-\qquad
+$$
+
+$$
 f'(\theta^*) = -\Omega^2 \sin^2\theta^* .
 $$
+:::
 
 This is the damped oscillator of the earlier lessons with the stiffness
 $k = -f'(\theta_e)$. Its solutions are $e^{st}$ with
@@ -167,11 +178,15 @@ Once the fast motion has died, the inertia is negligible and the bead creeps,
 $2\gamma\dot\theta \approx -\tfrac12\Omega_c^2\theta^3$. Divided by
 $\theta^3$ this integrates to
 
+::: {.equation-pair}
 $$
 \frac{1}{\theta^2} = \frac{1}{\theta_0^2} + \frac{\Omega_c^2}{2\gamma}\,t,
-\qquad
+$$
+
+$$
 \theta \approx \frac{\sqrt{2\gamma}}{\Omega_c}\,t^{-1/2} \text{ for long times}:
 $$
+:::
 
 an algebraic decay, slower than any exponential. Linearisation fails in a
 second place too: it describes small motion only. Near the threshold the
@@ -292,7 +307,7 @@ excerpt(experiment, region="diagram")
 
 ```{python}
 #| echo: false
-excerpt(experiment.bifurcation_diagram)
+excerpt(experiment.bifurcation_diagram, lines=(6, 26), digest="2aceaf425300")
 ```
 
 ```{python}
@@ -314,17 +329,17 @@ symmetric system has two attractors above the threshold, and each start
 belongs to one of them.
 
 ```{python}
-#| echo: false
-excerpt(experiment.draw_bifurcation)
-```
-
-```{python}
 #| label: fig-hoop-bifurcation
 #| echo: false
 #| fig-cap: "The bifurcation diagram of the bead on the spinning hoop: the angle at which the damped bead comes to rest against the rotation rate, simulated from both sides (markers) over the branches of the closed form (lines). Below the critical rate the bead returns to the bottom; above it the bottom is unstable and the bead rests on the tilted equilibrium of its side. The simulation and the closed form agree, and the change happens at the known threshold."
 #| fig-alt: "Plot of the angle of the bead in radians against the rotation rate of the hoop. A solid line lies at zero up to a vertical dotted line at the critical rate; beyond it the line at zero is dashed, and two solid curves branch off symmetrically, one rising and one falling, steeply at first and then flattening. Round markers lie on the zero line on the left and on the upper branch on the right; open square markers lie on the zero line on the left and on the lower branch on the right."
 #| fig-status: simulated
 result.show("fig-hoop-bifurcation")
+```
+
+```{python}
+#| echo: false
+source_link(experiment.draw_bifurcation, figure=True)
 ```
 
 The figure has the shape that gives the pitchfork its name: one stable state
@@ -342,7 +357,7 @@ rate of the linearised equation.
 
 ```{python}
 #| echo: false
-excerpt(experiment.near_threshold)
+excerpt(experiment.near_threshold, lines=(6, 26), digest="2d0851fa02ef")
 ```
 
 ```{python}
@@ -366,17 +381,17 @@ type="numerically-verified" scope="the critical rate, the second minute of the
 run" evidence="near-threshold fig-critical-slowing"}.
 
 ```{python}
-#| echo: false
-excerpt(experiment.draw_critical_slowing)
-```
-
-```{python}
 #| label: fig-critical-slowing
 #| echo: false
 #| fig-cap: "The angle of the bead released near the bottom, against time on log-log axes, just below the critical rate and at it. Below it the angle falls exponentially, later the closer the rate is to the threshold; at the threshold it falls algebraically, along the reference line of slope minus one half that the cubic term predicts."
 #| fig-alt: "Log-log plot of the angle in radians against time in seconds. All curves start flat at the release angle. Three broken curves, for rates below the threshold, bend down steeply and leave the bottom of the plot, the one closest to the threshold last. A thick solid curve for the critical rate bends down gently and then follows a dotted straight reference line falling with slope minus one half to the end."
 #| fig-status: simulated
 result.show("fig-critical-slowing")
+```
+
+```{python}
+#| echo: false
+source_link(experiment.draw_critical_slowing, figure=True)
 ```
 
 The straight reference line is drawn from the formula of the explanation,
@@ -398,7 +413,7 @@ excerpt(experiment, region="cycle")
 
 ```{python}
 #| echo: false
-excerpt(experiment.limit_cycle)
+excerpt(experiment.limit_cycle, lines=[(5, 13), (29, 30)], digest="9018e1ff81a5")
 ```
 
 ```{python}
@@ -420,9 +435,12 @@ and the cycle becomes less round as $\mu$ grows. At the smallest $\mu$ the
 difference is larger again, because there the approach to the cycle is slow
 and the run has not quite finished it.
 
+The figure runs two more motions at one value of $\mu$, one from near rest and
+one from far outside the cycle; the rest of the function draws them.
+
 ```{python}
 #| echo: false
-excerpt(experiment.draw_limit_cycle)
+excerpt(experiment.draw_limit_cycle, lines=(4, 11), digest="6af5504f4dc4")
 ```
 
 ```{python}
@@ -532,7 +550,7 @@ $\sqrt{k - \gamma^2}$.
 ::: {.solution}
 ```{python}
 #| echo: false
-excerpt(experiment.tilted_oscillation)
+excerpt(experiment.tilted_oscillation, lines=(5, 22), digest="b65f1225ebfb")
 ```
 
 ```{python}
@@ -562,7 +580,7 @@ amplitude of the motion.
 ::: {.solution}
 ```{python}
 #| echo: false
-excerpt(experiment.undamped_period)
+excerpt(experiment.undamped_period, lines=(5, 17), digest="a128504a8dd1")
 ```
 
 ```{python}

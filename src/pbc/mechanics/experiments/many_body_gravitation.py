@@ -294,31 +294,26 @@ def figure_eight(experiment: Experiment):
 
 
 def draw_figure_eight(run) -> Figure:
-    """The path of one period of the figure-eight, which all three bodies
-    trace, with the bodies at the start (filled) and a twelfth of a period
-    later (open)."""
+    """The paths of one period of the figure-eight, each body's in its own
+    colour and line style, so that the three can be seen to fall on one
+    curve (F160, M13-6.1), with the bodies at the start (filled) and a
+    twelfth of a period later (open)."""
     bodies = unstack(run.x, 3)
     later = len(run.t) // 12
+    styles = ("-", "--", ":")
     with figure_style():
         # The figure eight is three times as wide as high: a low plot.
-        fig, ax = plt.subplots(figsize=(WIDTH, 0.45 * WIDTH + 4 * LEGEND_ROW))
-        for k in range(3):
+        fig, ax = plt.subplots(figsize=(WIDTH, 0.45 * WIDTH + 3 * LEGEND_ROW))
+        for k, (marker, style) in enumerate(zip(("o", "s", "^"), styles, strict=True)):
             ax.plot(
                 bodies[:, k, 0],
                 bodies[:, k, 1],
-                color=MUTED,
-                linestyle="-",
-                linewidth=LINE["guide"],
-                label="the path of every body" if k == 0 else None,
-            )
-        for k, marker in enumerate(("o", "s", "^")):
-            ax.plot(
-                bodies[0, k, 0],
-                bodies[0, k, 1],
                 color=FIGURE_COLOURS[k],
+                linestyle=style,
+                linewidth=LINE["model"],
                 marker=marker,
+                markevery=[0],
                 markersize=9,
-                linestyle="",
                 label=f"body {k + 1}",
             )
             ax.plot(
@@ -333,7 +328,7 @@ def draw_figure_eight(run) -> Figure:
         ax.set_aspect("equal")
         ax.set_xlabel("x (units of the problem)")
         ax.set_ylabel("y (units of\nthe problem)")
-        # Four entries: under the plot, in one column.
+        # Three entries, each a path with its body's marker: under the plot.
         fig.legend(loc="outside lower center", ncols=1)
     return finish(fig)
 

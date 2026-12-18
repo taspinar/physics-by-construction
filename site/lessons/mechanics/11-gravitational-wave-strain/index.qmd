@@ -30,7 +30,7 @@ lesson:
 
 ```{python}
 #| echo: false
-from pbc.authoring import excerpt, lesson_header, reproduce_this
+from pbc.authoring import excerpt, lesson_header, reproduce_this, source_link
 from pbc.mechanics import chirp
 from pbc.mechanics.experiments import gravitational_wave_strain as experiment
 
@@ -49,16 +49,12 @@ frequency of a circular orbit from its size, and a slow loss of energy makes
 the orbit shrink and the frequency rise: a chirp. The measured strain gives the
 rise to compare with.
 
-The lesson goes in two directions and meets in the middle. From the orbit it
-derives the chirp, with one input that Newtonian mechanics does not contain,
-the power radiated in gravitational waves, and checks the closed form against a
-numerical inspiral. From the data it takes the calibrated strain of the two
-detectors, shows why it must be whitened before anything is visible, shows
-that the same signal is in both, and fits the chirp to it. The result is a
-number for the chirp mass with an uncertainty, set against the published
-value, and a statement of what a Newtonian model leaves out. Every processing
-step is named on the page, and every figure says whether it shows a
-calibrated measurement, a processed one, or a model.
+The lesson goes in two directions and meets in the middle: from the orbit to
+the chirp, and from the measured strain to a fitted chirp mass. Every
+processing step is named on the page, and every figure says whether it shows a
+calibrated measurement, a processed one, or a model. The event itself is first
+visible in the processed spectrogram of @fig-spectrogram, as a tone that rises
+in frequency in the last tenth of a second before the event time.
 
 ## Assumptions
 
@@ -121,12 +117,24 @@ so the orbit shrinks ever faster as it shrinks. Writing $a$ as a function of
 $f$ with the equation above and differentiating gives the rate of change of
 the frequency,
 
+::: {.equation-pair}
 $$
 \frac{\mathrm{d}f}{\mathrm{d}t}
 = \frac{96}{5}\,\pi^{8/3}\left(\frac{G\mathcal{M}}{c^3}\right)^{5/3} f^{11/3},
-\qquad
+$$
+
+$$
 \mathcal{M} = \frac{(m_1 m_2)^{3/5}}{(m_1 + m_2)^{1/5}} .
 $$
+:::
+
+The step in which the masses combine is short. The rate of the separation
+carries the product of the two masses times their total. Kepler's third law
+ties the separation to the frequency and the total mass, and the chain rule
+carries that rate over to the frequency. Once the separation is written
+through the frequency, what is left of the masses is their product divided by
+the cube root of the total: the chirp mass to the power five thirds. The Lean
+lesson *The chirp law, proved* checks this algebra by machine.
 
 The masses enter only through the **chirp mass** $\mathcal{M}$. That is why a
 measurement of the frequency and of its rate fixes this one combination and not
@@ -158,7 +166,7 @@ excerpt(experiment, region="example")
 
 ```{python}
 #| echo: false
-excerpt(experiment.inspiral_check)
+excerpt(experiment.inspiral_check, lines=(6, 24), digest="1232c244e1ea")
 ```
 
 ```{python}
@@ -220,11 +228,6 @@ excerpt(experiment.load_strain)
 ```
 
 ```{python}
-#| echo: false
-excerpt(experiment.draw_calibrated_strain)
-```
-
-```{python}
 #| label: fig-calibrated-strain
 #| echo: false
 #| fig-cap: "Calibrated strain of the two detectors in the four seconds around the event, and the amplitude spectrum of the noise of each. The event is not visible by eye: the strain is dominated by noise at low frequency."
@@ -232,6 +235,11 @@ excerpt(experiment.draw_calibrated_strain)
 #| fig-status: calibrated
 #| fig-dataset: gw150914-strain
 result.show("fig-calibrated-strain")
+```
+
+```{python}
+#| echo: false
+source_link(experiment.draw_calibrated_strain, figure=True)
 ```
 
 The upper panel is the calibrated strain itself. Its rms is about
@@ -306,8 +314,9 @@ is not reproduced here.
 A chirp is a signal whose frequency changes in time, and a spectrogram shows
 that: the spectrum of short stretches, one beside the next. The detectors are
 combined for this figure: the Livingston series is shifted by the measured
-delay and, given the negative correlation, inverted, and subtracted from the
-Hanford one, so that the signal adds and the independent noise adds less.
+delay and, given the negative correlation, inverted and added to the Hanford
+one (that is, subtracted from it), so that the signal adds and the independent
+noise adds less.
 
 ```{python}
 #| label: spectrogram-data
@@ -323,11 +332,6 @@ sharpen the frequency and blur the time; the product of the two widths is
 about one. The window is part of what is shown, and the page fixes it.
 
 ```{python}
-#| echo: false
-excerpt(experiment.draw_spectrogram)
-```
-
-```{python}
 #| label: fig-spectrogram
 #| echo: false
 #| fig-cap: "Excess power of the two detectors combined, in decibels above the noise at each frequency, against time and frequency. A bright track rises in frequency in the last tenth of a second before the event time, followed by a broad band at all frequencies. The colours are false colour."
@@ -335,6 +339,11 @@ excerpt(experiment.draw_spectrogram)
 #| fig-status: processed
 #| fig-dataset: gw150914-strain
 result.show("fig-spectrogram")
+```
+
+```{python}
+#| echo: false
+source_link(experiment.draw_spectrogram, figure=True)
 ```
 
 A figure of this kind is a still of something that moves, and the page does not
@@ -438,7 +447,7 @@ then. It is also the text alternative of the spectrogram figure.
 
 ```{python}
 #| echo: false
-excerpt(experiment.ridge_table)
+excerpt(experiment.ridge_table, lines=(4, 16), digest="cfc71d96c1f1")
 ```
 
 ```{python}
@@ -449,8 +458,9 @@ result.table("ridge-table")
 
 The strongest cell follows the model where the signal is strongest, close to the
 event, and the resolution of the window, about sixteen hertz, is the
-difference to expect. Earlier than that the signal is below the noise in a
-single cell and the strongest cell is a noise peak, which is why the fit uses the whole
+difference to expect. At earlier times, not listed in the table, from about a
+tenth of a second before the event, the signal is below the noise in a single
+cell and the strongest cell is a noise peak, which is why the fit uses the whole
 waveform and not a track of the spectrogram.
 
 #### The chirp mass, and how sure it is
@@ -506,18 +516,13 @@ not a result, and is marked.
 
 ```{python}
 #| echo: false
-excerpt(experiment.sensitivity)
+excerpt(experiment.sensitivity, lines=(4, 29), digest="e9a8eb366549")
 ```
 
 ```{python}
 #| label: sensitivity
 #| echo: false
 result.table("sensitivity")
-```
-
-```{python}
-#| echo: false
-excerpt(experiment.draw_profile)
 ```
 
 ```{python}
@@ -528,6 +533,11 @@ excerpt(experiment.draw_profile)
 #| fig-status: processed
 #| fig-dataset: gw150914-strain
 result.show("fig-profile")
+```
+
+```{python}
+#| echo: false
+source_link(experiment.draw_profile, figure=True)
 ```
 
 The statistical interval is narrow, because the noise is taken as white and the
@@ -558,15 +568,11 @@ chirp mass of `{python} result["mc-fit-whole"]` solar masses, with a statistical
 `{python} result["above-published"]` percent above the published value.]{.claim type="experimentally-supported"
 scope="Newtonian-order model, window ending before the merger, white-noise assumption"
 evidence="primary-fit sensitivity gw150914-strain"}
-The simplified Newtonian fit gives a chirp mass substantially higher than the
-published value. This discrepancy shows the limits of the model and of the
-analysis method. The published value comes from waveforms with higher-order
-terms that this model lacks, and the processing, the method of the fit, and the
-assumptions of the model can each contribute as well; the results of this
-lesson do not show how much each of them does. The statistical interval and the
-spread over the analysis choices do not capture the full systematic
-uncertainty. The lab demonstrates the underlying physics, and should not be
-read as a precision measurement.
+The comparison shows that the Newtonian chirp follows the measured rise but
+puts the chirp mass well above the published value, by more than the spread
+over the analysis choices. The [Limits](#limits) name the causes, which this
+lesson does not separate; the interval and the spread do not hold the whole
+systematic uncertainty, so the result is not a precision measurement.
 
 ## Limits {#limits}
 
@@ -597,8 +603,9 @@ What the Newtonian model does not capture: it is the leading order of the full t
 In plain words: two detectors three thousand kilometres apart recorded the same
 rising tone, a fraction of a second long, and a Newtonian picture of two bodies
 spiralling together reproduces how fast it rises and puts the one combination of the two masses
-that sets the rise at a few tens of times the mass of the Sun. The picture is
-good to within the spread of the table and fails where the bodies touch.
+that sets the rise at a few tens of times the mass of the Sun. The mass it
+gives is a third above the published one, more than the spread of the table,
+and the picture fails where the bodies touch.
 
 ::: {.exercise .self-check}
 The fit gives the chirp mass, not the two masses. What would you have to
