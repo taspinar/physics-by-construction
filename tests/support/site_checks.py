@@ -1189,9 +1189,12 @@ PATH_PAGE_BUDGET = 4_000_000
 # The search index is fetched when a reader searches, on top of the page. One
 # budget for the planned curriculum of 127 lessons (Issue #543; 119 in the
 # derivation of 2026-10-19), measured at 2,718,125 bytes at 109 lessons on
-# 2026-11-15 and about 3.2 MB at 127 (a projection; docs/architecture.md,
-# "Budgets").
-SEARCH_INDEX_BUDGET = 3_500_000
+# 2026-11-15. Raised from 3.5 MB to 3.75 MB by the owner's decision of
+# 2026-12-18 (Issue #752): the F160 lesson review adds teaching text to every
+# lesson, and the final verification of batch B03 (#736) measured 3,503,202
+# bytes, with batches B05 to B11 still to add about 50 to 60 KB
+# (docs/process.md, "Budgets").
+SEARCH_INDEX_BUDGET = 3_750_000
 # Pages that site/search-index.py leaves out of the index.
 UNINDEXED_PAGES = ("path/index.html",)
 
