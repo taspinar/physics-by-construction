@@ -21,7 +21,7 @@ from matplotlib.patches import Ellipse
 
 from pbc.authoring import FIGURE_COLOURS
 from pbc.experiment import Experiment, main
-from pbc.figure_language import figsize, figure_style, finish, reference_slope
+from pbc.figure_language import LINE, figsize, figure_style, finish, reference_slope
 from pbc.fluids.sph import (
     Particles,
     angular_momentum,
@@ -277,50 +277,45 @@ def drop_run(experiment: Experiment) -> dict:
 def draw_elliptical_drop(found: dict) -> Figure:
     """The particles of the finer drop at the snapshots, with the exact
     ellipses."""
-    fig, axes = plt.subplots(1, 3, figsize=(7.6, 2.6), sharey=True)
     a, b, _ = elliptical_drop(drop_snapshots[1:], STRETCH, RADIUS)
     semi = [(RADIUS, RADIUS), *list(zip(a, b, strict=False))]
-    for ax, x, (sa, sb), t in zip(
-        axes, found["snapshots"], semi, drop_snapshots, strict=False
-    ):
-        ax.plot(
-            x[:, 0],
-            x[:, 1],
-            linestyle="none",
-            marker=".",
-            markersize=1.6,
-            color=FIGURE_COLOURS[0],
-            label="particles",
-        )
-        ax.add_patch(
-            Ellipse(
-                (0, 0),
-                2 * sa,
-                2 * sb,
-                fill=False,
-                linestyle="--",
-                color=FIGURE_COLOURS[1],
-                label="exact surface",
+    with figure_style():
+        # The three times one above the other, each as wide as the column.
+        fig, axes = plt.subplots(3, 1, figsize=(figsize("line")[0], 8.2), sharex=True)
+        for ax, x, (sa, sb), t in zip(
+            axes, found["snapshots"], semi, drop_snapshots, strict=False
+        ):
+            ax.plot(
+                x[:, 0],
+                x[:, 1],
+                linestyle="none",
+                marker=".",
+                markersize=1.6,
+                color=FIGURE_COLOURS[0],
+                label="particles",
             )
-        )
-        ax.set_title(f"t = {t:.2f} s", fontsize="medium")
-        ax.set_xlim(-1.8, 1.8)
-        ax.set_ylim(-1.2, 1.2)
-        ax.set_aspect("equal")
-        ax.set_xlabel("x (m)")
-    axes[0].set_ylabel("y (m)")
-    handles, labels = axes[0].get_legend_handles_labels()
-    fig.legend(
-        handles,
-        labels,
-        loc="upper center",
-        ncol=2,
-        frameon=False,
-        fontsize="small",
-        markerscale=4,
-    )
-    fig.tight_layout(rect=(0, 0, 1, 0.9), w_pad=0.4)
-    return fig
+            ax.add_patch(
+                Ellipse(
+                    (0, 0),
+                    2 * sa,
+                    2 * sb,
+                    fill=False,
+                    linestyle="--",
+                    linewidth=LINE["model"],
+                    color=FIGURE_COLOURS[1],
+                    label="exact surface",
+                )
+            )
+            ax.set_title(f"t = {t:.2f} s")
+            ax.set_xlim(-1.8, 1.8)
+            ax.set_ylim(-1.2, 1.2)
+            ax.set_aspect("equal")
+            ax.set_ylabel("y (m)")
+        axes[-1].set_xlabel("x (m)")
+        handles, labels = axes[0].get_legend_handles_labels()
+        # Two entries: under the plot, in one row.
+        fig.legend(handles, labels, loc="outside lower center", ncols=2, markerscale=4)
+    return finish(fig)
 
 
 def conservation_run(experiment: Experiment) -> None:

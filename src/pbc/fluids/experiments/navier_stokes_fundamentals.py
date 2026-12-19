@@ -22,7 +22,15 @@ from matplotlib.figure import Figure
 
 from pbc.authoring import FIGURE_COLOURS
 from pbc.experiment import Experiment, main
-from pbc.figure_language import LINE, figsize, figure_style, finish
+from pbc.figure_language import (
+    DIVERGING,
+    INK,
+    LINE,
+    WIDTH,
+    figsize,
+    figure_style,
+    finish,
+)
 from pbc.fluids.navier_stokes import (
     Grid,
     divergence,
@@ -121,41 +129,41 @@ def projection_run(experiment: Experiment) -> dict:
 def draw_projection(found: dict, grid: Grid) -> Figure:
     """The field before and after the projection: arrows of the velocity at
     the cell centres over the divergence in false colour, on one scale."""
-    fig, axes = plt.subplots(1, 2, figsize=(7.2, 3.6), sharey=True)
     xc, yc = grid.points("p")
     limit = found["before"]
     every = 2
-    for ax, (u, v), title in (
-        (axes[0], (found["u"], found["v"]), "before the projection"),
-        (axes[1], found["projected"], "after the projection"),
-    ):
-        image = ax.imshow(
-            divergence(u, v, grid),
-            origin="lower",
-            extent=(0, grid.lx, 0, grid.ly),
-            cmap="PuOr",
-            vmin=-limit,
-            vmax=limit,
-        )
-        uc = 0.5 * (u + np.roll(u, -1, axis=1))
-        vc = 0.5 * (v + np.roll(v, -1, axis=0))
-        ax.quiver(
-            xc[::every, ::every],
-            yc[::every, ::every],
-            uc[::every, ::every],
-            vc[::every, ::every],
-            color=FIGURE_COLOURS[2],
-            scale=30,
-            width=0.004,
-        )
-        ax.set_title(title, fontsize="medium")
-        ax.set_xlabel("x (m)")
-        ax.set_aspect("equal")
-    axes[0].set_ylabel("y (m)")
-    fig.colorbar(
-        image, ax=axes, label="divergence (1/s) (false colour, zero at the centre)"
-    )
-    return fig
+    with figure_style():
+        # One panel above the other, so that each is as wide as the column.
+        fig, axes = plt.subplots(2, 1, figsize=(WIDTH, 7.0), sharex=True)
+        for ax, (u, v), title in (
+            (axes[0], (found["u"], found["v"]), "before the projection"),
+            (axes[1], found["projected"], "after the projection"),
+        ):
+            image = ax.imshow(
+                divergence(u, v, grid),
+                origin="lower",
+                extent=(0, grid.lx, 0, grid.ly),
+                cmap=DIVERGING,
+                vmin=-limit,
+                vmax=limit,
+            )
+            uc = 0.5 * (u + np.roll(u, -1, axis=1))
+            vc = 0.5 * (v + np.roll(v, -1, axis=0))
+            ax.quiver(
+                xc[::every, ::every],
+                yc[::every, ::every],
+                uc[::every, ::every],
+                vc[::every, ::every],
+                color=INK,
+                scale=30,
+                width=0.006,
+            )
+            ax.set_title(title)
+            ax.set_ylabel("y (m)")
+            ax.set_aspect("equal")
+        axes[1].set_xlabel("x (m)")
+        fig.colorbar(image, ax=axes, label="divergence (1/s), false colour")
+    return finish(fig)
 
 
 def solve_taylor_green(n: int) -> float:

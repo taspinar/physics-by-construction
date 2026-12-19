@@ -30,7 +30,7 @@ lesson:
 
 ```{python}
 #| echo: false
-from pbc.authoring import excerpt, lesson_header, reproduce_this
+from pbc.authoring import excerpt, lesson_header, reproduce_this, source_link
 from pbc.fluids import burgers
 from pbc.fluids.experiments import shock_waves_and_burgers_equation as experiment
 
@@ -45,7 +45,7 @@ pressure jumps. All three are the same mechanism: the speed of the wave
 depends on the wave itself, the faster parts catch up with the slower parts
 ahead, and a smooth profile becomes a jump, a shock.
 
-The previous lesson carried a profile at one fixed speed. This lesson lets
+The advection lesson carried a profile at one fixed speed. This lesson lets
 each value of the profile travel at its own speed, the simplest equation that
 does so, the inviscid Burgers equation. It asks when a smooth wave breaks,
 how fast the shock that forms then moves, and what happens to the energy of
@@ -78,11 +78,15 @@ The inviscid Burgers equation is the conservation law
 
 $$
 \frac{\partial u}{\partial t} + \frac{\partial}{\partial x}\!\left(\frac{u^2}{2}\right) = 0,
-\qquad\text{or, where } u \text{ is smooth,}\qquad
+$$
+
+or, where $u$ is smooth,
+
+$$
 \frac{\partial u}{\partial t} + u\,\frac{\partial u}{\partial x} = 0 .
 $$
 
-The second form is the advection of the previous lesson with the speed $u$
+The second form is advection, as in the advection lesson, with the speed $u$
 itself. Along a curve with $\mathrm{d}x/\mathrm{d}t = u$, a characteristic,
 the chain rule gives $\mathrm{d}u/\mathrm{d}t = u_t + u\,u_x = 0$: $u$ is
 constant, so the characteristic is a straight line, and the solution is
@@ -131,7 +135,8 @@ For smooth flow, multiplying the equation by $u$ gives another conservation
 law, $(u^2/2)_t + (u^3/3)_x = 0$: the energy $u^2/2$ is conserved. At a
 shock it is not. The energy in $[a, b]$ changes at the rate
 $s\,(u_L^2 - u_R^2)/2$ while the ends let in $u_L^3/3 - u_R^3/3$; with the
-shock speed above, the difference is
+shock speed above, and the factor $u_L - u_R$ taken out of every term, the
+difference is
 
 $$
 \frac{u_L^3 - u_R^3}{3} - s\,\frac{u_L^2 - u_R^2}{2} = \frac{(u_L - u_R)^3}{12},
@@ -187,7 +192,7 @@ excerpt(experiment, region="wave")
 
 ```{python}
 #| echo: false
-excerpt(experiment.steepening_run)
+excerpt(experiment.steepening_run, lines=(1, 15), digest="091329918f05")
 ```
 
 ```{python}
@@ -205,17 +210,17 @@ that takes one value per cell on each side of a face. Each halving of the cell
 halves the error.
 
 ```{python}
-#| echo: false
-excerpt(experiment.draw_steepening)
-```
-
-```{python}
 #| label: fig-burgers-steepening
 #| echo: false
 #| fig-cap: "A smooth wave of the Burgers equation steepens where it descends, becomes vertical at the breaking time, and then travels on as a shock; before the break the computed wave lies on the characteristic solution."
 #| fig-alt: "Line plot of the velocity u against position on a periodic domain, at four times. At the start the profile is a sine. A little later the descending part is steeper and the crests have moved to the right; crosses marking the characteristic solution lie on the computed curve. At the breaking time the descending part is nearly vertical. At the last time the profile is a sawtooth: a straight ramp rising to the right, ending in a vertical jump down."
 #| fig-status: simulated
 result.show("fig-burgers-steepening")
+```
+
+```{python}
+#| echo: false
+source_link(experiment.draw_steepening, figure=True)
 ```
 
 The crests travel faster than the troughs, so the front of each crest
@@ -290,7 +295,7 @@ scope="the shock and the smooth wave of the examples, Godunov scheme"
 evidence="dissipation-run"}
 On the finest grid the shock rate differs from the closed form by
 `{python} result["dissipation-gap"]` per cent. The two columns show two kinds of
-dissipation. In smooth flow it is the numerical diffusion of the previous
+dissipation. In smooth flow it is the numerical diffusion of the advection
 lesson, an error of the grid that a finer grid removes. At a shock it is
 physics: the grid only decides over how many cells the energy is destroyed,
 not how much.
@@ -373,7 +378,7 @@ The fan has a corner at each end, where the slope jumps.
 ::: {.solution}
 ```{python}
 #| echo: false
-excerpt(experiment.rarefaction_run)
+excerpt(experiment.rarefaction_run, lines=(1, 13), digest="6740e65f7dc6")
 ```
 
 ```{python}

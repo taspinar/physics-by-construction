@@ -19,6 +19,7 @@ from scipy.special import erfc
 
 from pbc.authoring import FIGURE_COLOURS
 from pbc.experiment import Experiment, main
+from pbc.figure_language import LINE, figsize, figure_style, finish
 from pbc.fluids.advection import (
     amplification,
     fixed,
@@ -282,37 +283,39 @@ def draw_advected_pulse() -> Figure:
     steps = round(DURATION / (COURANT * LENGTH / n / SPEED))
     upwind = advect(pulse, COURANT, "upwind", steps)
     lax_wendroff = advect(pulse, COURANT, "Lax-Wendroff", steps)
-    fig, ax = plt.subplots(figsize=(6.4, 3.6))
-    ax.plot(
-        x,
-        pulse,
-        color=FIGURE_COLOURS[2],
-        linewidth=1.2,
-        drawstyle="steps-mid",
-        label="exact",
-    )
-    ax.plot(
-        x,
-        upwind,
-        color=FIGURE_COLOURS[0],
-        linestyle="--",
-        marker="o",
-        markersize=3,
-        label="upwind",
-    )
-    ax.plot(
-        x,
-        lax_wendroff,
-        color=FIGURE_COLOURS[1],
-        linestyle=":",
-        marker="s",
-        markersize=3,
-        label="Lax-Wendroff",
-    )
-    ax.set_xlabel("position (m)")
-    ax.set_ylabel("u (dimensionless)")
-    ax.legend(loc="upper right", frameon=False)
-    return fig
+    with figure_style():
+        fig, ax = plt.subplots(figsize=figsize("line", legend=3))
+        ax.plot(
+            x,
+            pulse,
+            color=FIGURE_COLOURS[2],
+            linewidth=LINE["model"],
+            drawstyle="steps-mid",
+            label="exact",
+        )
+        ax.plot(
+            x,
+            upwind,
+            color=FIGURE_COLOURS[0],
+            linestyle="--",
+            marker="o",
+            markersize=3,
+            label="upwind",
+        )
+        ax.plot(
+            x,
+            lax_wendroff,
+            color=FIGURE_COLOURS[1],
+            linestyle=":",
+            marker="s",
+            markersize=3,
+            label="Lax-Wendroff",
+        )
+        ax.set_xlabel("position (m)")
+        ax.set_ylabel("u (dimensionless)")
+        # Three entries: under the plot, in one column.
+        fig.legend(loc="outside lower center", ncols=1)
+    return finish(fig)
 
 
 def grid_for(viscosity: float) -> tuple[int, int, float, float, float, float]:

@@ -27,7 +27,7 @@ lesson:
     lessons: [advection-and-diffusion, finite-volume-methods-and-conservation-laws]
     outside:
       - "Calculus: partial derivatives, the divergence and the gradient, and integration by parts"
-      - "Complex numbers: the discrete Fourier transform of a sampled signal, its spectrum, and what a window does to it"
+      - "Complex numbers: the Fourier modes of a periodic grid"
 ---
 
 ```{python}
@@ -52,10 +52,10 @@ This lesson writes the momentum balance of such a fluid, the incompressible
 Navier-Stokes equations, and builds a solver for them in two dimensions. Its
 central step is the projection: a field that has picked up some divergence is
 split into a part without divergence and a gradient, and the gradient is
-thrown away. The solver is then checked as every solver must be: against an
-exact solution, against a manufactured solution that makes every term act,
-and against its own energy budget. The next lesson uses it to form vortices
-and shed them from a cylinder.
+thrown away. Whatever divergence the solver leaves behind, it computes a fluid
+that can be squeezed, and nothing in a picture of the flow would show it; so
+the solver is checked before any flow is believed. The next lesson uses it to
+form vortices and shed them from a cylinder.
 
 ## Assumptions
 
@@ -96,12 +96,16 @@ the viscous stress, which for a Newtonian fluid of constant density reduces
 to $\nu\nabla^2\mathbf{u}$ with the kinematic viscosity $\nu$, and any body
 force $\mathbf{f}$:
 
+::: {.equation-pair}
 $$
 \frac{\partial\mathbf{u}}{\partial t} + (\mathbf{u}\cdot\nabla)\mathbf{u}
 = -\nabla p + \nu\nabla^2\mathbf{u} + \mathbf{f},
-\qquad
+$$
+
+$$
 \nabla\cdot\mathbf{u} = 0 .
 $$
+:::
 
 The advection term $(\mathbf{u}\cdot\nabla)\mathbf{u}$ is the one the
 advection lesson introduced, now carrying the velocity itself: it is
@@ -204,11 +208,15 @@ third order, with a projection after each stage; its region of stability
 contains a stretch of the imaginary axis, where central advection lives. The
 step is limited by the Courant condition and by the viscous condition,
 
+::: {.equation-pair}
 $$
 \Delta t\left(\frac{|u|}{\Delta x} + \frac{|v|}{\Delta y}\right) \le C,
-\qquad
+$$
+
+$$
 \nu\,\Delta t\left(\frac{1}{\Delta x^2} + \frac{1}{\Delta y^2}\right) \le \frac14 .
 $$
+:::
 
 ### Energy
 
@@ -315,7 +323,7 @@ added: the two parts are orthogonal, so their energies add.
 #| label: fig-projection
 #| echo: false
 #| fig-cap: "The projection removes the compression and keeps the vortex: before it, the field has a divergence that alternates in stripes; after it, the divergence is zero everywhere and the arrows circle four cells."
-#| fig-alt: "Two square panels side by side, x and y from zero to two pi, sharing a false-colour scale of divergence centred on zero. Left, before the projection: diagonal stripes of positive and negative divergence, with arrows pointing across the stripes. Right, after the projection: a uniform neutral colour, and arrows that circle in four cells, alternately clockwise and anticlockwise."
+#| fig-alt: "Two square panels one above the other, x and y from zero to two pi, sharing a false-colour scale of divergence centred on zero. Top, before the projection: diagonal stripes of positive and negative divergence, with arrows pointing across the stripes. Bottom, after the projection: a uniform neutral colour, and arrows that circle in four cells, alternately clockwise and anticlockwise."
 #| fig-status: simulated
 result.show("fig-projection")
 ```
@@ -348,8 +356,17 @@ A manufactured solution closes that gap. Choose any velocity without
 divergence and any pressure, put them into the equations, and call what is
 left over the force. Here
 
+::: {.equation-pair}
 $$
-u = A\sin x\cos y + B\cos y,\qquad v = -A\cos x\sin y,\qquad
+u = A\sin x\cos y + B\cos y,
+$$
+
+$$
+v = -A\cos x\sin y,
+$$
+:::
+
+$$
 p = \tfrac{1}{4}A^2(\cos 2x + \cos 2y),
 $$
 
@@ -451,9 +468,11 @@ scope="the flow of the example, viscosity 0.02, steps of 0.01 s, two seconds"
 evidence="fig-energy-budget"}
 In two seconds the flow loses `{python} result["budget-lost"]` of its energy,
 `{python} result["budget-fraction"]` per cent of it, and the dissipation adds
-up to `{python} result["budget-dissipated"]`; they differ by a relative
-`{python} result["budget-mismatch"]`, which is the error of the time
-stepping and of the trapezoidal sum of the dissipation rate.
+up to `{python} result["budget-dissipated"]`; they differ by
+`{python} result["budget-mismatch"]` relative to the energy lost, which is the
+error of the time stepping and of the trapezoidal sum of the dissipation rate.
+The lower panel of the figure divides the same difference by the energy at the
+start instead, so its scale is smaller.
 
 The figure compares the energy with its budget: the energy at the start
 minus the energy dissipated so far, and, below, their difference divided by
@@ -474,6 +493,13 @@ excerpt(experiment.draw_energy_budget, lines=[(5, 6), (27, 29)], digest="3048498
 result.show("fig-energy-budget")
 ```
 
+Back to the opening: the pressure of an incompressible fluid is whatever keeps
+the flow free of compression, and the solver finds it by one Poisson solve per
+stage. The checks say that it does so. The projection leaves a divergence at
+round-off, the solver converges at second order to an exact and a manufactured
+solution, in the velocity and in the pressure, and the energy the flow loses is
+the energy its viscosity dissipates.
+
 The budget is that of the discrete equations. It checks that the solver
 does what its equations say, not that the equations describe a real fluid.
 
@@ -489,7 +515,8 @@ does what its equations say, not that the equations describe a real fluid.
 - **Resolution.** Second order holds once the grid resolves the smallest
   structures of the flow. The examples are smooth; a flow at high Reynolds
   number makes thin layers, and on a grid that cannot resolve them the
-  central differences produce oscillations, as the next lesson shows.
+  central differences produce oscillations; the next lesson shows what an
+  under-resolved shear layer does to the budget and the vorticity.
 - **The checks are of the equations.** The exact and manufactured solutions
   verify the code, not the model: whether incompressible Newtonian flow
   describes a given fluid is a question for measurements.
@@ -560,7 +587,7 @@ square root of the Reynolds number, or worse.
 ::: {.solution}
 ```{python}
 #| echo: false
-excerpt(experiment.reynolds_run)
+source_link(experiment.reynolds_run)
 ```
 
 ```{python}
@@ -591,7 +618,7 @@ divergence of the tendency?
 ::: {.solution}
 ```{python}
 #| echo: false
-excerpt(experiment.unprojected_run)
+excerpt(experiment.unprojected_run, lines=(4, 13), digest="62d789e82175")
 ```
 
 ```{python}

@@ -33,7 +33,7 @@ lesson:
 
 ```{python}
 #| echo: false
-from pbc.authoring import data_card, excerpt, lesson_header, reproduce_this
+from pbc.authoring import data_card, excerpt, lesson_header, reproduce_this, source_link
 from pbc.data.reference import cylinder_wake, ost_hotwire
 from pbc.fluids import piv, vortices
 from pbc.fluids.experiments import cylinder_wake_piv_lab as experiment
@@ -114,7 +114,10 @@ is second order. A second stencil fits a straight line through five points
 by least squares; its slope is
 
 $$
-f'(x) \approx \frac{2 f(x+2h) + f(x+h) - f(x-h) - 2 f(x-2h)}{10h} = f'(x) + \frac{17 h^2}{30} f'''(x) + \dots,
+\begin{aligned}
+f'(x) &\approx \frac{2 f(x+2h) + f(x+h) - f(x-h) - 2 f(x-2h)}{10h} \\
+&= f'(x) + \frac{17 h^2}{30} f'''(x) + \dots,
+\end{aligned}
 $$
 
 also second order, with a truncation error larger by the ratio of the two
@@ -205,38 +208,6 @@ excerpt(experiment, region="choices")
 
 ## Worked examples {#worked-examples}
 
-### The stencils on an analytic vortex
-
-Before any data, both stencils are applied to the exact velocity of a
-Lamb–Oseen vortex, whose vorticity is a Gaussian of core radius $c$, on grids
-of four steps:
-
-```{python}
-#| label: stencil-run
-#| echo: false
-excerpt(experiment.stencil_check)
-```
-
-```{python}
-#| label: stencil-check
-#| echo: false
-result.table("stencil-check")
-```
-
-[Halving the step divides the largest error of each stencil by
-`{python} result["order-low"]` to `{python} result["order-high"]`, the factor
-of a second-order method; at the finest step the least-squares stencil's
-error is `{python} result["stencil-ratio"]` times the central one, against
-the `{python} result["stated-ratio"]` of the two truncation coefficients. On
-seeded independent noise the vorticity's standard deviation is
-`{python} result["gain-central"]` and `{python} result["gain-squares"]` in
-units of $s/h$, against the stated $1$ and
-`{python} result["stated-gain"]`.]{.claim type="numerically-verified"
-scope="the two stencils on the exact velocity of a Lamb-Oseen vortex at steps from 0.05 to 0.4 core radii, and on independent Gaussian noise on a 300 by 300 grid"
-evidence="stencil-run stencil-check"} The trade is stated, not chosen
-here: the least-squares stencil more than halves the noise and more than
-triples the truncation error.
-
 ### The measurement {#data}
 
 ```{python}
@@ -270,55 +241,11 @@ the images they came from are not in the record. The hot-wire speeds are
 the anemometer's calibrated output, filtered by the creators below
 [300 Hz]{.given}. Neither record states an uncertainty.
 
-### The vorticity of the wake
-
-The grid spacing is `{python} result["h-over-d"]` of the cylinder diameter,
-and the shear layers that leave the cylinder are about as thin as the grid.
-The same frame with both stencils:
-
-```{python}
-#| echo: false
-excerpt(experiment.draw_vorticity_stencils)
-```
-
-```{python}
-#| label: fig-vorticity-stencils
-#| echo: false
-#| fig-cap: "The same measured frame gives a sharper but noisier vorticity with the central stencil and a smoother, weaker one with the least-squares stencil: the stencil is part of what the picture shows."
-#| fig-alt: "Two panels of vorticity in false colour over the near wake, a grey L-shaped region at the left marking the cylinder and its shadows. Two thin bands of opposite sign leave the grey region to the right and curl up a little downstream. In the left panel the bands are thin and speckled; in the right panel the same bands are wider, paler, and smoother, and the grey border is wider."
-#| fig-status: processed
-#| fig-dataset: piv-cylinder-wake
-#| fig-artifact: processed-measured
-result.show("fig-vorticity-stencils")
-```
-
-[Over the `{python} result["frames"]` frames, the ninety-ninth percentile of the
-magnitude of the vorticity is `{python} result["p99-central"]` $\mathrm{s^{-1}}$ with the
-central stencil and `{python} result["p99-squares"]` $\mathrm{s^{-1}}$ with the
-least-squares stencil, and its largest value `{python} result["max-central"]`
-and `{python} result["max-squares"]` $\mathrm{s^{-1}}$. In the free stream,
-`{python} result["free-bottom"]` to `{python} result["free-top"]` diameters
-from the axis, the vorticity's standard deviation is
-`{python} result["noise-central"]` and `{python} result["noise-squares"]` $\mathrm{s^{-1}}$,
-a ratio of `{python} result["noise-ratio"]` where independent errors would
-give `{python} result["stated-gain"]`; there, neighbouring fluctuations of
-$u$ correlate at `{python} result["neighbours"]`.]{.claim
-type="experimentally-supported"
-scope="the 60 frames of the PIV sample, the two stencils, the six top rows of the crop for the free stream"
-evidence="fig-vorticity-stencils piv-cylinder-wake"} The vectors' errors are
-not independent, as the half-overlapping windows lead one to expect, so the
-noise formulas above are not the noise of this record; the free-stream
-vorticity, a few per cent of the peaks, bounds it from above. The largest
-values sit next to the mask, where single vectors are spurious. The peaks of
-the shear layers are not resolved by this grid: they depend on the stencil.
-The rest of the lab uses the central stencil, that of the vortex lesson.
-
 ### The street in time and on average
 
-```{python}
-#| echo: false
-excerpt(experiment.draw_wake_keyframes)
-```
+The first look at the recorded wake. The vorticity is derived from the
+vectors with the central stencil of the vortex lesson; the section after the
+stencils' check compares it with the least-squares one.
 
 ```{python}
 #| label: fig-wake-keyframes
@@ -329,6 +256,11 @@ excerpt(experiment.draw_wake_keyframes)
 #| fig-dataset: piv-cylinder-wake
 #| fig-artifact: processed-measured
 result.show("fig-wake-keyframes")
+```
+
+```{python}
+#| echo: false
+source_link(experiment.draw_wake_keyframes, figure=True)
 ```
 
 The three frames lie a quarter period apart, from the first committed frame
@@ -369,12 +301,82 @@ recirculation, the steady pair of vortices of the vortex lesson's low
 Reynolds numbers; at this Reynolds number it is only an average over a
 street.
 
-### The shedding frequency
+### The stencils on an analytic vortex
+
+Before the stencils are compared on the record, both are applied to the
+exact velocity of a Lamb–Oseen vortex, whose vorticity is a Gaussian of core radius $c$, on grids
+of four steps:
+
+```{python}
+#| label: stencil-run
+#| echo: false
+excerpt(experiment.stencil_check, lines=(4, 23), digest="6850a83bc857")
+```
+
+```{python}
+#| label: stencil-check
+#| echo: false
+result.table("stencil-check")
+```
+
+[Halving the step divides the largest error of each stencil by
+`{python} result["order-low"]` to `{python} result["order-high"]`, the factor
+of a second-order method; at the finest step the least-squares stencil's
+error is `{python} result["stencil-ratio"]` times the central one, against
+the `{python} result["stated-ratio"]` of the two truncation coefficients. On
+seeded independent noise the vorticity's standard deviation is
+`{python} result["gain-central"]` and `{python} result["gain-squares"]` in
+units of $s/h$, against the stated $1$ and
+`{python} result["stated-gain"]`.]{.claim type="numerically-verified"
+scope="the two stencils on the exact velocity of a Lamb-Oseen vortex at steps from 0.05 to 0.4 core radii, and on independent Gaussian noise on a 300 by 300 grid"
+evidence="stencil-run stencil-check"} The trade is stated, not chosen
+here: the least-squares stencil more than halves the noise and more than
+triples the truncation error.
+
+### The vorticity of the wake
+
+The grid spacing is `{python} result["h-over-d"]` of the cylinder diameter,
+and the shear layers that leave the cylinder are about as thin as the grid.
+The same frame with both stencils:
+
+```{python}
+#| label: fig-vorticity-stencils
+#| echo: false
+#| fig-cap: "The same measured frame gives a sharper but noisier vorticity with the central stencil and a smoother, weaker one with the least-squares stencil: the stencil is part of what the picture shows."
+#| fig-alt: "Two panels of vorticity in false colour over the near wake, a grey L-shaped region at the left marking the cylinder and its shadows. Two thin bands of opposite sign leave the grey region to the right and curl up a little downstream. In the left panel the bands are thin and speckled; in the right panel the same bands are wider, paler, and smoother, and the grey border is wider."
+#| fig-status: processed
+#| fig-dataset: piv-cylinder-wake
+#| fig-artifact: processed-measured
+result.show("fig-vorticity-stencils")
+```
 
 ```{python}
 #| echo: false
-excerpt(experiment.draw_shedding)
+source_link(experiment.draw_vorticity_stencils, figure=True)
 ```
+
+[Over the `{python} result["frames"]` frames, the ninety-ninth percentile of the
+magnitude of the vorticity is `{python} result["p99-central"]` $\mathrm{s^{-1}}$ with the
+central stencil and `{python} result["p99-squares"]` $\mathrm{s^{-1}}$ with the
+least-squares stencil, and its largest value `{python} result["max-central"]`
+and `{python} result["max-squares"]` $\mathrm{s^{-1}}$. In the free stream,
+`{python} result["free-bottom"]` to `{python} result["free-top"]` diameters
+from the axis, the vorticity's standard deviation is
+`{python} result["noise-central"]` and `{python} result["noise-squares"]` $\mathrm{s^{-1}}$,
+a ratio of `{python} result["noise-ratio"]` where independent errors would
+give `{python} result["stated-gain"]`; there, neighbouring fluctuations of
+$u$ correlate at `{python} result["neighbours"]`.]{.claim
+type="experimentally-supported"
+scope="the 60 frames of the PIV sample, the two stencils, the six top rows of the crop for the free stream"
+evidence="fig-vorticity-stencils piv-cylinder-wake"} The vectors' errors are
+not independent, as the half-overlapping windows lead one to expect, so the
+noise formulas above are not the noise of this record; the free-stream
+vorticity, a few per cent of the peaks, bounds it from above. The largest
+values sit next to the mask, where single vectors are spurious. The peaks of
+the shear layers are not resolved by this grid: they depend on the stencil.
+The rest of the lab uses the central stencil, that of the vortex lesson.
+
+### The shedding frequency
 
 ```{python}
 #| label: fig-shedding
@@ -385,6 +387,11 @@ excerpt(experiment.draw_shedding)
 #| fig-dataset: piv-cylinder-wake
 #| fig-artifact: processed-measured
 result.show("fig-shedding")
+```
+
+```{python}
+#| echo: false
+source_link(experiment.draw_shedding, figure=True)
 ```
 
 The grey trace is the record's $v$ at the probe; the blue curve is the same
@@ -474,8 +481,10 @@ the choice of speed alone moves it by more than the frequency error. A
 finite cylinder with a gap at its end, in water, is not Roshko's long
 cylinder in air. The measured St lies above the top of the stable-range fit
 of the vortex lesson, `{python} result["fl3-high"]` at its upper end, and
-below the irregular-range fit; the data do not decide between the
-explanations.
+below the irregular-range fit; the data do not decide whether the
+difference comes from the paper's diameter and speed, whose uncertainty is not
+stated, or from a finite cylinder in water that is not Roshko's long cylinder
+in air.
 
 ### St over Reynolds numbers and blockages
 
@@ -483,11 +492,6 @@ explanations.
 #| label: hot-wire
 #| echo: false
 result.table("hot-wire")
-```
-
-```{python}
-#| echo: false
-excerpt(experiment.draw_strouhal)
 ```
 
 ```{python}
@@ -499,6 +503,11 @@ excerpt(experiment.draw_strouhal)
 #| fig-dataset: ost-hotwire-cylinder-wakes
 #| fig-artifact: processed-measured
 result.show("fig-strouhal")
+```
+
+```{python}
+#| echo: false
+source_link(experiment.draw_strouhal, figure=True)
 ```
 
 The error bars are ±`{python} result["hw-error"]` per cent per run, the

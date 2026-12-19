@@ -131,11 +131,9 @@ def advection(u: Array, v: Array, grid: Grid) -> tuple[Array, Array]:
     discrete divergence is zero this form moves momentum and kinetic energy
     between cells without creating or destroying either.
     """
-    # region: products
     uu = (0.5 * (u + _right(u))) ** 2  # at the centres
     vv = (0.5 * (v + _above(v))) ** 2
     uv = (0.5 * (u + _below(u))) * (0.5 * (v + _left(v)))  # at the corners
-    # endregion: products
     adv_u = (uu - _left(uu)) / grid.dx + (_above(uv) - uv) / grid.dy
     adv_v = (_right(uv) - uv) / grid.dx + (vv - _below(vv)) / grid.dy
     return adv_u, adv_v
