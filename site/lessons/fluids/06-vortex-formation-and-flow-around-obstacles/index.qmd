@@ -31,7 +31,7 @@ lesson:
 
 ```{python}
 #| echo: false
-from pbc.authoring import excerpt, lesson_header, reproduce_this
+from pbc.authoring import excerpt, lesson_header, reproduce_this, source_link
 from pbc.fluids import vortices
 from pbc.fluids.experiments import vortex_formation_and_flow_around_obstacles as experiment
 
@@ -119,12 +119,16 @@ the layer rolls up into a row of concentrated vortices, the Kelvin-Helmholtz
 instability. The double shear layer is the standard computation of it: in
 the unit box,
 
+::: {.equation-pair}
 $$
 u = \begin{cases}\tanh\!\big(\rho\,(y - \tfrac14)\big), & y \le \tfrac12\\[2pt]
 \tanh\!\big(\rho\,(\tfrac34 - y)\big), & y > \tfrac12\end{cases}
-\qquad
+$$
+
+$$
 v = \delta\sin\!\big(2\pi(x + \tfrac14)\big),
 $$
+:::
 
 two layers of opposite sign, of thickness about $1/\rho$, with a disturbance
 of amplitude $\delta$. Here $\rho = 30$, $\delta = 0.05$, and
@@ -181,10 +185,17 @@ signal's mean, each placed by interpolation between two steps.
 
 ## Code
 
+The double shear layer is the starting field of the first example: the two
+layers of the formula and their small wave, made free of divergence.
+
 ```{python}
 #| echo: false
 excerpt(vortices.double_shear_layer)
 ```
+
+The cylinder enters through two functions: the fraction of each face that the
+body covers, and the constraint that each stage applies with it and with the
+fringe.
 
 ```{python}
 #| echo: false
@@ -195,6 +206,9 @@ excerpt(vortices.solid_fraction)
 #| echo: false
 excerpt(vortices.wake_constraint)
 ```
+
+The frequency of the street is measured from the probe signal, and compared
+with the value of Roshko's fit at the same Reynolds number.
 
 ```{python}
 #| echo: false
@@ -211,7 +225,11 @@ excerpt(vortices.roshko_strouhal)
 ### Two shear layers roll up
 
 The double shear layer on three grids, from $64$ to $256$ cells per side, up
-to the times $0.4$, $0.8$, and $1.2$ s.
+to the times $0.4$, $0.8$, and $1.2$ s. If the computation is right, the total
+vorticity of the box stays zero, the energy the flow loses is the energy its
+viscosity dissipates, and the fields of the grids come closer as the grid is
+refined; a circulation that drifts, or fields that move apart under
+refinement, would count against it.
 
 ```{python}
 #| echo: false
@@ -243,17 +261,17 @@ across a layer: its energy budget is the worst and its vorticity differs
 most, which is what an under-resolved shear layer looks like.
 
 ```{python}
+#| label: fig-shear-layer
 #| echo: false
-excerpt(experiment.draw_shear_layer)
+#| fig-cap: "Two thin shear layers, disturbed by a small wave, roll up into two vortices of opposite sign, joined by thin braids of vorticity that are drawn out between them."
+#| fig-alt: "Three square panels of vorticity in false colour, one above the other, at three increasing times. First: two horizontal bands, one of each sign, at a quarter and three quarters of the height, slightly wavy. Second: each band has curled up at one place into a spiral, with the rest of the band thinning. Third: two round spiral vortices, one of each sign, diagonally opposite each other, linked by thin straight braids."
+#| fig-status: simulated
+result.show("fig-shear-layer")
 ```
 
 ```{python}
-#| label: fig-shear-layer
 #| echo: false
-#| fig-cap: "Two thin shear layers, disturbed by a small wave, roll up into two vortices of opposite sign, joined by thin braids of vorticity that are stretched out between them."
-#| fig-alt: "Three square panels of vorticity in false colour, at three increasing times. First: two horizontal bands, one of each sign, at a quarter and three quarters of the height, slightly wavy. Second: each band has curled up at one place into a spiral, with the rest of the band thinning. Third: two round spiral vortices, one of each sign, diagonally opposite each other, linked by thin straight braids."
-#| fig-status: simulated
-result.show("fig-shear-layer")
+source_link(experiment.draw_shear_layer, figure=True)
 ```
 
 The fields are those of the finest grid. Nothing in the box created
@@ -266,7 +284,11 @@ The cylinder at two Reynolds numbers in a box twelve diameters wide, a
 blockage of `{python} result["blockage"]`, on a grid of
 `{python} result["cells-per-diameter"]` cells per diameter: at
 `{python} result["steady-re"]`, the lower end of Roshko's stable range, and
-at `{python} result["shedding-re"]`, well inside it.
+at `{python} result["shedding-re"]`, well inside it. If the computation is
+right, the wake settles at the lower Reynolds number and sheds with one fixed
+period at the higher one, at a frequency inside the span of Roshko's fit; a
+signal that never settles into one period, or a frequency outside that span,
+would count against it.
 
 ```{python}
 #| echo: false
@@ -275,7 +297,7 @@ excerpt(experiment, region="wake")
 
 ```{python}
 #| echo: false
-excerpt(experiment.wake_run)
+excerpt(experiment.wake_run, lines=(5, 30), digest="9e7363d3ca3f")
 ```
 
 ```{python}
@@ -322,11 +344,6 @@ a model with stated biases and a fit to measurements with their own scatter,
 not a test that either is exact.
 
 ```{python}
-#| echo: false
-excerpt(experiment.draw_karman_street)
-```
-
-```{python}
 #| label: fig-karman-street
 #| echo: false
 #| fig-cap: "The vortex street behind the cylinder at a Reynolds number of one hundred: the two separated shear layers roll up alternately, and vortices of opposite sign leave in two staggered rows."
@@ -335,10 +352,25 @@ excerpt(experiment.draw_karman_street)
 result.show("fig-karman-street")
 ```
 
+```{python}
+#| echo: false
+source_link(experiment.draw_karman_street, figure=True)
+```
+
 The field is the computed vorticity at the end of the run, with the fringe
-left out of the picture and the colours clipped at three units, so that the
-weaker vortices downstream stay visible. The speckle at the front of the
-disc is the staircase of the body on the grid, not a feature of the flow.
+and the stream ahead of the cylinder left out of the picture and the colours
+clipped at three units, so that the weaker vortices downstream stay visible.
+The speckle at the front of the disc is the staircase of the body on the grid,
+not a feature of the flow.
+
+So where do the vortices come from? Not from the interior of a two-dimensional
+flow, which can only carry and diffuse the vorticity it has. In the box the
+instability gathered the vorticity the layers held at the start into two
+spots; behind the cylinder the vorticity is made at its surface, where the
+no-slip condition holds, and the separated layers roll it up into the street.
+The frequency of the street is trusted to a few per cent: it lies within the
+span of Roshko's fit, above the fit's value, in the direction in which the
+blockage of the box, measured in the first exercise, moves it.
 
 ::: {.go-deeper ref="roshko-vortex-street-strouhal"}
 Roshko's report describes how the frequencies were measured with hot wires,

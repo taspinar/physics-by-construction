@@ -426,8 +426,7 @@ depth at the stations, `{python} result["model-depth-21416"]` m and
 
 The base run on grids of [32′]{.given}, [16′]{.given} and [8′]{.given} over
 the whole domain, and at [4′]{.given} on a smaller domain around `21416` for
-its first [45 minutes]{.given} (the whole domain at that resolution would
-take about a minute):
+its first [45 minutes]{.given}:
 
 ```{python}
 #| label: grid-study
@@ -574,8 +573,8 @@ and its timing alone moves the arrival by minutes.
   comparison of crests is no test of the source.
 - **Not converged.** The arrival converges slowly with the grid, the crest
   not at all on the grids of this page. A run of the whole domain at
-  [4′]{.given} takes about a minute and is not part of the page or its
-  checks; finer grids would need the full-resolution bathymetry, which the
+  [4′]{.given} takes about a minute, longer than the time a page may take to
+  render, so it is not part of the page or its checks; finer grids would need the full-resolution bathymetry, which the
   committed sample does not hold.
 - **An assumed source.** The USGS finite fault is one model of the
   earthquake, without a published uncertainty, inverted without the DART

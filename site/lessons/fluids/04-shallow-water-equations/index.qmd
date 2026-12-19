@@ -31,7 +31,7 @@ lesson:
 
 ```{python}
 #| echo: false
-from pbc.authoring import excerpt, lesson_header, reproduce_this
+from pbc.authoring import excerpt, lesson_header, reproduce_this, source_link
 from pbc.fluids import shallow_water
 from pbc.fluids.experiments import shallow_water_equations as experiment
 
@@ -223,7 +223,7 @@ excerpt(experiment, region="lake")
 
 ```{python}
 #| echo: false
-excerpt(experiment.lake_run)
+excerpt(experiment.lake_run, lines=(5, 21), digest="e49399548546")
 ```
 
 ```{python}
@@ -260,7 +260,7 @@ excerpt(experiment, region="dam")
 
 ```{python}
 #| echo: false
-excerpt(experiment.dam_run)
+excerpt(experiment.dam_run, lines=(5, 17), digest="93a55f165037")
 ```
 
 ```{python}
@@ -282,17 +282,17 @@ The front is captured within a fraction of a cell; its speed comes out of the
 conservative fluxes, which is the Rankine-Hugoniot condition of the system.
 
 ```{python}
-#| echo: false
-excerpt(experiment.draw_dam_break)
-```
-
-```{python}
 #| label: fig-dam-break
 #| echo: false
 #| fig-cap: "The dam break after one second: the computed depth and velocity follow the exact solution, a rarefaction into the deep water and a front into the shallow water, rounded at the corners of the rarefaction and sharp at the front."
 #| fig-alt: "Two plots sharing a position axis. Top: depth against position. The exact depth is flat and high on the left, falls along a straight-sided ramp, is flat at a middle level, and drops in a vertical step to the low level on the right. The computed points follow it, with rounded corners at the ends of the ramp and a step one or two points wide. Bottom: velocity against position. The exact velocity is zero on the left, rises linearly across the ramp, is constant in the middle, and drops to zero at the front. The computed points follow it in the same way."
 #| fig-status: simulated
 result.show("fig-dam-break")
+```
+
+```{python}
+#| echo: false
+source_link(experiment.draw_dam_break, figure=True)
 ```
 
 The figure shows both waves of the Riemann problem. The data are simulated
@@ -314,7 +314,7 @@ excerpt(experiment, region="dry")
 
 ```{python}
 #| echo: false
-excerpt(experiment.dry_run)
+excerpt(experiment.dry_run, lines=(6, 24), digest="8ecc29b7da5a")
 ```
 
 ```{python}
@@ -334,6 +334,15 @@ exact front: near the tip the exact depth falls as the square of the distance
 to it, so the last metre of the rarefaction is a film thinner than the
 threshold, and a first-order scheme spreads that film over many cells. The
 lag shrinks with the cell width, slowly.
+
+Back to the dam of the opening. The wall of water runs into the shallow water
+at the speed that mass and momentum conserved across the jump give, and the
+computed front follows it on every grid because the scheme's fluxes conserve
+both. A lake at rest over an uneven bed stays at rest only when the bed source
+is built to balance the flux differences, and the depth stays non-negative,
+also where the water runs onto a dry bed, because of the wave speeds of the
+Riemann solver. What the ideal model leaves out, friction and the vertical
+motion at a real front, is the subject of the Limits.
 
 ## Limits {#limits}
 
@@ -438,7 +447,7 @@ The walls let no water through, but the water presses on them.
 ::: {.solution}
 ```{python}
 #| echo: false
-excerpt(experiment.tank_run)
+excerpt(experiment.tank_run, lines=(5, 19), digest="d63781796dce")
 ```
 
 ```{python}

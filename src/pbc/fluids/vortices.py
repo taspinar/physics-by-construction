@@ -128,13 +128,11 @@ def wake_constraint(
     solid_u, solid_v = solid_fraction(grid, cylinder)
     weight_u, weight_v = fringe_weight(grid, *fringe)
 
-    # region: constraint
     def constrain(u: Array, v: Array, dt: float) -> tuple[Array, Array]:
         u = speed + (u - speed) * np.exp(-rate * weight_u * dt)
         v = v * np.exp(-rate * weight_v * dt)
         return u * (1.0 - solid_u), v * (1.0 - solid_v)
 
-    # endregion: constraint
     return constrain
 
 

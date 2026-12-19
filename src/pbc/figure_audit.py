@@ -379,6 +379,30 @@ ROLLOUT_F160_B03 = tuple(
 )
 ROLLOUT += ROLLOUT_F160_B03
 
+# F160, batch B06 (Issue #739): the fluid-dynamics figures redrawn in the
+# figure language with the same values.
+ROLLOUT_F160_B06 = tuple(
+    (f"pbc.{module}", label)
+    for module, label in (
+        ("fluids.experiments.advection_and_diffusion", "fig-advected-pulse"),
+        (
+            "fluids.experiments.finite_volume_methods_and_conservation_laws",
+            "fig-conservative-and-not",
+        ),
+        ("fluids.experiments.navier_stokes_fundamentals", "fig-projection"),
+        (
+            "fluids.experiments.vortex_formation_and_flow_around_obstacles",
+            "fig-shear-layer",
+        ),
+        (
+            "fluids.experiments.vortex_formation_and_flow_around_obstacles",
+            "fig-karman-street",
+        ),
+        ("fluids.experiments.particle_based_fluid_simulation", "fig-elliptical-drop"),
+    )
+)
+ROLLOUT += ROLLOUT_F160_B06
+
 
 @dataclass(frozen=True)
 class Audit:

@@ -17,6 +17,7 @@ from matplotlib.figure import Figure
 
 from pbc.authoring import FIGURE_COLOURS
 from pbc.experiment import Experiment, main
+from pbc.figure_language import LINE, figsize, figure_style, finish
 from pbc.fluids import burgers, shallow_water
 from pbc.fluids.finite_volume import (
     evolve,
@@ -258,32 +259,36 @@ def draw_conservative_and_not() -> Figure:
     exact = burgers.riemann_solution(LEFT, RIGHT, (x - START) / END_TIME)
     good = conservative(n)
     bad, _ = nonconservative(n)
-    fig, ax = plt.subplots(figsize=(6.4, 3.6))
-    ax.plot(x, exact, color=FIGURE_COLOURS[2], linewidth=1.2, label="exact")
-    ax.plot(
-        x,
-        good,
-        color=FIGURE_COLOURS[0],
-        linestyle="--",
-        marker="o",
-        markersize=3,
-        markevery=3,
-        label="conservative (Godunov)",
-    )
-    ax.plot(
-        x,
-        bad,
-        color=FIGURE_COLOURS[1],
-        linestyle=":",
-        marker="s",
-        markersize=3,
-        markevery=3,
-        label="non-conservative (upwind)",
-    )
-    ax.set_xlabel("position (m)")
-    ax.set_ylabel("u (m/s)")
-    ax.legend(loc="center left", frameon=False)
-    return fig
+    with figure_style():
+        fig, ax = plt.subplots(figsize=figsize("line", legend=3))
+        ax.plot(
+            x, exact, color=FIGURE_COLOURS[2], linewidth=LINE["model"], label="exact"
+        )
+        ax.plot(
+            x,
+            good,
+            color=FIGURE_COLOURS[0],
+            linestyle="--",
+            marker="o",
+            markersize=3,
+            markevery=3,
+            label="conservative (Godunov)",
+        )
+        ax.plot(
+            x,
+            bad,
+            color=FIGURE_COLOURS[1],
+            linestyle=":",
+            marker="s",
+            markersize=3,
+            markevery=3,
+            label="non-conservative (upwind)",
+        )
+        ax.set_xlabel("position (m)")
+        ax.set_ylabel("u (m/s)")
+        # Three entries: under the plot, in one column.
+        fig.legend(loc="outside lower center", ncols=1)
+    return finish(fig)
 
 
 def rusanov_run(experiment: Experiment) -> None:

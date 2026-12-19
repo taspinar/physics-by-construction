@@ -31,7 +31,7 @@ lesson:
 
 ```{python}
 #| echo: false
-from pbc.authoring import excerpt, lesson_header, reproduce_this
+from pbc.authoring import excerpt, lesson_header, reproduce_this, source_link
 from pbc.fluids import advection
 from pbc.fluids.experiments import advection_and_diffusion as experiment
 
@@ -63,7 +63,8 @@ with a prediction made before the run.
    diffusion does; it is not in this lesson.
 2. **A passive quantity.** The dye does not change the flow. Heat that makes
    the water rise, or a sediment heavy enough to slow it, would couple back.
-3. **Constant diffusion.** The diffusion coefficient $\nu$ is the same
+3. **Constant diffusion.** The diffusion coefficient $\nu$ is the one of the
+   random-walk lesson, now carried by a flow, and it is the same
    everywhere. Turbulent mixing, which depends on the flow, is not.
 4. **A uniform grid and explicit steps.** The cells are equal and each step
    uses only the values of the step before. An implicit scheme, which solves
@@ -319,6 +320,37 @@ damps its growth only where $C^2 \le 2r$. Lax-Wendroff is stable at $C$ below on
 largest value exceeds the height of the pulse: stability bounds the growth of
 the modes, not the overshoot at an edge, which the figure below shows.
 
+The figure carries a square pulse once around the periodic domain of one
+hundred cells with the upwind and the Lax-Wendroff schemes at a Courant number
+of one half.
+
+```{python}
+#| echo: false
+excerpt(experiment.draw_advected_pulse, lines=(5, 10), digest="f5a553264af7")
+```
+
+```{python}
+#| label: fig-advected-pulse
+#| echo: false
+#| fig-cap: "A square pulse carried once around a periodic domain: the upwind scheme smears its edges, Lax-Wendroff keeps them steeper but rings around them, and neither returns the pulse it started from."
+#| fig-alt: "Line plot of u against position across the domain. The exact profile is a square pulse of height one in the middle. The upwind points form a smooth hump that is lower than the pulse and wider at the base. The Lax-Wendroff points follow the edges more closely but oscillate, overshooting above one near the leading edge and dipping below zero behind the trailing edge."
+#| fig-status: simulated
+result.show("fig-advected-pulse")
+```
+
+```{python}
+#| echo: false
+source_link(experiment.draw_advected_pulse, figure=True)
+```
+
+The figure shows the two errors a scheme can make. The upwind scheme is
+monotone: it makes no new maximum or minimum, and pays for it with the
+diffusion of its modified equation. Lax-Wendroff has no numerical diffusion at
+second order, and its leading error is dispersion: waves of different lengths
+travel at different speeds, and the short waves of the edges fall behind and
+ring. The run is simulated on one hundred cells, and the reference is the
+exact solution, the pulse where it started.
+
 ### A front fed through the inflow
 
 The domain now has ends. The left end is an inflow that brings $u = 1$; the
@@ -361,27 +393,16 @@ width, so the largest difference from the sharp front shrinks very slowly, and
 at the front itself never. The inflow boundary keeps the domain fed: the
 region behind the front stays at the inflow value.
 
-```{python}
-#| echo: false
-excerpt(experiment.draw_advected_pulse)
-```
-
-```{python}
-#| label: fig-advected-pulse
-#| echo: false
-#| fig-cap: "A square pulse carried once around a periodic domain: the upwind scheme smears its edges, Lax-Wendroff keeps them steeper but rings around them, and neither returns the pulse it started from."
-#| fig-alt: "Line plot of u against position across the domain. The exact profile is a square pulse of height one in the middle. The upwind points form a smooth hump that is lower than the pulse and wider at the base. The Lax-Wendroff points follow the edges more closely but oscillate, overshooting above one near the leading edge and dipping below zero behind the trailing edge."
-#| fig-status: simulated
-result.show("fig-advected-pulse")
-```
-
-The figure shows the two errors a scheme can make. The upwind scheme is
-monotone: it makes no new maximum or minimum, and pays for it with the
-diffusion of its modified equation. Lax-Wendroff has no numerical diffusion at
-second order, and its leading error is dispersion: waves of different lengths
-travel at different speeds, and the short waves of the edges fall behind and
-ring. The run is simulated on one hundred cells, and the reference is the
-exact solution, the pulse where it started.
+The three questions of the opening have their answers. A scheme spreads the
+dye on its own: the upwind scheme adds the diffusion of its modified equation,
+which halves with the cell width and, on a grid of one hundred cells, can be
+many times the diffusion of the physics. A scheme blows up when its Courant
+and diffusion numbers leave the limit its amplification factor sets, and the
+central scheme does so without diffusion at any step. At the inflow a scheme
+needs the value the flow brings in, and at the outflow only a scheme that reads
+downstream needs anything, as the third exercise shows. What the three schemes
+leave open is a front that is sharp without ringing: the upwind scheme smears
+it and Lax-Wendroff overshoots it.
 
 ## Limits {#limits}
 
@@ -513,7 +534,7 @@ Look at which neighbours each scheme reads.
 ::: {.solution}
 ```{python}
 #| echo: false
-excerpt(experiment.outflow_run)
+excerpt(experiment.outflow_run, lines=(6, 16), digest="4e19c6b84cb2")
 ```
 
 ```{python}

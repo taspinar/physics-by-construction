@@ -30,7 +30,7 @@ lesson:
 
 ```{python}
 #| echo: false
-from pbc.authoring import excerpt, lesson_header, reproduce_this
+from pbc.authoring import excerpt, lesson_header, reproduce_this, source_link
 from pbc.fluids import burgers, finite_volume, shallow_water
 from pbc.fluids.experiments import finite_volume_methods_and_conservation_laws as experiment
 
@@ -49,10 +49,9 @@ keeps the amount of each conserved quantity in each cell and moves amounts
 between neighbours, so what leaves one cell enters the next. This lesson
 builds the method once, as an interface into which any system plugs its own
 rule for the flux through a face, and uses it for the Burgers equation of the
-previous lesson and for the shallow-water equations of the next. It then
-checks three things: that the budgets close to the last digits, that the step
-must obey the CFL condition, and that a scheme which is not written as a
-difference of fluxes gets the speed of a shock wrong, on every grid.
+previous lesson and for the shallow-water equations of the next. What is at
+stake shows at a shock: a scheme which is not written as a difference of
+fluxes gets the speed of the shock wrong, on every grid.
 
 ## Assumptions
 
@@ -85,7 +84,10 @@ over a step from $t_n$ to $t_{n+1}$. With $Q_j$ the average of $q$ over the
 cell, the fundamental theorem of calculus gives, exactly,
 
 $$
-Q_j^{n+1} = Q_j^n - \frac{1}{\Delta x}\left(\int_{t_n}^{t_{n+1}} f\big(q(x_{j+1/2}, t)\big)\,\mathrm{d}t - \int_{t_n}^{t_{n+1}} f\big(q(x_{j-1/2}, t)\big)\,\mathrm{d}t\right).
+\begin{aligned}
+Q_j^{n+1} = Q_j^n - \frac{1}{\Delta x}\bigg(&\int_{t_n}^{t_{n+1}} f\big(q(x_{j+1/2}, t)\big)\,\mathrm{d}t \\
+&- \int_{t_n}^{t_{n+1}} f\big(q(x_{j-1/2}, t)\big)\,\mathrm{d}t\bigg).
+\end{aligned}
 $$
 
 The integral form holds also where $q$ jumps, where the differential form
@@ -103,7 +105,10 @@ plus sign for the cell on its left and once with a minus for the cell on its
 right, and cancels. What is left is
 
 $$
-\Delta x \sum_j Q_j^{n+1} = \Delta x \sum_j Q_j^n + \Delta t\,\big(F_{\text{left end}} - F_{\text{right end}}\big).
+\begin{aligned}
+\Delta x \sum_j Q_j^{n+1} &= \Delta x \sum_j Q_j^n \\
+&\quad + \Delta t\,\big(F_{\text{left end}} - F_{\text{right end}}\big).
+\end{aligned}
 $$
 
 The total changes only by what flows through the two ends of the domain,
@@ -201,11 +206,13 @@ excerpt(finite_volume.evolve)
 ```
 
 The shallow-water system plugs in through `hll_flux`, with the wave speeds of
-Einfeldt; its equations are derived in the next lesson.
+Einfeldt; its equations are derived in the next lesson. The listing shows the
+flux of the formula above and the choice of the upstream flux where both waves
+move the same way; the wave speeds are in the full function.
 
 ```{python}
 #| echo: false
-excerpt(shallow_water.hll_flux)
+excerpt(shallow_water.hll_flux, lines=[(1, 6), (18, 27)], digest="927b47cd9be6")
 ```
 
 ## Worked examples
@@ -226,7 +233,7 @@ excerpt(experiment, region="budgets")
 
 ```{python}
 #| echo: false
-excerpt(experiment.budget_run)
+excerpt(experiment.budget_run, lines=(6, 17), digest="2c4e55bf4917")
 ```
 
 ```{python}
@@ -322,11 +329,6 @@ which is exactly the speed difference times the jump,
 scheme loses the quantity whose conservation fixes the speed.
 
 ```{python}
-#| echo: false
-excerpt(experiment.draw_conservative_and_not)
-```
-
-```{python}
 #| label: fig-conservative-and-not
 #| echo: false
 #| fig-cap: "The same jump after the same time, computed from the same equation in two forms: the conservative scheme puts the shock where the exact solution has it, the non-conservative scheme leaves it behind."
@@ -335,10 +337,22 @@ excerpt(experiment.draw_conservative_and_not)
 result.show("fig-conservative-and-not")
 ```
 
+```{python}
+#| echo: false
+source_link(experiment.draw_conservative_and_not, figure=True)
+```
+
 Both computed shocks are sharp, and nothing in the picture of the
 non-conservative one looks wrong: it is a clean jump between the right
 states, in the wrong place. The data are simulated on two hundred cells, and
 the reference is the exact solution of the Riemann problem.
+
+Back to the flood model of the opening. A scheme written as differences of
+face fluxes cannot lose water: its budget closes to round-off on every run,
+for every kind of end. The same structure fixes the speed of a shock, which
+the non-conservative scheme gets wrong on every grid. Whether a run is stable,
+and how accurate it is, are separate questions: the CFL condition answers the
+first, and the order of the scheme and the grid the second.
 
 ## Limits {#limits}
 
@@ -416,7 +430,7 @@ bound on the signal speed.
 ::: {.solution}
 ```{python}
 #| echo: false
-excerpt(experiment.rusanov_run)
+excerpt(experiment.rusanov_run, lines=(5, 31), digest="c7ea4211e4ad")
 ```
 
 ```{python}

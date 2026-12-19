@@ -34,7 +34,7 @@ lesson:
 
 ```{python}
 #| echo: false
-from pbc.authoring import data_card, excerpt, lesson_header, reproduce_this
+from pbc.authoring import data_card, excerpt, lesson_header, reproduce_this, source_link
 from pbc.fluids import boundary_layer
 from pbc.fluids.experiments import turbulent_boundary_layer_measurements as experiment
 
@@ -234,35 +234,6 @@ excerpt(experiment, region="choices")
 
 ## Worked examples {#worked-examples}
 
-### The Blasius layer, solved twice
-
-Before any data, the laminar model is checked. The lesson's solver marches
-with a fixed-step Runge-Kutta scheme and finds the wall curvature by the
-scaling; the dataset's reference module solves the same equation with
-SciPy's adaptive integrator and a root search.
-
-```{python}
-#| label: blasius-run
-#| echo: false
-excerpt(experiment.blasius_check)
-```
-
-```{python}
-#| label: blasius
-#| echo: false
-result.table("blasius")
-```
-
-[The two solutions agree to `{python} result["blasius-worst"]` parts per
-million in every quantity: the wall curvature is
-$f''(0) =$ `{python} result["blasius-curvature"]`, the thickness
-$\eta_{99} =$ `{python} result["blasius-eta99"]`, and the shape factor
-$H =$ `{python} result["blasius-h"]`.]{.claim type="numerically-verified"
-scope="the Blasius equation on 0 to 10 in eta, a fixed-step fourth-order Runge-Kutta march of 2000 steps against SciPy's solve_ivp at a relative tolerance of 1e-11"
-evidence="blasius-run blasius"} These are the classical values of the
-laminar flat-plate layer. A laminar layer of any speed and length has this
-shape factor; the measurements can be put next to it directly.
-
 ### The measurements {#data}
 
 Two records, from two wind tunnels and two instruments.
@@ -316,12 +287,41 @@ $\mathrm{Re}_\tau$ `{python} result["hw-re-tau-low"]` to
 `{python} result["hw-re-tau-high"]`, and their $\mathrm{Re}_\theta$ lies
 between those of the two lowest TU Delft speeds.
 
+### The Blasius layer, solved twice
+
+Before the laminar model is set beside the records, it is checked. The
+lesson's solver marches with a fixed-step Runge-Kutta scheme and finds the
+wall curvature by the scaling; the dataset's reference module solves the same equation with
+SciPy's adaptive integrator and a root search.
+
+```{python}
+#| label: blasius-run
+#| echo: false
+excerpt(experiment.blasius_check)
+```
+
+```{python}
+#| label: blasius
+#| echo: false
+result.table("blasius")
+```
+
+[The two solutions agree to `{python} result["blasius-worst"]` parts per
+million in every quantity: the wall curvature is
+$f''(0) =$ `{python} result["blasius-curvature"]`, the thickness
+$\eta_{99} =$ `{python} result["blasius-eta99"]`, and the shape factor
+$H =$ `{python} result["blasius-h"]`.]{.claim type="numerically-verified"
+scope="the Blasius equation on 0 to 10 in eta, a fixed-step fourth-order Runge-Kutta march of 2000 steps against SciPy's solve_ivp at a relative tolerance of 1e-11"
+evidence="blasius-run blasius"} These are the classical values of the
+laminar flat-plate layer. A laminar layer of any speed and length has this
+shape factor; the measurements can be put next to it directly.
+
 ### The laminar model against the measured layers
 
 ```{python}
 #| label: laminar-run
 #| echo: false
-excerpt(experiment.laminar_comparison)
+excerpt(experiment.laminar_comparison, lines=(5, 12), digest="387e790d5868")
 ```
 
 ```{python}
@@ -353,11 +353,6 @@ can: the layer grows thicker, and the wall is rubbed harder.
 The profile shows the same thing in its shape.
 
 ```{python}
-#| echo: false
-excerpt(experiment.draw_outer_profiles)
-```
-
-```{python}
 #| label: fig-outer-profiles
 #| echo: false
 #| fig-cap: "A turbulent boundary layer is much fuller than a laminar one: in units of its own thickness, the measured velocity rises steeply next to the wall and is close to the stream's speed over most of the layer, while the laminar layer rises gently all the way across; its shape factor is about half the laminar value in both records and at every Reynolds number."
@@ -366,6 +361,11 @@ excerpt(experiment.draw_outer_profiles)
 #| fig-dataset: tudelft-turbulent-boundary-layer
 #| fig-artifact: processed-measured
 result.show("fig-outer-profiles")
+```
+
+```{python}
+#| echo: false
+source_link(experiment.draw_outer_profiles, figure=True)
 ```
 
 The lines and markers are the records' mean velocities, the TU Delft PTV
@@ -462,7 +462,8 @@ evidence="log-law fig-wall-units tudelft-turbulent-boundary-layer"} Two
 things can make neighbouring points alike. [The PIV averages the velocity
 over an interrogation window that the record does not state, and points
 spaced more closely than such a window share part of it;]{.not-verified}
-and a real profile is not exactly a straight line in $\ln y^+$, so a
+the PIV lab that follows this one measures that sharing directly, as the
+correlation of neighbouring vectors in a recorded PIV field. And a real profile is not exactly a straight line in $\ln y^+$, so a
 systematic curvature shows as runs of residuals of one sign. Either way the fit's own error is not
 the uncertainty of $\kappa$. The window is, and the lab quotes the range
 over the windows.
@@ -485,7 +486,7 @@ use the profile, is what ties it to something else.
 
 ```{python}
 #| echo: false
-excerpt(experiment.hot_wire_log_law)
+excerpt(experiment.hot_wire_log_law, lines=(5, 16), digest="7730d1cc7f08")
 ```
 
 ```{python}
@@ -523,7 +524,7 @@ records' own velocities.
 
 ```{python}
 #| echo: false
-excerpt(experiment.intensity_table)
+excerpt(experiment.intensity_table, lines=(6, 21), digest="a13f3c58e92e")
 ```
 
 ```{python}

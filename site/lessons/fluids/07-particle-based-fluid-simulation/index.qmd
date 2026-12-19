@@ -30,7 +30,7 @@ lesson:
 
 ```{python}
 #| echo: false
-from pbc.authoring import excerpt, lesson_header, reproduce_this
+from pbc.authoring import excerpt, lesson_header, reproduce_this, source_link
 from pbc.fluids import sph
 from pbc.fluids.experiments import particle_based_fluid_simulation as experiment
 
@@ -48,13 +48,10 @@ there are particles there is fluid; where there are none there is not, and
 the free surface takes care of itself.
 
 This lesson builds the oldest such method, smoothed particle hydrodynamics
-(SPH), in two dimensions. It reads fields from the particles with a smoothing
-kernel, writes the pressure force so that every pair of particles pushes
-equally and oppositely, and runs a drop of liquid that stretches into an
-ellipse, a free-surface flow with an exact solution. Then it measures what
-the method conserves exactly and what only approximately, and where it falls
-behind the grid of the previous lessons: a particle estimate of a derivative
-converges only while the particles stay orderly.
+(SPH), in two dimensions, and runs a drop of liquid that stretches into an
+ellipse, a free-surface flow with an exact solution. It asks what the
+particles get right without being told, what they conserve, and where they
+fall behind the grid of the previous lessons.
 
 ## Assumptions
 
@@ -170,8 +167,11 @@ A circular drop of radius $R$, with no pressure at its surface, starts with
 the velocity $(Ax, -Ay)$: stretched along $x$, squeezed along $y$. If the
 liquid is incompressible and inviscid, the velocity stays linear, the drop
 stays an ellipse with semi-axes $a$ along $x$ and $b$ along $y$, its area
-stays $\pi R^2$, and the pressure is $P_0(1 - x^2/a^2 - y^2/b^2)$. The
-momentum balance along each axis at the surface gives the exact motion,
+stays $\pi R^2$, and the pressure is $P_0(1 - x^2/a^2 - y^2/b^2)$. Euler's
+equation along each axis, for the linear velocity and this pressure, gives
+one equation for the rate of change of $A$ along $x$ and one along $y$, each
+with the unknown $P_0$; eliminating $P_0$ between the two gives the exact
+motion,
 
 $$
 \frac{\mathrm{d}A}{\mathrm{d}t} = A^2\,\frac{b^2 - a^2}{a^2 + b^2},
@@ -209,9 +209,13 @@ excerpt(
 excerpt(sph.step)
 ```
 
+The exact motion of the drop is integrated by a classical fourth-order
+Runge-Kutta loop on a fine step; the listing shows the rates it integrates,
+which are the equations above, and the loop is in the full function.
+
 ```{python}
 #| echo: false
-excerpt(sph.elliptical_drop)
+excerpt(sph.elliptical_drop, lines=(19, 22), digest="2415735f86b1")
 ```
 
 ## Worked examples
@@ -283,7 +287,7 @@ excerpt(experiment, region="drop")
 
 ```{python}
 #| echo: false
-excerpt(experiment.drop_run)
+excerpt(experiment.drop_run, lines=(4, 24), digest="4994956e8368")
 ```
 
 ```{python}
@@ -304,17 +308,17 @@ particle sums keep their error, as the derivative example showed, and the
 weak compressibility of the model adds its own.
 
 ```{python}
-#| echo: false
-excerpt(experiment.draw_elliptical_drop)
-```
-
-```{python}
 #| label: fig-elliptical-drop
 #| echo: false
 #| fig-cap: "A circular drop stretched by its own motion: the particles fill the exact ellipse at each time, with no surface tracked, and keep the columns of the lattice they started on."
-#| fig-alt: "Three panels at increasing times. First: a disc of particles in a square lattice, inside a dashed circle. Second: the particles fill a horizontal ellipse that matches a dashed exact outline. Third: a longer, flatter ellipse, still matching its dashed outline, with the particles arranged in vertical columns that have drawn apart from each other."
+#| fig-alt: "Three panels one above the other, at increasing times. First: a disc of particles in a square lattice, inside a dashed circle. Second: the particles fill a horizontal ellipse that matches a dashed exact outline. Third: a longer, flatter ellipse, still matching its dashed outline, with the particles arranged in vertical columns that have drawn apart from each other."
 #| fig-status: simulated
 result.show("fig-elliptical-drop")
+```
+
+```{python}
+#| echo: false
+source_link(experiment.draw_elliptical_drop, figure=True)
 ```
 
 The surface of the particles is wherever the outermost particles are; no
@@ -335,7 +339,7 @@ excerpt(experiment, region="conservation")
 
 ```{python}
 #| echo: false
-excerpt(experiment.conservation_run)
+excerpt(experiment.conservation_run, lines=(5, 25), digest="0d4a15077d65")
 ```
 
 ```{python}
@@ -357,6 +361,13 @@ order `{python} result["angular-order"]` and the energy with
 `{python} result["energy-order"]`. The viscosity turned a fraction
 `{python} result["heat-fraction"]` of the energy into heat, the same for
 every step: it is a property of the equations, not of the step.
+
+So the particles get the surface for free: no part of the program tracks it,
+and the drop still matches the exact ellipse to within a per cent. They
+conserve momentum exactly by the structure of their pair forces, and angular
+momentum and energy up to the error of the time step. What they do not do is
+converge at a fixed number of neighbours: that needs orderly particles, and a
+flow disorders them.
 
 ## Limits {#limits}
 
