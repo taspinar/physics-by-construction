@@ -19,6 +19,7 @@ from matplotlib.figure import Figure
 
 from pbc.authoring import FIGURE_COLOURS
 from pbc.experiment import Experiment, main
+from pbc.figure_language import LINE, figsize, figure_style, finish
 from pbc.quantum.spin import (
     ELECTRON_MOMENT,
     born_angle,
@@ -115,37 +116,40 @@ def screen_run(experiment: Experiment):
 
 def draw_screen(quantum, classical, spot) -> Figure:
     """Histograms of the heights on the screen, quantum and classical."""
-    fig, ax = plt.subplots(figsize=(6.4, 3.8))
     edges = np.linspace(-1.5 * spot, 1.5 * spot, 121) * MM
-    ax.hist(
-        classical * MM,
-        bins=edges,
-        density=True,
-        histtype="stepfilled",
-        color=FIGURE_COLOURS[2],
-        alpha=0.35,
-        label="classical moment, any direction",
-    )
-    ax.hist(
-        quantum * MM,
-        bins=edges,
-        density=True,
-        histtype="step",
-        color=FIGURE_COLOURS[0],
-        linewidth=1.5,
-        label="quantum spin, two outcomes",
-    )
-    for sign in (-1, 1):
-        ax.axvline(
-            sign * spot * MM,
-            color=FIGURE_COLOURS[1],
-            linestyle=":",
-            label="predicted deflection" if sign == 1 else None,
+    with figure_style():
+        fig, ax = plt.subplots(figsize=figsize("line", legend=3))
+        ax.hist(
+            classical * MM,
+            bins=edges,
+            density=True,
+            histtype="stepfilled",
+            color=FIGURE_COLOURS[2],
+            alpha=0.35,
+            label="classical moment, any direction",
         )
-    ax.set_xlabel("height on the screen (mm)")
-    ax.set_ylabel("atoms per unit height (1/mm)")
-    ax.legend(loc="upper center", fontsize="small")
-    return fig
+        ax.hist(
+            quantum * MM,
+            bins=edges,
+            density=True,
+            histtype="step",
+            color=FIGURE_COLOURS[0],
+            linewidth=LINE["data"],
+            label="quantum spin, two outcomes",
+        )
+        for sign in (-1, 1):
+            ax.axvline(
+                sign * spot * MM,
+                color=FIGURE_COLOURS[1],
+                linestyle=":",
+                linewidth=LINE["guide"],
+                label="predicted deflection" if sign == 1 else None,
+            )
+        ax.set_xlabel("height on the screen (mm)")
+        ax.set_ylabel("atoms per unit height\n(1/mm)")
+        # Three entries under the plot: inside, they lay on the two spikes.
+        fig.legend(loc="outside lower center", ncols=1)
+    return finish(fig)
 
 
 def angles_run(experiment: Experiment):
@@ -188,30 +192,33 @@ def angles_run(experiment: Experiment):
 
 def draw_angles(fractions, errors) -> Figure:
     """The sampled fractions with their standard errors on the Born curve."""
-    fig, ax = plt.subplots(figsize=(6.4, 3.6))
     theta = np.linspace(0, 180, 181)
-    ax.plot(
-        theta,
-        born_angle(np.radians(theta)),
-        color=FIGURE_COLOURS[1],
-        linestyle="--",
-        label="Born rule cos^2(theta / 2)",
-    )
-    ax.errorbar(
-        angles_degrees,
-        fractions,
-        yerr=errors,
-        fmt="o",
-        color=FIGURE_COLOURS[0],
-        markerfacecolor="none",
-        capsize=3,
-        label="sampled atoms, one standard error",
-    )
-    ax.set_xticks(np.arange(0, 181, 30))
-    ax.set_xlabel("angle theta of the analyser from the spin (degree)")
-    ax.set_ylabel("fraction with the outcome +1")
-    ax.legend(fontsize="small")
-    return fig
+    with figure_style():
+        fig, ax = plt.subplots(figsize=figsize("line", legend=2))
+        ax.plot(
+            theta,
+            born_angle(np.radians(theta)),
+            color=FIGURE_COLOURS[1],
+            linestyle="--",
+            linewidth=LINE["model"],
+            label=r"Born rule $\cos^2(\theta / 2)$",
+        )
+        ax.errorbar(
+            angles_degrees,
+            fractions,
+            yerr=errors,
+            fmt="o",
+            color=FIGURE_COLOURS[0],
+            markerfacecolor="none",
+            capsize=3,
+            label="sampled atoms, one standard error",
+        )
+        ax.set_xticks(np.arange(0, 181, 45))
+        ax.set_xlabel("angle theta of the analyser\nfrom the spin (degree)")
+        ax.set_ylabel("fraction with the outcome +1")
+        # Two entries under the plot: inside, they lay on the curve.
+        fig.legend(loc="outside lower center", ncols=1)
+    return finish(fig)
 
 
 def sequence_run(experiment: Experiment):

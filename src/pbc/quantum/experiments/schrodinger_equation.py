@@ -19,7 +19,14 @@ from matplotlib.ticker import NullFormatter
 
 from pbc.authoring import FIGURE_COLOURS
 from pbc.experiment import Experiment, main
-from pbc.figure_language import LINE, TEXT, figsize, figure_style, finish
+from pbc.figure_language import (
+    LINE,
+    TEXT,
+    figsize,
+    figure_style,
+    finish,
+    reference_slope,
+)
 from pbc.quantum.schrodinger import (
     Line,
     box_mode,
@@ -215,28 +222,24 @@ def draw_convergence(spacings, errors) -> Figure:
     """The error against the spacing on log-log axes, with a line of slope
     two drawn below the points for comparison."""
     h = np.array(spacings)
-    fig, ax = plt.subplots(figsize=(6.4, 3.6))
-    ax.loglog(
-        h,
-        errors,
-        "o",
-        color=FIGURE_COLOURS[0],
-        markerfacecolor="none",
-        label="Crank-Nicolson",
-    )
-    ax.loglog(
-        h,
-        0.5 * errors[-1] * (h / h[-1]) ** 2,
-        color=FIGURE_COLOURS[2],
-        linestyle=":",
-        label="slope two",
-    )
-    ax.xaxis.set_minor_formatter(NullFormatter())
-    ax.set_xticks(h, [f"{v:g}" for v in h])
-    ax.set_xlabel("spacing h, with time step 0.2 h (units with hbar = m = 1)")
-    ax.set_ylabel(r"largest error of $\psi$")
-    ax.legend()
-    return fig
+    with figure_style():
+        fig, ax = plt.subplots(figsize=figsize("line"))
+        ax.loglog(
+            h,
+            errors,
+            "o",
+            color=FIGURE_COLOURS[0],
+            markerfacecolor="none",
+            label="Crank-Nicolson",
+        )
+        # Anchored at half the error of the finest grid, as before the redraw.
+        reference_slope(ax, h[::-1], errors[-1], 2)
+        ax.xaxis.set_minor_formatter(NullFormatter())
+        ax.set_xticks(h, [f"{v:g}" for v in h])
+        ax.set_xlabel("spacing h, with time step 0.2 h\n(units with hbar = m = 1)")
+        ax.set_ylabel(r"largest error of $\psi$")
+        ax.legend(loc="upper left")
+    return finish(fig)
 
 
 def dispersion_run(experiment: Experiment):

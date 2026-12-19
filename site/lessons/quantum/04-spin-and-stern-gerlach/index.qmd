@@ -32,7 +32,7 @@ lesson:
 
 ```{python}
 #| echo: false
-from pbc.authoring import excerpt, lesson_header, reproduce_this
+from pbc.authoring import excerpt, lesson_header, reproduce_this, source_link
 from pbc.quantum import spin
 from pbc.quantum.experiments import spin_and_stern_gerlach as experiment
 
@@ -49,10 +49,9 @@ behind the magnet. In the experiment of Otto Stern and Walther Gerlach the
 beam split into two spots and nothing landed between them.
 
 The atoms carry **spin**, an angular momentum that, measured along any
-direction, has only two values. This lesson writes spin as a state with two
-components, derives the probabilities of the two outcomes along any
-direction, and builds a model of the magnet that turns an outcome into a
-place on the screen. Every atom in the examples is drawn at random from the
+direction, has only two values. What is an outcome of such a measurement,
+how likely is each, and what does the measurement leave behind in the atom?
+Every atom in the examples is drawn at random from the
 predicted probabilities, so the checks are statistical: a sampled fraction
 is compared with its prediction in units of its standard error.
 
@@ -80,7 +79,13 @@ is compared with its prediction in units of its standard error.
 
 ### A state with two components
 
-The state of a spin one half is a vector of two complex numbers,
+The first three lessons described a particle by a wave function on a grid,
+a complex number at every place. A spin has no place to put on a grid, only
+an orientation, so its wave function shrinks to two complex amplitudes, and
+a measurement becomes the eigenvalue problem of a two-by-two matrix, as a
+level was the eigenvalue problem of the grid's matrix in the oscillator
+lesson. This is the spin that the first lesson left for later. The state of
+a spin one half is a vector of two complex numbers,
 
 $$
 |\psi\rangle = \begin{pmatrix} a \\ b \end{pmatrix},
@@ -119,7 +124,15 @@ gives the probability of each outcome,
 $p_{\pm} = \langle\psi|P_{\pm}|\psi\rangle$, and after the outcome $s$ the
 state is $P_s|\psi\rangle$, normalised: the spin now points along
 $s\mathbf{n}$. For a spin prepared along a direction at the angle $\theta$
-from $\mathbf{n}$ the rule gives
+from $\mathbf{n}$ the rule gives the probabilities below. The case of a spin
+prepared up along $z$ shows the step. Its state has the first component one
+and the second zero, so the Born rule picks out the upper left entry of the
+projector for the outcome $+1$. That entry is one half of one plus the $z$
+component of $\mathbf{n}$, and that component is $\cos\theta$. The
+probability is therefore half of one plus $\cos\theta$, which the
+double-angle formula of the cosine turns into $\cos^2(\theta/2)$. Any other
+preparation gives the same, because turning both directions together leaves
+the angle between them unchanged, and with it the probability:
 
 $$
 p_+ = \cos^2(\theta/2),
@@ -199,18 +212,13 @@ excerpt(experiment, region="screen")
 ```{python}
 #| label: screen-run
 #| echo: false
-excerpt(experiment.screen_run)
+excerpt(experiment.screen_run, lines=(1, 30), digest="97cffb793baa")
 ```
 
 ```{python}
 #| label: screen
 #| echo: false
 result.table("screen")
-```
-
-```{python}
-#| echo: false
-excerpt(experiment.draw_screen)
 ```
 
 ```{python}
@@ -222,12 +230,20 @@ excerpt(experiment.draw_screen)
 result.show("fig-screen")
 ```
 
+```{python}
+#| echo: false
+source_link(experiment.draw_screen, figure=True)
+```
+
 [In the model, quantum spins land at the predicted deflection and classical
 moments of the same atoms spread evenly between the two spots; half of each
 beam goes either way.]{.claim type="numerically-verified"
 scope="the modelled magnet of the example, one speed, twenty thousand sampled atoms"
 evidence="screen-run screen fig-screen"}
-The predicted deflection is `{python} result["spot"]` mm. The quantum atoms'
+The predicted deflection is `{python} result["spot"]` mm. The last column of
+the table, "predicted", is the fraction within half a deflection of the axis
+that the formula of the explanation predicts: none of the quantum atoms, half
+of the classical ones. The quantum atoms'
 mean distance from the axis equals it to the width of the beam, and none of
 them lands closer to the axis than half of it; the classical atoms' mean
 distance is half the deflection, and half of them land in the middle half
@@ -249,7 +265,7 @@ excerpt(experiment, region="angles")
 ```{python}
 #| label: angles-run
 #| echo: false
-excerpt(experiment.angles_run)
+excerpt(experiment.angles_run, lines=(1, 19), digest="7f495f283a19")
 ```
 
 ```{python}
@@ -259,17 +275,17 @@ result.table("angles")
 ```
 
 ```{python}
-#| echo: false
-excerpt(experiment.draw_angles)
-```
-
-```{python}
 #| label: fig-angles
 #| echo: false
 #| fig-cap: "The fraction of atoms with the outcome +1 falls from one to zero as the analyser turns from the spin's direction to the opposite one, and the sampled fractions scatter about the Born curve by about their standard error."
 #| fig-alt: "Plot of the fraction of atoms with the outcome plus one against the angle of the analyser from zero to a half turn. A dashed curve falls smoothly from one to zero in the shape of a squared cosine of half the angle. Circles with small error bars sit on or very near the curve at every fifteen degrees."
 #| fig-status: simulated
 result.show("fig-angles")
+```
+
+```{python}
+#| echo: false
+source_link(experiment.draw_angles, figure=True)
 ```
 
 [The sampled fractions agree with the Born probabilities
@@ -299,7 +315,7 @@ excerpt(experiment, region="sequence")
 ```{python}
 #| label: sequence-run
 #| echo: false
-excerpt(experiment.sequence_run)
+excerpt(experiment.sequence_run, lines=(1, 25), digest="cd4f9c004bdd")
 ```
 
 ```{python}
@@ -318,9 +334,19 @@ evidence="sequence-run sequence"}
 After the first magnet the atoms are spin up along $z$, and a second $z$
 magnet passes all of them. A magnet along $x$ leaves the atoms that pass it
 spin up along $x$, a state with equal amplitudes for up and down along $z$,
-and the third magnet then splits them in half again. The spin does not keep
-a hidden record of its $z$ value through the $x$ measurement; the state after
-a measurement is the projection, and nothing else.
+and the third magnet then splits them in half again. In quantum mechanics,
+and so in this model, the spin keeps no record of its $z$ value through the
+$x$ measurement: the state after a measurement is the projection. The row
+shows what that predicts, which the sampling cannot test, since the model
+applies the projection by construction; real experiments with three magnets
+in a row give the same half.
+
+The three examples answer the opening questions in turn. An outcome is one
+of two values, so the beam splits into two spots and not a band. Each is as
+likely as the Born rule says, $\cos^2(\theta/2)$ for an analyser at the
+angle $\theta$, and a thousand atoms show it to within their scatter. What
+the measurement leaves behind is the state along its own direction, and
+nothing of the state before it.
 
 ## Limits {#limits}
 

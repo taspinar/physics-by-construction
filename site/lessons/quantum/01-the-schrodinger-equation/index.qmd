@@ -32,7 +32,7 @@ lesson:
 
 ```{python}
 #| echo: false
-from pbc.authoring import excerpt, lesson_header, reproduce_this
+from pbc.authoring import excerpt, lesson_header, reproduce_this, source_link
 from pbc.quantum import schrodinger
 from pbc.quantum.experiments import schrodinger_equation as experiment
 
@@ -193,8 +193,9 @@ $e^{-\mathrm{i}k^2 t/2}$, the exact free evolution of each plane wave.
 
 ### A packet that moves and spreads
 
-The packet starts at rest in shape, centred at $x_0 = -10$ with
-$\sigma = 1$ and $k_0 = 2$, between walls at $-30$ and $40$.
+The packet starts as the Gaussian of the explanation, centred at
+$x_0 = -10$ with $\sigma = 1$ and moving to the right with $k_0 = 2$, between
+walls at $-30$ and $40$.
 
 ```{python}
 #| echo: false
@@ -209,7 +210,7 @@ excerpt(experiment, region="packet")
 ```{python}
 #| label: packet-run
 #| echo: false
-excerpt(experiment.packet_run)
+excerpt(experiment.packet_run, lines=(1, 21), digest="d84b8a402f4c")
 ```
 
 ```{python}
@@ -219,17 +220,17 @@ result.table("packet")
 ```
 
 ```{python}
-#| echo: false
-excerpt(experiment.draw_packet)
-```
-
-```{python}
 #| label: fig-packet
 #| echo: false
 #| fig-cap: "The packet moves to the right at its group velocity and spreads, and the computed density covers the exact one at every time shown. The probability density |ψ|² is per unit length and the position is in the units with ħ = m = 1."
 #| fig-alt: "Line plot of the probability density |ψ|², per unit length, against the position x, both in the units with ħ = m = 1. Five bell-shaped curves, labelled by their times, move from left to right; each is lower and wider than the one before. Each solid computed curve lies on a dashed exact curve."
 #| fig-status: simulated
 result.show("fig-packet")
+```
+
+```{python}
+#| echo: false
+source_link(experiment.draw_packet, figure=True)
 ```
 
 [Crank-Nicolson keeps the norm of the packet to round-off, and the packet's
@@ -243,8 +244,8 @@ width is `{python} result["end-width"]` against the exact
 $\sqrt{10} \approx 3.162$, and the largest difference of the wave
 functions is `{python} result["end-error"]`. The centre lags the exact one
 by a few hundredths: on the grid a wave of wavenumber $k$ travels at
-$\sin(kh)/h$ instead of $k$, slightly slower, which the last example
-explains. The reference is the exact solution, which the unit tests check
+$\sin(kh)/h$ instead of $k$, slightly slower, which the dispersion example
+below explains. The reference is the exact solution, which the unit tests check
 against a Fourier propagation.
 
 ### The error falls as the square of the spacing
@@ -260,7 +261,7 @@ excerpt(experiment, region="convergence")
 ```{python}
 #| label: convergence-run
 #| echo: false
-excerpt(experiment.convergence)
+excerpt(experiment.convergence, lines=(1, 12), digest="82f93cc4a95f")
 ```
 
 ```{python}
@@ -270,17 +271,17 @@ result.table("convergence")
 ```
 
 ```{python}
-#| echo: false
-excerpt(experiment.draw_convergence)
-```
-
-```{python}
 #| label: fig-convergence
 #| echo: false
 #| fig-cap: "The largest error of the wave function falls along a line of slope two as the spacing and the time step are halved together."
 #| fig-alt: "Log-log plot of the largest error of the wave function against the grid spacing. Five circles fall in a straight line, parallel to a dotted reference line of slope two drawn below them."
 #| fig-status: simulated
 result.show("fig-convergence")
+```
+
+```{python}
+#| echo: false
+source_link(experiment.draw_convergence, figure=True)
 ```
 
 [The error of the computed wave function falls as the second power of the
@@ -307,7 +308,7 @@ excerpt(experiment, region="dispersion")
 ```{python}
 #| label: dispersion-run
 #| echo: false
-excerpt(experiment.dispersion_run)
+excerpt(experiment.dispersion_run, lines=(1, 21), digest="b107a25bf356")
 ```
 
 ```{python}
@@ -317,17 +318,17 @@ result.table("dispersion")
 ```
 
 ```{python}
-#| echo: false
-excerpt(experiment.draw_dispersion)
-```
-
-```{python}
 #| label: fig-dispersion
 #| echo: false
 #| fig-cap: "The free dispersion, the energy of the grid, and the frequency of Crank-Nicolson agree for long waves and part for short ones; the measured modes lie on the scheme's curve."
 #| fig-alt: "Plot of angular frequency against wavenumber up to the shortest wave of the grid. A dotted parabola for the free particle rises fastest; a dashed curve for the grid energy bends below it and levels off; a solid curve for Crank-Nicolson bends lower still. Open circles for the measured modes lie on the solid curve."
 #| fig-status: simulated
 result.show("fig-dispersion")
+```
+
+```{python}
+#| echo: false
+source_link(experiment.draw_dispersion, figure=True)
 ```
 
 [The frequency at which Crank-Nicolson turns each mode of the grid is the
@@ -357,7 +358,7 @@ excerpt(experiment, region="euler")
 ```{python}
 #| label: euler-run
 #| echo: false
-excerpt(experiment.euler_run)
+excerpt(experiment.euler_run, lines=(1, 14), digest="019a8315e72b")
 ```
 
 ```{python}
@@ -378,6 +379,17 @@ wave of this grid has the energy $2/h^2$, and its factor per step is
 grows by orders of magnitude within a few hundred more steps, and a longer
 step makes it worse. Explicit Euler is not a scheme for this equation at any
 step.
+
+The opening asked what a solver has to respect to be believed, and the four
+examples give two answers and a warning. It must keep the total probability:
+Crank-Nicolson does so for any step, because it multiplies every stationary
+state by a number of modulus one, and explicit Euler cannot, at a rate the
+spectrum predicts. And it must resolve the packet: its wavenumbers must lie
+where $kh$ is small, so that the grid and the scheme turn them at the free
+frequencies. The warning is that the first answer does not imply the second.
+A kept norm says nothing about the phases, so the accuracy has to be measured
+against a reference, as the convergence example measured it against the exact
+packet.
 
 ## Limits {#limits}
 

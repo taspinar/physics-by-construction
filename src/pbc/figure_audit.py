@@ -403,6 +403,18 @@ ROLLOUT_F160_B06 = tuple(
 )
 ROLLOUT += ROLLOUT_F160_B06
 
+# F160, batch B07 (Issue #740): the quantum figures redrawn in the figure
+# language with the same values. The redrawn histogram and error-bar figures
+# of the batch are types outside the rollout.
+ROLLOUT_F160_B07 = tuple(
+    (f"pbc.{module}", label)
+    for module, label in (
+        ("quantum.experiments.schrodinger_equation", "fig-convergence"),
+        ("quantum.experiments.quantum_tunnelling", "fig-packet"),
+    )
+)
+ROLLOUT += ROLLOUT_F160_B07
+
 
 @dataclass(frozen=True)
 class Audit:

@@ -33,7 +33,7 @@ lesson:
 
 ```{python}
 #| echo: false
-from pbc.authoring import excerpt, lesson_header, reproduce_this
+from pbc.authoring import excerpt, lesson_header, reproduce_this, source_link
 from pbc.quantum import barrier
 from pbc.quantum.experiments import quantum_tunnelling as experiment
 
@@ -50,12 +50,12 @@ anyway, so sensitive to the width of the gap that it maps single atoms. The
 same effect sets the rate of alpha decay and lets charge leak through the
 thin oxide of a transistor.
 
-This lesson computes how likely an electron is to cross a barrier, the
-**transmission coefficient** $T$, as a function of its energy. It does so in
-two independent ways, a closed formula and a numerical integration of the
-Schrödinger equation across the barrier, and checks a third, time-dependent
-picture with the solver of the previous lesson: a wave packet sent at the
-barrier, part of which comes out on the far side.
+How likely is an electron to cross a barrier it cannot climb, and how does
+that chance, the **transmission coefficient** $T$, depend on its energy and on
+the width of the barrier? Matching waves at the edges gives a closed formula.
+A formula of this kind is believed when a computation that does not know it
+gives the same numbers, and a formula for a steady beam is believed for one
+electron when a single wave packet, sent at the barrier, gives them too.
 
 ## Assumptions
 
@@ -188,7 +188,7 @@ excerpt(experiment, region="spectrum")
 ```{python}
 #| label: spectrum-run
 #| echo: false
-excerpt(experiment.spectrum_run)
+excerpt(experiment.spectrum_run, lines=(1, 9), digest="3f820684bb27")
 ```
 
 ```{python}
@@ -198,17 +198,17 @@ result.table("spectrum")
 ```
 
 ```{python}
-#| echo: false
-excerpt(experiment.draw_transmission)
-```
-
-```{python}
 #| label: fig-transmission
 #| echo: false
 #| fig-cap: "The electron passes the barrier with a probability that rises smoothly through the top of the barrier, where a classical particle would jump from never to always; the integrated points lie on the closed form."
 #| fig-alt: "Plot of probability against energy over barrier height. A solid transmission curve rises from zero, passes the barrier height well below one, and approaches one above it with a shallow dip. A dashed reflection curve mirrors it. Open circles and squares for the numerical values lie on the curves. A dotted step at the barrier height marks the classical particle."
 #| fig-status: simulated
 result.show("fig-transmission")
+```
+
+```{python}
+#| echo: false
+source_link(experiment.draw_transmission, figure=True)
 ```
 
 [The transmission and reflection coefficients from the integration agree
@@ -237,7 +237,7 @@ excerpt(experiment, region="convergence")
 ```{python}
 #| label: convergence-run
 #| echo: false
-excerpt(experiment.convergence)
+excerpt(experiment.convergence, lines=(1, 12), digest="966923237d22")
 ```
 
 ```{python}
@@ -268,7 +268,7 @@ excerpt(experiment, region="widths")
 ```{python}
 #| label: widths-run
 #| echo: false
-excerpt(experiment.widths_run)
+excerpt(experiment.widths_run, lines=(1, 13), digest="dd5849afad4e")
 ```
 
 ```{python}
@@ -278,17 +278,17 @@ result.table("widths")
 ```
 
 ```{python}
-#| echo: false
-excerpt(experiment.draw_widths)
-```
-
-```{python}
 #| label: fig-widths
 #| echo: false
 #| fig-cap: "On a logarithmic axis the transmission falls along a straight line with the width once the barrier is thick; the thick-barrier law joins the closed form there."
 #| fig-alt: "Semi-logarithmic plot of transmission against barrier width. The solid closed-form curve bends at small widths and then falls along a straight line over several decades. A dashed straight line for the thick-barrier law lies above it at small widths and on it beyond. Open circles for the numerical values lie on the solid curve."
 #| fig-status: simulated
 result.show("fig-widths")
+```
+
+```{python}
+#| echo: false
+source_link(experiment.draw_widths, figure=True)
 ```
 
 [Below the top of the barrier the transmission falls exponentially with the
@@ -317,8 +317,15 @@ excerpt(barrier.on_grid)
 ```
 
 The packet that passes should carry the transmission averaged over the
-packet's wavenumbers, which `barrier.packet_transmission` computes from the
-closed form.
+packet's wavenumbers. A Gaussian packet holds its wavenumbers in a normal
+distribution about the mean, whose standard deviation is one over twice the
+packet's width in position, and `barrier.packet_transmission` weights the
+closed form with that distribution:
+
+```{python}
+#| echo: false
+excerpt(barrier.packet_transmission)
+```
 
 ```{python}
 #| echo: false
@@ -328,18 +335,13 @@ excerpt(experiment, region="packet")
 ```{python}
 #| label: packet-run
 #| echo: false
-excerpt(experiment.packet_run)
+excerpt(experiment.packet_run, lines=(1, 15), digest="15fedc63b7b1")
 ```
 
 ```{python}
 #| label: packet
 #| echo: false
 result.table("packet")
-```
-
-```{python}
-#| echo: false
-excerpt(experiment.draw_packet)
 ```
 
 ```{python}
@@ -351,6 +353,11 @@ excerpt(experiment.draw_packet)
 result.show("fig-packet")
 ```
 
+```{python}
+#| echo: false
+source_link(experiment.draw_packet, figure=True)
+```
+
 [The probability that the packet passes the barrier equals the closed-form
 transmission averaged over the packet's wavenumbers.]{.claim
 type="numerically-verified"
@@ -359,10 +366,20 @@ evidence="packet-run packet"}
 On the middle grid, `{python} result["packet-passed"]` of the probability
 has passed, against `{python} result["packet-expected"]` from the averaged
 closed form; the transmission at the mean energy alone,
-`{python} result["packet-t0"]`, is a little lower, because the more
-energetic part of the packet passes more easily. The gap falls as the grid
-is refined. Two computations that share no code beyond the potential, a
-time-dependent and a stationary one, agree on the same probability.
+`{python} result["packet-t0"]`, is a little lower: the energetic side of the
+packet gains more transmission than the other side loses, because $T$ rises
+faster than linearly with the wavenumber over the packet's spread. The gap
+falls as the grid is refined. Two computations that share no code beyond the
+potential, a time-dependent and a stationary one, agree on the same
+probability.
+
+So the electron crosses a barrier it cannot climb, and not rarely: at half
+the barrier's height it passes the barrier of the first example with the
+probability
+`{python} result["t-low"]`. What makes the chance so useful is its
+dependence on the width. Every `{python} result["decade"]` nm of extra width
+divides it by ten, and that exponential sensitivity is what lets the
+tunnelling microscope of the opening map single atoms.
 
 ## Limits {#limits}
 
