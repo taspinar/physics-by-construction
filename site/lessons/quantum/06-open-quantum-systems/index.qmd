@@ -32,7 +32,7 @@ lesson:
 
 ```{python}
 #| echo: false
-from pbc.authoring import excerpt, lesson_header, reproduce_this
+from pbc.authoring import excerpt, lesson_header, reproduce_this, source_link
 from pbc.quantum import open_systems
 from pbc.quantum.experiments import open_quantum_systems as experiment
 
@@ -51,12 +51,12 @@ how fast it happens sets how long a quantum device can compute or a clock
 can count.
 
 A state that has lost coherence is no longer one vector: it is a mixture of
-vectors with probabilities. This lesson describes it by a **density
-matrix**, writes the equation the matrix obeys when the environment is
-forgotten, the **Lindblad master equation**, and integrates that equation
-for a qubit. A density matrix has two properties every solution must keep:
-its trace is one, and it has no negative eigenvalue. The examples check
-three integrators for both, and only one keeps them at every step size.
+vectors with probabilities, described by a **density matrix**, and the
+equation the matrix obeys when the environment is forgotten is the
+**Lindblad master equation**. A density matrix has two properties every
+solution must keep: its trace is one, and it has no negative eigenvalue.
+How fast does a qubit lose its coherence, and does an integrator that keeps
+the trace also keep a valid state?
 
 ## Assumptions
 
@@ -112,13 +112,17 @@ its surface and fully mixed at its centre.
 A mixed state also appears without any noise. One spin of the singlet,
 looked at alone, is described by the **partial trace** of the pair's
 density matrix over the other spin; an exercise shows that it is fully
-mixed. Entanglement with something unobserved is what decoherence is.
+mixed. Entanglement with something unobserved is one way a qubit loses its
+coherence, and in the strict sense of the word it is what decoherence is; an
+average over noise that nobody records gives the same master equation, as
+the first exercise shows.
 
 ### The Lindblad equation
 
 An isolated system obeys $\dot\rho = -\mathrm{i}[H, \rho]$, which keeps a
 pure state pure. For a memoryless environment the most general equation
-that keeps $\rho$ a density matrix at all times is the **Lindblad
+that keeps $\rho$ a density matrix at all times, also when the qubit is part
+of a larger system (complete positivity, defined below), is the **Lindblad
 equation**
 
 $$
@@ -132,13 +136,30 @@ $\sigma_- = |g\rangle\langle e|$, and dephasing is
 $L = \sqrt{\gamma_\phi/2}\,\sigma_z$. Working the products out entry by
 entry gives
 
+::: {.equation-pair}
 $$
 \rho_{ee}(t) = \rho_{ee}(0)\,e^{-\gamma t},
-\qquad
+$$
+
+$$
 \rho_{eg}(t) = \rho_{eg}(0)\,e^{-\mathrm{i}\Delta t}\,e^{-t/T_2},
-\qquad
+$$
+
+$$
 \frac{1}{T_2} = \frac{\gamma}{2} + \gamma_\phi .
 $$
+:::
+
+The rate of the coherence is the step worth seeing. In the dephasing term,
+the jump operator on both sides of $\rho$ flips the sign of the coherence
+$\rho_{eg}$ and leaves the populations alone, and its square is a multiple
+of the identity, so each of the term's two parts takes the coherence away at
+half the rate $\gamma_\phi$, together at the full rate. In the decay term, the
+jump itself moves population from the excited to the ground state and adds
+nothing to $\rho_{eg}$; only the anticommutator acts on the coherence, and
+since $\rho_{eg}$ has one excited index and not two, it removes the
+coherence at half the rate $\gamma$ at which it removes the excited
+population. The two rates add.
 
 The population relaxes with $T_1 = 1/\gamma$ and the coherence with $T_2$,
 which is never longer than $2T_1$: losing energy also loses phase.
@@ -157,6 +178,9 @@ The Lindblad equation is linear in $\rho$. Stacking the four entries of
 $\rho$ into a vector turns it into $\dot{\mathbf r} = G\mathbf r$, with a
 $4\times4$ **generator** $G$. Every integrator of this lesson is then a
 matrix $M$ that advances one step:
+
+The three are those of the numerical integrators lesson of the mechanics
+course, where the order of a method is introduced:
 
 - **explicit Euler**, $M = 1 + \Delta t\,G$, of order one;
 - **the classical Runge-Kutta method**, the Taylor polynomial of
@@ -233,7 +257,7 @@ excerpt(experiment, region="ramsey")
 ```{python}
 #| label: ramsey-run
 #| echo: false
-excerpt(experiment.ramsey_run)
+excerpt(experiment.ramsey_run, lines=(1, 13), digest="09b0f228eb6c")
 ```
 
 ```{python}
@@ -243,17 +267,17 @@ result.table("ramsey")
 ```
 
 ```{python}
-#| echo: false
-excerpt(experiment.draw_ramsey)
-```
-
-```{python}
 #| label: fig-ramsey
 #| echo: false
 #| fig-cap: "The probability of +1 along x oscillates at the detuning inside an envelope that decays with T2, and settles at one half; the integrated master equation lies on the closed form, while an isolated qubit would keep its full fringes."
 #| fig-alt: "Plot of the probability of the outcome plus one along x against time. A thin grey curve oscillates between zero and one with constant amplitude. A thick solid curve starts at one and oscillates at the same frequency with an amplitude that shrinks until it settles at one half; open circles of the closed form lie on it. A dotted curve above it marks the decaying upper envelope."
 #| fig-status: simulated
 result.show("fig-ramsey")
+```
+
+```{python}
+#| echo: false
+source_link(experiment.draw_ramsey, figure=True)
 ```
 
 [The density matrix advanced by the exponential integrator agrees with the
@@ -283,7 +307,7 @@ excerpt(experiment, region="integrators")
 ```{python}
 #| label: integrators-run
 #| echo: false
-excerpt(experiment.integrators_run)
+excerpt(experiment.integrators_run, lines=[(1, 19), (31, 38)], digest="0774bcc7300a")
 ```
 
 ```{python}
@@ -293,17 +317,17 @@ result.table("integrators")
 ```
 
 ```{python}
-#| echo: false
-excerpt(experiment.draw_lengths)
-```
-
-```{python}
 #| label: fig-bloch-length
 #| echo: false
 #| fig-cap: "At the coarse step explicit Euler carries the Bloch vector out of the unit ball and its length grows without bound, so the state stops being positive; the Runge-Kutta and exponential steps stay inside and coincide at this scale."
 #| fig-alt: "Plot of the length of the Bloch vector against time, with a logarithmic vertical axis and a horizontal line at one marking the surface of the Bloch ball. A solid line with circles rises from one in a straight line on the logarithmic scale, far above the surface. A dashed line with squares and a dotted line with triangles lie on top of each other: they dip below one and climb back towards it."
 #| fig-status: simulated
 result.show("fig-bloch-length")
+```
+
+```{python}
+#| echo: false
+source_link(experiment.draw_lengths, figure=True)
 ```
 
 ::: {.claim type="numerically-verified" scope="the qubit of the examples to t = 60, steps 0.5 and 3" evidence="integrators-run integrators fig-bloch-length"}
@@ -340,7 +364,7 @@ excerpt(experiment, region="convergence")
 ```{python}
 #| label: convergence-run
 #| echo: false
-excerpt(experiment.convergence_run)
+excerpt(experiment.convergence_run, lines=(1, 17), digest="1a763322f65f")
 ```
 
 ```{python}
@@ -350,17 +374,17 @@ result.table("convergence")
 ```
 
 ```{python}
-#| echo: false
-excerpt(experiment.draw_convergence)
-```
-
-```{python}
 #| label: fig-convergence
 #| echo: false
 #| fig-cap: "Explicit Euler converges at first order and the classical Runge-Kutta method at fourth order; the exponential integrator, exact for a constant generator, is at round-off for every step and is not drawn."
 #| fig-alt: "Log-log plot of the error of the density matrix against the step. Circles for explicit Euler fall gently, parallel to a dotted reference line labelled slope one. Squares for the Runge-Kutta method fall steeply, parallel to a dotted reference line labelled slope four, many orders of magnitude below the circles."
 #| fig-status: simulated
 result.show("fig-convergence")
+```
+
+```{python}
+#| echo: false
+source_link(experiment.draw_convergence, figure=True)
 ```
 
 [Explicit Euler converges to the closed form at order one and the classical
@@ -376,12 +400,21 @@ integrator is a luxury of a constant generator; with a time-dependent drive
 or environment it becomes one splitting method among others, with an order
 of its own.
 
+The qubit of these examples keeps its phase for $T_2$ = `{python} result["t2"]`,
+well short of the `{python} result["t1"]` for which it keeps its energy, and
+that shorter time is what limits a device that needs the superposition. To
+compute that loss, a solver has to keep a valid state at every step, and the
+trace alone does not show that it does.
+
 ## Limits {#limits}
 
 - **Markovian and at zero temperature.** The Lindblad equation assumes an
   environment without memory. A slow environment, such as the low-frequency
   noise that dominates many solid-state qubits, needs other models, and its
-  dephasing is not a single exponential.
+  dephasing is not a single exponential. At zero temperature the environment
+  only takes energy, as the fourth assumption says; at a finite temperature
+  it also gives some back, which adds a jump operator that excites the qubit
+  and moves its final state away from the ground state.
 - **Rates are given, not derived.** The lesson takes $\gamma$ and
   $\gamma_\phi$ as inputs. Deriving them from a model of the environment is
   the Born-Markov derivation, which this lesson does not reproduce.

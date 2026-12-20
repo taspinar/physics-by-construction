@@ -31,7 +31,7 @@ lesson:
 
 ```{python}
 #| echo: false
-from pbc.authoring import excerpt, lesson_header, reproduce_this
+from pbc.authoring import excerpt, lesson_header, reproduce_this, source_link
 from pbc.quantum import eigenstates
 from pbc.quantum.experiments import quantum_harmonic_oscillator as experiment
 
@@ -90,11 +90,15 @@ eigenpairs; `scipy.linalg.eigh_tridiagonal` is one.
 
 For the oscillator the levels and eigenfunctions are known in closed form:
 
+::: {.equation-pair}
 $$
 E_n = \Bigl(n + \tfrac12\Bigr)\hbar\omega,
-\qquad
+$$
+
+$$
 \phi_n(x) \propto H_n(x)\,e^{-x^2/2},
 $$
+:::
 
 with $H_n$ the Hermite polynomials. The **Hermite functions** $\phi_n$ are
 computed by a three-term recurrence. The lowest level is not zero: a state
@@ -115,11 +119,18 @@ $$
 $$
 
 so the grid solves the equation of a Hamiltonian with an extra term
-$-(\hbar^2 h^2/24m)\,\mathrm{d}^4/\mathrm{d}x^4$. To first order, a small
-extra term shifts each level by its average in that level's state. With
-$\hbar = m = 1$, $\mathrm{d}^4/\mathrm{d}x^4 = p^4$, and for the oscillator
-$\langle p^4\rangle_n = \tfrac34(2n^2 + 2n + 1)$, which follows from writing
-$p$ with the ladder operators. The prediction is
+$-(\hbar^2 h^2/24m)\,\mathrm{d}^4/\mathrm{d}x^4$. How much does a small
+extra term move a level? The energy of a stationary state is the average of
+the Hamiltonian in that state. A small extra term changes the state only a
+little, and to first order the change of the state does not change that
+average, so the level moves by the average of the extra term in the
+unchanged state. This is first-order perturbation theory, and the lesson
+needs no more of it. With $\hbar = m = 1$, $\mathrm{d}^4/\mathrm{d}x^4 = p^4$,
+and for the oscillator $\langle p^4\rangle_n = \tfrac34(2n^2 + 2n + 1)$, a
+standard result quoted here, not derived: it follows from writing $p$ with
+the ladder operators of the oscillator (Griffiths and Schroeter,
+*Introduction to Quantum Mechanics*, the section on the algebraic method for
+the harmonic oscillator). The prediction is
 
 $$
 E_n(h) - E_n = -\frac{h^2}{32}\bigl(2n^2 + 2n + 1\bigr) + O(h^4).
@@ -173,18 +184,13 @@ excerpt(experiment, region="levels")
 ```{python}
 #| label: levels-run
 #| echo: false
-excerpt(experiment.levels_run)
+excerpt(experiment.levels_run, lines=(1, 12), digest="d8f609bfd184")
 ```
 
 ```{python}
 #| label: levels
 #| echo: false
 result.table("levels")
-```
-
-```{python}
-#| echo: false
-excerpt(experiment.draw_levels)
 ```
 
 ```{python}
@@ -196,6 +202,11 @@ excerpt(experiment.draw_levels)
 result.show("fig-levels")
 ```
 
+```{python}
+#| echo: false
+source_link(experiment.draw_levels, figure=True)
+```
+
 [The levels of the grid equal $n + \tfrac12$ up to an error that is the
 predicted $-(h^2/32)(2n^2 + 2n + 1)$ within one part in a thousand of
 itself, and the eigenfunctions agree with the Hermite functions.]{.claim
@@ -205,7 +216,7 @@ evidence="levels-run levels"}
 The ground level is `{python} result["ground"]` against one half, and the
 spacings of the ladder differ from one by at most
 `{python} result["spacing-gap"]`. The table shows the error and its
-prediction side by side; they share their first three digits. The largest
+prediction side by side; they agree to within one part in a thousand. The largest
 gap between the computed and the exact eigenfunctions grows with the level,
 as the error of the energies does.
 
@@ -222,7 +233,7 @@ excerpt(experiment, region="convergence")
 ```{python}
 #| label: convergence-run
 #| echo: false
-excerpt(experiment.convergence)
+excerpt(experiment.convergence, lines=(1, 16), digest="ca96f5589377")
 ```
 
 ```{python}
@@ -232,17 +243,17 @@ result.table("convergence")
 ```
 
 ```{python}
-#| echo: false
-excerpt(experiment.draw_convergence)
-```
-
-```{python}
 #| label: fig-convergence
 #| echo: false
 #| fig-cap: "The error of three levels falls as the square of the spacing and lies on its predicted value, coefficient included; the higher the level, the larger the error at every spacing."
 #| fig-alt: "Log-log plot of the size of the energy error against the grid spacing for three levels. Each set of markers lies on a dashed straight line of slope two, its prediction; the lines are parallel, the highest level above and the lowest below."
 #| fig-status: simulated
 result.show("fig-convergence")
+```
+
+```{python}
+#| echo: false
+source_link(experiment.draw_convergence, figure=True)
 ```
 
 [The eigenvalues of the grid converge to the analytic spectrum at order two,
@@ -260,7 +271,8 @@ formula, not a fit.
 ### Walls that come too close
 
 The grid is kept fine and the walls are moved in, from far beyond the
-turning points to inside them.
+turning points to inside them. Before reading the table: do the levels move
+up or down as the walls close in, and which of the four feels them first?
 
 ```{python}
 #| echo: false
@@ -270,7 +282,7 @@ excerpt(experiment, region="walls")
 ```{python}
 #| label: walls-run
 #| echo: false
-excerpt(experiment.walls_run)
+excerpt(experiment.walls_run, lines=(1, 9), digest="c054b80639a7")
 ```
 
 ```{python}
@@ -290,6 +302,14 @@ potential, set its energy. At the half-width six every error equals the grid
 error of the explanation, for level three `{python} result["grid-error-3"]`.
 Squeezing a state raises its energy, and the higher levels, which reach
 further out, feel the walls first.
+
+The ladder test is passed, and passed in a stronger form than a measured
+order. The grid gives the levels of the oscillator with the error the
+expansion predicts, its sign, its order and its coefficient, and walls a few
+widths beyond the turning points add nothing to it. That is what carries over
+to a potential with no exact answer: the error is second order in the
+spacing and largest for the highest level, and it is measured there by
+refining the grid, as the second example did here.
 
 ## Limits {#limits}
 

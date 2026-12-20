@@ -20,6 +20,7 @@ from scipy.optimize import brentq
 
 from pbc.authoring import FIGURE_COLOURS
 from pbc.experiment import Experiment, main
+from pbc.figure_language import LINE, TEXT, figsize, figure_style, finish
 from pbc.quantum.bell import (
     CHSH_ANGLES,
     LOCAL_BOUND,
@@ -132,47 +133,51 @@ def correlations_run(experiment: Experiment):
 def draw_correlations(delta, quantum, local) -> Figure:
     """The sampled correlations of the singlet and the local model with
     their predictions."""
-    fig, ax = plt.subplots(figsize=(6.4, 3.8))
     fine = np.linspace(0, np.pi, 181)
-    ax.plot(
-        np.degrees(fine),
-        quantum_correlation(0.0, fine),
-        color=FIGURE_COLOURS[0],
-        linestyle="--",
-        label="singlet, -cos",
-    )
-    ax.plot(
-        np.degrees(fine),
-        local_correlation(0.0, fine),
-        color=FIGURE_COLOURS[1],
-        linestyle=":",
-        label="local model, straight line",
-    )
-    ax.errorbar(
-        np.degrees(delta),
-        quantum[:, 0],
-        yerr=quantum[:, 1],
-        fmt="o",
-        color=FIGURE_COLOURS[0],
-        markerfacecolor="none",
-        capsize=3,
-        label="singlet, sampled",
-    )
-    ax.errorbar(
-        np.degrees(delta),
-        local[:, 0],
-        yerr=local[:, 1],
-        fmt="s",
-        color=FIGURE_COLOURS[1],
-        markerfacecolor="none",
-        capsize=3,
-        label="local model, sampled",
-    )
-    ax.set_xticks(np.arange(0, 181, 30))
-    ax.set_xlabel("angle between the two settings (degree)")
-    ax.set_ylabel("correlation E (dimensionless)")
-    ax.legend(fontsize="small", loc="upper left")
-    return fig
+    with figure_style():
+        fig, ax = plt.subplots(figsize=figsize("line", legend=4))
+        ax.plot(
+            np.degrees(fine),
+            quantum_correlation(0.0, fine),
+            color=FIGURE_COLOURS[0],
+            linestyle="--",
+            linewidth=LINE["model"],
+            label="singlet, -cos",
+        )
+        ax.plot(
+            np.degrees(fine),
+            local_correlation(0.0, fine),
+            color=FIGURE_COLOURS[1],
+            linestyle=":",
+            linewidth=LINE["model"],
+            label="local model, straight line",
+        )
+        ax.errorbar(
+            np.degrees(delta),
+            quantum[:, 0],
+            yerr=quantum[:, 1],
+            fmt="o",
+            color=FIGURE_COLOURS[0],
+            markerfacecolor="none",
+            capsize=3,
+            label="singlet, sampled",
+        )
+        ax.errorbar(
+            np.degrees(delta),
+            local[:, 0],
+            yerr=local[:, 1],
+            fmt="s",
+            color=FIGURE_COLOURS[1],
+            markerfacecolor="none",
+            capsize=3,
+            label="local model, sampled",
+        )
+        ax.set_xticks(np.arange(0, 181, 45))
+        ax.set_xlabel("angle between the two settings\n(degree)")
+        ax.set_ylabel("correlation E\n(dimensionless)")
+        # Four entries: under the plot, in one column.
+        fig.legend(loc="outside lower center", ncols=1)
+    return finish(fig)
 
 
 def chsh_counts(sampler, angles, count, rng):
@@ -295,49 +300,74 @@ def family_prediction(theta, correlate):
 def draw_family(quantum, local) -> Figure:
     """|S| against theta for both models, sampled and predicted, with the
     two bounds."""
-    fig, ax = plt.subplots(figsize=(6.4, 4.0))
     fine = np.linspace(0, np.pi / 2, 181)
-    ax.axhline(LOCAL_BOUND, color=FIGURE_COLOURS[2], linewidth=1)
-    ax.axhline(TSIRELSON_BOUND, color=FIGURE_COLOURS[2], linewidth=1, linestyle="-.")
-    for bound, name in (
-        (LOCAL_BOUND, "local bound 2"),
-        (TSIRELSON_BOUND, "Tsirelson's bound 2 sqrt(2)"),
-    ):
-        ax.text(89, bound + 0.04, name, fontsize="small", ha="right")
-    ax.plot(
-        np.degrees(fine),
-        family_prediction(fine, quantum_correlation),
-        color=FIGURE_COLOURS[0],
-        linestyle="--",
-        label="singlet, predicted",
-    )
-    ax.plot(
-        np.degrees(fine),
-        family_prediction(fine, local_correlation),
-        color=FIGURE_COLOURS[1],
-        linestyle=":",
-        label="local model, predicted",
-    )
-    for values, marker, colour, label in (
-        (quantum, "o", FIGURE_COLOURS[0], "singlet, sampled"),
-        (local, "s", FIGURE_COLOURS[1], "local model, sampled"),
-    ):
-        ax.errorbar(
-            family_degrees,
-            np.abs(values[:, 0]),
-            yerr=values[:, 1],
-            fmt=marker,
-            color=colour,
-            markerfacecolor="none",
-            capsize=3,
-            label=label,
+    with figure_style():
+        fig, ax = plt.subplots(figsize=figsize("line", legend=4))
+        ax.axhline(LOCAL_BOUND, color=FIGURE_COLOURS[2], linewidth=LINE["guide"])
+        ax.axhline(
+            TSIRELSON_BOUND,
+            color=FIGURE_COLOURS[2],
+            linewidth=LINE["guide"],
+            linestyle="-.",
         )
-    ax.set_ylim(0, 3.3)
-    ax.set_xticks(np.arange(0, 91, 15))
-    ax.set_xlabel("angle theta between neighbouring settings (degree)")
-    ax.set_ylabel("|S| (dimensionless)")
-    ax.legend(fontsize="small", loc="lower left")
-    return fig
+        # The local bound's name below its line at the left, where no curve
+        # passes; Tsirelson's above its line at the right.
+        for x, y, name, ha, va in (
+            (1, LOCAL_BOUND - 0.06, "local bound 2", "left", "top"),
+            (
+                89,
+                TSIRELSON_BOUND + 0.04,
+                r"Tsirelson's bound $2\sqrt{2}$",
+                "right",
+                "bottom",
+            ),
+        ):
+            ax.text(
+                x,
+                y,
+                name,
+                color=FIGURE_COLOURS[2],
+                fontsize=TEXT["note"],
+                ha=ha,
+                va=va,
+            )
+        ax.plot(
+            np.degrees(fine),
+            family_prediction(fine, quantum_correlation),
+            color=FIGURE_COLOURS[0],
+            linestyle="--",
+            linewidth=LINE["model"],
+            label="singlet, predicted",
+        )
+        ax.plot(
+            np.degrees(fine),
+            family_prediction(fine, local_correlation),
+            color=FIGURE_COLOURS[1],
+            linestyle=":",
+            linewidth=LINE["model"],
+            label="local model, predicted",
+        )
+        for values, marker, colour, label in (
+            (quantum, "o", FIGURE_COLOURS[0], "singlet, sampled"),
+            (local, "s", FIGURE_COLOURS[1], "local model, sampled"),
+        ):
+            ax.errorbar(
+                family_degrees,
+                np.abs(values[:, 0]),
+                yerr=values[:, 1],
+                fmt=marker,
+                color=colour,
+                markerfacecolor="none",
+                capsize=3,
+                label=label,
+            )
+        ax.set_ylim(0, 3.3)
+        ax.set_xticks(np.arange(0, 91, 15))
+        ax.set_xlabel("angle theta between\nneighbouring settings (degree)")
+        ax.set_ylabel("|S| (dimensionless)")
+        # Four entries: under the plot, in one column.
+        fig.legend(loc="outside lower center", ncols=1)
+    return finish(fig)
 
 
 def visibility_threshold():

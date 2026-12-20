@@ -32,7 +32,7 @@ lesson:
 
 ```{python}
 #| echo: false
-from pbc.authoring import excerpt, lesson_header, reproduce_this
+from pbc.authoring import excerpt, lesson_header, reproduce_this, source_link
 from pbc.quantum import bell
 from pbc.quantum.experiments import quantum_entanglement as experiment
 
@@ -53,12 +53,10 @@ instructions the pair carried from the source.
 The answer is no. Any such explanation, a **local hidden-variable model**,
 keeps a certain combination of four correlations, the **CHSH value**
 $S$, between $-2$ and $2$. Quantum mechanics predicts values up to
-$2\sqrt2$ for the right state and settings. This lesson computes the
-quantum correlations, samples pairs from them as an experiment would,
-computes $S$ from the counts with its standard error, and compares it with
-both bounds; a local model is sampled the same way. In expectation it
-reaches the first bound and does not exceed it; its sampled value scatters
-around $2$ by its standard error and can land a little above it.
+$2\sqrt2$ for the right state and settings. Showing that this one
+combination of four correlations separates the two kinds of explanation
+takes four lines, and both bounds can be read off pairs sampled as an
+experiment would count them.
 
 ## Assumptions
 
@@ -94,13 +92,19 @@ directions are the same.
 
 The joint probability of Alice's outcome $a$ and Bob's outcome $b$ is
 $p(a,b) = \langle\Psi^-|P_a(\alpha)\otimes P_b(\beta)|\Psi^-\rangle$, with
-the projectors of the spin lesson. For the singlet
+the projectors of the spin lesson. The singlet has the same form along
+every axis, so only the angle between the two settings matters, and the
+result, quoted here from that calculation, is
 
+::: {.equation-pair}
 $$
 p(a,b) = \frac{1 - ab\cos(\alpha - \beta)}{4},
-\qquad
+$$
+
+$$
 E(\alpha,\beta) = \sum_{a,b} ab\,p(a,b) = -\cos(\alpha - \beta),
 $$
+:::
 
 where the **correlation** $E$ is the mean of the product of the two
 outcomes. Each side alone sees $+1$ and $-1$ with probability one half
@@ -162,7 +166,7 @@ $$
 $$
 
 No quantum state and no choice of measurements does better; $2\sqrt2$ is
-**Tsirelson's bound**. Between $2$ and $2\sqrt2$ lies the region that
+**Tsirelson's bound**, quoted here, not derived. Between $2$ and $2\sqrt2$ lies the region that
 quantum mechanics reaches and no local model can.
 
 ### A local model to compare with
@@ -227,7 +231,7 @@ excerpt(experiment, region="correlations")
 ```{python}
 #| label: correlations-run
 #| echo: false
-excerpt(experiment.correlations_run)
+excerpt(experiment.correlations_run, lines=(1, 22), digest="7e8c803f854e")
 ```
 
 ```{python}
@@ -237,17 +241,17 @@ result.table("correlations")
 ```
 
 ```{python}
-#| echo: false
-excerpt(experiment.draw_correlations)
-```
-
-```{python}
 #| label: fig-correlations
 #| echo: false
 #| fig-cap: "The two models agree where the settings are equal, opposite, or at a right angle; in between the singlet's correlation is stronger than the local model's straight line, and the sampled points follow each model's own prediction."
 #| fig-alt: "Plot of the correlation against the angle between the settings. A dashed cosine-shaped curve rises from minus one to plus one, with circles and error bars on it. A dotted straight line rises between the same end points, with squares and error bars on it. The curve and the line cross at the middle and meet at the ends; elsewhere the curve lies further from zero."
 #| fig-status: simulated
 result.show("fig-correlations")
+```
+
+```{python}
+#| echo: false
+source_link(experiment.draw_correlations, figure=True)
 ```
 
 [The correlations sampled from the singlet follow $-\cos(\alpha - \beta)$
@@ -274,7 +278,7 @@ excerpt(experiment, region="chsh")
 ```{python}
 #| label: chsh-run
 #| echo: false
-excerpt(experiment.chsh_run)
+excerpt(experiment.chsh_run, lines=[(1, 10), (23, 44)], digest="a3761a743e2d")
 ```
 
 ```{python}
@@ -325,17 +329,17 @@ excerpt(experiment.family_run)
 ```
 
 ```{python}
-#| echo: false
-excerpt(experiment.draw_family)
-```
-
-```{python}
 #| label: fig-chsh
 #| echo: false
 #| fig-cap: "The singlet's CHSH value rises above the local bound for every spread up to about three quarters of a right angle and touches Tsirelson's bound at an eighth of a turn; the local model sits on its bound and never above it."
-#| fig-alt: "Plot of the size of the CHSH value against the angle between neighbouring settings, from zero to a right angle. Two horizontal lines mark the local bound and the higher Tsirelson bound. A dashed curve for the singlet starts at the local bound, rises to touch the upper line at the middle of the left half, and falls to zero at a right angle, with circles and error bars on it. A dotted line for the local model stays on the local bound until about two thirds of the way and then falls, with squares and error bars on it."
+#| fig-alt: "Plot of the size of the CHSH value against the angle between neighbouring settings, from zero to a right angle. Two horizontal lines mark the local bound and the higher Tsirelson bound. A dashed curve for the singlet starts at the local bound, rises to touch the upper line at the middle of the axis, and falls to zero at a right angle, with circles and error bars on it. A dotted line for the local model stays on the local bound until about two thirds of the way and then falls, with squares and error bars on it."
 #| fig-status: simulated
 result.show("fig-chsh")
+```
+
+```{python}
+#| echo: false
+source_link(experiment.draw_family, figure=True)
 ```
 
 [Along this family of settings the singlet's sampled CHSH value follows
@@ -352,14 +356,22 @@ $3\cos\theta - \cos 3\theta$ falls back to $2$. The local model stays on
 its bound until the spread reaches a third of a half turn, where the
 setting $b'$ wraps past the opposite of $a$, and then falls.
 
+So the opening question has its answer. No set of instructions carried from
+the source can produce the singlet's correlations: every local model keeps
+$|S|$ at or below $2$, which the four-line argument shows and the sixteen
+strategies confirm, and the singlet's sampled value stands
+`{python} result["sigmas"]` standard errors above that bound. What this
+lesson cannot show is that nature behaves like the singlet; that is the
+first item of the limits.
+
 ## Limits {#limits}
 
 - **A simulation is not a Bell test.** The program that drew the outcomes
   knew both settings of every pair; it is itself a non-local model. The
   examples check that the code computes the quantum prediction and the
   statistics of $S$ correctly. Whether nature breaks the bound is a question
-  for measurements; the measured-data lab of this course is planned to
-  analyse Bell-test counts if a suitable, licensed dataset is approved.
+  for measurements; the Quantum measurement statistics lab of this course
+  reads the counts of a real Bell test.
 - **The loopholes of real experiments are absent here.** A real test has to
   choose the settings at random after the pair has left the source, far
   enough apart that no signal could connect the two sides (the locality

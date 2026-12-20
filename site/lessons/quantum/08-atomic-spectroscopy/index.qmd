@@ -32,7 +32,13 @@ lesson:
 
 ```{python}
 #| echo: false
-from pbc.authoring import data_card, excerpt, lesson_header, reproduce_this
+from pbc.authoring import (
+    data_card,
+    excerpt,
+    lesson_header,
+    reproduce_this,
+    source_link,
+)
 from pbc.data.reference import sdss_balmer
 from pbc.quantum import hydrogen
 from pbc.quantum.experiments import atomic_spectroscopy as experiment
@@ -41,9 +47,9 @@ result = experiment.run()
 lesson_header()
 ```
 
-The quantum course has solved the Schrödinger equation for a free packet, a
-barrier, and an oscillator. It has not yet met an atom, and it has not yet
-asked whether a computed energy level is one that nature uses. Hydrogen is
+The quantum course has stepped wave functions on a grid and measured spins
+of atoms, but it has not yet asked where an atom's levels come from, or
+whether a computed level is one that nature uses. Hydrogen is
 the place to ask. Its levels decide the colours it emits, and those colours
 are among the most precisely measured numbers in physics.
 
@@ -56,6 +62,32 @@ describe the four hydrogen lines in the spectrum, as the level model
 says? How well does the spectrum know that constant? And when the galaxy
 moves away from us and shifts every line, how can one tell the motion from
 the atom?
+
+## The spectrum {#first-look}
+
+Before any model, here is the light itself: the whole spectrum as the
+survey released it. Its source, its licence, and how it was calibrated
+follow with the measurement below.
+
+```{python}
+#| label: fig-spectrum
+#| echo: false
+#| fig-cap: "The light of a starburst galaxy is a sloping continuum of starlight with narrow bright lines on it: the four Balmer lines of hydrogen and the forbidden lines of other elements, all shifted to the red by the galaxy's motion."
+#| fig-alt: "Line plot of flux density on a log scale against wavelength. A continuum falls gently from the blue end to the red end; many narrow spikes rise above it, the tallest near the middle and a group of them in the red half. Labels name four hydrogen lines and three lines of other elements. A few crosses mark masked pixels near the red end."
+#| fig-status: calibrated
+#| fig-dataset: sdss-balmer-spectrum
+result.show("fig-spectrum")
+```
+
+```{python}
+#| echo: false
+source_link(experiment.draw_spectrum, figure=True)
+```
+
+Every pixel is drawn as the pipeline released it; nothing is fitted in this
+figure. The strongest lines are H α and the brightest of the oxygen lines.
+Under H γ and H δ the continuum dips: the young stars absorb at the same
+wavelengths that the gas emits.
 
 ## Assumptions
 
@@ -199,17 +231,8 @@ excerpt(hydrogen.radial_levels)
 ```
 
 The line fits, the calibration, and the Rydberg constant come from the
-reference module of the dataset, `pbc.data.reference.sdss_balmer`:
-
-```{python}
-#| echo: false
-excerpt(sdss_balmer.calibrate)
-```
-
-```{python}
-#| echo: false
-excerpt(sdss_balmer.rydberg)
-```
+reference module of the dataset, `pbc.data.reference.sdss_balmer`; each is
+shown in the worked example that uses it.
 
 The choices of the lab, made before it looks at the data:
 
@@ -231,7 +254,7 @@ died away.
 ```{python}
 #| label: level-check-run
 #| echo: false
-excerpt(experiment.level_check)
+excerpt(experiment.level_check, lines=[(1, 14), (33, 35)], digest="6c84af80f6d3")
 ```
 
 ```{python}
@@ -253,8 +276,9 @@ evidence="level-check-run level-check"} The energy depends on $n$
 alone: a state with $l = 1$ has the energy of the state with $l = 0$ of the
 same $n$. The level model and the grid are the same model; what follows
 tests it against light from hydrogen. Since $\mu/m_e =$
-`{python} result["mass-ratio"]`, the recoil of the proton lowers every
-level, and every Balmer wavenumber, by about five parts in ten thousand.
+`{python} result["mass-ratio"]`, the recoil of the proton raises every
+level (makes it less bound) and lowers every Balmer wavenumber, by about
+five parts in ten thousand.
 
 ### The measurement {#data}
 
@@ -283,27 +307,8 @@ Planck Society, and the Higher Education Funding Council for England.*
 that the lab fits.]{.claim type="observational"
 scope="the co-added SDSS spectrum of plate 1949, fibre 480, as released in Data Release 17"
 evidence="sdss-balmer-spectrum fig-spectrum"} The fits use the
-`{python} result["good"]` pixels without a mask.
-
-```{python}
-#| echo: false
-excerpt(experiment.draw_spectrum)
-```
-
-```{python}
-#| label: fig-spectrum
-#| echo: false
-#| fig-cap: "The light of a starburst galaxy is a sloping continuum of starlight with narrow bright lines on it: the four Balmer lines of hydrogen and the forbidden lines of other elements, all shifted to the red by the galaxy's motion."
-#| fig-alt: "Line plot of flux density on a log scale against wavelength. A continuum falls gently from the blue end to the red end; many narrow spikes rise above it, the tallest near the middle and a group of them in the red half. Labels name four hydrogen lines and three lines of other elements. A few crosses mark masked pixels near the red end."
-#| fig-status: calibrated
-#| fig-dataset: sdss-balmer-spectrum
-result.show("fig-spectrum")
-```
-
-Every pixel is drawn as the pipeline released it; nothing is fitted in this
-figure. The strongest lines are H α and the brightest of the oxygen lines.
-Under H γ and H δ the continuum dips: the young stars absorb at the same
-wavelengths that the gas emits.
+`{python} result["good"]` pixels without a mask, the spectrum of the figure
+at the top of the page.
 
 ### Fitting the lines
 
@@ -316,18 +321,18 @@ excerpt(sdss_balmer.fit_group)
 ```
 
 ```{python}
-#| echo: false
-excerpt(experiment.draw_balmer_fits)
-```
-
-```{python}
 #| label: fig-balmer-fits
 #| echo: false
-#| fig-cap: "Each Balmer line is resolved by only a few pixels, and the Gaussian follows them closely; but the brightest lines leave residuals of many standard deviations, and under the two bluest lines the residuals wander in runs."
+#| fig-cap: "Each Balmer line is resolved by only a few pixels, and the Gaussian follows them closely; but the brightest line, H α, leaves residuals of many standard deviations, and under the two bluest lines the residuals wander in runs."
 #| fig-alt: "Eight panels in two rows. Top row: four narrow peaks of measured pixels with small error bars against velocity, each with a dashed fitted curve through them; the first panel also shows two smaller peaks either side. Bottom row: the residuals of each fit in units of the pixel error; the first scatters widely near the peak, the second stays within a few units, the third and fourth wander above and below zero in groups."
 #| fig-status: processed
 #| fig-dataset: sdss-balmer-spectrum
 result.show("fig-balmer-fits")
+```
+
+```{python}
+#| echo: false
+source_link(experiment.draw_balmer_fits, figure=True)
 ```
 
 The points are the measured pixels with one standard deviation from the
@@ -367,7 +372,7 @@ about `{python} result["thermal-h"]` km/s and oxygen by about
 `{python} result["thermal-o"]` km/s.]{.not-verified} The widths are not
 heat: they are motions of the gas as a whole, the same for every element,
 inside a galaxy where stars are forming fast. A laboratory lamp would give
-lines a hundred times narrower.
+lines tens of times narrower.
 
 ### Calibrating the redshift
 
@@ -379,7 +384,7 @@ together. The hydrogen rest wavelengths are never used.
 
 ```{python}
 #| echo: false
-excerpt(experiment.draw_calibration)
+excerpt(sdss_balmer.calibrate)
 ```
 
 ```{python}
@@ -390,6 +395,11 @@ excerpt(experiment.draw_calibration)
 #| fig-status: processed
 #| fig-dataset: sdss-balmer-spectrum
 result.show("fig-calibration")
+```
+
+```{python}
+#| echo: false
+source_link(experiment.draw_calibration, figure=True)
 ```
 
 ```{python}
@@ -422,24 +432,36 @@ $1 + z(\lambda)$, and the Balmer formula then gives one value of $R$ per
 line:
 
 ```{python}
+#| echo: false
+excerpt(sdss_balmer.rydberg)
+```
+
+The last column of the table writes each line's $R$ as a velocity: the
+ratio of $R_\mathrm{H}$ to the line's $R$, less one, is the fraction by which
+the line's rest wavelength differs from the wavelength the formula gives
+with $R_\mathrm{H}$, and that fraction times the speed of light is the speed
+the gas would need to shift the line by as much. A negative offset is a line
+to the blue of the formula.
+
+```{python}
 #| label: rydberg
 #| echo: false
 result.table("rydberg")
 ```
 
 ```{python}
-#| echo: false
-excerpt(experiment.draw_rydberg_law)
-```
-
-```{python}
 #| label: fig-rydberg-law
 #| echo: false
-#| fig-cap: "With the redshift calibrated on other elements, the four Balmer lines follow the Rydberg formula with one constant: each lies a few kilometres per second from the formula with the laboratory constant, and all by the same amount. A single redshift leaves a trend from one line to the next. The errors of the points on the left, the error column of the table above, are far smaller than their markers and are not drawn there; the right panel draws the same errors as bars."
+#| fig-cap: "With the redshift calibrated on other elements, the four Balmer lines follow the Rydberg formula with one constant: each lies eight to nine kilometres per second from the formula with the laboratory constant, all on the same side. A single redshift leaves a trend from one line to the next. The errors of the points on the left, the error column of the table above, are far smaller than their markers and are not drawn there; the right panel draws the same errors as bars."
 #| fig-alt: "Two panels. Left: four points of rest wavenumber against one quarter minus one over n squared, lying on a dashed straight line through the origin, their errors too small to draw. Right: the offset of each line from the formula with the laboratory constant against its upper level; four filled points with error bars lie together on a dashed horizontal line below zero, a dash-dotted line lies between them and zero, and four open squares fall further below zero from left to right."
 #| fig-status: processed
 #| fig-dataset: sdss-balmer-spectrum
 result.show("fig-rydberg-law")
+```
+
+```{python}
+#| echo: false
+source_link(experiment.draw_rydberg_law, figure=True)
 ```
 
 [The four Balmer lines give the weighted mean
@@ -481,7 +503,7 @@ each fit test it:
 
 ```{python}
 #| echo: false
-excerpt(experiment.independence_table)
+excerpt(experiment.independence_table, lines=(1, 11), digest="bb2980363626")
 ```
 
 ```{python}
@@ -650,7 +672,7 @@ print(result.output("deuterium-exercise"), end="")
 
 The shift is about the width of the line from the motion of the gas, and
 deuterium is a few parts in $10^5$ of hydrogen in such gas: its line would
-be lost in the wing of H α. In a cold laboratory lamp, with lines a hundred
+be lost in the wing of H α. In a cold laboratory lamp, with lines tens of
 times narrower, the two are cleanly apart, which is how deuterium was
 discovered.
 :::

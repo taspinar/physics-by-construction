@@ -19,7 +19,7 @@ from matplotlib.figure import Figure
 
 from pbc.authoring import FIGURE_COLOURS
 from pbc.experiment import Experiment, main
-from pbc.figure_language import figsize, figure_style, finish
+from pbc.figure_language import INK, TEXT, figsize, figure_style, finish
 from pbc.quantum.barrier import (
     HBAR,
     KINETIC,
@@ -306,23 +306,36 @@ def packet_run(experiment: Experiment):
 def draw_packet(grid, run) -> Figure:
     """The probability density before, during, and after the collision, one
     panel each, with the barrier shaded."""
-    fig, axes = plt.subplots(len(run.t), 1, figsize=(6.4, 4.8), sharex=True)
-    for ax, t, psi in zip(axes, run.t, run.psi, strict=True):
-        ax.plot(grid.x, np.abs(psi) ** 2, color=FIGURE_COLOURS[0])
-        ax.axvspan(0, WIDTH, color=FIGURE_COLOURS[1], alpha=0.5)
-        ax.set_ylim(0, 0.16)
-        ax.text(0.02, 0.8, f"t = {t:.0f} fs", transform=ax.transAxes)
-    axes[0].annotate(
-        "barrier",
-        (WIDTH, 0.08),
-        xytext=(8, 0.11),
-        arrowprops={"arrowstyle": "->", "color": FIGURE_COLOURS[2]},
-        color=FIGURE_COLOURS[2],
-    )
-    axes[-1].set_xlim(-45, 45)
-    axes[-1].set_xlabel("position x (nm)")
-    fig.supylabel("probability density (1/nm)")
-    return fig
+    with figure_style():
+        fig, axes = plt.subplots(
+            len(run.t), 1, figsize=figsize("measured"), sharex=True
+        )
+        for ax, t, psi in zip(axes, run.t, run.psi, strict=True):
+            ax.plot(grid.x, np.abs(psi) ** 2, color=FIGURE_COLOURS[0])
+            ax.axvspan(0, WIDTH, color=FIGURE_COLOURS[1], alpha=0.5)
+            ax.set_ylim(0, 0.16)
+            # Top right: at the left, the label lay on the starting packet.
+            ax.text(
+                0.98,
+                0.8,
+                f"t = {t:.0f} fs",
+                transform=ax.transAxes,
+                ha="right",
+                color=INK,
+                fontsize=TEXT["note"],
+            )
+        axes[0].annotate(
+            "barrier",
+            (WIDTH, 0.08),
+            xytext=(8, 0.11),
+            arrowprops={"arrowstyle": "->", "color": FIGURE_COLOURS[2]},
+            color=FIGURE_COLOURS[2],
+            fontsize=TEXT["note"],
+        )
+        axes[-1].set_xlim(-45, 45)
+        axes[-1].set_xlabel("position x (nm)")
+        fig.supylabel("probability density (1/nm)", fontsize=TEXT["label"])
+    return finish(fig)
 
 
 def tip(experiment: Experiment):

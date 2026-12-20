@@ -59,9 +59,11 @@ entries:
   - term: Probability
     definition: >-
       A probability distribution says how likely each outcome is. The
-      Gaussian distribution is the bell curve set by a mean and a standard
-      deviation, and the t distribution is a wider bell curve for a mean
-      estimated from few samples.
+      number of successes in independent trials of the same probability
+      follows the binomial distribution, whose mean is the number of trials
+      times that probability. The Gaussian distribution is the bell curve set
+      by a mean and a standard deviation, and the t distribution is a wider
+      bell curve for a mean estimated from few samples.
   - term: Python
     definition: >-
       The programming language of the lessons. You should be able to read and

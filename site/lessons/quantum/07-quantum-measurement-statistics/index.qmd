@@ -32,12 +32,15 @@ lesson:
 
 ```{python}
 #| echo: false
-from pbc.authoring import excerpt, lesson_header, reproduce_this
+from pbc.authoring import excerpt, lesson_header, reproduce_this, source_link
 from pbc.data.reference import munich_bell
 from pbc.quantum import bell_test
 from pbc.quantum.experiments import quantum_measurement_statistics as experiment
 
 result = experiment.run()
+# The first row of the table of the counts, for the first look of the opening.
+first_look = result.tables["counts"].text()["rows"][0]
+assert first_look[:2] == ["Psi-", "(0, -45)"]
 lesson_header()
 ```
 
@@ -54,19 +57,16 @@ outcome each laboratory recorded. Nothing else. No correlator, no $S$, no
 uncertainty: those are computed here, from the counts, with the formulas of
 the entanglement lesson.
 
-The lesson does four things with the record. It computes the eight
-correlators and the CHSH value $S$ of each heralded state with their
-standard errors, and reproduces the published numbers to the digits
-printed. It fits the model of the entanglement lesson, the state mixed with
-noise at a visibility $V$, to the correlators, finds that the simplest
-version does not describe them, and extends it by one parameter. It checks
-the statistics that a Bell test rests on: whether the random settings were
-balanced, whether one laboratory's outcomes depend on the other's setting,
-and whether the selections of the run, the heralding, the exclusions, the
-stopping rule, changed the result. And it says, from the paper and from the
-files, which loopholes the design of the experiment closed and which
-assumptions remain: a violation of the bound is a statement about a class of
-models under stated conditions, not a proof of anything beyond them.
+A first look at the record needs no model. Of the first
+`{python} result["per-state"]` events of the singlet,
+`{python} first_look[2]` were measured at the settings $(0, -45)$: the two
+outcome bits were equal in `{python} first_look[3]` of them and unequal in
+`{python} first_look[4]`, as the pairs file gives them, a processed record. Each laboratory alone sees a
+random bit, yet the two bits disagree far more often than they agree. Is the
+pattern over all the settings strong enough to break the bound of the
+entanglement lesson, and what would make that conclusion fail? A violation
+of the bound is a statement about a class of models under stated
+conditions, not a proof of anything beyond them.
 
 ## Assumptions
 
@@ -228,7 +228,7 @@ excerpt(experiment.load_run)
 
 ```{python}
 #| echo: false
-excerpt(experiment.the_run)
+excerpt(experiment.the_run, lines=(1, 9), digest="a989eb53260d")
 ```
 
 ```{python}
@@ -255,11 +255,6 @@ There is no clock in these data: an event happens when a heralding signal
 announces an entangled pair.
 
 ```{python}
-#| echo: false
-excerpt(experiment.draw_run)
-```
-
-```{python}
 #| label: fig-run
 #| echo: false
 #| fig-cap: "The valid events of each heralded state accumulated over the run. The three flat stretches are the maintenance pauses, the ticks at the bottom mark the attempts of the first laboratory that were excluded, and the dotted line marks the moment the stopping rule was met."
@@ -267,6 +262,11 @@ excerpt(experiment.draw_run)
 #| fig-status: processed
 #| fig-dataset: munich-bell-event-ready
 result.show("fig-run")
+```
+
+```{python}
+#| echo: false
+source_link(experiment.draw_run, figure=True)
 ```
 
 [The two heralded states accumulate at the same rate: their numbers of
@@ -287,7 +287,7 @@ raw file of the first laboratory.
 
 ```{python}
 #| echo: false
-excerpt(experiment.counts_and_correlators)
+excerpt(experiment.counts_and_correlators, lines=(1, 9), digest="6543852fcbd7")
 ```
 
 ```{python}
@@ -325,7 +325,11 @@ below asks what that means.
 
 ```{python}
 #| echo: false
-excerpt(experiment.chsh_values)
+excerpt(
+    experiment.chsh_values,
+    lines=[(1, 8), (12, 13), (23, 24), (34, 37)],
+    digest="ad63bc243efa",
+)
 ```
 
 ```{python}
@@ -367,11 +371,6 @@ scope="the whole archive against the stopping rule; the excluded attempts paired
 evidence="chsh munich-bell-event-ready"}
 
 ```{python}
-#| echo: false
-excerpt(experiment.draw_running_s)
-```
-
-```{python}
 #| label: fig-running-s
 #| echo: false
 #| fig-cap: "The CHSH value of each heralded state after each of its events, with one standard error as a band, against the local bound and Tsirelson's bound. Both values scatter widely over the first few hundred events, settle above the local bound, and stay there to the stopping rule and beyond."
@@ -379,6 +378,11 @@ excerpt(experiment.draw_running_s)
 #| fig-status: processed
 #| fig-dataset: munich-bell-event-ready
 result.show("fig-running-s")
+```
+
+```{python}
+#| echo: false
+source_link(experiment.draw_running_s, figure=True)
 ```
 
 The figure is the lesson's picture of the statistics: the first hundred
@@ -397,7 +401,7 @@ good would select a fluctuation.
 
 ```{python}
 #| echo: false
-excerpt(experiment.fit_the_model)
+excerpt(experiment.fit_the_model, lines=[(1, 9), (20, 23)], digest="fdf9714802d1")
 ```
 
 ```{python}
@@ -465,11 +469,6 @@ correlators is consistent with a common offset of about five degrees, and
 cannot say that this is its cause.
 
 ```{python}
-#| echo: false
-excerpt(experiment.draw_correlators)
-```
-
-```{python}
 #| label: fig-correlators
 #| echo: false
 #| fig-cap: "The eight measured correlators with one standard error, the ideal values of a pure Bell state as dotted lines, and the two-parameter model fitted to each state as open markers, drawn apart. The model reproduces the unequal sizes; the one-parameter model, not drawn, would put all four of a state at the same distance from zero."
@@ -477,6 +476,11 @@ excerpt(experiment.draw_correlators)
 #| fig-status: processed
 #| fig-dataset: munich-bell-event-ready
 result.show("fig-correlators")
+```
+
+```{python}
+#| echo: false
+source_link(experiment.draw_correlators, figure=True)
 ```
 
 The filled markers are the measurement, with its binomial error; the open
@@ -496,7 +500,7 @@ counts.
 
 ```{python}
 #| echo: false
-excerpt(experiment.settings_checks)
+excerpt(experiment.settings_checks, lines=[(1, 9), (34, 37)], digest="1cd85783308d")
 ```
 
 ```{python}
@@ -507,7 +511,7 @@ result.table("settings")
 
 ```{python}
 #| echo: false
-excerpt(experiment.no_signalling_checks)
+excerpt(experiment.no_signalling_checks, lines=(1, 9), digest="a84a1855f91c")
 ```
 
 ```{python}
@@ -532,9 +536,9 @@ the outcomes of one laboratory carry no signal of the other laboratory's
 setting. The check does not show that the settings were random.]{.claim
 type="observational" scope="the events of the stopping rule, binomial errors; balance and marginals, not randomness"
 evidence="settings no-signalling munich-bell-event-ready"}
-Balanced settings and unmoved marginals are what the quantum prediction
-requires, and what the entanglement lesson argued no model of either kind
-can avoid.
+Unmoved marginals are what quantum mechanics and every local model predict,
+as the entanglement lesson argued; balanced settings are a property of the
+design, which the test needs and neither kind of model predicts.
 
 ### What the data do not close {#loopholes}
 
@@ -593,7 +597,7 @@ above:
 
 - **Heralding.** Only heralded attempts exist in the record. In the
   paper's design the herald precedes the choice of the settings, so the
-  settings cannot influence it, and it opens no detection loophole; but
+  settings cannot influence it, and it opens no detection loophole. Still,
   [the result is a statement about heralded pairs]{.claim
   type="observational"
   scope="the selection of the record: only heralded attempts exist in it"
@@ -613,39 +617,16 @@ above:
   partner.]{.claim type="observational" scope="the committed sample of the archive"
   evidence="the-run munich-bell-event-ready"}
 
-## Limits {#limits}
+### What the lab shows {#what-the-lab-shows}
 
-- **One run, one experiment.** The lesson reproduces one published result
-  and checks it in several ways. It does not establish the significance of
-  the violation beyond the standard-error count under independent events,
-  and it does not reproduce the paper's bounds that avoid that assumption.
-- **The error model.** The binomial standard error is the paper's and the
-  lesson's. A drift of the apparatus over the three and a half days, or a
-  correlation between successive events, would make it too small. [The
-  running $S$ shows no drift at the scale of its band]{.claim
-  type="observational" scope="read from the figure; a weak test"
-  evidence="fig-running-s munich-bell-event-ready"}, which is a weak test.
-- **The model is phenomenological.** A visibility and a basis offset
-  describe the four correlators of each state. They are two numbers fitted
-  to four, not a characterisation of the state or of the readout, and the
-  record does not allow the two to be told apart.
-- **The angles are inferred.** The meaning of the setting bits is the
-  assignment that reproduces the published correlators; the archive does
-  not state it. A different assignment would move the correlators between
-  the settings and change their signs, not their sizes, and the lesson's
-  test asserts that no other one reproduces the published values.
-- **The timing is quoted.** Nothing on this page tests the locality
-  condition; the files do not contain what would be needed.
-- **No interpretation is selected.** [Under the assumptions above, the
-  measured $S$ excludes the local hidden-variable models of the
-  entanglement lesson by `{python} result["sigmas-pooled"]` standard errors
-  of independent events, and no marginal of one laboratory moves with the
-  other laboratory's setting by more than `{python} result["worst-signal"]`
-  standard errors.]{.claim type="experimentally-supported"
-  scope="the assumptions of 'What the data do not close'; standard errors of independent events, the selection of the stopping rule"
-  evidence="chsh no-signalling munich-bell-event-ready"} The result does
-  not single out an interpretation of quantum mechanics, and it carries no
-  signal between the laboratories.
+[Under the assumptions above, the
+measured $S$ excludes the local hidden-variable models of the
+entanglement lesson by `{python} result["sigmas-pooled"]` standard errors
+of independent events, and no marginal of one laboratory moves with the
+other laboratory's setting by more than `{python} result["worst-signal"]`
+standard errors.]{.claim type="experimentally-supported"
+scope="the assumptions of 'What the data do not close'; standard errors of independent events, the selection of the stopping rule"
+evidence="chsh no-signalling munich-bell-event-ready"}
 
 In plain words: two atoms in two buildings were measured a few thousand
 times each with settings chosen at random, and [the pattern of agreements
@@ -657,6 +638,33 @@ evidence="chsh munich-bell-event-ready"}. The escapes of undetected pairs
 and of a signal between the buildings are shut by the design, as the paper
 reports and as [What the data do not close](#loopholes) quotes. What
 remains assumed is that the random choices were free of the atoms.
+
+## Limits {#limits}
+
+- **One run, one experiment.** The lesson reproduces one published result
+  and checks it in several ways. It does not establish the significance of
+  the violation beyond the standard-error count under independent events,
+  and it does not reproduce the paper's bounds that avoid that assumption.
+- **The error model.** The binomial standard error is the paper's and the
+  lesson's. A drift of the apparatus over the three and a half days, or a
+  correlation between successive events, would make it too small. [The
+  running $S$ shows no drift at the scale of its band]{.claim
+  type="observational" scope="read from the figure; a weak test"
+  evidence="fig-running-s munich-bell-event-ready"}.
+- **The model is phenomenological.** A visibility and a basis offset
+  describe the four correlators of each state. They are two numbers fitted
+  to four, not a characterisation of the state or of the readout, and the
+  record does not allow the two to be told apart.
+- **The angles are inferred.** The meaning of the setting bits is the
+  assignment that reproduces the published correlators; the archive does
+  not state it. A different assignment would move the correlators between
+  the settings and change their signs, not their sizes, and the lesson's
+  test asserts that no other one reproduces the published values.
+- **The timing is quoted.** Nothing on this page tests the locality
+  condition; the files do not contain what would be needed.
+- **No interpretation is selected.** The result does not single out an
+  interpretation of quantum mechanics, and it carries no signal between the
+  laboratories.
 
 ::: {.exercise .self-check}
 The experimenters excluded a few dozen heralded attempts during maintenance.
@@ -723,27 +731,10 @@ excerpt(bell_test.events_for_sigmas)
 
 Pooled, `{python} result["events-for-five"]` events; for $\Psi^+$ alone,
 whose $S$ is closer to the bound, `{python} result["events-for-five-per-state"]`.
-The run collected more than the first and fewer than the second, which is
-why the paper reports both states together.
-:::
-:::
-
-::: {.exercise}
-**Where the running value returns.** From the running $S$ of $\Psi^+$, find
-the events at which it lies below $2$ and the event from which its
-one-standard-error band stays above $2$.
-
-::: {.solution}
-```{python}
-#| echo: false
-excerpt(experiment.psi_plus_returns)
-```
-
-The running $S$ of $\Psi^+$ is below $2$ only at its event
-`{python} result["plus-below"]`, and its band clears $2$ for good from its
-event `{python} result["plus-band-clears"]`; that of the singlet never
-returns below $2$ after its fortieth event. Neither fact is evidence of
-anything by itself: a running value is the same data read many times.
+The run collected more than the first and fewer than the second, so only
+the pooled value reaches five standard errors under this error model. The
+paper's own significance rests on bounds that do not assume independent
+events, not on this count.
 :::
 :::
 
