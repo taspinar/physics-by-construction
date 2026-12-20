@@ -33,7 +33,7 @@ lesson:
 #| echo: false
 from pbc.astrophysics import three_body
 from pbc.astrophysics.experiments import three_body_problem as experiment
-from pbc.authoring import excerpt, lesson_header, reproduce_this
+from pbc.authoring import excerpt, lesson_header, reproduce_this, source_link
 
 result = experiment.run()
 lesson_header()
@@ -47,13 +47,12 @@ three bodies: which configurations can last, how a configuration that cannot
 last comes apart, and how far ahead a simulation of a close encounter can be
 believed.
 
-Three examples answer them. The oldest exact solution of the problem,
-Lagrange's rotating triangle, exists for any three masses, and a simulation
-has to reproduce it. Whether it survives a small push depends on the masses
-through one number, and linear stability theory predicts how fast the push
-grows. And Burrau's Pythagorean problem, three bodies released from rest,
-shows motion in which the conserved quantities are kept to many digits while
-two runs that differ in the last digits end in different places.
+Three examples carry them. Lagrange's rotating triangle, the oldest exact
+solution of the problem, exists for any three masses: can a simulation
+reproduce it? Does the triangle survive a small push, and how fast does the
+push grow when it does not? And in Burrau's Pythagorean problem, three bodies
+released from rest, how far ahead does a run that keeps its energy to many
+digits tell where the bodies are?
 
 ## Assumptions
 
@@ -85,32 +84,48 @@ the other two adds up to a force that points exactly at the centre of mass
 and is proportional to the body's distance from it. The proportionality is
 the same for all three bodies,
 
+::: {.equation-pair}
 $$
 \ddot{\mathbf x}_i = -\omega^2\,\mathbf x_i,
-\qquad
+$$
+
+$$
 \omega^2 = \frac{G(m_1 + m_2 + m_3)}{a^3},
 $$
+:::
 
 so if each body starts on a circle about the centre of mass with the speed
 $\omega |\mathbf x_i|$, the whole triangle turns rigidly with the angular
 speed $\omega$ and keeps its shape for ever. This is **Lagrange's solution**:
 a periodic orbit, known in closed form for all times, with period
-$2\pi/\omega$. That the sum of two inverse-square pulls points at the centre
-of mass needs the triangle to be equilateral; the code checks it in its unit
-tests by evaluating the force of the many-body lesson at the corners.
+$2\pi/\omega$. Why the pulls add up so simply: with all three sides equal
+to $a$, each pull on body $i$ is $G/a^3$ times the other body's mass times
+the vector from body $i$ to it, with the same factor for both. The sum of
+the two is then $G/a^3$ times the sum of $m_j$ times the vector from body
+$i$ to body $j$ over all three bodies, and because the centre of mass is at
+the origin, that sum is minus the total mass times $\mathbf x_i$. With
+unequal sides the two factors differ and the step fails, so the triangle
+must be equilateral; the code also checks the result in its unit tests by
+evaluating the force of the many-body lesson at the corners.
 
 ### Stability: Routh's criterion
 
 A solution that exists is not necessarily a solution that is seen. Push one
 body a little and linearise the equations about the rotating triangle: the
-disturbance grows or oscillates as $e^{\lambda t}$, and the shape-changing
-modes satisfy
+disturbance grows or oscillates as $e^{\lambda t}$. The lesson quotes the
+result of that linearisation, due to Routh, rather than deriving it; the
+second worked example checks what it predicts. The shape-changing modes
+satisfy
 
+::: {.equation-pair}
 $$
 \lambda^4 + \omega^2\lambda^2 + \tfrac{27}{4}\,\beta\,\omega^4 = 0,
-\qquad
+$$
+
+$$
 \beta = \frac{m_1 m_2 + m_2 m_3 + m_3 m_1}{(m_1 + m_2 + m_3)^2}.
 $$
+:::
 
 The masses enter only through **Routh's parameter** $\beta$. The equation is
 quadratic in $\lambda^2$, with roots
@@ -208,7 +223,7 @@ excerpt(experiment, region="triangle")
 ```{python}
 #| label: triangle-run
 #| echo: false
-excerpt(experiment.triangle_run)
+excerpt(experiment.triangle_run, lines=(5, 18), digest="1dbd89f0b921")
 ```
 
 ```{python}
@@ -236,7 +251,9 @@ means for a longer run.
 The masses are one, $q$, and $q$, the first body is moved by a hundred
 millionth of the side, and the departure from equilateral is followed for
 eight periods. Its growth rate is fitted where it is well above its start
-and still small.
+and still small. The scan of $q$ crosses the threshold $27\beta = 1$, so it
+tests both halves of Routh's prediction: no growth below it, and the rate
+$\sigma$ above it.
 
 ```{python}
 #| echo: false
@@ -246,18 +263,13 @@ excerpt(experiment, region="stability")
 ```{python}
 #| label: stability-run
 #| echo: false
-excerpt(experiment.stability_scan)
+excerpt(experiment.stability_scan, lines=(7, 32), digest="d3b76c27bae8")
 ```
 
 ```{python}
 #| label: stability
 #| echo: false
 result.table("stability")
-```
-
-```{python}
-#| echo: false
-excerpt(experiment.draw_stability)
 ```
 
 ```{python}
@@ -268,6 +280,15 @@ excerpt(experiment.draw_stability)
 #| fig-status: simulated
 result.show("fig-stability")
 ```
+
+```{python}
+#| echo: false
+source_link(experiment.draw_stability, figure=True)
+```
+
+The dashed curve of the lower panel is the formula for $\sigma$ above,
+divided by $\omega$ and evaluated on a fine grid of $27\beta$; the open
+circles are the fitted rates of the table.
 
 [The growth rate of a small disturbance of Lagrange's triangle agrees with
 Routh's linear-stability prediction, zero below the threshold
@@ -288,7 +309,10 @@ triangle broken up.
 Masses three, four, and five start at rest at the corners of a right triangle
 whose sides are three, four, and five, each mass opposite the side of its own
 length. The run goes to the time seventy at two tolerances, and once more
-from a start in which one coordinate is moved by a millionth.
+from a start in which one coordinate is moved by a millionth. The two
+tolerances test the numerical error: if the outcome is real, both should
+reach it. The moved start tests the problem itself: how much a difference
+far below any measurement changes where the bodies end.
 
 ```{python}
 #| echo: false
@@ -298,7 +322,7 @@ excerpt(experiment, region="pythagorean")
 ```{python}
 #| label: pythagorean-run
 #| echo: false
-excerpt(experiment.pythagorean_runs)
+excerpt(experiment.pythagorean_runs, lines=(4, 32), digest="dc01e362d7a6")
 ```
 
 ```{python}
@@ -308,17 +332,17 @@ result.table("pythagorean")
 ```
 
 ```{python}
-#| echo: false
-excerpt(experiment.draw_pythagorean)
-```
-
-```{python}
 #| label: fig-pythagorean
 #| echo: false
 #| fig-cap: "The Pythagorean problem: a sequence of close passes between changing pairs, and at the end the lightest body leaving while the other two stay bound to each other."
 #| fig-alt: "Two panels of paths in the plane, one line style per body. Left, the early stretch: the three bodies start at the corners of a right triangle, marked by filled symbols, fall together, and trace tangled loops near the centre. Right, the late stretch, on a larger scale: one body moves away along a nearly straight line to the upper right while the other two, wound around each other, move in the opposite direction to the lower left; open symbols mark the end."
 #| fig-status: simulated
 result.show("fig-pythagorean")
+```
+
+```{python}
+#| echo: false
+source_link(experiment.draw_pythagorean, figure=True)
 ```
 
 [At both tolerances the lightest body ends outside the tightly bound pair of
@@ -335,10 +359,15 @@ pair.
 
 ### How far the runs agree
 
+Agreeing on the outcome is not agreeing on the path. The next run measures
+when the tighter tolerance and the moved start first differ from the
+reference run by a ten-thousandth, a hundredth, and a tenth of the unit of
+length, and follows the energy error beside them.
+
 ```{python}
 #| label: divergence-run
 #| echo: false
-excerpt(experiment.divergence)
+excerpt(experiment.divergence, lines=(5, 17), digest="ab3ab5c51e59")
 ```
 
 ```{python}
@@ -348,17 +377,17 @@ result.table("divergence")
 ```
 
 ```{python}
-#| echo: false
-excerpt(experiment.draw_divergence)
-```
-
-```{python}
 #| label: fig-divergence
 #| echo: false
-#| fig-cap: "The difference between runs grows by many orders of magnitude, in jumps at the close passes, while the energy error of the reference run stays near one part in a billion: a kept energy does not mean a right trajectory."
+#| fig-cap: "The difference between runs grows by many orders of magnitude, in jumps at the close passes, while the energy error of the reference run stays near one part in a billion: a kept energy does not mean a right trajectory. The differences are lengths in the units of the problem; the energy error is a ratio without unit."
 #| fig-alt: "Log-scale plot against time. A solid curve, the difference between the two tolerances, rises from the level of round-off in steps and spikes to order one by the end. A dashed curve, the difference from the moved start, starts higher and rises the same way, ending above ten. A dotted curve, the relative energy error, rises in two steps early and then stays flat near one part in a billion."
 #| fig-status: simulated
 result.show("fig-divergence")
+```
+
+```{python}
+#| echo: false
+source_link(experiment.draw_divergence, figure=True)
 ```
 
 [A difference between two runs grows by orders of magnitude over the run,
@@ -417,13 +446,14 @@ true one while the energy stays put.
 
 ::: {.choice correct="true"}
 Small differences between the runs were amplified by the close encounters;
-the final positions cannot be trusted, but the kind of outcome that both
-runs agree on can be.
+the final positions cannot be trusted, but an outcome that both runs reach
+while they still agree on the path can be.
 
 ::: {.feedback}
 Correct: in a chaotic system the error of position grows with every close
-pass, while the energy is kept. Agreement between tolerances on the outcome
-is the evidence for the outcome.
+pass, while the energy is kept. Agreement between tolerances is evidence for
+an outcome that both runs reach before they part; two runs already past
+their horizon can agree on a coarse outcome by chance.
 :::
 :::
 
@@ -442,8 +472,8 @@ since differences grow exponentially; it does not remove it.
 A conserved quantity is a necessary check, not a sufficient one. Close passes
 amplify any small difference, a rounding or the error of one step, and the
 amplified difference can be as large as the system while the energy is still
-kept. What the runs can support is what they agree on across tolerances: here,
-which body escapes.
+kept. What the runs can support is what they agree on across tolerances,
+reached before the runs part: here, which body escapes.
 :::
 :::
 

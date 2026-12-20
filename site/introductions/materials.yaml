@@ -102,7 +102,7 @@ method:
   - >-
     The course uses numerical experiments and chooses checks that fit each
     problem. Where an exact result is available, it serves as a benchmark:
-    the eigenvalues of a finite chain against the closed-form dispersion,
+    the eigenvalues of a ring of atoms against the closed-form dispersion,
     the energies of a ring against the closed-form bands, the finite
     elements of a bar against its closed form and of a plate against a
     uniform tension that they must recover exactly, and the diffusion of a

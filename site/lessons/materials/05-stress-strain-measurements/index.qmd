@@ -57,6 +57,29 @@ Up to which stress does the straight line of the model hold? And when the
 load reverses, does the steel spring back along the line, as the elastic
 model says it must?
 
+## A first look
+
+The whole test, as the record gives it, before anything is fitted:
+
+```{python}
+#| label: fig-stress-strain
+#| echo: false
+#| fig-cap: "The measured path of the strip: a steep rise that bends over into a slow climb, a reversal that falls far less steeply than it rose and flows in compression, and a second tension that rises to a broad maximum and drops as the strip necks and breaks. The shaded area is the hysteresis loop."
+#| fig-alt: "Stress against strain. A first branch rises almost vertically from the origin, bends sharply and flattens near the top of the plot. From its end a second branch falls steeply, crosses zero stress at a strain somewhat smaller, and continues down into negative stress while curving back towards zero strain, ending at the bottom left. A third branch rises from there, first steeply, then curving, to meet the first branch's height near its end, and continues flat to the right before falling at the far right. The area between the second and the third branch is shaded. Three black markers mark the top of the first branch, the bottom of the second, and the top of the third."
+#| fig-status: processed
+#| fig-dataset: nist-numisheet-dp980
+result.show("fig-stress-strain")
+```
+
+```{python}
+#| echo: false
+source_link(experiment.draw_stress_strain, figure=True)
+```
+
+Before any fit, the figure already answers the question of the unloading.
+If the steel unloaded elastically, the second branch would fall as steeply
+as the first one rose. It does not: it leans over.
+
 ## Assumptions
 
 1. **One axis, a uniform bar.** The strip carries its force along its
@@ -164,23 +187,15 @@ The model and the constructions of the lab are in
 excerpt(stress_strain.hooke_stress)
 ```
 
-The offset crossing takes a measured curve, its strains and stresses as
-arrays, the modulus $E$ in GPa, and the offset in strain, and returns the
-stress in MPa at which the curve first falls below the elastic line shifted
-to the right by the offset. Inside, `e` and `s` are the strains and the
-stresses as arrays of floats. The construction is the part shown: `gap` is
-the measured stress minus the shifted line at every sample. The guard
-counts only samples whose strain is past the offset, so the start of the
-curve, left of the foot of the shifted line, is never taken for a
-crossing. It stops with an error when no sample past the offset falls
-below the line, or when the first one that does is the curve's first
-sample, which leaves no sample before it. The last two lines interpolate
-linearly between the sample just before that first one below the line and
-the first one itself.
+The offset crossing returns the stress in MPa at which the measured curve
+first falls below the elastic line shifted to the right by the offset. Its
+guard counts only samples whose strain is past the offset, so the start of
+the curve, left of the foot of the shifted line, is never taken for a
+crossing.
 
 ```{python}
 #| echo: false
-excerpt(stress_strain.offset_crossing, signature=True, lines=(15, 21), digest="5775f07c6d69")
+excerpt(stress_strain.offset_crossing)
 ```
 
 The elastic unloading from a point, and the closed integral of $S$ over
@@ -215,7 +230,7 @@ clockwise, encloses $\pi a b$.
 ```{python}
 #| label: ellipse-run
 #| echo: false
-excerpt(experiment.ellipse_check)
+excerpt(experiment.ellipse_check, lines=(5, 12), digest="29668fa9e4a1")
 ```
 
 ```{python}
@@ -261,21 +276,6 @@ excerpt(experiment.landmarks)
 result.table("landmarks")
 ```
 
-```{python}
-#| label: fig-stress-strain
-#| echo: false
-#| fig-cap: "The measured path of the strip: a steep rise that bends over into a slow climb, a reversal that falls far less steeply than it rose and flows in compression, and a second tension that rises to a broad maximum and drops as the strip necks and breaks. The shaded area is the hysteresis loop."
-#| fig-alt: "Stress against strain. A first branch rises almost vertically from the origin, bends sharply and flattens near the top of the plot. From its end a second branch falls steeply, crosses zero stress at a strain somewhat smaller, and continues down into negative stress while curving back towards zero strain, ending at the bottom left. A third branch rises from there, first steeply, then curving, to meet the first branch's height near its end, and continues flat to the right before falling at the far right. The area between the second and the third branch is shaded. Three black markers mark the top of the first branch, the bottom of the second, and the top of the third."
-#| fig-status: processed
-#| fig-dataset: nist-numisheet-dp980
-result.show("fig-stress-strain")
-```
-
-```{python}
-#| echo: false
-source_link(experiment.draw_stress_strain, figure=True)
-```
-
 [The first tension reaches its highest stress, `{python} result["peak-stress"]`
 MPa, at a strain of `{python} result["peak-strain"]` per cent; after the
 hold the unloading starts from `{python} result["hold-stress"]` MPa; the
@@ -290,9 +290,7 @@ strain scatters by `{python} result["strain-noise"]` µm/m and the stress
 by `{python} result["stress-noise"]` MPa (one standard deviation). That is
 the noise of the two columns, the only uncertainty the data give directly.
 
-Before any fit, the figure already answers the question of the unloading.
-If the steel unloaded elastically, the second branch would fall as steeply
-as the first one rose. It does not: it leans over.
+The figure under "A first look" above shows the whole path of the strip.
 
 ### Young's modulus from the elastic regime {#fitting}
 
@@ -357,7 +355,10 @@ images, a quarter of a second apart, and an error that lasts longer than
 that would be shared by neighbouring points and make the ordinary standard
 error too small. The residuals can be checked for it by their
 autocorrelation at successive lags, and by a standard error that allows
-for correlation:
+for correlation. Its idea: to the ordinary variance of the slope it adds the
+products of residual terms at neighbouring rows, weighted less the further
+apart they are, so that an error shared by neighbours raises the standard
+error instead of hiding in it.
 
 ```{python}
 #| echo: false
@@ -412,7 +413,7 @@ when the fit is repeated with other windows, and without the intercept:
 
 ```{python}
 #| echo: false
-excerpt(experiment.sensitivity)
+excerpt(experiment.sensitivity, lines=[(5, 8), (18, 19)], digest="f343ebfc527c")
 ```
 
 ```{python}

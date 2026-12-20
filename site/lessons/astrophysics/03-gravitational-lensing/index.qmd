@@ -22,7 +22,7 @@ lesson:
   preview: fig-images
   experiment: pbc.astrophysics.experiments.gravitational_lensing
   prerequisites:
-    lessons: [kepler-orbit, modified-gravity]
+    lessons: [kepler-orbit]
     outside:
       - "Geometry: small angles, and the angle a length subtends at a distance"
       - "Calculus: a definite integral with an integrable singularity at an end point, and a change of variable"
@@ -32,7 +32,7 @@ lesson:
 #| echo: false
 from pbc.astrophysics import lensing
 from pbc.astrophysics.experiments import gravitational_lensing as experiment
-from pbc.authoring import excerpt, lesson_header, reproduce_this
+from pbc.authoring import excerpt, lesson_header, reproduce_this, source_link
 
 result = experiment.run()
 lesson_header()
@@ -47,11 +47,9 @@ galaxy in front of a quasar splits it into several images, and a cluster of
 galaxies stretches the galaxies behind it into arcs.
 
 Lensing is used to weigh things that cannot otherwise be seen, which makes
-it important to know what it measures. This lesson computes the deflection
-exactly and checks the weak-field formula that astronomers use, builds the
-simplest lens, a point mass, and checks its images and magnifications by an
-independent computation, and then shows the limit of the method: a lensing
-light curve does not tell the mass of the lens on its own.
+it important to know what it measures. When a star brightens for a few weeks
+because another star passes in front of it, does the shape of the
+brightening tell the mass of the star in front?
 
 ## Assumptions
 
@@ -237,7 +235,7 @@ excerpt(experiment, region="deflection")
 ```{python}
 #| label: deflection-run
 #| echo: false
-excerpt(experiment.deflection_scan)
+excerpt(experiment.deflection_scan, lines=(5, 9), digest="2602a9c38018")
 ```
 
 ```{python}
@@ -247,17 +245,17 @@ result.table("deflection")
 ```
 
 ```{python}
-#| echo: false
-excerpt(experiment.draw_deflection)
-```
-
-```{python}
 #| label: fig-deflection
 #| echo: false
 #| fig-cap: "The exact deflection approaches the weak-field formula 4m/b far from the mass and lies above it close in; what remains, scaled by the square of b/m, approaches the predicted coefficient of the next term. The Newtonian turn is half."
 #| fig-alt: "Two stacked panels. Top: log-log plot of the deflection against the impact parameter in units of m. Open circles, the exact deflection, lie on a dashed straight line, the weak-field formula, except at the smallest impact parameter where they lie above it; a dotted line, the Newtonian turn, runs parallel at half the height. Bottom: the scaled remainder against the impact parameter on a log axis; square markers fall from high values at small impact parameters onto a dashed horizontal line, the predicted coefficient."
 #| fig-status: simulated
 result.show("fig-deflection")
+```
+
+```{python}
+#| echo: false
+source_link(experiment.draw_deflection, figure=True)
 ```
 
 [The exact deflection converges to the weak-field formula $4GM/(c^2 b)$ as
@@ -288,7 +286,7 @@ excerpt(experiment, region="images")
 ```{python}
 #| label: images-run
 #| echo: false
-excerpt(experiment.images_run)
+excerpt(experiment.images_run, lines=(5, 12), digest="cc09605f49d4")
 ```
 
 ```{python}
@@ -298,17 +296,17 @@ result.table("images")
 ```
 
 ```{python}
-#| echo: false
-excerpt(experiment.draw_images)
-```
-
-```{python}
 #| label: fig-images
 #| echo: false
 #| fig-cap: "Inverse ray shooting turns a small circular source behind a point lens into two arcs near the Einstein ring, one outside it on the source's side and a smaller one inside on the other side, centred where the lens equation puts the images."
 #| fig-alt: "A square map of the sky in Einstein radii. A dashed circle of radius one is the Einstein ring, a cross at the centre the lens. A small dotted circle a little to the right of the lens is where the source would appear without the lens. Two grey arcs are the cells whose rays hit the source: a larger one just outside the ring on the right and a thinner one just inside the ring on the left, each bent along the ring. An x marker sits in the middle of each arc."
 #| fig-status: simulated
 result.show("fig-images")
+```
+
+```{python}
+#| echo: false
+source_link(experiment.draw_images, figure=True)
 ```
 
 [The magnification measured by inverse ray shooting agrees with the average
@@ -329,6 +327,12 @@ Three point lenses of very different mass lie at different distances in
 front of a source at eight kiloparsecs, each moving across the line of sight
 at the speed that gives an Einstein time of thirty days.
 
+The light curve depends on $u_0$, $t_0$, and $t_E$ only, so once the three
+Einstein times are equal, the three curves are equal by construction: the
+function that computes them receives nothing else. The figure cannot show
+them differing. What the run shows is in the table: three very different
+Einstein radii, rings, and speeds that all give the same thirty days.
+
 ```{python}
 #| echo: false
 excerpt(experiment, region="degeneracy")
@@ -337,7 +341,7 @@ excerpt(experiment, region="degeneracy")
 ```{python}
 #| label: degeneracy-run
 #| echo: false
-excerpt(experiment.degeneracy)
+excerpt(experiment.degeneracy, lines=(5, 23), digest="74855b1b9bc7")
 ```
 
 ```{python}
@@ -347,17 +351,17 @@ result.table("degeneracy")
 ```
 
 ```{python}
-#| echo: false
-excerpt(experiment.draw_light_curves)
-```
-
-```{python}
 #| label: fig-light-curves
 #| echo: false
 #| fig-cap: "Three lenses whose masses differ by a factor of twenty produce the same microlensing light curve, because the curve depends on them only through the Einstein time."
 #| fig-alt: "Magnification against time from the closest approach in days. A single symmetric peak rises from near one on both sides to a maximum at time zero. Three curves, one per lens, drawn solid, dashed with circles, and dotted with squares, lie exactly on top of one another."
 #| fig-status: simulated
 result.show("fig-light-curves")
+```
+
+```{python}
+#| echo: false
+source_link(experiment.draw_light_curves, figure=True)
 ```
 
 [Point lenses of different mass, distance, and speed with the same Einstein

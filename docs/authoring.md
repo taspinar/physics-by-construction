@@ -1258,12 +1258,15 @@ example of: a legend of four or more entries (under the plot), a family of
 more than five curves, and semi-log axes. Each figure passed a gate of its
 own: 9 CSS px or more at 320 px, 3:1 for every line, no legend or label
 over the data at 320 px, and the same data, axis scales, limits and
-axis-label words before and after. Four did not pass and keep their form:
+axis-label words before and after. Four did not pass and kept their form:
 a four-panel grid with offset tick labels (`fig-pendulum-energy`), a line
 drawn as white dashes inside another by design (`fig-proved-energy-growth`),
 a finite-element field beside a line panel (`fig-plate`), and paths at
 equal aspect whose automatic limits follow the panel's shape, so stacking
-changed them (`fig-pythagorean`). The language
+changed them (`fig-pythagorean`). F160 batch B08 (Issue #741) redrew the
+last two: the field stacked over its line panel with a diverging map,
+and the paths stacked in boxes fitted to them, so their limits stay the
+extent of the data. The language
 changes how a figure is drawn, never a value or a series. Out of the
 rollout, until the owner has reviewed a representative example: error
 bars, bars and histograms of their own, bands, scatter, diverging maps,

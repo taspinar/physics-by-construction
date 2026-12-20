@@ -31,7 +31,7 @@ lesson:
 
 ```{python}
 #| echo: false
-from pbc.authoring import excerpt, lesson_header, reproduce_this
+from pbc.authoring import excerpt, lesson_header, reproduce_this, source_link
 from pbc.materials import elasticity
 from pbc.materials.experiments import elasticity_and_deformation as experiment
 
@@ -107,9 +107,15 @@ A bar hangs from its top at $x = 0$ and carries its own weight
 $q = \rho g A$ per length and a force $F$ at its free end $x = L$. The
 section at $x$ holds up everything below it,
 
+::: {.equation-pair}
 $$
-N(x) = F + q\,(L - x), \qquad \sigma(x) = \frac{F + q(L - x)}{A},
+N(x) = F + q\,(L - x),
 $$
+
+$$
+\sigma(x) = \frac{F + q(L - x)}{A},
+$$
+:::
 
 largest at the support. With $\sigma = E\,\mathrm du/\mathrm dx$ and
 $u(0) = 0$, integrating once gives the **closed form of the loaded bar**:
@@ -179,9 +185,15 @@ A uniform pull $\sigma_0$ on the right edge of a plate free to contract
 sideways gives the uniform state $\sigma_{xx} = \sigma_0$,
 $\sigma_{yy} = \tau_{xy} = 0$, and, fixed at $x = 0$ and at the origin,
 
+::: {.equation-pair}
 $$
-u_x = \frac{\sigma_0 x}{E}, \qquad u_y = -\frac{\nu\sigma_0 y}{E} .
+u_x = \frac{\sigma_0 x}{E},
 $$
+
+$$
+u_y = -\frac{\nu\sigma_0 y}{E} .
+$$
+:::
 
 ### Linear vector elements
 
@@ -296,7 +308,7 @@ excerpt(experiment, region="bar")
 ```{python}
 #| label: bar-run
 #| echo: false
-excerpt(experiment.bars)
+excerpt(experiment.bars, lines=(6, 35), digest="3fc319b9c7c8")
 ```
 
 ```{python}
@@ -319,17 +331,17 @@ the stress is largest at the support, `{python} result["top-stress"]` MPa,
 support balances the weight and the load to round-off.
 
 ```{python}
-#| echo: false
-excerpt(experiment.draw_bar)
-```
-
-```{python}
 #| label: fig-bar
 #| echo: false
 #| fig-cap: "Four linear elements give the hanging rod's displacement exactly at the nodes, and a stress constant on each element that crosses the true linear stress at the element's midpoint."
 #| fig-alt: "Two stacked panels against the distance from the support. Top, the displacement: a solid curve rising and bending slightly downward, with open circles joined by dashed straight segments lying on it at five nodes. Bottom, the stress: a solid straight line falling from the support to the free end, and a dashed staircase of four steps, each step crossing the line at its middle, where an open square marks it."
 #| fig-status: simulated
 result.show("fig-bar")
+```
+
+```{python}
+#| echo: false
+source_link(experiment.draw_bar, figure=True)
 ```
 
 Between the nodes the elements are straight, so the displacement is
@@ -349,7 +361,7 @@ excerpt(experiment, region="plate")
 ```{python}
 #| label: patch-run
 #| echo: false
-excerpt(experiment.patch)
+excerpt(experiment.patch, lines=(4, 23), digest="d1f6510abdd5")
 ```
 
 ```{python}
@@ -376,7 +388,7 @@ sideways everywhere and cannot at the wall:
 ```{python}
 #| label: clamped-run
 #| echo: false
-excerpt(experiment.clamped)
+excerpt(experiment.clamped, lines=(6, 17), digest="a5ffa0472e85")
 ```
 
 ```{python}
@@ -392,17 +404,17 @@ result.table("recovery")
 ```
 
 ```{python}
-#| echo: false
-excerpt(experiment.draw_plate)
-```
-
-```{python}
 #| label: fig-plate
 #| echo: false
 #| fig-cap: "The clamped edge stops the plate from contracting at the wall and raises the stress at its corners; within about one height of the wall the plate returns to the uniform state of free tension."
-#| fig-alt: "Two panels. Top: the plate drawn as a long rectangle in false colour, its shape exaggerated, attached to a thick vertical bar on the left that marks the clamped edge; a dotted outline shows the undeformed plate. The colour is uniform over most of the plate and changes only near the clamped edge, darker along the top and bottom edges there and brightest at its two corners; the stretched plate reaches past the outline at its right end. Bottom: the change of the plate's height, relative to its free value, against the distance from the clamp in units of the height, for three meshes with circles, squares, and triangles. The curves start well below one near the wall, rise steeply, overshoot one slightly, and settle on a dash-dotted horizontal line at one, the free contraction; the three meshes nearly coincide."
+#| fig-alt: "Two stacked panels, with the key under them. Top: the plate drawn as a long rectangle in false colour, its shape exaggerated, attached to a thick vertical bar on the left that marks the clamped edge; a dotted outline shows the undeformed plate. A colour bar above it runs from orange, below the free tension, through white, at it, to purple, above it. The plate is white over most of its length and changes colour only near the clamped edge: orange along the top and bottom edges there, purple at its two corners and faintly inside along the wall; the stretched plate reaches past the outline at its right end. Bottom: the change of the plate's height, relative to its free value, against the distance from the clamp in units of the height, for three meshes with circles, squares, and triangles. The curves start well below one near the wall, rise steeply, overshoot one slightly, and settle on a dash-dotted horizontal line at one, the free contraction; the three meshes nearly coincide."
 #| fig-status: simulated
 result.show("fig-plate")
+```
+
+```{python}
+#| echo: false
+source_link(experiment.draw_plate, figure=True)
 ```
 
 [The reactions of the clamped edge balance the applied load to round-off;
@@ -429,6 +441,17 @@ infinite stress at a corner where a clamped edge meets a free one, for
 $\nu > 0$]{.not-verified}. A real wall yields a little, and real steel
 yields plastically when the stress reaches its yield stress; near such a
 corner, the model of this lesson stops describing the material.
+
+Back to the three questions of the opening. How far a loaded part moves is
+the displacement the finite elements compute: the closed form at the
+nodes of the hanging rod, and the closed form of uniform tension in the
+plate held on rollers. Where the load is
+concentrated is at the support of the rod, and at the corners of the
+clamped edge, where the largest stress grew with every refinement of the
+mesh. How much the holding matters is what the recovery table shows: the
+change of the plate's height is back at its free value within about one
+height of the clamp. The lesson on stress-strain measurements sets this
+straight line beside the measured curve of a real metal.
 
 ## Limits {#limits}
 

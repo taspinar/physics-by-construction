@@ -33,7 +33,7 @@ lesson:
 
 ```{python}
 #| echo: false
-from pbc.authoring import data_card, excerpt, lesson_header, reproduce_this
+from pbc.authoring import data_card, excerpt, lesson_header, reproduce_this, source_link
 from pbc.data.reference import srm660c
 from pbc.materials import diffraction
 from pbc.materials.experiments import xray_diffraction_lab as experiment
@@ -57,6 +57,27 @@ laboratories calibrate their instruments with it. Does one lattice
 parameter place every measured peak? How well does a simple analysis that a
 course can repeat measure it? And does it agree with the certified value,
 within the certificate's uncertainty?
+
+## A first look
+
+The pattern of one specimen, as the record gives it, before anything is
+fitted:
+
+```{python}
+#| label: fig-pattern
+#| echo: false
+#| fig-cap: "One specimen of the standard, scanned in windows around its reflections: every measured peak sits under a line that Bragg's law draws for one lattice parameter, the certified one. The peaks at high angle are split into the doublet of the two copper lines."
+#| fig-alt: "Intensity on a logarithmic axis against the scattering angle from about twenty to one hundred and fifty degrees. Twenty-four separate narrow scan segments, each a sharp peak on a flat background; the peaks become lower towards high angles, and from about ninety degrees on each segment shows two peaks side by side, the second about half as high. Above the data, a row of short vertical tick marks, one above each segment, labelled with three-digit indices at every third mark."
+#| fig-status: processed
+#| fig-dataset: nist-srm660c-lab6
+#| fig-artifact: processed-measured
+result.show("fig-pattern")
+```
+
+```{python}
+#| echo: false
+source_link(experiment.draw_pattern, figure=True)
+```
 
 ## Assumptions
 
@@ -225,7 +246,7 @@ once with a displaced specimen.
 ```{python}
 #| label: method-check-run
 #| echo: false
-excerpt(experiment.method_check)
+excerpt(experiment.method_check, lines=(7, 26), digest="ccf7fa11a70f")
 ```
 
 ```{python}
@@ -265,21 +286,7 @@ modify them elsewhere; the card gives the attribution, and every figure
 carries it. The samples are the record's values, converted from its
 crystallographic files to CSV without change.
 
-```{python}
-#| echo: false
-excerpt(experiment.draw_pattern)
-```
-
-```{python}
-#| label: fig-pattern
-#| echo: false
-#| fig-cap: "One specimen of the standard, scanned in windows around its reflections: every measured peak sits under a line that Bragg's law draws for one lattice parameter, the certified one. The peaks at high angle are split into the doublet of the two copper lines."
-#| fig-alt: "Intensity on a logarithmic axis against the scattering angle from about twenty to one hundred and fifty degrees. Twenty-four separate narrow scan segments, each a sharp peak on a flat background; the peaks become lower towards high angles, and from about ninety degrees on each segment shows two peaks side by side, the second about half as high. Above the data, a row of short vertical tick marks, one above each segment, labelled with three-digit indices at every third mark."
-#| fig-status: processed
-#| fig-dataset: nist-srm660c-lab6
-#| fig-artifact: processed-measured
-result.show("fig-pattern")
-```
+The figure under "A first look" above shows the pattern of one of them.
 
 The table gives the fitted $\mathrm{K}\alpha_1$ position of every reflection of the same
 specimen, the spacing Bragg's law gives for it, and the lattice parameter
@@ -305,10 +312,18 @@ certificate, as the next sections show.
 
 ### One reflection, fitted
 
+The figure cuts each window down to the peak and its $\mathrm{K}\alpha_2$
+with a margin, evaluates the fitted doublet there, and divides both
+residuals by the counting error:
+
 ```{python}
 #| echo: false
-excerpt(experiment.draw_peaks)
+excerpt(experiment.draw_peaks, lines=[(15, 24), (66, 66), (74, 74)], digest="8e0ca04748a8")
 ```
+
+If the profile had the shape of the instrument's peaks, the residuals
+below each peak would scatter about zero, mostly within about two counting
+errors.
 
 ```{python}
 #| label: fig-peaks
@@ -350,11 +365,6 @@ errors of the positions allow. The drift with the angle is the signature of
 errors that vanish at $\theta = 90°$, and the extrapolation removes them:
 
 ```{python}
-#| echo: false
-excerpt(experiment.draw_extrapolation)
-```
-
-```{python}
 #| label: fig-extrapolation
 #| echo: false
 #| fig-cap: "The lattice parameter of each reflection above sixty degrees of one specimen falls on a straight line against the Nelson–Riley function, and NIST's model analysed the same way falls on the same line. Both lines meet the axis well below NIST's own value and the certified value."
@@ -363,6 +373,11 @@ excerpt(experiment.draw_extrapolation)
 #| fig-dataset: nist-srm660c-lab6
 #| fig-artifact: processed-measured
 result.show("fig-extrapolation")
+```
+
+```{python}
+#| echo: false
+source_link(experiment.draw_extrapolation, figure=True)
 ```
 
 [The `{python} result["used"]` reflections of the shown specimen above
@@ -381,11 +396,6 @@ counting noise. Whether they do is the next question.
 The same analysis on every specimen gives
 
 ```{python}
-#| echo: false
-excerpt(experiment.draw_specimens)
-```
-
-```{python}
 #| label: fig-specimens
 #| echo: false
 #| fig-cap: "Left, the extrapolated lattice parameter of every specimen: the measurement and NIST's model analysed the same way agree specimen by specimen, and both lie well below NIST's own refinement and the certified band. Right, the slope of each specimen's line follows the specimen displacement NIST refined for it, steeper than the first-order formula."
@@ -394,6 +404,11 @@ excerpt(experiment.draw_specimens)
 #| fig-dataset: nist-srm660c-lab6
 #| fig-artifact: processed-measured
 result.show("fig-specimens")
+```
+
+```{python}
+#| echo: false
+source_link(experiment.draw_specimens, figure=True)
 ```
 
 [Over the `{python} result["specimens"]` specimens the extrapolated $a$ is
@@ -408,7 +423,14 @@ evidence="fig-specimens nist-srm660c-lab6"}
 That standard error of the mean assumes that the twenty specimens scatter
 independently. They come in pairs, a and b, from ten bottles of the
 standard, and the two specimens of one bottle could share an error. The
-pairs can be compared with each other:
+pairs can be compared with each other, by the correlation of the a and b
+specimens and by the scatter between the bottle means against that within
+them:
+
+```{python}
+#| echo: false
+excerpt(experiment.bottle_check, lines=(11, 25), digest="b1df76cd0136")
+```
 
 ```{python}
 #| label: bottle-check
@@ -437,6 +459,11 @@ The standard error of one intercept assumes independent scatter too, of
 the points about the line. The residuals of each line can be checked
 for that by the autocorrelation of neighbours in the order of the angle,
 and NIST's model gives a control that has no counting noise at all:
+
+```{python}
+#| echo: false
+excerpt(experiment.error_check, lines=(9, 40), digest="b6ab0e47751a")
+```
 
 ```{python}
 #| label: error-check
@@ -476,7 +503,15 @@ this difference is not counting noise alone, and its standard error over
 the specimens is the honest measure of it. The spread of the
 extrapolated $a$ over the specimens, `{python} result["a-sd-ppm"]` ppm, is
 larger, and the model spreads as much: it is a property of the specimens,
-not of the counting. The right panel shows where it comes from.
+not of the counting. The right panel shows where it comes from: the
+slope of each specimen's line against the displacement function, set
+against the displacement NIST refined for that specimen.
+
+```{python}
+#| echo: false
+excerpt(experiment.displacement_slopes)
+```
+
 [The slope of each specimen's line against $\cos^2\theta/\sin\theta$
 follows the displacement NIST refined for that specimen with a correlation
 of `{python} result["slope-correlation"]`, at
@@ -525,7 +560,7 @@ whether to weight. Repeating it with other choices:
 
 ```{python}
 #| echo: false
-excerpt(experiment.sensitivity)
+excerpt(experiment.sensitivity, lines=(7, 17), digest="16a724590e06")
 ```
 
 ```{python}

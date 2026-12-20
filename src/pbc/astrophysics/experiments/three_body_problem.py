@@ -16,6 +16,7 @@ from functools import partial
 import matplotlib.pyplot as plt
 import numpy as np
 from matplotlib.figure import Figure
+from matplotlib.ticker import MaxNLocator
 
 from pbc.astrophysics.three_body import (
     adaptive,
@@ -30,7 +31,7 @@ from pbc.astrophysics.three_body import (
 )
 from pbc.authoring import FIGURE_COLOURS
 from pbc.experiment import Experiment, main
-from pbc.figure_language import LINE, MUTED, TEXT, figsize, figure_style, finish
+from pbc.figure_language import LINE, MUTED, TEXT, WIDTH, figsize, figure_style, finish
 from pbc.mechanics.dynamics import State, simulate
 from pbc.mechanics.integrators import rk4_step
 from pbc.mechanics.nbody import angular_momentum, gravity, total_energy
@@ -256,8 +257,8 @@ def pythagorean_runs(experiment: Experiment):
 
 def divergence(experiment: Experiment, times, runs):
     """The times at which the run at the tighter tolerance, and the run
-    from the moved start, first differ from the reference run by 1e-6,
-    1e-3, and 0.1; record the table and return the two separations."""
+    from the moved start, first differ from the reference run by 1e-4,
+    1e-2, and 0.1; record the table and return the two separations."""
     reference = runs[0]
     separations = [np.max(np.abs(run.x - reference.x), axis=1) for run in runs[1:]]
     thresholds = [1e-4, 1e-2, 1e-1]
@@ -288,42 +289,47 @@ def divergence(experiment: Experiment, times, runs):
 
 def draw_pythagorean(times, run) -> Figure:
     """The paths of the three bodies of the Pythagorean problem in two
-    stretches of time: the first encounters, from the start (filled
-    markers), and the escape, to the end (open markers)."""
+    stretches of time, stacked: the first encounters, from the start (filled
+    markers), and the escape, to the end (open markers). Each panel has equal
+    scales on its two axes, and its limits are the extent of its paths."""
     bodies = unstack(run.x, 3)
     stretches = ((0.0, 20.0, 0), (50.0, until, -1))
-    fig, axes = plt.subplots(1, 2, figsize=(6.4, 3.6))
     styles = ("-", "--", ":")
     markers = ("o", "s", "^")
-    for ax, (begin, end, mark) in zip(axes, stretches, strict=True):
-        inside = (times >= begin) & (times <= end)
-        for k, (mass, line, marker) in enumerate(
-            zip((3, 4, 5), styles, markers, strict=True)
-        ):
-            ax.plot(
-                bodies[inside, k, 0],
-                bodies[inside, k, 1],
-                color=FIGURE_COLOURS[k],
-                linestyle=line,
-                linewidth=0.8,
-                label=f"mass {mass}",
-            )
-            ax.plot(
-                bodies[inside, k, 0][mark],
-                bodies[inside, k, 1][mark],
-                color=FIGURE_COLOURS[k],
-                marker=marker,
-                markersize=7,
-                markerfacecolor=None if mark == 0 else "white",
-                linestyle="",
-            )
-        ax.set_aspect("equal", adjustable="datalim")
-        ax.set_title(f"t from {begin:g} to {end:g}", fontsize="small")
-        ax.set_xlabel("x (units of the problem)")
-    axes[0].set_ylabel("y (units of the problem)")
-    axes[0].legend(fontsize="small", loc="upper left")
-    fig.tight_layout()
-    return fig
+    with figure_style():
+        fig, axes = plt.subplots(2, 1, figsize=(WIDTH, 7.4), height_ratios=(1.0, 1.3))
+        for ax, (begin, end, mark) in zip(axes, stretches, strict=True):
+            inside = (times >= begin) & (times <= end)
+            for k, (mass, line, marker) in enumerate(
+                zip((3, 4, 5), styles, markers, strict=True)
+            ):
+                ax.plot(
+                    bodies[inside, k, 0],
+                    bodies[inside, k, 1],
+                    color=FIGURE_COLOURS[k],
+                    linestyle=line,
+                    linewidth=LINE["guide"],
+                    label=f"mass {mass}",
+                )
+                ax.plot(
+                    bodies[inside, k, 0][mark],
+                    bodies[inside, k, 1][mark],
+                    color=FIGURE_COLOURS[k],
+                    marker=marker,
+                    markersize=7,
+                    markerfacecolor=None if mark == 0 else "white",
+                    linestyle="",
+                )
+            # Equal scales, with the box fitted to the paths: the limits stay
+            # the extent of the data, never stretched to fill the panel.
+            ax.set_aspect("equal", adjustable="box")
+            ax.set_title(f"t from {begin:g} to {end:g}")
+            ax.set_xlabel("x (units of the problem)")
+            ax.set_ylabel("y (units of the problem)")
+        axes[0].legend(loc="upper left")
+        # The late panel is narrow: three ticks keep its labels apart.
+        axes[1].xaxis.set_major_locator(MaxNLocator(3))
+    return finish(fig)
 
 
 def draw_divergence(times, runs, separations) -> Figure:
@@ -354,7 +360,7 @@ def draw_divergence(times, runs, separations) -> Figure:
             label="relative energy error, reference run",
         )
         ax.set_xlabel("time (units of the problem)")
-        ax.set_ylabel("largest coordinate\ndifference, energy error")
+        ax.set_ylabel("coordinate difference (units\nof length), energy error (ratio)")
         # Three long names over the curves: under the plot, in one column.
         fig.legend(loc="outside lower center", ncols=1)
     return finish(fig)

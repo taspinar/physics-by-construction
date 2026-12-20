@@ -33,7 +33,7 @@ lesson:
 
 ```{python}
 #| echo: false
-from pbc.authoring import data_card, excerpt, lesson_header, reproduce_this
+from pbc.authoring import data_card, excerpt, lesson_header, reproduce_this, source_link
 from pbc.astrophysics import rotation_curves
 from pbc.astrophysics.experiments import galaxy_rotation_curves as experiment
 from pbc.data.reference import sparc_rotmod
@@ -55,6 +55,32 @@ that their gas and stars would give, and asks: can the gas and stars
 alone produce the measured speeds, for any mass of the stars? If not, how
 much more mass does a fit need, where, and how sure is that once the
 uncertainties that the files leave out are taken in?
+
+## A first look
+
+Before any model, here are the five curves as the files give them.
+
+```{python}
+#| label: fig-curves
+#| echo: false
+#| fig-cap: "In all five galaxies the measured speed rises and then stays roughly level, while the speed that the team computed for the stars at a mass-to-light ratio of one falls off beyond a few kiloparsecs and that of the gas stays low."
+#| fig-alt: "Five small panels of circular speed against radius, one per galaxy, and a key in the sixth cell. In each, black points with error bars rise steeply near the centre and then run roughly level to the last radius. A dash-dotted curve for the stars rises with them, peaks, and falls away; a dotted curve for the gas stays low and roughly level. In the barred galaxy the stars' curve peaks far above the innermost measured points; in the dwarf the gas lies above the stars."
+#| fig-status: processed
+#| fig-dataset: sparc-rotation-curves
+#| fig-artifact: processed-measured
+result.show("fig-curves")
+```
+
+```{python}
+#| echo: false
+source_link(experiment.draw_curves, figure=True)
+```
+
+The points are the files' `Vobs` with one `errV`; the dotted and
+dash-dotted curves are the team's models, drawn apart from them. Nothing
+is fitted here. Far out, where little light is left, the measured speeds do
+not fall the way the opening expected. Where the curves come from, and what
+the files leave out, is set out below, under "The measurement".
 
 ## Assumptions
 
@@ -85,9 +111,15 @@ outside the orbit pulls equally in all directions and adds nothing, and a
 shell inside it pulls as if its mass sat at the centre. Then only the mass
 inside the orbit counts:
 
+::: {.equation-pair}
 $$
-v^2(r) = \frac{G\,M(<r)}{r}, \qquad M(<r) = \int_0^r 4\pi s^2 \rho(s)\,ds .
+v^2(r) = \frac{G\,M(<r)}{r},
 $$
+
+$$
+M(<r) = \int_0^r 4\pi s^2 \rho(s)\,ds .
+$$
+:::
 
 This is the point-mass speed of the Kepler-orbit lesson with $M$ replaced
 by $M(<r)$. Beyond all the mass, $M(<r)$ is constant and $v$ falls as
@@ -184,6 +216,21 @@ chi-square has more than one valley.
 excerpt(sparc_rotmod.fit_mass_model)
 ```
 
+The maximum disk of the explanation, from the same module: the room each
+point leaves above the gas, divided by the stars' speed squared at
+$\Upsilon = 1$, at its smallest. The degeneracy of the last example fixes
+$\Upsilon$ on a grid and refits the halo at each value.
+
+```{python}
+#| echo: false
+excerpt(sparc_rotmod.maximum_disk)
+```
+
+```{python}
+#| echo: false
+excerpt(sparc_rotmod.stellar_profile)
+```
+
 The choices of the lab, made before it looks at the fits: the error floors,
 the scales of the speed and the distance that stand for the unknown
 inclination and distance, and the radius inside which the bar of one galaxy
@@ -208,7 +255,7 @@ numerically over its surface:
 ```{python}
 #| label: model-check-run
 #| echo: false
-excerpt(experiment.model_check)
+excerpt(experiment.model_check, lines=(10, 24), digest="368b645adf75")
 ```
 
 ```{python}
@@ -260,26 +307,9 @@ scope="the five committed Rotmod files of SPARC as released"
 evidence="record sparc-rotation-curves"} The files carry no inclination
 and no error of the distance; `errV` leaves both out.
 
-```{python}
-#| echo: false
-excerpt(experiment.draw_curves)
-```
-
-```{python}
-#| label: fig-curves
-#| echo: false
-#| fig-cap: "In all five galaxies the measured speed rises and then stays roughly level, while the speed that the team computed for the stars at a mass-to-light ratio of one falls off beyond a few kiloparsecs and that of the gas stays low."
-#| fig-alt: "Five small panels of circular speed against radius, one per galaxy, and a key in the sixth cell. In each, black points with error bars rise steeply near the centre and then run roughly level to the last radius. A dash-dotted curve for the stars rises with them, peaks, and falls away; a dotted curve for the gas stays low and roughly level. In the barred galaxy the stars' curve peaks far above the innermost measured points; in the dwarf the gas lies above the stars."
-#| fig-status: processed
-#| fig-dataset: sparc-rotation-curves
-#| fig-artifact: processed-measured
-result.show("fig-curves")
-```
-
-The points are the files' `Vobs` with one `errV`; the dotted and
-dash-dotted curves are the team's models, drawn apart from them. Nothing
-is fitted here. The stars at $\Upsilon = 1$ do not set the scale of the
-stars: $\Upsilon$ is what the fits look for.
+The figure under "A first look" above shows these five curves with the
+team's models of the gas and the stars. The stars at $\Upsilon = 1$ do not
+set the scale of the stars: $\Upsilon$ is what the fits look for.
 
 ### The baryons alone
 
@@ -318,11 +348,6 @@ dwarf [DDO 154]{.given} the fit pushes $\Upsilon$ to
 ### A halo
 
 ```{python}
-#| echo: false
-excerpt(experiment.draw_mass_models)
-```
-
-```{python}
 #| label: fig-mass-models
 #| echo: false
 #| fig-cap: "With the gas and stars alone the model falls away where the measured curves stay flat; with a halo of either shape it follows the spiral within its errors over most of the radius. In the gas-rich dwarf the cusp lies above the innermost points, the core does not."
@@ -331,6 +356,11 @@ excerpt(experiment.draw_mass_models)
 #| fig-dataset: sparc-rotation-curves
 #| fig-artifact: processed-measured
 result.show("fig-mass-models")
+```
+
+```{python}
+#| echo: false
+source_link(experiment.draw_mass_models, figure=True)
 ```
 
 [With a halo of either shape, [NGC 3198]{.given} and
@@ -356,6 +386,11 @@ model that describes a curve to within its errors would leave residuals
 that change sign from one point to the next, uncorrelated. The last column
 of the fit table tests it: the correlation of each normalised residual
 with the next point's.
+
+```{python}
+#| echo: false
+excerpt(experiment.neighbour_correlation)
+```
 
 [In all fifteen fits the correlation of neighbouring residuals is
 `{python} result["rho-low"]` to `{python} result["rho-high"]`, while
@@ -384,8 +419,20 @@ whole curve and its errors by one factor. The **distance**: the radii grow
 with it, and the light and the gas mass with its square, so the speeds of
 the baryons grow with its square root while `Vobs` stays. And a floor of
 **non-circular motion** and other per-point errors, which the lab adds in
-quadrature as a fraction of `Vobs`. Each is varied in turn and every fit
-redone:
+quadrature as a fraction of `Vobs`. The tilt and the distance are applied
+to a galaxy's record like this:
+
+```{python}
+#| echo: false
+excerpt(experiment.scaled_speed)
+```
+
+```{python}
+#| echo: false
+excerpt(experiment.at_distance)
+```
+
+Each is varied in turn and every fit redone:
 
 ```{python}
 #| echo: false
@@ -473,11 +520,6 @@ Every halo fit trades the stars' mass against the halo's.
 most clearly.
 
 ```{python}
-#| echo: false
-excerpt(experiment.draw_degeneracy)
-```
-
-```{python}
 #| label: fig-degeneracy
 #| echo: false
 #| fig-cap: "One spiral is fitted almost equally well by light stars in a heavy halo and by stars near the maximum disk in a lighter one; the chi-square of the best halo at each mass-to-light ratio has broad, shallow valleys whose positions depend on the halo's shape and on the error floor."
@@ -486,6 +528,11 @@ excerpt(experiment.draw_degeneracy)
 #| fig-dataset: sparc-rotation-curves
 #| fig-artifact: processed-measured
 result.show("fig-degeneracy")
+```
+
+```{python}
+#| echo: false
+source_link(experiment.draw_degeneracy, figure=True)
 ```
 
 [The best fit with the cusp puts $\Upsilon$ at

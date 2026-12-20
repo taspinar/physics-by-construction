@@ -60,6 +60,24 @@ describe these dips? Which radius ratio, impact parameter, depth, and
 duration does it give, how well are they known, and what in the data does
 the model not explain?
 
+## The measurement
+
+Before any model, here is what the telescope recorded.
+
+```{python}
+#| label: fig-light-curve
+#| echo: false
+#| fig-cap: "The light curve as the file gives it: the star's flux every two minutes, flat apart from a dip once every orbit, with a gap in the middle of the sector and at its end where the file has no value. The cadences the pipeline flagged but gave a value are marked apart."
+#| fig-alt: "Two panels of flux in electrons per second against time in days. Top: almost four weeks of dense points along a flat band, with short dips to about one per cent below it at regular intervals, a gap of about four days in the middle and none after the last week; three crosses above the band mark flagged cadences. Bottom: two days of the same data with small error bars, the band interrupted by two U-shaped dips about a day apart."
+#| fig-status: calibrated
+#| fig-dataset: tess-exoplanet-light-curves
+result.show("fig-light-curve")
+```
+
+The points are the PDCSAP flux of the file, untouched: no value is changed,
+and the dips are visible without any model. Where the data come from, and
+which cadences the lab keeps, is set out below, under "The light curve".
+
 ## Assumptions
 
 1. **A dark disk on a circular orbit.** The planet is an opaque disk of
@@ -111,13 +129,15 @@ as the data show below, so a parabola is used.
 
 At the time $t$ the planet is at the projected distance
 
+::: {.equation-pair}
 $$
 d(t) = a\sqrt{\sin^2\phi + \cos^2 i\,\cos^2\phi},
-\qquad
-\phi = \frac{2\pi (t - t_0)}{P},
-\qquad
-\cos i = \frac{b}{a},
 $$
+
+$$
+\phi = \frac{2\pi (t - t_0)}{P},\quad \cos i = \frac{b}{a},
+$$
+:::
 
 from the star's centre, in stellar radii, with $t_0$ a mid-transit time and
 $P$ the period. The flux lost is the starlight that the planet's disk
@@ -140,11 +160,15 @@ The fit returns a covariance matrix $C$ of the five parameters. A quantity
 $g$ derived from them, such as the depth or the total duration, has the
 standard error
 
+::: {.equation-pair}
 $$
 \sigma_g = \sqrt{J\,C\,J^\mathsf{T}},
-\qquad
+$$
+
+$$
 J_k = \frac{\partial g}{\partial \theta_k},
 $$
+:::
 
 with the derivatives $J_k$ by central differences. Leaving out the
 off-diagonal terms of $C$, as if the parameters were independent, is only
@@ -207,7 +231,7 @@ and every figure carries the acknowledgement the archive asks for.
 
 ```{python}
 #| echo: false
-excerpt(experiment.cleaning)
+excerpt(experiment.cleaning, lines=(4, 7), digest="e27014348485")
 ```
 
 ```{python}
@@ -230,18 +254,8 @@ cadences is `{python} result["median-flux"]` electrons per second, and the
 median error the pipeline gives is `{python} result["median-error"]` parts
 per million of it.
 
-```{python}
-#| label: fig-light-curve
-#| echo: false
-#| fig-cap: "The light curve as the file gives it: the star's flux every two minutes, flat apart from a dip once every orbit, with a gap in the middle of the sector and at its end where the file has no value. The cadences the pipeline flagged but gave a value are marked apart."
-#| fig-alt: "Two panels of flux in electrons per second against time in days. Top: almost four weeks of dense points along a flat band, with short dips to about one per cent below it at regular intervals, a gap of about four days in the middle and none after the last week; three crosses above the band mark flagged cadences. Bottom: two days of the same data with small error bars, the band interrupted by two U-shaped dips about a day apart."
-#| fig-status: calibrated
-#| fig-dataset: tess-exoplanet-light-curves
-result.show("fig-light-curve")
-```
-
-The points are the PDCSAP flux of the file, untouched: no value is
-changed, and the dips are visible without any model. [The flux dips
+The figure under "The measurement" above shows these cadences: the PDCSAP
+flux of the file, untouched. [The flux dips
 `{python} result["dips"]` times in the kept cadences, about once every
 `{python} result["period"]` days.]{.claim type="observational"
 scope="runs of at least ten kept cadences more than half a per cent below the running median of half a day"
@@ -363,7 +377,7 @@ and only the residuals show that they mean little.
 
 ```{python}
 #| echo: false
-excerpt(experiment.geometry_table)
+excerpt(experiment.geometry_table, lines=(5, 16), digest="be966466eb20")
 ```
 
 ```{python}
@@ -435,7 +449,7 @@ this lab does not measure.
 
 ```{python}
 #| echo: false
-excerpt(experiment.sensitivity_table)
+excerpt(experiment.sensitivity_table, lines=(5, 14), digest="98b1d64b5ade")
 ```
 
 ```{python}

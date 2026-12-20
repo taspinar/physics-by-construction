@@ -16,6 +16,7 @@ from functools import partial
 
 import matplotlib.pyplot as plt
 import numpy as np
+from matplotlib.colors import TwoSlopeNorm
 from matplotlib.figure import Figure
 from matplotlib.ticker import MaxNLocator
 from matplotlib.tri import Triangulation
@@ -24,7 +25,7 @@ from pbc.authoring import FIGURE_COLOURS
 from pbc.experiment import Experiment, main
 from pbc.fem.assembly import solve
 from pbc.fem.mesh import rectangle
-from pbc.figure_language import figsize, figure_style, finish
+from pbc.figure_language import DIVERGING, LINE, figsize, figure_style, finish
 from pbc.materials.elasticity import (
     bar_displacement,
     bar_load,
@@ -279,65 +280,70 @@ def clamped(experiment: Experiment):
 
 
 def draw_plate(profiles) -> Figure:
-    """The clamped plate deformed, with sigma_xx in false colour, and the
-    recovery of the free contraction with the distance from the clamp."""
+    """The clamped plate deformed, with sigma_xx in false colour on a
+    diverging map centred on one (the free tension), and the recovery of the
+    free contraction with the distance from the clamp."""
     mesh, result = plate(64, clamped_supports)
     scale = 0.2 * HEIGHT / np.max(np.abs(result.u))  # exaggerate the shape
     moved = mesh.nodes + scale * result.u
-    fig, (top, bottom) = plt.subplots(
-        2, 1, figsize=(6.6, 5.4), gridspec_kw={"height_ratios": [1.1, 1]}
-    )
-    image = top.tripcolor(
-        Triangulation(100 * moved[:, 0], 100 * moved[:, 1], mesh.triangles),
-        result.stress[:, 0] / SIGMA,
-        cmap="viridis",
-        shading="flat",
-        vmin=0.9,
-        vmax=1.1,
-    )
-    top.plot(
-        100 * np.array([0, WIDTH, WIDTH, 0, 0]),
-        100 * np.array([0, 0, HEIGHT, HEIGHT, 0]),
-        color=FIGURE_COLOURS[2],
-        linestyle=":",
-        linewidth=1,
-        label="undeformed outline",
-    )
-    top.axvline(0, color=FIGURE_COLOURS[1], linewidth=3, label="clamped edge")
-    top.set_aspect("equal")
-    top.set_xlabel("x (cm); displacements exaggerated")
-    top.set_ylabel("y (cm)")
-    top.legend(fontsize="small", loc="upper right", bbox_to_anchor=(1.0, 1.45), ncol=2)
-    bar = fig.colorbar(
-        image, ax=top, orientation="vertical", fraction=0.04, extend="both"
-    )
-    bar.set_label("sigma_xx / sigma (false colour)")
-    markers = ("o", "s", "^")
-    styles = ("-", "--", ":")
-    for cells, profile, marker, style in zip(
-        clamped_meshes, profiles, markers, styles, strict=True
-    ):
-        bottom.plot(
-            distances,
-            profile,
-            marker=marker,
-            linestyle=style,
-            color=FIGURE_COLOURS[0],
-            markerfacecolor="none",
-            label=f"clamped, {cells} cells along the width",
+    with figure_style():
+        fig, (top, bottom) = plt.subplots(
+            2,
+            1,
+            figsize=figsize("pair", legend=6),
+            height_ratios=(0.55, 1.0),
         )
-    bottom.axhline(
-        1.0,
-        color=FIGURE_COLOURS[2],
-        linestyle="-.",
-        label="free contraction (rollers, closed form)",
-    )
-    bottom.set_xlabel("distance from the clamp (units of the height H)")
-    bottom.set_ylabel("change of height / (-nu sigma H / E)")
-    bottom.set_ylim(0, 1.1)
-    bottom.legend(fontsize="small", loc="lower right")
-    fig.tight_layout()
-    return fig
+        image = top.tripcolor(
+            Triangulation(100 * moved[:, 0], 100 * moved[:, 1], mesh.triangles),
+            result.stress[:, 0] / SIGMA,
+            cmap=DIVERGING,
+            shading="flat",
+            norm=TwoSlopeNorm(vcenter=1.0, vmin=0.9, vmax=1.1),
+        )
+        top.plot(
+            100 * np.array([0, WIDTH, WIDTH, 0, 0]),
+            100 * np.array([0, 0, HEIGHT, HEIGHT, 0]),
+            color=FIGURE_COLOURS[2],
+            linestyle=":",
+            linewidth=LINE["guide"],
+            label="undeformed outline",
+        )
+        top.axvline(0, color=FIGURE_COLOURS[1], linewidth=3, label="clamped edge")
+        top.set_aspect("equal")
+        top.set_xlabel("x (cm); displacements exaggerated")
+        top.set_ylabel("y (cm)")
+        bar = fig.colorbar(
+            image, ax=top, orientation="horizontal", location="top", extend="both"
+        )
+        bar.set_label("sigma_xx / sigma (false colour)")
+        bar.set_ticks([0.9, 1.0, 1.1])
+        markers = ("o", "s", "^")
+        styles = ("-", "--", ":")
+        for cells, profile, marker, style in zip(
+            clamped_meshes, profiles, markers, styles, strict=True
+        ):
+            bottom.plot(
+                distances,
+                profile,
+                marker=marker,
+                linestyle=style,
+                color=FIGURE_COLOURS[0],
+                markerfacecolor="none",
+                label=f"clamped, {cells} cells along the width",
+            )
+        bottom.axhline(
+            1.0,
+            color=FIGURE_COLOURS[2],
+            linestyle="-.",
+            linewidth=LINE["guide"],
+            label="free contraction (rollers, closed form)",
+        )
+        bottom.set_xlabel("distance from the clamp\n(units of the height H)")
+        bottom.set_ylabel("change of height\n/ (-nu sigma H / E)")
+        bottom.set_ylim(0, 1.1)
+        # Six entries from the two panels: under the plot, in one column.
+        fig.legend(loc="outside lower center", ncols=1)
+    return finish(fig)
 
 
 def two_materials():
