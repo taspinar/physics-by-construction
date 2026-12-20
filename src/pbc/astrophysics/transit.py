@@ -192,7 +192,7 @@ def transit_orbit(
     """Integrate the planet's orbit about the star (DOP853) from ``before``
     radians ahead of mid-transit, and locate the contacts.
 
-    ``a`` and ``radius`` (the star's) share one length unit, consistent with
+    ``a`` and the star's ``radius`` share one length unit, consistent with
     ``gm`` and the times ``t``. Returns the times, the projected separation
     in stellar radii at them, and the contact times: ``"outer"`` where the
     separation crosses 1 + p and ``"inner"`` where it crosses 1 - p, with

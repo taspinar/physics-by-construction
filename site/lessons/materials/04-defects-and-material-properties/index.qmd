@@ -32,7 +32,7 @@ lesson:
 
 ```{python}
 #| echo: false
-from pbc.authoring import excerpt, lesson_header, reproduce_this
+from pbc.authoring import excerpt, lesson_header, reproduce_this, source_link
 from pbc.materials import defects
 from pbc.materials.experiments import defects_and_material_properties as experiment
 
@@ -95,11 +95,16 @@ first few vacancies. With Stirling's approximation
 $\ln n! \approx n\ln n - n$, the condition $\mathrm dG/\mathrm dn = 0$ reads
 $E_f = k_BT\ln((N - n)/n)$, so
 
+::: {.equation-pair}
 $$
-\frac{n}{N - n} = \mathrm e^{-E_f/k_BT}, \qquad
+\frac{n}{N - n} = \mathrm e^{-E_f/k_BT},
+$$
+
+$$
 c_v = \frac{n}{N} = \frac{\mathrm e^{-E_f/k_BT}}{1 + \mathrm e^{-E_f/k_BT}}
 \approx \mathrm e^{-E_f/k_BT} .
 $$
+:::
 
 A perfect crystal is not the state of lowest free energy at any temperature
 above zero: the first vacancies lower $G$ because they add more entropy
@@ -231,7 +236,7 @@ excerpt(experiment, region="setup")
 ```{python}
 #| label: vacancies-run
 #| echo: false
-excerpt(experiment.vacancies)
+excerpt(experiment.vacancies, lines=(5, 11), digest="822363e300bb")
 ```
 
 ```{python}
@@ -251,17 +256,17 @@ fraction rises steeply with temperature: at $T = 1000\ \mathrm K$ the
 vacancy fraction is $c_v$ = `{python} result["fraction-1000"]`.
 
 ```{python}
-#| echo: false
-excerpt(experiment.draw_free_energy)
-```
-
-```{python}
 #| label: fig-free-energy
 #| echo: false
 #| fig-cap: "The energy of the vacancies rises in proportion to their number and the entropy term falls; their sum, the free energy, has a shallow minimum at the closed-form number of vacancies."
 #| fig-alt: "Two panels against the number of vacancies, sharing the horizontal axis. Top: a dashed straight line rising, the energy; a dotted curve falling almost as a mirror image, the entropy term; and a solid curve between them that stays near zero. Bottom: the solid curve enlarged; it falls steeply from zero, reaches a broad minimum, and rises again; an open circle marks the exact minimum, and a dash-dotted vertical line at the closed-form number passes through it."
 #| fig-status: simulated
 result.show("fig-free-energy")
+```
+
+```{python}
+#| echo: false
+source_link(experiment.draw_free_energy, figure=True)
 ```
 
 The figure uses a smaller crystal at the same temperature, so that the
@@ -284,7 +289,7 @@ excerpt(experiment, region="walk")
 ```{python}
 #| label: walk-run
 #| echo: false
-excerpt(experiment.against_t1)
+excerpt(experiment.against_t1, lines=(6, 18), digest="d50a88226a0a")
 ```
 
 ```{python}
@@ -294,17 +299,17 @@ result.table("walk")
 ```
 
 ```{python}
-#| echo: false
-excerpt(experiment.draw_msd)
-```
-
-```{python}
 #| label: fig-msd
 #| echo: false
 #| fig-cap: "The vacancy hopping on the lattice and the walker of the thermodynamics course with the same step and mean time between steps spread at the same rate, the one predicted by the random-walk law."
 #| fig-alt: "The mean squared displacement against time. A dashed straight line through the origin, the prediction; open circles for the vacancy on the lattice and open squares for the walker of the thermodynamics course lie on it along its whole length."
 #| fig-status: simulated
 result.show("fig-msd")
+```
+
+```{python}
+#| echo: false
+source_link(experiment.draw_msd, figure=True)
 ```
 
 [The vacancy's diffusion coefficient on the square lattice, with
@@ -323,7 +328,7 @@ the coefficient, only the scatter.
 ```{python}
 #| label: arrhenius-run
 #| echo: false
-excerpt(experiment.arrhenius)
+excerpt(experiment.arrhenius, lines=[(5, 12), (22, 26)], digest="550ad9a08897")
 ```
 
 ```{python}
@@ -356,7 +361,7 @@ excerpt(experiment, region="exchange")
 ```{python}
 #| label: correlation-run
 #| echo: false
-excerpt(experiment.correlations)
+excerpt(experiment.correlations, lines=(6, 10), digest="655678762f2c")
 ```
 
 ```{python}
@@ -379,17 +384,17 @@ back into the vacancy just left cut an atom's mean squared displacement to
 less than half of what the same number of independent jumps would give.
 
 ```{python}
-#| echo: false
-excerpt(experiment.draw_arrhenius)
-```
-
-```{python}
 #| label: fig-arrhenius
 #| echo: false
 #| fig-cap: "The vacancy diffuses with the activation energy of migration; the atoms, which need a vacancy beside them and lose part of each jump to correlation, diffuse many orders of magnitude more slowly, with the activation energy of formation plus migration."
 #| fig-alt: "An Arrhenius plot, the diffusion coefficient on a log scale against one thousand over the temperature. A solid straight line falls gently, the vacancy, with open circles with error bars on it at four temperatures. A dashed straight line far below it falls much more steeply, the atoms, with open squares on it at the same temperatures."
 #| fig-status: simulated
 result.show("fig-arrhenius")
+```
+
+```{python}
+#| echo: false
+source_link(experiment.draw_arrhenius, figure=True)
 ```
 
 At $T = 1000\ \mathrm K$ the vacancy diffuses with $D_v$ =
@@ -400,17 +405,24 @@ standard error and smaller than the markers. The atoms' points combine the
 measured $f$ and $D_v$ with the closed-form $c_v$, which no simulation here
 measures.
 
+Back to the two questions of the opening. A crystal holds vacancies at any
+temperature above zero because the first ones add more configurational
+entropy than they cost in energy: the minimum of the free energy puts their
+fraction near $\mathrm e^{-E_f/k_BT}$. And an atom of the crystal moves only
+by trading places with a vacancy beside it, so it diffuses far more slowly
+than the vacancy, by the vacancy fraction, and more slowly still by the
+correlation factor, because its most likely next jump is straight back.
+
 ## Limits {#limits}
 
 - **A statistical estimate.** The diffusion coefficients and the
   correlation factor are Monte Carlo averages with a standard error. The
   comparison is within three standard errors with one fixed seed; another
   seed gives other numbers in the same range.
-- **Finite lattices and finite runs.** On a small periodic lattice the
-  vacancy returns to the atom it has just moved through its periodic
-  images, and the measured $f$ is too large; dividing the sum by the jumps
-  instead of taking its growth adds a further bias that falls with the
-  length of the run. The exercise below shows the first.
+- **Finite lattices and finite runs.** The measured $f$ depends on the
+  size of the periodic lattice, as the second exercise below asks you to
+  find out; dividing the sum by the jumps instead of taking its growth adds
+  a further bias that falls with the length of the run.
 - **Dilute, independent vacancies.** At high concentration vacancies meet,
   form pairs, and block each other; the formulas here hold only when
   $c_v \ll 1$.

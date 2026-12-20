@@ -362,46 +362,49 @@ def draw_arrhenius(ds, errors, f) -> Figure:
     """The Arrhenius plot of the vacancy's diffusion coefficient and of the
     atoms' self-diffusion coefficient f c_v D_v."""
     t = np.linspace(550, 1250, 100)
-    fig, ax = plt.subplots(figsize=(6.4, 4.0))
     vacancy_line = SPACING**2 * hop_rate(ATTEMPT, MIGRATION, kt(t))
     atoms_line = f * vacancy_fraction(FORMATION, kt(t)) * vacancy_line
     x_line, x = 1000 / t, 1000 / np.array(temperatures)
-    ax.semilogy(
-        x_line,
-        1e4 * vacancy_line,
-        color=FIGURE_COLOURS[0],
-        linestyle="-",
-        label="vacancy, Gamma a^2 (slope -E_m / k)",
-    )
-    ax.errorbar(
-        x,
-        1e4 * ds,
-        yerr=1e4 * errors,
-        fmt="o",
-        color=FIGURE_COLOURS[0],
-        markerfacecolor="none",
-        label="vacancy, measured on the lattice (one standard error)",
-    )
-    ax.semilogy(
-        x_line,
-        1e4 * atoms_line,
-        color=FIGURE_COLOURS[1],
-        linestyle="--",
-        label="atoms, f c_v Gamma a^2 (slope -(E_f + E_m) / k)",
-    )
-    ax.plot(
-        x,
-        1e4 * f * vacancy_fraction(FORMATION, kt(temperatures)) * ds,
-        "s",
-        color=FIGURE_COLOURS[1],
-        markerfacecolor="none",
-        label="atoms, measured f and D_v times c_v",
-    )
-    ax.set_xlabel("1000 / T (1/K)")
-    ax.set_ylabel("diffusion coefficient D (cm^2/s, log scale)")
-    ax.legend(fontsize="small", loc="lower left")
-    fig.tight_layout()
-    return fig
+    with figure_style():
+        fig, ax = plt.subplots(figsize=figsize("line", legend=8))
+        ax.semilogy(
+            x_line,
+            1e4 * vacancy_line,
+            color=FIGURE_COLOURS[0],
+            linestyle="-",
+            linewidth=LINE["model"],
+            label="vacancy, Gamma a^2\n(slope -E_m / k)",
+        )
+        ax.errorbar(
+            x,
+            1e4 * ds,
+            yerr=1e4 * errors,
+            fmt="o",
+            color=FIGURE_COLOURS[0],
+            markerfacecolor="none",
+            label="vacancy, measured on the lattice\n(one standard error)",
+        )
+        ax.semilogy(
+            x_line,
+            1e4 * atoms_line,
+            color=FIGURE_COLOURS[1],
+            linestyle="--",
+            linewidth=LINE["model"],
+            label="atoms, f c_v Gamma a^2\n(slope -(E_f + E_m) / k)",
+        )
+        ax.plot(
+            x,
+            1e4 * f * vacancy_fraction(FORMATION, kt(temperatures)) * ds,
+            "s",
+            color=FIGURE_COLOURS[1],
+            markerfacecolor="none",
+            label="atoms, measured f and D_v\ntimes c_v",
+        )
+        ax.set_xlabel("1000 / T (1/K)")
+        ax.set_ylabel("diffusion coefficient D\n(cm^2/s, log scale)")
+        # Four long names, each on two lines: under the plot, in one column.
+        fig.legend(loc="outside lower center", ncols=1)
+    return finish(fig)
 
 
 def vacancy_temperature(fraction: float) -> float:

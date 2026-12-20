@@ -32,29 +32,25 @@ lesson:
 #| echo: false
 from pbc.astrophysics import gravitational_waves
 from pbc.astrophysics.experiments import gravitational_wave_chirp as experiment
-from pbc.authoring import excerpt, lesson_header, reproduce_this
+from pbc.authoring import excerpt, lesson_header, reproduce_this, source_link
 
 result = experiment.run()
 lesson_header()
 ```
 
-The gravitational-wave strain lab of the mechanics course derives the chirp
-of two bodies spiralling together and fits it to the strain that the LIGO
-detectors measured. It checks the frequency of the chirp and leaves the
-amplitude free, because the fit needs only the shape. That lab is where the
-measurement is; this lesson does not show it again. The Lean lesson on the
-chirp law proves the algebra that leads from Kepler's third law and the
-radiated power to the closed form.
+Two black holes of some thirty solar masses each spiral towards each other,
+and a detector hundreds of megaparsecs away records a strain whose frequency
+and size rise as they close in. What can that wave tell about the two
+masses? To answer, this lesson builds the wave itself from the motion of the
+two bodies: their positions along a slowly shrinking orbit, turned into a
+strain by the **quadrupole formula** of general relativity, and compared
+with the closed forms of the chirp, its frequency, its phase, and its
+amplitude. The comparison does not come out exact, and the gap turns out to
+have a predicted size.
 
-This lesson builds the wave itself from the motion of the two bodies.
-Their positions are computed along a slowly shrinking orbit, the
-**quadrupole formula** of general relativity turns the motion of the masses
-into a strain, and the result is compared with the closed forms of the
-chirp: its frequency, its phase, and an amplitude that the lab did not need.
-The comparison does not come out exact, and the gap turns out to have a
-predicted size. The lesson then looks at the two polarisations of the wave,
-at binaries that the leading-order chirp cannot tell apart, and at where
-the model ends.
+The gravitational-wave strain lab of the mechanics course fits the chirp to
+the strain that the LIGO detectors measured; that lab is where the
+measurement is, and this lesson does not show it again.
 
 ## Assumptions
 
@@ -90,11 +86,15 @@ An observer at the distance $D$ in the direction $\mathbf n$ measures two
 independent strains, the **polarisations** $h_+$ and $h_\times$. With two
 unit vectors $\mathbf p$ and $\mathbf q$ across $\mathbf n$,
 
+::: {.equation-pair}
 $$
 h_+ = \frac{G}{c^4 D}\bigl(\ddot Q_{pp} - \ddot Q_{qq}\bigr),
-\qquad
+$$
+
+$$
 h_\times = \frac{2G}{c^4 D}\,\ddot Q_{pq} .
 $$
+:::
 
 A sphere that pulses has no quadrupole at all and sends no wave; two bodies
 on an orbit have one that turns with them. Because the pair
@@ -170,7 +170,8 @@ shrinks, so both gaps grow towards the end.
 The slowly shrinking circular orbit cannot be followed to the end. In
 general relativity a circular orbit of a small body about a black hole is
 unstable inside $a = 6GM/c^2$, the **innermost stable circular orbit**, and
-the body plunges in from there. For two comparable masses the boundary is
+the body plunges in from there; the relativistic-orbits lesson finds this
+boundary in the effective potential. For two comparable masses the boundary is
 not sharp and lies at a somewhat different separation, but this value is
 the usual place to stop a model of the inspiral; at that separation the wave frequency is
 
@@ -258,18 +259,13 @@ excerpt(experiment.waveform)
 ```{python}
 #| label: chirp-run
 #| echo: false
-excerpt(experiment.chirp_check)
+excerpt(experiment.chirp_check, lines=(8, 24), digest="7001ba95c637")
 ```
 
 ```{python}
 #| label: chirp-check
 #| echo: false
 result.table("chirp-check")
-```
-
-```{python}
-#| echo: false
-excerpt(experiment.draw_waveform)
 ```
 
 ```{python}
@@ -281,6 +277,11 @@ excerpt(experiment.draw_waveform)
 result.show("fig-waveform")
 ```
 
+```{python}
+#| echo: false
+source_link(experiment.draw_waveform, figure=True)
+```
+
 [The waveform computed from the motion of the two bodies by the quadrupole
 formula agrees with the closed forms of `pbc.mechanics.chirp`; the gaps that
 remain are the predicted first corrections for an orbit that shrinks during
@@ -290,23 +291,29 @@ scope="two bodies of 30 solar masses, circular orbit, quadrupole order, from 20 
 evidence="chirp-run chirp-check fig-waveform"}
 The amplitude gap divided by $\varepsilon^2$ stays within
 `{python} result["coefficient-spread"]` of
-$\tfrac{57}{32} =$ `{python} result["coefficient"]` all the way. The phase
-is checked in its two steps: twice the orbital phase differs from the
-closed-form phase by `{python} result["orbit-gap"]` radians, and the phase
-of the wave is ahead of twice the orbital phase, with a lead divided by
-$\varepsilon$ that stays within `{python} result["lead-spread"]` of
-$+\tfrac54$; at the innermost orbit the lead is
-`{python} result["lead-end"]` radians. The
+$\tfrac{57}{32} =$ `{python} result["coefficient"]` all the way. The
 slowness grows from `{python} result["eps-start"]` at the start to
 `{python} result["eps-end"]` at the innermost orbit, where the amplitude is
-off by `{python} result["amplitude-gap-end"]` and the phase by
-`{python} result["phase-gap-end"]` radians. The pair has the chirp mass
-`{python} result["chirp-mass"]` solar masses and reaches its innermost orbit
-after `{python} result["end"]` s, at `{python} result["isco"]` Hz; the
-closed form would put the coalescence at `{python} result["t-c"]` s. The
-`{python} result["left"]` ms between the two is what the closed form gives
-as the time left at that frequency, `{python} result["left-closed"]` ms: the
-end of the integration and the closed form agree. The peak strain is
+off by `{python} result["amplitude-gap-end"]`.
+
+The phase is checked in its two steps. Twice the orbital phase differs from
+the closed-form phase by `{python} result["orbit-gap"]` radians: the orbit
+turns as the closed form says. The phase of the wave is ahead of twice the
+orbital phase, with a lead divided by $\varepsilon$ that stays within
+`{python} result["lead-spread"]` of $+\tfrac54$; at the innermost orbit the
+lead is `{python} result["lead-end"]` radians. The phase gap against the
+closed form, counted from the start like the closed form, leaves out the
+small lead the wave already had at the start, so at the innermost orbit it is
+a little less, `{python} result["phase-gap-end"]` radians.
+
+The pair has the chirp mass `{python} result["chirp-mass"]` solar masses and
+reaches its innermost orbit after `{python} result["end"]` s, at
+`{python} result["isco"]` Hz; the closed form would put the coalescence at
+`{python} result["t-c"]` s. The integration thus leaves
+`{python} result["left"]` ms to the coalescence, and the time the closed form
+itself gives as left at that frequency is
+`{python} "the same" if result["left-closed"] == result["left"] else result["left-closed"] + " ms"`:
+the end of the integration and the closed form agree. The peak strain is
 `{python} result["peak-strain"]`, a relative change of length far smaller
 than any that a ruler could show; the strain lab shows how such a change is
 measured and what the noise does to it.
@@ -325,7 +332,7 @@ excerpt(experiment, region="inclinations")
 ```{python}
 #| label: inclination-run
 #| echo: false
-excerpt(experiment.inclination_scan)
+excerpt(experiment.inclination_scan, lines=(5, 23), digest="9d4fdd00c1a9")
 ```
 
 ```{python}
@@ -361,7 +368,7 @@ excerpt(experiment, region="same-chirp-mass")
 ```{python}
 #| label: same-run
 #| echo: false
-excerpt(experiment.same_chirp_mass)
+excerpt(experiment.same_chirp_mass, lines=(6, 21), digest="b570f5827adc")
 ```
 
 ```{python}
@@ -371,17 +378,17 @@ result.table("same-chirp-mass")
 ```
 
 ```{python}
-#| echo: false
-excerpt(experiment.draw_same_chirp_mass)
-```
-
-```{python}
 #| label: fig-same-chirp-mass
 #| echo: false
 #| fig-cap: "Three binaries with one chirp mass have one frequency track; they differ only in where the model ends, at the innermost stable orbit of each total mass."
 #| fig-alt: "Two stacked panels of wave frequency against time. Top, the whole record: three curves, solid, dashed, and dotted, lie on top of one another and rise ever faster; each ends with a hollow marker, a triangle lowest, a square higher, a circle at the top. Bottom, the last tenth of a second enlarged: the same single curve, with the triangle, the square, and the circle at successively later times and higher frequencies."
 #| fig-status: simulated
 result.show("fig-same-chirp-mass")
+```
+
+```{python}
+#| echo: false
+source_link(experiment.draw_same_chirp_mass, figure=True)
 ```
 
 [Binaries of different masses with the same chirp mass have the same
@@ -411,7 +418,7 @@ excerpt(experiment, region="band")
 ```{python}
 #| label: band-run
 #| echo: false
-excerpt(experiment.band)
+excerpt(experiment.band, lines=(5, 16), digest="052ef6a0c0f1")
 ```
 
 ```{python}

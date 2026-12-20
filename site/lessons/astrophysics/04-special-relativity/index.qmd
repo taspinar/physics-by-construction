@@ -34,7 +34,7 @@ lesson:
 #| echo: false
 from pbc.astrophysics import special_relativity
 from pbc.astrophysics.experiments import special_relativity as experiment
-from pbc.authoring import excerpt, lesson_header, reproduce_this
+from pbc.authoring import excerpt, lesson_header, reproduce_this, source_link
 
 result = experiment.run()
 lesson_header()
@@ -50,12 +50,11 @@ moment, how long a moving clock takes to tick, and how long a moving rod is.
 What they still agree on is the subject of this lesson. A quantity that every
 observer computes to the same value, an **invariant**, is the solid ground of
 the theory, and checking that it really is invariant is the first test of any
-relativistic calculation. The lesson builds the transformation between
-observers, confirms what it keeps, derives the strange effects from it by
-transforming events instead of quoting formulas, uses it to check a
-collision, and finally shows that at everyday speeds it gives back Newton's
-mechanics, which every later lesson of the course, from orbits to cosmology,
-relies on.
+relativistic calculation. The spacetime and its invariants are what the
+next two lessons of the course build on: the relativistic orbits and the
+expanding universe. At everyday speeds the same theory has Newton's
+mechanics as its limit, which is why the lessons that use Newton's orbits
+may do so.
 
 ## Assumptions
 
@@ -83,10 +82,15 @@ An **event** is a place at a time, $(t, x, y, z)$. Two observers, one of whom
 moves with velocity $\beta$ along $x$ relative to the other, give the same
 event different coordinates. The **Lorentz boost**
 
+::: {.equation-pair}
 $$
-t' = \gamma\,(t - \beta x),\qquad x' = \gamma\,(x - \beta t),\qquad
-y' = y,\quad z' = z,\qquad \gamma = \frac{1}{\sqrt{1 - \beta^2}}
+t' = \gamma\,(t - \beta x),\quad x' = \gamma\,(x - \beta t),
 $$
+
+$$
+y' = y,\quad z' = z,\quad \gamma = \frac{1}{\sqrt{1 - \beta^2}}
+$$
+:::
 
 is the transformation that keeps the speed of light the same in both frames.
 It keeps one more thing: the **interval** between two events,
@@ -226,7 +230,7 @@ excerpt(experiment, region="setup")
 ```{python}
 #| label: invariants-run
 #| echo: false
-excerpt(experiment.invariants)
+excerpt(experiment.invariants, lines=(6, 27), digest="ea05e963f2eb")
 ```
 
 ```{python}
@@ -235,9 +239,14 @@ excerpt(experiment.invariants)
 result.table("invariants")
 ```
 
+The figure's one calculation is the boost: each event is carried by the
+boosts of five speeds, and the axes of the moving frame are the lines
+$x = \beta t$ and $t = \beta x$. The rest of the drawing function is
+formatting.
+
 ```{python}
 #| echo: false
-excerpt(experiment.draw_spacetime)
+excerpt(experiment.draw_spacetime, lines=[(35, 49), (58, 66)], digest="a9f430241905")
 ```
 
 ```{python}
@@ -275,7 +284,7 @@ excerpt(experiment, region="dilation")
 ```{python}
 #| label: dilation-run
 #| echo: false
-excerpt(experiment.dilation)
+excerpt(experiment.dilation, lines=(6, 15), digest="dd53b78a54eb")
 ```
 
 ```{python}
@@ -309,7 +318,7 @@ excerpt(experiment, region="collision")
 ```{python}
 #| label: collision-run
 #| echo: false
-excerpt(experiment.collision)
+excerpt(experiment.collision, lines=(6, 32), digest="891e20721479")
 ```
 
 ```{python}
@@ -319,17 +328,17 @@ result.table("collision")
 ```
 
 ```{python}
-#| echo: false
-excerpt(experiment.draw_collision)
-```
-
-```{python}
 #| label: fig-collision
 #| echo: false
 #| fig-cap: "The relativistic momentum of the collision is conserved for every observer; Newton's momentum of the same collision changes by an amount that depends on who watches."
 #| fig-alt: "Line plot of the change of the total momentum in the collision against the observer's velocity. A dashed line, the computed change of the relativistic momentum, lies on zero across the whole range. A solid curve, Newton's momentum, is a hump that is largest for the lab observer and falls on both sides, crossing zero for two fast observers and turning negative beyond them; open circles mark the observers of the table on the curve."
 #| fig-status: simulated
 result.show("fig-collision")
+```
+
+```{python}
+#| echo: false
+source_link(experiment.draw_collision, figure=True)
 ```
 
 [The total four-momentum of the collision is conserved to round-off for
@@ -360,7 +369,7 @@ excerpt(experiment, region="limit")
 ```{python}
 #| label: limit-run
 #| echo: false
-excerpt(experiment.low_speed)
+excerpt(experiment.low_speed, lines=(6, 18), digest="afb3dd633c2f")
 ```
 
 ```{python}
@@ -370,17 +379,17 @@ result.table("limit")
 ```
 
 ```{python}
-#| echo: false
-excerpt(experiment.draw_limit)
-```
-
-```{python}
 #| label: fig-limit
 #| echo: false
 #| fig-cap: "Every relativistic correction to Newton's mechanics falls as the square of the speed: the three gaps run parallel to the slope-two reference over three decades of speed."
 #| fig-alt: "Log-log plot of the relative gap from Newton's result against the speed beta. Three series, the kinetic energy with circles, velocity addition with squares, and Lorentz against Galileo with triangles, are straight parallel lines rising from the lower left to the upper right, close together; a dotted reference line of slope two runs parallel to them below."
 #| fig-status: simulated
 result.show("fig-limit")
+```
+
+```{python}
+#| echo: false
+source_link(experiment.draw_limit, figure=True)
 ```
 
 [Newton's kinetic energy, velocity addition, and Galileo's transformation

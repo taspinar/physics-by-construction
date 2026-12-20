@@ -32,7 +32,7 @@ lesson:
 
 ```{python}
 #| echo: false
-from pbc.authoring import excerpt, lesson_header, reproduce_this
+from pbc.authoring import excerpt, lesson_header, reproduce_this, source_link
 from pbc.materials import bands
 from pbc.materials.experiments import electronic_band_structure as experiment
 
@@ -52,10 +52,10 @@ The previous lesson found that waves on a periodic chain of masses have a
 dispersion relation with branches and gaps. An electron in a crystal is a
 wave too, and the same periodicity gives it the same structure. This lesson
 uses the simplest model that shows it, the **tight-binding model**: the
-electron sits on the atoms and hops to its neighbours. It computes the
-energies of a ring of atoms as the eigenvalues of a matrix, checks them
-against the closed-form bands, fills them with electrons, and then pushes
-an electron with a constant force to see what a band does to its motion.
+electron sits on the atoms and hops to its neighbours. And a band does more
+than allow or forbid energies: what happens to an electron in a band when a
+constant force pushes it, as an electric field does? A free electron would
+speed up for ever.
 
 ## Assumptions
 
@@ -190,12 +190,23 @@ potential energy $-Fx_n$ at site $n$, $x_n = na$. For a free electron the
 force would raise its speed without limit. In a band it does not. Write $T$
 for the translation by one site, $T|n\rangle = |n+1\rangle$. On an infinite
 chain the hopping commutes with $T$, while the potential gives
-$[-Fx, T] = -FaT$, so in the Heisenberg picture
+$[-Fx, T] = -FaT$. In the Heisenberg picture an operator changes in time at
+the rate $\mathrm i/\hbar$ times its commutator with the Hamiltonian, so
+
+::: {.equation-pair}
+$$
+T(t) = \mathrm e^{-\mathrm i\omega_B t}\,T(0),
+$$
 
 $$
-T(t) = \mathrm e^{-\mathrm i\omega_B t}\,T(0), \qquad
 \omega_B = \frac{Fa}{\hbar} .
 $$
+:::
+
+Two letters are easy to confuse here: the $t$ in $T(t)$ is the time, while
+the $t$ of the Hamiltonian, as in $-t\,(\langle T\rangle + \langle T\rangle^*)$
+below, is the hopping. In the code the hopping is called `hopping`, and the
+constant `T` of the setup is its value, not the translation.
 
 The band energy is $-t\,(\langle T\rangle + \langle T\rangle^*)$, and the
 total energy, band energy minus $F\langle x\rangle$, is conserved. Together
@@ -278,7 +289,7 @@ excerpt(experiment, region="setup")
 ```{python}
 #| label: bands-run
 #| echo: false
-excerpt(experiment.bands_check)
+excerpt(experiment.bands_check, lines=(4, 11), digest="a40dd68547ec")
 ```
 
 ```{python}
@@ -288,17 +299,17 @@ result.table("bands")
 ```
 
 ```{python}
-#| echo: false
-excerpt(experiment.draw_bands)
-```
-
-```{python}
 #| label: fig-bands
 #| echo: false
 #| fig-cap: "The energies of the two-site ring lie on the closed-form bands, with a gap of two Delta at the zone edge; with one electron per site the lower band is exactly full."
 #| fig-alt: "Energy against wavenumber from minus pi over a to pi over a. A solid lower band curves up from its bottom at zero wavenumber to the zone edges, a dashed upper band curves down from its top at zero to the zone edges; a shaded horizontal strip between them marks the gap. Dotted curves, the bands without a gap, cross the middle of the strip at the zone edges. Filled circles, the ring's filled levels, lie on the lower band and open circles, its empty levels, on the upper band."
 #| fig-status: simulated
 result.show("fig-bands")
+```
+
+```{python}
+#| echo: false
+source_link(experiment.draw_bands, figure=True)
 ```
 
 [The eigenvalues of the tight-binding Hamiltonian of the ring, built hop by
@@ -318,7 +329,7 @@ energy.
 ```{python}
 #| label: one-band-run
 #| echo: false
-excerpt(experiment.one_band_checks)
+excerpt(experiment.one_band_checks, lines=(5, 19), digest="07f97143a7e1")
 ```
 
 ```{python}
@@ -328,17 +339,17 @@ result.table("one-band")
 ```
 
 ```{python}
-#| echo: false
-excerpt(experiment.draw_counting)
-```
-
-```{python}
 #| label: fig-counting
 #| echo: false
 #| fig-cap: "The number of levels of a ring below an energy is a staircase that follows the closed-form count within one level, with steep rises at the band edges where the band is flat."
 #| fig-alt: "Plot of the number of levels below an energy against the energy. A solid staircase, the ring's levels, rises from zero at the band bottom to its full count at the band top in steps of two, with a single step at each end. A dashed smooth curve, the closed form, rises steeply at both band edges and more gently in the middle, and passes through the steps."
 #| fig-status: simulated
 result.show("fig-counting")
+```
+
+```{python}
+#| echo: false
+source_link(experiment.draw_counting, figure=True)
 ```
 
 [The number of levels of the one-band ring below any energy differs from
@@ -363,7 +374,7 @@ excerpt(experiment, region="filling")
 ```{python}
 #| label: filling-run
 #| echo: false
-excerpt(experiment.fill)
+excerpt(experiment.fill, lines=(6, 17), digest="e1e3e7ec7cd6")
 ```
 
 ```{python}
@@ -398,7 +409,7 @@ excerpt(experiment, region="bloch")
 ```{python}
 #| label: bloch-run
 #| echo: false
-excerpt(experiment.bloch)
+excerpt(experiment.bloch, lines=(6, 31), digest="72516551935f")
 ```
 
 ```{python}
@@ -407,10 +418,8 @@ excerpt(experiment.bloch)
 result.table("bloch")
 ```
 
-```{python}
-#| echo: false
-excerpt(experiment.draw_bloch)
-```
+In the figure, the dotted parabola is a free particle of the effective mass
+$m^*$ under the same force, starting at rest.
 
 ```{python}
 #| label: fig-bloch
@@ -419,6 +428,11 @@ excerpt(experiment.draw_bloch)
 #| fig-alt: "Plot of the displacement of the packet's centre against time over two periods. Open circles, the exact propagation, lie on a dashed curve, the closed form, that rises from zero to a maximum, returns to zero, and repeats. A dotted parabola, the free particle of the effective mass, follows the curve at the start and then rises steeply out of the plot."
 #| fig-status: simulated
 result.show("fig-bloch")
+```
+
+```{python}
+#| echo: false
+source_link(experiment.draw_bloch, figure=True)
 ```
 
 [Under a constant force the centre of a packet in the band oscillates
@@ -435,6 +449,13 @@ ladder**: on the infinite chain under a force the energies are exactly
 spaced by $Fa$, so every component returns in phase. The closed form holds
 for the infinite chain; the open chain differs from it only near its ends,
 which the packet never reaches.
+
+Back to copper, diamond, and silicon. In this model the filling decides: a
+band that is only partly full lets a small push move the electrons, and a
+full band below a gap does not. Yet a perfect band does not carry a steady
+current under a steady force either: the electron oscillates with the Bloch
+period. A steady current needs the scattering that this lesson leaves out, as
+the limits below say.
 
 ## Limits {#limits}
 

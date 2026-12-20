@@ -32,7 +32,7 @@ lesson:
 
 ```{python}
 #| echo: false
-from pbc.authoring import excerpt, lesson_header, reproduce_this
+from pbc.authoring import excerpt, lesson_header, reproduce_this, source_link
 from pbc.materials import phonons
 from pbc.materials.experiments import crystal_lattices_and_phonons as experiment
 
@@ -48,12 +48,11 @@ versions are called **phonons**. Which waves can a lattice carry, at which
 frequencies, and how fast does a disturbance travel?
 
 The question has a sharp answer because the lattice repeats. A mass on a
-spring has one frequency; a periodic chain of them has a whole curve of
-frequencies, one for each wavelength, called the **dispersion relation**.
-This lesson computes the vibrations of a chain directly, as the eigenvalues
-of a matrix built spring by spring, and checks them against the dispersion
-relation that the periodicity predicts. Then it lets a wave packet run along
-the chain and measures how fast it goes.
+spring, the system of the harmonic-oscillator lesson, has one frequency; a
+periodic chain of them has a whole curve of frequencies, one for each
+wavelength, called the **dispersion relation**. The evidence for it here is
+a second, independent computation: the vibrations of the chain found
+directly, as the eigenvalues of a matrix built spring by spring.
 
 ## Assumptions
 
@@ -141,10 +140,15 @@ Now let each cell of length $a$ hold two atoms, of masses $m_1$ and $m_2$, a
 half cell apart, with the same springs throughout. Write $u_n$ and $v_n$ for
 the displacements of the two atoms of cell $n$:
 
+::: {.equation-pair}
 $$
-m_1\ddot u_n = K(v_n + v_{n-1} - 2u_n), \qquad
+m_1\ddot u_n = K(v_n + v_{n-1} - 2u_n),
+$$
+
+$$
 m_2\ddot v_n = K(u_{n+1} + u_n - 2v_n).
 $$
+:::
 
 With $u_n = U\mathrm e^{\mathrm i(kna - \omega t)}$ and
 $v_n = V\mathrm e^{\mathrm i(kna - \omega t)}$ these become two linear
@@ -165,10 +169,15 @@ $$
 
 so
 
+::: {.equation-pair}
 $$
 \omega^2_\mp = K S \mp K\sqrt{S^2 - \frac{4\sin^2(ka/2)}{m_1 m_2}},
-\qquad S = \frac{1}{m_1} + \frac{1}{m_2} .
 $$
+
+$$
+S = \frac{1}{m_1} + \frac{1}{m_2} .
+$$
+:::
 
 Each wavenumber now has two frequencies, and the dispersion has two
 **branches**. The lower one, the **acoustic branch**, starts at zero: at
@@ -188,7 +197,7 @@ A single wave $\mathrm e^{\mathrm i(kna - \omega t)}$ has crests that move
 at the **phase velocity** $\omega/k$. A localised disturbance, a **wave
 packet**, is a superposition of waves with wavenumbers near some $k_0$; its
 envelope moves at the **group velocity** $\mathrm d\omega/\mathrm dk$ at
-$k_0$. For the monatomic chain
+$k_0$, as in the interference-and-resonance lesson. For the monatomic chain
 
 $$
 v_g = a\sqrt{\frac{K}{m}}\cos\frac{ka}{2},
@@ -260,7 +269,7 @@ excerpt(experiment, region="setup")
 ```{python}
 #| label: dispersion-run
 #| echo: false
-excerpt(experiment.dispersion)
+excerpt(experiment.dispersion, lines=(5, 11), digest="fa78b9182dd5")
 ```
 
 ```{python}
@@ -286,7 +295,7 @@ wavenumbers include both $k = 0$ and $k = \pi/a$:
 ```{python}
 #| label: branches-run
 #| echo: false
-excerpt(experiment.branches)
+excerpt(experiment.branches, lines=(4, 13), digest="0322da0aa1b6")
 ```
 
 ```{python}
@@ -296,17 +305,17 @@ result.table("branches")
 ```
 
 ```{python}
-#| echo: false
-excerpt(experiment.draw_dispersion)
-```
-
-```{python}
 #| label: fig-dispersion
 #| echo: false
 #| fig-cap: "The normal modes of the ring lie on the closed-form dispersion: one branch for one atom per cell, an acoustic and an optical branch with a gap between them for two."
 #| fig-alt: "Two stacked panels of frequency against wavenumber from zero to pi over a. Top, the monatomic chain: a solid sine-shaped curve rises from zero and flattens at the zone edge; a dotted straight line, the sound line, follows it at small wavenumbers and then rises above it; open circles, the ring's modes, lie on the curve. Bottom, the diatomic chain: a solid acoustic curve rises from zero and flattens, a dashed optical curve falls gently from its top at zero wavenumber; a shaded horizontal band between them marks the gap; open squares lie on both curves."
 #| fig-status: simulated
 result.show("fig-dispersion")
+```
+
+```{python}
+#| echo: false
+source_link(experiment.draw_dispersion, figure=True)
 ```
 
 [The diatomic chain's branches end at the zone edge at $\sqrt{2K/m_2}$ and
@@ -335,7 +344,7 @@ excerpt(experiment, region="sound")
 ```{python}
 #| label: sound-run
 #| echo: false
-excerpt(experiment.sound)
+excerpt(experiment.sound, lines=(5, 17), digest="43af19a5b248")
 ```
 
 ```{python}
@@ -361,8 +370,9 @@ A Gaussian packet of carrier wavenumber $k_0 = \pi/(2a)$ starts on a long
 monatomic ring and moves for a long time. Each Fourier component of the
 starting displacement is given the velocity of a wave moving forward at the
 ring's own frequency, so the packet travels in one direction. The equations
-of motion are integrated by velocity Verlet, and the packet's position is
-its **energy-weighted centre**:
+of motion are integrated by velocity Verlet, the integrator of the
+numerical-integrators lesson, and the packet's position is its
+**energy-weighted centre**:
 
 ```{python}
 #| echo: false
@@ -372,7 +382,7 @@ excerpt(experiment, region="packet")
 ```{python}
 #| label: packet-run
 #| echo: false
-excerpt(experiment.packets)
+excerpt(experiment.packets, lines=(5, 18), digest="78dd0bf443d0")
 ```
 
 ```{python}
@@ -382,17 +392,17 @@ result.table("packet")
 ```
 
 ```{python}
-#| echo: false
-excerpt(experiment.draw_packet)
-```
-
-```{python}
 #| label: fig-packet
 #| echo: false
 #| fig-cap: "A wave packet on the monatomic chain moves at the group velocity; its crests run faster, at the phase velocity, through the envelope."
 #| fig-alt: "Two panels. Top: the displacement of the atoms at three times, each a rapidly oscillating carrier inside a bell-shaped envelope; the envelope moves to the right between the times and keeps nearly its shape. Bottom: the centre of the packet against time; open circles lie on a dashed straight line, the motion at the group velocity, and a dotted straight line, the motion at the phase velocity, rises more steeply away from them."
 #| fig-status: simulated
 result.show("fig-packet")
+```
+
+```{python}
+#| echo: false
+source_link(experiment.draw_packet, figure=True)
 ```
 
 [The centre of a wave packet moves at the closed-form group velocity, not at
@@ -411,6 +421,13 @@ exactly, so its group velocity is larger by the factor
 $1/\sqrt{1 - (\omega\Delta t/2)^2}$, a relative excess of
 `{python} result["verlet-excess"]` at $k_0$, below the smallest gap of the
 table.
+
+Back to the opening question. A periodic chain carries a wave of every
+wavelength, but each at its own frequency, and with two different atoms in a
+cell each wavenumber has two: an acoustic and an optical branch, with a gap
+between them in which no wave travels. Long waves travel at the sound
+speed, like waves on an elastic rod, and a disturbance moves at the group
+velocity, which falls to zero at the edge of the zone.
 
 ## Limits {#limits}
 

@@ -34,7 +34,7 @@ lesson:
 #| echo: false
 from pbc.astrophysics import relativistic_orbits
 from pbc.astrophysics.experiments import relativistic_orbits as experiment
-from pbc.authoring import excerpt, lesson_header, reproduce_this
+from pbc.authoring import excerpt, lesson_header, reproduce_this, source_link
 
 result = experiment.run()
 lesson_header()
@@ -51,11 +51,10 @@ periapsis, about 43 arcseconds per century.]{.not-verified}
 Astronomers almost never use the full theory to compute it. They use the
 **post-Newtonian** approximation: Newton's mechanics plus the first
 correction in the small number $GM/(c^2 r)$, which for Mercury is a few parts
-in a hundred million. This lesson computes the turn of the periapsis exactly,
-for a test body in the field of a spherical mass, and uses the exact result to
-check the first-order formula and to show what "first order" means: a gap
-that shrinks as the square of the field strength. It ends where the field is
-strong enough that no stable orbit exists.
+in a hundred million. How would we know whether "first order" is enough?
+Only by having the exact turn to compare with, for a test body in the field
+of a spherical mass, and by watching how the gap behaves as the field gets
+weaker or stronger.
 
 ## Assumptions
 
@@ -115,10 +114,15 @@ angle from periapsis to the next periapsis is twice the integral of
 $\mathrm du/u'$ between the turning points, a complete elliptic integral of
 the first kind $K$:
 
+::: {.equation-pair}
 $$
-\Delta\varphi = \frac{4K(k)}{\sqrt{2m(u_3 - u_1)}} - 2\pi,\qquad
+\Delta\varphi = \frac{4K(k)}{\sqrt{2m(u_3 - u_1)}} - 2\pi,
+$$
+
+$$
 k^2 = \frac{u_2 - u_1}{u_3 - u_1}.
 $$
+:::
 
 As $m \to 0$, $u_3 \to \infty$, $k \to 0$, $K \to \pi/2$, and the turn
 vanishes: Newton's ellipse closes.
@@ -127,11 +131,16 @@ vanishes: Newton's ellipse closes.
 
 Expanded in the small number $m/p$,
 
+::: {.equation-pair}
 $$
 \Delta\varphi = 6\pi\frac{m}{p} + \frac{3\pi}{2}\,(18 + e^2)
-\Bigl(\frac{m}{p}\Bigr)^2 + \dots,\qquad
+\Bigl(\frac{m}{p}\Bigr)^2 + \dots,
+$$
+
+$$
 \text{in SI units}\quad \Delta\varphi \approx \frac{6\pi GM}{c^2 a(1 - e^2)} .
 $$
+:::
 
 The first term is the classic formula. It is what Gauss's equation of the
 modified-gravity lesson gives for the perturbation $R = -3mh^2/r^4$ on
@@ -151,7 +160,9 @@ as $(m/p)^2$.
 
 ### Circular orbits and the innermost stable one
 
-The energy per unit rest mass $E$ of the orbit satisfies
+The energy per unit rest mass $E$ of the orbit, measured in units of the
+body's rest energy (the rest energy of the special-relativity lesson),
+satisfies
 $E^2 = \dot r^2 + V(r)$ with the **effective potential**
 
 $$
@@ -220,7 +231,7 @@ for six and a half turns.
 
 ```{python}
 #| echo: false
-excerpt(experiment, region="setup")
+excerpt(experiment, lines=(41, 43), digest="8d6cebb05f6a")
 ```
 
 ```{python}
@@ -235,17 +246,17 @@ excerpt(experiment.strong_field)
 ```
 
 ```{python}
-#| echo: false
-excerpt(experiment.draw_orbit)
-```
-
-```{python}
 #| label: fig-orbit
 #| echo: false
 #| fig-cap: "Close to a mass the relativistic orbit does not close: with the same turning points as Kepler's ellipse, it turns forward at every pass and traces a rosette."
 #| fig-alt: "Orbits in the plane about a central cross. A dashed ellipse, Kepler's orbit, extends to the left of the centre. A thin solid curve, the relativistic orbit, starts at the same point on the right and draws loops of the same size whose orientation turns anticlockwise by a large angle at every pass; open circles mark its points nearest the centre, spread around a circle about the centre."
 #| fig-status: simulated
 result.show("fig-orbit")
+```
+
+```{python}
+#| echo: false
+source_link(experiment.draw_orbit, figure=True)
 ```
 
 [The orbit integrated in angle turns its periapsis by the exact amount of the
@@ -267,13 +278,18 @@ post-Newtonian equations integrated in time over ten and a half periods.
 
 ```{python}
 #| echo: false
+excerpt(experiment, lines=(44, 44), digest="d68335791605")
+```
+
+```{python}
+#| echo: false
 excerpt(experiment, region="scan")
 ```
 
 ```{python}
 #| label: precession-run
 #| echo: false
-excerpt(experiment.precession_scan)
+excerpt(experiment.precession_scan, lines=(6, 19), digest="6d2f4ca95cba")
 ```
 
 ```{python}
@@ -283,17 +299,17 @@ result.table("precession")
 ```
 
 ```{python}
-#| echo: false
-excerpt(experiment.draw_precession)
-```
-
-```{python}
 #| label: fig-precession
 #| echo: false
 #| fig-cap: "The first-order formula follows the exact turn of the periapsis and the post-Newtonian orbit as the field weakens; both depart from it by a gap that falls as the square of the field strength."
 #| fig-alt: "Two log-log panels against the field strength m over p. Top: the turn per orbit; a dashed straight line, the first order, with open circles, the exact turn, and open triangles, the post-Newtonian orbit, on it at weak fields, the circles slightly above and the triangles slightly below it at the strongest field. Bottom: the size of the gap from the first order; circles and triangles fall along a dotted straight line of slope two, the second-order term of the exact turn, the triangles slightly above it."
 #| fig-status: simulated
 result.show("fig-precession")
+```
+
+```{python}
+#| echo: false
+source_link(experiment.draw_precession, figure=True)
 ```
 
 [The exact turn of the periapsis of a test body agrees with the first-order
@@ -335,7 +351,7 @@ excerpt(experiment, region="circular")
 ```{python}
 #| label: circular-run
 #| echo: false
-excerpt(experiment.circular)
+excerpt(experiment.circular, lines=(5, 14), digest="d37f6d9908d3")
 ```
 
 ```{python}
@@ -345,17 +361,17 @@ result.table("circular")
 ```
 
 ```{python}
-#| echo: false
-excerpt(experiment.draw_potential)
-```
-
-```{python}
 #| label: fig-potential
 #| echo: false
 #| fig-cap: "The relativistic effective potential has a well, a stable circular orbit, only for a large enough angular momentum; the wells never lie inside six times GM/c^2."
 #| fig-alt: "Line plot of the effective potential against the radius in units of m. Four curves for increasing angular momentum. The lowest two rise steadily from the left with no dip; the second of them has a flat step near the dotted vertical line of the innermost stable orbit. The upper two rise to a peak close in and then dip into a well, marked by an open circle, before rising slowly outwards; the higher the angular momentum, the farther out the well."
 #| fig-status: simulated
 result.show("fig-potential")
+```
+
+```{python}
+#| echo: false
+source_link(experiment.draw_potential, figure=True)
 ```
 
 [The effective potential has a minimum only for $h^2 \ge 12m^2$, and the

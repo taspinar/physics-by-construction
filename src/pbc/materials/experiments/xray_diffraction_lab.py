@@ -83,7 +83,7 @@ EXTRAPOLATIONS = (
     ("displacement", 60.0, False),
 )
 # endregion: choices
-# The provenance each figure of the patterns declares (Issue #531): its
+# The provenance each figure of the patterns declares: its
 # status and credit at the caption and in its PNG, from the card.
 ARTIFACT = "processed-measured"
 PATTERN = FigureProvenance(
@@ -796,8 +796,8 @@ def draw_extrapolation(
     refined = ax.axhline(
         nist, color=COLOURS[3], lw=1.0, label="NIST's refined a (mean, 20.85 °C)"
     )
-    # NIST's refined and the certified a, drawn for comparison: references
-    # (Issue #531).
+    # NIST's refined and the certified a, drawn for comparison as
+    # references.
     role(refined, REFERENCE)
     certified = ax.axhline(
         CERTIFIED_A,

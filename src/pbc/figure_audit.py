@@ -415,6 +415,18 @@ ROLLOUT_F160_B07 = tuple(
 )
 ROLLOUT += ROLLOUT_F160_B07
 
+# F160, batch B08 (Issue #741): the astrophysics and materials figures
+# redrawn in the figure language with the same values.
+ROLLOUT_F160_B08 = tuple(
+    (f"pbc.{module}", label)
+    for module, label in (
+        ("astrophysics.experiments.three_body_problem", "fig-pythagorean"),
+        ("materials.experiments.elasticity_and_deformation", "fig-plate"),
+        ("materials.experiments.defects_and_material_properties", "fig-arrhenius"),
+    )
+)
+ROLLOUT += ROLLOUT_F160_B08
+
 
 @dataclass(frozen=True)
 class Audit:

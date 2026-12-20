@@ -33,7 +33,7 @@ lesson:
 #| echo: false
 from pbc.astrophysics import central_force
 from pbc.astrophysics.experiments import modified_gravity as experiment
-from pbc.authoring import excerpt, lesson_header, reproduce_this
+from pbc.authoring import excerpt, lesson_header, reproduce_this, source_link
 
 result = experiment.run()
 lesson_header()
@@ -199,7 +199,7 @@ excerpt(experiment, region="diagnostics")
 ```{python}
 #| label: diagnostics-run
 #| echo: false
-excerpt(experiment.diagnostics)
+excerpt(experiment.diagnostics, lines=(5, 22), digest="43969f365b75")
 ```
 
 ```{python}
@@ -209,17 +209,17 @@ result.table("diagnostics")
 ```
 
 ```{python}
-#| echo: false
-excerpt(experiment.draw_rosette)
-```
-
-```{python}
 #| label: fig-rosette
 #| echo: false
 #| fig-cap: "The inverse square retraces one ellipse; the steeper power law traces a rosette whose periapsis turns forward at every pass, while its energy and angular momentum stay constant."
 #| fig-alt: "Orbits in the plane about a central cross. A thick dashed ellipse, the inverse square, is traced over and over without moving. A thin solid curve, the power law, draws a sequence of loops of the same size whose orientation turns anticlockwise, forming a rosette; open circles mark its points nearest the centre, spaced around a small arc."
 #| fig-status: simulated
 result.show("fig-rosette")
+```
+
+```{python}
+#| echo: false
+source_link(experiment.draw_rosette, figure=True)
 ```
 
 [Under the inverse square the periapsis does not turn; under the power law it
@@ -247,7 +247,7 @@ excerpt(experiment, region="power-law")
 ```{python}
 #| label: power-law-run
 #| echo: false
-excerpt(experiment.power_law_scan)
+excerpt(experiment.power_law_scan, lines=(5, 12), digest="f0dcf034fbd5")
 ```
 
 ```{python}
@@ -257,17 +257,17 @@ result.table("power-law")
 ```
 
 ```{python}
-#| echo: false
-excerpt(experiment.draw_power_law)
-```
-
-```{python}
 #| label: fig-power-law
 #| echo: false
 #| fig-cap: "The turn of the periapsis grows in proportion to the departure from the inverse square and follows the first-order prediction, until the departure is large enough for the next order to show. Both axes are logarithmic: the turn in radians against the dimensionless departure delta of the exponent from two."
 #| fig-alt: "Log-log plot of the turn of the periapsis per orbit, in radians, against delta, the dimensionless departure of the exponent from two. Open circles, the measured turns, lie on a dashed straight line of slope one, the first-order prediction, at small delta, and rise slightly above it at the largest delta. A dotted line, the nearly circular formula, runs close to both."
 #| fig-status: simulated
 result.show("fig-power-law")
+```
+
+```{python}
+#| echo: false
+source_link(experiment.draw_power_law, figure=True)
 ```
 
 [The measured turn per orbit agrees with the first-order perturbative
@@ -295,7 +295,7 @@ excerpt(experiment, region="yukawa")
 ```{python}
 #| label: yukawa-run
 #| echo: false
-excerpt(experiment.yukawa_scan)
+excerpt(experiment.yukawa_scan, lines=(5, 20), digest="29b05052e7c8")
 ```
 
 ```{python}
@@ -305,17 +305,17 @@ result.table("yukawa")
 ```
 
 ```{python}
-#| echo: false
-excerpt(experiment.draw_yukawa)
-```
-
-```{python}
 #| label: fig-yukawa
 #| echo: false
 #| fig-cap: "The turn per orbit per unit strength of a Yukawa term is largest when its range is near the size of the orbit and falls off for ranges much shorter or much longer. Both axes are logarithmic: the turn per orbit over alpha in radians against the dimensionless range lambda over the semi-major axis a."
 #| fig-alt: "Log-log plot of the turn per orbit divided by alpha, in radians, against the dimensionless range lambda over the semi-major axis a. A dashed curve, the first-order prediction, rises from short ranges to a peak just short of the first of two dotted vertical lines, which mark the periapsis and apoapsis distances, and then falls steadily towards long ranges. Open circles, the measurements, lie on the curve."
 #| fig-status: simulated
 result.show("fig-yukawa")
+```
+
+```{python}
+#| echo: false
+source_link(experiment.draw_yukawa, figure=True)
 ```
 
 [The turn of the periapsis caused by a Yukawa term agrees with the
@@ -375,8 +375,8 @@ shows in the turn of the periapsis.
 
 ::: {.feedback}
 Correct: the conserved quantities check the simulation. The quantity that
-distinguishes the laws is the one the inverse square alone conserves, the
-direction of the ellipse.
+distinguishes the laws is the one that, among the laws of this lesson, only
+the inverse square conserves: the direction of the ellipse.
 :::
 :::
 

@@ -142,7 +142,9 @@ def test_the_rollout_is_the_approved_list_and_opts_in():
     # (Issue #736) the three mechanics figures it redrew, batch B05
     # (Issue #738) the electromagnetism figure it redrew, batch B06 (Issue
     # #739) the six fluid-dynamics figures it redrew, batch B07 (Issue #740)
-    # the two quantum figures it redrew.
+    # the two quantum figures it redrew,
+    # batch B08 (Issue #741) the three astrophysics and materials figures it
+    # redrew.
     import inspect
 
     from pbc.figure_audit import (
@@ -152,11 +154,12 @@ def test_the_rollout_is_the_approved_list_and_opts_in():
         ROLLOUT_F160_B05,
         ROLLOUT_F160_B06,
         ROLLOUT_F160_B07,
+        ROLLOUT_F160_B08,
         ROLLOUT_LIST_B_AND_TYPES,
         SAMPLES,
     )
 
-    assert len(ROLLOUT) == len(set(ROLLOUT)) == 28 + 88 + 10 + 4 + 3 + 1 + 6 + 2
+    assert len(ROLLOUT) == len(set(ROLLOUT)) == 28 + 88 + 10 + 4 + 3 + 1 + 6 + 2 + 3
     assert len(ROLLOUT_LIST_B_AND_TYPES) == 88
     assert len(ROLLOUT_F160_B01) == 10
     assert len(ROLLOUT_F160_B04) == 4
@@ -164,6 +167,7 @@ def test_the_rollout_is_the_approved_list_and_opts_in():
     assert len(ROLLOUT_F160_B05) == 1
     assert len(ROLLOUT_F160_B06) == 6
     assert len(ROLLOUT_F160_B07) == 2
+    assert len(ROLLOUT_F160_B08) == 3
     labels = {label for _, label in ROLLOUT_LIST_B_AND_TYPES}
     assert {"fig-drift", "fig-solar-system", "fig-limit-cycle"} <= labels
     assert "fig-airy-rayleigh" in labels
@@ -173,9 +177,9 @@ def test_the_rollout_is_the_approved_list_and_opts_in():
             "pbc.mechanics.experiments.proving_what_the_simulation_showed",
             "fig-proved-energy-growth",
         ),
-        ("pbc.materials.experiments.elasticity_and_deformation", "fig-plate"),
-        ("pbc.astrophysics.experiments.three_body_problem", "fig-pythagorean"),
     }
+    # F171 left fig-plate and fig-pythagorean in their old form; batch B08
+    # (Issue #741) redrew them, so they are in ROLLOUT_F160_B08.
     assert not left_out & set(ROLLOUT)
     assert not {label for _, label in ROLLOUT} & {label for *_, label in SAMPLES}
     # The one figure whose draw function lives outside its lesson's module.

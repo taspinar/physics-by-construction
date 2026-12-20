@@ -34,7 +34,7 @@ lesson:
 #| echo: false
 from pbc.astrophysics import cosmology
 from pbc.astrophysics.experiments import cosmic_expansion as experiment
-from pbc.authoring import excerpt, lesson_header, reproduce_this
+from pbc.authoring import excerpt, lesson_header, reproduce_this, source_link
 
 result = experiment.run()
 lesson_header()
@@ -49,11 +49,11 @@ is on its way, and the light's wavelength stretches with it.
 
 "How far away is a galaxy?" then has no single answer. The galaxy was closer
 when the light left it and is farther now, and a distance measured from
-brightness differs from a distance measured from angular size. This lesson
-builds the simplest models of an expanding universe, computes how the size of
-the universe changed with time and what each kind of distance is, and checks
-every computation against the cases that can be solved on paper. The models
-are toys: their contents are given, not fitted to observations.
+brightness differs from a distance measured from angular size. By the end
+you can say which distance a measurement of brightness or of size gives, how
+far the Hubble law carries, and where the contents of the universe first show
+in a distance. The models are toys: their contents are given, not fitted to
+observations.
 
 ## Assumptions
 
@@ -81,11 +81,16 @@ are toys: their contents are given, not fitted to observations.
 The **Hubble rate** $H = \dot a/a$ measures how fast the universe expands.
 General relativity relates it to the contents:
 
+::: {.equation-pair}
 $$
 \frac{H^2}{H_0^2} = E(a)^2 = \frac{\Omega_r}{a^4} + \frac{\Omega_m}{a^3} +
-\frac{\Omega_k}{a^2} + \Omega_\Lambda ,\qquad
+\frac{\Omega_k}{a^2} + \Omega_\Lambda ,
+$$
+
+$$
 \Omega_k = 1 - \Omega_r - \Omega_m - \Omega_\Lambda .
 $$
+:::
 
 Each term falls with its own power of $a$: matter is diluted by the volume,
 radiation also loses energy to the stretching of its wavelength, a
@@ -110,7 +115,8 @@ $$
 D_C = \frac{c}{H_0}\int_0^z \frac{\mathrm dz'}{E(z')} .
 $$
 
-Two observable distances follow from it, with $D_M = D_C$ in a flat model and
+Two observable distances follow from it through the **transverse comoving
+distance** $D_M$, with $D_M = D_C$ in a flat model and
 $\sinh$ or $\sin$ of $\sqrt{|\Omega_k|}\,D_C$ over $\sqrt{|\Omega_k|}$ in
 units of $c/H_0$ in an open or closed one:
 
@@ -204,7 +210,7 @@ excerpt(experiment, region="setup")
 ```{python}
 #| label: expansion-run
 #| echo: false
-excerpt(experiment.expansion_histories)
+excerpt(experiment.expansion_histories, lines=(5, 32), digest="b57b09572078")
 ```
 
 ```{python}
@@ -214,17 +220,17 @@ result.table("expansion")
 ```
 
 ```{python}
-#| echo: false
-excerpt(experiment.draw_expansion)
-```
-
-```{python}
 #| label: fig-expansion
 #| echo: false
 #| fig-cap: "All four models expand at the same rate today, but differ in their past and their future: matter alone slows the expansion and gives the youngest universe, a cosmological constant speeds it up, and the toy model turns from one to the other."
 #| fig-alt: "Line plot of the scale factor against the time from today in Hubble times, with a vertical line at today, where all four curves cross at one with the same slope. The dashed matter-only curve starts from zero closest to today and bends downwards; the dotted empty-universe curve is a straight line from zero; the dash-dotted cosmological-constant curve never reaches zero and bends upwards steeply; the solid toy-model curve starts from zero near the empty one, bends down at first and then up, following the cosmological constant into the future."
 #| fig-status: simulated
 result.show("fig-expansion")
+```
+
+```{python}
+#| echo: false
+source_link(experiment.draw_expansion, figure=True)
 ```
 
 [The scale factor integrated from the Friedmann equation agrees with the
@@ -254,7 +260,7 @@ excerpt(experiment, region="redshifts")
 ```{python}
 #| label: distances-run
 #| echo: false
-excerpt(experiment.distances)
+excerpt(experiment.distances, lines=(6, 26), digest="875af2552751")
 ```
 
 ```{python}
@@ -270,17 +276,17 @@ result.table("distances")
 ```
 
 ```{python}
-#| echo: false
-excerpt(experiment.draw_distances)
-```
-
-```{python}
 #| label: fig-distances
 #| echo: false
 #| fig-cap: "The luminosity distances by quadrature lie on the analytic curves of the three solvable models; all models follow the Hubble law at low redshift and part from it, and from each other, beyond a redshift of a few tenths."
 #| fig-alt: "Log-log plot of the luminosity distance in Hubble distances against redshift. Three lines, the analytic matter-only, empty, and cosmological-constant relations, start together at low redshift and fan out upwards, the cosmological constant highest and matter only lowest; open markers from the quadrature sit on each line. Diamonds for the toy model lie between the empty and the matter-only lines at high redshift. A dotted line, the Hubble law, runs below all of them."
 #| fig-status: simulated
 result.show("fig-distances")
+```
+
+```{python}
+#| echo: false
+source_link(experiment.draw_distances, figure=True)
 ```
 
 [The luminosity distance by quadrature agrees with the analytic
@@ -309,7 +315,7 @@ excerpt(experiment, region="low")
 ```{python}
 #| label: hubble-law-run
 #| echo: false
-excerpt(experiment.hubble_law)
+excerpt(experiment.hubble_law, lines=(6, 10), digest="bb476d4ffc49")
 ```
 
 ```{python}
@@ -329,7 +335,12 @@ $q_0 =$ `{python} result["toy-q0"]`: it accelerates, so its sources are
 farther than the Hubble law says, and the second-order term is the first
 place where the contents of the universe show in a distance measurement.
 
-### Galaxies that look larger again
+### Does a galaxy keep shrinking on the sky?
+
+A galaxy of a given size farther away looks smaller, at first. Does that go
+on for ever? Before the run, look at $D_A = D_M/(1 + z)$ from the
+explanation: both the numerator and the denominator grow with the redshift.
+Which wins at large redshift decides the answer.
 
 The angular diameter distance of the matter-only and the toy model is
 searched numerically for its largest value.
@@ -341,17 +352,17 @@ excerpt(experiment.turnover)
 ```
 
 ```{python}
-#| echo: false
-excerpt(experiment.draw_angular)
-```
-
-```{python}
 #| label: fig-angular
 #| echo: false
 #| fig-cap: "The angular diameter distance rises, reaches a largest value, and falls again: beyond that redshift a galaxy of a given size looks larger the farther away it is."
 #| fig-alt: "Line plot of the angular diameter distance in Hubble distances against redshift for two models. Both curves rise steeply from zero, reach a broad maximum marked by an open marker, and then decline slowly. The dashed matter-only curve peaks lower and at a smaller redshift than the solid toy-model curve."
 #| fig-status: simulated
 result.show("fig-angular")
+```
+
+```{python}
+#| echo: false
+source_link(experiment.draw_angular, figure=True)
 ```
 
 [The angular diameter distance of the matter-only model is largest at
@@ -364,6 +375,13 @@ $z =$ `{python} result["toy-peak"]` for the toy model, where it is
 `{python} result["toy-peak-distance"]` Mpc. The light of a more distant
 galaxy left it when the universe was so much smaller that the galaxy filled
 a larger angle of the sky.
+
+So how far away is a galaxy? The answer needs the kind of distance: the
+comoving distance today, the luminosity distance a measured brightness
+gives, and the angular diameter distance a measured size gives, the last of
+which even turns over. Close by, the luminosity distance follows the Hubble
+law, its first order; the second order, through $q_0$, is where the contents
+of the universe first show in a distance measurement.
 
 ## Limits {#limits}
 
