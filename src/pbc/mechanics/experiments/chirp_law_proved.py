@@ -16,7 +16,9 @@ import matplotlib.pyplot as plt
 import numpy as np
 from matplotlib.figure import Figure
 
+from pbc.authoring import FIGURE_COLOURS
 from pbc.experiment import Experiment, main
+from pbc.figure_language import INK, figsize, figure_style, finish
 from pbc.mechanics import chirp
 
 # region: example
@@ -97,22 +99,32 @@ def countdown():
 
 def draw_countdown(tau0, times, left) -> Figure:
     """The time left and the countdown against time."""
-    fig, ax = plt.subplots(figsize=(6.4, 3.6))
-    ax.plot(times, tau0 - times, color="#93003a", label="time left")
-    ax.plot(times, left, color="#00429d", linestyle="--", label="3 omega / (8 omega')")
-    ax.set_xlabel("time (s)")
-    ax.set_ylabel("seconds")
-    ax.legend()
-    return fig
-
-
-def exponent_of_the_rate():
-    """Exercise 1."""
-    print("the exponent of a in the rate is that of the power, plus two")
+    with figure_style():
+        fig, ax = plt.subplots(figsize=figsize("line", legend=2))
+        ax.plot(
+            times,
+            tau0 - times,
+            color=FIGURE_COLOURS[1],
+            label="time left to coalescence",
+        )
+        # The countdown every fifteenth time, as open circles in ink on the
+        # line, so that both series stay visible where they coincide.
+        ax.plot(
+            times[::15],
+            left[::15],
+            "o",
+            color=INK,
+            markerfacecolor="none",
+            label=r"$3\omega / (8\omega')$ of the integrated inspiral",
+        )
+        ax.set_xlabel("time (s)")
+        ax.set_ylabel("seconds")
+        fig.legend(loc="outside lower center", ncols=1)
+    return finish(fig)
 
 
 def exponent_of_the_countdown():
-    """Exercise 2."""
+    """Exercise 2: the rate of the countdown, from the exponents."""
     print(f"3/8 * (1 - 11/3) = {3 / 8 * (1 - 11 / 3):.1f}")
 
 
@@ -125,8 +137,6 @@ def run() -> Experiment:
     tau0, times, left, slope = countdown()
     experiment.figure("fig-countdown", partial(draw_countdown, tau0, times, left))
     experiment.number("slope", slope, ".4f")
-    with experiment.capture("exponent-of-the-rate"):
-        exponent_of_the_rate()
     with experiment.capture("exponent-of-the-countdown"):
         exponent_of_the_countdown()
     return experiment

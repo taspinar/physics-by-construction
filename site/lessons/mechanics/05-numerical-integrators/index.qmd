@@ -842,7 +842,9 @@ $\Delta t$ (symplectic Euler) or $\Delta t^2$ (velocity Verlet) that
 oscillates with the motion. The computed state stays on the ellipse of its
 modified energy forever, so the true energy oscillates within a band of that
 width and never drifts out of it. The worked examples confirm that both are
-conserved to round-off. This is the property that makes these methods the
+conserved to round-off, and [a later
+lesson](../../lean/03-what-symplectic-euler-conserves/index.qmd) proves it for
+the first, symplectic Euler, at every step size. This is the property that makes these methods the
 choice for a long run: the energy error is bounded for all time, and not just
 small for a while.
 

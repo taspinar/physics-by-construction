@@ -187,7 +187,8 @@ $$
 :::
 
 Any $j$ conserves the momentum; the equal and opposite impulses are the
-third law. The component of the relative velocity along $\mathbf n$ is
+third law, and [a later lesson](../../lean/02-momentum-in-a-collision-proved/index.qmd)
+proves in a proof assistant that the hard-sphere rule, one choice of $j$, conserves it for every direction. The component of the relative velocity along $\mathbf n$ is
 $w = (\mathbf v_1 - \mathbf v_2)\cdot\mathbf n$, and after the collision it
 is $w' = w - j/\mu$. The change of the kinetic energy of the pair is
 

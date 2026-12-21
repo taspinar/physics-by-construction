@@ -154,7 +154,7 @@ def draw_energy_change(transcript: Transcript) -> Figure:
     lengths, normalised = sampled_collisions()
     grid = np.linspace(0.2, 1.6, 200)
     with figure_style():
-        fig, ax = plt.subplots(figsize=figsize("line"))
+        fig, ax = plt.subplots(figsize=figsize("line", legend=3))
         ax.plot(
             lengths,
             normalised,
@@ -171,6 +171,7 @@ def draw_energy_change(transcript: Transcript) -> Figure:
             color=FIGURE_COLOURS[1],
             linewidth=LINE["model"],
             label="|n|² - 1 (Lean identity)",
+            zorder=3,  # over the sampled dots, which would hide it
         )
         for index, (m1, m2, v1, v2, n) in enumerate(hunt_experiments(transcript)):
             s = (v1 - v2) @ n
@@ -182,12 +183,15 @@ def draw_energy_change(transcript: Transcript) -> Figure:
                 "kD",
                 markersize=6,
                 label="experiments of the first hunt" if index == 0 else None,
+                zorder=4,
             )
         ax.axvline(1.0, color=MUTED, linestyle=":", linewidth=LINE["guide"])
         ax.axhline(0.0, color=MUTED, linestyle=":", linewidth=LINE["guide"])
         ax.set_xlabel("length of the direction |n| (dimensionless)")
         ax.set_ylabel("change of kinetic energy\nover 2 m₁m₂/(m₁+m₂) s²")
-        ax.legend(loc="lower right")
+        # Under the plot, off the data: a marker inside the axes would read
+        # as one more experiment.
+        fig.legend(loc="outside lower center", ncols=1)
     return finish(fig)
 
 

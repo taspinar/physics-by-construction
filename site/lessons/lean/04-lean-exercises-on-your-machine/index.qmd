@@ -31,16 +31,18 @@ lesson:
 
 ```{python}
 #| echo: false
-from pbc.authoring import excerpt, lesson_header
+from pbc.authoring import excerpt, lesson_header, source_link
 from pbc.mechanics.experiments import lean_exercises_on_your_machine as experiment
 
 result = experiment.run()
 lesson_header()
 ```
 
-The first Lean lesson showed finished proofs. Reading a proof is not writing
-one: the tactics only make sense once you have been stuck with a goal that
-will not close. This lesson gives you three theorems to prove yourself, in
+This lesson needs the Lean toolchain on your machine: the page
+[Reproduce this site](../../../reproduce.qmd#optional-check-a-proof) says how
+to add it. The first Lean lesson showed finished proofs. Reading a proof is not
+writing one: the tactics only make sense once you have been stuck with a goal
+that will not close. This lesson gives you three theorems to prove yourself, in
 the same Lean project that checks the proofs of the other lessons.
 
 The site does not run Lean for you, and there is no editor on this page. You
@@ -96,6 +98,19 @@ $ lake env lean Exercises/ConstantAcceleration.lean
 
 ## The exercises {#code}
 
+The three statements you will prove, before any number is put into them:
+
+1. `displacement_from_speeds`: with a non-zero constant acceleration, the
+   distance covered is the change of the squared speed divided by twice the
+   acceleration.
+2. `time_from_speeds`: with a non-zero constant acceleration, the time taken
+   is the change of speed divided by the acceleration.
+3. `impulse_momentum`: two particles on a line that exchange an impulse, the
+   first losing what the second gains, have the same total momentum before and
+   after.
+
+Each is stated in Lean, with its hypotheses, in the section Exercises below.
+
 ```{python}
 #| echo: false
 from pbc.authoring import lean_evidence, lean_excerpt, reproduce_this
@@ -135,21 +150,24 @@ print(result.output("both-sides"), end="")
 ```
 
 ```{python}
-#| echo: false
-excerpt(experiment.draw_two_sides)
-```
-
-```{python}
 #| label: fig-two-sides
 #| echo: false
 #| fig-status: simulated
-#| fig-cap: "Both sides of the first statement, the distance covered and the change of the squared speed divided by 2a, against time for the thrown particle."
-#| fig-alt: "Plot of distance in metres against time in seconds from 0 to 3. A thick blue solid curve of the distance covered rises, bends over near 2 seconds and falls. A white dashed curve of the change of the squared speed divided by 2a lies exactly on it, so the two cannot be told apart."
+#| fig-cap: "Both sides of the first statement against time for the thrown particle: the distance covered (solid line) and the change of the squared speed divided by 2a (open circles) give the same curve."
+#| fig-alt: "Plot of distance in metres against time in seconds from 0 to 3. A solid curve of the distance covered rises, bends over near 2 seconds and falls. Open circles of the change of the squared speed divided by 2a sit on the curve at regular times, every circle on it."
 result.show("fig-two-sides")
 ```
 
-The two sides agree to the digits shown. That is an instance of each
-statement, not a proof of it: the proof is what you write in Lean.
+```{python}
+#| echo: false
+source_link(experiment.draw_two_sides, figure=True)
+```
+
+The two sides agree to round-off. The printed distances differ in their last
+digit only because the exact distance lies halfway between two numbers of four
+decimals, and the round-off of the two computations puts one just below it and
+the other just above. That is an instance of each statement, not a proof of
+it: the proof is what you write in Lean.
 
 ## Limits {#limits}
 
@@ -171,7 +189,8 @@ something the proof can derive?
 ::: {.solution}
 Because the statement is false without it. With $a = 0$ the speed never
 changes, so $v^2 - v_0^2 = 0$ for every distance, and in Lean division by
-zero is zero, so the right-hand side is zero while $x - x_0 = v_0 t$ is not.
+zero is zero, so the right-hand side is zero while $x - x_0 = v_0 t$ is not, unless
+the initial velocity or the time is zero.
 A hypothesis is the place where the theorem says what it needs.
 :::
 :::
@@ -186,6 +205,31 @@ distance covered is the change of the squared speed divided by $2a$.
 #| echo: false
 lean_stub("ConstantAcceleration", "displacement_from_speeds")
 ```
+
+The moment to aim for, shown here once: after the first tactic, `subst hx hv`,
+Lean shows the goal with `x` and `v` replaced by their formulas. If you then
+try `ring` at once, Lean refuses, and its message shows why: the identity it
+would need has `a * a⁻¹` in it, which is one only because `a ≠ 0`, and `ring`
+does not use hypotheses. The goal and the last part of the message below were
+copied from a run of the pinned Lean on this exercise; the site does not check
+them.
+
+::: {.not-verified}
+```
+x₀ v₀ a t : ℝ
+ha : a ≠ 0
+⊢ x₀ + v₀ * t + a * t ^ 2 / 2 - x₀ = ((v₀ + a * t) ^ 2 - v₀ ^ 2) / (2 * a)
+```
+:::
+
+::: {.not-verified}
+```
+error: unsolved goals
+x₀ v₀ a t : ℝ
+ha : a ≠ 0
+⊢ v₀ * t + t ^ 2 * a * (1 / 2) = v₀ * t * a * a⁻¹ + t ^ 2 * a ^ 2 * a⁻¹ * (1 / 2)
+```
+:::
 
 ::: {.hint}
 The two hypotheses give $x$ and $v$ as expressions. Remove the variables
@@ -265,7 +309,9 @@ are for, and what `field_simp` uses.
 lean_excerpt(IMPULSE, "impulse_momentum")
 ```
 
-Compare with the collision lesson, which proves the same conservation for a
+Compare with the lesson
+[Momentum in a collision, proved](../02-momentum-in-a-collision-proved/index.qmd),
+which proves the same conservation for a
 rule with a direction and a sum over axes; here the impulse is given, and the
 proof is the cancellation alone.
 :::

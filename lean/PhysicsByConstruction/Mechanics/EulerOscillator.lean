@@ -48,9 +48,9 @@ theorem euler_energy_step
 -- ANCHOR_END: euler_energy_step
 
 -- ANCHOR: euler_energy_grows
-/-- **The energy never decreases, and grows when anything moves.** With a
-positive mass and spring constant, a step of non-zero size multiplies a
-positive energy by a factor greater than one. -/
+/-- **A step of non-zero size makes a positive energy strictly greater.**
+With a positive mass and spring constant, a step of non-zero size multiplies
+a positive energy by a factor greater than one. -/
 theorem euler_energy_grows
     (m k x v a dt x' v' : ℝ) (hm : 0 < m) (hk : 0 < k)
     (hnewton : m * a = -k * x)

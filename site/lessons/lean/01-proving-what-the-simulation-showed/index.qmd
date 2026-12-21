@@ -59,11 +59,10 @@ about, with no run and no tolerance. The proofs here are short because the
 facts are algebraic, and each one is in a file of the repository that
 `lake build` compiles in CI before this page can be published.
 
-Two results are proved. The first is the identity of constant acceleration
-that the kinematics lesson compared its simulations with. The second is the
-energy growth of explicit Euler. For each, the lesson says what the theorem
-assumes, how it connects to the number the simulation printed, and what it
-leaves unproved.
+Two results are proved. The first is an identity that follows from the exact
+motion the kinematics lesson compared its simulations with. The second is the
+energy growth of explicit Euler. By the end you can read each theorem's
+hypotheses and judge what its proof covers, and what it leaves to the runs.
 
 ## Assumptions
 
@@ -159,15 +158,20 @@ and does not need the chapter.
 ### Constant acceleration
 
 With a constant acceleration $a$, a particle that starts at $x_0$ with the
-velocity $v_0$ is at
+velocity $v_0$ is, after the time $t$, at the position $x$ with the velocity
+$v$:
+
+::: {.equation-pair}
+$$
+x = x_0 + v_0\,t + \tfrac{1}{2}\,a\,t^2,
+$$
 
 $$
-x = x_0 + v_0\,t + \tfrac{1}{2}\,a\,t^2
-\qquad\text{with the velocity}\qquad
-v = v_0 + a\,t
+v = v_0 + a\,t.
 $$
+:::
 
-after the time $t$. Eliminating $t$ gives the relation between speed and
+Eliminating $t$ gives the relation between speed and
 distance that needs no clock. Square the velocity,
 $v^2 = v_0^2 + 2 v_0 a t + a^2 t^2$, and compare it with twice the acceleration
 times the distance, $2a(x - x_0) = 2 v_0 a t + a^2 t^2$. The two differ by
@@ -355,12 +359,7 @@ excerpt(experiment, region="throw")
 
 ```{python}
 #| echo: false
-excerpt(experiment.shown)
-```
-
-```{python}
-#| echo: false
-excerpt(experiment.exact_residual)
+excerpt(experiment.exact_residual, lines=(1, 6), digest="e218a8969dcc")
 ```
 
 ```{python}
@@ -391,9 +390,11 @@ acceleration is constant: at step $k$ it is $v_k = v_0 + a\,k\,\Delta t$. After
 $n$ steps, with $t = n\,\Delta t$,
 
 $$
-x_n - x_0 = \sum_{k=0}^{n-1} v_k\,\Delta t
-= n\,v_0\,\Delta t + a\,\Delta t^2\,\frac{n(n-1)}{2}
-= v_0\,t + \tfrac12\,a\,t^2 - \tfrac12\,a\,t\,\Delta t.
+\begin{aligned}
+x_n - x_0 &= \sum_{k=0}^{n-1} v_k\,\Delta t \\
+&= n\,v_0\,\Delta t + a\,\Delta t^2\,\frac{n(n-1)}{2} \\
+&= v_0\,t + \tfrac12\,a\,t^2 - \tfrac12\,a\,t\,\Delta t.
+\end{aligned}
 $$
 
 The position is the exact one minus $\tfrac12\,a\,t\,\Delta t$. Put it into
@@ -409,7 +410,7 @@ The cell checks the derivation against the simulation.
 
 ```{python}
 #| echo: false
-excerpt(experiment.euler_residual)
+excerpt(experiment.euler_residual, lines=(1, 7), digest="ca0cbbe34cf9")
 ```
 
 ```{python}
@@ -445,7 +446,7 @@ excerpt(experiment, region="oscillator")
 
 ```{python}
 #| echo: false
-excerpt(experiment.energy_factor)
+excerpt(experiment.energy_factor, lines=(1, 9), digest="c6e97c680c17")
 ```
 
 ```{python}
@@ -465,24 +466,29 @@ size, doubles" evidence="energy-factor"}
 The figure repeats the comparison for three time steps. For each it
 runs the simulation over three periods and computes the theorem's energy,
 the factor per step raised to the number of steps, times the energy at the
-start; these are the lines of its drawing that compute, and the rest sets
-out the plot behind the Source link.
+start; these are the lines of its drawing that compute, and the rest, which
+sets out the plot, is behind the Figure source link under the figure.
 
 ```{python}
 #| echo: false
-excerpt(experiment.draw_proved_energy_growth, lines=(4, 9), digest="34ca9ca9216e")
+excerpt(experiment.draw_proved_energy_growth, lines=(5, 11), digest="f1f6733ccc38")
 ```
 
 ```{python}
 #| label: fig-proved-energy-growth
 #| echo: false
-#| fig-cap: "The simulated energy (solid) and the energy the theorem predicts (dashed) lie on each other for three time steps; the coarser the step, the faster the energy grows."
-#| fig-alt: "Plot of the energy divided by the initial energy against time in seconds, with a logarithmic vertical axis. Three solid curves rise from the same point at time zero, one for each of three time steps; the coarsest rises steepest. Over each solid curve lies a dashed curve of the prediction of the theorem, so that the two cannot be told apart."
+#| fig-cap: "The simulated energy (solid lines) and the energy the theorem predicts (open circles, every quarter period) lie on each other for three time steps; the coarser the step, the faster the energy grows."
+#| fig-alt: "Plot of the energy divided by the initial energy against time in seconds, with a logarithmic vertical axis. Three solid curves rise from the same point at time zero, one for each of three time steps; the coarsest rises steepest. On each solid curve sit open circles, one every quarter period, for the prediction of the theorem; every circle lies on its curve."
 #| fig-status: simulated
 result.show("fig-proved-energy-growth")
 ```
 
-The simulated curves lie on the predicted ones, which were computed from the
+```{python}
+#| echo: false
+source_link(experiment.draw_proved_energy_growth, figure=True)
+```
+
+The simulated curves pass through the predicted points, which were computed from the
 factor alone and checked here against runs. What the figure cannot show is why:
 the theorem is the reason, and it is the same reason for every step size, not
 only for the three drawn.
@@ -505,7 +511,9 @@ only for the three drawn.
   of the mechanics course, introduced in its numerical integrators lesson
   (symplectic Euler, velocity Verlet, and the classical Runge-Kutta method), satisfy other
   relations; the second exercise defines one of them in full and shows that
-  the theorem does not describe it.
+  the theorem does not describe it, and the lesson
+  [What symplectic Euler conserves](../03-what-symplectic-euler-conserves/index.qmd)
+  proves the quantity that rule conserves.
 - **That the model is physics.** A Lean proof tells us what follows from the
   hypotheses. Whether a real spring obeys $m\,a = -k\,x$ is settled by
   measuring it. No theorem of this lesson is a claim about a measurement, and
@@ -539,18 +547,24 @@ is used. What happens to the theorem without it, if the mass is zero? And in
 dropped if the conclusion is changed from "strictly greater" to "at least"?
 
 ::: {.solution}
-With $m = 0$ the hypothesis `hnewton` reads $0 = -k\,x$, which constrains
-the position and says nothing about $a$, so the acceleration cannot be
-recovered and the step is not determined by the law of motion. The proof
-divides by $m$; the statement needs the hypothesis for that, and the physics
-needs it because a particle of zero mass has no inertia.
+Without it the statement is false. With $m = 0$ the hypothesis `hnewton`
+reads $0 = -k\,x$, which constrains the position and says nothing about $a$,
+so the acceleration cannot be recovered and the step is not determined by the
+law of motion. Take $m = 0$, $k = 1$, $x = 0$, $v = 1$, and $\Delta t = 1$:
+every hypothesis holds, the energy after the step is
+$\tfrac12\,k\,(\Delta t\,v)^2 = \tfrac12$, and the right-hand side is zero,
+because in Lean $k/0$ is zero and the energy before the step is zero. The
+proof uses `hm` only to divide by the mass, so a non-zero mass, `m ≠ 0`,
+would be enough for it; the physics needs a positive one, because a particle
+of zero mass has no inertia.
 
 For the weaker conclusion, the factor $1 + (k/m)\,\Delta t^2$ is at least one
 whenever $k \ge 0$, so `hk` can become `0 ≤ k`, `hdt` is no longer needed
-because $\Delta t^2 \ge 0$ for every real step, and `hE` becomes
-`0 ≤ springEnergy m k x v`. What is lost is exactly what the strict
-inequality says: the energy grows only if there is energy and something
-moves.
+because $\Delta t^2 \ge 0$ for every real step, and `hE` can be dropped: with
+a positive mass and `0 ≤ k` the energy is never negative, so the energy before
+the step is at least zero for every state. What is lost is exactly what the
+strict inequality says: the energy grows only if there is energy and the step
+moves the state.
 :::
 :::
 
@@ -579,7 +593,7 @@ excerpt(experiment.spring_energy)
 
 ```{python}
 #| echo: false
-excerpt(experiment.symplectic_ratios)
+excerpt(experiment.symplectic_ratios, lines=(1, 10), digest="a30260d5e5fd")
 ```
 
 ```{python}
@@ -589,8 +603,10 @@ result.table("symplectic-ratios")
 ```
 
 The ratio swings above and below one, so the energy of this rule oscillates
-instead of growing, and a different theorem, with a different invariant,
-describes it.
+instead of growing. A different theorem, with a different invariant,
+describes it: the lesson
+[What symplectic Euler conserves](../03-what-symplectic-euler-conserves/index.qmd)
+proves that this rule conserves a modified energy exactly.
 :::
 :::
 

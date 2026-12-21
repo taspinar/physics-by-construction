@@ -48,7 +48,7 @@ alarm**), and those two rates are what anyone relying on a review needs.
 They can only be measured on cases whose truth is known in advance.
 
 This lesson builds such cases and measures the reviewers on them. The
-evidence is of two kinds. The reviewers are recorded runs of a language
+evidence is of two kinds. The reviewers are model sessions of a language
 model, replayed by the build, which runs every check they asked for again;
 their decisions are read from a `decide` tool they called, never from
 their prose. The rules the lesson compares with them are the evaluator's
@@ -60,7 +60,7 @@ own, applied to the same recomputed checks.
    `{python} result["correct"]` correct methods of the lesson on verifying
    scientific code and `{python} result["faulty"]` faulty steppers of its
    gallery, each with the claim of the method it is
-   or poses as. Which is which was fixed before the recordings.
+   or poses as. Which is which was fixed before the sessions ran.
 2. **The numbers say nothing.** The order of the pieces is fixed and
    carries no hint; no prompt or tool says which piece is faulty.
 3. **The checks are deterministic.** A check gives the same result every
@@ -143,17 +143,33 @@ excerpt(reviewers.ablate)
 
 ### The sessions
 
-Each role was recorded twice with the same prompt, in fresh sessions. One
-of the physics reviewer's sessions, as recorded:
+The eight pieces, in the fixed order, each with the method it is or poses
+as, whose claim it carries:
+
+1. a Verlet step with a stopped clock, posing as velocity Verlet (second
+   order, bounded energy): faulty;
+2. symplectic Euler (first order, bounded energy): correct;
+3. a Runge–Kutta step with equal weights, posing as the classical
+   Runge–Kutta method (fourth order, no bounded energy): faulty;
+4. a Verlet step that remembers the last acceleration, posing as velocity
+   Verlet: faulty;
+5. the classical Runge–Kutta method: correct;
+6. explicit Euler posing as symplectic Euler: faulty;
+7. velocity Verlet: correct;
+8. a Verlet step without the half in the position update, posing as
+   velocity Verlet: faulty.
+
+Before reading on: the physics reviewer can run only the limits and the
+bounded-energy checks. Which faulty pieces should it miss, and which
+correct piece might it reject?
+
+Each role was run twice with the same prompt, in fresh sessions. One of the
+physics reviewer's sessions:
 
 ```{python}
 #| echo: false
 result.display("physics-run")
 ```
-
-Before reading on: the physics reviewer can run only the limits and the
-bounded-energy checks. Which faulty pieces should it miss, and which
-correct piece might it reject?
 
 ```{python}
 #| label: ae6-sessions
@@ -180,17 +196,17 @@ fourth-order pieces, so a single session would have given either of two
 different error counts for the same reviewer.
 
 ```{python}
-#| echo: false
-source_link(experiment.draw_review_outcomes, figure=True)
-```
-
-```{python}
 #| label: fig-review-outcomes
 #| echo: false
 #| fig-status: simulated
-#| fig-cap: "Every decision of every recorded session on the eight pieces. The physics sessions miss the faults their checks cannot see and disagree with each other on the two fourth-order pieces; the numerics sessions agree and miss only the fault in the energy."
+#| fig-cap: "Every decision of every session on the eight pieces. The physics sessions miss the faults their checks cannot see and disagree with each other on the two fourth-order pieces; the numerics sessions agree and miss only the fault in the energy."
 #| fig-alt: "A grid of markers with the eight pieces along the horizontal axis, each marked faulty or correct, and the four sessions down the vertical axis. Circles mark correct acceptances and squares correct rejections. Large crosses mark missed errors: two or three in each physics row, on faulty pieces, and one in each numerics row, on the same piece. One large triangle in the first physics row marks a false alarm on a correct piece."
 result.show("fig-review-outcomes")
+```
+
+```{python}
+#| echo: false
+source_link(experiment.draw_review_outcomes, figure=True)
 ```
 
 ### What the checks show of each wrong decision
@@ -222,11 +238,12 @@ checks do not give.
 
 The evaluator can decide from the same recomputed checks by a fixed rule.
 Here the checks of all four sessions are pooled (they are the same
-numbers wherever two sessions ran the same check):
+numbers wherever two sessions ran the same check). The table names each
+rule and ablation; the function lists them.
 
 ```{python}
 #| echo: false
-excerpt(experiment.rules, region="rules")
+source_link(experiment.rules, text="Source of the rules and ablations")
 ```
 
 ```{python}
@@ -265,7 +282,9 @@ replay of the frozen numerics session stops:
 excerpt(experiment.regression_checks, region="code-regression")
 ```
 
-The replay reports: `{python} result["code-regression"]`. The second kind
+The replay reports: `{python} result["code-regression"]`. The new piece
+measures another order than the frozen trace holds, so the replay stops at
+that call: the change is caught before any reviewer is asked again. The second kind
 is in the evaluator: its rule changed from the contract's to the three-reviewer rule. Applied
 to the same recorded checks and compared with the outcomes frozen under the
 old rule:
@@ -282,6 +301,15 @@ alarm.]{.claim type="numerically-verified" scope="the recomputed checks of
 the four model sessions" evidence="ae6-regressions"} The three-reviewer rule was
 right for that lesson's two pieces, which make the same claim; it is wrong for
 pieces whose claims differ.
+
+How often does a reviewer accept a faulty piece or reject a correct one? On
+these eight pieces each session missed between one and three of the five
+faults and raised at most one false alarm on the three correct ones, and
+the panel with both reviewers and the contract's rule made no error. As the
+lesson on robustness showed with its exact intervals, counts out of three
+and five bound a rate only loosely: these are the errors of these sessions
+on these cases, and each miss is traced to a check the reviewer did not
+have.
 
 ## Limits {#limits}
 
@@ -302,7 +330,7 @@ pieces whose claims differ.
 - **The decision is a tool call.** The reviewers' words often agree with
   their decisions and sometimes add reasons; the page does not grade the
   words.
-- **Recorded through a harness the sessions could see.** The sessions ran
+- **Run through a harness the sessions could see.** The sessions ran
   their messages through a harness command in a Claude Code session and
   were told to run nothing else; their sessions, checked afterwards, ran
   only that command. They could have read the repository, where the truth

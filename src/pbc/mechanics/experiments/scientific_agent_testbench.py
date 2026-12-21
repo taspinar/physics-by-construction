@@ -25,6 +25,7 @@ a program to write the figures and numbers of the page:
 """
 
 import tempfile
+import textwrap
 from collections.abc import Mapping
 from dataclasses import replace
 from functools import partial
@@ -64,8 +65,8 @@ HIDDEN_WORLD = ("discovery-projectile", "discovery-central-force")
 ZERO_FLOOR = 1e-7
 # The exercise: the lowest bound of a pass rate it asks to exceed.
 EXERCISE_BOUND = 0.5
-# The height of one task's panel, in inches.
-PANEL_HEIGHT = 1.05
+# The height of one row of two task panels, in inches.
+PANEL_HEIGHT = 1.6
 
 
 # -- the live evaluation, replayed ---------------------------------------------
@@ -468,13 +469,17 @@ def draw_per_task(data: Mapping[str, Any]) -> Figure:
     )
     with figure_style():
         width, _ = figsize("line")
+        rows = (len(units) + 1) // 2
         fig, axes = plt.subplots(
-            len(units),
-            1,
-            figsize=(width, PANEL_HEIGHT * len(units) + 0.9),
+            rows,
+            2,
+            figsize=(width, PANEL_HEIGHT * rows + 0.9),
             squeeze=False,
         )
-        for ax, u in zip(axes[:, 0], units, strict=True):
+        fig.get_layout_engine().set(wspace=0.12)
+        for ax in axes.flat[len(units) :]:
+            ax.set_axis_off()
+        for i, (ax, u) in enumerate(zip(axes.flat, units, strict=False)):
             lower = u["lower_is_better"]
             a, b = u["baselines"].get("A"), _second(u)
             for value in runs.get(u["unit"], []):
@@ -513,9 +518,10 @@ def draw_per_task(data: Mapping[str, Any]) -> Figure:
                 ax.set_xlim(-0.05, 1.05)
                 ax.set_xticks([0, 0.5, 1])
                 scale = "share correct"
-            ax.set_yticks([0, 1, 2], ["cand.", "A", "2nd"])
+            ax.set_yticks([0, 1, 2], ["cand.", "A", "2nd"] if i % 2 == 0 else [])
             ax.set_ylim(2.6, -0.6)
-            ax.set_title(f"{u['task']} {u['unit']}: {scale}", loc="left")
+            name = textwrap.fill(u["unit"], 21, break_on_hyphens=True)
+            ax.set_title(f"{u['task']}: {scale}\n{name}", loc="left")
         handles = [
             plt.Line2D(
                 [],

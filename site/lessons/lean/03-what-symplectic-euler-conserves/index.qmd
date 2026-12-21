@@ -30,7 +30,7 @@ lesson:
 
 ```{python}
 #| echo: false
-from pbc.authoring import excerpt, lesson_header
+from pbc.authoring import excerpt, lesson_header, source_link
 from pbc.mechanics.experiments import symplectic_euler_conserved_energy as experiment
 
 result = experiment.run()
@@ -43,15 +43,19 @@ away. It swings a little above and below its starting value, over and over, for
 as long as the run lasts. The first Lean lesson proved the opposite for
 explicit Euler, a factor greater than one at every step. A run shows the
 bounded energy of symplectic Euler for the step sizes it was given and not
-for any other, and it does not say why.
+for any other.
 
-The reason is a quantity that each step of symplectic Euler leaves exactly
-where it was. It is not the energy of the spring but a neighbour of it: the
-energy minus a small term. This lesson states that quantity in Lean and
-proves that it is conserved, for any state and any step size, and then proves
-that it is not negative when the step is small. The energy of the spring
-differs from it by a term that stays small, which is the oscillation the
-simulation shows.
+The numerical integrators lesson also wrote down the reason, a quantity that
+each step of symplectic Euler leaves exactly where it was, and checked on its
+runs that it stays constant to round-off. It is not the energy of the spring
+but a neighbour of it: the energy minus a small term. This lesson states that
+quantity in Lean and proves, for a positive mass whose steps follow the
+update rule and the law of the spring, that one step leaves it unchanged for
+every state and every step size, and by induction that any number of steps
+do. It then proves, for a positive spring constant and a step with
+$k\,\Delta t^2 < 4m$, that the quantity is not negative. For those steps the
+energy of the spring differs from it by a term that stays small, which is the
+oscillation the simulation shows.
 
 ## Assumptions
 
@@ -82,11 +86,15 @@ the build fails on `sorry` and on any axiom the project declares.
 Write $\omega^2 = k/m$ for the squared angular frequency. One step of
 symplectic Euler is
 
+::: {.equation-pair}
 $$
 v' = v - \omega^2\,x\,\Delta t,
-\qquad
+$$
+
+$$
 x' = x + \Delta t\,v'.
 $$
+:::
 
 The energy of the spring is $E = \tfrac12 m v^2 + \tfrac12 k x^2$. The
 modified energy subtracts a cross term:
@@ -115,11 +123,17 @@ the modified energy is never negative.]{.claim type="formal-theorem"
 scope="the step sizes below the stated limit, real arithmetic"
 evidence="modified_energy_nonneg"}
 
-The third statement is what turns a conserved number into a bound. With a
-non-negative conserved quantity of this shape, the motion stays inside an
-ellipse in $(x, v)$: position and velocity cannot grow without limit. The
-cross term is small when the step is small, so the true energy stays near
-the modified one, and the simulation sees it oscillate.
+The third statement is a step towards a bound, and not yet the bound itself.
+A quantity that is never negative could still be zero along a whole line in
+$(x, v)$, and then the conserved value would not stop the state from running
+off along it. What keeps the motion inside an ellipse is that the form is
+*positive definite*: positive at every state except $x = v = 0$. The proof
+below shows that too, although the theorem does not state it: it writes the
+modified energy as a square plus a multiple of $x^2$ whose factor is positive
+when $k\,\Delta t^2 < 4m$, and that sum is zero only when both terms are. So
+for those steps position and velocity cannot grow without limit. The cross
+term is small when the step is small, so the true energy stays near the
+modified one, and the simulation sees it oscillate.
 
 ## The proofs {#code}
 
@@ -190,7 +204,7 @@ excerpt(experiment.modified_energy)
 
 ```{python}
 #| echo: false
-excerpt(experiment.three_periods)
+excerpt(experiment.three_periods, lines=(1, 14), digest="888a586e9d20")
 ```
 
 ```{python}
@@ -205,17 +219,17 @@ largest value. That is the theorem on a run, and the swing is the cross term
 at work.
 
 ```{python}
-#| echo: false
-excerpt(experiment.draw_modified_energy)
-```
-
-```{python}
 #| label: fig-modified-energy
 #| echo: false
 #| fig-cap: "The energy of the spring swings above and below its start under symplectic Euler, while the modified energy stays on the line."
 #| fig-alt: "Plot of energy in joules against time in seconds over three periods. One curve, the energy of the spring, oscillates up and down with the period of the motion. A second curve, the modified energy, is a flat horizontal line."
 #| fig-status: simulated
 result.show("fig-modified-energy")
+```
+
+```{python}
+#| echo: false
+source_link(experiment.draw_modified_energy, figure=True)
 ```
 
 ### The same quantity under explicit Euler
@@ -245,7 +259,7 @@ step sizes.
 
 ```{python}
 #| echo: false
-excerpt(experiment.positive_or_not)
+excerpt(experiment.positive_or_not, lines=(1, 10), digest="19a50cd34714")
 ```
 
 ```{python}
@@ -253,8 +267,8 @@ excerpt(experiment.positive_or_not)
 result.table("positive-or-not")
 ```
 
-While the ratio $k\,\Delta t^2/4m$ is below one the minimum is positive, which
-is the theorem. The last row has a ratio above one, and its minimum is no longer
+While the ratio $k\,\Delta t^2/4m$ is below one the minimum is positive; the
+theorem states the weaker fact that it is never negative. The last row has a ratio above one, and its minimum is no longer
 positive: the bound is lost there.
 
 ## Limits {#limits}
@@ -272,7 +286,9 @@ positive: the bound is lost there.
 - **Floating-point arithmetic.** `ℝ` is exact. A double carries a rounding
   error in every step, and the modified energy of a long run of the program
   drifts by a random walk of those errors.
-- **Stability of the method.** The bound is on the quantity. A step that
+- **Stability of the method.** The bound is on the quantity. The condition
+  `hdt`, $\omega\,\Delta t < 2$, is the stability limit that the numerical
+  integrators lesson found from the eigenvalues of the step. A step that
   violates `hdt` is not shown unstable by this lesson, only left without the
   bound.
 
@@ -282,8 +298,9 @@ ordinary energy of the spring still change?
 
 ::: {.solution}
 Because the conserved quantity is the energy plus a cross term $-\tfrac12 k\,\Delta t\,x\,v$
-that changes during the oscillation: it is positive when the particle moves
-away from the centre and negative when it returns. The sum is constant, so the
+that changes during the oscillation: it is negative when the particle moves
+away from the centre, where $x$ and $v$ have the same sign, and positive when
+it returns. The sum is constant, so the
 energy of the spring changes by the opposite of the cross term, which is
 bounded and small for a small step.
 :::
@@ -331,16 +348,6 @@ steps per period is that, at least?
 With $\Delta t = T/N$ and $T = 2\pi/\omega$, the condition
 $\omega^2\Delta t^2 < 4$ reads $N > \pi$, so four steps per period are
 enough and three are not, however large $m$ and $k$ are.
-
-```{python}
-#| echo: false
-excerpt(experiment.fewest_steps)
-```
-
-```{python}
-#| echo: false
-print(result.output("fewest-steps"), end="")
-```
 :::
 :::
 

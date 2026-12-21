@@ -24,6 +24,7 @@ from pathlib import Path
 import matplotlib.pyplot as plt
 import numpy as np
 from matplotlib.figure import Figure
+from matplotlib.lines import Line2D
 from scipy.stats import fisher_exact
 
 from pbc.agents.display import AllowlistDisplay, RunDisplay
@@ -55,7 +56,7 @@ from pbc.discovery.benchmark import (
 from pbc.discovery.protocol import CONDITIONS
 from pbc.discovery.quality import chance_distribution
 from pbc.experiment import Experiment, main
-from pbc.figure_language import figsize, figure_style, finish
+from pbc.figure_language import INK, LINE, MUTED, TEXT, figsize, figure_style, finish
 
 # The live runs of the lesson: a model, its key, and the extra openai.
 LIVE = (
@@ -309,57 +310,68 @@ def comparisons(experiment: Experiment, runs) -> None:
 
 def draw_benchmark_errors(runs, fits) -> Figure:
     """The held-out error of every claim and of the fit to the same run's
-    readings, grouped by environment, with the tolerance."""
+    readings, grouped by environment, with the tolerance. A claim equal to
+    the hidden value scores zero and is drawn on the floor ``FLOOR``."""
     names = list(ENVIRONMENTS)
-    fig, ax = plt.subplots(figsize=(6.4, 4.6))
     markers = {"full": "o", "partial": "s", "none": "^"}
     colours = {
         "full": FIGURE_COLOURS[0],
         "partial": FIGURE_COLOURS[1],
         "none": FIGURE_COLOURS[4],
     }
-    for k, c in enumerate(CONDITIONS):
-        x = np.arange(len(names)) + (k - 1) * 0.22
-        claims = [max(runs[e, c][2].held_out_error, FLOOR) for e in names]
-        own = [max(fits[e, c].held_out_error, FLOOR) for e in names]
-        ax.scatter(
-            x,
-            claims,
-            marker=markers[c],
-            s=46,
-            color=colours[c],
-            label=f"{c}: agent's claim",
-            zorder=3,
+    with figure_style():
+        fig, ax = plt.subplots(figsize=figsize("line", legend=6))
+        for k, c in enumerate(CONDITIONS):
+            x = np.arange(len(names)) + (k - 1) * 0.22
+            claims = [max(runs[e, c][2].held_out_error, FLOOR) for e in names]
+            own = [max(fits[e, c].held_out_error, FLOOR) for e in names]
+            ax.scatter(x, claims, marker=markers[c], s=46, color=colours[c], zorder=3)
+            ax.scatter(
+                x,
+                own,
+                marker=markers[c],
+                s=46,
+                facecolors="none",
+                edgecolors=colours[c],
+                zorder=3,
+            )
+        ax.axhline(TOLERANCE, color=MUTED, linestyle="--", linewidth=LINE["guide"])
+        ax.axhline(FLOOR, color=MUTED, linestyle=":", linewidth=LINE["guide"])
+        ax.text(
+            0.99,
+            FLOOR * 1.4,
+            "error 0: claim equals hidden value",
+            transform=ax.get_yaxis_transform(),
+            ha="right",
+            va="bottom",
+            fontsize=TEXT["note"],
+            color=MUTED,
         )
-        ax.scatter(
-            x,
-            own,
-            marker=markers[c],
-            s=46,
-            facecolors="none",
-            edgecolors=colours[c],
-            label=f"{c}: fit to its readings",
-            zorder=3,
-        )
-    ax.axhline(TOLERANCE, color=FIGURE_COLOURS[2], linestyle="--", label="tolerance")
-    ax.axhline(FLOOR, color=FIGURE_COLOURS[2], linestyle=":", linewidth=0.8)
-    ax.text(
-        0.99,
-        FLOOR * 1.4,
-        "error 0: the claim equals the hidden value",
-        transform=ax.get_yaxis_transform(),
-        ha="right",
-        va="bottom",
-        fontsize=7,
-        color=FIGURE_COLOURS[2],
-    )
-    ax.set_yscale("log")
-    ax.set_xticks(np.arange(len(names)), names)
-    ax.set_xlabel("environment")
-    ax.set_ylabel("held-out error (relative, log scale)")
-    ax.legend(fontsize=7, ncol=3, loc="upper center", bbox_to_anchor=(0.5, -0.2))
-    ax.set_ylim(FLOOR / 2, 1.0)
-    return fig
+        ax.set_yscale("log")
+        ax.set_xticks(np.arange(len(names)), names)
+        ax.set_xlabel("environment")
+        ax.set_ylabel("held-out error\n(relative, log scale)")
+        ax.set_ylim(FLOOR / 2, 1.0)
+        # One entry per condition (marker and colour), one per kind of point
+        # (filled or open), and the tolerance: six entries under the plot.
+        handles = [
+            Line2D([], [], marker=markers[c], color=colours[c], linestyle="", label=c)
+            for c in CONDITIONS
+        ] + [
+            Line2D([], [], marker="o", color=INK, linestyle="", label="agent's claim"),
+            Line2D(
+                [],
+                [],
+                marker="o",
+                markerfacecolor="none",
+                color=INK,
+                linestyle="",
+                label="fit to the run's readings",
+            ),
+            Line2D([], [], color=MUTED, linestyle="--", label="tolerance"),
+        ]
+        fig.legend(handles=handles, loc="outside lower center", ncols=1)
+    return finish(fig)
 
 
 def chance(experiment: Experiment, recovered: dict[str, int]) -> None:

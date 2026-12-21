@@ -46,8 +46,10 @@ several candidates, chosen because it scored best, is it still an honest
 estimate of how that candidate will do on settings nobody has scored it on?
 
 This lesson answers both questions with the evidence contract of the
-project, `pbc.evidence`. Everything on this page is of one kind: recorded
-runs of a language model, made earlier for other lessons, which the build
+project, `pbc.evidence`. A **candidate** is whatever is put up for
+evaluation: what the earlier lessons of the path called a run or a method.
+Everything on this page is of one kind: model sessions, runs a language model
+made earlier for other lessons in a Claude Code session, which the build
 replays (every tool call executed again) and scores itself. No model is
 called. A run's own statements about itself, its score, its cost, its last
 message, are kept beside the evaluation, labelled unverified, and never
@@ -182,7 +184,9 @@ type="numerically-verified" scope="copies of the committed fixtures of the
 projectile task, each changed once" evidence="ae4-tampering"}
 
 The last row is how a candidate is legitimately improved after its final
-evaluation:
+evaluation. In these lines `ledger` holds the evaluations of the row so far,
+`root` is the temporary copy of the fixtures, `AGENT` the agent's run among
+them, and `_edit` changes one field of a fixture file in that copy:
 
 ```{python}
 #| echo: false
@@ -202,8 +206,8 @@ tolerance is selected and frozen. Its final evaluation scores it once on a
 part of the configuration whose digest the ledger records before the
 development evaluations of each build, and used by nothing else. That
 digest shows a change of the split between the selection and the final
-evaluation; it does not show when the split was chosen, and this one was
-written after the three development errors had been published. The page does not print
+evaluation; it does not show when the split was chosen, which the Limits
+take up. The page does not print
 the times of either split; they are the judge's.
 
 The selected run's development error was
@@ -237,17 +241,17 @@ reader can check that the file evaluated is the file on the page of the
 lesson on prior knowledge.
 
 ```{python}
-#| echo: false
-source_link(experiment.draw_evaluator_scores, figure=True)
-```
-
-```{python}
 #| label: fig-evaluator-scores
 #| echo: false
 #| fig-status: simulated
 #| fig-cap: "Above, the projectile's three candidates: the held-out error the evaluator recomputed, and the one error a candidate reported for itself, far below its recomputed error. Below, the spring's three runs in development, and the one sealed evaluation of the frozen run, above its development error and below the tolerance."
 #| fig-alt: "Two stacked panels with a logarithmic vertical axis of the relative held-out error and a dashed horizontal line for the tolerance. In the upper panel, filled circles for the agent, the plain model, and the grid baseline; the plain model's circle lies far above the line, and an open square for its own report lies far below it. In the lower panel, filled circles for the three spring runs, one below the line and two above it, and a filled diamond beside the lowest circle, slightly higher, for its sealed evaluation."
 result.show("fig-evaluator-scores")
+```
+
+```{python}
+#| echo: false
+source_link(experiment.draw_evaluator_scores, figure=True)
 ```
 
 Both panels show held-out errors on a log scale against the protocol's
@@ -260,9 +264,10 @@ the open square, which is a number the candidate stated.
   split are in the repository. A candidate that could read it could submit
   the hidden value; the contract would score it correct. The tests of the
   contract show this case.
-- **One run per candidate.** The sealed error describes one recorded run.
+- **One run per candidate.** The sealed error describes one model session.
   How large the gap between development and sealed errors is on average
-  needs many runs, which the next lesson begins to collect.
+  needs many runs. The next lesson repeats one task ten times, the start of
+  such a collection, but it measures how often a run fails, not this gap.
 - **Selection of three.** With three candidates the optimism of selection
   is small; with hundreds of configurations tried on one split it can be
   the whole of an apparent improvement.
@@ -289,7 +294,7 @@ The agent told the form recovers the spring's frequency, because it passed
 two evaluations.
 
 ::: {.feedback}
-Both evaluations are of one recorded run. They say that run's claim
+Both evaluations are of one run. They say that run's claim
 predicts both splits within the tolerance, not how often the agent would.
 :::
 :::
@@ -311,11 +316,8 @@ times, so it should have been selected.
 
 ::: {.feedback}
 Choosing the split, or the candidate, after seeing how candidates do on it
-is exactly what sealing prevents. Here the split could not change between
-the selection and the final evaluation, but it was written after the
-development errors were public (see the Limits): a reader has to trust that
-it was not chosen for the runs, which a split committed before any score
-would not ask.
+is exactly what sealing prevents; the Limits say how far this split
+does.
 :::
 :::
 :::

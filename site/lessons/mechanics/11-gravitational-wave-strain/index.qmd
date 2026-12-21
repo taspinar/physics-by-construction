@@ -155,7 +155,9 @@ the amplitude scale is free.
 ### Checking the closed form
 
 The closed form follows from a chain of algebra, and a chain of algebra can
-hide a slip. The cell below integrates the shrinking separation numerically,
+hide a slip. A later lesson, [The chirp law,
+proved](../../lean/05-the-chirp-law-proved/index.qmd), checks the chain in a
+proof assistant; here the cell below integrates the shrinking separation numerically,
 with no use of the closed form, for two bodies of the mass of the first
 published estimate, and compares the frequency along the way.
 

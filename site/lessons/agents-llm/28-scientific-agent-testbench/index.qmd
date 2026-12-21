@@ -57,8 +57,8 @@ set, not a benchmark of record and not a leaderboard.
 **What kind of evidence this page shows.** The candidate is one agent
 configuration: the Autonomous Physics Lab's agent route with the model
 `claude-opus-5-5` through its provider's API. Its runs were recorded once,
-by the project's supervisor session on [2026-12-07]{.given}, and committed
-as replay traces. This build calls no model: it runs every recorded tool
+on [2026-12-07]{.given}, by the agent session that maintains this project,
+and committed as replay traces. This build calls no model: it runs every recorded tool
 call again, compares the result with the recording, and recomputes every
 score, baseline, interval, and failure class itself. The model messages
 are the recording's and are labelled so. The tokens and the cost come from
@@ -92,8 +92,8 @@ choices this testbench makes to meet them.
    ceiling of [EUR 50]{.given} of model calls; the build, the tests, and CI
    run from the committed traces without a provider.
 
-**The choices.** The tasks are existing families of this path, eight of
-them, with the spring of the robustness lesson in three variants: nine
+**The choices.** The tasks are existing families of this path and of the
+Autonomous Physics Lab, eight of them, with the spring of the robustness lesson in three variants: nine
 conceptual questions as text, the same questions with two pictures, two
 hidden-world experiments, a drawn world, the spring, and two campaigns of
 the Autonomous Physics Lab on its simulated bench. The comparisons are the
@@ -229,11 +229,12 @@ different candidates, are refused before any row is compared.
 ## Experiment: the live evaluation, replayed {#worked-examples}
 
 The build runs the product's reference workflow on the committed traces,
-as a learner runs it from the command line:
+as a learner runs it from the command line: one call evaluates the live
+evaluation's configuration, with the lessons' earlier runs.
 
 ```{python}
 #| echo: false
-excerpt(experiment, region="live")
+excerpt(experiment.live)
 ```
 
 ### Development, per task
@@ -242,8 +243,8 @@ The candidate made `{python} result["development-runs"]` development runs on
 `{python} result["tasks"]` tasks, `{python} result["units"]` task units with
 the spring's variants, and the evaluator replayed and scored each one:
 `{python} result["development-completed"]` completed and
-`{python} result["development-failed"]` failed, and
-`{python} result["invalid"]` of all the runs were invalid.
+`{python} result["development-failed"]` failed, a run that ended without a
+scored claim, and `{python} result["invalid"]` of all the runs were invalid.
 
 ```{python}
 #| label: ae7-development
@@ -265,9 +266,9 @@ some tasks a repeat fails where another passes.
 ```{python}
 #| label: fig-testbench-per-task
 #| echo: false
-#| fig-cap: "The candidate's development runs and its sealed final run per task, beside the two comparisons on the development instances. Each panel has its own scale, a share of answers or a dimensionless relative error; no panel combines tasks. An error of exactly zero is drawn at the left edge of its panel."
+#| fig-cap: "The candidate's development runs and its sealed final run per task, beside the two comparisons on the development instances, in five rows of two panels. Each panel has its own scale, a share of answers or a dimensionless relative error; no panel combines tasks. An error of exactly zero is drawn at the left edge of its panel."
 #| fig-status: simulated
-#| fig-alt: "Ten small panels stacked in one column, one per task. The first two run from zero to one: the candidate's dots and star sit near one, the fixed rule's square and the chance triangle far to the left. The other eight have logarithmic error axes: on the two hidden-world experiments the candidate's development dots sit at the left edge and its star far to the right near the comparisons; on the drawn world, the springs, and the lab tasks the candidate's dots spread across the ranges of the comparisons."
+#| fig-alt: "Ten small panels in five rows of two, one per task, read row by row. The first two run from zero to one: the candidate's dots and star sit near one, the fixed rule's square and the chance triangle far to the left. The other eight have logarithmic error axes: on the two hidden-world experiments the candidate's development dots sit at the left edge and its star far to the right near the comparisons; on the drawn world, the springs, and the lab tasks the candidate's dots spread across the ranges of the comparisons."
 result.show("fig-testbench-per-task")
 ```
 
@@ -282,7 +283,10 @@ The cost and the failures are counted per task as well:
 result.table("ae7-cost")
 ```
 
-The `{python} result["runs"]` runs used `{python} result["model-calls"]`
+The totals below count every run, the
+`{python} result["sealed-runs"]` sealed final runs included, while the table
+holds the development runs; a run's failure class in the table is the most
+serious event it had. The `{python} result["runs"]` runs used `{python} result["model-calls"]`
 model calls and `{python} result["tool-calls"]` tool calls, and were metered
 at `{python} result["tokens-in"]` input and `{python} result["tokens-out"]`
 output tokens, EUR `{python} result["total-eur"]` in all at the recorder's
@@ -328,7 +332,9 @@ result.table("ae7-sealed")
 [Each of the `{python} result["sealed-runs"]` sealed final runs completed
 and is bound to the freeze recorded before it]{.claim
 type="numerically-verified" scope="the committed traces and metering file of
-the live evaluation" evidence="ae7-sealed"}. On the two hidden-world
+the live evaluation" evidence="ae7-sealed"}. The development instances of the two hidden-world
+experiments have round hidden values, which a claim rounded to a few digits
+can hit exactly; the sealed instances are drawn from continuous ranges. On the two hidden-world
 experiments the final errors are not zero, and both runs still pass their
 task's rule. A development score does not carry over unchanged to a new
 instance of the same family. The records show the difference; they
@@ -398,10 +404,19 @@ The brief, requirement by requirement:
 5. *Failures, cost, and variation exposed*: the cost table holds the
    failure classes and the cost of every task's runs, the one development
    run that ended without a submission included.
-6. *Regressions from the records*: the regression table.
+6. *Regressions from the records*: the regression table. The refusal of a
+   comparison that is not meaningful is not shown on this page; the
+   product's tests check it (`tests/unit/test_testbench.py`).
 7. *Within a fixed budget, offline afterwards*: EUR
    `{python} result["total-eur"]` of the ceiling was spent, and this page
    is the offline replay.
+
+So a good score of this candidate supports a statement about this one
+configuration, on these public tasks and instances, within the width of its
+interval, and nothing about the model in general. Before anyone believes
+it, the score has to be the evaluator's, recomputed from a replayed run,
+beside two comparisons on the same task, with its repeats, failures, and
+cost shown, and with a final run bound to a freeze recorded before it.
 
 ## Explore and extend {#extend}
 
@@ -420,7 +435,7 @@ failures, and the candidate's own words marked unverified:
 withheld values, a third comparison for the lab tasks, or more repeats of
 one task to narrow its interval, each recorded under the same freeze rules.
 A second candidate is another configuration with its own digest; this
-feature evaluated only one.
+capstone evaluated only one.
 
 ## Limits {#limits}
 
@@ -432,13 +447,14 @@ feature evaluated only one.
   rules out that a model knew a problem beforehand.
 - **One recording, as it happened.** The first attempt of the recording met
   an empty credit balance: three runs of the text questions were saved with
-  a provider error and no model call. On the owner's decision they were set
-  aside outside the repository and recorded again; the recorder's spend
-  ledger keeps their entries at no cost. The pilot was the first run of the
-  text questions, at EUR `{python} result["pilot-eur"]` against the plan's
-  estimate of [EUR 0.3 to 0.6]{.given} for such a run, so nothing was cut;
-  the command has no single-run pilot, and the task's second and third runs
-  ran before the pilot was assessed.
+  a provider error and no model call. The project's maintainer decided to
+  set them aside outside the repository and record them again; the
+  recorder's spend ledger keeps their entries at no cost. The first run of
+  the text questions served as a cost check, at EUR
+  `{python} result["pilot-eur"]` against the plan's estimate of
+  [EUR 0.3 to 0.6]{.given} for such a run, so nothing was cut; the command
+  cannot stop after a single run, and the task's second and third runs ran
+  before that check was assessed.
 - **The cost is an upper bound.** The recorder metered at the provider's
   list prices in US dollars taken as euros one for one; one euro bought more
   than one dollar on the day.
@@ -459,8 +475,9 @@ nine public questions, with no test of a difference, and two conditions
 that differ in exactly `{python} result["t1-t2-differences"]` listed ways
 (the pictures, and one sentence of the system prompt). The difference is one or two questions a run. It is a
 reason to run more repeats under the same conditions, not a measured effect
-of the pictures. The report lists the remaining differences of the two
-conditions so that a reader can judge what else could matter.
+of the pictures. The report makes the two conditions as equal as it can and
+lists every difference that remains, these two, beside what the conditions
+share, so that a reader can judge what else could matter.
 :::
 :::
 
