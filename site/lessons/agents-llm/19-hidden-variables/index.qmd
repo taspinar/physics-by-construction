@@ -47,15 +47,18 @@ hidden force holds the body back, since for one body the two look the same.
 Only a second body, of another mass, tells them apart, because gravity
 accelerates every body alike and a constant force does not.
 
-This lesson poses that problem. A body of a set mass is released from rest
-in a simulated world, and the distance it has fallen at a set time is read
-with noise. Besides gravity it feels two **latent effects**: a constant force
-against the fall and linear drag, both hidden. The lesson first shows that
-an observational record taken at one mass is consistent with every
-hypothesis about them, then chooses the experiment that resolves the
-ambiguity. A language model then designs its own experiments and states all
-three quantities. The build scores its law at masses and times it never
-probed.
+This lesson poses that problem in a simulated world. A body of a set mass
+is released from rest, and the distance it has fallen at a set time is read
+with noise; besides gravity it feels two **latent effects**, a constant force
+against the fall and linear drag, both hidden. What is at stake is a record
+that looks complete: readings at one mass can agree with every hypothesis
+about what the body feels, and only a chosen experiment tells the hypotheses
+apart. A language model then designs its own experiments, in a model
+session: a Claude model worked through the task once in a Claude Code
+session, and its messages were recorded. The build replays the session,
+calls no model, and scores the law at masses and times the model never
+probed. The lesson ends with a harder case: a trusted law that fails the
+data, with nobody to say what it lacks.
 
 ## Assumptions
 
@@ -174,7 +177,7 @@ excerpt(disagreement)
 
 ```{python}
 #| echo: false
-excerpt(experiment.the_baselines)
+source_link(experiment.the_baselines, text="Source of the baselines table")
 ```
 
 ```{python}
@@ -200,7 +203,7 @@ of `{python} result["record-mass"]` kg and times up to
 
 ```{python}
 #| echo: false
-excerpt(experiment.the_ambiguity)
+excerpt(experiment.the_ambiguity, lines=[(5, 5), (13, 13)], digest="2613a1b928b5")
 ```
 
 ```{python}
@@ -225,12 +228,7 @@ record. The record is not wrong; it is silent on the question.
 
 ```{python}
 #| echo: false
-excerpt(experiment.the_experiment)
-```
-
-```{python}
-#| echo: false
-excerpt(experiment.draw_disambiguation)
+excerpt(experiment.the_experiment, lines=[(5, 5), (10, 10)], digest="03ea58985e81")
 ```
 
 ```{python}
@@ -240,6 +238,11 @@ excerpt(experiment.draw_disambiguation)
 #| fig-cap: "The spread of the distances that the laws consistent with the record predict, in standard deviations of the noise, against the mass, one line per time. The spread is smallest at the mass of the record and grows towards light bodies and long falls, where the chosen experiment lies."
 #| fig-alt: "A chart with a logarithmic vertical axis of the disagreement of the rival laws, in noise standard deviations, against the mass of the body, with four lines for four times told apart by line style and marker. Every line has a minimum at the mass of the record, marked by a dotted vertical line, and rises on both sides, steeply towards the lightest masses. Longer times lie higher. A star marks the chosen experiment at the lightest mass and the longest time."
 result.show("fig-disambiguation")
+```
+
+```{python}
+#| echo: false
+source_link(experiment.draw_disambiguation, figure=True)
 ```
 
 The disagreement is computed by this build from the rivals of the record.
@@ -272,11 +275,6 @@ truth.
 
 ```{python}
 #| echo: false
-excerpt(experiment.run, region="replay")
-```
-
-```{python}
-#| echo: false
 result.display("run")
 ```
 
@@ -288,7 +286,7 @@ harness wrote and chose every call itself.
 
 ```{python}
 #| echo: false
-excerpt(experiment.score_table)
+source_link(experiment.score_table, text="Source of the score table")
 ```
 
 ```{python}
@@ -313,7 +311,7 @@ The hypotheses fitted to exactly the agent's readings:
 
 ```{python}
 #| echo: false
-excerpt(experiment.the_agents_readings)
+source_link(experiment.the_agents_readings, text="Source of the table of the agent's readings")
 ```
 
 ```{python}
@@ -330,7 +328,7 @@ record, could not be satisfied by a law with a latent effect missing.
 
 ```{python}
 #| echo: false
-excerpt(experiment.beside_the_baselines)
+source_link(experiment.beside_the_baselines, text="Source of the comparison table")
 ```
 
 ```{python}
@@ -406,22 +404,16 @@ last exercise of this lesson. The lesson on a modified force law ("Unlearning
 a familiar law: a modified force") treats the same question at depth, with a
 language model as the experimenter; the exercise below needs nothing from it.
 
-### Run the agent yourself
+### What cannot be seen
 
-This needs your own key and costs a few cents. The build does not run it, so
-the commands are marked.
-
-::: {.not-verified}
-```bash
-uv sync --locked --no-dev --extra openai
-export OPENAI_API_KEY="..."
-cd site/lessons/agents-llm/19-hidden-variables
-uv run --locked --no-dev --extra openai python -m pbc.discovery.latent_lab
-```
-:::
-
-A live run may probe only one mass, report an effect as absent, or trade
-drag against the hidden force. The held-out score says which.
+The opening asked how an effect that cannot be seen is found. The record of
+one mass was right and silent: every hypothesis agreed with it. The
+experiment worth doing was the one where the explanations it left open
+disagree most, a light body and a long fall, and with it only the hypothesis
+of a hidden force and drag survived; the agent, choosing its own readings,
+reached the same answer. When a trusted law fails and nobody has named what
+it lacks, the shape of its residuals is the first evidence: here it pointed
+to an inadequate drag law, not to a hidden force.
 
 ## Limits {#limits}
 
@@ -429,7 +421,9 @@ drag against the hidden force. The held-out score says which.
   of the law, so its latent effects are named parameters. A latent variable
   that the family does not contain, such as a force that depends on the
   height, cannot be claimed here, and would show only as a failed
-  chi-square.
+  chi-square. A live run, with the commands under Replay this experiment,
+  may probe only one mass, report an effect as absent, or trade drag against
+  the hidden force; the held-out score says which.
 - **A grid of rivals.** The rivals are the laws of a grid of hidden forces
   and drags; a finer grid gives a different count but the same choice of
   experiment.

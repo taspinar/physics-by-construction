@@ -30,7 +30,7 @@ lesson:
 
 ```{python}
 #| echo: false
-from pbc.authoring import excerpt, lesson_header, reproduce_this
+from pbc.authoring import excerpt, lesson_header, reproduce_this, source_link
 from pbc.discovery import equations
 from pbc.mechanics.experiments import discovering_differential_equations as clean
 from pbc.mechanics.experiments import equations_from_noisy_trajectories as experiment
@@ -49,8 +49,8 @@ They matter a great deal, because the equation is about the acceleration,
 and the acceleration is a second derivative. Differentiating measured data
 is the classical ill-posed step of equation discovery. This lesson measures
 how ill-posed, compares two ways to differentiate, and records where each
-fails. The owner's rule for the lesson is that a failure is a result: the
-page does not tune a setting until something succeeds, it shows reproducibly,
+fails. The rule of this lesson, fixed before any run, is that a failure is a
+result: the page does not tune a setting until something succeeds, it shows reproducibly,
 over seeded copies of the noise, at what noise level each method breaks, and
 why.
 
@@ -105,17 +105,17 @@ excerpt(experiment.step_errors)
 ```
 
 ```{python}
-#| echo: false
-excerpt(experiment.draw_step_errors)
-```
-
-```{python}
 #| label: fig-step-errors
 #| echo: false
 #| fig-cap: "Log-log error of the central second difference against the sampling interval, without noise and with two noise levels. Without noise the error falls as the square of the step; with noise it rises as one over the square below a best step, which grows with the noise. The dotted lines are the slope of truncation and the noise predicted for the noisier record, not fits."
 #| fig-alt: "Log-log plot of the error of the acceleration against the sampling interval. The curve without noise is a straight line rising to the right with slope two. The two noisy curves start high at the smallest step, fall with slope minus two, reach a minimum, and then join the curve without noise at the largest steps; the noisier curve has its minimum further right and higher. A dotted line of slope two runs along the curve without noise, and a dotted line of slope minus two, the predicted noise, runs along the steep part of the noisier curve."
 #| fig-status: simulated
 result.show("fig-step-errors")
+```
+
+```{python}
+#| echo: false
+source_link(experiment.draw_step_errors, figure=True)
 ```
 
 ```{python}
@@ -166,7 +166,7 @@ excerpt(experiment.trials)
 
 ```{python}
 #| echo: false
-excerpt(experiment.sweep)
+excerpt(experiment.sweep, lines=(6, 13), digest="b05b3c58dab5")
 ```
 
 ```{python}
@@ -176,17 +176,17 @@ result.table("sweep")
 ```
 
 ```{python}
-#| echo: false
-excerpt(experiment.draw_sweep)
-```
-
-```{python}
 #| label: fig-sweep
 #| echo: false
 #| fig-cap: "Above, the fraction of noisy copies from which the regression recovers the equation, against the noise of the positions. Below, the median over the copies of the largest relative error of a coefficient, with the tolerance as a dotted line. Central differences fail at a far smaller noise than the Savitzky-Golay filter, and both fail at the largest noise."
 #| fig-alt: "Two line plots with markers sharing a logarithmic axis of the noise of the positions. The upper plot shows a fraction from zero to one: the solid curve for central differences stays at one for the smallest noise levels and drops abruptly to zero, and the dashed curve for the Savitzky-Golay filter stays at one much longer and drops to zero only at the largest noise level. The lower plot shows the median relative coefficient error on a logarithmic axis with a dotted horizontal line at the tolerance: the error of central differences starts far below the tolerance, rises through it at a noise of about a half millimetre and keeps rising by orders of magnitude, while the error of the filter stays flat just under the tolerance and crosses it only at the largest noise."
 #| fig-status: simulated
 result.show("fig-sweep")
+```
+
+```{python}
+#| echo: false
+source_link(experiment.draw_sweep, figure=True)
 ```
 
 [With central differences the regression recovers the equation from every
@@ -224,7 +224,7 @@ regression mistakes it for structure.
 
 ```{python}
 #| echo: false
-excerpt(experiment.windows)
+excerpt(experiment.windows, lines=(4, 9), digest="f7deefb89187")
 ```
 
 ```{python}
@@ -253,6 +253,15 @@ for the cubic to follow the oscillation, and long against the sampling
 interval to average the noise. Choosing it by trying windows until the
 expected equation appears would be choosing the answer; here the window was
 fixed before the sweep, and the table shows what the others would have done.
+The window of `{python} result["wide-window"]` samples recovers no clean copy
+but a few noisy ones: its bias of `{python} result["bias-wide"]` percent lies
+just above the tolerance, and the noise scatters the coefficients of some
+copies back inside it. That is chance, not a sign that noise helps.
+
+In plain words: differentiation turns small errors in positions into large
+errors in accelerations. Smoothing helps by orders of magnitude and adds a
+bias of its own, and at enough noise every method in this lesson fails. That
+level, and the reason, are results worth stating.
 
 ## Limits {#limits}
 
@@ -276,11 +285,6 @@ fixed before the sweep, and the table shows what the others would have done.
   this test may still predict the motion well; prediction is a different
   question, and the held-out test of the lesson on discovering differential
   equations is the way to ask it.
-
-In plain words: differentiation turns small errors in positions into large
-errors in accelerations. Smoothing helps by orders of magnitude and adds a
-bias of its own, and at enough noise every method in this lesson fails. That
-level, and the reason, are results worth stating.
 
 ::: {.exercise .self-check}
 A colleague doubles the sampling rate of the tracker to get better
@@ -341,7 +345,7 @@ does the filter now average over in its window?
 ::: {.solution}
 ```{python}
 #| echo: false
-excerpt(experiment.finer_sampling)
+excerpt(experiment.finer_sampling, lines=(4, 17), digest="d2e099d5c99e")
 ```
 
 ```{python}

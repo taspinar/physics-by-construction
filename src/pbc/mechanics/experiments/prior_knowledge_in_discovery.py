@@ -210,27 +210,36 @@ def draw_condition_errors(scores, own) -> Figure:
     """The held-out error of each condition's claim beside that of the fit
     to the same run's readings, with the tolerance."""
     x = np.arange(len(CONDITIONS))
-    fig, ax = plt.subplots(figsize=(6.4, 3.6))
-    ax.bar(
-        x - 0.18,
-        [scores[c].held_out_error for c in CONDITIONS],
-        0.36,
-        color="#00429d",
-        label="agent's claim",
-    )
-    ax.bar(
-        x + 0.18,
-        [own[c] for c in CONDITIONS],
-        0.36,
-        color="#93c4d2",
-        label="fit to the run's readings",
-    )
-    ax.axhline(TOLERANCE, color="#93003a", linestyle="--", label="tolerance")
-    ax.set_xticks(x, CONDITIONS)
-    ax.set_xlabel("prior knowledge")
-    ax.set_ylabel("held-out error (relative)")
-    ax.legend(fontsize=8)
-    return fig
+    with figure_style():
+        fig, ax = plt.subplots(figsize=figsize("line", legend=3))
+        ax.bar(
+            x - 0.18,
+            [scores[c].held_out_error for c in CONDITIONS],
+            0.36,
+            color=FIGURE_COLOURS[0],
+            edgecolor="white",
+            label="agent's claim",
+        )
+        # The fit's bars hatched and lighter, so that the two series differ
+        # by more than colour.
+        ax.bar(
+            x + 0.18,
+            [own[c] for c in CONDITIONS],
+            0.36,
+            color="#93c4d2",
+            hatch="//",
+            edgecolor="white",
+            label="fit to the run's readings",
+        )
+        ax.axhline(
+            TOLERANCE, color=FIGURE_COLOURS[1], linestyle="--", label="tolerance"
+        )
+        ax.set_xticks(x, CONDITIONS)
+        ax.set_xlabel("prior knowledge")
+        ax.set_ylabel("held-out error\n(relative)")
+        # Three entries: under the plot, in one column, clear of the bars.
+        fig.legend(loc="outside lower center", ncols=1)
+    return finish(fig)
 
 
 def the_agents_budget(experiment: Experiment, probes_used: int) -> None:

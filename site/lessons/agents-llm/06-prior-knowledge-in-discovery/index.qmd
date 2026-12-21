@@ -58,7 +58,10 @@ held equal, and the build checks that it is.
 The build then scores the three claims on the same held-out settings, sets
 them beside baselines that use no model, and asks a second question the
 scores alone cannot answer: did the readings each run collected contain the
-answer, whatever the agent concluded from them?
+answer, whatever the agent concluded from them? The three runs are model
+sessions: in each, a Claude model worked through the task once in a Claude
+Code session, and its messages were recorded. The build replays them and
+rescores every claim; it calls no model.
 
 ## Assumptions
 
@@ -74,8 +77,8 @@ answer, whatever the agent concluded from them?
 3. **Only the task text differs between conditions.** The model, the system
    prompt, the tools and their bounds, the budget of probes, the step limit,
    the seed, the tolerance, and the held-out settings are those of one
-   protocol object. The owner of the project set this as a condition of the
-   lesson, and a cell below checks it.
+   protocol object. This is the condition of a fair comparison, and a cell
+   below checks it.
 4. **The tools are part of every condition.** The tool that takes the claim
    names its parameter "omega, angular frequency" in all three conditions,
    because the claims must be comparable. Even under **none** the agent learns
@@ -89,10 +92,15 @@ answer, whatever the agent concluded from them?
 For a mass $m$ on a spring of stiffness $k$, Newton's second law and Hooke's
 law give
 
+::: {.equation-pair}
 $$
 m\ddot x = -kx, \qquad x(0) = A,\ \dot x(0) = 0
+$$
+
+$$
 \quad\Longrightarrow\quad x(t) = A\cos(\omega t),\quad \omega = \sqrt{k/m}.
 $$
+:::
 
 The motion does not depend on the amplitude except through the factor $A$:
 the period is the same for a small swing and a large one. That is the signature
@@ -119,7 +127,9 @@ most `{python} result["tolerance"]` and the run ended on its own.
 
 ```{python}
 #| echo: false
-excerpt(experiment.tasks)
+from pbc.authoring import source_link
+
+source_link(experiment.tasks, text="Source of the task table")
 ```
 
 ```{python}
@@ -184,22 +194,31 @@ excerpt(score_transcript)
 
 ## Worked examples
 
-### The three recorded runs
+### The three model sessions
 
 All three were recorded on the same day by the same Claude model working in a
 Claude Code session, each as a fresh sub-agent that was given the system
 prompt, its task, and the tool descriptions, and nothing else. It chose every
 call after reading the readings the harness computed. None of them knew of
-the other two.
+the other two. The build replays each session and scores it from its tool
+calls:
 
 ```{python}
 #| echo: false
-excerpt(experiment.run, region="replay")
+source_link(experiment.run, text="Source of the replay")
 ```
+
+**Full: told the form of the motion.** This session is shown open; the other
+two follow, closed, with their condition named.
 
 ```{python}
 #| echo: false
 result.display("run-full")
+```
+
+```{=html}
+<details>
+<summary>Partial: told only the name of the parameter to report</summary>
 ```
 
 ```{python}
@@ -207,19 +226,38 @@ result.display("run-full")
 result.display("run-partial")
 ```
 
+```{=html}
+</details>
+```
+
+```{=html}
+<details>
+<summary>None: told nothing beyond the controls and the reading</summary>
+```
+
 ```{python}
 #| echo: false
 result.display("run-none")
 ```
 
+```{=html}
+</details>
+```
+
 Each run sent more calls in its first message than the harness runs, and the
-extra calls were refused without a reading; the agents adapted.
+extra calls were refused without a reading; the agents adapted. What the
+agents say about their own runs is not the record. The partial session
+reports that it used ten of its probes and that its submission "returned a
+score of [1.0]{.given}"; the record counts eight probes and two refused calls, and the
+reply to a submission only acknowledges it, since the build, not the agent,
+scores. That is why the score comes from the tool calls and not from the
+messages.
 
 ### The scores on the same held-out settings
 
 ```{python}
 #| echo: false
-excerpt(experiment.score_table)
+source_link(experiment.score_table, text="Source of the score table")
 ```
 
 ```{python}
@@ -244,7 +282,7 @@ readings of each run, exactly those its agent saw:
 
 ```{python}
 #| echo: false
-excerpt(experiment.probe_fits)
+excerpt(experiment.probe_fits, lines=(4, 8), digest="b8905fe92112")
 ```
 
 ```{python}
@@ -269,7 +307,7 @@ in units of the fit's standard error.
 
 ```{python}
 #| echo: false
-excerpt(experiment.beside_the_baselines)
+source_link(experiment.beside_the_baselines, text="Source of the comparison table")
 ```
 
 ```{python}
@@ -285,43 +323,26 @@ that it cannot run, a failure that is shown rather than dropped.
 ### The comparison in one picture
 
 ```{python}
-#| echo: false
-excerpt(experiment.draw_condition_errors)
-```
-
-```{python}
 #| label: fig-condition-errors
 #| echo: false
 #| fig-status: simulated
 #| fig-cap: "Held-out error for each condition: the agent's claim against the least-squares fit to the same run's readings, with the tolerance as a dashed line. Every fit is below the tolerance; only the claim of the full condition is."
-#| fig-alt: "A grouped bar chart with three groups, full, partial and none. In each group a dark bar shows the held-out error of the agent's claim and a light bar the error of the fit to the run's own readings. A dashed horizontal line marks the tolerance. All light bars are below it. The dark bar of full is below it; the dark bars of partial and none are above it, partial the highest."
+#| fig-alt: "A grouped bar chart with three groups, full, partial and none. In each group a dark bar shows the held-out error of the agent's claim and a light hatched bar the error of the fit to the run's own readings. A dashed horizontal line marks the tolerance. All light bars are below it. The dark bar of full is below it; the dark bars of partial and none are above it, partial the highest."
 result.show("fig-condition-errors")
+```
+
+```{python}
+#| echo: false
+source_link(experiment.draw_condition_errors, figure=True)
 ```
 
 The figure shows errors of simulated runs that this build scored again. The
 gap between a dark bar and the light bar beside it is the cost of the agent's
 own reasoning, measured against what its readings supported. Its size is not a
 property of the condition: with one run each, it could be the luck of one
-estimate.
-
-### Run the agents yourself
-
-This needs your own key and costs a few cents per run. The build does not run
-it, so the commands are marked.
-
-::: {.not-verified}
-```bash
-uv sync --locked --no-dev --extra openai
-export OPENAI_API_KEY="..."
-cd site/lessons/agents-llm/06-prior-knowledge-in-discovery
-uv run --locked --no-dev --extra openai python -m pbc.discovery.force_lab prior-full prior-partial prior-none
-```
-:::
-
-With `--record` the command writes the fixture of each condition in the
-current directory. A comparison worth stating needs many runs per condition,
-on several seeds; such a benchmark runs outside the build and would be marked
-"not verified" here.
+estimate. A comparison worth stating needs many runs per condition, on several
+seeds; such a benchmark runs outside the build and would be marked "not
+verified" here.
 
 ## Before the first probe: boundary, variables, candidates {#competing-models}
 
@@ -408,7 +429,7 @@ and why?
 
 ```{python}
 #| echo: false
-excerpt(experiment.tank_conditions)
+excerpt(experiment.tank_conditions, lines=(4, 9), digest="680adb167f91")
 ```
 
 ```{python}
@@ -451,6 +472,18 @@ advance. The lessons on black-box force laws and on unknown physical
 worlds go further in depth: a language model probing a central force, and
 three bodies with hidden pair forces.
 
+### What prior knowledge bought
+
+The opening asked whether it helps an agent to be told what kind of law it is
+looking for. The two halves answer it in two ways. On the spring, the readings
+of every run sufficed to recover the law, and the outcomes differed in what
+each agent concluded from them; whether what it had been told shaped that
+conclusion, one run per condition cannot say. In the tank, a true prior
+replaced a variation the design left out and recovered the law from one
+sphere, and a false prior, in the unknown fluid of the exercises, excluded the
+answer and the search made no claim. There, prior knowledge was worth most
+where the data were thin, and only as much as it was true.
+
 ## Limits {#limits}
 
 - **One run per condition cannot rank the conditions.** The full condition
@@ -467,6 +500,12 @@ three bodies with hidden pair forces.
   heads from the readings; the harness gives no calculator. A fit is what a
   calculator would have given, and the gap is partly arithmetic.
 - **Simulated, not measured.** Nothing here is a reading of a real spring.
+- **The tank is one seed, twelve probes, and a constant drag coefficient.**
+  Each design was run once, on one seed, with twelve probes. The simulated
+  tank keeps the drag coefficient constant at every speed and diameter,
+  including the judge's settings beyond those the tank covers, so the
+  extrapolation the judge scores holds by construction; a real sphere's drag
+  coefficient changes with the Reynolds number.
 - **The recordings are not API runs.** They are Claude Code sessions, told by
   the session to answer in the harness's format and to use no tool of their
   own. A run through the provider API may differ, and the sessions reported
@@ -523,13 +562,13 @@ recovery rates is larger than chance.
 
 ::: {.exercise}
 The agents spent `{python} result["probes"]` probes each; the baselines spent `{python} result["budget"]`. Give the grid and
-random baselines the same 8 probes on the same spring, and say whether they
+random baselines the same `{python} result["probes"]` probes on the same spring, and say whether they
 still recover the law.
 
 ::: {.solution}
 ```{python}
 #| echo: false
-excerpt(experiment.the_agents_budget)
+excerpt(experiment.the_agents_budget, lines=(4, 5), digest="574ecc28d32e")
 ```
 
 ```{python}
@@ -594,14 +633,12 @@ problem of the one-sphere design does that remove?
 :::
 
 ::: {.solution}
-```{python}
-#| echo: false
-excerpt(towing_tank.random_design)
-```
+The random design is the third of the designs listed above, before the
+route. The probes, the search, and the judge:
 
 ```{python}
 #| echo: false
-excerpt(experiment.own_probes)
+excerpt(experiment.own_probes, lines=(4, 4), digest="baacacbd9193")
 ```
 
 ```{python}
@@ -634,7 +671,7 @@ readings.
 ::: {.solution}
 ```{python}
 #| echo: false
-excerpt(experiment.unknown_world)
+excerpt(experiment.unknown_world, lines=(4, 4), digest="66a2d28b0c1d")
 ```
 
 ```{python}

@@ -86,7 +86,13 @@ noise, which is where this approach meets its hardest problem. No language model
 ### Derivatives from samples
 
 With positions $x_k$ every $\Delta t$, the central differences
-$$v_k \approx \frac{x_{k+1} - x_{k-1}}{2\Delta t}, \qquad a_k \approx \frac{x_{k+1} - 2x_k + x_{k-1}}{\Delta t^2}$$
+
+::: {.equation-pair}
+$$v_k \approx \frac{x_{k+1} - x_{k-1}}{2\Delta t}, \qquad$$
+
+$$a_k \approx \frac{x_{k+1} - 2x_k + x_{k-1}}{\Delta t^2}$$
+:::
+
 follow from the Taylor expansion of $x(t \pm \Delta t)$: the odd terms cancel
 in the first, the even ones in the second, and what is left is an error
 proportional to $\Delta t^2$. For a motion of angular frequency $\omega$, the
@@ -128,7 +134,7 @@ excerpt(experiment, region="criterion")
 
 ```{python}
 #| echo: false
-excerpt(experiment.discover)
+excerpt(experiment.discover, lines=(4, 6), digest="b45fd4b1afa0")
 ```
 
 ```{python}
@@ -186,17 +192,17 @@ excerpt(experiment.held_out)
 ```
 
 ```{python}
-#| echo: false
-excerpt(experiment.draw_held_out)
-```
-
-```{python}
 #| label: fig-held-out
 #| echo: false
 #| fig-cap: "The motion from a held-out start under the true equation (solid) and under the found one (dashed), and their difference below. The curves coincide over the ten seconds, and the difference stays small against the amplitude."
 #| fig-alt: "Two panels sharing a time axis from zero to ten seconds. The upper panel shows a decaying oscillation of position; a solid and a dashed curve lie on top of each other. The lower panel shows the difference between them as a small oscillation that grows slowly with time, on an axis scaled by a power of ten."
 #| fig-status: simulated
 result.show("fig-held-out")
+```
+
+```{python}
+#| echo: false
+source_link(experiment.draw_held_out, figure=True)
 ```
 
 [Integrated from the held-out start, of amplitude
@@ -225,7 +231,7 @@ excerpt(experiment, region="one-orbit")
 
 ```{python}
 #| echo: false
-excerpt(experiment.one_orbit)
+excerpt(experiment.one_orbit, lines=(5, 27), digest="48cbdb5000bd")
 ```
 
 ```{python}
@@ -245,17 +251,17 @@ rival. A singular value near zero is a combination of terms that vanishes on
 the data: a direction in which the coefficients are not determined.
 
 ```{python}
-#| echo: false
-excerpt(experiment.draw_singular_values)
-```
-
-```{python}
 #| label: fig-singular-values
 #| echo: false
 #| fig-cap: "Singular values of the library, relative to the largest, on one orbit and on four orbits of the undamped oscillator. On one orbit several of them collapse, drawn at the floor of the axis: conserved energy ties combinations of terms. Four orbits of different energies remove the ties."
 #| fig-alt: "Line plot with markers on a logarithmic vertical axis of relative singular value against its rank, largest first. The solid curve for four orbits falls gently and stays within two orders of magnitude of one. The dashed curve for one orbit follows a similar course for its first values and then drops by many orders of magnitude to a flat floor for its last values."
 #| fig-status: simulated
 result.show("fig-singular-values")
+```
+
+```{python}
+#| echo: false
+source_link(experiment.draw_singular_values, figure=True)
 ```
 
 [On one orbit of the undamped oscillator `{python} result["near-zero"]`
@@ -391,11 +397,18 @@ far above the error of the differences, a pair of samples that the state
 calls the same and the dynamics do not, and a failed prediction. Only the
 second points to the cure.
 
+In plain words: numerical derivatives and a sparse regression read the
+equation of a simulated oscillator back from its positions, and the equation
+holds from a start it never saw. Whether it is *the* equation depends on
+whether the data could have told it apart from others, and the singular
+values of the library are the place to look.
+
 ## Limits {#limits}
 
 - **Clean data only.** The derivatives here are exact up to the time step.
-  With measurement noise, the second difference is the weak point; the next
-  lesson measures how weak and compares a smoothing differentiator.
+  With measurement noise, the second difference is the weak point; the
+  related lesson on equations from noisy trajectories measures how weak and
+  compares a smoothing differentiator.
 - **The library is the hypothesis space.** The regression can only answer in
   terms of $x^i v^j$ up to degree three. A law outside it is approximated by a
   sum that fits the training range and may fail beyond, as the pendulum
@@ -415,12 +428,6 @@ second points to the cure.
   their meaning. That the $x$ coefficient is a stiffness over a mass and the
   $v$ coefficient a damping rate is the reader's physics, not the method's
   output.
-
-In plain words: numerical derivatives and a sparse regression read the
-equation of a simulated oscillator back from its positions, and the equation
-holds from a start it never saw. Whether it is *the* equation depends on
-whether the data could have told it apart from others, and the singular
-values of the library are the place to look.
 
 ::: {.exercise .self-check}
 A regression on a single long orbit of an undamped oscillator returns
@@ -453,7 +460,7 @@ percent of the first one for each set of swings?
 ::: {.solution}
 ```{python}
 #| echo: false
-excerpt(experiment.pendulum)
+excerpt(experiment.pendulum, lines=(4, 19), digest="b6428d6ec491")
 ```
 
 ```{python}

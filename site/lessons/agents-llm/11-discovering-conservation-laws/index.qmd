@@ -33,7 +33,7 @@ lesson:
 
 ```{python}
 #| echo: false
-from pbc.authoring import excerpt, lesson_header, reproduce_this
+from pbc.authoring import excerpt, lesson_header, reproduce_this, source_link
 from pbc.discovery import invariant_lab, invariants
 from pbc.mechanics.experiments import discovering_conservation_laws as experiment
 
@@ -55,7 +55,10 @@ by the way they were started. And some functions are constant for a reason
 that has nothing to do with the motion at all. This lesson builds a method
 without a model that finds candidates, and a test by the build that sorts
 them. It then gives the same task to a language model, through tools, and
-judges its answers by the same test on trajectories it never saw.
+judges its answers by the same test on trajectories it never saw. The model's
+run is a model session: a Claude model worked through the task once in a
+Claude Code session, and its messages were recorded; the build replays it and
+calls no model.
 
 ## Assumptions
 
@@ -178,7 +181,7 @@ excerpt(invariants.find_invariants)
 ```{python}
 #| echo: false
 excerpt(experiment, region="test-system")
-excerpt(experiment.test_system)
+excerpt(experiment.test_system, lines=(5, 21), digest="b0a880fce818")
 ```
 
 The test oscillator pulls with a different stiffness along each axis and is
@@ -210,7 +213,7 @@ apart.
 
 ```{python}
 #| echo: false
-excerpt(experiment.coincidences)
+excerpt(experiment.coincidences, lines=(4, 16), digest="eb753a54079f")
 ```
 
 ```{python}
@@ -234,11 +237,22 @@ fixed in the box, away from any axis, before anyone probes it.
 The box is a particle of unit mass in a plane, pulled by a hidden force and
 integrated by velocity Verlet at a step of `{python} result["box-dt"]` s. Its
 force, its parameters, and its held-out starts are hidden from the agent and
-from this page.
+from this page. Its tools, with the schema of each argument, are long: the
+candidate of `variation` and `submit` lists the coefficients of all thirteen
+terms of the library, once for each tool.
+
+```{=html}
+<details>
+<summary>The agent's tools and their arguments</summary>
+```
 
 ```{python}
 #| echo: false
 result.display("allowlist")
+```
+
+```{=html}
+</details>
 ```
 
 The agent **may** start `{python} result["budget"]` trajectories, test any
@@ -250,12 +264,7 @@ read a file of the project, or call the judge. A test of
 `pbc.discovery.invariant_lab` checks that the tools and the prompt are the
 same text whatever the hidden force is.
 
-### The recorded run
-
-```{python}
-#| echo: false
-excerpt(experiment.run, region="replay")
-```
+### The model session
 
 ```{python}
 #| echo: false
@@ -300,16 +309,16 @@ but name; the build's test does not care how a candidate was reached.
 
 The agent explained the small ratio of its energy on its own trajectories
 by the rounding of the returned states. The build's columns say otherwise:
-the ratio falls by a factor of `{python} result["energy-factor"]` when the
-step is halved and to round-off at the reference, which is the signature of
-the second-order integrator, not of rounding (the variation tool works on the
-unrounded states). A right candidate can come with a wrong explanation.
+the ratio falls when the step is halved and to round-off at the reference,
+which is the signature of the integrator's error, not of rounding (the
+variation tool works on the unrounded states); the second exercise reads the
+integrator's order from it. A right candidate can come with a wrong explanation.
 
 ### Beside the baseline
 
 ```{python}
 #| echo: false
-excerpt(experiment.baseline_on_the_box)
+excerpt(experiment.baseline_on_the_box, lines=(5, 16), digest="f9b31fd2bdc8")
 ```
 
 ```{python}
@@ -328,17 +337,17 @@ fourth digit, and coefficients below a thousandth of the largest are not
 written. It is still within the tolerance at the reference.
 
 ```{python}
-#| echo: false
-excerpt(experiment.draw_verdicts)
-```
-
-```{python}
 #| label: fig-verdicts
 #| echo: false
 #| fig-status: simulated
 #| fig-cap: "The conservation ratio of every candidate on held-out trajectories at three integration settings: the test oscillator's artefacts are conserved at its own step and fail at the reference, the true invariants pass at the reference, and the agent's and the baseline's candidates pass at every setting."
 #| fig-alt: "A dot chart on a logarithmic vertical axis of the conservation ratio, one column of three markers per candidate: circles for the system's own step, squares for half the step, triangles for the reference. A dashed horizontal line marks the tolerance. For the first two candidates the circle lies at the bottom and the square and triangle above the line; for the next two the triangle lies at the bottom and the others above the line; for the agent's and the baseline's candidates all markers lie below the line."
 result.show("fig-verdicts")
+```
+
+```{python}
+#| echo: false
+source_link(experiment.draw_verdicts, figure=True)
 ```
 
 The figure shows simulated trajectories, recomputed by this build. The ratios
@@ -349,9 +358,18 @@ changes, which is what separates an artefact from an invariant.
 
 ### Symmetry from trajectories
 
+The test is one function of the library: the largest difference between
+the trajectory of the turned start and the turned trajectory, relative to
+the motion.
+
 ```{python}
 #| echo: false
-excerpt(experiment.symmetry)
+excerpt(invariants.rotation_defect)
+```
+
+```{python}
+#| echo: false
+source_link(experiment.symmetry, text="Source of the symmetry table")
 ```
 
 ```{python}
@@ -379,7 +397,7 @@ and the squares of the components of $e_3$.
 
 ```{python}
 #| echo: false
-excerpt(experiment.top_invariants)
+excerpt(experiment.top_invariants, lines=(3, 19), digest="651ee250336b")
 ```
 
 ```{python}
@@ -398,9 +416,8 @@ state.]{.claim type="numerically-verified" scope="the simulated top of this
 lesson, four probed and three held-out trajectories" evidence="top"} The
 energy's other part, in $(L\cdot e_3)^2$, has been absorbed by the
 separate row of that square: the echelon form writes a basis of the span,
-not the energy as a physicist would. The identity has no spread between
-trajectories; the invariants do. And the square of the axial component is a
-conserved quantity, but not a new law: it is a function of another.
+not the energy as a physicist would. Which of the five rows are laws of the
+motion is the first exercise.
 
 ### Totals of a conservation law
 
@@ -429,13 +446,12 @@ with each doubling of the cells, the error of a first-order scheme falling
 towards an invariant of the equation; after it, the loss converges to a
 value that is not zero, the dissipation in the shock.]{.claim
 type="numerically-verified" scope="one smooth start, four resolutions,
-Godunov's flux" evidence="burgers"} The shock forms at
-`{python} result["burgers-breaking"]` s.
-
-```{python}
-#| echo: false
-excerpt(experiment.draw_burgers)
-```
+Godunov's flux" evidence="burgers"} The start is a sine wave added to a
+constant field of one. Each value of the field travels at its own speed, the
+field itself, so the faster crest catches up with the slower trough ahead of
+it; the first crossing, where the shock forms, comes after one over the
+steepest descending slope of the start, which for this sine is one over two pi
+times its amplitude: `{python} result["burgers-breaking"]` s.
 
 ```{python}
 #| label: fig-burgers-totals
@@ -446,29 +462,28 @@ excerpt(experiment.draw_burgers)
 result.show("fig-burgers-totals")
 ```
 
+```{python}
+#| echo: false
+source_link(experiment.draw_burgers, figure=True)
+```
+
 The figure shows simulated runs, recomputed by this build. The refinement
 does for the field what the reference integration does for the particle:
 a loss that vanishes with the resolution is the method's, a loss that does
 not is the solution's.
 
-### Run the agent yourself
+### What a conserved quantity must survive
 
-This needs your own key and costs a few cents. The build does not run it, so
-the commands are marked.
-
-::: {.not-verified}
-```bash
-uv sync --locked --no-dev --extra openai
-export OPENAI_API_KEY="..."
-cd site/lessons/agents-llm/11-discovering-conservation-laws
-uv run --locked --no-dev --extra openai python -m pbc.discovery.invariant_lab
-```
-:::
-
-The program prints each message and result, the verdict on each candidate,
-and the score. With `--record` it writes `replay.json` in the current
-directory; the record of the run in `pbc.discovery.invariant_lab` then needs
-the new model, date, and cost.
+The opening asked which functions of the state keep their value along every
+trajectory of a system whose equations are hidden. A candidate that is
+constant on the data it came from is not yet an answer: it must stay
+conserved on trajectories nobody chose, at another step and with another
+integrator, and take a value that its start sets. On the box, the agent and
+the baseline without a model both found an energy and the angular momentum,
+and both passed every test; on the test oscillator the same search, on one
+setting, would have reported the integrator's own invariants as the
+system's. What stays open is what the library cannot express, and whether a
+quantity that changes too slowly for these trajectories is conserved at all.
 
 ## Limits {#limits}
 
@@ -484,8 +499,10 @@ the new model, date, and cost.
   invariant, such as its square, counts as another row. The score counts
   linear independence, not functional independence.
 - **One run of one model.** The page shows what one model once did with this
-  box; it does not say how often a model finds both invariants, and a live
-  run will choose other starts.
+  box; it does not say how often a model finds both invariants. A live run,
+  with the commands under Replay this experiment, prints each message and
+  result, the verdict on each candidate, and the score, and it will choose
+  other starts.
 - **The recording is not an API run.** The messages are those of a Claude
   model in a Claude Code session, which read each result from a file and
   used no other tool. A run through the provider API may differ.
@@ -548,12 +565,7 @@ conservation laws does the top have, and which of the five are not laws of
 its motion?
 
 ::: {.solution}
-```{python}
-#| echo: false
-result.table("top")
-```
-
-Three. The vertical angular momentum $L_z$, the axial component
+Three, read from the table of the heavy top above. The vertical angular momentum $L_z$, the axial component
 $L\cdot e_3$, and the energy are the conservation laws: rotations about the
 vertical leave gravity unchanged, rotations about the symmetry axis leave the
 body unchanged, and the dynamics does not change in time. Of the other two
@@ -571,13 +583,9 @@ the step, and round-off at the reference. From the factor between the first
 two, what is the order of the box's integrator?
 
 ::: {.solution}
-```{python}
-#| echo: false
-result.table("agent-verdicts")
-```
-
-The factor is `{python} result["energy-factor"]`, about four for half the
-step: the error falls as the square of the step, the order of velocity Verlet,
+In the table of the agent's verdicts above, the ratio falls by a factor of
+about four when the step is halved: `{python} result["energy-factor"]`. The
+error falls as the square of the step, the order of velocity Verlet,
 which is the box's integrator. A candidate that were wrong would keep its
 ratio as the step falls, as the test oscillator's artefacts keep theirs at
 the reference. A ratio that falls at the order of the method is the error of

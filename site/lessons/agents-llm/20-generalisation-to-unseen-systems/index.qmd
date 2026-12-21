@@ -48,8 +48,11 @@ before the discovery starts and never shown to the one who discovers.
 This lesson gives a language model the force on a test body at a distance
 from a fixed centre, in a simulated world whose law is **hidden**. The model
 sets the distance and the mass and reads the force with noise. It must state
-the law as a strength and an exponent. The build then challenges the law in
-five held-out worlds that the model never saw:
+the law as a strength and an exponent. The model's work on this page is a
+model session: a Claude model worked through the task once in a Claude Code
+session, and its messages were recorded; the build replays it and calls no
+model. The build then challenges the law in five held-out worlds that the
+model never saw:
 
 1. **interpolation**: settings within the bounds that it did not probe;
 2. **farther**: distances beyond the bounds;
@@ -159,7 +162,7 @@ excerpt(reach)
 
 ```{python}
 #| echo: false
-excerpt(experiment.the_baselines)
+source_link(experiment.the_baselines, text="Source of the baselines table")
 ```
 
 ```{python}
@@ -180,11 +183,6 @@ powers fits the readings poorly and extrapolates worse.
 
 ```{python}
 #| echo: false
-excerpt(experiment.run, region="replay")
-```
-
-```{python}
-#| echo: false
 result.display("run")
 ```
 
@@ -196,7 +194,7 @@ harness wrote and chose every call itself.
 
 ```{python}
 #| echo: false
-excerpt(experiment.score_table)
+source_link(experiment.score_table, text="Source of the score table")
 ```
 
 ```{python}
@@ -217,9 +215,12 @@ repeated probe returns the same reading and stopped repeating.
 
 ### Never probed: the evidence from the trace
 
+The trace gives the accepted probes, and the reach of the probes to each
+held-out world is computed from them:
+
 ```{python}
 #| echo: false
-excerpt(experiment.never_probed)
+excerpt(experiment.never_probed, lines=[(4, 5), (29, 34)], digest="5b1abe6a6528")
 ```
 
 ```{python}
@@ -241,9 +242,11 @@ no tool can start one.
 
 ### The suite of held-out worlds
 
+Each claim, the agent's and each baseline's, is scored in every world:
+
 ```{python}
 #| echo: false
-excerpt(experiment.the_suite)
+excerpt(experiment.the_suite, lines=(4, 5), digest="668bf531d50e")
 ```
 
 ```{python}
@@ -253,17 +256,17 @@ result.table("d12-suite")
 ```
 
 ```{python}
-#| echo: false
-excerpt(experiment.draw_generalisation)
-```
-
-```{python}
 #| label: fig-generalisation
 #| echo: false
 #| fig-status: simulated
 #| fig-cap: "The error of each claim in each held-out world. The least-squares fits and the agent stay below the tolerance in the four scored worlds; sparse identification does not. In the closer world, beyond the reach of the probes, every claim fails."
 #| fig-alt: "A grouped bar chart with a logarithmic vertical axis of relative error against five held-out worlds: interpolation, farther, heavier, orbits, and closer. Each world has four bars, for the agent and three baselines, told apart by hatching. A dashed horizontal line marks the tolerance. In the first four worlds the bars of the agent and of the two least-squares fits lie below the line and those of sparse identification reach above it in two worlds; in the last world, separated by a dotted vertical line, every bar lies above the line."
 result.show("fig-generalisation")
+```
+
+```{python}
+#| echo: false
+source_link(experiment.draw_generalisation, figure=True)
 ```
 
 The errors are computed by this build from the claims and the hidden law.
@@ -291,7 +294,7 @@ it starts and on the law; the last exercise explains the table.
 
 ```{python}
 #| echo: false
-excerpt(experiment.beside_the_baselines)
+source_link(experiment.beside_the_baselines, text="Source of the comparison table")
 ```
 
 ```{python}
@@ -306,8 +309,8 @@ nothing about which way of probing is better in general.
 ### Levels of transfer, and a law that is not mechanical {#levels}
 
 The suite mixes worlds that ask different things of a law. Naming the kind
-of each makes a result say what it covers. Five **levels of transfer** are
-commonly kept apart:
+of each makes a result say what it covers. This lesson keeps five
+**levels of transfer** apart:
 
 1. **interpolation**: new settings among those the law was made from;
 2. **new excitation**: the same system driven in a way it never was while
@@ -429,28 +432,24 @@ It is the missing state of the lesson on discovering differential equations,
 met as a transfer failure. Its nearest probed start is the same as its own:
 having probed the same setting of a different system says nothing about it.
 
-### Run the agent yourself
+### Where a law may be carried
 
-This needs your own key and costs a few cents. The build does not run it, so
-the commands are marked.
-
-::: {.not-verified}
-```bash
-uv sync --locked --no-dev --extra openai
-export OPENAI_API_KEY="..."
-cd site/lessons/agents-llm/20-generalisation-to-unseen-systems
-uv run --locked --no-dev --extra openai python -m pbc.discovery.generalisation_lab
-```
-:::
-
-A live run may probe differently or state another exponent. The suite says
-in which worlds its law holds.
+The opening asked where a law found in a laboratory may be used. The answer
+of this page is a rule of evidence: a law may be carried to a world of a kind
+that a held-out world tested. The force law passed the interpolation, the
+farther and heavier worlds, and the orbits, so it may be carried to settings
+and systems of those kinds. Closer to the centre, where no probe reached,
+it failed, and so did every claim of the family. The law of cooling passed new
+excitation and new parameters and failed a new regime and another structure.
+A passed test warrants the kind of world it tested, and no more.
 
 ## Limits {#limits}
 
 - **One run and a family that nearly contains the truth.** The hidden law
   is the family plus one short-range term. A law outside the family in the
-  probed range would show in the chi-square; this one cannot.
+  probed range would show in the chi-square; this one cannot. A live run,
+  with the commands under Replay this experiment, may probe differently or
+  state another exponent; the suite says in which worlds its law holds.
 - **Five worlds.** A suite tests the worlds it has. Passing four of them
   says nothing about a world not in the suite: a moving centre, a second
   body, a force that depends on the velocity.
@@ -533,8 +532,9 @@ world stays out of reach.
 
 ::: {.exercise}
 The orbits are scored by their radial periods. Use Kepler's third law for an
-inverse square, $T^2 = 4\pi^2 a^3/GM$ with $a$ the semi-major axis, to say
-when a relative error $\epsilon$ in the strength changes the period of a bound orbit by more than $\epsilon$, and
+inverse square, $T^2 = 4\pi^2 a^3/GM$ with $a$ the semi-major axis, and the
+energy of an orbit started at an apsis, which fixes $a$ from the distance and
+the speed of the start, to say when a relative error $\epsilon$ in the strength changes the period of a bound orbit by more than $\epsilon$, and
 check it for the orbits of this suite, which are not inverse-square orbits.
 Why can the orbits be the agent's hardest scored world?
 

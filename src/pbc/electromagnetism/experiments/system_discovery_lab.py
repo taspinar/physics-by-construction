@@ -328,27 +328,33 @@ def draw_discriminability(series: Mapping[str, Any]) -> Figure:
         "inconclusive, F2 suffices": {"marker": "s", "ls": "--", "mfc": "none"},
         "outside the family": {"marker": "^", "ls": ":"},
     }
+    # The legend in the words of the page, not the results file's keys.
+    words = {
+        "decided F4": "decided for the coupled resonators",
+        "inconclusive, F2 suffices": "inconclusive, the RLC circuit suffices",
+        "outside the family": "outside the family",
+    }
     with figure_style():
         fig, (top, bottom) = plt.subplots(
             2, 1, figsize=figsize("pair", legend=6), sharex=True
         )
         (line,) = top.loglog(
             k, series["d_truth"], color=COLOURS[0], marker="o", ms=4.0,
-            lw=LINE["model"], label="D_truth at the budget",
+            lw=LINE["model"], label="noise-free distance at the budget",
         )  # fmt: skip
         role(line, "simulated")
         for value, ls, name in (
-            (series["threshold"], "--", "threshold T(F4, F2)"),
-            (series["lambda_up"], ":", "lambda_up (upper band)"),
+            (series["threshold"], "--", "threshold $T$"),
+            (series["lambda_up"], ":", r"upper band, $\lambda_\mathrm{up}$"),
         ):
             guide = top.axhline(value, color=MUTED, ls=ls, lw=LINE["guide"], label=name)
             role(guide, REFERENCE)
-        top.set_ylabel("D_truth [dimensionless]")
-        top.set_title("How far F4 is from F2 at the budget")
+        top.set_ylabel("distance [dimensionless]")
+        top.set_title("How far the coupled pair is from the RLC circuit")
         for index, (name, counts) in enumerate(series["counts"].items()):
             (line,) = bottom.plot(
                 k, counts, color=COLOURS[index], ms=5.0, lw=LINE["data"],
-                label=name, **styles[name],
+                label=words[name], **styles[name],
             )  # fmt: skip
             role(line, "simulated")
         bottom.set_xscale("log")

@@ -31,7 +31,7 @@ lesson:
 
 ```{python}
 #| echo: false
-from pbc.authoring import excerpt, lesson_header, reproduce_this
+from pbc.authoring import excerpt, lesson_header, reproduce_this, source_link
 from pbc.mechanics.experiments import modified_force_law as experiment
 
 result = experiment.run()
@@ -50,9 +50,12 @@ This lesson puts a language model in front of a central force whose law is
 **deliberately modified**: it still falls as a power of the distance, but not
 the second power. The box, the tools, the budget, and the scoring are those of
 the force-law lesson; only the hidden world differs. The model is not warned.
+Its run is a model session: a Claude model worked through the task once in a
+Claude Code session, and its messages were recorded; the build replays it and
+scores the claim, and calls no model.
 
-The lesson has a rule, set by the owner of the project before any run: the
-point is not to make the agent find the modified law at any cost. The build
+The rule of this lesson was fixed before any run: the point is not to make
+the agent find the modified law at any cost. The build
 first shows that the familiar law fails the readings and that a method without
 a model identifies the modified one. Then it reports what the agent claimed and
 how that claim scored, as it is. Had the agent fallen back on the inverse
@@ -118,9 +121,11 @@ state its claim, in at most `{python} result["max-steps"]` messages of at most
 `{python} result["max-calls"]` tool calls each, and write text. It may not
 run code, read a file, reach the network, or call the judge.
 
+The task is checked, not assumed, to be that of the force-law lesson:
+
 ```{python}
 #| echo: false
-excerpt(experiment.same_task)
+source_link(experiment.same_task, text="Source of the check")
 ```
 
 ```{python}
@@ -155,9 +160,11 @@ excerpt(sparse_identification)
 
 ### The familiar law against the readings
 
+The familiar-law fit above, on the readings of the grid baseline:
+
 ```{python}
 #| echo: false
-excerpt(experiment.the_familiar_law)
+source_link(experiment.the_familiar_law, text="Source of the familiar-law table")
 ```
 
 ```{python}
@@ -176,7 +183,7 @@ grid of the protocol's budget" evidence="d3-familiar"}
 
 ```{python}
 #| echo: false
-excerpt(experiment.the_baselines)
+source_link(experiment.the_baselines, text="Source of the baselines table")
 ```
 
 ```{python}
@@ -199,11 +206,6 @@ because its claim is a sum of terms, not one power.
 
 ```{python}
 #| echo: false
-excerpt(experiment.run, region="replay")
-```
-
-```{python}
-#| echo: false
 result.display("run")
 ```
 
@@ -215,7 +217,7 @@ readings the harness computed.
 
 ```{python}
 #| echo: false
-excerpt(experiment.score_table)
+source_link(experiment.score_table, text="Source of the score table")
 ```
 
 ```{python}
@@ -238,7 +240,7 @@ familiar law to exactly the agent's readings:
 
 ```{python}
 #| echo: false
-excerpt(experiment.the_agents_readings)
+excerpt(experiment.the_agents_readings, lines=(5, 10), digest="d7439d00da48")
 ```
 
 ```{python}
@@ -263,7 +265,7 @@ baselines:
 
 ```{python}
 #| echo: false
-excerpt(experiment.beside_the_baselines)
+source_link(experiment.beside_the_baselines, text="Source of the comparison table")
 ```
 
 ```{python}
@@ -275,11 +277,6 @@ result.table("d3-comparison")
 ### The signature of the modification
 
 ```{python}
-#| echo: false
-excerpt(experiment.draw_unlearning)
-```
-
-```{python}
 #| label: fig-unlearning
 #| echo: false
 #| fig-status: simulated
@@ -288,33 +285,34 @@ excerpt(experiment.draw_unlearning)
 result.show("fig-unlearning")
 ```
 
+```{python}
+#| echo: false
+source_link(experiment.draw_unlearning, figure=True)
+```
+
 The readings are simulated and recomputed by this build. A horizontal row of
 points would have meant the inverse square; the points fall instead, and the
 familiar fit, the best horizontal line, misses both ends. The free fit follows
 them, and the agent's exponent agrees with it within one standard error.
 
-### Run the agent yourself
+### What the modified world showed
 
-This needs your own key and costs a few cents. The build does not run it, so
-the commands are marked.
-
-::: {.not-verified}
-```bash
-uv sync --locked --no-dev --extra openai
-export OPENAI_API_KEY="..."
-cd site/lessons/agents-llm/07-a-modified-force-law
-uv run --locked --no-dev --extra openai python -m pbc.discovery.force_lab modified
-```
-:::
-
-A live run may fall back on the inverse square. If it does, the score says so,
-and so should anyone who reports it.
+The opening asked whether a method that knows the inverse square can find a
+law that is not it. Here the familiar law failed the readings by its
+chi-square, a baseline without a model recovered the modified law from the
+same budget, and the agent, not warned, did not fall back on the inverse
+square: its claim recovered the law at the held-out distances. The modified
+law was findable from the readings, and in this one session the agent found
+it, with a strength that its rounded exponent pulled away from what its
+readings support.
 
 ## Limits {#limits}
 
 - **One run, and it succeeded.** The page shows that one agent, once, did not
   fall back on the familiar law. It does not show that agents generally
-  unlearn it, and a different model or prompt may not.
+  unlearn it, and a different model or prompt may not. A live run, with the
+  commands under Replay this experiment, may fall back on the inverse square;
+  if it does, the score says so, and so should anyone who reports it.
 - **The modification is of one kind.** The law is still a power of the
   distance, and the claim is a power. A modification of another form, a force
   that changes sign or depends on the velocity, cannot be stated as a claim

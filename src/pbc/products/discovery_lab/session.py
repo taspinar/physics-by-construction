@@ -374,12 +374,12 @@ def run_session(
     ``private``. ``policy``, when given, names the settings instead of the
     strategy (the placeholder's replay). ``stop=False`` runs the whole S1
     design without stopping (control C5). The files of the ledger are
-    written to ``out_dir`` (a temporary directory when None).
+    written to ``out_dir``, or to a temporary directory when it is None.
     ``evaluability=True`` evaluates the withheld settings by the addendum to
     registration 8.2 (part 2a on); the default is part 1's registered
     ``rule.score``. ``method`` fits every candidate at every look by SS,
     the registered fit and the default, or by MS5 (the follow-up's
-    registration, F.1). ``log_fits`` (by default: under MS5) keeps one
+    registration, F.1). ``log_fits``, by default under MS5, keeps one
     record per fit at every look in ``SessionResult.fit_log``
     (``logged_fit``); the fits, and so the session, are the same with or
     without it.

@@ -52,8 +52,10 @@ coefficients, and the settings on which the claim will be judged are hidden
 from the model, and from this page. The model may set the two controls, read
 a noisy force, and finally submit two numbers, a strength and an exponent.
 
-The build then does what the model cannot influence. It replays the recorded
-run and recomputes every reading. It scores the submitted law on distances
+The model's run is a model session: a Claude model worked through the task
+once in a Claude Code session, and its messages were recorded. The build then
+does what the model cannot influence. It replays the session, calling no
+model, and recomputes every reading. It scores the submitted law on distances
 beyond any the model could reach, where a wrong exponent shows. And it runs
 three methods without a model on the same box with the same budget, so that the
 agent's result has something to be compared with.
@@ -156,21 +158,23 @@ and nothing the agent wrote is read.
 
 ```{python}
 #| echo: false
-from pbc.authoring import excerpt, reproduce_this
+from pbc.authoring import excerpt, reproduce_this, source_link
 from pbc.discovery import score_transcript
 from pbc.discovery.baselines import least_squares, run_baselines
 
 excerpt(score_transcript)
 ```
 
-The baselines spend the same budget without a model: on a regular grid, at
-random, and on the grid again with sparse identification, which looks for the
-force as a short sum of the terms $m\,r^{-n}$ for whole numbers
-`n`. Each reports success only when its fit is consistent with the noise.
+The baselines spend the same budget without a model: least squares on a
+regular grid, least squares at random settings, and sparse identification on
+the grid, which looks for the force as a short sum of the terms
+$m\,r^{-n}$ for whole numbers `n`. Each reports success only when its fit is
+consistent with the noise. The least-squares fit, with that consistency
+guard, is the one to read:
 
 ```{python}
 #| echo: false
-excerpt(run_baselines)
+source_link(run_baselines, text="Source of the three baselines")
 ```
 
 ```{python}
@@ -180,12 +184,7 @@ excerpt(least_squares)
 
 ## Worked examples
 
-### The recorded run
-
-```{python}
-#| echo: false
-excerpt(experiment.run, region="replay")
-```
+### The model session
 
 ```{python}
 #| echo: false
@@ -203,7 +202,7 @@ reported no token count or price.
 
 ```{python}
 #| echo: false
-excerpt(experiment.score_table)
+source_link(experiment.score_table, text="Source of the score table")
 ```
 
 ```{python}
@@ -229,7 +228,7 @@ standard errors that the noise gives:
 
 ```{python}
 #| echo: false
-excerpt(experiment.probe_fit)
+excerpt(experiment.probe_fit, lines=(4, 6), digest="d548c218d552")
 ```
 
 ```{python}
@@ -242,7 +241,10 @@ result.table("d1-probe-fit")
 standard errors of the size the noise allows.]{.claim
 type="numerically-verified" scope="the four readings of the model session"
 evidence="d1-probe-fit"} The fit does not land exactly on the round numbers.
-The agent's claim scored better than its data alone could guarantee, because
+Its strength agrees with the agent's round value at the four figures the
+table shows; the difference is in the exponent, which lies a little above
+the agent's whole power, by about its standard error, and that is enough to give the fit a held-out error, the
+table's last row, that is small but not zero. The agent's claim scored better than its data alone could guarantee, because
 its rounding happened to agree with the world. A claim that matches by
 rounding and a claim that matches by measurement look the same in one score;
 the lesson on a modified law asks what happens when the familiar round number
@@ -252,7 +254,7 @@ is wrong.
 
 ```{python}
 #| echo: false
-excerpt(experiment.beside_the_baselines)
+source_link(experiment.beside_the_baselines, text="Source of the comparison table")
 ```
 
 ```{python}
@@ -265,14 +267,9 @@ The baselines spent the whole budget and the agent a fraction of it. Least
 squares on the grid and on random settings both recover the law; sparse
 identification does as well here, since the law is one of its library's
 terms. The comparison is not a ranking of methods: it is one box, one seed,
-and one recorded run.
+and one model session.
 
 ### The probes on a logarithmic scale
-
-```{python}
-#| echo: false
-excerpt(experiment.draw_force_probes)
-```
 
 ```{python}
 #| label: fig-force-probes
@@ -283,36 +280,37 @@ excerpt(experiment.draw_force_probes)
 result.show("fig-force-probes")
 ```
 
+```{python}
+#| echo: false
+source_link(experiment.draw_force_probes, figure=True)
+```
+
 The figure shows simulated readings, recomputed by this build. On logarithmic
 axes the law is a straight line, and the controlled probes of the agent cover
 its whole width. The dotted line is the largest distance the tools accept.
 Everything to its right is the extrapolation the held-out score tests, and no
 reading exists there.
 
-### Run the agent yourself
+### What the probes found
 
-This needs your own key and costs a few cents. The build does not run it, so
-the commands are marked.
-
-::: {.not-verified}
-```bash
-uv sync --locked --no-dev --extra openai
-export OPENAI_API_KEY="..."
-cd site/lessons/agents-llm/05-discovering-a-force-law
-uv run --locked --no-dev --extra openai python -m pbc.discovery.force_lab black-box
-```
-:::
-
-The program prints each message and reading and the held-out error it
-computed. With `--record` it writes `replay.json` in the current directory;
-the record of the run in `pbc.discovery.force_lab` then needs the new model,
-date, and cost, which the program prints.
+The opening asked how a law of force is found. Here it took four controlled
+probes: three distances at one mass gave the slope of the logarithm, the
+exponent, and one reading with a heavier body at the middle distance showed
+that the force grows in proportion to the mass. The held-out score then put
+the claim within the tolerance at the three held-out settings, all beyond the
+largest distance the tools accept. Its readings were noisier than the box
+required: it measured the distances with a light body, while the noise of a
+reading does not depend on the mass and every probe costs the same, so a
+heavier body would have made each relative noise smaller. Its exact score came
+from its round numbers, which its readings support only within their standard
+errors.
 
 ## Limits {#limits}
 
 - **One run of one model.** The page shows what one model once did with this
-  box. It does not say how often a model finds the law, and a live run will
-  probe elsewhere.
+  box. It does not say how often a model finds the law. A live run, with the
+  commands under Replay this experiment, prints each message and reading and
+  the held-out error it computed, and it will probe elsewhere.
 - **A score is about the simulated box.** It says how well a claim predicts
   this simulation beyond the probed range. Nothing here is a measurement of a
   real force, and nothing says the law is true of nature.
