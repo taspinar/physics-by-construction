@@ -78,7 +78,7 @@ have written for the same capture.
 ```{python}
 #| label: fig-imperfect-capture
 #| echo: false
-#| fig-cap: "One capture of the capacitor voltage near resonance as the imperfect chain recorded it (dots), against what an ideal chain would have recorded (dotted). The tops of the swings are cut off at the rails, three bursts of samples are missing, and every recorded sample lies a little below and above the ideal one: gain and offset."
+#| fig-cap: "One capture of the capacitor voltage near resonance as the imperfect chain recorded it (dots), against what an ideal chain would have recorded (dotted). The tops of the swings are cut off at the rails, three bursts of samples are missing, and the recorded swing is a little smaller and raised: a gain below one and a positive offset."
 #| fig-status: simulated
 #| fig-alt: "A plot of the response channel in volts against time in milliseconds over eight periods of a sinusoid. A dotted sinusoid swings beyond two horizontal lines labelled rail. The dots follow a slightly smaller, slightly raised copy of it and lie flat along the rails wherever the dotted curve goes beyond them. In three places the dots stop for a short stretch and resume."
 result.show("fig-imperfect-capture")
@@ -233,9 +233,8 @@ result.table("quality")
 
 The report flags the first capture as "`{python} result["quality-flags"]`",
 and so as `{python} result["quality-usable"]`. Each flag points at one step
-of the chain, and each has its remedy below. The order of the remedies
-follows the chain backwards: first the calibration, which says what a number
-means, then the defects of the record.
+of the chain, and each has its remedy below. The calibration comes first,
+because it says what a number means; then the defects of the record.
 
 ### Calibration against a known reference
 

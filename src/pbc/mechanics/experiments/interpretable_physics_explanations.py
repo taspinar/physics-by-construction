@@ -161,7 +161,7 @@ def draw_intervals(found, fit) -> Figure:
 
 
 def constructed_examples():
-    """Exercise 1: two answers written for the exercise, not by a model,
+    """Exercise 1: three answers written for the exercise, not by a model,
     tested like the recorded ones."""
     q4 = QUESTIONS[3]
     truth = verified()[4]

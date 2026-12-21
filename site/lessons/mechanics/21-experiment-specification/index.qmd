@@ -137,9 +137,8 @@ result.show("fig-specification-parts")
 source_link(experiment.draw_specification_parts, figure=True)
 ```
 
-The diagram is a sketch and computes nothing. It answers the question the
-list raises: who reads which part? The route never sees the hypothesis. It
-cannot steer towards the expected answer, because the expected answer is not
+Who reads which part of the specification, the question the list raises?
+The arrows say: the route never sees the hypothesis. It cannot steer towards the expected answer, because the expected answer is not
 among the things it is given.
 
 ### A number without a unit is another experiment

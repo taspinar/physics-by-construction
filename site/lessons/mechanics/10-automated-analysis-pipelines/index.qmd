@@ -33,7 +33,7 @@ lesson:
 ```{python}
 #| echo: false
 from pbc.authoring import excerpt, lesson_header, reproduce_this, source_link
-from pbc.data import pipeline
+from pbc.data import flume_analysis, pipeline
 from pbc.mechanics import analysis
 from pbc.mechanics.experiments import automated_analysis_pipelines as experiment
 
@@ -44,16 +44,10 @@ lesson_header()
 A result that someone computed by hand once, and pasted into a document, cannot
 be trusted a second time. Nobody can say which inputs it came from, which
 choices went into it, or whether it still holds after the code changed. The
-physical question of this lesson is how to make an analysis that answers the
-same way every time it is asked, and that says so when it does not.
-
-The answer has four parts, and the lesson builds each on two problems. An
-analysis is a function, so that a sweep can call it for many values of a
-parameter. Its result carries an uncertainty, which comes from the inputs and
-from the choices of the analysis. Its numbers are collected in a report, and
-the report is shown at the precision a reader sees. The build then regenerates
-the report and compares it with a committed expectation: when a number a
-reader would see changes, the build fails and says which line.
+question of this lesson is one of method: how to make an analysis that
+answers the same way every time it is asked, that says so when it does not,
+and that, stopped halfway, resumes only where its earlier part is still
+valid.
 
 The first problem is simulated: how far a ball goes when the launch speed is
 only known to a standard uncertainty, as a function of the launch angle. The
@@ -82,7 +76,8 @@ analysis is not.
    another machine; the precision is chosen well above round-off to avoid that.
 5. **An expectation is a record, not a proof.** It says the analysis gives the
    numbers it gave when someone last accepted them. Whether they are right comes
-   from the tests of the earlier lessons and from the checks below.
+   from tests such as those of *Verifying scientific code* and from the checks
+   below.
 
 ## What the workflow does {#explanation}
 
@@ -164,7 +159,7 @@ excerpt(analysis.range_with_uncertainty)
 
 The sweep calls it for seven angles. The table has the range, the uncertainty
 that the speed carries into it, and the range the same throw would have without
-drag, which is the closed form of the earlier lessons.
+drag, which is the closed form of *Projectile motion with quadratic drag*.
 
 ```{python}
 #| label: angle-sweep
@@ -193,25 +188,26 @@ print(result.output("fine-sweep"), end="")
 degrees, to `{python} result["best"]` degrees on the grid.]{.claim type="numerically-verified"
 scope="this ball, speed, and air" evidence="fine-sweep"}
 The sweep finds the effect without a formula; why drag moves the angle is the
-subject of the earlier lesson on drag.
-
-```{python}
-#| echo: false
-excerpt(experiment.draw_range_sweep)
-```
+subject of *Projectile motion with quadratic drag*.
 
 ```{python}
 #| label: fig-range-sweep
 #| echo: false
-#| fig-cap: "Range of the throw against launch angle. With drag the range is lower and its maximum lies at a smaller angle than without; the band is one standard uncertainty from the launch speed."
+#| fig-cap: "Range of the throw at the seven launch angles of the sweep. With drag the range is lower at every angle, and of the seven angles forty-five degrees still gives the longest throw, as without drag; the finer sweep above places the maximum with drag below forty-five degrees, between the grid points. The band is one standard uncertainty from the launch speed."
 #| fig-status: simulated
-#| fig-alt: "Line plot of range in metres against launch angle in degrees. A dashed curve for the throw without drag rises to a maximum at forty-five degrees and falls symmetrically. A solid curve for the throw with drag lies below it, with a maximum at a smaller angle. A shaded band about the solid curve shows one standard uncertainty, a little more than a metre wide on each side."
+#| fig-alt: "Line plot of range in metres against launch angle in degrees, at seven angles from fifteen to seventy-five degrees. A dashed line for the throw without drag rises to a maximum at forty-five degrees and falls symmetrically. A solid line with dots for the throw with drag lies below it at every angle; its highest dot is also at forty-five degrees, a little above the dot at thirty-five degrees and well above the one at fifty-five. A shaded band about the solid curve shows one standard uncertainty, a little more than a metre wide on each side."
 result.show("fig-range-sweep")
+```
+
+```{python}
+#| echo: false
+source_link(experiment.draw_range_sweep, figure=True)
 ```
 
 The figure puts the sweep, the uncertainty, and the limiting case on one
 panel. It was drawn from the table above, and the drag-free curve is the closed
-form that the earlier lesson checked the simulation against.
+form that *Projectile motion with quadratic drag* checked the simulation
+against.
 
 The first-order uncertainty assumes that the range is a straight line in the
 speed over the width of $\sigma_v$. The Monte Carlo run does not: it draws
@@ -219,7 +215,7 @@ speed over the width of $\sigma_v$. The Monte Carlo run does not: it draws
 
 ```{python}
 #| echo: false
-excerpt(experiment.monte_carlo_check)
+excerpt(experiment.monte_carlo_check, lines=(4, 5), digest="b7c98f53190e")
 ```
 
 ```{python}
@@ -243,7 +239,7 @@ When the comparison fails the cell raises, and the page does not build.
 
 ```{python}
 #| echo: false
-excerpt(experiment.projectile_report)
+excerpt(experiment.projectile_report, lines=(4, 5), digest="411cdabb444e")
 ```
 
 ```{python}
@@ -279,7 +275,23 @@ mean of the five with its standard error.
 
 ```{python}
 #| echo: false
-excerpt(experiment.flume_report)
+excerpt(experiment.flume_report, lines=(4, 10), digest="8c37ae3d5592")
+```
+
+The two quantities of each repetition come from two short functions. The
+RMS elevation is the root mean square about the mean inside the window; the
+period is that of the strongest line of the spectrum, taken with a Hann
+window and zero padding, which place the line between the bins of the raw
+spectrum but do not make the window longer:
+
+```{python}
+#| echo: false
+excerpt(flume_analysis.rms_elevation)
+```
+
+```{python}
+#| echo: false
+excerpt(flume_analysis.wave_period)
 ```
 
 ```{python}
@@ -305,19 +317,19 @@ excerpt(experiment.window_sweep)
 ```
 
 ```{python}
-#| echo: false
-excerpt(experiment.draw_window_sweep)
-```
-
-```{python}
 #| label: fig-window-sweep
 #| echo: false
 #| fig-cap: "RMS elevation of the mean of five repetitions against the end of the analysis window. The bar is the standard error of the repetitions; the result moves with the window by far more than the bar."
 #| fig-status: processed
 #| fig-dataset: aalborg-submerged-bar
 #| fig-artifact: processed-measured
-#| fig-alt: "Plot of RMS elevation in millimetres against the end of the window in seconds, with four points joined by a line. The points fall from left to right, steeply at first. Each point has a vertical bar that is too small to see against the fall."
+#| fig-alt: "Plot of RMS elevation in millimetres against the end of the window in seconds, with four points joined by a line. The points fall from left to right, by about the same step from one point to the next. Each point has a short vertical bar, small against each step of the fall."
 result.show("fig-window-sweep")
+```
+
+```{python}
+#| echo: false
+source_link(experiment.draw_window_sweep, figure=True)
 ```
 
 The window was cut from the aligned records, and selecting a window is a step
@@ -326,7 +338,7 @@ show the sweep of the window against the spread of the repetitions:
 
 ```{python}
 #| echo: false
-excerpt(experiment.window_table)
+excerpt(experiment.window_table, lines=(4, 4), digest="01b431b864f2")
 ```
 
 ```{python}
@@ -349,7 +361,7 @@ beside the measurement without merging them.
 
 ```{python}
 #| echo: false
-excerpt(experiment.model_comparison)
+excerpt(experiment.model_comparison, lines=(4, 15), digest="a0b8c2b27513")
 ```
 
 ```{python}
@@ -393,10 +405,14 @@ choices it came from, including the branches that failed or said no.
 Resuming is the dangerous step, not stopping. A resume that picks up a state
 written by older code, or a file that someone edited, joins two analyses,
 and the report at the end still looks complete. The pipeline below refuses
-that, and it is built on the records of the evidence contract: each stage
+that, and it is built on the project's evidence records: each stage
 run is an **attempt** in a ledger, its result is an **artifact** with the
 digest of its file, and a **claim** names the attempts it rests on. A digest
-is a fingerprint of a file's bytes: any change to the file changes it.
+is a fingerprint of a file's bytes: any change to the file changes it. The
+lesson *From a question or publication to a research plan* used one to record
+which plan was frozen. This pipeline keeps one for the state of every stage,
+and before it resumes it compares them and refuses a state that has changed,
+a rule of its own.
 
 ### Stages and their states {#stages-and-states}
 
@@ -481,6 +497,11 @@ it changes:
 excerpt(resumable.Research, region="fork")
 ```
 
+The cell tries the opposite: a branch named `end-11`, whose window ends at
+the second its name gives, that would share the `window` stage of `main`.
+That stage read the key `window`, which the branch changes, and the loop in
+`fork` above checks for exactly that:
+
 ```{python}
 #| echo: false
 print(result.output("shared-window-refused"), end="")
@@ -506,11 +527,6 @@ result.table("pipeline-claims")
 ```
 
 ```{python}
-#| echo: false
-source_link(experiment.draw_branch_shifts, figure=True)
-```
-
-```{python}
 #| label: fig-branch-shifts
 #| echo: false
 #| fig-cap: "Shift of the mean RMS elevation of each branch from the main branch, in standard errors of the main branch, against the end of its window. Both alternatives lie far outside the band of the hypothesis; the branch with the longest window has no point, because its window stage failed."
@@ -519,6 +535,11 @@ source_link(experiment.draw_branch_shifts, figure=True)
 #| fig-artifact: processed-measured
 #| fig-alt: "Plot of the shift in standard errors against the end of the window in seconds. The main branch is a filled dot at zero inside a shaded band from minus two to plus two. Two open squares, for the windows ending at ten and twelve seconds, lie far above the band. A dotted vertical line marks the end of the record at thirty seconds, with a note that the branch to forty seconds failed and has no estimate."
 result.show("fig-branch-shifts")
+```
+
+```{python}
+#| echo: false
+source_link(experiment.draw_branch_shifts, figure=True)
 ```
 
 [The main branch, stopped and resumed, reproduces the first seven lines of

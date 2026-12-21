@@ -87,6 +87,9 @@ SHORT_CREDIT_LIMIT = 100
 VISIBILITY = ("required", "chosen", "not-required")
 PAINTED = ("required", "chosen")
 CREDIT_GID = "pbc-portable-credit"
+# The space, in points, between the credit and an axis label that reaches
+# below the figure's lower edge (F160 B09, RESEARCH-P1-G6).
+CREDIT_GAP = 2.0
 # A role of a drawn artist besides the figure statuses: a residual combines
 # the measurement and a model.
 RESIDUAL = "residual"
@@ -423,8 +426,11 @@ def paint_credit(fig: Figure, text: str, *, dpi: float | None = None) -> None:
     """The credit under the figure, outside the chart area, within the
     figure's width (Issue #546).
 
-    It sits below the figure's lower edge, so the axes keep their place and
-    the tight bounding box of ``encode`` takes it in. It starts at the left
+    It sits below the figure's lower edge, or below the lowest thing the
+    figure draws where an axis label reaches past that edge (F160 B09,
+    finding RESEARCH-P1-G6: a figure without a layout engine), so the axes
+    keep their place, no label is printed over, and the tight bounding box
+    of ``encode`` takes it in. It starts at the left
     edge of what the figure draws and breaks between words, or inside a
     word longer than a line, onto further lines wherever it would reach past
     the right edge: the tight bounding box keeps the width of the figure
@@ -443,9 +449,13 @@ def paint_credit(fig: Figure, text: str, *, dpi: float | None = None) -> None:
         fig.draw_without_rendering()
         drawn = fig.get_tightbbox(renderer).transformed(fig.dpi_scale_trans)
         left = drawn.x0 / fig.bbox.width
+        # Below the figure's edge, or a small gap below a label that
+        # reaches past it; a figure that draws nothing there keeps its place.
+        gap = CREDIT_GAP / 72 * fig.dpi
+        bottom = min(0.0, (drawn.y0 - gap) / fig.bbox.height)
         credit = fig.text(
             left,
-            0.0,
+            bottom,
             text,
             ha="left",
             va="top",

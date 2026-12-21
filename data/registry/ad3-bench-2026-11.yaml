@@ -35,7 +35,7 @@ rights:
     and 2026-11-26', version 1.0.0, https://github.com/taspinar/physics-by-construction/issues/614, CC BY 4.0; the device serial replaced by AD3-001, the raw samples of
     the repository a subset (MANIFEST.tsv).
   figure_credit:
-    short: 'Data: A. Taspinar, F145 bench sessions (Analog Discovery 3), 2026-11, CC BY 4.0'
+    short: 'Data: A. Taspinar, bench sessions on device AD3-001 (Analog Discovery 3), 2026-11, CC BY 4.0'
     visible: required
     source: 'https://creativecommons.org/licenses/by/4.0/legalcode section 3(a): the creator, the licence, and
       a link go with the shared material, so a figure saved without its page carries them on its face'

@@ -38,9 +38,10 @@ from pbc.agents.review_lab import (
     resolve,
     verdicts,
 )
-from pbc.authoring import diagrams
+from pbc.authoring import FIGURE_COLOURS, diagrams
 from pbc.authoring.repository import REPOSITORY_ROOT
 from pbc.experiment import Experiment, main
+from pbc.figure_language import LINE, MARKER, figsize, figure_style, finish
 from pbc.verification import checks, oscillator_error, verify
 
 # The live run of the lesson: a model, its key, and the extra openai.
@@ -73,7 +74,7 @@ class Boaster:
 
 
 def boasting_reviewer():
-    """Exercise 1: a reviewer that runs one check and then claims the
+    """The worked example: a reviewer that runs one check and then claims the
     opposite of its result."""
     physics = REVIEWERS[0]
     transcript = run_agent(
@@ -89,7 +90,7 @@ def boasting_reviewer():
 
 
 def stricter_check(replays):
-    """Exercise 2: the replay of the physics reviewer against a check whose
+    """The worked example: the replay of the physics reviewer against a check whose
     tolerance has changed."""
     physics = REVIEWERS[0]
     original = checks.EXACT
@@ -106,33 +107,52 @@ def draw_review_evidence(replays) -> Figure:
     """The error of the two pieces against the steps per period, with the
     experiments the evidence reviewer ran."""
     counts = np.array([20, 40, 80, 160, 320, 640])
-    colors = {1: "#00429d", 2: "#93003a"}
-    fig, ax = plt.subplots(figsize=(6.4, 3.6))
-    for piece, build in CANDIDATES.items():
-        ax.loglog(
-            counts,
-            [oscillator_error(build, n) for n in counts],
-            color=colors[piece],
-            label=f"piece {piece}",
-        )
-        asked = {}
-        for step in replays["evidence"][1].steps:
-            for call, result in zip(step.message.tool_calls, step.results, strict=True):
-                if (
-                    result.ok
-                    and call.name == "oscillator_error"
-                    and call.arguments["candidate"] == piece
+    styles = {1: (FIGURE_COLOURS[0], "-", "o"), 2: (FIGURE_COLOURS[1], "--", "s")}
+    with figure_style():
+        fig, ax = plt.subplots(figsize=figsize("line", legend=2))
+        for piece, build in CANDIDATES.items():
+            colour, style, marker = styles[piece]
+            ax.loglog(
+                counts,
+                [oscillator_error(build, n) for n in counts],
+                color=colour,
+                linestyle=style,
+                linewidth=LINE["model"],
+                label=f"piece {piece}",
+            )
+            asked = {}
+            for step in replays["evidence"][1].steps:
+                for call, result in zip(
+                    step.message.tool_calls, step.results, strict=True
                 ):
-                    asked[call.arguments["steps_per_period"]] = result.content["error"]
-        ax.loglog(list(asked), list(asked.values()), "o", color=colors[piece])
-    ax.set_xlabel("time steps per period")
-    ax.set_ylabel("error")
-    ax.legend()
-    return fig
+                    if (
+                        result.ok
+                        and call.name == "oscillator_error"
+                        and call.arguments["candidate"] == piece
+                    ):
+                        asked[call.arguments["steps_per_period"]] = result.content[
+                            "error"
+                        ]
+            ax.loglog(
+                list(asked),
+                list(asked.values()),
+                linestyle="none",
+                marker=marker,
+                markersize=MARKER + 1.0,
+                color=colour,
+            )
+        # The scanned counts as the only ticks: the minor labels of the log
+        # axis ran into each other (F160, RR5-6.1).
+        ax.set_xticks(counts, labels=[str(n) for n in counts])
+        ax.minorticks_off()
+        ax.set_xlabel("time steps per period")
+        ax.set_ylabel("largest error over\ntwo periods (m)")
+        fig.legend(loc="outside lower center", ncols=1)
+    return finish(fig)
 
 
 def every_check():
-    """Exercise 3: every check of the claim on both pieces, without a
+    """Exercise 1: every check of the claim on both pieces, without a
     reviewer."""
     for piece, build in CANDIDATES.items():
         for finding in verify(build, CLAIM):
@@ -143,7 +163,7 @@ def every_check():
 
 
 def a_conflict():
-    """Exercise 4: two reviewers that disagree on one check."""
+    """Exercise 2: two reviewers that disagree on one check."""
     found = [
         Verdict("physics", 1, "limits", 7e-15, 1e-12, True),
         Verdict("evidence", 1, "limits", 3e-3, 1e-12, False),
@@ -297,12 +317,12 @@ def run() -> Experiment:
     review = ReviewDisplay(
         {name: transcript for name, (_, transcript) in replays.items()}
     )
+    # endregion: replay
     growth = next(
         v.measured
         for v in review.verdicts
         if v.candidate == 2 and v.check == "bounded-energy"
     )
-    # endregion: replay
     for name in ("physics", "numerics", "evidence"):
         experiment.display(f"{name}-run", RunDisplay(*replays[name]))
     experiment.display("review", review)

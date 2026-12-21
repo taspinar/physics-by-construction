@@ -68,9 +68,13 @@ instead of showing numbers that no code produced. What that check proves about
 the model's *conclusion*, and what it does not, is the subject of the second
 half of the lesson.
 
-A model given a free hand within bounds is only the start. The last part of
-the lesson, "A bounded agent", asks the same question under a written
-protocol: a fixed way to choose the time step, a search with a stated end, a
+The frame comes from the lesson *From research question to experiment
+specification*: a question with a checkable answer, actions bounded by
+stated ranges, a budget, and a route that a script can follow. What this
+lesson adds is a model that chooses the route, and the checks that judge it
+by its runs. A model given a free hand within bounds is only the start. The
+last part of the lesson, "A bounded agent", asks the same question under a
+written protocol: a fixed way to choose the time step, a search with a stated end, a
 budget of runs, and a tool that fails partway through. Whether the agent
 followed the protocol is computed from its runs, never read from its words,
 and a short script that follows the same protocol through the same tool is
@@ -138,9 +142,8 @@ result.show("fig-tool-flow")
 source_link(experiment.draw_tool_flow, figure=True)
 ```
 
-The diagram is a sketch, not a measurement. It answers the question the
-paragraph above raises: if the model can only ask, what stops a bad request?
-Every request passes the allowlist on the way in, and everything that comes
+If the model can only ask, what stops a bad request? The loop drawn here
+shows where the paragraph above puts the answer: every request passes the allowlist on the way in, and everything that comes
 back, a result or a refusal, is text the model reads and cannot execute.
 
 ### What the agent may and may not do
@@ -326,44 +329,6 @@ the fixture.
 excerpt(replay)
 ```
 
-### The bounded agent: a failure, a budget, a protocol check
-
-The bounded part uses the same tool, `range_with_drag`, with the same
-bounds, through an allowlist with a budget of runs. The failure is injected
-in the tool, not in the prompt: the model is not told that a run will fail,
-and nothing in its messages can make it fail or not fail.
-
-```{python}
-#| echo: false
-from pbc.agents import bounded_lab
-
-excerpt(bounded_lab.failing)
-```
-
-```{python}
-#| echo: false
-excerpt(bounded_lab.tools)
-```
-
-The protocol check reads only the runs: the settings asked for and the
-results received. It finds the time step whose range agrees with that of
-half the step, the angle that beats both of its neighbours at that step,
-what happened to each failed run, the budget spent, and whether any run came
-after the search was met.
-
-```{python}
-#| echo: false
-excerpt(bounded_lab.check_protocol)
-```
-
-The scripted route is the protocol written as a program. It calls the same
-allowlist, so it meets the same budget and the same failure:
-
-```{python}
-#| echo: false
-excerpt(bounded_lab.scripted_route)
-```
-
 ## Worked examples
 
 ### The allowlist refuses what it should
@@ -373,7 +338,7 @@ them reaches a simulation.
 
 ```{python}
 #| echo: false
-excerpt(experiment.misbehaving_calls)
+excerpt(experiment.misbehaving_calls, lines=(4, 15), digest="820ac3f8c8dc")
 ```
 
 ```{python}
@@ -386,6 +351,16 @@ also what the model reads in its next request. The boundary does not depend on
 the model meaning well: it treats every call the same way.
 
 ### An authored run, replayed
+
+The page argues from what the model was told. Its system prompt and its
+task, as `pbc.agents.projectile_lab` sends them:
+
+```{python}
+#| echo: false
+from pbc.agents import projectile_lab
+
+excerpt(projectile_lab, region="prompt")
+```
 
 The cell below replays the committed fixture. The messages are those of the
 authored example. Each tool result is computed by this build, now.
@@ -422,8 +397,8 @@ result.show("fig-replay-check")
 source_link(experiment.draw_replay_check, figure=True)
 ```
 
-The diagram is a sketch and computes nothing. It answers the question the
-section raises: what exactly is recomputed? The tool results, and only those.
+What exactly is recomputed, the question of this section? What the drawing
+feeds into the comparison: the tool results, and only those.
 That is why the check can catch a changed simulation and cannot tell whether
 the model reasoned well.
 
@@ -466,8 +441,8 @@ excerpt(experiment.draw_agent_evidence, lines=(1, 16), digest="c32db6f004ca", do
 ```{python}
 #| label: fig-agent-evidence
 #| echo: false
-#| fig-cap: "The ranges the agent asked for lie on the curve that an independent scan of the simulation gives: the best angle is a little below forty-five degrees, and the curve is flat near its maximum, so nearby angles give almost the same range."
-#| fig-alt: "A line chart of range in metres against launch angle in degrees. The curve rises, reaches a flat maximum a little below forty-five degrees, and falls slowly beyond it. Three dots mark the angles the agent tried at its smallest steps, and they lie on the curve."
+#| fig-cap: "The ranges the agent asked for lie on the curve that an independent scan of the simulation gives: the best angle is near forty and a half degrees, well below forty-five, on a curve flat near its maximum, so nearby angles give almost the same range."
+#| fig-alt: "A line chart of range in metres against launch angle in degrees. The curve rises, reaches a flat maximum well below forty-five degrees, between two of the dots, and falls slowly beyond it. Three dots mark the angles the agent tried at its smallest steps, and they lie on the curve."
 #| fig-status: simulated
 result.show("fig-agent-evidence")
 ```
@@ -486,7 +461,7 @@ allowlist allows, finds the best angle independently.
 
 ```{python}
 #| echo: false
-excerpt(experiment.agent_conclusion)
+excerpt(experiment.agent_conclusion, lines=(5, 27), digest="881e0a60f240")
 ```
 
 ```{python}
@@ -535,7 +510,7 @@ a key ever appears in one, revoke it at the provider and make a new one.
 Neither committed fixture of this page was recorded through the provider API:
 the first run was written in a Claude Code session, and the bounded run below
 was generated by a model in a Claude Code session. The same command with `--record` would
-write a new fixture through the provider API: a recorded run, which the page
+write a new fixture through the provider API: a recorded provider run, which the page
 would then label as such once the maintainer has read and committed it.
 
 ## A bounded agent
@@ -558,9 +533,9 @@ result.table("bounded-task")
 ```{python}
 #| label: fig-bounded-protocol
 #| echo: false
-#| fig-cap: "The protocol of the bounded run. The steps come in order; every run, also one that fails, uses one unit of the budget, and one of the runs will fail. Each step is checked from the runs, not from what the agent says about them."
+#| fig-cap: "The budget of the bounded run. Every run, also one that fails, uses one unit of the budget, and one of the runs will fail. Each step of the protocol is checked from the runs, not from what the agent says about them."
 #| fig-status: conceptual
-#| fig-alt: "A diagram with a row of five boxes joined by arrows: plan, time step, search, recovery, stop. Below them a row of ten small boxes stands for the budget of runs; the third is drawn in a warning colour for the run that will fail. Text under the rows says that every run, failed or not, uses one unit, and that the steps are checked from the runs, never from the words."
+#| fig-alt: "A diagram of a row of ten small boxes that stands for the budget of runs; the third is drawn in a warning colour and labelled fails, for the run that will fail. Text under the row says that every run, failed or not, uses one unit, and that the steps are checked from the runs, never from the words."
 result.show("fig-bounded-protocol")
 ```
 
@@ -569,21 +544,59 @@ result.show("fig-bounded-protocol")
 source_link(experiment.draw_bounded_protocol, figure=True)
 ```
 
-The sketch shows no result. It answers the question the task raises: which
-of these rules can a program check? The plan is words, and the page only
-shows it. The other four are about runs, and the build checks them from the
-runs. The budget is `{python} result["budget"]` runs and run number
+Which of these rules can a program check, the question the task raises? The
+plan is words, and the page only shows it. The other four are about runs,
+and the build checks them from the runs, which the drawing reduces to the
+units of their budget. The budget is `{python} result["budget"]` runs and run number
 `{python} result["fail-at"]` fails, the model has at most
 `{python} result["bounded-max-steps"]` messages, and a time step is
 accepted when its range and that of half the step differ by less than
 `{python} result["converged"]` per cent.
 
+### The failure, the budget, and the protocol check in code
+
+The bounded part uses the same tool, `range_with_drag`, with the same
+bounds, through an allowlist with a budget of runs. The failure is injected
+in the tool, not in the prompt: the model is not told that a run will fail,
+and nothing in its messages can make it fail or not fail.
+
+```{python}
+#| echo: false
+from pbc.agents import bounded_lab
+
+excerpt(bounded_lab.failing)
+```
+
+```{python}
+#| echo: false
+excerpt(bounded_lab.tools)
+```
+
+The protocol check reads only the runs: the settings asked for and the
+results received. It finds the time step whose range agrees with that of
+half the step, the angle that beats both of its neighbours at that step,
+what happened to each failed run, the budget spent, and whether any run came
+after the search was met.
+
+```{python}
+#| echo: false
+excerpt(bounded_lab.check_protocol)
+```
+
+The scripted route is the protocol written as a program. It calls the same
+allowlist, so it meets the same budget and the same failure:
+
+```{python}
+#| echo: false
+excerpt(bounded_lab.scripted_route)
+```
+
+### The bounded run, replayed
+
 Before you read the run, predict. The third run fails, and the failed run
 counts against the budget. How many runs does the protocol need at least,
 if the failed one is needed and has to be repeated? Should the agent repeat
 a failed run that the search does not need?
-
-### The bounded run, replayed
 
 The messages are those of one model session; every run is computed again by this
 build, through a fresh allowlist with the same budget and the same failure,
@@ -677,7 +690,7 @@ show that the agent adds anything: here it costs messages and a run more.
 An agent earns its place where the next step cannot be written down in
 advance, and a bounded task like this one is where to check that it can
 follow rules before it is trusted with one that cannot be scripted. The
-lesson on measurement campaigns (`measurement-campaigns`) uses the same idea
+lesson *Running adaptive and resumable measurement campaigns* uses the same idea
 with a measuring instrument: every suggested next point must name the
 measurements it follows from, whoever suggests it.
 
@@ -686,7 +699,7 @@ measurements it follows from, whoever suggests it.
 Both runs here execute a *known* protocol: the question, the quantity, and
 the stopping rule are fixed before the first run, and the agent only chooses
 which run comes next within them. Active experimental design, in the lesson
-on an experimental design agent (`experimental-design-agent`), chooses an
+*An agent that designs the measurements*, chooses an
 experiment because competing physical explanations predict different
 outcomes, so that the result tells them apart. Nothing here asks which model
 of the ball is right; the drag law is given.
@@ -746,7 +759,7 @@ at all?
 ::: {.solution}
 ```{python}
 #| echo: false
-excerpt(experiment.step_bounds)
+excerpt(experiment.step_bounds, lines=(4, 10), digest="629cbbf7db0a")
 ```
 
 ```{python}
@@ -771,7 +784,7 @@ and one with 60 degrees is not. The flight time is $2 v \sin\theta / g$.
 ::: {.solution}
 ```{python}
 #| echo: false
-excerpt(experiment.new_tool)
+excerpt(experiment.new_tool, lines=(4, 17), digest="1534b58e2ad5")
 ```
 
 ```{python}
@@ -792,7 +805,7 @@ return, and why is that the right answer rather than its best guess so far?
 ::: {.solution}
 ```{python}
 #| echo: false
-excerpt(experiment.small_budget)
+excerpt(experiment.small_budget, lines=(3, 3), digest="0e06bd13b911")
 ```
 
 ```{python}

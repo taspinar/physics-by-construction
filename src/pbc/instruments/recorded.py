@@ -185,7 +185,7 @@ class RecordedBench:
 
     def capture(self, sample_rate_hz: float, samples: int) -> Capture:
         if self._setting is None:
-            # A capture with the output off (Issue #633: an instrument zero)
+            # A capture with the output off (an instrument zero)
             # is replayed only from one recorded so; any other is refused.
             off = self._take(OUTPUT_OFF, None, sample_rate_hz, samples)
             if off is None:

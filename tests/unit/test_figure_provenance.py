@@ -756,3 +756,29 @@ def test_a_contour_set_carries_a_role_and_follows_the_style_rules():
     contours = ax.contour([[0.0, 1.0], [1.0, 2.0]], levels=[1.0], linestyles="--")
     role(contours, "processed")
     assert any("drawn as a model" in p for p in fp.check_roles(fig, MIXED))
+
+
+def test_the_credit_is_painted_below_an_axis_label_that_reaches_past_the_edge():
+    # F160 B09, finding RESEARCH-P1-G6: a figure without a layout engine
+    # puts its x-axis label below the figure's lower edge, and the credit
+    # was printed over it (RR4's window sweep and branch shifts).
+    with matplotlib.rc_context(FIGURE_SETTINGS):
+        fig, ax = plt.subplots(figsize=(6.4, 3.6))
+        ax.plot([8, 10, 12, 14], [8.6, 8.4, 8.3, 8.2], marker="o")
+        ax.set_xlabel("end of the window (s)")
+        ax.set_ylabel("RMS elevation (mm)")
+        fp.paint_credit(fig, "Visualization: Physics by Construction · Data: a card")
+        renderer = fig.canvas.get_renderer()
+        label = ax.xaxis.label.get_window_extent(renderer)
+        (credit,) = [t for t in fig.texts if t.get_gid() == fp.CREDIT_GID]
+        assert label.y0 < 0  # the case: the label reaches past the edge
+        assert credit.get_window_extent(renderer).y1 < label.y0
+
+
+def test_a_credit_under_a_figure_with_room_keeps_its_place():
+    # A figure whose labels stay above its lower edge keeps the credit at
+    # that edge, and its bytes.
+    fig = _narrow_language_figure()
+    fp.paint_credit(fig, "Visualization: Physics by Construction")
+    (credit,) = [t for t in fig.texts if t.get_gid() == fp.CREDIT_GID]
+    assert credit.get_position()[1] == 0.0

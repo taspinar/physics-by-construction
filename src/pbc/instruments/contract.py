@@ -355,8 +355,8 @@ class Instrument:
                         f"interlock {interlock.name} is open: {interlock.description}"
                     )
             if shape == SINE:
-                # As before F145: a driver written for the sine alone is
-                # called as it always was.
+                # A driver written for the sine alone is called with the
+                # amplitude and the frequency only, as it always was.
                 self._call(self._driver.set_output, amplitude, frequency)
             else:
                 self._call(self._set_waveform, amplitude, frequency, shape)

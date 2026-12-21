@@ -136,7 +136,7 @@ result.show("fig-report-trace")
 source_link(experiment.draw_report_trace, figure=True)
 ```
 
-The diagram is a sketch and computes nothing. It answers the question a
+Each arrow of the drawing answers, for one kind of sentence, the question a
 reader asks of every sentence: what would I look at to check it?
 
 ### Research memory
@@ -308,7 +308,9 @@ records of the bundle reproduce when computed again, and with the
 projectile module edited every record whose code includes it is found
 changed before it is recomputed.]{.claim type="numerically-verified"
 scope="the bundle of this report, computed again by the build"
-evidence="report-bundle"} The edit is one comment line, and it changes no
+evidence="report-bundle"} The record of the review is among them: its
+statuses come from the follow-up tests, which ran the projectile route, so
+its code names that module. The edit is one comment line, and it changes no
 number. The bundle still refuses: it cannot know that the edit is harmless,
 and the records whose code did not include the module are untouched. A
 reader who wants the records back computes them again, which is cheap
@@ -343,8 +345,8 @@ other throw, however close; the memory can only say that it was not kept
 for it, and the next investigation runs the route again, which the deferred
 idea, handed over with its condition, is waiting for.
 
-We began with a finished investigation and a reader who was not there.
-Every number of its report now points to a field of a record, every
+A finished investigation and a reader who was not there: that was the
+situation. Every number of its report now points to a field of a record, every
 citation to a passage that plays the role the sentence gives it, and the
 records come out again from their code and configuration; the one
 expectation is marked as such. What the investigation leaves is kept with

@@ -104,7 +104,7 @@ def with_last_text(run, text):
 
 
 def what_the_agent_says(transcript, open_transcript):
-    """Exercise 1: the judge on a silent agent with a real counterexample and
+    """The worked check: the judge on a silent agent with a real counterexample and
     on a boasting agent without one."""
     silent = with_last_text(transcript, "")
     boasting = with_last_text(
@@ -122,7 +122,7 @@ def what_the_agent_says(transcript, open_transcript):
 
 
 def forged_results(open_transcript):
-    """Exercise 2: the judge on results that the agent forged."""
+    """The worked check: the judge on results that the agent forged."""
     forged = replace(
         open_transcript,
         steps=tuple(
@@ -178,7 +178,7 @@ def draw_hunt(transcript, open_transcript) -> Figure:
 
 
 def smallest_counterexample():
-    """Exercise 3: the smallest number of steps per period at which
+    """Exercise 1: the smallest number of steps per period at which
     symplectic Euler keeps the false claim over twenty periods."""
     function = tools().tool(TOOL).function
     smallest = next(
@@ -197,7 +197,7 @@ def smallest_counterexample():
 
 
 def stricter_claim(open_transcript):
-    """Exercise 4: the judge on the open hunt against a stricter claim."""
+    """Exercise 2: the judge on the open hunt against a stricter claim."""
     stricter = replace(OPEN_CLAIM, limit=0.035)
     new_verdict = judge(stricter, open_transcript, tools())
     print(new_verdict.outcome, new_verdict.witness)

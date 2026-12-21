@@ -117,21 +117,21 @@ result.show("fig-instrument-layers")
 source_link(experiment.draw_instrument_layers, figure=True)
 ```
 
-The diagram is a sketch and computes nothing. It answers the question of
-the opening: where can a limit be enforced so that no caller can get past
-it? Only in the middle layer, because every arrow from the top to the bottom
+Where can a limit be enforced so that no caller can get past it, the
+question of the opening? The layers answer it: only in the middle one, because every arrow from the top to the bottom
 passes through it.
 
 ## Code
 
 ### The adapter's side: four calls
 
-An adapter implements four calls and says which mode it is. Everything the
-lesson does to a device goes through these.
+An adapter implements four calls and says which mode it is. Only an
+`Instrument` calls it, and everything the lesson does to a device goes
+through these.
 
 ```{python}
 #| echo: false
-excerpt(contract.Driver)
+excerpt(contract.Driver, docstring=False)
 ```
 
 `output_off` carries the most weight: it is what a stop does, so it must be
@@ -139,8 +139,11 @@ safe to call at any time, also while another call is still running.
 
 ### The instrument's side: the envelope first
 
-The envelope gives each quantity a permitted range with its unit. The
-bench's envelope, as the experiment states it:
+The envelope gives each quantity a permitted range with its unit. It is the
+instrument's form of the permitted actions of an experiment specification,
+which the lesson *From research question to experiment specification* wrote
+down: there they are a statement, here a check the device cannot be reached
+without. The bench's envelope, as the experiment states it:
 
 ```{python}
 #| echo: false
@@ -162,7 +165,7 @@ arrived while the adapter was switching on, the output goes off again.
 
 ```{python}
 #| echo: false
-excerpt(contract.Instrument, lines=(21, 51), digest="d2ca7f909e30")
+excerpt(contract.Instrument, lines=(21, 51), digest="176364042b46")
 ```
 
 ### The procedure that does not know its adapter
@@ -260,7 +263,7 @@ with the nearest one, or refuse?
 
 ```{python}
 #| echo: false
-excerpt(recorded.RecordedBench, lines=[(36, 55), (66, 89)], digest="3e649897b3db")
+excerpt(recorded.RecordedBench, lines=[(36, 55), (66, 89)], digest="d8f19da37dc9")
 ```
 
 It refuses (`_same` compares two numbers to a relative part in a

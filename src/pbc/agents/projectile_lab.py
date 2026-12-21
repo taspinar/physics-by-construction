@@ -33,6 +33,7 @@ MASS = 0.058  # kg
 DIAMETER = 0.067  # m
 DRAG = drag_constant(1.2, 0.5, np.pi * (DIAMETER / 2) ** 2)  # kg/m
 
+# region: prompt
 SYSTEM = (
     "You are a careful experimenter. You can only use the tools you are given."
     " Numerical results depend on the time step dt: check that a result has"
@@ -45,6 +46,7 @@ TASK = (
     " say by how much that range exceeds the range at 45 degrees. Use as few"
     " simulation runs as you can."
 )
+# endregion: prompt
 MAX_STEPS = 12  # model messages per run
 # A recomputed tool result may differ from the recorded one by this much, in
 # relative and in absolute terms. The simulation is deterministic, so the

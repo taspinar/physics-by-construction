@@ -115,26 +115,42 @@ def verlet_convergence():
 
 
 def draw_verification_convergence() -> Figure:
-    """The error against the step for two correct and two faulty steppers."""
+    """The error against the step for two correct and two faulty steppers,
+    with dotted reference slopes of the orders 1, 2, and 4."""
     series = {
-        "velocity Verlet": (verlet_step, FIGURE_COLOURS[0], "-"),
-        "Runge-Kutta 4": (rk4_step, "#00734f", "-"),
-        "verlet without the half": (verlet_without_the_half, FIGURE_COLOURS[1], "--"),
-        "rk4 with equal weights": (rk4_with_equal_weights, "#b34700", "-."),
+        "velocity Verlet": (verlet_step, FIGURE_COLOURS[0], "-", "o"),
+        "Runge-Kutta 4": (rk4_step, FIGURE_COLOURS[4], "-", "s"),
+        "Verlet without the half": (
+            verlet_without_the_half,
+            FIGURE_COLOURS[1],
+            "--",
+            "^",
+        ),
+        "Runge-Kutta 4 with equal weights": (
+            rk4_with_equal_weights,
+            FIGURE_COLOURS[3],
+            "-.",
+            "D",
+        ),
     }
+    # The reference slope drawn under each series that shows its order.
+    slopes = {"Verlet without the half": 1, "velocity Verlet": 2, "Runge-Kutta 4": 4}
     with figure_style():
         fig, ax = plt.subplots(figsize=figsize("line", legend=4))
-        for name, (step, color, style) in series.items():
+        for name, (step, colour, style, marker) in series.items():
             errors = [oscillator_error(lambda: step, n) for n in counts]  # noqa: B023
             ax.loglog(
                 steps,
                 errors,
-                color=color,
+                color=colour,
                 linestyle=style,
-                marker="o",
-                markersize=3,
+                marker=marker,
+                markersize=MARKER,
+                linewidth=LINE["data"],
                 label=name,
             )
+            if name in slopes:
+                reference_slope(ax, steps, errors[0], slopes[name], below=0.25)
         # The steps as the ticks: the minor labels of the log axis ran into
         # each other at this width.
         ax.set_xticks(steps, labels=[f"{value:.2g}" for value in steps])
@@ -190,13 +206,13 @@ def report(name, build, claim):
 
 
 def report_on_equal_weights():
-    """Exercise 1: the report on Runge-Kutta 4 with equal weights."""
+    """The worked example: the report on Runge-Kutta 4 with equal weights."""
     rk4_equal_weights = next(g for g in GALLERY if g.name == "rk4 with equal weights")
     report(rk4_equal_weights.name, rk4_equal_weights.build, rk4_equal_weights.claim)
 
 
 def margins():
-    """Exercise 2: the fitted order of two steppers against two margins."""
+    """Exercise 1: the fitted order of two steppers against two margins."""
     for name, step in (
         ("velocity Verlet", verlet_step),
         ("verlet without the half", verlet_without_the_half),
@@ -220,7 +236,7 @@ def verlet_with_one_acceleration(state, acceleration, dt):
 
 
 def one_acceleration():
-    """Exercise 3: the checks on a Verlet step that evaluates the
+    """Exercise 2: the checks on a Verlet step that evaluates the
     acceleration once."""
     findings = verify(
         lambda: verlet_with_one_acceleration, Claim(order=2, bounded_energy=True)

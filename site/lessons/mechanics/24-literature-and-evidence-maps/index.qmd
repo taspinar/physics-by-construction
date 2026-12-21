@@ -127,9 +127,9 @@ claim that agrees with it.
 ```{python}
 #| label: fig-evidence-chain
 #| echo: false
-#| fig-cap: "A claim and what the search returns for it. A passage the annotator read gets a label, and the label rests on the assumption the passage holds under, which may itself rest on a reviewed source of the register; a passage under another assumption is insufficient; a proposal nobody has read gets no label at all."
+#| fig-cap: "A claim and what the search returns for it. A passage the annotator read gets one of three labels, supports, contradicts, or insufficient, and the label rests on the assumption the passage holds under, which may itself rest on a reviewed source of the register; a passage under another assumption is insufficient; a proposal nobody has read gets no label at all."
 #| fig-status: conceptual
-#| fig-alt: "A diagram. A box named claim at the left has three arrows to the right. A solid arrow labelled supports goes to a passage at the top, which has an arrow labelled holds under to a box named assumption, quadratic drag; a dashed arrow from a box named register source, reviewed for it, points up to that assumption. A dashed arrow labelled insufficient goes to a second passage in the middle, beside the words holds under no drag. A dotted arrow labelled no label yet goes to a grey box at the bottom named proposal, not read."
+#| fig-alt: "A diagram. A box named claim at the left has four arrows to the right, each to a box. A solid arrow goes to a passage labelled supports at the top, which has an arrow labelled holds under to a box named assumption, quadratic drag; a dashed arrow from a box named register source, reviewed for it, points up to that assumption. A dash-dotted arrow goes to a passage labelled contradicts. A dashed arrow goes to a passage labelled insufficient, beside the words holds under no drag. A dotted arrow goes to a grey box at the bottom named proposal, not read."
 result.show("fig-evidence-chain")
 ```
 
@@ -138,9 +138,8 @@ result.show("fig-evidence-chain")
 source_link(experiment.draw_evidence_chain, figure=True)
 ```
 
-The diagram is a sketch and computes nothing. It answers the question this
-lesson asks of every label: what does it rest on? On a passage someone has
-read, under an assumption that is named and, where possible, backed by a
+What a label rests on, the question this lesson asks of every one, is what
+the arrows trace: a passage someone has read, under an assumption that is named and, where possible, backed by a
 source someone has reviewed for exactly that.
 
 ### Passages and sources
@@ -269,8 +268,8 @@ reading that is wrong in both.
 
 ### A general claim and its counterexamples
 
-The scaling guess says that drag leaves the best angle at forty-five
-degrees for any ball.
+The scaling guess, `no-change` in the tables and the figure, says that
+drag leaves the best angle at forty-five degrees for any ball.
 
 ```{python}
 #| label: no-change-labels
@@ -389,7 +388,7 @@ new.]{.claim type="numerically-verified" scope="the corpus and the
 retrieval of this page, the readings of its one annotator"
 evidence="evidence-map"}
 
-We began with three claims and two temptations. Read with their
+Three claims and two temptations opened this lesson. Read with their
 assumptions, the passages support the replication, refute the scaling
 guess many times over, and leave the slow throw undecided; the retrieval
 found what shared the claims' words and missed what was phrased otherwise;

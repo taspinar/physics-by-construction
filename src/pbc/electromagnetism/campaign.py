@@ -144,8 +144,8 @@ def measure_point(
     instrument: Instrument, plan: Plan, frequency_hz: float
 ) -> tuple[float, float]:
     """The gain and the phase (degrees, in (-270, 90]) of the response
-    against the source at ``frequency_hz``, by F138's procedure: a whole
-    number of periods, sampled after the transient has settled."""
+    against the source at ``frequency_hz``, by the steady-state procedure:
+    a whole number of periods, sampled after the transient has settled."""
     instrument.excite(plan.amplitude_v, frequency_hz)
     rate = plan.samples_per_period * frequency_hz
     capture = instrument.acquire(rate, plan.periods * plan.samples_per_period + 1)

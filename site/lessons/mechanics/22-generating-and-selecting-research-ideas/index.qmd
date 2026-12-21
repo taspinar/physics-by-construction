@@ -133,9 +133,9 @@ result.show("fig-idea-checks")
 source_link(experiment.draw_idea_checks, figure=True)
 ```
 
-The diagram is a sketch and computes nothing. It answers one question:
-where does the proposer's opinion of the idea go? Into the archive, with the
-idea, where anyone can read it later. Not into the rule.
+Follow the proposer's opinion of the idea through the drawing: it goes into
+the archive, with the idea, where anyone can read it later. Not into the
+rule.
 
 ### Why a self-rating is kept and not used
 
@@ -221,6 +221,11 @@ every digest and reports what does not match.
 excerpt(ideas.Archive)
 ```
 
+```{python}
+#| echo: false
+excerpt(ideas.verify_archive)
+```
+
 ## Worked examples
 
 ### Seven candidates
@@ -233,20 +238,20 @@ of the specification lesson's exercise (`fast-throw`), and the original
 question to a hundredth of a degree with a budget of twenty runs
 (`hundredth`).
 
-Before reading the table, look at the proposers' ratings below it and
-decide: which ideas will the checks remove, and are they the ones their
-proposers rated lowest?
-
-```{python}
-#| label: idea-assessment
-#| echo: false
-result.table("assessment")
-```
+First the proposers' own ratings. Before reading the assessment table
+below them, decide: which ideas will the checks remove, and are they the
+ones their proposers rated lowest?
 
 ```{python}
 #| label: self-ratings
 #| echo: false
 result.table("self-ratings")
+```
+
+```{python}
+#| label: idea-assessment
+#| echo: false
+result.table("assessment")
 ```
 
 The checks remove `{python} result["removed"]` of the
@@ -333,8 +338,8 @@ lesson's first plan. The check of the intact archive finds
 `{python} result["archive-problems"]` problems.
 
 Now suppose someone later lowers the colleague's feasibility rating of
-`spin`, to make the record look more sensible, and deletes the entry of the
-idea that was deferred in favour of the selected one:
+`spin`, to make the record look more sensible, and deletes the entry of
+`middle-throw`, the equal idea deferred in favour of the selected one:
 
 ```{python}
 #| label: archive-tampered
