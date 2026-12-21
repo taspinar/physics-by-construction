@@ -1,8 +1,8 @@
 """The experiment of the lesson "Discovering a force law with controlled probes".
 
 A language model probes a black-box central force and submits a law
-(``pbc.discovery.force_lab``, run ``black-box``): the replay of the recorded
-run, its score recomputed on the held-out settings, the fit of the family to
+(``pbc.discovery.force_lab``, run ``black-box``): the replay of the model
+session, its score recomputed on the held-out settings, the fit of the family to
 the agent's own readings, and the baselines without a model. Run it as a
 program to write the figure and numbers of the page:
 
@@ -12,7 +12,9 @@ program to write the figure and numbers of the page:
 The live run, which asks a model and needs its key, is a separate command
 behind the optional dependency ``openai``: ``LIVE``, run with
 ``uv run --locked --no-dev --extra openai python -m pbc.discovery.force_lab
-black-box``.
+black-box``. With ``--record`` it writes ``replay.json`` in the current
+directory; the record of the run in ``pbc.discovery.force_lab`` then needs
+the new model, date, and cost, which the program prints.
 """
 
 import math

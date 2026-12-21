@@ -39,7 +39,8 @@ REACH = (5e-5, 1.1e-2)  # N, the lightest and heaviest spheres the lab owns
 NEW_READINGS = 3  # readings of the discriminating experiment
 SEED = 4
 # A model is consistent with readings when its chi-square is within this many
-# standard deviations of its expectation (as the judge of lesson A4).
+# standard deviations of its expectation (the chi-square rule of the judges
+# of this lesson).
 FIT_SIGMAS = 3.0
 # endregion: viscometer
 

@@ -32,7 +32,7 @@ lesson:
 
 ```{python}
 #| echo: false
-from pbc.authoring import excerpt, lesson_header, reproduce_this
+from pbc.authoring import excerpt, lesson_header, reproduce_this, source_link
 from pbc.astrophysics.experiments import unknown_physical_worlds as experiment
 
 result = experiment.run()
@@ -56,7 +56,10 @@ their accelerations, with noise. It must state the three couplings and the
 exponent. The build then sets the bodies **moving**, from starts the model
 never saw, some of them outside the box, integrates the motion under the
 claimed law and under the hidden one, and compares the positions. The claim
-is scored by what it predicts, not by what it fits.
+is scored by what it predicts, not by what it fits. The model's run is a
+model session: a Claude model worked through the task once in a Claude Code
+session, and its messages were recorded; the build replays it, recomputes
+every reading, and calls no model.
 
 ## Assumptions
 
@@ -146,7 +149,7 @@ excerpt(PairForceWorld, region="judge")
 
 ```{python}
 #| echo: false
-excerpt(experiment.the_baselines)
+source_link(experiment.the_baselines, text="Source of the baselines tables")
 ```
 
 ```{python}
@@ -179,11 +182,6 @@ powers cannot state this world.
 
 ```{python}
 #| echo: false
-excerpt(experiment.run, region="replay")
-```
-
-```{python}
-#| echo: false
 result.display("run")
 ```
 
@@ -195,7 +193,7 @@ harness wrote and chose every call itself.
 
 ```{python}
 #| echo: false
-excerpt(experiment.score_table)
+source_link(experiment.score_table, text="Source of the score table")
 ```
 
 ```{python}
@@ -216,7 +214,7 @@ How does it compare with a fit to the same readings?
 
 ```{python}
 #| echo: false
-excerpt(experiment.the_agents_readings)
+excerpt(experiment.the_agents_readings, lines=(4, 5), digest="cd7785065e96")
 ```
 
 ```{python}
@@ -233,7 +231,7 @@ agrees with that fit to within a unit of its last figure. Beside the baselines:
 
 ```{python}
 #| echo: false
-excerpt(experiment.beside_the_baselines)
+source_link(experiment.beside_the_baselines, text="Source of the comparison table")
 ```
 
 ```{python}
@@ -249,17 +247,17 @@ budget shows that random configurations also suffice with fewer.
 ### The predictive test in time
 
 ```{python}
-#| echo: false
-excerpt(experiment.draw_predictive_test)
-```
-
-```{python}
 #| label: fig-predictive-test
 #| echo: false
 #| fig-status: simulated
 #| fig-cap: "Position error relative to the size of the system against time on the held-out starts. The agent's claim and the least-squares fit stay orders of magnitude below the tolerance; Newton's gravity and the sparse sum of whole powers cross it within the first two seconds."
 #| fig-alt: "A chart with a logarithmic vertical axis of relative position error against time from zero to four seconds. Four rising curves: the agent's and the least-squares fit lie close together far below a dashed tolerance line; the sparse identification and Newton's gravity curves start higher and cross the tolerance line early, ending well above it."
 result.show("fig-predictive-test")
+```
+
+```{python}
+#| echo: false
+source_link(experiment.draw_predictive_test, figure=True)
 ```
 
 The motions are simulated and recomputed by this build; the held-out starts
@@ -273,28 +271,22 @@ d5-comparison"} Over a longer time, or near a close encounter, even small
 errors would grow faster: three bodies can be chaotic, as the three-body
 lesson shows, and a predictive test of a chaotic system has a horizon.
 
-### Run the agent yourself
+### What the unknown world showed
 
-This needs your own key and costs a few cents. The build does not run it, so
-the commands are marked.
-
-::: {.not-verified}
-```bash
-uv sync --locked --no-dev --extra openai
-export OPENAI_API_KEY="..."
-cd site/lessons/agents-llm/15-unknown-physical-worlds
-uv run --locked --no-dev --extra openai python -m pbc.discovery.world_lab
-```
-:::
-
-A live run may use another design, misread a sign, or assume gravity. The
-predictive test says which.
+The opening asked whether the method of the three-body lesson carries over
+to a world whose pair law nobody has given. It does: still pictures of three
+bodies at rest, read with care, fixed the couplings and the exponent, and the
+law found from them predicted the motion from starts nobody probed, while
+Newton's gravity, the familiar law, failed within two seconds. What carried
+over is the method, not the law.
 
 ## Limits {#limits}
 
 - **One run, one world.** The page shows one agent, once, in one world with
   one repulsive pair. It does not show that agents find unknown couplings in
-  general, or with another prompt or condition.
+  general, or with another prompt or condition. A live run, with the
+  commands under Replay this experiment, may use another design, misread a
+  sign, or assume gravity; the predictive test says which.
 - **The form was told.** The condition is `full`: the agent knew that the
   force is a power of the distance with one exponent for every pair. A world
   with another form, a force that depends on velocity, or a coupling of three
@@ -387,7 +379,7 @@ score each fit by the predictive test.
 ::: {.solution}
 ```{python}
 #| echo: false
-excerpt(experiment.budget_scan)
+excerpt(experiment.budget_scan, lines=(4, 16), digest="fde24f02e83c")
 ```
 
 ```{python}

@@ -38,10 +38,10 @@ lesson_header()
 ```
 
 A block slides across a table and slows down. Two models of the drag compete.
-Under **linear drag** the speed falls exponentially, `v = v0 exp(-g t)`, and a
-block started twice as fast keeps the same fraction of its speed. Under
-**quadratic drag** it falls as `v = v0 / (1 + k v0 t)`, and the faster block
-loses a larger fraction. Both have one unknown. Measurements can tell them
+Under **linear drag** the speed falls exponentially, $v = v_0 e^{-g t}$, where
+$g$ is a rate in 1/s, not gravity, and a block started twice as fast keeps the
+same fraction of its speed. Under **quadratic drag** it falls as
+$v = v_0 / (1 + k v_0 t)$, and the faster block loses a larger fraction. Both have one unknown. Measurements can tell them
 apart, but not every measurement can: a slow block over a short time looks the
 same under both.
 
@@ -51,7 +51,10 @@ readings, and it keeps three things out of the model's hands. The build
 recomputes every reading from the arguments the model sent. It scores the
 **design** from those arguments alone, before any reading is looked at. And it
 fits both models itself, so the model's account of the result is data and not
-evidence.
+evidence. The two worked runs are authored examples, messages written for the
+page in a Claude Code session; the comparison of strategies at the end uses
+five model sessions, in each of which a fresh Claude model chose its own
+readings. Both are replayed: no model is called when the page is built.
 
 ## Assumptions
 
@@ -65,8 +68,8 @@ evidence.
    say so only if the fits are bad.
 3. **The rules come first.** The noise, the budget, the chi-square difference
    of 25 that counts as telling the models apart, and the parameters used to
-   score a design are fixed before any run, as the scientific validation
-   contract requires. Nothing is widened to produce a result.
+   score a design are fixed in the code before any run. Nothing is widened
+   to produce a result.
 4. **The budget is part of the experiment.** Eight readings with distinct
    arguments count. A repeated call with the same arguments is the same reading
    and counts once.
@@ -116,8 +119,9 @@ result.display("allowlist")
 
 The agent **may** call `{python} result["tool"]` with the arguments above, take at most
 `{python} result["budget"]` readings, make at most `{python} result["max-steps"]` model messages,
-and write text. It **may not** do anything the harness of the first agent
-lesson forbids. Two rigs are put to it. The **full** rig starts the block at up
+and write text. It **may not** call any other tool, send an argument outside
+its bounds, or reach the instrument in any other way, the same harness as in
+the first agent lesson, *An agent runs an experiment*. Two rigs are put to it. The **full** rig starts the block at up
 to 20 m/s. The **slow** rig has a launcher that cannot go beyond 2 m/s, so its
 allowlist has a lower bound on the argument. The bound is the rig: the agent
 cannot choose a measurement that the rig cannot make.
@@ -130,7 +134,7 @@ decides; it reads no text and no stored result.
 ```{python}
 #| echo: false
 from pbc.agents.design import design_score, judge, measurements
-from pbc.authoring import excerpt, reproduce_this
+from pbc.authoring import excerpt, reproduce_this, source_link
 
 excerpt(design_score)
 ```
@@ -147,7 +151,7 @@ excerpt(judge)
 
 ## Worked examples
 
-The messages of both runs are authored examples, not recorded model runs: a
+The messages of both runs are authored examples, not model sessions: a
 Claude model wrote them in a Claude Code session, after reading the results
 the harness computed. Every number in a tool result, a fit and a verdict below
 is computed by this build now.
@@ -257,17 +261,17 @@ as a fraction of the start speed, against the start speed. Linear drag gives a
 horizontal line. The dots are the readings of the worked run at 3 s.
 
 ```{python}
-#| echo: false
-excerpt(experiment.draw_design)
-```
-
-```{python}
 #| label: fig-design
 #| echo: false
 #| fig-status: simulated
-#| fig-cap: "Fraction of the start speed left after 3 s against the start speed, for linear drag fitted to the readings of the worked run and quadratic drag fitted to the same readings; dots are the four readings of the run at 3 s."
-#| fig-alt: "A chart of the fraction left after 3 seconds against the start speed from 0 to 20 metres per second. The quadratic curve falls from near one at low speed to about a quarter at 20 metres per second. The linear curve is a horizontal line. The four dots lie on the quadratic curve and far from the line at the higher speeds."
+#| fig-cap: "The readings follow the falling quadratic curve: the faster the start, the smaller the fraction of the speed left after 3 s, while linear drag would keep the same fraction at every start speed. Both curves are fitted to the readings of the worked run; dots are its four readings at 3 s, with bars of one noise (0.1 m/s) divided by the start speed."
+#| fig-alt: "A chart of the fraction left after 3 seconds against the start speed from 0 to 20 metres per second. The solid quadratic curve falls from near one at low speed to about a quarter at 20 metres per second. The dashed linear curve is a horizontal line at about a quarter. The four dots, with short error bars, lie on the quadratic curve; they lie far above the dashed line at the low start speeds and meet it only at 20 metres per second."
 result.show("fig-design")
+```
+
+```{python}
+#| echo: false
+source_link(experiment.draw_design, figure=True)
 ```
 
 ### Four strategies under one budget {#four-strategies}
@@ -313,7 +317,9 @@ excerpt(strategy_lab, region="strategies")
   models, each fitted to the readings so far, predict speeds furthest
   apart. This is the classical sequential rule of model discrimination: it
   asks the rig the question on which the current best versions of the two
-  models disagree.
+  models disagree. It is the rule of the hidden-forces lesson, *Hidden forces
+  and unobserved variables*, which chooses the one experiment where two
+  explanations disagree most, here applied after every reading.
 - **LLM.** The model, in its session at that seed.
 - **Hybrid.** The model's first `{python} result["hybrid-opening"]`
   readings of its session at the same seed, then the adaptive rule.
@@ -333,8 +339,8 @@ excerpt(strategy_lab.hybrid)
 Every strategy reaches the rig through the same harness: the two without a
 model are put in as clients that ask for one reading per message, with the
 same allowlist, the same budget of readings, and at most
-`{python} result["strategy-messages"]` messages. The **evaluator** of the
-evidence contract (the ledger of `pbc.evidence`) then records each strategy
+`{python} result["strategy-messages"]` messages. The **evaluator**, the
+ledger of `pbc.evidence`, then records each strategy
 at each seed as an attempt, recomputes the judge's outcome from the
 readings, counts the readings and the messages itself, and stores what a
 session said in its last message apart, as its own unverified report. An
@@ -393,9 +399,7 @@ counted, not the session.
 
 Over `{python} result["more-seeds"]` seeds the grid was correct `{python} result["correct-scripted-more"]`
 times and the adaptive rule `{python} result["correct-adaptive-more"]`; even
-there, their intervals `{python} result["overlap-more"]`. Telling two
-strategies apart by their rate of success needs many more runs than telling
-two models apart by their readings.
+there, their intervals `{python} result["overlap-more"]`.
 
 ```{python}
 #| label: fig-strategies
@@ -416,27 +420,16 @@ them and nothing else. A larger difference is not a truer law: every
 correct attempt favoured the same model, and the difference says only how
 far from the threshold the readings left the decision.
 
-### Run the agent yourself
+### Where to measure
 
-This needs your own key and costs a few cents. The build does not run it, so
-the commands are marked.
-
-::: {.not-verified}
-```bash
-# once: install the optional provider package
-uv sync --extra openai
-
-# in this shell only: the key stays out of code and files
-export OPENAI_API_KEY="..."
-
-uv run --extra openai python -m pbc.agents.design_lab --rig full
-uv run --extra openai python -m pbc.agents.design_lab --rig slow
-```
-:::
-
-The program prints each message and reading and, at the end, the assessment
-it computed itself. A maintainer can replace the two authored fixtures of this
-page with real recorded runs using the same commands and `--record`.
+The opening asked where to look. The readings answer: where the two models
+disagree, at several start speeds and a long time, and a design can be scored
+for that before any reading exists. A rig that cannot reach those places
+cannot settle the question however its readings fall, and the build then
+reports no result rather than the better fit. Whoever chooses the readings, a
+fixed grid, a classical rule, or a model, is judged the same way, and telling
+two strategies apart by their rate of success needs many more runs than
+telling two models apart by their readings.
 
 ## Limits {#limits}
 
@@ -451,20 +444,19 @@ page with real recorded runs using the same commands and `--record`.
   A different true value changes the number, not the idea.
 - **An inconclusive design is not a negative result.** It says that these
   readings could not tell the models apart. A better design might.
-- **The agent's reasoning in the two worked runs is authored text.** Their
-  messages are examples written for the page, not a measurement of how a
-  model designs. Nothing in
-  the build checks whether its reasoning was sound, only the readings it asked
-  for.
 - **Five sessions, one rig.** The comparison of the strategies holds for
   this rig, this budget, and these seeds. Five model sessions show how
   this model chose readings with this prompt on that day, not how language
   models design experiments; the intervals say how little five seeds fix.
-- **No fixture is a provider-API run.** The two worked runs were written by
-  hand in a Claude Code session; the five sessions were generated by the
-  model in a Claude Code session, led through the rig's harness. None was
-  produced through the provider API, and a live run will choose other
-  measurements.
+- **The worked runs are authored, and no fixture is a provider-API run.**
+  The messages of the two worked runs were written for the page in a Claude
+  Code session: they are examples, not a measurement of how a model designs,
+  and nothing in the build checks whether their reasoning was sound, only the
+  readings they asked for. The five sessions were generated by the model in a
+  Claude Code session, led through the rig's harness. None was produced
+  through the provider API. A live run, with the commands under Replay this
+  experiment, prints each message and reading and the assessment it computed
+  itself, and it will choose other measurements.
 
 ## Exercises
 
@@ -510,7 +502,7 @@ print(result.output("slow-difference"), end="")
 
 Any threshold up to this number would call the slow run a discrimination. A
 threshold chosen after the readings, to give the answer the page would like,
-is widened to pass, which the validation contract forbids. The 25 comes from
+is widened to pass, which the rules of the lesson forbid. The 25 comes from
 the noise and the degrees of freedom of the problem before any run, and the
 slow rig simply does not reach it.
 :::

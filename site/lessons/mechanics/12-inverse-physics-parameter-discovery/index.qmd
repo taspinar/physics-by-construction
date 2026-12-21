@@ -31,7 +31,7 @@ lesson:
 
 ```{python}
 #| echo: false
-from pbc.authoring import excerpt, lesson_header, reproduce_this
+from pbc.authoring import excerpt, lesson_header, reproduce_this, source_link
 from pbc.data.inverse import profile
 from pbc.mechanics.experiments import inverse_physics as experiment
 
@@ -100,7 +100,7 @@ excerpt(experiment, region="setup")
 
 ```{python}
 #| echo: false
-excerpt(experiment.recovery)
+excerpt(experiment.recovery, lines=(4, 4), digest="452fa5369e0d")
 ```
 
 ```{python}
@@ -189,17 +189,17 @@ excerpt(experiment.frequency_profile)
 ```
 
 ```{python}
-#| echo: false
-excerpt(experiment.draw_profiles)
-```
-
-```{python}
 #| label: fig-profiles
 #| echo: false
-#| fig-cap: "Chi-square against one parameter, the others refitted at each value, relative to the minimum. The angular frequency of the damped oscillation has a narrow bowl; the spring constant of the free oscillation, where the mass can compensate, has a flat profile with no interval. The dotted line marks one above the minimum."
+#| fig-cap: "Chi-square against one parameter, the others refitted at each value, relative to the minimum. The angular frequency of the damped oscillation has a narrow bowl; the spring constant of the free oscillation, where the mass can compensate, has a flat profile with no interval. The dotted line marks one above the minimum. Values below the floor of the axis are drawn at the floor."
 #| fig-alt: "Two stacked panels sharing a logarithmic vertical axis of chi-square above its minimum. The top panel, angular frequency, shows a narrow V-shaped bowl whose two arms rise steeply and cross a dotted horizontal line at one, a little either side of the minimum. The bottom panel, spring constant from one to ten, shows a flat line along the very bottom of the axis that never approaches the dotted line."
 #| fig-status: simulated
 result.show("fig-profiles")
+```
+
+```{python}
+#| echo: false
+source_link(experiment.draw_profiles, figure=True)
 ```
 
 The top panel is the contrast: a parameter that the data bound, with an
@@ -233,17 +233,17 @@ The size of the standard errors says nothing here, because they are the
 errors of the parameters *if* the model is right.
 
 ```{python}
-#| echo: false
-excerpt(experiment.draw_residuals)
-```
-
-```{python}
 #| label: fig-residuals
 #| echo: false
 #| fig-cap: "Residuals of two fits of the same kind of data, in units of the noise. With the right model (grey) they scatter about zero. With the exponential decay fitted to a linear loss (coloured) they swing in a slow pattern, which independent noise does not."
 #| fig-alt: "Line plot of residuals in units of the noise against time over six seconds. A grey curve scatters irregularly about zero within a band of about two units. A coloured curve makes slow swings of several samples each, away from zero and back, and reaches the largest excursions, about three units, near the start and in the last second."
 #| fig-status: simulated
 result.show("fig-residuals")
+```
+
+```{python}
+#| echo: false
+source_link(experiment.draw_residuals, figure=True)
 ```
 
 [A fit of the exponentially damped oscillation to data with a linear loss
@@ -292,7 +292,7 @@ about the others?
 
 ```{python}
 #| echo: false
-excerpt(experiment.rlc_in_two_domains)
+excerpt(experiment.rlc_in_two_domains, lines=(4, 23), digest="d5d9d90c78e3")
 ```
 
 ```{python}
@@ -347,7 +347,7 @@ the residuals.
 
 ```{python}
 #| echo: false
-excerpt(experiment.rlc_sensitivity)
+source_link(experiment.rlc_sensitivity, text="Source of the correlation table")
 ```
 
 ```{python}
@@ -379,10 +379,16 @@ stretches of the file where no event is, and the same fit is run on each.
 excerpt(experiment, region="strain")
 ```
 
+The fit repeats the steps of the gravitational-wave lesson: it reads the
+strain of both detectors, whitens it in the band, takes the delay between
+them from their correlation, cuts a segment around the event, and then
+estimates the noise from a quiet stretch of the segment and fits the chirp
+in the window over a grid of chirp masses:
+
 ```{python}
 #| label: primary-fit
 #| echo: false
-excerpt(experiment.strain_fit)
+excerpt(experiment.strain_fit, lines=(25, 34), digest="ef5bd335b7e2")
 ```
 
 The reasons against taking this fit as evidence, from the same helper:
@@ -418,7 +424,7 @@ excerpt(experiment, region="injection")
 
 ```{python}
 #| echo: false
-excerpt(experiment.injection)
+excerpt(experiment.injection, lines=(4, 19), digest="687aaaf7db68")
 ```
 
 ```{python}
@@ -437,15 +443,14 @@ is too small. The scatter of the injections points more directly at the uncertai
 due to the noise, but four stretches are a demonstration and not an estimate: they
 show that the interval is too small, not how large it should be.
 
-```{python}
-#| echo: false
-excerpt(experiment.band_spread)
-```
+The fit is repeated with two other bands, each with its own whitening, its
+own noise estimate, and a coarser grid of chirp masses, and the run keeps the
+smallest and the largest of the three chirp masses:
 
 ```{python}
 #| label: band-spread
 #| echo: false
-excerpt(experiment.run, region="band-spread")
+source_link(experiment.band_spread, text="Source of the fits in three bands")
 ```
 
 The noise is one source of uncertainty, and the choice of analysis is another.
@@ -480,7 +485,7 @@ pair of masses with that chirp mass fits equally well:
 
 ```{python}
 #| echo: false
-excerpt(experiment.degenerate_masses)
+excerpt(experiment.degenerate_masses, lines=(3, 10), digest="b102c96190c5")
 ```
 
 ```{python}
@@ -493,6 +498,12 @@ The four pairs differ in the heavier mass by a large factor and give the same
 chirp, so the data of this model constrain no individual mass. A statement of
 the two masses from this fit would be an answer to a question the model cannot
 ask, exactly like the spring constant above.
+
+In plain words: a fit hands back numbers whatever the data hold. Run it first
+on data whose answer you know, ask whether the data can separate the
+parameters, look at what the residuals still contain, and quote the
+uncertainty that the known-signal test shows rather than the one the
+optimiser prints.
 
 ## Limits {#limits}
 
@@ -515,14 +526,8 @@ ask, exactly like the spring constant above.
 - **The measured case is one event and one model.** The comparison with the
   published value is a statement about this method on this record, not a test
   of the theory.
-- **No agent is part of this lesson.** The roadmap allows an agent that proposes
-  fits; it is not built here, and the helpers do not depend on one.
-
-In plain words: a fit hands back numbers whatever the data hold. Run it first
-on data whose answer you know, ask whether the data can separate the
-parameters, look at what the residuals still contain, and quote the
-uncertainty that the known-signal test shows rather than the one the
-optimiser prints.
+- **No agent is part of this lesson.** The helpers are plain programs, and
+  a fit proposed by an agent would be judged by the same checks.
 
 ::: {.exercise .self-check}
 A fit of $x(t) = a\,b\,\sin(\omega t)$ with $a$ and $b$ both free returns small
@@ -554,7 +559,7 @@ with `mean_stderr`.
 ::: {.solution}
 ```{python}
 #| echo: false
-excerpt(experiment.short_record)
+excerpt(experiment.short_record, lines=(4, 5), digest="1d6e37bf269f")
 ```
 
 ```{python}
@@ -615,7 +620,7 @@ the sweep.
 ::: {.solution}
 ```{python}
 #| echo: false
-excerpt(experiment.below_resonance)
+excerpt(experiment.below_resonance, lines=(4, 5), digest="8d08b709d36d")
 ```
 
 ```{python}

@@ -45,6 +45,7 @@ from pbc.discovery.generalisation_lab import (
     replay_run,
 )
 from pbc.experiment import Experiment, main
+from pbc.figure_language import INK, LINE, figsize, figure_style, finish
 from pbc.mechanics.experiments import thermal_transfer
 
 # The live run of the lesson: a model, its key, and the extra openai.
@@ -220,31 +221,39 @@ def beside_the_baselines(experiment: Experiment, score, results) -> None:
 def draw_generalisation(errors) -> Figure:
     """The error of each claim in each held-out world, grouped bars with a
     hatch per claim."""
+    # Each claim differs by its hatch as well as its colour.
     hatches = ("", "//", "..", "xx")
     colours = [FIGURE_COLOURS[i] for i in (0, 1, 4, 3)]
-    fig, ax = plt.subplots(figsize=(6.4, 4.2))
     x = np.arange(len(WORLDS))
     width = 0.8 / len(errors)
-    for i, (who, row) in enumerate(errors.items()):
-        ax.bar(
-            x + (i - (len(errors) - 1) / 2) * width,
-            [row[w] for w in WORLDS],
-            width,
-            color=colours[i],
-            hatch=hatches[i],
-            edgecolor="black",
-            linewidth=0.5,
-            label=who,
+    with figure_style():
+        fig, ax = plt.subplots(figsize=figsize("line", legend=3))
+        for i, (who, row) in enumerate(errors.items()):
+            ax.bar(
+                x + (i - (len(errors) - 1) / 2) * width,
+                [row[w] for w in WORLDS],
+                width,
+                color=colours[i],
+                hatch=hatches[i],
+                edgecolor="white",
+                label=who,
+            )
+        ax.axhline(
+            TOLERANCE,
+            color=INK,
+            linestyle="--",
+            linewidth=LINE["guide"],
+            label="tolerance",
         )
-    ax.axhline(TOLERANCE, color=FIGURE_COLOURS[2], linestyle="--", label="tolerance")
-    ax.axvline(len(WORLDS) - 1.5, color=FIGURE_COLOURS[2], linestyle=":")
-    ax.set_xticks(x, WORLDS)
-    ax.set_yscale("log")
-    ax.set_xlabel("held-out world (the last is not scored)")
-    ax.set_ylabel("error (relative)")
-    ax.legend(fontsize=8, loc="upper center", bbox_to_anchor=(0.5, -0.2), ncol=3)
-    fig.tight_layout()
-    return fig
+        ax.axvline(len(WORLDS) - 1.5, color=INK, linestyle=":", linewidth=LINE["guide"])
+        # Slanted, so that the five names stay apart at the narrowest width.
+        ax.set_xticks(x, WORLDS, rotation=30, ha="right")
+        ax.set_yscale("log")
+        ax.set_xlabel("held-out world (the last is not scored)")
+        ax.set_ylabel("error (relative)")
+        # Five entries: under the plot, in two columns, clear of the bars.
+        fig.legend(loc="outside lower center", ncols=2)
+    return finish(fig)
 
 
 def run() -> Experiment:

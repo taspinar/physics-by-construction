@@ -31,7 +31,7 @@ lesson:
 
 ```{python}
 #| echo: false
-from pbc.authoring import excerpt, lesson_header, reproduce_this
+from pbc.authoring import excerpt, lesson_header, reproduce_this, source_link
 from pbc.mechanics.experiments import discovering_gravity as experiment
 
 result = experiment.run()
@@ -56,7 +56,10 @@ build then scores the law where the model never looked: the periods of orbits
 of a light body about a heavy one, with masses hundreds to thousands of times
 those of the laboratory and distances tens of times larger. This is the
 **transfer test**. A law is scored by what it predicts in a system it was not
-made from, not by how well it fits the readings.
+made from, not by how well it fits the readings. The model's run is a model
+session: a Claude model worked through the task once in a Claude Code
+session, and its messages were recorded; the build replays it, recomputes
+every reading, and scores the law, and it calls no model.
 
 ## Assumptions
 
@@ -172,7 +175,7 @@ excerpt(sensitivity)
 
 ```{python}
 #| echo: false
-excerpt(experiment.the_baselines)
+source_link(experiment.the_baselines, text="Source of the baselines tables")
 ```
 
 ```{python}
@@ -202,11 +205,6 @@ readings each happened to take.
 
 ```{python}
 #| echo: false
-excerpt(experiment.run, region="replay")
-```
-
-```{python}
-#| echo: false
 result.display("run")
 ```
 
@@ -218,7 +216,7 @@ harness wrote and chose every call itself.
 
 ```{python}
 #| echo: false
-excerpt(experiment.score_table)
+source_link(experiment.score_table, text="Source of the score table")
 ```
 
 ```{python}
@@ -245,7 +243,7 @@ the agent's readings:
 
 ```{python}
 #| echo: false
-excerpt(experiment.the_agents_readings)
+excerpt(experiment.the_agents_readings, lines=(4, 5), digest="c3d10f74ed10")
 ```
 
 ```{python}
@@ -269,7 +267,7 @@ the fit.
 
 ```{python}
 #| echo: false
-excerpt(experiment.beside_the_baselines)
+source_link(experiment.beside_the_baselines, text="Source of the comparison table")
 ```
 
 ```{python}
@@ -283,9 +281,12 @@ nothing about which way of probing is better in general.
 
 ### Laws the laboratory cannot tell apart
 
+The scan of the code section, run on the agent's readings for each of the
+four parameters:
+
 ```{python}
 #| echo: false
-excerpt(experiment.the_scan)
+source_link(experiment.the_scan, text="Source of the scan table")
 ```
 
 ```{python}
@@ -295,17 +296,17 @@ result.table("d4-scan")
 ```
 
 ```{python}
-#| echo: false
-excerpt(experiment.draw_transfer)
-```
-
-```{python}
 #| label: fig-transfer
 #| echo: false
 #| fig-status: simulated
 #| fig-cap: "Transfer error of laws that fit the agent's readings almost as well as the best fit: each parameter held a number of standard errors from the fit, the others refitted. Holding the coefficient barely moves the error; holding the power of the source mass or of the distance moves it most. Every law stays below the tolerance."
 #| fig-alt: "A chart with a logarithmic vertical axis of transfer error against the shift of the held parameter, from minus three to plus three standard errors. Four lines, for the coefficient, the source power, the test power, and the exponent, meet at the same point at zero shift. The coefficient line is nearly flat; the source power and exponent lines rise and fall the most, each dipping toward a minimum on one side. A dashed horizontal line marks the tolerance above all the points."
 result.show("fig-transfer")
+```
+
+```{python}
+#| echo: false
+source_link(experiment.draw_transfer, figure=True)
 ```
 
 The laws are simulated and scored by this build. All of them are equally
@@ -322,22 +323,15 @@ does; the depth of a dip is luck of the noise, not a property of the law.
 Every law of the scan passes the transfer: this laboratory, with this budget
 and noise, determines the law well enough for these orbits.
 
-### Run the agent yourself
+### What the orbits tested
 
-This needs your own key and costs a few cents. The build does not run it, so
-the commands are marked.
-
-::: {.not-verified}
-```bash
-uv sync --locked --no-dev --extra openai
-export OPENAI_API_KEY="..."
-cd site/lessons/agents-llm/14-discovering-gravity
-uv run --locked --no-dev --extra openai python -m pbc.discovery.gravity_lab
-```
-:::
-
-A live run may round onto other values, probe less carefully, or carry the
-masses with the wrong power. The transfer score says which.
+The opening asked why a law from a torsion balance may be trusted for the
+planets. In this world the answer is the transfer test: the agent's law,
+the fit to its readings, and every law of the scan predict the orbits within
+the tolerance, so the laboratory warrants the extrapolation. What decides it
+is the power of the source mass far more than the coefficient, because the
+orbits' source masses lie far beyond the laboratory's; the self-check below
+shows a law that the laboratory accepts and the orbits reject.
 
 ## Limits {#limits}
 
@@ -345,7 +339,9 @@ masses with the wrong power. The transfer score says which.
   of Newton's, and its coefficient has three significant figures. An agent
   that knows Newton's law and rounds well scores exactly zero; the page shows
   that its readings supported the claim, but one run cannot separate
-  measurement from recognition.
+  measurement from recognition. A live run, with the commands under Replay
+  this experiment, may round onto other values, probe less carefully, or
+  carry the masses with the wrong power; the transfer score says which.
 - **Three orbits.** The transfer is three bound orbits about a fixed body. It
   does not test the law at distances below the laboratory's, on unbound
   orbits, or for bodies of comparable mass, where the heavy body moves too.
@@ -364,17 +360,17 @@ masses with the wrong power. The transfer score says which.
 ::: {.exercise .self-check}
 A second agent submits the power of the source mass as 1.03, with a
 coefficient adjusted so that its forces match the laboratory readings at a
-source mass of five kilograms. Its laboratory chi-square is acceptable at that
-mass but not across the range. What does the transfer test add?
+source mass of five kilograms. Its laboratory chi-square is acceptable. What
+does the transfer test add?
 
 ::: {.choices}
 ::: {.choice}
 Nothing: the chi-square already decides, so the transfer is redundant.
 
 ::: {.feedback}
-The chi-square tests the readings where they were taken. Whether an accepted
-law also predicts orbits about far heavier bodies is a different question,
-and the answer can differ.
+The chi-square tests the readings where they were taken, and it has accepted
+this law. Whether an accepted law also predicts orbits about far heavier
+bodies is a different question, and the answer can differ.
 :::
 :::
 
@@ -404,8 +400,8 @@ The transfer test scores the law where it is used. Matched at five
 kilograms, the claimed force differs from the true one by the factor
 $(M/5\,\mathrm{kg})^{0.03}$, which is about a fifth more than one at a source mass a thousand
 times larger. The period of a bound orbit changes by more than the strength,
-so the claim fails the tolerance of five percent by far. The laboratory may
-or may not reject it, depending on its range and noise; the orbits do.
+so the claim fails the tolerance of five percent by far. The laboratory
+accepted it; the orbits reject it.
 :::
 :::
 
@@ -420,7 +416,7 @@ laboratory chi-square with the transfer error.
 ::: {.solution}
 ```{python}
 #| echo: false
-excerpt(experiment.far_shifts)
+excerpt(experiment.far_shifts, lines=(4, 4), digest="a0521b9976a1")
 ```
 
 ```{python}

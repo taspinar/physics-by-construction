@@ -679,11 +679,9 @@ def run() -> Experiment:
     experiment.number("injections", n_injections)
     experiment.number("inj-rms", inj_rms, ".1f")
 
-    # region: band-spread
     gw_spread = band_spread(gw_strains, gw_delays, gw_seg, gw_time, gw_fit)
     gw_half = (gw_fit.mc_high - gw_fit.mc_low) / 2
     gw_excess = gw_fit.mc - gw_published
-    # endregion: band-spread
     experiment.number("spread-low", gw_spread[0], ".0f")
     experiment.number("spread-high", gw_spread[1], ".0f")
     experiment.number("gw-mc-whole", gw_fit.mc, ".0f")

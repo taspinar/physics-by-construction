@@ -93,6 +93,11 @@ made to meet it.
 6. **Runs without a device or a model account.** Every route runs from a
    clone on the simulator and the published records.
 
+**What counts as success** is set in the registration before any result:
+each control's correct outcome and how many of its sessions must reach it,
+the one hypothesis of the comparison, and the criteria of the thermal
+transfer. Each is quoted below beside its result.
+
 **The choices.** The family has a resistor (`F0`), an RC low-pass
 (`F1`), the series RLC circuit (`F2` at its transfer port, `F2dp` at its
 driving point), a lossless parallel tank (`F3`), two coupled resonators
@@ -246,8 +251,9 @@ Each feature of the lab is a lesson of this path at work:
   which parameters each measurement determines.
 - The structural measure and "not distinguishable": *discovery under
   noise*, to recognise two explanations the readings cannot separate.
-- The internal node and "outside the family": comparing extensions on a
-  discriminating experiment, and stating the ambiguity that remains.
+- The internal node and "outside the family": *hidden forces and
+  unobserved variables*, comparing extensions on a discriminating
+  experiment, and stating the ambiguity that remains.
 - Fixed, random, and adaptive selection under one budget, scored by the
   evaluator: *an experimental-design agent*.
 - The withheld split, its trace, and the thermal transfer:
@@ -311,12 +317,13 @@ excerpt(rule.delta_struct)
 ### The freeze before the evaluator
 
 In a session, the frozen candidates enter the ledger, and only then is the
-evaluator's bench built, with its own seed. The table lists the session's
-inputs; the listing shows only the freeze and the evaluator's bench:
+evaluator's bench built, with its own seed. The listing shows the freeze,
+with what the file of each frozen candidate holds, and the evaluator's bench
+built after it:
 
 ```{python}
 #| echo: false
-excerpt(session.run_session, lines=[(133, 134), (154, 160)], digest="5da95a64c16b", interface=True)
+excerpt(session.run_session, lines=(133, 160), digest="2e20cc6fe33f")
 ```
 
 ### The score of a withheld experiment
@@ -338,8 +345,8 @@ gives the two terms the code computes. It needs the information itself, not
 its inverse, so it stays finite where a candidate's unidentified directions
 make the prediction's covariance many orders of magnitude larger than the
 measurement's. Where the fit's information is well conditioned the result is
-the registered formula; the docstring in the source records where the
-computation departs from it:
+the registered formula; where it is not, the computation departs from it, as
+the Limits entry on the withheld score at weak directions states:
 
 ```{python}
 #| echo: false
@@ -357,6 +364,14 @@ registered controls:
 #| echo: false
 result.table("sessions-now")
 ```
+
+The runs: `C2a`, a series RLC circuit read at its transfer port, with the
+RC low-pass as its rival; `U1`, an RC network read at its driving point,
+among four candidates of which two are equivalent there; `C1`, the same
+two networks with the internal node readable; `C3`, the coupled resonators
+at one coupling $k$; `R2`, the published bench session, under the
+registered fit (`SS`) without scaling; `TH-a` and `TH-b`, the bare and the
+sheathed sphere of the thermal transfer. Each is taken up below.
 
 [The sessions of `C2a`, `U1`, and `C1` give the outcome the registered
 session of the same seed holds: `{python} result["same-as-registered"]`.]{.claim
@@ -457,6 +472,10 @@ probed a withheld setting (`{python} result["controls-probed"]` in
 all).]{.claim type="numerically-verified" scope="the registered controls of
 part 1 as computed, simulated boxes; the counts are acceptance criteria of
 these scenarios, not estimates of an error rate" evidence="controls"} The
+count takes each coupling of the coupled pair `C3` as an entry of its own,
+beside the other rows of the table: `C3` fails at one coupling, and at one,
+between the bands, no count is required, as the figure below shows; every
+other entry passes. The
 coverage control `C5` fitted the series RLC circuit in
 `{python} result["c5-trials"]` trials; the intervals of $f_0$ covered the
 truth in `{python} result["c5-f0"]` and those of $Q$ in
@@ -482,9 +501,9 @@ thirty-eight of forty.
 ```{python}
 #| label: fig-discriminability
 #| echo: false
-#| fig-cap: "The coupled pair: how far the coupled resonators are from the series RLC circuit at the full budget, against the coupling, with the threshold and the upper band's lambda_up; below, the outcomes of the sessions at each coupling. The decided count rises where the distance crosses the threshold, and in the upper band it falls short at the first coupling above it."
+#| fig-cap: "The coupled pair: how far the coupled resonators are from the series RLC circuit at the full budget, against the coupling, with the threshold $T$ and the start of the upper band, $\\lambda_\\text{up}$; below, the outcomes of the sessions at each coupling. The decided count rises where the distance crosses the threshold, and in the upper band it falls short at the first coupling above it."
 #| fig-status: simulated
-#| fig-alt: "Two stacked panels against the coupling on a logarithmic axis. Top, log-log: the noise-free distance rises as a straight line through two horizontal reference lines, a dashed threshold and a dotted upper band above it. Bottom: three outcome counts. The count of 'inconclusive, F2 suffices' stays at the top for the weakest couplings and drops to zero; the count of 'decided' rises from zero to the top, crossing it in a steep step; the count of 'outside the family' is zero except for a bump where the two others cross."
+#| fig-alt: "Two stacked panels against the coupling on a logarithmic axis. Top, log-log: the noise-free distance rises as a straight line through two horizontal reference lines, a dashed threshold and a dotted upper band above it. Bottom: three outcome counts. The count of 'inconclusive, the RLC circuit suffices' stays at the top for the weakest couplings and drops to zero; the count of 'decided for the coupled resonators' rises from zero to the top, crossing it in a steep step; the count of 'outside the family' is zero except for a bump where the two others cross."
 result.show("fig-discriminability")
 ```
 
@@ -514,7 +533,14 @@ source_link(experiment.draw_discriminability, figure=True)
 
 The registered comparison ran the fixed, random, and adaptive strategies
 on the same boxes and seeds, `{python} result["seeds"]` sessions each, and scored the frozen
-answers with the evaluator:
+answers with the evaluator. The boxes are those of the controls: (a) the
+series RLC circuit at its transfer port against the low-pass, as in `C2a`;
+(b) the coupled resonators against the series RLC circuit at three
+couplings, each named by the noise-free distance between the two at the
+full budget as a multiple of the threshold $T$, so that "[0.5 T]{.given}" is a
+coupling at half the threshold; (c) the two RC networks equivalent at their
+driving point, as in `U1`; and (d) the ladder of two RC sections against
+the low-pass and the series RLC circuit, as in `C6b`:
 
 ```{python}
 #| label: comparison
@@ -642,8 +668,10 @@ thermal-electrical RC analogy, no thermal measurement" evidence="thermal"}
 At six hundred degrees radiation is no longer small, and the family has
 no nonlinear thermal member: the frozen linear model is honestly wrong
 there. The resonant form transfers as a formula but not in its registered
-range, because a body with one kind of storage has real time constants
-only. A thermal session takes about `{python} result["th-a-hours"]` hours
+range: a thermal body stores heat but has no inertia, nothing that plays the
+part of the inductor, so its time constants are real and its quality factor
+is at most one half, the lower end of the range of $Q$ the resonant form was
+registered with. A thermal session takes about `{python} result["th-a-hours"]` hours
 of simulated time.
 
 ### What the lab shows
@@ -776,16 +804,16 @@ transfer port, fitted in $f_0$ and $Q$, and a strategy that spreads its
 readings evenly over the development band. The tests run your strategy
 through the candidate's one tool, so a withheld setting is refused before
 any instrument moves; they freeze your candidate before the evaluator's
-bench exists; and they read the outcome only from the lab's own rule:
+bench exists; and they read the outcome only from the lab's own rule,
+whose acceptance test is the one under Acceptance above.
 
-```{python}
-#| echo: false
-excerpt(rule.accept, docstring=False)
-```
-
-A strategy that asks for a setting above the band does not get a reading;
-it gets a refusal in the trace, and the test that counts probed withheld
-settings fails. Whether your candidate is the right structure for a box is
+The split test of the starter,
+`test_a_withheld_setting_is_refused_before_the_instrument` in
+`products/discovery-lab/starter/tests/test_starter.py`, asks the
+development bench for every withheld setting and requires a refusal each
+time, with no capture made. A strategy that asks for a setting above the
+band does not get a reading; it gets a refusal in the trace, and the test
+that counts probed withheld settings fails. Whether your candidate is the right structure for a box is
 not what the tests decide: the rule does, from the readings.
 :::
 :::
