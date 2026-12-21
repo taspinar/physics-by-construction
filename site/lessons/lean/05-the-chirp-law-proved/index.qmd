@@ -30,7 +30,7 @@ lesson:
 
 ```{python}
 #| echo: false
-from pbc.authoring import excerpt, lesson_header
+from pbc.authoring import excerpt, lesson_header, source_link
 from pbc.mechanics.experiments import chirp_law_proved as experiment
 
 result = experiment.run()
@@ -210,7 +210,7 @@ excerpt(experiment, region="example")
 
 ```{python}
 #| echo: false
-excerpt(experiment.identities)
+excerpt(experiment.identities, lines=(1, 12), digest="4bb2a50de6be")
 ```
 
 ```{python}
@@ -254,17 +254,17 @@ excerpt(experiment.countdown)
 ```
 
 ```{python}
+#| label: fig-countdown
 #| echo: false
-excerpt(experiment.draw_countdown)
+#| fig-cap: "The quantity 3ω/(8ω′) along an integrated inspiral (open circles), with the time left to coalescence (solid line). It follows the line of slope minus one."
+#| fig-alt: "Plot of seconds against time in seconds. A straight line of slope minus one, the time left to coalescence, falls from left to right. Open circles of the quantity from the integrated inspiral sit on the line at regular times, every circle on it."
+#| fig-status: simulated
+result.show("fig-countdown")
 ```
 
 ```{python}
-#| label: fig-countdown
 #| echo: false
-#| fig-cap: "The quantity 3 omega / (8 omega') along an integrated inspiral, with the time left to coalescence. It follows the line of slope minus one."
-#| fig-alt: "Plot of seconds against time in seconds. A straight line of slope minus one, the time left, and a dashed curve from the integrated inspiral lie on top of each other."
-#| fig-status: simulated
-result.show("fig-countdown")
+source_link(experiment.draw_countdown, figure=True)
 ```
 
 The fitted slope is `{python} result["slope"]`, as the theorem says. The
@@ -318,16 +318,6 @@ The shrink-rate theorem would not apply, since its hypothesis `hloss` states
 the quadrupole power. From $\tfrac{G m_1 m_2}{2a^2}\,a' = -P$ with
 $P \propto a^{-4}$ the rate would be proportional to $a^{-2}$ and not $a^{-3}$,
 and the powers of $\omega$ in the chirp law would change with it.
-
-```{python}
-#| echo: false
-excerpt(experiment.exponent_of_the_rate)
-```
-
-```{python}
-#| echo: false
-print(result.output("exponent-of-the-rate"), end="")
-```
 :::
 :::
 

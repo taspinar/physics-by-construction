@@ -29,25 +29,27 @@ lesson:
 
 ```{python}
 #| echo: false
-from pbc.authoring import excerpt, lesson_header
+from pbc.authoring import excerpt, lesson_header, source_link
 from pbc.mechanics.experiments import collision_momentum_proved as experiment
 
 result = experiment.run()
 lesson_header()
 ```
 
-The momentum lesson ran collisions and found that the total momentum of the
-pair was the same before and after, to round-off. That is what a program
-reports for the collisions it ran. A collision rule is supposed to conserve
-momentum for *every* pair of masses, every pair of velocities, and every
-direction of contact, and a run cannot cover them all.
+The momentum lesson derived in one line that a collision conserves the total
+momentum: any impulse $j\,\mathbf n$ taken from one sphere and given to the
+other leaves the sum unchanged, by the third law. Its runs then found the
+total momentum the same before and after, to round-off. A collision rule is
+supposed to conserve momentum for *every* pair of masses, every pair of
+velocities, and every direction of contact, and a run cannot cover them all.
 
 This lesson takes the rule that the momentum lesson uses for hard spheres,
 `hard_sphere_collision`, writes it down in Lean, and proves that it
-conserves the total momentum. The proof is a short piece of algebra, and the
-compiler checks it for all real numbers at once. The lesson says what the
-theorem is about, how it connects to the numbers the simulation printed, and
-what it leaves unproved.
+conserves the total momentum. The hand derivation was for a unit direction
+and an impulse still to be found; the proof checks the whole rule, with its
+coefficients written out, for every direction, any finite number of axes,
+every pair of positive masses, and all real velocities at once, and the
+compiler checks every step.
 
 ## Assumptions
 
@@ -86,11 +88,15 @@ The total momentum of two particles is $p = m_1 \mathbf{v}_1 + m_2 \mathbf{v}_2$
 The collision rule changes both velocities by multiples of the same direction
 $\mathbf{n}$:
 
+::: {.equation-pair}
 $$
 \mathbf{v}_1' = \mathbf{v}_1 - \frac{2 m_2}{m_1 + m_2}\,\bigl((\mathbf{v}_1 - \mathbf{v}_2)\cdot\mathbf{n}\bigr)\,\mathbf{n},
-\qquad
+$$
+
+$$
 \mathbf{v}_2' = \mathbf{v}_2 + \frac{2 m_1}{m_1 + m_2}\,\bigl((\mathbf{v}_1 - \mathbf{v}_2)\cdot\mathbf{n}\bigr)\,\mathbf{n}.
 $$
+:::
 
 The change of momentum of the first sphere is $-2\,m_1 m_2/(m_1+m_2)$ times a
 vector, and that of the second is $+2\,m_1 m_2/(m_1+m_2)$ times the same
@@ -162,7 +168,7 @@ them. Doubles show it to the round-off of their arithmetic.
 
 ```{python}
 #| echo: false
-excerpt(experiment.random_collisions)
+excerpt(experiment.random_collisions, lines=(1, 16), digest="9f7dca1a7673")
 ```
 
 ```{python}
@@ -183,17 +189,17 @@ excerpt(experiment.momentum_residuals)
 ```
 
 ```{python}
-#| echo: false
-excerpt(experiment.draw_momentum_residual)
-```
-
-```{python}
 #| label: fig-momentum-residual
 #| echo: false
 #| fig-cap: "Change of the total momentum, relative to its size, in two thousand random collisions against the mass ratio. The rule never changes it by more than round-off."
 #| fig-alt: "Scatter plot with a logarithmic horizontal axis, the ratio of the two masses, and a logarithmic vertical axis, the relative change of the total momentum. The points form a flat band far below one, with no trend as the mass ratio changes."
 #| fig-status: simulated
 result.show("fig-momentum-residual")
+```
+
+```{python}
+#| echo: false
+source_link(experiment.draw_momentum_residual, figure=True)
 ```
 
 The points lie on a band at the level of double precision, and the band does
@@ -216,7 +222,7 @@ excerpt(experiment, region="example")
 
 ```{python}
 #| echo: false
-excerpt(experiment.two_rules)
+excerpt(experiment.two_rules, lines=(1, 14), digest="4527ee746b0d")
 ```
 
 ```{python}
@@ -231,8 +237,8 @@ exactly the algebra that `ring` checks in the theorem.
 ## Limits {#limits}
 
 - **Momentum only.** The theorem says nothing about the kinetic energy. That
-  the rule conserves it for a unit direction `n` is a second theorem, not proved
-  here. A rule can conserve momentum and lose energy, as an inelastic
+  the rule conserves it for a unit direction `n` is a second theorem, proved in
+  the lesson [A proof an agent proposed](../06-a-proof-an-agent-proposed/index.qmd). A rule can conserve momentum and lose energy, as an inelastic
   collision does.
 - **The rule, not the force.** The theorem takes the velocities after the
   collision from the rule. It does not derive the rule from forces, and it
@@ -278,16 +284,6 @@ momentum would be conserved for a trivial reason. A formal statement can hold
 for a reason that has nothing to do with the physics, which is why the
 hypotheses are stated and not only the conclusion. The physics needs positive
 masses anyway.
-
-```{python}
-#| echo: false
-excerpt(experiment.total_mass)
-```
-
-```{python}
-#| echo: false
-print(result.output("total-mass"), end="")
-```
 :::
 :::
 

@@ -16,8 +16,9 @@ import matplotlib.pyplot as plt
 import numpy as np
 from matplotlib.figure import Figure
 
-from pbc.authoring import diagrams
+from pbc.authoring import FIGURE_COLOURS, diagrams
 from pbc.experiment import Experiment, main
+from pbc.figure_language import INK, LINE, figsize, figure_style, finish
 from pbc.mechanics import kinematics
 from pbc.mechanics.dynamics import State, newton, simulate
 from pbc.mechanics.oscillator import angular_frequency, energy, spring
@@ -139,33 +140,38 @@ def energy_factor(experiment: Experiment):
 
 def draw_proved_energy_growth() -> Figure:
     """The simulated energy and the theorem at three steps."""
-    fig, ax = plt.subplots(figsize=(6.4, 3.6))
-    for n, colour in ((32, "#93003a"), (64, "#00429d"), (128, "#555555")):
-        step = period / n
-        steps = 3 * n
-        simulated = energy(simulate(released, oscillator, step, steps), mass, k)
-        theorem = (1 + k / mass * step**2) ** np.arange(steps + 1) * simulated[0]
-        time = step * np.arange(steps + 1)
-        ax.semilogy(
-            time,
-            simulated / simulated[0],
-            color=colour,
-            linestyle="-",
-            linewidth=3,
-            label=f"simulated, {n} steps per period",
-        )
-        ax.semilogy(
-            time,
-            theorem / simulated[0],
-            color="white",
-            linestyle="--",
-            linewidth=1.2,
-            label="_nolegend_",
-        )
-    ax.set_xlabel("time (s)")
-    ax.set_ylabel("energy / initial energy")
-    ax.legend(loc="upper left")
-    return fig
+    with figure_style():
+        fig, ax = plt.subplots(figsize=figsize("line", legend=4))
+        for i, n in enumerate((32, 64, 128)):
+            step = period / n
+            steps = 3 * n
+            simulated = energy(simulate(released, oscillator, step, steps), mass, k)
+            factor = 1 + k / mass * step**2
+            theorem = factor ** np.arange(steps + 1) * simulated[0]
+            time = step * np.arange(steps + 1)
+            ax.semilogy(
+                time,
+                simulated / simulated[0],
+                color=FIGURE_COLOURS[i],
+                linewidth=LINE["data"],
+                label=f"simulated, {n} steps per period",
+            )
+            # The theorem every quarter period, as open circles in ink on
+            # the simulated line: one series, named once, last, in the legend.
+            quarter = n // 4
+            ax.semilogy(
+                time[::quarter],
+                theorem[::quarter] / simulated[0],
+                "o",
+                color=INK,
+                markerfacecolor="none",
+                label="theorem, every quarter period" if i == 2 else "_nolegend_",
+            )
+        ax.set_xlabel("time (s)")
+        ax.set_ylabel("energy / initial energy")
+        # Four entries: under the plot, in one column.
+        fig.legend(loc="outside lower center", ncols=1)
+    return finish(fig)
 
 
 def symplectic_step(x, v):

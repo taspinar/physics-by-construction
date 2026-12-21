@@ -58,7 +58,11 @@ messages in a Claude Code session, led through the harness of this lesson,
 not through a provider API, on the date the replay below shows, replayed by the build, which
 executes each tool call again and scores the claim itself. The rates and their intervals are computed from
 those scores. The costs are the counts each recording session reported,
-quoted, never measured by the build.
+quoted, never measured by the build. From the lesson on independent scoring
+this one keeps its evaluator: every claim is scored by the build from the
+replayed run, never by the agent. It does not measure the gap between a
+development and a sealed error that lesson ended on; it counts how often the
+agent recovers the law.
 
 ## Assumptions
 
@@ -80,7 +84,7 @@ quoted, never measured by the build.
 4. **The baselines are the evaluator's.** Least squares on a grid and on
    random settings run over twenty noise seeds of each variant, as in the
    lesson on fair baselines. On the failing instrument they are not run
-   through it: they are the published variant's baselines by construction.
+   through it; the rates below say why.
 
 ## Rates from few trials {#explanation}
 
@@ -100,7 +104,7 @@ the lesson:
 - **All $n$ trials succeed.** The lower end solves $p^n = \alpha/2$, so
   $p_{\text{low}} = (\alpha/2)^{1/n}$: `{python} result["low-4"]` for four
   trials, `{python} result["low-20"]` for twenty. A
-  clean record of a few trials is compatible with a rate well below one
+  clean record of a few trials is compatible with a rate below one
   half.
 
 The three variants of the task:
@@ -162,12 +166,14 @@ recording sessions reported between `{python} result["messages-low"]` and
 `{python} result["messages-high"]` model messages and between
 `{python} result["calls-low"]` and `{python} result["calls-high"]` tool
 calls per trial; the sessions reported no tokens and no price. Those are
-the costs of these runs as recorded, not a measurement the build makes.
+the costs of these runs as the sessions reported them, not a measurement the build makes.
 Refused calls are the harness's limit of four calls per message, which
 the prompt does not state.
 
-One trial of the failing instrument, as recorded; the calls the
-instrument failed are in the tool results:
+The model session below is the failing-instrument trial that failed. Watch
+for the calls the instrument did not answer, which the tool results show as
+errors, and for the value it claims at the end, the one every trial that
+failed claimed:
 
 ```{python}
 #| echo: false
@@ -189,10 +195,9 @@ and every other claim is within the tolerance.]{.claim
 type="numerically-verified" scope="ten model sessions of one model on the
 spring" evidence="ae5-claims ae5-trials"} The held-out settings lie far
 later than the probed times, so a hundredth of a radian per second in the
-claim moves the predicted phase by more than the tolerance allows. Whether
-a trial passed is decided by the last digit the agent chose to report, not
-by how well its readings determined the law: the claims differ by
-hundredths of a radian per second at most. A benchmark that wants to measure discovery rather
+claim moves the predicted phase by more than the tolerance allows. The
+outcome of a trial turns on a hundredth in the claim it reported: the claims
+differ by hundredths of a radian per second at most. A benchmark that wants to measure discovery rather
 than rounding would ask for more digits, or score the error in $\omega$
 directly; this one inherits the protocol of the lesson on prior knowledge and says
 so.
@@ -224,17 +229,17 @@ say nothing about how an agent copes with failures, only that failures
 cost calls.
 
 ```{python}
-#| echo: false
-source_link(experiment.draw_success_intervals, figure=True)
-```
-
-```{python}
 #| label: fig-success-intervals
 #| echo: false
 #| fig-status: simulated
-#| fig-cap: "The share of runs that recovered the law in each variant, with its exact interval: the agent's few recorded trials leave wide intervals that overlap the baselines' in every variant. The baselines of the failing instrument are those of the published readings by construction."
+#| fig-cap: "The share of runs that recovered the law in each variant, with its exact interval: the agent's few trials leave wide intervals that overlap the baselines' in every variant."
 #| fig-alt: "Three groups along the horizontal axis, published readings, five times the noise, and failing instrument. In each, three points with vertical interval bars: open circles for the agent, filled squares and triangles for the two baselines. The agent's bars are long, spanning most of the axis in the perturbed variants; the baselines' bars are short, near the top for the published readings and the failing instrument and in the lower middle for the noisier readings."
 result.show("fig-success-intervals")
+```
+
+```{python}
+#| echo: false
+source_link(experiment.draw_success_intervals, figure=True)
 ```
 
 The figure shows proportions with exact intervals, the baselines over
@@ -242,17 +247,17 @@ twenty seeds and the agent over its three or four trials; nothing on it is
 measured live.
 
 ```{python}
-#| echo: false
-source_link(experiment.draw_trial_spread, figure=True)
-```
-
-```{python}
 #| label: fig-trial-spread
 #| echo: false
 #| fig-status: simulated
-#| fig-cap: "The held-out error of every recorded trial and of the two baselines over twenty noise seeds, by variant. The agent's trials take only a few values, set by the claims they rounded to; five times the noise spreads the baselines across the tolerance. The baselines of the failing instrument are those of the published readings by construction: a baseline that retries every failed call reads the same values."
+#| fig-cap: "The held-out error of every trial and of the two baselines over twenty noise seeds, by variant. The agent's trials take only a few values, set by the claims they rounded to; five times the noise spreads the baselines across the tolerance."
 #| fig-alt: "A strip plot with a logarithmic vertical axis of the relative held-out error, a dashed horizontal line for the tolerance, and three groups: published readings, five times the noise, and failing instrument. In each group, dashes and crosses for twenty runs of each baseline and open circles for the agent's trials. In the middle group the baselines' points spread above and below the line; in the other two they lie below it. The open circles sit at a few repeated heights."
 result.show("fig-trial-spread")
+```
+
+```{python}
+#| echo: false
+source_link(experiment.draw_trial_spread, figure=True)
 ```
 
 ## Limits {#limits}
@@ -262,8 +267,9 @@ result.show("fig-trial-spread")
   needs many more.
 - **One model, one task.** Every trial is the same model on the spring.
   Another task, prompt, or model may vary differently.
-- **Rounding decides.** The tolerance and the far held-out times make the
-  outcome turn on the reported digits, as the claims table shows.
+- **A hundredth decides.** The tolerance and the far held-out times make
+  the outcome turn on a hundredth in the reported claim, as the claims table
+  shows.
 - **Costs as reported.** A Claude Code session reports messages and calls,
   not tokens or price; the build neither measures nor estimates them.
 - **The noise is fixed per setting.** In these simulated systems a reading
@@ -278,7 +284,7 @@ result.show("fig-trial-spread")
   failing trials use the noise seeds of the first three repeated ones, so
   their noise may be correlated with theirs. The ten sessions ran at the same time with
   the same prompt, apart from the trial's name.
-- **Recorded through a harness the trials could see.** The trials ran
+- **Run through a harness the trials could see.** The trials ran
   their messages through a harness command in a Claude Code session and
   were told to run nothing else; their sessions, checked afterwards, ran
   only that command. They could have read the repository, where the hidden
@@ -302,7 +308,8 @@ rounded claim.
 ::: {.choice correct="true"}
 These trials are compatible with a rate of recovery anywhere from
 `{python} result["repeated-low"]` to 1 on the published spring, and say little about the noisier
-variant; the outcome of a trial is set by the digits it reported.
+variant; the outcome of a trial turns on a hundredth in the claim it
+reported.
 
 ::: {.feedback}
 Right. The intervals and the claims table together say what the ten
@@ -339,7 +346,7 @@ With all $n$ successful the lower end is $0.025^{1/n}$. It exceeds
 $n \ln 0.9 < \ln 0.025$, that is when $n$ exceeds
 `{python} result["n-bound"]`:
 `{python} result["n-needed"]` trials. Each costs a
-recorded session, which is why rates of agents are expensive to establish.
+model session, which is why rates of agents are expensive to establish.
 :::
 :::
 

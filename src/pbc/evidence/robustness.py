@@ -89,7 +89,7 @@ BASELINE_SEEDS = tuple(range(1, 21))
 
 
 class NoisierOscillator(OscillatorEnvironment):
-    """The spring of D2 read with ``NOISE_FACTOR`` times its noise. Same name,
+    """The spring of MD1 read with ``NOISE_FACTOR`` times its noise. Same name,
     same hidden world, same noise draws, scaled."""
 
     observation = Observation(
@@ -113,7 +113,7 @@ class VariantProtocol(Protocol):
 
 
 def failing_instrument(environment: Environment) -> Allowlist:
-    """The tools of D2 over ``environment``, with a ``measure`` whose every
+    """The tools of MD1's spring over ``environment``, with a ``measure`` whose every
     ``FAIL_EVERY``-th call that passes validation fails: it raises, so the
     harness returns an error result, and the environment is not touched."""
     tools = environment_allowlist(environment)

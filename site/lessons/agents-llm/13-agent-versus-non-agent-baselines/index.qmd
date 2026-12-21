@@ -45,16 +45,17 @@ The honest answer depends on what "better" is measured against, and the
 comparisons are easy to rig by accident.
 
 The rows of this lesson are of three kinds, and the difference matters for
-every comparison below. The agent's rows and the plain model's are runs a
-language model made once, recorded and replayed by the build, which executes
-their tool calls again; one run per system. The baselines are procedures
+every comparison below. The agent's rows and the plain model's are model
+sessions: runs a language model made once in a Claude Code session, replayed
+by the build, which executes their tool calls again; one run per system. The baselines are procedures
 without a model that the build runs itself, on as many seeds as it likes.
 One judge scores both.
 
 This lesson sets the agent of the discovery benchmark beside four methods on
 the same three simulated systems (the projectile, the spring, which the
 tables call the oscillator environment, and the central force): a **plain model**, the same language model
-with the same task but no way to measure; **random selection**, settings drawn
+with the same task but no way to measure, which the lesson on defining
+scientific quality profiled and which here becomes a control; **random selection**, settings drawn
 at random and fitted by least squares; a **grid** of settings fitted by least
 squares; and a grid fitted by **sparse identification**, the symbolic fit of
 the discovery package. One judge scores them all on the same held-out
@@ -118,7 +119,7 @@ calling it a like-for-like comparison.
 
 ```{python}
 #| echo: false
-excerpt(experiment.plain_task)
+excerpt(experiment.plain_task, lines=(1, 13), digest="ceeef788e9f5")
 ```
 
 ```{python}
@@ -137,7 +138,7 @@ result.display("plain-allowlist")
 
 ## Code
 
-Every row is scored by the judge of its system's protocol. A recorded run is
+Every row is scored by the judge of its system's protocol. A model session is
 replayed and scored again from its tool calls; a baseline probes a fresh copy
 of the system and fits.
 
@@ -184,7 +185,7 @@ strength.
 
 ```{python}
 #| echo: false
-excerpt(experiment.entries)
+excerpt(experiment.entries, lines=(1, 19), digest="93999b686de9")
 ```
 
 ```{python}
@@ -213,7 +214,7 @@ estimate did not.
 
 ```{python}
 #| echo: false
-excerpt(experiment.tally)
+excerpt(experiment.tally, lines=(1, 19), digest="6d6c71f0b5f3")
 ```
 
 ```{python}
@@ -232,17 +233,17 @@ confused.
 ### The comparison in one picture
 
 ```{python}
-#| echo: false
-source_link(experiment.draw_methods, figure=True)
-```
-
-```{python}
 #| label: fig-agent-versus-baselines
 #| echo: false
 #| fig-status: simulated
 #| fig-cap: "Held-out error of every method on each system, with the tolerance dashed. The plain model is above the tolerance everywhere; the baselines with the full budget are below it wherever they make a claim; the agent is at the floor on two systems and above the tolerance on the spring."
 #| fig-alt: "A scatter plot on a log scale of held-out error against three systems, projectile, oscillator and central force, with six methods side by side in each, told apart by marker shape and colour: agent, plain model, random plus least squares, grid plus least squares, grid plus sparse identification, and random plus least squares with the agent's probes. A dashed line marks the tolerance, and a dotted floor near the bottom is labelled error zero. The plain model's crosses are above the tolerance on all three systems. On the oscillator the agent's circle is above the tolerance and the sparse identification marker sits at the top, labelled no claim. Every other marker is below the tolerance, and the agent's circles on the projectile and the central force lie on the floor."
 result.show("fig-agent-versus-baselines")
+```
+
+```{python}
+#| echo: false
+source_link(experiment.draw_methods, figure=True)
 ```
 
 The figure shows errors of simulated runs and fits that this build computed.
@@ -271,6 +272,13 @@ On the spring, the agent told nothing missed the law and least squares
 recovered it. Before reading the table, decide what that pair measures: the
 agent against least squares, or something else?
 
+The pairs are built for one environment `name` at a time: `p` is its
+protocol, `cells` the agent's three runs on it, one per condition, and
+`KNOWLEDGE`, `FORM` and `LIBRARY` the words for what each method was told
+(the form, the names, nothing, or a library of terms); of the non-agent
+methods `baselines` runs on the same protocol, the pairs use the grid and
+sparse identification.
+
 ```{python}
 #| echo: false
 excerpt(experiment.knowledge_pairs, region="pairs")
@@ -288,8 +296,8 @@ both recover the law; the check refuses every pair whose stated prior
 knowledge or budget differs.]{.claim type="numerically-verified"
 scope="one model session of the agent per system and condition, one seed per
 baseline, the simulated systems of the benchmark" evidence="ev3-knowledge"}
-The pair on the spring measures the value of being told the form, not the
-agent against least squares: the agent told the form recovered it as well.
+The failure on the spring is therefore not the agent against least squares:
+the agent told the form recovered the law there as well.
 Once the knowledge is matched, the comparison that is left is the one the
 benchmark was built for, and on these systems both contestants succeed.
 
@@ -309,11 +317,6 @@ spring its largest error comes close to the tolerance: twenty seeds are
 what shows that a single seed might have been the lucky one.
 
 ```{python}
-#| echo: false
-source_link(experiment.draw_knowledge_control, figure=True)
-```
-
-```{python}
 #| label: fig-knowledge-control
 #| echo: false
 #| fig-status: simulated
@@ -322,9 +325,25 @@ source_link(experiment.draw_knowledge_control, figure=True)
 result.show("fig-knowledge-control")
 ```
 
+```{python}
+#| echo: false
+source_link(experiment.draw_knowledge_control, figure=True)
+```
+
 The figure shows the same numbers as the two tables. Read it within one
 system and between markers told the same thing; an error on the floor is a
 claim that equals the hidden value after rounding.
+
+So is the agent with its tools better than simpler methods? These runs do
+not say, in either direction. The evidence is one seed per baseline and one
+model session of the agent for each system and condition. The plain model,
+which could not measure, missed every hidden value, so the experiments found
+them. The baselines with the same allowance recovered every law, and so did
+the agent told the form. Told only the names or nothing, the agent failed on
+the spring: two observed outcomes, not an estimate of what being told the
+form is worth. A comparison would need a law whose form is not known in
+advance, or informative settings that a grid or random draws miss, and many
+agent runs per cell.
 
 ### Run the plain model yourself
 
@@ -343,12 +362,12 @@ uv run --locked --no-dev --extra openai python -m pbc.discovery.benchmark plain-
 ## Limits {#limits}
 
 - **One agent run per system.** The baselines can be run on any number of
-  seeds; the agent was recorded once. A ranking of the agent against them needs
+  seeds; the agent ran once. A ranking of the agent against them needs
   many agent runs, and the exercise shows what the baselines look like over
   many seeds.
 - **Easy systems favour simple baselines.** Each law has one or two parameters
   and a known form, which least squares exploits directly. A system whose form
-  is unknown, or whose informative settings are rare, could reverse the order;
+  is unknown, or whose informative settings are rare, could favour the agent;
   this lesson does not test one.
 - **Round hidden values flatter the agent.** On two systems the agent rounded
   onto the hidden value and scored zero, better than any fit. That is luck of
@@ -424,7 +443,7 @@ one agent run?
 ::: {.solution}
 ```{python}
 #| echo: false
-excerpt(experiment.seeds)
+excerpt(experiment.seeds, lines=(1, 12), digest="588b13832327")
 ```
 
 ```{python}

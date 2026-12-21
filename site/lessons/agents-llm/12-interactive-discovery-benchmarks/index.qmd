@@ -31,7 +31,7 @@ lesson:
 
 ```{python}
 #| echo: false
-from pbc.authoring import excerpt, lesson_header, reproduce_this
+from pbc.authoring import excerpt, lesson_header, reproduce_this, source_link
 from pbc.discovery import tasks
 from pbc.mechanics.experiments import interactive_discovery_benchmarks as experiment
 from pbc.mechanics.experiments.interactive_discovery_benchmarks import drawn_world
@@ -53,8 +53,10 @@ power of the distance. On each, the same language model is asked to find the
 law under three conditions of prior knowledge, **full**, **partial**, and
 **none**, as in the lesson on prior knowledge. That makes a grid of
 `{python} result["runs"]` runs. Four of them are the frozen runs of the
-earlier lessons, read from their pages; the other five were recorded for this
-one under the same protocols.
+earlier lessons, read from their pages; the other five were made for this
+one under the same protocols. The lesson on defining scientific quality
+profiled each of these runs, reading its measures one at a time; this one
+shows how the runs were built and scored.
 
 The build replays every run, scores it again on settings the agent could not
 probe, and asks two further questions. Did the readings each run collected
@@ -62,13 +64,12 @@ support the answer, whatever the agent concluded? And of the comparisons a
 reader might draw from the grid, which does the design actually allow?
 
 Every result on this page is of one of three kinds, and each is named where
-it appears: a run recorded once by a language model and replayed by the
-build, which executes its tool calls again; a method without a model, which
-the build runs; and the judge's score, which the build computes. The last
-part of the page adds two tasks of a kind the grid lacks: questions about
-pictures, scored against answers the build computes from the physics that
-draws them, and a world whose law the judge draws at random and keeps from
-the agent.
+it appears: a model session, a run a language model made once and the build
+replays, executing its tool calls again; a method without a model, which the
+build runs; and the judge's score, which the build computes. A grid of law
+parameters with hand-picked, round hidden values cannot test whether an agent
+reads a picture, nor stop an agent that rounds from landing on the answer;
+two further tasks close those gaps.
 
 ## Assumptions
 
@@ -194,40 +195,66 @@ an earlier date.
 excerpt(experiment.replay_grid, region="replay")
 ```
 
+The first run is shown open; the other four are closed under a one-line label
+of their system and condition.
+
+**The projectile, told the form of the law (full).**
+
 ```{python}
 #| echo: false
 result.display("run-projectile-full")
 ```
+
+<details>
+<summary>The projectile, told the names of the parameters only (partial)</summary>
 
 ```{python}
 #| echo: false
 result.display("run-projectile-partial")
 ```
 
+</details>
+
+<details>
+<summary>The projectile, told nothing (none)</summary>
+
 ```{python}
 #| echo: false
 result.display("run-projectile-none")
 ```
+
+</details>
+
+<details>
+<summary>The central force, told the form of the law (full)</summary>
 
 ```{python}
 #| echo: false
 result.display("run-central-force-full")
 ```
 
+</details>
+
+<details>
+<summary>The central force, told nothing (none)</summary>
+
 ```{python}
 #| echo: false
 result.display("run-central-force-none")
 ```
 
-Two of the agents sent more calls in one message than the harness runs, and
-the extra calls were refused without a reading. Both noticed that a
-repeated probe returns the same reading.
+</details>
+
+Two of the agents, on the projectile told the form and told the names, sent
+more calls in one message than the harness runs, and the extra calls were
+refused without a reading. Both noticed that a repeated probe returns the
+same reading.
 
 ### The grid, scored again
 
 ```{python}
 #| echo: false
-excerpt(experiment.score_table)
+source_link(experiment.score_table, text="Source of the score table")
 ```
 
 ```{python}
@@ -249,7 +276,7 @@ flatters them.
 
 ```{python}
 #| echo: false
-excerpt(experiment.reading_fits)
+excerpt(experiment.reading_fits, lines=(1, 7), digest="bf7ceabf0cf7")
 ```
 
 ```{python}
@@ -269,7 +296,7 @@ spring.
 
 ```{python}
 #| echo: false
-excerpt(experiment.tally)
+excerpt(experiment.tally, lines=(1, 13), digest="9b82b16cc1df")
 ```
 
 ```{python}
@@ -286,7 +313,7 @@ system: the exercise below asks how much such a count can say.
 
 ```{python}
 #| echo: false
-excerpt(experiment.beside_the_baselines)
+excerpt(experiment.beside_the_baselines, lines=(1, 17), digest="7eaa782665cb")
 ```
 
 ```{python}
@@ -306,7 +333,7 @@ apart.
 
 ```{python}
 #| echo: false
-excerpt(experiment.comparisons)
+excerpt(experiment.comparisons, lines=(1, 34), digest="af711dfdb421")
 ```
 
 ```{python}
@@ -328,17 +355,17 @@ shows it; the protocols do.
 ### The grid in one picture
 
 ```{python}
-#| echo: false
-excerpt(experiment.draw_benchmark_errors)
-```
-
-```{python}
 #| label: fig-benchmark-errors
 #| echo: false
 #| fig-status: simulated
 #| fig-cap: "Held-out error of every claim (filled) and of a fit to the same run's readings (open), by system and condition, with the tolerance dashed. Every fit is below the tolerance; two claims on the spring are above it. Claims equal to the hidden value score zero and are drawn on the dotted floor."
 #| fig-alt: "A scatter plot of held-out error, on a logarithmic vertical axis, against three systems, projectile, oscillator and central force, with three conditions side by side in each, told apart by marker shape and colour. Filled markers are the agents' claims, open markers the fits to each run's readings. A dashed horizontal line marks the tolerance and a dotted line near the bottom marks a floor labelled error zero. All open markers lie below the tolerance. On the projectile and the central force the filled markers lie at or near the floor. On the oscillator the full claim is below the tolerance and the partial and none claims are above it."
 result.show("fig-benchmark-errors")
+```
+
+```{python}
+#| echo: false
+source_link(experiment.draw_benchmark_errors, figure=True)
 ```
 
 The figure shows errors of simulated runs that this build scored again. Read it
@@ -402,7 +429,7 @@ The second region differentiates the motion with respect to the frequency:
 a reading tells most about the frequency where a small change of it moves
 the curve most, and the code compares the first and the last second.
 
-Two runs were recorded, both by a Claude model in a Claude Code session on
+Two model sessions were run, both by a Claude model in Claude Code on
 the same day, each a fresh sub-agent given the system prompt, the task, and
 the tool. One opened the two pictures as image files; the other was told
 that the pictures were not available and to answer from what it knows. That
@@ -490,7 +517,7 @@ excerpt(tasks.withheld_unreachable)
 result.table("ae2-withheld")
 ```
 
-The run was recorded by the same Claude model as the diagram task, as a
+The run is a model session of the same Claude model as the diagram task, a
 fresh sub-agent that received the harness's results in messages and chose
 every call itself.
 
@@ -498,6 +525,10 @@ every call itself.
 #| echo: false
 result.display("run-drawn-world")
 ```
+
+The build replays the run and sets the baselines beside it. In these lines
+`p` is the drawn world's protocol, `tasks.PROTOCOL`, and `LESSON` the
+directory of this page, which holds the replay:
 
 ```{python}
 #| echo: false
@@ -540,7 +571,7 @@ result.show("fig-drawn-world")
 ```
 
 The spread is the uncertainty that one run hides. Random selection on the
-agent's own world fails on some seeds of its probes, and an agent recorded
+agent's own world fails on some seeds of its probes, and an agent run
 once could be a lucky or an unlucky draw of the same kind. A drawn world is
 also a new task, and the check says so:
 
@@ -557,6 +588,19 @@ scope="the protocols of the drawn world and of the central-force column"
 evidence="ae2-world-comparisons"} The two runs read the same task text and
 the same tools; only the protocols show that the worlds and the evaluation
 cases differ.
+
+So what does this benchmark let a reader say? Under one protocol per system,
+seven of the nine runs ended with a claim within the tolerance; the two that
+did not are the partial and none runs on the spring. A fit to each run's own
+readings is within the tolerance for all nine runs, so those two failures lie
+in the claims, not in the readings. The build says which comparisons the
+protocols allow; the picture task shows which kinds of question need the
+picture, and the drawn world shows one recovery that rounding could not
+produce. What it
+cannot do is rank the conditions or the systems: one run per cell, as the
+exercise below computes, cannot tell a difference of one recovery in three
+from chance, and the spread of the baselines shows how far one run can fall
+from another of the same kind.
 
 ### Run the agents yourself
 
@@ -635,8 +679,8 @@ each could not support it anyway.
 
 ::: {.choice correct="true"}
 On each system, under one protocol, these runs recovered the law in the
-cells the table shows; the readings of every run supported a recovery; and
-nothing here ranks the conditions or the systems.
+cells the table shows; a fit to the readings of every run was within the
+tolerance; and nothing here ranks the conditions or the systems.
 
 ::: {.feedback}
 Right. The benchmark supports statements about its runs and its protocols;

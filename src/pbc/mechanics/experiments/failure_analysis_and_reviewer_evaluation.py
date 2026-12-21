@@ -270,7 +270,7 @@ def regression_checks(experiment: Experiment, variants) -> None:
     changed, which a comparison with the frozen outcomes detects."""
     # region: code-regression
     changed = dict(CASES)
-    # The second piece replaced by AI4's second piece, a different step.
+    # The second piece replaced by RR5's second piece, a different step.
     changed[2] = Case(CASES[2].name, CANDIDATES[2], CASES[2].claim, False)
     session = next(s for s in PANEL_SESSIONS if s.name == "numerics-1")
     try:

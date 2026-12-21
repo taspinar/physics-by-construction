@@ -11,8 +11,8 @@ import PhysicsByConstruction.Mechanics.EulerOscillator
 Symplectic Euler updates the velocity first and moves the particle with the
 new velocity. Its energy `springEnergy` is not constant, but a modified energy,
 which differs from it by the term `k Δt x v / 2`, is conserved exactly by every
-step. This is why the energy of symplectic Euler oscillates and does not grow,
-as the numerical integrators lesson shows.
+step. This is why, for a step with `k Δt² < 4 m`, the energy of symplectic
+Euler oscillates and does not grow, as the numerical integrators lesson shows.
 
 The model and the way the physics enters are those of `EulerOscillator`:
 Newton's second law with Hooke's force and the update rule are hypotheses.

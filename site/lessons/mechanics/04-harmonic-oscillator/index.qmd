@@ -54,7 +54,8 @@ trades energy between the motion and the spring. It comes from the step
 itself, and this time the amount can be computed exactly, from the update
 rule alone. We derive it, see the program reproduce it to round-off, and
 measure what it costs to keep the growth small. The next lesson replaces
-the method; a later lesson in the formal proofs strand proves the
+the method; [a later lesson in the formal proofs
+strand](../../lean/01-proving-what-the-simulation-showed/index.qmd) proves the
 identity.
 
 ## Assumptions

@@ -14,7 +14,9 @@ import matplotlib.pyplot as plt
 import numpy as np
 from matplotlib.figure import Figure
 
+from pbc.authoring import FIGURE_COLOURS
 from pbc.experiment import Experiment, main
+from pbc.figure_language import INK, figsize, figure_style, finish
 
 # region: throw
 a, v0, x0, t = -9.81, 20.0, 0.0, 1.5  # m/s^2, m/s, m, s
@@ -41,20 +43,22 @@ def draw_two_sides() -> Figure:
     times = np.linspace(0.0, 3.0, 61)
     distance = v0 * times + a * times**2 / 2
     speed = v0 + a * times
-    fig, ax = plt.subplots(figsize=(6.4, 3.4))
-    ax.plot(times, distance, color="#00429d", linewidth=3, label="x - x0")
-    ax.plot(
-        times,
-        (speed**2 - v0**2) / (2 * a),
-        color="white",
-        linestyle="--",
-        linewidth=1.2,
-        label="(v^2 - v0^2) / (2 a)",
-    )
-    ax.set_xlabel("time (s)")
-    ax.set_ylabel("distance (m)")
-    ax.legend(loc="lower center")
-    return fig
+    with figure_style():
+        fig, ax = plt.subplots(figsize=figsize("line", legend=2))
+        ax.plot(times, distance, color=FIGURE_COLOURS[0], label="x - x0")
+        # The other side every fifth time, as open circles in ink on the line.
+        ax.plot(
+            times[::5],
+            ((speed**2 - v0**2) / (2 * a))[::5],
+            "o",
+            color=INK,
+            markerfacecolor="none",
+            label="(v^2 - v0^2) / (2 a)",
+        )
+        ax.set_xlabel("time (s)")
+        ax.set_ylabel("distance (m)")
+        fig.legend(loc="outside lower center", ncols=1)
+    return finish(fig)
 
 
 def run() -> Experiment:

@@ -37,7 +37,7 @@ lesson:
 
 ```{python}
 #| echo: false
-from pbc.authoring import excerpt, lesson_header
+from pbc.authoring import excerpt, lesson_header, source_link
 from pbc.mechanics.experiments import agent_proposed_proof as experiment
 
 result = experiment.run()
@@ -103,11 +103,15 @@ $$
 and the rule changes the two velocities by multiples of one direction
 $\mathbf{n}$:
 
+::: {.equation-pair}
 $$
 \mathbf{v}_1' = \mathbf{v}_1 - \frac{2 m_2}{m_1 + m_2}\, s\, \mathbf{n},
-\qquad
+$$
+
+$$
 \mathbf{v}_2' = \mathbf{v}_2 + \frac{2 m_1}{m_1 + m_2}\, s\, \mathbf{n},
 $$
+:::
 
 with
 
@@ -135,8 +139,8 @@ another.
   pass means that the statement is the physical claim, as far as the
   reviewer could tell.
 
-The last of these is the one this lesson is about. The first two lessons of the
-Lean strand compared a theorem with a simulation; here the theorem was not
+The last of these is the one this lesson is about. Four earlier lessons of the
+Lean strand (all but the exercises) compared a theorem with a simulation; here the theorem was not
 written by the person who reads it, and the comparison that matters is the
 one between the statement and the claim.
 
@@ -192,13 +196,9 @@ experiment would you change to break the claim, and would the energy go up
 or down?
 
 The messages are authored examples, not a recorded model run: a Claude model
-wrote them in a Claude Code session, after reading the tool results. Every
-result shown is computed by this build.
-
-```{python}
-#| echo: false
-excerpt(experiment.run, region="replay")
-```
+wrote them in a Claude Code session, after reading the tool results. The build
+replays each hunt with the hunter's `replay_hunt`, which runs every experiment
+again, so every result shown is computed by this build.
 
 ```{python}
 #| echo: false
@@ -359,9 +359,11 @@ file contains a command that runs code, and whether the statement is the
 claim. The agent's own list of what it did not prove is useful and is still
 the agent's word; the reviewer checked it against the statement.
 
-The agent's file is not part of the repository. What the page shows next is
-the module of the lesson, written apart from the session and compiled by the
-site's check; the review found the two statements equal, and an exercise
+The agent's file is not part of the repository, because the page shows as a
+proof only a module of the library that the site's check compiled and audited,
+and the agent's file was compiled only in the scratch project of that session.
+What the page shows next is the module of the lesson, written apart from the
+session and compiled by the site's check; the review found the two statements equal, and an exercise
 below asks you to check that.
 
 ### The compiled proof
@@ -526,6 +528,11 @@ excerpt(experiment.sampled_collisions)
 result.show("fig-energy-change")
 ```
 
+```{python}
+#| echo: false
+source_link(experiment.draw_energy_change, figure=True)
+```
+
 [Every sampled collision of the program lies within
 `{python} result["deviation-bound"]` of the curve $|\mathbf{n}|^2 - 1$ of the
 identity.]{.claim type="numerically-verified" scope="the sampled planar
@@ -538,9 +545,16 @@ that the program is right for every input.
 
 ### The profile for Lean
 
-Letting an agent write Lean is a coding-agent exercise, with the sandbox
-profile of the lesson on verifying scientific code, unchanged. Set it up
-before the agent starts.
+Letting an agent write Lean is a coding-agent exercise, with the six rules of
+the sandbox profile of the lesson
+[Verifying scientific code](../../mechanics/09-verifying-scientific-code/index.qmd#coding-agent),
+unchanged: a scratch checkout, an allowlist of commands, no network beyond the
+agent's own provider, the credential kept in your environment, a budget set
+before the start, and every diff read before you run it. Set it up before the
+agent starts.
+
+<details>
+<summary>The six rules of the profile in full</summary>
 
 1. **A scratch checkout.** The agent works in a fresh clone or an empty
    directory, never in a checkout you care about. A wrong command then
@@ -572,6 +586,8 @@ before the agent starts.
    while it works: that code runs before anyone has read it, and only the
    scratch checkout and any isolation limit what it can reach.
 
+</details>
+
 Lean adds four rules.
 
 1. **Dependencies before the start.** You fetch the toolchain and Mathlib's
@@ -587,7 +603,8 @@ Lean adds four rules.
    and a file can run code without defining anything: a command such as
    `#eval` or `run_meta`, a tactic such as `run_tac` inside a proof, or a
    new syntax or elaborator can read files, start programs, and use the
-   network as you. The sixth rule therefore covers `lake build`: read the
+   network as you. The last rule of the profile, read every diff before you
+   run it, therefore covers `lake build`: read the
    file before you build it, and accept it only if it contains nothing but
    the allowed forms: `import` of the library's modules and of Mathlib;
    `namespace`, `section`, `end`, `open`, and `variable`; comments and doc
@@ -720,8 +737,10 @@ It is not the claim; it is a special case. The fourth item fails: the hypothesis
 puts the second sphere at rest before the collision, and the conclusion is
 only stated for that case, while the claim is about all velocities. The
 statement is true (it is `collision_energy` with $\mathbf{v}_2 = 0$, where the
-second sphere's energy before is zero) and its hypotheses can hold, so items
-three and five would pass. A reader who knows that the general case follows from
+second sphere's energy before is zero), and item five would pass. Item three
+is the one to read with care: the hypotheses can hold, and `hv` does not
+exclude collisions, but it narrows the claim to the special case of a sphere
+at rest, and that narrowing is the failure of item four. A reader who knows that the general case follows from
 this one by a change of frame still has to prove that step; the statement
 does not contain it. The block above is not verified: nothing compiled it.
 :::

@@ -86,9 +86,9 @@ def draw_momentum_residual(ratio, change) -> Figure:
 
 
 def two_rules(experiment: Experiment):
-    """Exercise 1: the change of the momentum with equal coefficients and
-    with the rule of the momentum lesson; record the table and return the
-    velocities after the right rule."""
+    """The change of the momentum with equal coefficients and with the rule
+    of the momentum lesson; record the table and return the velocities after
+    the right rule."""
     approach = (v1 - v2) @ n
 
     wrong = (v1 - approach * n, v2 + approach * n)  # coefficient 1 for any masses
@@ -113,14 +113,8 @@ def two_rules(experiment: Experiment):
     return right
 
 
-def total_mass():
-    """Exercise 2: the total mass the rule divides by."""
-    total = m1 + m2
-    print(f"the rule divides by m1 + m2 = {total:.1f} kg for the example masses")
-
-
 def centre_of_mass_velocity(right):
-    """Exercise 3: the change of the velocity of the centre of mass."""
+    """Exercise 2: the change of the velocity of the centre of mass."""
     w1, w2 = right
     centre_before = (m1 * v1 + m2 * v2) / (m1 + m2)
     centre_after = (m1 * w1 + m2 * w2) / (m1 + m2)
@@ -139,8 +133,6 @@ def run() -> Experiment:
         "fig-momentum-residual", partial(draw_momentum_residual, ratio, change)
     )
     right = two_rules(experiment)
-    with experiment.capture("total-mass"):
-        total_mass()
     with experiment.capture("centre-of-mass-velocity"):
         centre_of_mass_velocity(right)
     return experiment

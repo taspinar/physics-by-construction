@@ -17,7 +17,9 @@ import matplotlib.pyplot as plt
 import numpy as np
 from matplotlib.figure import Figure
 
+from pbc.authoring import FIGURE_COLOURS
 from pbc.experiment import Experiment, main
+from pbc.figure_language import figsize, figure_style, finish
 from pbc.mechanics.dynamics import State, euler_step, newton, simulate
 from pbc.mechanics.integrators import symplectic_euler_step
 from pbc.mechanics.oscillator import angular_frequency, energy, spring
@@ -68,19 +70,30 @@ def three_periods(experiment: Experiment):
 
 def draw_modified_energy(symplectic, spring_energy, modified) -> Figure:
     """The energy of the spring and the modified energy against time."""
-    fig, ax = plt.subplots(figsize=(6.4, 3.6))
-    ax.plot(symplectic.t, spring_energy, color="#93003a", label="energy of the spring")
-    ax.plot(
-        symplectic.t, modified, color="#00429d", linestyle="--", label="modified energy"
-    )
-    ax.set_xlabel("time (s)")
-    ax.set_ylabel("energy (J)")
-    ax.legend()
-    return fig
+    with figure_style():
+        fig, ax = plt.subplots(figsize=figsize("line", legend=2))
+        ax.plot(
+            symplectic.t,
+            spring_energy,
+            color=FIGURE_COLOURS[1],
+            label="energy of the spring",
+        )
+        ax.plot(
+            symplectic.t,
+            modified,
+            color=FIGURE_COLOURS[0],
+            linestyle="--",
+            label="modified energy",
+        )
+        ax.set_xlabel("time (s)")
+        ax.set_ylabel("energy (J)")
+        # Under the plot, where it covers none of the curves.
+        fig.legend(loc="outside lower center", ncols=1)
+    return finish(fig)
 
 
 def explicit_euler():
-    """Exercise 1: the modified energy along explicit Euler."""
+    """The modified energy along explicit Euler, relative to its start."""
     explicit = simulate(
         State(t=0.0, x=1.0, v=0.0),
         newton(mass, spring(k)),
@@ -97,8 +110,8 @@ def explicit_euler():
 
 
 def positive_or_not(experiment: Experiment) -> None:
-    """Exercise 2: the smallest modified energy on the unit circle for four
-    steps; record the table."""
+    """The smallest modified energy on the unit circle for four steps; record
+    the table."""
     angles = np.linspace(0, 2 * np.pi, 3601)
     rows = []
     for per_period in (64, 16, 4, 3):
@@ -125,7 +138,7 @@ def quantity(x, v, c):
 
 
 def the_value_of_c():
-    """Exercise 3: the value of c, checked on a random state."""
+    """Exercise 1: the value of c, checked on a random state."""
     rng = np.random.default_rng(3)
     x0, v0 = rng.normal(size=2)
     v1 = v0 - k / mass * x0 * dt
@@ -135,11 +148,6 @@ def the_value_of_c():
         "change of the quantity over a step with c = -k dt / 2: "
         f"{quantity(x1, v1, c) - quantity(x0, v0, c):.1e}"
     )
-
-
-def fewest_steps():
-    """Exercise 4: the bound on the steps per period."""
-    print(f"pi = {np.pi:.4f}: the number of steps per period must exceed it")
 
 
 def run() -> Experiment:
@@ -157,8 +165,6 @@ def run() -> Experiment:
     positive_or_not(experiment)
     with experiment.capture("the-value-of-c"):
         the_value_of_c()
-    with experiment.capture("fewest-steps"):
-        fewest_steps()
     return experiment
 
 
