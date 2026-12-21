@@ -207,24 +207,24 @@ between them, and it was frozen before any of them was made.
 Each feature of the workspace is a lesson of this path at work:
 
 - The question archive, with every question assessed and its decision
-  kept: *generating and selecting research ideas*, to compare candidate
+  kept: *Generating and selecting research ideas*, to compare candidate
   questions by a rule declared first, with self-ratings never evidence.
-- The registered plan and its freeze: *from a question or publication to a
+- The registered plan and its freeze: *From a question or publication to a
   research plan*, to declare the positive control, the baselines, the
   withheld part, and the stopping conditions before execution.
 - The source evidence, each published value resting on quoted words:
-  *literature, novelty assessment, and evidence maps*, to link a claim to
+  *Literature, novelty assessment, and evidence maps*, to link a claim to
   the passage it rests on.
-- The run graph, its branches, and its failed attempt: *reproducible and
-  resumable research pipelines*, to resume only from a valid state and keep
+- The run graph, its branches, and its failed attempt: *Automated
+  analysis pipelines*, to resume only from a valid state and keep
   what failed.
 - The review, whose findings are accepted through a recomputed check:
-  *multi-agent investigation and scientific review*, to decide a
+  *Three reviewers for one piece of code*, to decide a
   disagreement by evidence, not by agreement.
-- The typed discrepancies and the registered follow-up: *discrepancies,
+- The typed discrepancies and the registered follow-up: *Discrepancies,
   ablations, and follow-up experiments*, to turn a finding into a test
   that discriminates between explanations.
-- The report and its claims: *independently checkable reports and research
+- The report and its claims: *Independently checkable reports and research
   memory*, to tie every number to a record and every claim to a status.
 
 ## Construct: the essential code {#code}
@@ -285,13 +285,14 @@ residual spectrum, each frequency weighted by its uncertainty:
 
 ```{python}
 #| echo: false
-excerpt(firas.fit, lines=(15, 24), digest="1406b8f31b44")
+excerpt(firas.fit, lines=(12, 24), digest="40f9e82731f5")
 ```
 
 The covariance of the scaled design matrix gives the statistical standard
 errors; nothing in it knows the systematic terms of the paper's budget.
-Lines left out above refuse a fit of $y$ and $\mu$ together, which the
-paper calls too similar to fit at once.
+The first lines refuse a fit of $y$ and $\mu$ together, which the paper
+calls too similar to fit at once; the failed branch of the run graph rests
+on that refusal.
 
 ### The branch decision
 
@@ -302,7 +303,7 @@ would warrant revisiting it:
 
 ```{python}
 #| echo: false
-excerpt(firas.decide)
+excerpt(firas.decide, lines=[(5, 6), (10, 21), (35, 39)], digest="ff8b49ec173b")
 ```
 
 ### A registered rule as code
@@ -456,7 +457,8 @@ paper weights with. The scripted reviewer recorded that as the finding
 covariance; no revision of the report's words resolves it, so it stays
 open.
 
-The report counts its `{python} result["firas-claims"]` claims as
+The report counts its `{python} result["firas-claims"]` claims, the rows of
+the table above and the positive control, as
 `{python} result["firas-claim-counts"]`, and its first line says that it is
 not a proof. A track in which `{python} result["rows-not-reproduced"]` of
 `{python} result["rows"]` rows do not reproduce is a complete result: each difference is reported, typed, and supported, and
@@ -578,9 +580,11 @@ registration names; nothing was refitted, no threshold moved, and the
 session was evaluated by the pinned outcome code, so
 `{python} result["exploratory"]` of its outcomes are marked exploratory.
 
-Two observations need no meter. The phase crossing of the circuit moved by
-`{python} result["crossing-shift"]` Hz between the repeated conditioning
-sweep and the next sweep, and the two channels on one node differ:
+Two observations need no meter. Between the repeated conditioning sweep
+and the next sweep, the phase crossing of the circuit moved by
+`{python} result["crossing-shift"]` Hz; the registration gives no rule for
+such a shift within one session, so the workspace records it and does not
+interpret it. The two channels on one node differ:
 
 ```{python}
 #| label: fig-channels
@@ -626,19 +630,24 @@ its own bench session.
 
 ### What the workspace shows
 
-The brief, requirement by requirement:
+The brief, requirement by requirement, each with the check that clears it:
 
 1. *Registered before it runs*: the frozen text of the original track and
    its digest, and the rows of the reproduction whose rule came after a fit,
-   marked post-hoc.
+   marked post-hoc. Checked by `admit`, which refuses evidence from before
+   the freeze.
 2. *Explanations that can lose*: the five explanations, no outcome
    predicted by two, and the controls that reach each predicted outcome.
+   Checked by `discriminates`, which refuses the registration otherwise.
 3. *Discrepancies typed*: every row that did not reproduce, with its type
-   and check; the open finding on the covariance.
+   and check; the open finding on the covariance. Checked by `problems`,
+   which refuses a type without a supporting check.
 4. *Negative results kept*: the failed branch, the rejected questions, the
    early conditioning sweep, the readings on the wrong range, and two
-   inconclusive outcomes.
-5. *Every claim traceable*: both reports count their claims by status;
+   inconclusive outcomes. Checked by `verify`, for which a deleted or
+   altered entry of the archive or the log breaks the chain.
+5. *Every claim traceable*: checked by `verify`, which reports no problem
+   in a chain or a digest; both reports count their claims by status;
    the original track's report holds `{python} result["coil-claims"]`
    claims, and the workspace's `verify` found
    `{python} result["problems"]` problems in the chains and digests of the

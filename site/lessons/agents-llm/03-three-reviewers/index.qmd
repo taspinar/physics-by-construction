@@ -183,9 +183,11 @@ excerpt(symplectic_euler_step)
 excerpt(explicit_euler_as_symplectic)
 ```
 
-The second function is wrong on purpose: it is in the gallery of faulty
-steppers of the earlier lesson, the only module outside the lessons and tests
-that imports it is the one that sets up this review.
+The second function is wrong on purpose: it comes from the gallery of
+faulty steppers of the lesson *Verifying scientific code*. Outside the
+lessons and the tests, only the module that sets up this review imports that
+gallery, and a test holds it so: no simulation of the course can step with
+the faulty piece by mistake.
 
 ### The three authored runs
 
@@ -284,17 +286,17 @@ three step counts. The figure shows what the build recomputed, with a fresh
 scan of the same two pieces.
 
 ```{python}
-#| echo: false
-excerpt(experiment.draw_review_evidence)
-```
-
-```{python}
 #| label: fig-review-evidence
 #| echo: false
 #| fig-status: simulated
-#| fig-cap: "Error against the exact oscillator over two periods, against the number of time steps per period, for pieces 1 and 2. Lines are a fresh scan; dots are the values the evidence reviewer asked for, recomputed by this build."
-#| fig-alt: "A log-log chart of error against steps per period, from 20 to 800. Two lines fall with a slope close to minus one; the line of piece 2 lies above that of piece 1. Dots mark 50, 100 and 200 steps for each piece, on the lines."
+#| fig-cap: "Error against the exact oscillator over two periods, against the number of time steps per period, for pieces 1 and 2. Lines are a fresh scan; markers are the values the evidence reviewer asked for, recomputed by this build."
+#| fig-alt: "A log-log chart of error against steps per period, from 20 to 640. Two lines, solid for piece 1 and dashed for piece 2, fall with a slope close to minus one; the line of piece 2 lies above that of piece 1. Markers at 50, 100 and 200 steps for each piece, circles for piece 1 and squares for piece 2, lie on the lines."
 result.show("fig-review-evidence")
+```
+
+```{python}
+#| echo: false
+source_link(experiment.draw_review_evidence, figure=True)
 ```
 
 Both lines fall with a slope near $-1$: both are first-order methods, which is
@@ -327,7 +329,7 @@ calls; the numbers of the checks it asks for are the numbers on this page, and
 the verdicts follow from them. The committed fixtures of this page were
 written by Claude in a Claude Code session, not recorded from a live run.
 With `--record` the command would write new fixtures through the provider
-API: recorded runs, which the page would then label as such.
+API: recorded provider runs, which the page would then label as such.
 
 ## Roles, a human step, and checks instead of votes {#investigation-roles}
 
@@ -341,7 +343,7 @@ reviewers is not their majority.
 The kind of evidence differs by part, and the section says which at each
 step. The extraction and the implementation are played here by the author's
 code, not by models. The review is the three authored runs above, replayed.
-The vote at the end counts the decisions of four recorded sessions of
+The vote at the end counts the decisions of four model sessions of
 another lesson, replayed as well. No model runs in this build.
 
 ### Roles and their interfaces {#roles-and-interfaces}

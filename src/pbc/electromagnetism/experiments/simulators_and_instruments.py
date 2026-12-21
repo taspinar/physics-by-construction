@@ -311,7 +311,7 @@ def draw_response(
     model = np.array([closed_form(f) for f in fine])
     with figure_style():
         fig, (gain_ax, phase_ax) = plt.subplots(
-            2, 1, figsize=figsize("stacked"), sharex=True
+            2, 1, figsize=figsize("stacked", legend=3), sharex=True
         )
         for ax, column in ((gain_ax, 0), (phase_ax, 1)):
             ax.plot(
@@ -332,7 +332,13 @@ def draw_response(
         gain_ax.set_ylabel("gain (V/V)")
         phase_ax.set_ylabel("phase (deg)")
         phase_ax.set_xlabel("frequency (kHz)")
-        phase_ax.legend(loc="lower left", frameon=False)
+        # The legend under the plot, clear of every curve (F160, SA3-6.1).
+        fig.legend(
+            *gain_ax.get_legend_handles_labels(),
+            loc="outside lower center",
+            ncols=1,
+            frameon=False,
+        )
     return finish(fig)
 
 

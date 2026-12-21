@@ -4,7 +4,7 @@ description: >-
   A language model answers questions about four figures of this site, a force
   sketch, a velocity plot, a field image, and a measured spectrum: what an
   object is doing, where things are, and what would change. The build
-  computes every answer from the physics code and scores the recorded runs,
+  computes every answer from the physics code and scores two model sessions,
   with the pictures and without them.
 lesson:
   id: multimodal-physics-reasoning
@@ -48,9 +48,9 @@ question the answers alone cannot settle.
 This lesson gives a model four figures of this site and eleven questions
 about them. Every figure is a verified figure of another lesson, drawn again
 by that lesson's own code, and every answer is computed by the build from
-the same physics code. The model is run twice on the same task: once with
-the pictures, once without them. The second run is the control: what it gets
-right, it did not need the pictures for.
+the same physics code. Two model sessions of one Claude model are replayed
+here, on the same task: one with the pictures, one without them. The second
+is the control: what it gets right, it did not need the pictures for.
 
 The lesson is an optional extension of the method path on reliable
 scientific agents, read after its capstone. To the path's lesson on
@@ -122,11 +122,6 @@ result.show("fig-picture-c")
 ```
 
 ```{python}
-#| echo: false
-data_card("gw150914-strain")
-```
-
-```{python}
 #| label: fig-picture-d
 #| echo: false
 #| fig-status: calibrated
@@ -134,6 +129,11 @@ data_card("gw150914-strain")
 #| fig-cap: "Picture D, from the lesson on gravitational-wave strain: four seconds of the calibrated strain of the two LIGO detectors around the first detected merger of black holes, and the noise spectrum of each, processed from the whole file."
 #| fig-alt: "Two stacked panels. The upper panel shows the strain of two detectors against time over four seconds, two wandering curves, one offset below the other. The lower panel shows the amplitude spectral density against frequency on logarithmic axes: a steep falling curve at low frequency, a flat floor, and narrow tall spikes, the tallest a little above five hundred hertz."
 result.show("fig-picture-d")
+```
+
+```{python}
+#| echo: false
+data_card("gw150914-strain")
 ```
 
 Picture D is a measurement: the strain is calibrated data of GWOSC, and the
@@ -147,7 +147,8 @@ question of choice lists its options, a numeric one its unit and range:
 
 ```{python}
 #| echo: false
-from pbc.agents.multimodal_lab import key
+from pbc.agents.multimodal_lab import measured_key
+from pbc.agents.multimodal_questions import QUESTIONS, simulated_key
 from pbc.agents.vision import Question, answer_sheet, score
 
 excerpt(Question)
@@ -167,13 +168,23 @@ result.display("allowlist")
 excerpt(answer_sheet)
 ```
 
-The key is computed from the physics of each picture. For the field, the
-direction is read from the vector that Coulomb's law gives at the point; for
-the spectrum, from the amplitude spectrum of the committed strain:
+The key is computed from the physics of each picture. For the fall, the
+terminal speed and the time to half of it come from the exact fall with
+linear drag; for the field, the direction is read from the vector that
+Coulomb's law gives at the point:
 
 ```{python}
 #| echo: false
-excerpt(key)
+excerpt(simulated_key, lines=[(5, 6), (20, 29), (38, 40)], digest="f3ff1872a6a1")
+```
+
+For the spectrum, the answers are read from the amplitude spectrum of the
+committed strain: the quieter detector at low frequency, and the frequency of
+the tallest line in the band the question names:
+
+```{python}
+#| echo: false
+excerpt(measured_key, lines=[(4, 4), (15, 18)], digest="4adacb932cf1")
 ```
 
 The score reads the accepted calls of a run, never its text:
@@ -184,6 +195,18 @@ excerpt(score)
 ```
 
 ## Worked examples
+
+### The eleven questions
+
+The questions as the task states them, read from the lesson's code when the
+page is built; both runs receive the same list:
+
+```{python}
+#| echo: false
+from IPython.display import Markdown, display
+
+display(Markdown("\n".join(question.prompt() for question in QUESTIONS)))
+```
 
 ### The run with the pictures
 
@@ -259,8 +282,9 @@ pictures is closer to the truth than that of the run without.]{.claim
 type="numerically-verified" scope="one model session per condition"
 evidence="ai6-answers fig-multimodal-readings replay-pictures replay-text"} The run
 without pictures gave round numbers from what such a figure usually shows;
-the run with them read the terminal speed off the dotted line, and the line
-in the spectrum off the axis (the table gives both answers). The figure shows answers of recorded runs, scored
+the run with them gave values closer to the truth, and says it read the
+terminal speed off the dotted line and the line in the spectrum off the axis
+(the table gives both answers). The figure shows answers of two model sessions, scored
 against the build's key; it says nothing about another model or another
 day.
 

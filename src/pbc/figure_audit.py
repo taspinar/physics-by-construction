@@ -427,6 +427,23 @@ ROLLOUT_F160_B08 = tuple(
 )
 ROLLOUT += ROLLOUT_F160_B08
 
+# F160, batch B09 (Issue #742): the reasoning and autonomous-research
+# figures redrawn in the figure language with the same values.
+ROLLOUT_F160_B09 = tuple(
+    (f"pbc.{module}", label)
+    for module, label in (
+        (
+            "electromagnetism.experiments.simulators_and_instruments",
+            "fig-response-through-the-contract",
+        ),
+        ("mechanics.experiments.agent_experiment", "fig-agent-evidence"),
+        ("mechanics.experiments.scientific_review", "fig-review-evidence"),
+        ("mechanics.experiments.automated_analysis_pipelines", "fig-range-sweep"),
+        ("mechanics.experiments.automated_analysis_pipelines", "fig-window-sweep"),
+    )
+)
+ROLLOUT += ROLLOUT_F160_B09
+
 
 @dataclass(frozen=True)
 class Audit:

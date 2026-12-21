@@ -58,7 +58,10 @@ the coefficient used", add a sentence on why the integrator does not
 matter. The finding then disappears from the page. Whether it has been
 answered is another matter, and this lesson keeps the two apart: a request
 for evidence is answered by a new record, a request for other words by a
-revision, and the record of the review shows which is which.
+revision, and the record of the review shows which is which. In *Three
+reviewers for one piece of code* a finding was decided by a check anyone
+could recompute from what already existed; here most findings ask for a
+record that does not exist yet, and a test has to make it.
 
 **What kind of evidence the page shows:** every run is made by the scripted
 route of the specification lesson, through a laboratory's allowlist, and
@@ -151,9 +154,8 @@ result.show("fig-follow-up-chain")
 source_link(experiment.draw_follow_up_chain, figure=True)
 ```
 
-The diagram is a sketch and computes nothing. It answers one question: what
-lies between a finding and a revised claim? A test whose outcome could have
-gone either way, and its record.
+Between a finding and a revised claim, the drawing puts one thing: a test
+whose outcome could have gone either way, and its record.
 
 ### Continuing and stopping
 
@@ -185,11 +187,24 @@ ball.
 excerpt(experiment, region="actions")
 ```
 
-### The findings
+The conversion of the coefficient into the drag constant is the first line
+of the function the second action calls:
 
 ```{python}
 #| echo: false
-excerpt(experiment, region="findings")
+excerpt(experiment._with_coefficient)
+```
+
+### The findings
+
+The review holds four findings, each written as one `Finding`: what it is
+about, the claim, the reviewer, the request, and whether it asks for
+evidence or for other words. One of them, as it is written in the source;
+the table of the review below carries all four:
+
+```{python}
+#| echo: false
+excerpt(experiment, lines=[(166, 166), (176, 183), (200, 200)], digest="c02b9e1db14c")
 ```
 
 ### A test, declared before it runs
@@ -392,8 +407,7 @@ integrator finding gets "`{python} result["old-record"]`": the same
 deterministic run gives the same record, and a record that existed before
 the finding cannot answer it.
 
-We began with a supported claim and a reviewer's doubts. Answered in
-order, two doubts became tests whose outcomes could have gone either way,
+A supported claim met a reviewer's doubts. Answered in order, two doubts became tests whose outcomes could have gone either way,
 one of which decided nothing and was followed by two sharper ones; the
 third doubt could not be tested here and stays open, with what would
 reopen it. The claim that survives is narrower than the one reviewed and

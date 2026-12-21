@@ -233,46 +233,47 @@ def draw_adaptive_against_sweep(rows) -> Figure:
 
 def draw_checkpoint_and_resume() -> Figure:
     """The interruption, the checkpoint, and the checks of a resume, as a
-    sketch."""
-    fig, ax = diagrams.canvas(6.4, 4.0, (0.0, 12.8), (0.0, 8.0))
+    sketch. The boxes fill the frame, and each label stands beside its
+    arrow (F160, SA6-6.1)."""
+    fig, ax = diagrams.canvas(6.4, 3.5, (0.0, 12.8), (0.6, 7.6))
     diagrams.state_box(
         ax,
-        (2.4, 6.9),
+        (2.6, 6.8),
         f"segment 1\nm01 ... m{STOP_AT - 1:02d}",
-        width=3.6,
+        width=4.4,
         height=1.2,
         colour=0,
     )
     diagrams.state_box(
-        ax, (7.0, 6.9), f"m{STOP_AT:02d} in flight:\nstop, output off",
-        width=3.8, height=1.2, colour=3,
+        ax, (9.4, 6.8), f"m{STOP_AT:02d} in flight:\nstop, output off",
+        width=5.6, height=1.2, colour=3,
     )  # fmt: skip
     diagrams.state_box(
         ax,
-        (2.4, 4.2),
+        (2.6, 4.2),
         f"checkpoint\nafter m{STOP_AT - 1:02d}",
-        width=3.6,
+        width=4.4,
         height=1.2,
         colour=1,
     )
     diagrams.state_box(
-        ax, (7.4, 4.2), "ledger: segment 1,\ninconclusive, digest", width=4.4,
+        ax, (9.4, 4.2), "ledger: segment 1,\ninconclusive, digest", width=5.6,
         height=1.2, colour=1,
     )  # fmt: skip
     diagrams.state_box(
-        ax, (6.4, 1.3),
+        ax, (6.4, 1.5),
         "resume checks: " + ", ".join(RESUME_CHECKS)
         + f"\nthen segment 2 from m{STOP_AT:02d}",
-        width=11.4, height=1.2, colour=2,
+        width=12.0, height=1.2, colour=2,
     )  # fmt: skip
-    diagrams.arrow(ax, (4.2, 6.9), (5.1, 6.9), colour=0)
-    diagrams.arrow(ax, (2.4, 6.3), (2.4, 4.8), colour=1)
-    diagrams.text(ax, (2.6, 5.55), "after every\nmeasurement", ha="left")
-    diagrams.arrow(ax, (4.2, 4.2), (5.2, 4.2), colour=1)
-    diagrams.arrow(ax, (7.0, 6.3), (7.2, 4.8), colour=3, linestyle="--")
-    diagrams.text(ax, (8.6, 5.55), "noted, not kept", ha="left", colour="#57606a")
-    diagrams.arrow(ax, (2.4, 3.6), (3.4, 1.9), colour=2)
-    diagrams.arrow(ax, (7.4, 3.6), (7.0, 1.9), colour=2)
+    diagrams.arrow(ax, (4.8, 6.8), (6.6, 6.8), colour=0)
+    diagrams.arrow(ax, (2.6, 6.2), (2.6, 4.8), colour=1)
+    diagrams.text(ax, (2.8, 5.5), "after every\nmeasurement", ha="left")
+    diagrams.arrow(ax, (4.8, 4.2), (6.6, 4.2), colour=1)
+    diagrams.arrow(ax, (9.4, 6.2), (9.4, 4.8), colour=3, linestyle="--")
+    diagrams.text(ax, (9.6, 5.5), "noted, not kept", ha="left", colour="#57606a")
+    diagrams.arrow(ax, (2.6, 3.6), (3.4, 2.1), colour=2)
+    diagrams.arrow(ax, (9.4, 3.6), (8.8, 2.1), colour=2)
     return fig
 
 

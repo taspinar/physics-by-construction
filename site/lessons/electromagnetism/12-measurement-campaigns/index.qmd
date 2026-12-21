@@ -393,8 +393,8 @@ with new noise. A resume is not a replay.
 This lesson refines the execution of a *known* protocol: the quantity, the
 estimator, and the stopping rule were fixed before the first measurement,
 and the campaign only decides where the next point of that protocol goes.
-Active experimental design, in the lesson on an experimental design agent
-(`experimental-design-agent`), chooses an experiment because competing
+Active experimental design, in the lesson *An agent that designs the
+measurements*, chooses an experiment because competing
 physical explanations predict different outcomes, so that the measurement
 tells them apart. A campaign here never asks which model of the circuit is
 right; it assumes one, the second-order response, and measures its
@@ -442,7 +442,7 @@ the resume a replay presented as a measurement.
 ## Exercises
 
 ::: {.exercise}
-After the interruption, someone suggests measuring at 5190 Hz "between m11
+After the interruption, someone suggests measuring at 5190 Hz "from m11
 and m12". Check the suggestion against the checkpoint. What happens, and
 what should they do instead?
 

@@ -406,12 +406,9 @@ ANNOTATIONS = {
         "m1-rose-less": INSUFFICIENT,
     },
 }
-# Who wrote the readings and the labels: the coding agent of F152, not a
-# person, and nobody else.
-ANNOTATED_BY = (
-    "the coding agent that wrote this lesson (Claude Opus, the implementer"
-    " of F152), on 2026-11-20"
-)
+# Who wrote the readings and the labels: the coding agent that wrote the
+# lesson, not a person, and nobody else.
+ANNOTATED_BY = "the coding agent that wrote this lesson (Claude Opus), on 2026-11-20"
 
 REGISTER = (
     RegisterSource(

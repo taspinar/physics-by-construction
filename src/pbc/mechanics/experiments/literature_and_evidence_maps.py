@@ -140,37 +140,38 @@ def exercise_labels() -> list[tuple[str, str, str]]:
 
 
 def draw_evidence_chain() -> Figure:
-    """A claim, the passages a search proposes with their labels, the
+    """A claim, the passages a search proposes with their three labels, the
     assumption a passage holds under, and the register source behind the
     assumption, as a sketch."""
     fig, ax = diagrams.canvas(6.4, 4.4, (0.0, 12.8), (0.0, 8.8))
-    diagrams.state_box(ax, (1.6, 4.4), "claim", width=2.2, height=1.0)
-    diagrams.state_box(ax, (6.0, 7.2), "passage", width=2.4, height=0.9)
-    diagrams.state_box(ax, (6.0, 4.4), "passage", width=2.4, height=0.9)
-    diagrams.state_box(
-        ax, (6.0, 1.6), "proposal,\nnot read", width=2.4, height=1.0, colour=MUTED
+    diagrams.state_box(ax, (1.2, 4.4), "claim", width=2.0, height=1.0)
+    # Each label once, in its passage's box; the line style repeats it.
+    passages = (
+        (7.6, "passage:\nsupports", 0, "-"),
+        (5.4, "passage:\ncontradicts", 1, "-."),
+        (3.2, "passage:\ninsufficient", MUTED, "--"),
+        (1.0, "proposal,\nnot read", MUTED, ":"),
     )
-    diagrams.arrow(ax, (2.7, 4.7), (4.8, 7.0))
-    diagrams.text(ax, (3.2, 6.2), "supports", ha="right")
-    diagrams.arrow(ax, (2.7, 4.4), (4.8, 4.4), colour=MUTED, linestyle="--")
-    diagrams.text(ax, (3.75, 4.0), "insufficient", colour=MUTED)
-    diagrams.arrow(ax, (2.7, 4.1), (4.8, 1.8), colour=MUTED, linestyle=":")
-    diagrams.text(ax, (3.2, 2.6), "no label\nyet", ha="right", colour=MUTED)
+    for k, (y, name, colour, style) in enumerate(passages):
+        diagrams.state_box(ax, (5.9, y), name, width=3.0, height=1.1, colour=colour)
+        diagrams.arrow(
+            ax, (2.2, 4.85 - 0.3 * k), (4.4, y), colour=colour, linestyle=style
+        )
     diagrams.state_box(
-        ax, (10.9, 7.2), "assumption:\nquadratic drag", width=3.0, height=1.1, colour=2
+        ax, (11.2, 7.6), "assumption:\nquadratic drag", width=3.0, height=1.1, colour=2
     )
-    diagrams.arrow(ax, (7.2, 7.2), (9.4, 7.2))
-    diagrams.text(ax, (8.3, 7.6), "holds under")
-    diagrams.text(ax, (7.35, 4.4), "holds under\nno drag", ha="left", colour=MUTED)
+    diagrams.arrow(ax, (7.4, 7.6), (9.7, 7.6))
+    diagrams.text(ax, (8.55, 8.0), "holds under")
+    diagrams.text(ax, (7.55, 3.2), "holds under\nno drag", ha="left", colour=MUTED)
     diagrams.state_box(
         ax,
-        (10.9, 2.6),
+        (11.2, 4.6),
         "register source,\nreviewed for it",
         width=3.0,
         height=1.1,
         colour=2,
     )
-    diagrams.arrow(ax, (10.9, 3.15), (10.9, 6.65), colour=2, linestyle="--")
+    diagrams.arrow(ax, (11.2, 5.15), (11.2, 7.05), colour=2, linestyle="--")
     return fig
 
 

@@ -27,6 +27,7 @@ from pbc.data.uncertainty import propagate
 from pbc.evidence import ContractError, claim_status
 from pbc.evidence.resumable import Research
 from pbc.experiment import Experiment, main
+from pbc.figure_language import LINE, MARKER, figsize, figure_style, finish
 from pbc.mechanics import analysis
 from pbc.mechanics.analysis import SPEED, SPEED_SIGMA
 from pbc.mechanics.projectile import projectile_range
@@ -77,33 +78,38 @@ def fine_sweep():
 def draw_range_sweep(scan) -> Figure:
     """The range against the launch angle with its uncertainty band."""
     angles = scan.values
-    range_fig, range_ax = plt.subplots(figsize=(6.4, 3.6))
-    range_ax.plot(
-        angles,
-        scan.results["no_drag"],
-        color=FIGURE_COLOURS[1],
-        linestyle="--",
-        label="without drag",
-    )
-    range_ax.fill_between(
-        angles,
-        scan.results["range"] - scan.results["sigma"],
-        scan.results["range"] + scan.results["sigma"],
-        color=FIGURE_COLOURS[0],
-        alpha=0.3,
-        label="one standard uncertainty",
-    )
-    range_ax.plot(
-        angles,
-        scan.results["range"],
-        color=FIGURE_COLOURS[0],
-        marker="o",
-        label="with drag",
-    )
-    range_ax.set_xlabel("launch angle (deg)")
-    range_ax.set_ylabel("range (m)")
-    range_ax.legend()
-    return range_fig
+    with figure_style():
+        range_fig, range_ax = plt.subplots(figsize=figsize("line", legend=3))
+        range_ax.plot(
+            angles,
+            scan.results["no_drag"],
+            color=FIGURE_COLOURS[1],
+            linestyle="--",
+            linewidth=LINE["model"],
+            label="without drag",
+        )
+        range_ax.fill_between(
+            angles,
+            scan.results["range"] - scan.results["sigma"],
+            scan.results["range"] + scan.results["sigma"],
+            color=FIGURE_COLOURS[0],
+            alpha=0.3,
+            linewidth=0,
+            label="one standard uncertainty",
+        )
+        range_ax.plot(
+            angles,
+            scan.results["range"],
+            color=FIGURE_COLOURS[0],
+            marker="o",
+            markersize=MARKER,
+            linewidth=LINE["data"],
+            label="with drag",
+        )
+        range_ax.set_xlabel("launch angle (deg)")
+        range_ax.set_ylabel("range (m)")
+        range_fig.legend(loc="outside lower center", ncols=1)
+    return finish(range_fig)
 
 
 def monte_carlo_check(experiment: Experiment, best):
@@ -183,21 +189,25 @@ def window_sweep(measured):
 def draw_window_sweep(window_scan, sigmas) -> Figure:
     """The mean RMS elevation against the end of the window."""
     ends = window_scan.values
-    window_fig, window_ax = plt.subplots(figsize=(6.4, 3.6))
-    bars = window_ax.errorbar(
-        ends,
-        1e3 * window_scan.results["rms"],
-        yerr=sigmas,
-        color=FIGURE_COLOURS[0],
-        marker="o",
-        capsize=3,
-        label="mean of five repetitions",
-    )
-    role(bars, "processed")
-    window_ax.set_xlabel("end of the window (s)")
-    window_ax.set_ylabel("RMS elevation (mm)")
-    window_ax.legend()
-    return window_fig
+    with figure_style():
+        # One series, named by the caption: no legend, which an outside
+        # legend would have to share with the credit painted under it.
+        window_fig, window_ax = plt.subplots(figsize=figsize("line"))
+        bars = window_ax.errorbar(
+            ends,
+            1e3 * window_scan.results["rms"],
+            yerr=sigmas,
+            color=FIGURE_COLOURS[0],
+            marker="o",
+            markersize=MARKER,
+            linewidth=LINE["data"],
+            capsize=3,
+        )
+        role(bars, "processed")
+        window_ax.set_xticks(ends)
+        window_ax.set_xlabel("end of the window (s)")
+        window_ax.set_ylabel("RMS elevation (mm)")
+    return finish(window_fig)
 
 
 def window_table(experiment: Experiment, window_scan, sigmas) -> float:

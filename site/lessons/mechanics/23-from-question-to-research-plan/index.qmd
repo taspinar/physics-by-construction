@@ -142,9 +142,9 @@ result.show("fig-plan-stages")
 source_link(experiment.draw_plan_stages, figure=True)
 ```
 
-The diagram is a sketch and computes nothing. It answers the question of
-order: everything that could be changed by a result is fixed to the left of
-the freeze, and everything to its right only reads what was fixed.
+Read from left to right, the drawing settles the order: everything that
+could be changed by a result is fixed to the left of the freeze, and
+everything to its right only reads what was fixed.
 
 ## Code
 
@@ -170,12 +170,13 @@ excerpt(experiment, region="original")
 
 The rule is short. The route uses the specification's numerical setting
 and, when the answer must be stable, half of it; a test at either repeats
-what the search saw. A test must also stay within the action's bounds and
-its own budget.
+what the search saw. The lines below build that set and refuse a test in
+it; the checks that a test stays within the action's bounds and its own
+budget are in the full function.
 
 ```{python}
 #| echo: false
-excerpt(plan._withheld)
+excerpt(plan._withheld, lines=[(7, 10), (21, 26), (52, 60)], digest="1bdd3bb9a8cc")
 ```
 
 ### The stopping conditions of the plan
@@ -193,11 +194,18 @@ whose budget does not cover them.
 
 The control first; then the route of the specification lesson, unchanged;
 then the grid; then each withheld test, once. The record says whether the
-plan executed is the plan whose digest was frozen.
+plan executed is the plan whose digest was frozen. The lines below are the
+control and its stop, the route, the withheld tests, and the criteria and
+the verdict; the grid and the record's other fields are in the full
+function.
 
 ```{python}
 #| echo: false
-excerpt(plan.execute)
+excerpt(
+    plan.execute,
+    lines=[(17, 17), (23, 31), (41, 43), (50, 64), (74, 74)],
+    digest="3c3805ce0512",
+)
 ```
 
 ## Worked examples
@@ -281,8 +289,8 @@ met.]{.claim type="numerically-verified" scope="the simulated tennis ball
 with quadratic drag at 10 m/s, explicit Euler at the specified time step,
 half of it, and a quarter of it" evidence="original-stages"}
 
-Answering the question in advance: a failed control would have meant that
-the route cannot find even a known answer, so nothing it says about the
+The question asked before the table has this answer: a failed control
+would have meant that the route cannot find even a known answer, so nothing it says about the
 ball could be believed, and the plan would have stopped. A route that met
 its criteria with the bracket below the bound would have refuted the
 hypothesis: a result, not a failure. A withheld test outside the bracket
@@ -341,8 +349,7 @@ scope="the original plan of this page with its predicted bound moved"
 evidence="plan-deviation"} The sharper claim may well be true. It was
 not tested by a plan written before the result, and the record says so.
 
-We began with two questions and a specification for each. Written as plans,
-each gained a control that can tell a broken method from a wrong
+Two questions, each with a specification, became two plans. Each gained a control that can tell a broken method from a wrong
 hypothesis, a baseline that shows what the method adds, a test the search
 never saw, and a budget for the whole; both were frozen before they ran,
 and both met every criterion. The replication shows that the published

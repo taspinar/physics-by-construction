@@ -63,9 +63,7 @@ is there to check them?**
 
 The program is the *Autonomous Physics Lab*, the package
 `pbc.products.physics_lab` with its learner material in
-`products/physics-lab/`. This page shows what it is made of, shows the
-essential code of the real modules, runs its reference workflow, and ends with
-what you can build on it. It is an educational and experimental tool, not a
+`products/physics-lab/`. It is an educational and experimental tool, not a
 certified laboratory instrument.
 
 **What kind of evidence this page shows.** Every campaign on the page is run
@@ -215,27 +213,27 @@ Each feature of the lab is a lesson of this path at work. Reading the list
 from the top is a way to revise the path:
 
 - The plan of a campaign, its protocols, targets, and budget, written before
-  the first measurement: *from research question to experiment
+  the first measurement: *From research question to experiment
   specification*, to state the protocol, the tolerances, and the stopping
   rule before running.
 - The protocols' analysis, checked against closed forms in the unit tests and
-  against each other on the bench: *building and verifying scientific
-  simulation tools*, to verify code against physics instead of trusting it.
+  against each other on the bench: *Verifying scientific code*, to verify
+  code against physics instead of trusting it.
 - The instrument contract with three execution modes, the envelope, and the
-  stop: *connecting simulators and instruments*, to use one interface for a
+  stop: *Connecting simulators and instruments*, to use one interface for a
   simulator, a recorded sample, and a device.
-- The quality gate in every protocol: *measurement quality and multimodal
+- The quality gate in every protocol: *Measurement quality and multimodal
   observations*, to detect clipping, lost samples, and undersampling before
   a fit.
-- The agent's tools, one per protocol, with a budget: *building a bounded
-  experiment agent*, to give an agent only allowlisted, validated operations.
+- The agent's tools, one per protocol, with a budget: *An agent runs an
+  experiment*, to give an agent only allowlisted, validated operations.
 - The campaign with refinement, repetition, checkpoints, and resume:
-  *running adaptive and resumable measurement campaigns*, to link each
+  *Running adaptive and resumable measurement campaigns*, to link each
   measurement to the evidence it follows from.
-- The independent checks of a real circuit: *counterexamples, physical
-  constraints, and falsification*, to seek the test that can fail.
-- The report whose numbers come from the evaluator: *traceable explanations
-  and experiment reports*, to tie every statement to a record.
+- The independent checks of a real circuit: *A counterexample hunter*, to
+  seek the test that can fail.
+- The report whose numbers come from the evaluator: *A prediction and its
+  explanation*, to tie every statement to a record.
 
 ## Construct: the essential code {#code}
 
@@ -250,7 +248,7 @@ amplitude, the frequency, the current bound, and the interlocks have passed:
 
 ```{python}
 #| echo: false
-excerpt(Instrument, lines=(21, 51), digest="d2ca7f909e30")
+excerpt(Instrument, lines=(21, 51), digest="176364042b46")
 ```
 
 The order matters: every check comes before `self._call`, the one place a
@@ -525,8 +523,8 @@ comparison, not a model. The trace's own final message says so:
 > `{python} result["agent-answer"]`
 
 Every agent campaign on the simulator runs the adaptive policy and the
-scripted sweep beside it, on fresh benches with the same plan and seed
-(`{python} result["seed"]`). The routes are compared by the measurements each
+scripted sweep beside it, on fresh benches with the same plan and the same
+seed, `{python} result["seed"]`. The routes are compared by the measurements each
 needed to reach the same interval width of $f_0$, the widest final width
 among them, here `{python} result["common-width"]`, so that every route
 reached it.
@@ -662,9 +660,10 @@ data_card("ad3-bench-2026-11")
 
 On the real coil the two protocols agree on $f_0$ within two combined
 standard errors in `{python} result["bench-f0-agree"]` of the
-`{python} result["bench-rlc"]` campaigns. They differ in $Q$ in every one,
-the ring-downs giving the higher value, so the evaluator's verdict is false
-in all of them. The resonance lies higher than in the pilot's record, and it
+`{python} result["bench-rlc"]` campaigns, standard errors that the card
+says understate the spread, since the model does not describe the points
+within their noise. They differ in $Q$ in every one, the ring-downs giving
+the higher value, so the evaluator's check fails in all of them. The resonance lies higher than in the pilot's record, and it
 moved within a session; the cause is not established. The LED pair was
 measured too, and the held-out check of its fitted characteristic did not
 pass. These are measurements and the checks the lab made on them; they warrant
@@ -692,6 +691,10 @@ The brief, requirement by requirement:
    run here is the lab on a real bench: the bench sessions' results are
    stated from their dataset, not replayed, and an agent campaign by a model
    waits for its recording.
+
+For the real circuit the answer is the one given above: the evaluator's
+check fails, on the pilot's record and in every campaign of the bench
+sessions, and the page shows the discrepancy and offers no resolution of it.
 
 ## Explore and extend {#extend}
 

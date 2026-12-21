@@ -62,11 +62,11 @@ as the *Scientific validation contract*, in the file
 contract and names it where it applies; the multi-agent review of a later
 lesson and the rubric for code written by an agent use the same contract.
 
-The second half of the page takes the contract to where it is needed most.
-A model the tests were not written for, the damped driven oscillator, is
-turned into code from a written specification and checked, and then the same
-specification is handed to a coding agent, whose output is checked and
-reviewed in the same way.
+The stake is the code nobody here wrote. A model the tests were not written
+for is turned into code by someone, or something, other than the person who
+has to trust it, and the same tests and a review must then decide. For the
+coding agent, the evidence is of another kind: one condensed session, which
+the build does not run, and a stand-in the build can run and verify.
 
 ## Assumptions
 
@@ -181,12 +181,12 @@ The names of the five tests, in the order of the contract:
 
 ```{python}
 #| echo: false
-excerpt(experiment.list_checks)
+print(result.output("checks"), end="")
 ```
 
 ```{python}
 #| echo: false
-print(result.output("checks"), end="")
+source_link(experiment.list_checks)
 ```
 
 ## Worked examples
@@ -196,41 +196,32 @@ print(result.output("checks"), end="")
 Three methods of the course, with what each claims: velocity Verlet is of
 order 2 and keeps the energy bounded, symplectic Euler is of order 1 and keeps
 it bounded, and Runge-Kutta 4 is of order 4 and loses energy steadily, so it
-claims no bound. The cell runs every test that applies to each claim and prints
-the verdict of each as `pass` or `FAIL`, with `-` where the claim does not
-include the test.
-
-```{python}
-#| echo: false
-excerpt(experiment.verdicts)
-```
-
-```{python}
-#| echo: false
-excerpt(experiment.print_matrix)
-```
-
-```{python}
-#| echo: false
-excerpt(experiment.correct_steppers)
-```
+claims no bound. For each method the cell calls `verify(build, claim)`, which
+runs every test that applies to the claim, and prints the verdict of each as
+`pass` or `FAIL`, with `-` where the claim does not include the test.
 
 ```{python}
 #| echo: false
 print(result.output("correct"), end="")
 ```
 
-Every applicable test passes, and the tolerances were fixed before this cell
-ran. The evidence behind a verdict is the finding. For velocity Verlet:
-
 ```{python}
 #| echo: false
-excerpt(experiment.verlet_findings)
+source_link(experiment.correct_steppers, text="Source of the verdicts")
 ```
+
+Every applicable test passes, and the tolerances were fixed before this cell
+ran. The evidence behind a verdict is the finding: for each test of velocity
+Verlet, the value measured, the tolerance, the claim, and how to reproduce it.
 
 ```{python}
 #| echo: false
 print(result.output("verlet-findings"), end="")
+```
+
+```{python}
+#| echo: false
+source_link(experiment.verlet_findings)
 ```
 
 The convergence test reports the fitted order, not the table behind it. The
@@ -257,11 +248,6 @@ velocity Verlet beside two faulty steppers that pose as methods of higher
 order than they have:
 
 ```{python}
-#| echo: false
-excerpt(experiment.draw_verification_convergence)
-```
-
-```{python}
 #| label: fig-verification-convergence
 #| echo: false
 #| fig-status: simulated
@@ -269,6 +255,17 @@ excerpt(experiment.draw_verification_convergence)
 #| fig-alt: "Log-log plot of the error in metres against the time step in seconds. Velocity Verlet and Runge-Kutta 4 lie on straight lines of slope 2 and 4, the second far lower. Verlet without the half has slope 1 and lies above velocity Verlet. Runge-Kutta 4 with equal weights has slope 2 and lies on a line parallel to velocity Verlet, far above Runge-Kutta 4."
 result.show("fig-verification-convergence")
 ```
+
+```{python}
+#| echo: false
+source_link(experiment.draw_verification_convergence, figure=True)
+```
+
+The dotted lines are reference slopes 1, 2, and 4, for comparison and not
+fits. Velocity Verlet and Runge-Kutta 4 run parallel to the slopes they
+claim. Verlet without the half falls off its claimed slope 2 onto slope 1,
+and Runge-Kutta 4 with equal weights runs parallel to velocity Verlet, at
+slope 2 and not the 4 it claims.
 
 ### Six faulty steppers
 
@@ -296,16 +293,18 @@ excerpt(faulty.verlet_that_remembers_the_acceleration)
 ```
 
 The six run the same tests as the correct methods, under the claim of the
-method they pose as:
-
-```{python}
-#| echo: false
-excerpt(experiment.gallery)
-```
+method they pose as, each through `verify(g.build, g.claim)`; under the matrix
+each entry prints its fault, the method it poses as, and the tests that must
+catch it:
 
 ```{python}
 #| echo: false
 print(result.output("gallery"), end="")
+```
+
+```{python}
+#| echo: false
+source_link(experiment.gallery)
 ```
 
 Each fault fails the tests the gallery names for it and no others, and no
@@ -358,21 +357,18 @@ be is the subject of the first exercise.
 Given a stepper and a claim, the evaluation is the table of findings, a
 verdict, and a sentence on what was covered. For a stepper someone else wrote,
 here the Runge-Kutta 4 with equal weights, claimed to be Runge-Kutta 4, the
-report is generated from the findings and nothing is judged by eye:
-
-```{python}
-#| echo: false
-excerpt(experiment.report)
-```
-
-```{python}
-#| echo: false
-excerpt(experiment.report_on_equal_weights)
-```
+report is generated from the findings of `verify(build, claim)` and nothing
+is judged by eye: a line for each test, the verdict, and what the run covered
+and did not.
 
 ```{python}
 #| echo: false
 print(result.output("report"), end="")
+```
+
+```{python}
+#| echo: false
+source_link(experiment.report, text="Source of the report")
 ```
 
 The last two lines are part of the report. The tests were run on one model,
@@ -380,9 +376,10 @@ and a claim about another is not supported until it is run there.
 
 ## From a model to tested code {#model-to-code}
 
-The second exercise below ends on a warning: the linear oscillator cannot
-show a fault that needs a force depending on the velocity or on the time.
-Every test so far ran on a model chosen because it is easy. The models worth
+The second assumption set the limit of everything so far: the linear
+oscillator cannot show a fault that needs a force depending on the velocity
+or on the time (the second exercise meets the same limit). Every test so far
+ran on a model chosen because it is easy. The models worth
 simulating are not, and their code is written by someone, or something,
 other than the person who has to trust it. So take a model with both kinds
 of force, write down what its code must do before any code exists, and find
@@ -722,19 +719,19 @@ of the contract.
 
 ```{python}
 #| echo: false
-excerpt(experiment.report_on_a_submission)
+print(result.output("submission-report"), end="")
 ```
 
 ```{python}
 #| echo: false
-print(result.output("submission-report"), end="")
+source_link(experiment.report_on_a_submission)
 ```
 
 The verdict needs no judgement, and the last two lines say what a passing
 report would still leave open. A learner's own submission gets the same
 report from the same function.
 
-### One recorded session
+### One model session
 
 The session below is an example, not a result. The build did not run it and
 cannot check it; it is here to show what the workflow looks like and what a

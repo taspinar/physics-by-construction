@@ -83,7 +83,7 @@ FOLLOWUP_CODE = PBC / "research" / "followup.py"
 
 
 def route_code() -> tuple[Path, ...]:
-    """The source files of a run of the review lesson's route."""
+    """The source files of a run of the follow-up lesson's route."""
     return (SPECIFICATION_CODE, EDITED, INTEGRATORS_CODE, DRAG_CODE, REVIEW_CODE)
 
 
@@ -381,7 +381,7 @@ def memory(kept: dict[str, Recipe]) -> Memory:
             "between-the-runs",
             LIMITATION,
             "The range of coefficients assumes the best angle falls as the drag grows.",
-            "the ablation of the review lesson",
+            "the ablation of the follow-up lesson",
             {"log": log.entries[-1].digest},
         ),
         Item(
@@ -404,7 +404,7 @@ def memory(kept: dict[str, Recipe]) -> Memory:
             "slow-throw-result",
             RESULT,
             rr6.REVISED,
-            "the revised claim of the review lesson",
+            "the revised claim of the follow-up lesson",
             {
                 "code": code_identity(kept["below-the-top"]),
                 "configuration": digest_value(rr1.SLOW_THROW),
@@ -578,7 +578,7 @@ def run() -> Experiment:
         [
             (which, r.token, r.kind, r.to)
             for which, against in (
-                ("the log of the review lesson", fields),
+                ("the log of the follow-up lesson", fields),
                 ("a log revised in prose alone", alone),
             )
             for r in check((review,), against)
@@ -590,7 +590,7 @@ def run() -> Experiment:
             ("where, or why not", "", ""),
         ],
         "The report's sentence on the review findings, checked against the"
-        " statuses of the review lesson's log and of a log in which the claim"
+        " statuses of the follow-up lesson's log and of a log in which the claim"
         " was revised in prose alone.",
     )
 

@@ -233,19 +233,29 @@ def draw_agent_evidence(transcript) -> Figure:
             ):
                 asked[call.arguments["angle"]] = result.content["range_m"]
 
-    fig, ax = plt.subplots(figsize=(6.4, 3.6))
-    ax.plot(angles, scan, color="#00429d", label="scan, dt = 0.002 s")
-    ax.plot(
-        list(asked),
-        list(asked.values()),
-        "o",
-        color="#93003a",
-        label="asked by the agent",
-    )
-    ax.set_xlabel("launch angle (degrees)")
-    ax.set_ylabel("range (m)")
-    ax.legend()
-    return fig
+    with figure_style():
+        fig, ax = plt.subplots(figsize=figsize("line", legend=2))
+        ax.plot(
+            angles,
+            scan,
+            color=FIGURE_COLOURS[0],
+            linewidth=LINE["model"],
+            label="scan, dt = 0.002 s",
+        )
+        ax.plot(
+            list(asked),
+            list(asked.values()),
+            linestyle="none",
+            marker="o",
+            markersize=MARKER + 1.5,
+            color=FIGURE_COLOURS[1],
+            label="asked by the agent",
+        )
+        ax.set_xlabel("launch angle (degrees)")
+        ax.set_ylabel("range (m)")
+        # Two entries: under the plot, clear of the curve.
+        fig.legend(loc="outside lower center", ncols=1)
+    return finish(fig)
 
 
 def agent_conclusion(experiment: Experiment, transcript):
@@ -359,28 +369,19 @@ def new_tool(experiment: Experiment) -> None:
 
 
 def draw_bounded_protocol() -> Figure:
-    """The steps of the protocol, in order, and the budget the runs use up,
-    as a sketch."""
-    fig, ax = diagrams.canvas(6.4, 3.2, (0.0, 12.8), (0.0, 6.4))
-    steps = [name for name, _ in bounded_lab.PROTOCOL]
-    for n, name in enumerate(steps):
-        x = 1.3 + 2.55 * n
-        diagrams.state_box(
-            ax, (x, 4.9), name, width=2.2, height=0.9, colour=0 if n else 2
-        )
-        if n:
-            diagrams.arrow(ax, (x - 1.45, 4.9), (x - 1.1, 4.9), colour=0)
-    diagrams.text(ax, (6.4, 3.75), "every run, failed or not, uses one unit")
+    """The budget the runs use up, as a sketch: one unit per run, the
+    failing run marked. The steps of the protocol are the table above it."""
+    fig, ax = diagrams.canvas(6.4, 2.0, (0.0, 12.8), (0.0, 4.0))
     for n in range(bounded_lab.BUDGET):
         diagrams.state_box(
             ax, (1.1 + 1.18 * n, 2.6), "", width=1.0, height=0.7,
             colour=3 if n + 1 == bounded_lab.FAIL_AT else 1,
         )  # fmt: skip
     diagrams.text(
-        ax, (1.1 + 1.18 * (bounded_lab.FAIL_AT - 1), 3.35), "fails",
+        ax, (1.1 + 1.18 * (bounded_lab.FAIL_AT - 1), 3.45), "fails",
         colour="#57606a",
     )  # fmt: skip
-    diagrams.text(ax, (6.4, 1.6), "the budget of runs; one of them will fail")
+    diagrams.text(ax, (6.4, 1.6), "the budget: every run, failed or not, uses one unit")
     diagrams.text(
         ax, (6.4, 0.6), "checked from the runs, never from the words",
         colour="#57606a",

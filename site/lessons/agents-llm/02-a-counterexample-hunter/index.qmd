@@ -34,7 +34,7 @@ lesson:
 
 ```{python}
 #| echo: false
-from pbc.authoring import excerpt, lesson_header, reproduce_this
+from pbc.authoring import excerpt, lesson_header, reproduce_this, source_link
 from pbc.mechanics.experiments import counterexample_hunter as experiment
 
 result = experiment.run()
@@ -49,10 +49,10 @@ the claim speaks about every step and every run length, and a finite search
 visits a few of them. This lesson gives a language model the job of searching
 for the counterexample, and lets the build decide what the search found.
 
-The agent is the one of the lesson in which an agent runs an experiment, with
-the same harness, the same
-kind of allowlist, and a run replayed without a model or a key. Two
-things are new. A **claim** now has a predicate that the harness evaluates on
+The agent is the one of *An agent runs an experiment*, with the same
+harness and the same kind of allowlist. Its two hunts are authored examples:
+a Claude model wrote their messages, and every experiment they ask for is
+run again by this build, without a model or a key. Two things are new. A **claim** now has a predicate that the harness evaluates on
 simulation output, and a budget of experiments. And the **verdict** is not
 what the agent says. The build runs every experiment of the agent again, in
 the domain of the claim, and evaluates the predicate on the new numbers. A
@@ -129,8 +129,8 @@ result.display("allowlist")
 
 The agent **may** call `{python} result["tool"]` with the arguments above, run at most
 `{python} result["budget"]` experiments, make at most `{python} result["max-steps"]` model
-messages, and write text. It **may not** do anything the harness of that
-lesson did not already forbid, and the new argument adds nothing to
+messages, and write text. It **may not** do anything the harness of *An
+agent runs an experiment* did not already forbid, and the new argument adds nothing to
 that: the `method` is one of four names in a list, and any other value is
 rejected before it reaches a function.
 
@@ -163,11 +163,12 @@ excerpt(Choice)
 ```
 
 The budget is a count in the allowlist: `dispatch` refuses a call beyond it
-without running anything.
+without running anything. The rest of the class is that of *An agent runs an
+experiment*; the lines that hold the budget are these:
 
 ```{python}
 #| echo: false
-excerpt(Allowlist)
+excerpt(Allowlist, lines=[(4, 8), (25, 25), (35, 51)], digest="7f04e7ee2ea7")
 ```
 
 ## Worked examples
@@ -297,17 +298,17 @@ The figure is a fresh scan of the same tool at 50 periods, with the two limits.
 The points are the experiments of the two worked hunts at 50 periods.
 
 ```{python}
-#| echo: false
-excerpt(experiment.draw_hunt)
-```
-
-```{python}
 #| label: fig-hunt
 #| echo: false
 #| fig-status: simulated
 #| fig-cap: "Largest energy drift of the oscillator against steps per period, for symplectic Euler and velocity Verlet over 50 periods. Dashed lines are the limits of the two claims; the dots are experiments of the worked hunts."
 #| fig-alt: "A log-log chart of energy drift against steps per period from 16 to 200. Both curves fall as the step shrinks. The symplectic Euler curve, falling slowly, crosses its dashed line at 5 per cent between 64 and 100 steps per period. The velocity Verlet curve, falling faster, stays below its dashed line at 4 per cent for every step from 16 on, and comes close to it at the coarsest step."
 result.show("fig-hunt")
+```
+
+```{python}
+#| echo: false
+source_link(experiment.draw_hunt, figure=True)
 ```
 
 Verlet's curve stays under its limit on this scan, so on these steps the claim
@@ -335,7 +336,7 @@ uv run --extra openai python -m pbc.agents.hunter_lab --claim open
 
 The program prints each message, each experiment, and, at the end, the verdict
 it computed itself, not the model's words. A maintainer can replace the two
-authored fixtures of this page with real recorded runs, with the same commands
+authored fixtures of this page with recorded provider runs, with the same commands
 and `--record`.
 
 ## Physical constraints {#physical-constraints}
@@ -359,10 +360,15 @@ The claim is that a closed form is the motion of a mass $m$ on a spring of
 constant $k$, $\ddot x = -(k/m)\,x$, from the position $x_0$ and the velocity
 $v_0$. The exact motion is
 
+::: {.equation-pair}
 $$
 x(t) = x_0 \cos \omega t + \frac{v_0}{\omega} \sin \omega t,
-\qquad \omega = \sqrt{k/m},
 $$
+
+$$
+\omega = \sqrt{k/m},
+$$
+:::
 
 the function `harmonic_motion` of the course. Four candidates are wrong in
 the ways a formula derived by hand, or written by a model, is often wrong.
@@ -372,7 +378,6 @@ verifying scientific code do. Two of them:
 
 ```{python}
 #| echo: false
-from pbc.authoring import source_link
 from pbc.verification import constraints, faulty_motion
 
 excerpt(faulty_motion.phase_from_the_arctangent)
@@ -496,16 +501,6 @@ displacement the arctangent's motion does not even begin where it starts. A
 limit check would have seen that, if a case had started there; the symmetry
 reached the input without anyone writing it down.
 
-### Passing is not a proof
-
-The exact motion passes because it solves the equation, which the course
-derived; the four checks did not make it right. They are necessary
-conditions, run on a few cases. A closed form whose velocity is not the
-derivative of its position can keep an energy constant and still be no
-motion: none of the four checks compares the two. A candidate that passes
-every check has the status of an inconclusive hunt: no counterexample was
-found in these trials.
-
 ### The debugging cases of verifying scientific code
 
 The lesson on verifying scientific code applies the same kinds of constraint
@@ -524,6 +519,16 @@ kind of constraint finds it: here the conservation of the energy, there the
 energy balance, together with the convergence to the exact motion, which was
 computed for an angular frequency.
 
+### Passing is not a proof
+
+The exact motion passes because it solves the equation, which the course
+derived; the four checks did not make it right. They are necessary
+conditions, run on a few cases. A closed form whose velocity is not the
+derivative of its position can keep an energy constant and still be no
+motion: none of the four checks compares the two. A candidate that passes
+every check has the status of an inconclusive hunt: no counterexample was
+found in these trials.
+
 ## Limits {#limits}
 
 - **A counterexample refutes a claim about every case; it measures nothing
@@ -538,7 +543,7 @@ computed for an angular frequency.
 - **The agent's reasoning is authored text.** The messages of this page are
   examples written for it, not a measurement of how a model searches. Nothing in the build checks whether its reasoning was sound,
   only the experiments it asked for.
-- **The examples are not recorded runs.** Each fixture says which model wrote
+- **The examples are not recorded provider runs.** Each fixture says which model wrote
   its messages and on what date. These two were written by a Claude model in a
   Claude Code session, not produced through the provider API of the live
   client, and a live run will choose other experiments.
