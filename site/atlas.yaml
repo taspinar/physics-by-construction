@@ -464,7 +464,7 @@ concepts:
     area: law-discovery
     slots: [D1, D3, D4]
     explanation: >-
-      Finding the law of a force from the motion it produces, including a
+      Finding the law of a force from controlled readings of it, including a
       modified law and gravity itself.
   - id: discovery-in-unknown-worlds
     area: law-discovery
@@ -720,8 +720,9 @@ connections:
   - concepts: [force-law-discovery, motion-as-a-program]
     type: application
     rationale: >-
-      Discovering a force law runs Newton's second law backwards: from the
-      observed motion to the force that produced it.
+      Both are about the force on a body: Newton's second law turns a known
+      force into motion, and discovering a force law finds the force itself
+      from readings taken at controlled distances and masses.
   - concepts: [discovered-invariants, conservation-laws]
     type: application
     rationale: >-

@@ -26,6 +26,7 @@ from functools import partial
 import matplotlib.pyplot as plt
 import numpy as np
 from matplotlib.figure import Figure
+from matplotlib.ticker import NullFormatter, ScalarFormatter
 
 from pbc.agents.display import AllowlistDisplay, RunDisplay
 from pbc.agents.loop import MAX_CALLS_PER_MESSAGE
@@ -55,7 +56,7 @@ from pbc.discovery.noise_lab import (
     replay_run,
 )
 from pbc.experiment import Experiment, main
-from pbc.figure_language import figsize, figure_style, finish
+from pbc.figure_language import LINE, figsize, figure_style, finish
 
 # The live run of the lesson: a model, its key, and the extra openai.
 LIVE = "pbc.discovery.noise_lab"
@@ -499,6 +500,11 @@ def draw_explanations(found: dict) -> Figure:
         ) / SIGMA
         bottom.plot(distances, difference, color=FIGURE_COLOURS[0], linestyle="-")
         bottom.axhspan(-1.0, 1.0, color=FIGURE_COLOURS[4], alpha=0.15)
+        # Plain labels on the logarithmic distance axis: major ticks only,
+        # no minor labels that run into each other.
+        bottom.set_xticks([2, 3, 4, 6, 10, 15])
+        bottom.xaxis.set_major_formatter(ScalarFormatter())
+        bottom.xaxis.set_minor_formatter(NullFormatter())
         bottom.set_xlabel("distance (m), probed range shaded")
         bottom.set_ylabel("B minus A\n(units of the noise)")
         fig.legend(loc="outside lower center", ncols=1)
@@ -528,8 +534,15 @@ def draw_degradation(found) -> Figure:
                 color=colours[name],
                 label=f"{design} + {name}",
             )
+        # The tolerance as a thin guide behind the data, so that it hides no
+        # curve that runs along it.
         ax.axhline(
-            TOLERANCE, color=FIGURE_COLOURS[2], linestyle="--", label="tolerance"
+            TOLERANCE,
+            color=FIGURE_COLOURS[2],
+            linestyle="--",
+            linewidth=LINE["guide"],
+            zorder=1,
+            label="tolerance",
         )
         ax.set_xscale("log")
         ax.set_yscale("log")

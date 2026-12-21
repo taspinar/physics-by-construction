@@ -32,7 +32,7 @@ lesson:
 
 ```{python}
 #| echo: false
-from pbc.authoring import excerpt, lesson_header, reproduce_this
+from pbc.authoring import excerpt, lesson_header, reproduce_this, source_link
 from pbc.discovery import symbolic
 from pbc.mechanics.experiments import symbolic_regression as experiment
 
@@ -134,7 +134,7 @@ excerpt(experiment, region="law")
 
 ```{python}
 #| echo: false
-excerpt(experiment.clean_search)
+excerpt(experiment.clean_search, lines=(4, 5), digest="3a736394e4ae")
 ```
 
 ```{python}
@@ -151,17 +151,17 @@ drops the chi-square below the limit. Of all `{python} result["forms"]` forms,
 `{python} result["consistent-forms"]` is consistent.
 
 ```{python}
-#| echo: false
-excerpt(experiment.draw_pareto)
-```
-
-```{python}
 #| label: fig-pareto
 #| echo: false
 #| fig-cap: "The best power law of each complexity on the clean periods. The chi-square falls by orders of magnitude as the square root of the length and then of the gravity enter, and only the small-angle law lies below the limit of consistency (dashed)."
 #| fig-alt: "Line plot with markers on a logarithmic vertical axis of chi-square against the complexity of the form. The points fall steeply from left to right: a constant at the top, the square root of the length below it, and the small-angle law, marked with a star, far below. A dashed horizontal line, the limit of consistency, lies between the last two points."
 #| fig-status: simulated
 result.show("fig-pareto")
+```
+
+```{python}
+#| echo: false
+source_link(experiment.draw_pareto, figure=True)
 ```
 
 [The search chooses `{python} result["chosen"]` from the clean periods, the
@@ -184,11 +184,13 @@ The search itself is the one excerpt above. Its result, a `Search`, turns the
 fitted forms into statements about the data: the consistent forms, the rivals
 of the chosen one, and the Pareto front, which is the trade-off the choice was
 made on. A helper gives the noise at which a given form stops being rejected,
-which the section on noise uses.
+which the section on noise uses. Of `Search`, the rules the lesson uses: the
+limit of consistency, the complexity, the chosen form and its rivals, and the
+Pareto front.
 
 ```{python}
 #| echo: false
-excerpt(symbolic.Search)
+excerpt(symbolic.Search, lines=[(32, 42), (50, 62), (73, 80)], digest="cd1991046cd7")
 ```
 
 ```{python}
@@ -211,7 +213,7 @@ excerpt(experiment, region="held-out")
 
 ```{python}
 #| echo: false
-excerpt(experiment.held_out)
+excerpt(experiment.held_out, lines=(4, 11), digest="b8b2336b1fee")
 ```
 
 ```{python}
@@ -291,7 +293,7 @@ excerpt(experiment, region="noise")
 
 ```{python}
 #| echo: false
-excerpt(experiment.noise_sweep)
+excerpt(experiment.noise_sweep, lines=(7, 41), digest="b67f1c09d75d")
 ```
 
 ```{python}
@@ -308,17 +310,17 @@ consistent the search prefers it, because it is simpler. The helper
 `{python} result["floor"]` percent.
 
 ```{python}
-#| echo: false
-excerpt(experiment.draw_noise_sweep)
-```
-
-```{python}
 #| label: fig-noise-sweep
 #| echo: false
 #| fig-cap: "How often the search chooses the form of the small-angle law, and how often another form, against the noise of the period. The switch comes where the misfit of the simpler form drops below what the noise hides, close to the predicted level (dotted)."
 #| fig-alt: "Line plot with markers of a fraction from zero to one against relative noise in percent on a logarithmic axis. The solid curve for the law stays at one for small noise and drops to near zero at the largest noise levels; the dashed curve for another form mirrors it, rising from zero. A dotted vertical line marks the predicted level, close to where the two curves cross."
 #| fig-status: simulated
 result.show("fig-noise-sweep")
+```
+
+```{python}
+#| echo: false
+source_link(experiment.draw_noise_sweep, figure=True)
 ```
 
 [The search chooses the form of the small-angle law on every noisy copy up to
@@ -363,7 +365,7 @@ excerpt(symbolic.grammar_step)
 
 ```{python}
 #| echo: false
-excerpt(experiment.grammars)
+excerpt(experiment.grammars, lines=[(8, 10), (15, 16), (20, 29)], digest="09c52fb4ed53")
 ```
 
 ```{python}
@@ -419,6 +421,11 @@ whole powers cannot), and how much noise the search tolerates before a
 nearby simpler form takes its place. More operators is not more
 discovery; each one added has to be paid for with data.
 
+In plain words: the search finds the simplest formula that the data cannot
+reject. That is the law only as far as the data reach, and only when nothing
+simpler fits as well. Test it where it was not fitted, and know the noise at
+which it would have lost a term.
+
 ## Limits {#limits}
 
 - **The grammar decides what can be found.** Power laws with half-integer
@@ -439,11 +446,6 @@ discovery; each one added has to be paid for with data.
 - **One simulated system.** The lesson recovers a law we already knew, from a
   simulation of it. It shows how the method behaves, not that it finds laws
   of nature from real measurements.
-
-In plain words: the search finds the simplest formula that the data cannot
-reject. That is the law only as far as the data reach, and only when nothing
-simpler fits as well. Test it where it was not fitted, and know the noise at
-which it would have lost a term.
 
 ::: {.exercise .self-check}
 Two forms fit a data set with the same chi-square, one with the gravity and
@@ -529,7 +531,7 @@ of the limit grows only as the square root of their number.
 ::: {.solution}
 ```{python}
 #| echo: false
-excerpt(experiment.more_samples)
+excerpt(experiment.more_samples, lines=(3, 22), digest="1f9b568f30f0")
 ```
 
 ```{python}

@@ -31,7 +31,7 @@ lesson:
 
 ```{python}
 #| echo: false
-from pbc.authoring import excerpt, lesson_header, reproduce_this
+from pbc.authoring import excerpt, lesson_header, reproduce_this, source_link
 from pbc.mechanics.experiments import discovery_under_noise as experiment
 
 result = experiment.run()
@@ -58,7 +58,9 @@ the true force vanishes. It must state the law as a strength and an
 exponent. The build scores the law on the noise-free force at distances
 beyond those it could probe, then measures what the lesson is about: which
 method survives which failure of the gauge, and how each degrades as the
-noise grows.
+noise grows. The model's run is a model session: a Claude model worked
+through the task once in a Claude Code session, and its messages were
+recorded; the build replays it and rescores the law, and it calls no model.
 
 ## Assumptions
 
@@ -154,7 +156,7 @@ The calibrated robust fit, the baseline that deals with all three failures:
 
 ```{python}
 #| echo: false
-excerpt(calibrated_fit)
+excerpt(calibrated_fit, lines=[(17, 38), (47, 63), (67, 79)], digest="39531b3095df")
 ```
 
 ## Worked examples
@@ -163,7 +165,7 @@ excerpt(calibrated_fit)
 
 ```{python}
 #| echo: false
-excerpt(experiment.the_baselines)
+source_link(experiment.the_baselines, text="Source of the baselines table")
 ```
 
 ```{python}
@@ -183,9 +185,11 @@ from a fit that does not is luck, not a result.
 
 ### The agent's run
 
+The build replays the session and scores it from its tool calls:
+
 ```{python}
 #| echo: false
-excerpt(experiment.run, region="replay")
+source_link(experiment.run, text="Source of the replay")
 ```
 
 ```{python}
@@ -201,7 +205,7 @@ harness wrote and chose every call itself.
 
 ```{python}
 #| echo: false
-excerpt(experiment.score_table)
+source_link(experiment.score_table, text="Source of the score table")
 ```
 
 ```{python}
@@ -225,7 +229,7 @@ exactly the agent's readings:
 
 ```{python}
 #| echo: false
-excerpt(experiment.the_agents_readings)
+excerpt(experiment.the_agents_readings, lines=(4, 5), digest="80f7c476646c")
 ```
 
 ```{python}
@@ -250,7 +254,7 @@ reading together.
 
 ```{python}
 #| echo: false
-excerpt(experiment.beside_the_baselines)
+source_link(experiment.beside_the_baselines, text="Source of the comparison table")
 ```
 
 ```{python}
@@ -266,7 +270,7 @@ better in general.
 
 ```{python}
 #| echo: false
-excerpt(experiment.the_failure_analysis)
+source_link(experiment.the_failure_analysis, text="Source of the failure table")
 ```
 
 ```{python}
@@ -293,18 +297,7 @@ excerpt(degradation)
 
 ```{python}
 #| echo: false
-excerpt(experiment.the_degradation)
-```
-
-```{python}
-#| label: d10-degradation
-#| echo: false
-result.table("d10-degradation")
-```
-
-```{python}
-#| echo: false
-excerpt(experiment.draw_degradation)
+source_link(experiment.the_degradation, text="Source of the degradation table")
 ```
 
 ```{python}
@@ -314,6 +307,28 @@ excerpt(experiment.draw_degradation)
 #| fig-cap: "The median held-out error of each baseline over five seeds, against the standard deviation of the noise, the offset and the faulty readings of the gauge held: every method on the grid, and least squares and the calibrated robust fit on random settings drawn anew for each seed. The calibrated robust fit, on either design, stays below the tolerance until the noise is a sizeable fraction of the faults and then degrades; the other methods are limited by the offset and the faults at every level."
 #| fig-alt: "A log-log chart of median held-out error against the standard deviation of the noise for six baselines, told apart by colour, line style and marker, the two on random settings drawn dotted with open markers, with a dashed horizontal line for the tolerance. The calibrated robust fit on the grid rises steadily from far below the tolerance at small noise and crosses it at the largest noise; on random settings it lies a little higher and crosses the tolerance one noise level earlier. Least squares and least squares with an offset lie at about the tolerance at small noise, dip below it at an intermediate noise, and rise above it at the largest; least squares on random settings follows the same course, a little higher at the smallest and the largest noise. Sparse identification lies above the tolerance throughout and rises with the noise."
 result.show("fig-degradation")
+```
+
+```{python}
+#| echo: false
+source_link(experiment.draw_degradation, figure=True)
+```
+
+The figure's values, for each baseline, noise, and seed count:
+
+```{=html}
+<details>
+<summary>The degradation table: median and largest held-out error, and the seeds recovered</summary>
+```
+
+```{python}
+#| label: d10-degradation
+#| echo: false
+result.table("d10-degradation")
+```
+
+```{=html}
+</details>
 ```
 
 The errors are computed by this build, five seeds per point. [The

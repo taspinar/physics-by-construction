@@ -88,18 +88,26 @@ method:
     The method is the numerical experiment on a system that is simulated, so
     that its true law is known to whoever built it and the answer can be
     checked. A simulation, a fit, and a search over formulas are the main
-    instruments, and each lesson scores a claim on data or settings that were
+    instruments, and most lessons score a claim on data or settings that were
     held out.
   - >-
     Several lessons also let a language model act as the experimenter: it
-    chooses measurements, reads the results, and states a law. The runs
-    shown are worked examples: transcripts written in a Claude Code session
-    and stored with the lesson, not live calls to a provider, so another run
-    may differ. The build replays each transcript, recomputes what the model
-    could have measured, and scores the claim itself rather than taking the
-    model's own account of it. The worlds are toy worlds, and the claims are
-    shown beside baselines that use no model. They illustrate how an agent
-    can be evaluated; they are not evidence that an agent finds new physics,
+    chooses measurements, reads the results, and in most of them states a
+    law; in the experimental-design lesson it chooses the readings that are
+    to decide between two given models. The runs shown are stored with the
+    lesson. Most are model sessions, in which a Claude model worked through
+    the task once in a Claude Code session and its messages were recorded.
+    The two worked runs of the experimental-design lesson are campaigns
+    whose messages the authors wrote; its comparison of strategies uses
+    model sessions. None is a live call to a provider, so another run may
+    differ. The build calls no model: it replays each record and recomputes
+    every reading from the arguments of the calls. Where a session ends in
+    a law, the build scores that claim on held-out settings itself rather
+    than taking the model's own account of it; in the experimental-design
+    lesson it scores the design and fits both models itself. The worlds are
+    toy worlds, and the claims are shown beside baselines that use no
+    model. They illustrate how an agent can be evaluated; they are not
+    evidence that an agent finds new physics,
     and each lesson says where its evidence stops.
 
 capstone:
