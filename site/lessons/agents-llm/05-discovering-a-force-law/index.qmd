@@ -18,7 +18,7 @@ lesson:
     - Design controlled probes that separate the effect of each control on a force
     - Read an exponent from the ratio of two forces at two distances, and say how the noise limits it
     - Score a claimed law on settings outside the probed range, and compare it with baselines that use no model
-    - Say what a good score of a recorded run does and does not show about the agent
+    - Say what a good score of one model session does and does not show about the agent
   related: []
   format: 2
   preview: fig-force-probes
