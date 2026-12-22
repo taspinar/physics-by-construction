@@ -308,6 +308,14 @@ two periods apart only if they differ by about `{python} result["resolution"]` s
 what the spectrum of such a window resolves. The period is reported to the
 resolution of the window, and the five agree because they are below it.
 
+The data card gives another uncertainty, [0.32 to 0.56 mm]{.given}. It is a
+different quantity: the expanded uncertainty, at [95 %]{.given} confidence,
+of the mean surface elevation at each sampled instant. The RMS elevation is one number for the
+whole window, about six wave periods long, and its standard error comes from
+how far the RMS elevations of the five repetitions differ; the card's
+uncertainty of each instant is not the uncertainty of that number, and the
+page does not use it.
+
 The standard error describes the repetitions. The window is a second choice:
 which seconds count as the steady wave train. The sweep moves the end of the window and keeps the start.
 
@@ -376,8 +384,12 @@ it within the resolution of the window.]{.claim type="experimentally-supported" 
 evidence="model-comparison aalborg-submerged-bar"}
 The difference in standard errors is large, and it should not be read as a
 significance: the standard error leaves out the window and the alignment. The
-difference in millimetres is smaller than the change from the window, so the
-data show that the runs are slightly low, and do not say by how much.
+difference in millimetres is smaller than the change from the window, so its
+size depends on the window chosen. Its sign does not: comparing the runs with
+the measurement in the same window at each end of the window sweep, a check
+made for this page and not shown, puts all three runs below the measurement
+at every end. So the data show that the runs are slightly low in the windows
+tried, and do not say by how much.
 
 The report of this problem is the same function of the same data, and it is
 compared with its own expectation:

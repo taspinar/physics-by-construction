@@ -573,6 +573,15 @@ excerpt(experiment, region="mismatch")
 
 so that the bench's own closed form, which the program cannot know, has
 $f_0 =$ `{python} result["actual-f0"]` Hz and $Q =$ `{python} result["actual-q"]`.
+The ratios are those of the coil and the capacitor that the pilot measured
+apart, in a second sweep, and they lower $f_0$ by
+`{python} result["mismatch-f0-shift"]` per cent from the value of the labels;
+the pilot's sweep of the whole circuit, below, finds it
+`{python} result["pilot-f0-error"]` per cent lower. The dataset's dossier
+gives both: [45.0 kHz]{.given} from the parts measured apart against
+[47.0 kHz]{.given} measured, within the [5 per cent]{.given} to which
+constant parts describe the real coil, which no model with constant parts
+fits over the whole band.
 **Predict** before you read on: of the two checks, against the closed form of
 the declared parts and between the two protocols, which fails?
 

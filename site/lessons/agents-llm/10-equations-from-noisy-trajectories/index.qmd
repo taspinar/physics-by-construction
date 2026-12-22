@@ -208,8 +208,13 @@ stays under the tolerance until the largest noise.
 `{python} result["central-fail"]` m the second difference has a noise of about `{python} result["central-drowned"]`
 $\mathrm{m/s^2}$, while the acceleration itself has a root-mean-square of
 `{python} result["rms-acceleration"]` $\mathrm{m/s^2}$ on the first orbit. The
-signal is buried, and the least squares fit attributes the noise to whichever
-term it correlates with: the damping term, the smallest, is lost first.
+fit itself still finds the damping: with every term and no threshold, the
+noise averages out over the thousands of samples, and the damping coefficient
+comes out within a few per cent of the true one. What loses it is the
+threshold. A term is kept only when its contribution reaches two per cent of
+the root-mean-square of the acceleration the regression is given, and that
+acceleration is now mostly noise, so the threshold rises with the noise; the
+damping term, the smallest, falls below it first.
 
 **Why the filter works, and why it fails too.** The window of
 `{python} result["window-seconds"]` s averages the noise of many samples, so

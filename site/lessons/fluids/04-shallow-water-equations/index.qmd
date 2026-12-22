@@ -280,6 +280,10 @@ below one: the error is largest at the corners of the rarefaction, where the
 first-order scheme rounds the kinks, as the fan of the Burgers lesson showed.
 The front is captured within a fraction of a cell; its speed comes out of the
 conservative fluxes, which is the Rankine-Hugoniot condition of the system.
+In metres the computed front lies at most
+`{python} result["front-error-largest"]` m from the exact front on any grid,
+but it does not approach it in proportion to the cell width, so its distance
+counted in cells grows as the grid is refined while staying below one cell.
 
 ```{python}
 #| label: fig-dam-break
@@ -330,10 +334,12 @@ scope="the dry dam break of the example, four grids, Courant number nine tenths"
 evidence="dry-run"}
 The smallest depth of any cell at any step is zero, on the dry bed, and never
 below. The wet front, the last cell deeper than a millimetre, lags behind the
-exact front: near the tip the exact depth falls as the square of the distance
-to it, so the last metre of the rarefaction is a film thinner than the
-threshold, and a first-order scheme spreads that film over many cells. The
-lag shrinks with the cell width, slowly.
+exact front: near the tip the exact depth falls as the square of the
+distance $d$ to it, $h = d^2/(9 g t^2)$, about `{python} result["tip-depth"]` mm
+one metre behind the tip. By this formula, taken as a continuum, the exact
+depth is below the threshold only over the last
+`{python} result["threshold-lag"]` m of the rarefaction. The computed lag
+shrinks with the cell width, slowly.
 
 Back to the dam of the opening. The wall of water runs into the shallow water
 at the speed that mass and momentum conserved across the jump give, and the

@@ -46,7 +46,8 @@ def central_differences(x: Array, dt: float) -> Derivatives:
     ``(x[i+1] - 2 x[i] + x[i-1]) / dt**2`` at every interior sample of the
     positions ``x`` (m), sampled every ``dt`` (s). Both are second order in
     ``dt``; a noise of standard deviation ``s`` in ``x`` becomes a noise of
-    about ``s / dt`` in the velocity and ``2.4 s / dt**2`` in the acceleration.
+    about ``0.71 s / dt`` (``s / (sqrt(2) dt)``) in the velocity and
+    ``2.4 s / dt**2`` (``sqrt(6) s / dt**2``) in the acceleration.
     """
     x = np.asarray(x, dtype=float)
     return Derivatives(

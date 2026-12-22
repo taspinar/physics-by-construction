@@ -176,10 +176,13 @@ excerpt(experiment.three_designs)
 print(result.output("three-designs"), end="")
 ```
 
-The first two designs measure where the models agree, one at a speed too low to
-bend the curve and one at the point where the models are made to agree. The
-third varies the start speed, which is where linear drag and quadratic drag
-disagree about the fraction of speed left.
+The first design measures where the models agree, at a speed too low to bend
+the curve, and its score is nearly zero. The second measures near the point
+where the models are made to agree, and its score clears the threshold only by
+a hair; the score is what the design could achieve with no noise, so this
+design leaves no margin for the noise of real readings. The third varies the
+start speed, which is where linear drag and quadratic drag disagree about the
+fraction of speed left, and its score is about nineteen times the threshold.
 
 ### A rig that can separate the models
 
@@ -502,9 +505,9 @@ print(result.output("slow-difference"), end="")
 
 Any threshold up to this number would call the slow run a discrimination. A
 threshold chosen after the readings, to give the answer the page would like,
-is widened to pass, which the rules of the lesson forbid. The 25 comes from
-the noise and the degrees of freedom of the problem before any run, and the
-slow rig simply does not reach it.
+is widened to pass, which the rules of the lesson forbid. The 25 was fixed in
+the code before any run, as a convention, and the slow rig simply does not
+reach it.
 :::
 :::
 

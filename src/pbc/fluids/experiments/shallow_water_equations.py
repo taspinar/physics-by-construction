@@ -171,6 +171,11 @@ def dam_run(experiment: Experiment) -> float:
         "computed and the exact depth, the computed position of the front, "
         "and its distance from the exact front in cell widths.",
     )
+    # The largest distance in metres between the computed and the exact
+    # front over all grids.
+    experiment.number(
+        "front-error-largest", max(abs(row[3] - front) for row in rows), ".4f"
+    )
     return order
 
 
@@ -345,9 +350,16 @@ def run() -> Experiment:
     experiment.figure("fig-dam-break", draw_dam_break)
 
     dry_run(experiment)
+    dry = dam_break(DRY_UPSTREAM, 0.0)
+    tip = dry.front_speed * DAM_TIME
+    experiment.number("dry-front", tip, ".3f")
+    # Near the tip the exact depth is d^2 / (9 g t^2) at a distance d behind
+    # it: the depth one metre behind the tip (mm), and the distance at which
+    # the exact depth reaches the wet threshold (m), in the continuum.
     experiment.number(
-        "dry-front", dam_break(DRY_UPSTREAM, 0.0).front_speed * DAM_TIME, ".3f"
+        "tip-depth", 1e3 * float(dry.depth(np.array([tip - 1.0]), DAM_TIME)[0]), ".0f"
     )
+    experiment.number("threshold-lag", np.sqrt(9 * GRAVITY * WET) * DAM_TIME, ".1f")
 
     measured, expected = wave_speed()
     experiment.number("wave-measured", measured, ".3f")

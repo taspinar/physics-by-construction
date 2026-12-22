@@ -257,8 +257,10 @@ result.table("d3-agent-familiar")
 
 Even four readings reject the inverse square. The agent's exponent lies
 within one standard error of the fit to its readings. Its strength does not:
-the agent read it off its readings at a single distance, and it lies many
-standard errors from the fit. The difference is small against the tolerance,
+the agent averaged $F d^{2.5}/m$ over its three distances, with its rounded
+exponent, a little above the fitted one, so the values from the larger
+distances came out higher and pulled the average up; it lies many standard
+errors from the fit. The difference is small against the tolerance,
 which is why the claim still recovers the law, but it is a difference between
 the claim and its evidence, and the score alone would not show it. The comparison of the agent with the
 baselines:

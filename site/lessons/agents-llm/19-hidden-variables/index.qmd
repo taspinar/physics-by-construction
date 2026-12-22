@@ -192,8 +192,12 @@ the inverse mass are rejected by the chi-square rule.]{.claim
 type="numerically-verified" scope="the simulated fall, one seed, the
 protocol's budget" evidence="d11-baselines"} A grid and a random design
 both span the masses and times of the bounds, so between them they contain
-the experiments that resolve the latent effects. A sum of a few powers is
-not the fall with drag, and sparse identification cannot state it.
+the experiments that resolve the latent effects. Sparse identification
+fails although its library holds the hidden force's term, the time squared
+over the mass, and the first corrections of drag: its threshold drops every
+coefficient below a fifth of the largest, which leaves only the time-squared
+term, so the law it states is free fall, with the same held-out error as the
+free-fall fit.
 
 ### An observational record cannot tell the hypotheses apart
 

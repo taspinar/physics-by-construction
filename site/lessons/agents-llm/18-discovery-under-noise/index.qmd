@@ -247,10 +247,12 @@ scope="the agent's readings of the model session" evidence="d10-agent-readings"}
 Consistent with the noise: `{python} result["agent-fit-consistent"]`. The
 settings the fit drops are the two the agent named as faulty in its messages
 (one of them probed twice). The agent's claim is less accurate than the fit
-to the same readings, because it took the offset from its
-`{python} result["agent-null-readings"]` null readings alone, which carry the
-noise of two readings, while the fit determines the offset from every
-reading together.
+to the same readings, and nearly all of its error is in the exponent; its
+strength is close to the fit's. The exponent is low for two reasons. The
+agent took the offset from its `{python} result["agent-null-readings"]` null
+readings alone, which carry the noise of two readings, while the fit
+determines the offset from every reading together; and it read an exponent
+from each single reading with that offset and rounded their mean down.
 
 ```{python}
 #| echo: false
@@ -344,8 +346,13 @@ on four: the design of the probes matters as well as the method.
 Its error grows roughly in proportion to the noise, as the $\sigma/\sqrt{n}$
 of least squares predicts. The other methods are limited by the failures
 they do not handle, not by the noise: their error barely moves with it at
-small noise, and least squares even passes the chi-square rule on some seeds
-at the largest noise, because there the faults are hidden in the scatter and
+small noise. The dips of least squares, with and without an offset, at a
+tenth and three tenths of a newton are chance of the five seeds: each seed
+keeps one pattern of noise, scaled by the standard deviation, and in these
+five the larger noise happens to cancel part of the error that the offset and
+the faults cause; forty further seeds, run as a check for this page and not
+shown, give no dip. Least squares even passes the chi-square rule on some
+seeds at the largest noise, because there the faults are hidden in the scatter and
 the rule can no longer see them. A failure the chi-square cannot see is the
 most dangerous kind.
 

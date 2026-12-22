@@ -263,10 +263,10 @@ a fixed sweep of as many points over the same range.]{.claim
 type="numerically-verified" scope="this simulated bench, its noise, and this
 plan; the factor depends on the range, the noise, and the target"
 evidence="adaptive-vs-sweep"} At the first row the two are the same
-measurements, the sweep itself. The adaptive error then falls by about a
-factor of two per measurement, the halving of the bracket, until it meets
-the noise of the bench, where it flattens: more refinement cannot beat the
-noise of the phases. The fixed sweep's error falls slowly, because each new
+measurements, the sweep itself. The adaptive error then falls by a factor
+of three to four and a half per measurement, faster than the bracket, which halves with
+each one, until it meets the noise of the bench, where it flattens: more
+refinement cannot beat the noise of the phases. The fixed sweep's error falls slowly, because each new
 point narrows the spacing everywhere, mostly far from the resonance.
 
 ### An interruption

@@ -97,10 +97,15 @@ $$
 \qquad \hat{\mathbf{r}}_{ij} = \frac{\mathbf{x}_j - \mathbf{x}_i}{r_{ij}}.
 $$
 
-Six numbers come back per configuration, and four are unknown, so one
-configuration could in principle determine them; in practice the noise and
-the coupling of the unknowns call for several. A configuration chosen with
-care makes the arithmetic simple. Put the first body at a corner, the second
+Six numbers come back per configuration, and four are unknown, but the
+six hold only three pair forces $k_{ij}\,r_{ij}^{-p}$, since each pair
+pulls its two bodies equally and oppositely. One configuration therefore
+gives three independent numbers for four unknowns and cannot separate the
+couplings from the exponent: a change of the exponent, with the couplings
+rescaled to keep the three pair forces, leaves its six numbers as they are.
+Configurations with different distances can, and in
+practice the noise and the coupling of the unknowns call for several. A
+configuration chosen with care makes the arithmetic simple. Put the first body at a corner, the second
 along one axis and the third along the other: the pull of the second on the
 first is then purely along the first axis and that of the third purely along
 the second, so each
@@ -387,9 +392,10 @@ excerpt(experiment.budget_scan, lines=(4, 16), digest="fde24f02e83c")
 result.table("budget-scan")
 ```
 
-Each configuration returns six numbers and the law has four unknowns, so two
-configurations already over-determine it, and with this noise every budget
-predicts the motion within the tolerance. A larger budget mostly lowers the
+Each configuration returns six numbers, which hold three pair forces, and
+the law has four unknowns, so two configurations with different distances
+give six pair forces and already over-determine it, and with this noise
+every budget predicts the motion within the tolerance. A larger budget mostly lowers the
 error further. With noisier readings, or a law with more unknowns, the
 smallest sufficient budget would rise, and the predictive test is what would
 show where.

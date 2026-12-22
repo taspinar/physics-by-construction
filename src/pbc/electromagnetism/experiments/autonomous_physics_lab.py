@@ -748,6 +748,11 @@ def run() -> Experiment:
         actual_reference = transient.reference(actual)
         experiment.number("actual-f0", actual_reference["f0_hz"], ",.0f")
         experiment.number("actual-q", actual_reference["q"], ".2f")
+        # How far the pilot's ratios lower f0 from the declared parts' value,
+        # in per cent: f0 scales as 1 / sqrt(L C).
+        experiment.number(
+            "mismatch-f0-shift", 100 * (1 - 1 / np.sqrt(L_RATIO * C_RATIO)), ".1f"
+        )
         experiment.table(
             "mismatch-checks",
             check_rows(other.evaluation),
