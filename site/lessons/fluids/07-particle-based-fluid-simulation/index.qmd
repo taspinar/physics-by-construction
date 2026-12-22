@@ -385,9 +385,9 @@ flow disorders them.
   kernel is cut off at the surface, so densities there are less accurate.
 - **Nothing here is measured.** The reference is the exact solution of an
   ideal model. The comparison with a grid is for one derivative, not for a
-  flow; on the shear layers and the wake of the previous lessons a grid is far
-  more accurate for the same cost, and a particle method earns its place where
-  surfaces fold and tear.
+  flow: no run here compares the cost or the accuracy of particles and a grid
+  on the shear layers or the wake of the previous lessons, so the lesson does
+  not say which is better there.
 
 ::: {.exercise .self-check}
 A particle simulation keeps its total momentum to round-off over a long run.

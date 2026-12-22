@@ -534,8 +534,9 @@ result.table("uncertainty")
 
 The spreads are added as if they were independent, which they need not be,
 and the grid's share is a lower bound for the crest, whose changes do not
-shrink. The table is an estimate of how far the model moves under the
-changes tried, not a confidence interval of the model.
+shrink, and for the arrival at `21415`, which moved by about two minutes in
+each of the last two refinements. The table is an estimate of how far the
+model moves under the changes tried, not a confidence interval of the model.
 
 ::: {.claim type="experimentally-supported" scope="the model of this page against DART 21416 and 21415, July 2025; the spreads of the uncertainty table as the model's uncertainty" evidence="comparison uncertainty grid-study sensitivity fig-tsunami-comparison"}
 **What the comparison supports.** The arrival at `21416` agrees with the
@@ -664,9 +665,12 @@ excerpt(experiment.dispersion)
 result.table("dispersion")
 ```
 
-Waves of the long periods of the recorded crests lose at most
-`{python} result["dispersion-long"]` min, less than the model's other
-uncertainties. Waves of a few minutes' period, which a narrow source starts
+Waves of twenty minutes' period lose at most
+`{python} result["dispersion-long"]` min. At `21416` the recorded crest is
+followed by its trough eight minutes later, a period of nearly twenty
+minutes; at `21415` the crest is longer still, eighteen minutes from crest to
+trough. So the recorded crests lose about that much or less, less than the
+model's other uncertainties. Waves of a few minutes' period, which a narrow source starts
 and the finest grid resolves, fall `{python} result["dispersion-short"]` min
 or more behind: they leave the leading crest, which a dispersive model would
 therefore compute lower and broader than this one.

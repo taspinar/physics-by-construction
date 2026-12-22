@@ -482,8 +482,9 @@ number, and at what frequency does it sing, by Roshko's fit and by the
 Strouhal number computed in the lesson?
 
 ::: {.hint}
-The frequency of the street is $f = S U/D$; the wire is pushed sideways once
-for every vortex, at that frequency.
+The frequency of the street is $f = S U/D$; the sideways force on the wire
+changes sign with every vortex, so it completes one cycle per period of the
+street, at that frequency.
 :::
 
 ::: {.solution}

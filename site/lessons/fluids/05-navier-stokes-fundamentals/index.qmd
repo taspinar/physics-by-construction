@@ -487,7 +487,7 @@ excerpt(experiment.draw_energy_budget, lines=[(5, 6), (27, 29)], digest="3048498
 ```{python}
 #| label: fig-energy-budget
 #| echo: false
-#| fig-cap: "The energy that viscosity removes is exactly the energy the flow loses: the two curves coincide, and their difference stays far below the energy itself."
+#| fig-cap: "The energy that viscosity removes matches the energy the flow loses to within the error of the time stepping: the two curves coincide, and their difference stays far below the energy itself."
 #| fig-alt: "Two plots sharing a time axis from zero to two seconds. Top: the kinetic energy falls along a gently curving line, and a dashed line for the energy at the start minus the dissipated energy lies on top of it. Bottom: their difference relative to the starting energy, on a scale of one in a billion, rises slowly from zero."
 #| fig-status: simulated
 result.show("fig-energy-budget")
@@ -597,7 +597,12 @@ result.table("reynolds-run")
 
 The numbers span ten orders of magnitude. Honey is pure viscous flow, far
 below one, and the grid resolves it trivially. Blood in the aorta sits in the
-thousands, near the transition to turbulence in a pipe. The swimmer and the
+thousands, near the transition to turbulence in a pipe. The hint's estimate
+gives its layer as the width divided by the square root of the Reynolds
+number, some fifty times thinner than the aorta, about half a millimetre: a
+few hundred cells across the vessel put about six cells in that layer, so a
+grid of that size could resolve it, as long as the flow stays laminar. The
+swimmer and the
 car are in the millions: their boundary layers are a thousandth of their
 size or thinner, and turbulent, so a direct simulation would need far more
 cells than a few hundred per side, and three dimensions.

@@ -389,9 +389,11 @@ evidence="front-run"}
 The fitted order of the second difference is `{python} result["front-order"]`.
 The front never gets sharper than the grid allows: the width of the smeared
 front, $\sqrt{\nu_{\text{num}} t}$, falls only as the square root of the cell
-width, so the largest difference from the sharp front shrinks very slowly, and
-at the front itself never. The inflow boundary keeps the domain fed: the
-region behind the front stays at the inflow value.
+width. What shrinks with the cell width is the region where the profile
+differs much from the sharp front, not the largest difference: at the front
+itself the smeared profile stays near one half, so the column of the sharp
+front rises towards one half as the grid is refined. The inflow boundary
+keeps the domain fed: the region behind the front stays at the inflow value.
 
 The three questions of the opening have their answers. A scheme spreads the
 dye on its own: the upwind scheme adds the diffusion of its modified equation,

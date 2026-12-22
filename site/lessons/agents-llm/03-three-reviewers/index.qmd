@@ -234,8 +234,8 @@ By the rule, the failure stands.
 
 That is the reason to want several reviewers, and the reason not to count
 them. Had the numerics reviewer been the only one, the review would have passed a
-method whose energy grows by a factor of `{python} result["growth"]` over a
-hundred periods.
+method whose energy band grows by a factor of `{python} result["growth"]`
+between the first and the last five of a hundred periods.
 
 ### A reviewer cannot talk its way past the build
 
