@@ -2,7 +2,7 @@
 title: "Discovering conservation laws and invariants"
 description: >-
   Conserved quantities found from trajectories alone, without an equation of
-  motion: a method without a model and a language model's recorded run, each
+  motion: a method without a model and a language model's session, each
   candidate judged by the build on trajectories nobody started and under
   other integrations, so that true invariants are told apart from
   integration artefacts, coincidences, and identities.

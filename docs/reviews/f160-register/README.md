@@ -7,7 +7,8 @@ pull requests of F160. Part 1 of the Issue's plan,
 from the working register outside the repository, as it stood on
 2026-12-12. The copy in `docs/reviews/f160/register/` stays the record of
 2026-12-11 and is not updated; its [README](../f160/register/README.md)
-explains the columns and the status words, which are the same here.
+explains the columns and the status words. The status words are the same
+here; this register adds one column, `batch`, described below.
 
 **What part 1 changed against that working register.**
 
@@ -52,3 +53,12 @@ explains the columns and the status words, which are the same here.
   B09, B10, and B11 have all merged.
 - `verified` is not used for batch rows.
 - The book read adds its findings as rows with the prefix `BR-`.
+
+**After the batches** (2026-12-23). All eleven batches and the scientific
+corrections of #760 are merged. Every `implemented` row, and every `closed`
+row without a pull request, of a batch or of #760 is `closed` with the pull
+request that merged it (#745, #751, #754, #749, #755, #756, #762, #764,
+#765, #766, #767, and #768 for the rows of #760). Every `deferred` row names
+its follow-up Issue in its `status_note` (#747, #748, #757, #758, #759,
+#760, #761, #763). X715-1 is `closed` with the close-out pull request; its
+`status_note` says which wording was kept on purpose.
