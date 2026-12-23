@@ -42,7 +42,7 @@ lesson_header()
 ```
 
 A simulation that runs and prints a smooth curve has shown nothing. The
-earlier lessons of this course built their integrators carefully, and each
+mechanics course built its integrators carefully, and each
 was compared with an exact solution, but a reader who is given a stepper
 written by someone else, or by a program, has no such history. The question
 is how to find out whether it is right, and what "right" is allowed to mean.
@@ -420,7 +420,7 @@ workflow of this project gives to every such task
   the claim that the method is of order four.
 
 The physics becomes code term by term. The driving force is a function of
-the time, like every force of this course:
+the time, like every force of the mechanics course:
 
 ```{python}
 #| echo: false

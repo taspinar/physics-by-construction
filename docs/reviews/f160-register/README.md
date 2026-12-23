@@ -62,3 +62,8 @@ request that merged it (#745, #751, #754, #749, #755, #756, #762, #764,
 its follow-up Issue in its `status_note` (#747, #748, #757, #758, #759,
 #760, #761, #763). X715-1 is `closed` with the close-out pull request; its
 `status_note` says which wording was kept on purpose.
+
+**The book read** (2026-12-23). After the batches the whole site was read
+once more as a book, in the order of its courses and paths, and its findings
+are the rows with the prefix `BR-`, in the batches `BR-A` (courses and Lean,
+#772) and `BR-B` (method paths, #773).

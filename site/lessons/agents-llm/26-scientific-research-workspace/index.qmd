@@ -678,7 +678,7 @@ and would be an additional analysis, not a registered confirmatory result.
 **Record a reviewer.** The command `record` records the agent reviewer
 with a model of your choice through its one tool, counts the tokens of
 every call, and stops at a spend ceiling you set; its fixture then replays
-here as the placeholder does.
+with the command `review`, as the placeholder does.
 
 **The materials track (optional).** A design for an investigation over the
 materials course, with physical constraints recomputed for every candidate

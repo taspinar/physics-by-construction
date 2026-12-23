@@ -1,8 +1,8 @@
 ---
 title: "A counterexample hunter"
 description: >-
-  A language model tries to refute two claims about integrators through a
-  bounded list of simulations; the build recomputes every experiment and
+  Two authored hunts show how a language model would try to refute two claims
+  about integrators through a bounded list of simulations; the build recomputes every experiment and
   decides the verdict itself, so that only a recomputed counterexample counts
   as a result and a failed hunt is labelled inconclusive. Then dimensions,
   symmetries, limiting cases, and conservation as hunts with a known place to
@@ -115,7 +115,7 @@ run, and a statement of what was not covered.
 
 ### Two claims
 
-Both claims are about the oscillator of the course, released from rest, and
+Both claims are about the oscillator of the mechanics course, released from rest, and
 about the **energy drift**: the largest relative deviation of the energy from
 its initial value over a run.
 
@@ -208,8 +208,8 @@ print(result.output("budget"), end="")
 
 ### A claim with a counterexample
 
-The worked example below puts the first claim to an agent. The messages are
-authored examples, not a recorded model run: a Claude model wrote them in a
+The worked example below shows a hunt for the first claim. Its messages are an
+authored example, not a recorded model run: a Claude model wrote them in a
 Claude Code session, after reading the tool results. Every result is computed
 by this build now.
 
@@ -241,8 +241,8 @@ say.
 ### A claim the agent cannot settle
 
 The second claim is about velocity Verlet, which keeps the energy in a band
-whose size grows with the square of the step. The second example is another
-run with the same system prompt, and ends when the budget is spent.
+whose size grows with the square of the step. The second authored
+example ends when the budget is spent.
 
 ```{python}
 #| echo: false

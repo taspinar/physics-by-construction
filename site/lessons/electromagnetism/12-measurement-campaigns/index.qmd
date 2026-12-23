@@ -2,7 +2,7 @@
 title: "Running adaptive and resumable measurement campaigns"
 description: >-
   A campaign measures the resonance of the RLC bench point by point with the
-  frequency-response procedure of the physics lab: a sweep, local refinement
+  frequency-response procedure of the Autonomous Physics Lab: a sweep, local refinement
   by bisection, and repeats, each next point linked to the measurements it
   follows from. The campaign is stopped halfway, cleaned up, recorded in an
   evidence ledger, and resumed only from a checkpoint that passes five checks.
@@ -52,7 +52,8 @@ decision is tied to the data it came from, and what has to be true of a
 saved state before the campaign may continue from it.
 
 The protocol itself is not in question. It is the frequency-response
-protocol of the physics lab: drive the circuit at one frequency, read the
+protocol of the Autonomous Physics Lab, the program that the capstone of this
+path builds: drive the circuit at one frequency, read the
 gain and the phase of the capacitor voltage against the source, find the
 resonance $f_0$ where the phase crosses $-90°$, and read the quality factor
 $Q$ from the gain there. What a campaign adds is the order of the points,

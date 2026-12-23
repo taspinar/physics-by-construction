@@ -48,10 +48,12 @@ estimate of how that candidate will do on settings nobody has scored it on?
 This lesson answers both questions with the evidence contract of the
 project, `pbc.evidence`. A **candidate** is whatever is put up for
 evaluation: what the earlier lessons of the path called a run or a method.
-Everything on this page is of one kind: model sessions, runs a language model
+The evidence on this page is of two kinds, and one report is invented. The
+agent's and the plain model's runs are model sessions: runs a language model
 made earlier for other lessons in a Claude Code session, which the build
-replays (every tool call executed again) and scores itself. No model is
-called. A run's own statements about itself, its score, its cost, its last
+replays (every tool call executed again) and scores itself. The grid baseline
+is a method without a model that the build runs. The one false report is written
+for this lesson and labelled so. No model is called. A run's own statements about itself, its score, its cost, its last
 message, are kept beside the evaluation, labelled unverified, and never
 used to decide anything.
 

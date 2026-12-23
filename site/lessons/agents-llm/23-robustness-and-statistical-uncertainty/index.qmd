@@ -54,9 +54,8 @@ them: they show how often Claude Opus recovered on this task in these ten
 sessions, under their conditions, not a general success rate of the model,
 and cannot say whether the failure of the Sonnet run came from that model or
 from that one run. Every trial is a model session: Claude Opus generated its
-messages in a Claude Code session, led through the harness of this lesson,
-not through a provider API, on the date the replay below shows, replayed by the build, which
-executes each tool call again and scores the claim itself. The rates and their intervals are computed from
+messages in a Claude Code session, not through a provider API. The build
+replays each one, executes its tool calls again, and scores the claim itself. The rates and their intervals are computed from
 those scores. The costs are the counts each recording session reported,
 quoted, never measured by the build. From the lesson on independent scoring
 this one keeps its evaluator: every claim is scored by the build from the

@@ -39,7 +39,7 @@ result = experiment.run()
 lesson_header()
 ```
 
-The three-body problem of this course moved three bodies under gravity: every
+The three-body lesson of the astrophysics course moved three bodies under gravity: every
 pair attracts in proportion to the product of its masses and the inverse
 square of its distance. Change the world, and nothing of the method changes.
 The bodies still pull or push each other along the lines between them, the
@@ -68,7 +68,7 @@ every reading, and calls no model.
    for attraction, with one exponent $p$ for every pair (`PairForceWorld` of
    `pbc.discovery.worlds`). Newton's gravity is the case
    $k_{ij} = G\,m_i m_j$, $p = 2$, and the accelerations then equal those of the
-   N-body model of this course (`pbc.mechanics.nbody`), which a test checks.
+   N-body model of the mechanics course (`pbc.mechanics.nbody`), which a test checks.
 2. **The truth is out of reach.** The couplings, the exponent, and the
    held-out starts are in no tool, prompt, or page. A test shows that no tool
    description, prompt, or public attribute contains them, and that no tool
@@ -191,10 +191,11 @@ result.display("run")
 ```
 
 The model was a Claude model in a Claude Code session on
-`{python} result["recorded"]`, as a fresh sub-agent that knew nothing of this
-lesson. It was given the system prompt, the task, and the tool descriptions,
-and nothing else; it read the results the harness computed from a file the
-harness wrote and chose every call itself.
+`{python} result["recorded"]`, as a fresh sub-agent. Its task message
+held the system prompt, the task, and the tool descriptions; it ran inside
+Claude Code, whose own instructions and those of the project were in its
+context. It read the results the harness computed from a file the harness
+wrote and chose every call itself.
 
 ```{python}
 #| echo: false

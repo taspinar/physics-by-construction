@@ -117,10 +117,13 @@ $$
 
 and Kepler's third law the period $T = 2\pi \sqrt{a_{\mathrm{orbit}}^3/GM}$.
 A relative change $\epsilon$ in the strength $GM$ changes the period by about
-$-\left(\tfrac{3}{2}\,\tfrac{x}{2-x} + \tfrac{1}{2}\right)\epsilon$: more
-than the strength itself, and the more so the closer the orbit is to
-escape ($x \to 2$). The orbits of this test are well bound, but the
-amplification is still nearly three.
+$-\left(\tfrac{3}{2}\,\tfrac{x}{2-x} + \tfrac{1}{2}\right)\epsilon$: for
+$x > \tfrac{1}{2}$, as for the orbits of this test, more than the strength
+itself, and the more so the closer the orbit is to escape ($x \to 2$). The
+orbits of this test are well bound, but the amplification is still nearly
+three. An exercise of *Generalisation to unseen physical systems*, the last
+lesson of the law-discovery path before its capstone, met the same factor for
+other orbits; an exercise below derives it.
 
 **What the laboratory can and cannot say.** The readings determine the
 parameters to within their standard errors. A law held a few standard errors
@@ -209,10 +212,11 @@ result.display("run")
 ```
 
 The model was a Claude model in a Claude Code session on
-`{python} result["recorded"]`, as a fresh sub-agent that knew nothing of this
-lesson. It was given the system prompt, the task, and the tool descriptions,
-and nothing else; it read the results the harness computed from a file the
-harness wrote and chose every call itself.
+`{python} result["recorded"]`, as a fresh sub-agent. Its task message
+held the system prompt, the task, and the tool descriptions; it ran inside
+Claude Code, whose own instructions and those of the project were in its
+context. It read the results the harness computed from a file the harness
+wrote and chose every call itself.
 
 ```{python}
 #| echo: false
@@ -399,8 +403,8 @@ earns nothing there.
 The transfer test scores the law where it is used. Matched at five
 kilograms, the claimed force differs from the true one by the factor
 $(M/5\,\mathrm{kg})^{0.03}$, which is about a fifth more than one at a source mass a thousand
-times larger. The period of a bound orbit changes by more than the strength,
-so the claim fails the tolerance of five percent by far. The laboratory
+times larger. The period of the orbits of this test changes by more than the
+strength, so the claim fails the tolerance of five percent by far. The laboratory
 accepted it; the orbits reject it.
 :::
 :::

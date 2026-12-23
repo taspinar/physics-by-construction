@@ -352,8 +352,9 @@ the model meaning well: it treats every call the same way.
 
 ### An authored run, replayed
 
-The page argues from what the model was told. Its system prompt and its
-task, as `pbc.agents.projectile_lab` sends them:
+This is what a live run sends to the model, and what the authored messages were
+written to answer: the system prompt and the task of
+`pbc.agents.projectile_lab`.
 
 ```{python}
 #| echo: false
@@ -692,17 +693,9 @@ advance, and a bounded task like this one is where to check that it can
 follow rules before it is trusted with one that cannot be scripted. The
 lesson *Running adaptive and resumable measurement campaigns* uses the same idea
 with a measuring instrument: every suggested next point must name the
-measurements it follows from, whoever suggests it.
-
-### The boundary with active experimental design
-
-Both runs here execute a *known* protocol: the question, the quantity, and
-the stopping rule are fixed before the first run, and the agent only chooses
-which run comes next within them. Active experimental design, in the lesson
-*An agent that designs the measurements*, chooses an
-experiment because competing physical explanations predict different
-outcomes, so that the result tells them apart. Nothing here asks which model
-of the ball is right; the drag law is given.
+measurements it follows from, whoever suggests it. It also draws the line
+between carrying out a known protocol, as both runs here do with the drag law
+given, and choosing an experiment that tells competing explanations apart.
 
 ## Limits {#limits}
 

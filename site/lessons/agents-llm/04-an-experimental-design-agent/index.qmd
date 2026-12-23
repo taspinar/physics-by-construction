@@ -291,10 +291,13 @@ model are computed by this build. The model's choices are
 `{python} result["strategy-seeds"]` model sessions, one per seed of the
 instrument, run in a Claude Code session and not through a provider API:
 each was a fresh Claude model in a Claude Code session on
-`{python} result["strategy-recorded"]`, given the system prompt, the task, and the tool, and nothing
-else, which sent each message through a harness command that ran its calls
-through the rig's allowlist. Those sessions could have read the repository;
-they were told not to, and their logs show only the harness command. Every
+`{python} result["strategy-recorded"]`, which sent each
+message through a harness command that ran its calls through the rig's
+allowlist. The task message of each held the system prompt, the task, and the
+tool description; each ran inside Claude Code, whose own instructions and
+those of the project were in its context. Those sessions could have read the repository;
+they were told not to, and the notes of the recording say that each used only
+the harness command; no separate check of their logs is recorded. Every
 reading below is recomputed from the arguments.
 
 The rig is new: a launcher that starts the block at no more than
@@ -321,8 +324,9 @@ excerpt(strategy_lab, region="strategies")
   apart. This is the classical sequential rule of model discrimination: it
   asks the rig the question on which the current best versions of the two
   models disagree. It is the rule of the hidden-forces lesson, *Hidden forces
-  and unobserved variables*, which chooses the one experiment where two
-  explanations disagree most, here applied after every reading.
+  and unobserved variables*, which chooses the one experiment where the laws
+  that the record leaves open disagree most, here for two models and applied
+  after every reading.
 - **LLM.** The model, in its session at that seed.
 - **Hybrid.** The model's first `{python} result["hybrid-opening"]`
   readings of its session at the same seed, then the adaptive rule.

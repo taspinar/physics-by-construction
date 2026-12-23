@@ -62,8 +62,10 @@ and committed as replay traces. This build calls no model: it runs every recorde
 call again, compares the result with the recording, and recomputes every
 score, baseline, interval, and failure class itself. The model messages
 are the recording's and are labelled so. The tokens and the cost come from
-the recording's metering file. The regression section runs two scripted
-policies, which are not models, and says so.
+the recording's metering file. One section sets beside them earlier model
+sessions of the lessons, made in Claude Code and not through a provider's API.
+The regression section runs two scripted policies, which are not models, and
+says so.
 
 ## Assumptions
 
@@ -164,20 +166,20 @@ show, not why the model did it.
 Each part of the testbench is a lesson of this path at work:
 
 - The per-task profile of correctness, completion, cost, and measurement
-  efficiency: *defining scientific quality*, to say what is measured before
+  efficiency: *Defining scientific quality*, to say what is measured before
   scoring.
 - The task set with its withheld values and the drawn world:
-  *building tasks and hidden test worlds*, to keep the truth out of the
+  *An interactive discovery benchmark*, to keep the truth out of the
   candidate's reach.
-- The two comparisons on every task: *fair baselines and comparison
-  protocols*, to read a score beside what no model needs.
+- The two comparisons on every task: *The agent against methods without
+  one*, to read a score beside what no model needs.
 - The evaluator's scores, the freeze, and the sealed final run:
-  *independent scoring, sealed evaluation, and provenance*, to separate the
+  *Independent scoring, sealed evaluation, and provenance*, to separate the
   candidate's claims from the evaluator's numbers.
 - The repeats, the spring's noisier and failing variants, and the
-  intervals: *robustness and statistical uncertainty*, to report variation
+  intervals: *Robustness and statistical uncertainty*, to report variation
   instead of one run.
-- The failure classes and the regression check: *failure analysis, reviewer
+- The failure classes and the regression check: *Failure analysis, reviewer
   evaluation, and regressions*, to find a change from frozen records.
 
 ## Construct: the essential code {#code}
@@ -342,10 +344,11 @@ do not show its cause, and the testbench infers none. The questions have no
 sealed variant: their key is public code, and their final run is sealed in
 procedure only.
 
-### Earlier recorded runs, not the candidate
+### Earlier model sessions of the lessons, not the candidate
 
-The lessons of this path recorded runs of other agent configurations on
-the same families. The testbench reads `{python} result["earlier-runs"]` of
+The lessons of this path hold runs of other agent configurations on the same
+families. They are model sessions in Claude Code, not runs through a provider's
+API. The testbench reads `{python} result["earlier-runs"]` of
 them where they are and scores them with the same evaluator, in a section
 of its own:
 

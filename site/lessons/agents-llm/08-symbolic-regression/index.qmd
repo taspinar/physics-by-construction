@@ -45,7 +45,9 @@ parameters. Here the model itself is unknown. A table of measurements, the
 period of a pendulum next to its length, the gravity it swings in, its mass,
 and the angle it was released from, should be turned into a formula that a
 person can read. That is **symbolic regression**: a search over formulas
-rather than over the numbers in one formula.
+rather than over the numbers in one formula. The first lesson of this path
+used one on the towing tank, over the power laws of two variables; here the
+same kind of grammar covers four, and the search itself is the subject.
 
 The question sounds easy because we know the answer, $T = 2\pi\sqrt{L/g}$.
 That is exactly why it is a good first case. A method that cannot find a law
@@ -236,7 +238,8 @@ answer: only data at large amplitude can, and there the formula fails.
 ### Data that cannot single out the law {#identifiability}
 
 Suppose every pendulum swings on the Earth. The gravity is then the same in
-every row, and its exponent can be anything: whatever power of $g$ the form
+every row, as the diameter was with the one sphere in the towing tank, and its
+exponent can be anything: whatever power of $g$ the form
 has, the constant absorbs it.
 
 ```{python}

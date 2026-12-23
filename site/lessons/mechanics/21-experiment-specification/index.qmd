@@ -148,7 +148,7 @@ Units look like the part that could be left to common sense. Take the number
 along the ground and lands after `{python} result["range-as-degrees"]` m.
 Read as radians, it is a throw at about forty degrees and lands after
 `{python} result["range-as-radians"]` m. Both runs succeed, and neither
-prints a warning. The simulation of this course takes degrees, a
+prints a warning. The simulation of the mechanics course takes degrees, a
 mathematics library takes radians, and a specification that says only
 "angle" leaves the choice to whoever runs it. So the check asks for a unit
 on every quantity and compares it with the unit the action declares. It does

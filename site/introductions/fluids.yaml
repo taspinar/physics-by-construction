@@ -96,8 +96,9 @@ order:
     fluid a second way, with particles instead of a grid, so that the two
     can be compared. The labs on measured data and the capstone close the
     course: the labs set the laminar models and the computed wake beside
-    records that were measured in wind tunnels and a water channel, which
-    is harder than comparing them with a formula.
+    records that were measured in wind tunnels and a water channel, where
+    the boundary layer is turbulent and the vorticity has to be derived
+    from velocities that carry noise.
 
 method:
   - >-
@@ -143,6 +144,4 @@ next:
   - >-
     To carry the questions of stability and dispersion on a grid further,
     continue with {sequence:quantum}, where a wave function is stepped on a
-    grid and the grid bends the dispersion of a free particle; otherwise
-    choose another course of the atlas by the system you want to
-    understand.
+    grid and the grid bends the dispersion of a free particle.

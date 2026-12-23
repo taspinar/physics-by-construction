@@ -40,9 +40,9 @@ result = experiment.run()
 lesson_header()
 ```
 
-In the lesson with three reviewers, two pieces of code were reviewed, one
-correct and one faulty, and the review rejected the faulty one. That says
-the review worked once. It does not say how often a reviewer accepts a
+In the lesson with three reviewers, an authored example showed how a review
+works on two pieces of code, one correct and one faulty: the faulty one was
+rejected. An example says nothing about how often a reviewer accepts a
 faulty piece (a **missed error**) or rejects a correct one (a **false
 alarm**), and those two rates are what anyone relying on a review needs.
 They can only be measured on cases whose truth is known in advance.

@@ -5,7 +5,8 @@ description: >-
   instrument, on a simulated bench and on a recorded sample, with the same
   code; the instrument refuses what lies outside its envelope before
   anything reaches the device, and every adapter passes the same contract
-  tests. Live hardware is optional and not demonstrated.
+  tests. No hardware is used here; the capstone of the path shows the record
+  of one real circuit.
 lesson:
   id: simulators-and-instruments
   strand: electromagnetism
@@ -52,11 +53,14 @@ nicely to stay below two volts.
 
 Both wishes are met by one thin layer between the program and the device.
 This lesson builds the measurement on that layer, the instrument contract of
-the Autonomous Physics Lab, and asks what it must guarantee. Every run on
+the Autonomous Physics Lab, the program that the capstone of this path builds,
+and asks what it must guarantee. Every run on
 the page is made by the build, on a **simulated** bench (a model of the
 circuit) or on a **recorded** sample of earlier simulated captures. No
-hardware is used and no live result is shown; a live adapter is optional and,
-until the project's physical pilot reports, not demonstrated.
+hardware is used and no live result is shown; a live adapter is optional and
+not demonstrated here. The capstone shows the record that the project's
+physical pilot made of one real circuit, and states the results of the bench
+sessions that came later.
 
 ## Assumptions
 
@@ -106,7 +110,7 @@ only thing that calls it.
 ```{python}
 #| label: fig-instrument-layers
 #| echo: false
-#| fig-cap: "The layers between a measuring program and a device. Every caller reaches the adapter only through the instrument, which validates each operation against the envelope first; the three adapters implement the same four calls. The live adapter is optional and not demonstrated."
+#| fig-cap: "The layers between a measuring program and a device. Every caller reaches the adapter only through the instrument, which validates each operation against the envelope first; the three adapters implement the same four calls. The live adapter is optional and not demonstrated on this page."
 #| fig-status: conceptual
 #| fig-alt: "A diagram of four layers from top to bottom. At the top a box for the caller: a script, a tool, or an agent. An arrow labelled validated operations leads to a box for the instrument, which lists envelope, interlocks, timeout, stop, snapshot, and run record. An arrow labelled only within the envelope leads to a box for the driver with its four calls. From the driver three arrows lead to three boxes, simulated, recorded, and live; the arrow to live is dashed, and live is annotated as optional and not demonstrated."
 result.show("fig-instrument-layers")
@@ -358,10 +362,12 @@ the device only through the instrument, with the envelope enforced in code
 before each call. Before anyone relies on it, it passes the same contract
 tests as the adapters above. Passing them is necessary and not enough: the
 tests run against what the adapter reports, and a device can report what it
-was told while doing something else. The project's physical pilot exists to
-find that out, on a real device, with the envelope and the stop tried on it.
-Until the pilot reports a go, live hardware is not demonstrated, and nothing
-on this page depends on it.
+was told while doing something else. Only a trial on the device itself, with
+the envelope and the stop tried on it, can find that out. The project's
+physical pilot measured one series RLC circuit on a real device and tested the
+stop there; its record is in the capstone of this path, *the Autonomous Physics
+Lab*, with the results of the later bench sessions. Live hardware is not
+demonstrated here, and nothing on this page depends on it.
 
 One procedure, two adapters, one envelope. The resonance measured through the
 contract lies on the model, the recording reproduces it and refuses to
@@ -406,9 +412,11 @@ the envelope and the stop. They do not show that the device does what the
 adapter reports. The source channel is read through the same adapter, so an
 output that keeps running on the bench while the reading says otherwise, a
 miscalibrated probe, or a stop that the device ignores are invisible to them.
-Support is demonstrated by the physical pilot: the envelope's refusal and the
-stop tried on the real device, a recorded run with its calibration and
-operating conditions, and a decision on the evidence.
+Support has to be shown on the device: the envelope's refusal and the
+stop tried there, a recorded run with its calibration and operating
+conditions, and a decision on the evidence. The capstone of this path shows
+such a recorded run, from the project's physical pilot, and says for which
+circuits live support holds.
 :::
 :::
 

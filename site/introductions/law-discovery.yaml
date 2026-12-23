@@ -97,8 +97,9 @@ method:
     to decide between two given models. The runs shown are stored with the
     lesson. Most are model sessions, in which a Claude model worked through
     the task once in a Claude Code session and its messages were recorded.
-    The two worked runs of the experimental-design lesson are campaigns
-    whose messages the authors wrote; its comparison of strategies uses
+    The two worked runs of the experimental-design lesson are authored
+    examples, whose messages a Claude model wrote for the page after
+    reading the results; its comparison of strategies uses
     model sessions. None is a live call to a provider, so another run may
     differ. The build calls no model: it replays each record and recomputes
     every reading from the arguments of the calls. Where a session ends in

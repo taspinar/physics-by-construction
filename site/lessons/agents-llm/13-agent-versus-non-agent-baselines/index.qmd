@@ -158,9 +158,11 @@ excerpt(random_fit)
 
 ### The plain model's runs
 
-Recorded on the same day by the same Claude model as the agent's runs of the
-benchmark, in a Claude Code session, each as a fresh sub-agent given only the
-system prompt, the task, and the tool.
+Recorded on the same day by Claude Sonnet, the model of the agent's runs of the
+benchmark, in a Claude Code session, each as a fresh sub-agent. The task
+message of each held the system prompt, the task, and the tool description;
+each ran inside Claude Code, whose own instructions and those of the project were in
+its context.
 
 ```{python}
 #| echo: false

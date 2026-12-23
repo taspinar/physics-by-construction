@@ -2,9 +2,9 @@
 title: "Discrepancies, ablations, and follow-up experiments"
 description: >-
   A review of the slow-throw claim of the research plans lesson asks for
-  new evidence. Each request becomes a knowledge gap with two competing
-  explanations and a test declared before it runs, refused when both
-  explanations predict the same outcome. The tests and an ablation show
+  new evidence. Each request that the laboratory can answer becomes a test
+  between two competing explanations, declared before it runs and refused when
+  both predict the same outcome; one request stays open. The tests and an ablation show
   what the claim depends on, the claim is revised from the new records,
   each line of follow-up is continued or stopped with its reason, and a
   revision of the prose alone leaves every request for evidence open.
