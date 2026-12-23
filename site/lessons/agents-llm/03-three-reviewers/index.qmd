@@ -1,13 +1,13 @@
 ---
 title: "Three reviewers for one piece of code"
 description: >-
-  Three review agents, one for the physics, one for the numerical
-  implementation, and one for the evidence, each with a short list of checks
-  from the scientific validation contract, review a correct stepper and a
-  faulty one; where they disagree, the build recomputes every check and the
+  Three authored examples show how review agents, one for the physics, one for
+  the numerical implementation, and one for the evidence, each with a short
+  list of checks from the scientific validation contract, would review a
+  correct stepper and a faulty one; where they disagree, the build recomputes every check and the
   failed one stands. Then the review becomes one role of an investigation,
   beside extraction, implementation, and a human step, each with a bounded
-  interface, and a vote of recorded reviewers is set against the checks.
+  interface, and a vote of model sessions is set against the checks.
 lesson:
   id: scientific-review
   strand: agents-llm
@@ -44,20 +44,21 @@ A piece of simulation code is handed over with a sentence about what it does:
 here, that it is a first-order method for Newton's second law and that the
 energy of an oscillator it steps stays in a band. Someone has to decide
 whether to believe the sentence. The lesson on verifying scientific code gave
-that someone five checks. This lesson gives the checks to language models,
-three of them, with different jobs, and keeps the one thing a model should not
-be trusted with out of their hands: the verdict.
+that someone five checks. This lesson shows how the checks can be given to
+three review agents with different jobs, and keeps the one thing a model should
+not be trusted with out of their hands: the verdict. The three reviews here are
+authored examples; no model ran them.
 
-Each reviewer is one run of the loop of the first agent lesson. One looks at
+Each reviewer is one set-up of the loop of the first agent lesson. One looks at
 the physics, one at the numerical implementation, one at the evidence. Each
 has its own short list of tools, and each tool runs a check of the contract on
 one of two pieces of code. One piece is the symplectic Euler stepper of the
-course. The other is a variant with a fault that a reader could miss. The
+mechanics course. The other is a variant with a fault that a reader could miss. The
 reviewers do not know which is which, and they do not see each other's work.
 
-What the page shows is what the build recomputed. The reviewers' words are an
-authored example; every check they asked for is run again, and the verdicts below come
-from those runs.
+What the page shows is what the build recomputed. The reviewers' words were
+written to show the method; every check they ask for is run again, and the
+verdicts below come from those runs.
 
 ## Assumptions
 
@@ -86,7 +87,7 @@ from those runs.
 
 ## Three jobs, one rule {#explanation}
 
-The reviewers are three runs of the same loop with different system prompts
+The reviewers are three set-ups of the same loop with different system prompts
 and different allowlists:
 
 - the **physics** reviewer may run the checks `limits` and `bounded-energy`:
@@ -372,7 +373,7 @@ source_link(experiment.draw_investigation_roles, figure=True)
 #| echo: false
 #| fig-status: conceptual
 #| fig-cap: "The roles of the investigation and what each hands to the next. The handover's words become a claim, the claim becomes pieces of code, the reviewers' tool calls are recomputed by the build, and only the failed checks reach the human, who accepts or sends a piece back."
-#| fig-alt: "A sketch of five boxes. Along the top, the handover leads to an extraction box, then an implementation box, then a review box played by three models. An arrow labelled tool calls goes down from the review to a build box that recomputes the checks. From the build, an arrow labelled failed checks goes left to a human box. From the human, a solid arrow labelled accept goes to the decision, and a dashed arrow labelled send back goes up to the implementation box."
+#| fig-alt: "A sketch of five boxes. Along the top, the handover leads to an extraction box, then an implementation box, then a review box marked three authored examples. An arrow labelled tool calls goes down from the review to a build box that recomputes the checks. From the build, an arrow labelled failed checks goes left to a human box. From the human, a solid arrow labelled accept goes to the decision, and a dashed arrow labelled send back goes up to the implementation box."
 result.show("fig-investigation-roles")
 ```
 
@@ -443,8 +444,9 @@ does it give when one physics session is left out?
 result.table("vote-against-checks")
 ```
 
-With four sessions the vote ties on all three faulty cases. With three, the
-majority depends on which session is left out, and in
+Of the five faulty cases of that panel, the table shows the three on which the
+four sessions tie; on the other two the vote rejects, as the checks do. With
+three sessions, the majority depends on which session is left out, and in
 `{python} result["wrong-majorities"]` of the `{python} result["panel-votes"]`
 votes of the table it accepts a faulty case. The recomputed checks reject all
 three cases in every panel, because every panel still holds a session that

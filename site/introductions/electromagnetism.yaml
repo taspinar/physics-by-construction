@@ -83,8 +83,8 @@ order:
     full fields for a guide and an antenna, where the size of the device is
     comparable with the wavelength. The labs on measured data and the
     capstone close the course. The labs test the lumped models against
-    real components, which is harder than comparing them with a formula,
-    and {slot:EM9} combines the antenna, the fields, and interference in a
+    real components, to find where a few ideal elements stop describing
+    them, and {slot:EM9} combines the antenna, the fields, and interference in a
     design problem.
 
 method:
@@ -124,6 +124,4 @@ next:
     the bands of a crystal are filled decides if a small field can move its
     electrons, and the series circuit of {slot:EM5} is the damped, driven
     oscillator of {slot:M12} in another form. Continue with
-    {sequence:materials} to follow the field into solids, or choose
-    {sequence:fluids}, {sequence:quantum}, or {sequence:astrophysics} by the
-    system you want to understand.
+    {sequence:materials} to follow the field into solids.

@@ -131,5 +131,5 @@ def test_the_layers_diagram_names_the_three_modes():
 def test_the_page_states_that_live_hardware_is_optional_and_not_demonstrated():
     """Acceptance criterion 2 of Issue #570, on the page itself."""
     page = " ".join(page_of(PAGE).split())
-    assert "a live adapter is optional and, until the project's physical pilot" in page
-    assert "live hardware is not demonstrated" in page
+    assert "a live adapter is optional and not demonstrated here" in page
+    assert "Live hardware is not demonstrated here" in page

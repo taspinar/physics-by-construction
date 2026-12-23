@@ -89,8 +89,8 @@ order:
     The labs on measured data come last. {slot:Q8} reads the counts of a
     real Bell test with the tools of {slot:Q5}, and {slot:Q7} tests the
     level model of hydrogen on light from a distant galaxy, with the grid
-    solver of {slot:Q3} as the first check. A recorded signal is a harder
-    test than a formula, and each lab says what one record cannot show.
+    solver of {slot:Q3} as the first check. Each lab says what one
+    record cannot show.
 
 method:
   - >-
@@ -128,5 +128,4 @@ next:
     band. The redshift that {slot:Q7} calibrates before it fits the lines of
     hydrogen is the subject of {slot:AST5}. Continue with
     {sequence:materials} to follow the quantum states into solids, or with
-    {sequence:astrophysics} to follow the light of galaxies, or choose
-    another course of the atlas by the system you want to understand.
+    {sequence:astrophysics} to follow the light of galaxies.

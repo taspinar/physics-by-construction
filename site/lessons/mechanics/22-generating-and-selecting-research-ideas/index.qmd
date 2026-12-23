@@ -61,9 +61,8 @@ ratings its proposer gave it. Every check is a computation the build makes
 on the written draft against the laboratory of the specification lesson,
 and nothing is simulated to assess an idea. The one judgement the build
 cannot make, interest, is recorded with its author and reason. No language
-model proposed, rated, or chose anything here; the later lessons of this
-path bring an agent into the investigation, and the records built here are
-what its proposals will be held to.
+model proposed, rated, or chose anything here; an agent's proposals would
+have to pass the same records.
 
 ## Assumptions
 
@@ -156,7 +155,8 @@ Most ideas are not selected. Dropping them loses the reasons, and the next
 person to have the same idea repeats the work. The archive keeps every idea
 with its decision (selected, deferred, or rejected), the reason, and what
 would warrant revisiting it. Entries are only added: a new decision about an
-old idea is a new entry. Each entry carries the digest of its idea and the
+old idea is a new entry. Each entry carries the digest of its idea, a
+fingerprint computed from its text that changes when the text does, and the
 digest of the entry before it, so that an idea edited after its decision,
 or an entry removed before the last, breaks a link that a check finds, as
 long as whoever made the change did not recompute the digests after it.

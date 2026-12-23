@@ -211,8 +211,10 @@ display(Markdown("\n".join(question.prompt() for question in QUESTIONS)))
 ### The run with the pictures
 
 Recorded on `{python} result["recorded"]` by a Claude model in a Claude Code
-session: a fresh sub-agent given only the system prompt, the task, the tool,
-and the four pictures as images. The harness ran every call.
+session, as a fresh sub-agent. Its task message held the system prompt, the
+task, and the tool description, and it opened the four pictures as image
+files; it ran inside Claude Code, whose own instructions and those of the
+project were in its context. The harness ran every call.
 
 ```{python}
 #| echo: false
@@ -304,9 +306,9 @@ day.
 - **The pictures are this site's.** They are clean, labelled, and drawn in
   one style. Pictures from elsewhere, with clutter, glare, or no axis labels,
   would be harder, and are not tested here.
-- **The recordings are not API runs.** Claude Code sessions, as in the other
-  recent agent lessons; no token count or price reported, and the live command
-  below uses another provider's model.
+- **The recordings are not API runs.** They are model sessions in Claude Code,
+  with no token count or price reported, and the live command below uses
+  another provider's model.
 
 ::: {.exercise .self-check}
 Both runs answered every question correctly. Which conclusion does this

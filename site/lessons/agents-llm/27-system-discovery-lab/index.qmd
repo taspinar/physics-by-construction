@@ -246,21 +246,24 @@ Each feature of the lab is a lesson of this path at work:
 
 - The family's boundary, its ports, and the candidates: stating a
   system's boundary, its accessible variables, and its candidate
-  structures before probing it.
-- Fits in the parameters a port identifies: *inverse physics*, to say
-  which parameters each measurement determines.
-- The structural measure and "not distinguishable": *discovery under
-  noise*, to recognise two explanations the readings cannot separate.
-- The internal node and "outside the family": *hidden forces and
+  structures before probing it, from *Full, partial, and no prior knowledge
+  under one protocol*.
+- Fits in the parameters a port identifies: *Inverse physics:
+  parameters from observations*, to say which parameters each measurement determines.
+- The structural measure and "not distinguishable": *Scientific
+  discovery under measurement noise*, to recognise two explanations the readings cannot separate.
+- The internal node and "outside the family": *Hidden forces and
   unobserved variables*, comparing extensions on a discriminating
   experiment, and stating the ambiguity that remains.
 - Fixed, random, and adaptive selection under one budget, scored by the
-  evaluator: *an experimental-design agent*.
+  evaluator: *An agent that designs the measurements*.
 - The withheld split, its trace, and the thermal transfer:
-  *generalisation to unseen systems*, to show that no held-out setting
+  *Generalisation to unseen physical systems*, to show that no held-out setting
   was probed and to report where transfer fails.
-- The instrument contract and its adapters: the *autonomous physics lab*,
-  through the starter's adapters.
+
+And, from the path on reliable scientific agents, the instrument contract and
+its adapters: the capstone *the Autonomous Physics Lab*, through the starter's
+adapters.
 
 ## Construct: the essential code {#code}
 
@@ -768,7 +771,8 @@ analysis that widens the readings' uncertainties and the prediction's
 covariance by a common factor (never the derived ring-down's) assumes the
 best member is right, and so cannot test it. To say more, you would need
 a registered experiment that separates those explanations, as the
-research workspace's follow-up tried for the coil, with the family
+follow-up in *the Scientific Research Workspace*, the capstone of the research
+path, tried for the coil, with the family
 extended and the extension registered before the data are seen.
 :::
 :::

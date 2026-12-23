@@ -352,7 +352,7 @@ def earlier_table(experiment: Experiment, data: Mapping[str, Any]) -> None:
             ("agent configuration, as recorded", "", ""),
             ("score", "", ""),
         ],
-        "Earlier recorded runs of the lessons, read in place and scored by the"
+        "Earlier model sessions of the lessons, read in place and scored by the"
         " same evaluator: other agent configurations on the lessons' own"
         " instances, not the candidate.",
     )

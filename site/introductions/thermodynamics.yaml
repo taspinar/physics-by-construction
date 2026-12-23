@@ -92,9 +92,9 @@ order:
     entropy of the reservoirs bounds what any cycle can do. {slot:T6} then
     writes the heat equation on a grid, the random walk of the beginning
     seen from far away, and {slot:T10} solves it on meshes that can follow
-    a real shape. The labs on measured data compare the heat equation and
-    the random walk with recorded signals, which is harder than comparing
-    them with a formula, and the capstone {slot:T11} closes the course
+    a real shape. The labs on measured data then hold the heat equation
+    against a soil that is not uniform and the random walk against a video
+    that does not give its temperature, and the capstone {slot:T11} closes the course
     last, because it needs both solvers of the heat equation.
 
 method:
@@ -138,6 +138,4 @@ next:
     The random walk returns in {slot:FL1}, where diffusion meets a flow,
     and together with the entropy in {slot:MAT4}, where a vacancy hops
     through a crystal; the finite elements return in {slot:MAT3}. Continue with
-    {sequence:fluids} or {sequence:materials} to follow those threads, or
-    choose another course of the atlas by the system you want to
-    understand.
+    {sequence:fluids} or {sequence:materials} to follow those threads.
