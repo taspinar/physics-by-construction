@@ -75,7 +75,7 @@ uncertainty.
 5. **The model's words are data.** Its message is shown as recorded; nothing is
    scored from it.
 
-## Five tests of one answer {#explanation}
+## Six tests of one answer {#explanation}
 
 For each question the model calls the tool `explain` once, with a prediction,
 the ends of an interval, a unit, and a relation. The build runs one test on the
@@ -143,8 +143,10 @@ excerpt(examine)
 ### The model session
 
 Recorded on `{python} result["recorded"]` by a Claude model in a Claude Code
-session: a fresh sub-agent given only the system prompt, the task, the tool,
-and the picture as an image. The harness ran every call.
+session, as a fresh sub-agent. Its task message held the system prompt, the
+task, and the tool description, and it opened the picture as an image file;
+it ran inside Claude Code, whose own instructions and those of the project
+were in its context. The harness ran every call.
 
 ```{python}
 #| echo: false
@@ -232,7 +234,8 @@ the assumptions it rests on, and its uncertainty.
 
 No model runs here. The recording is the run of the worked example, and
 every evidence status below is computed by the build from a ledger of
-`pbc.evidence`, the evidence contract of the physics lab.
+`pbc.evidence`, the evidence contract of the Autonomous Physics
+Lab, which the capstone of this path builds.
 
 ### A statement and its kind
 

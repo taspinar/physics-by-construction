@@ -81,9 +81,10 @@ order:
     {slot:RR4} a pipeline that runs an analysis again and again without
     losing a branch, and {slot:RR5} a review split into roles with bounded
     checks. {slot:RR6} returns to the tennis ball and answers a review of
-    its claim: each request for evidence becomes a test declared before it
-    runs, and the claim is revised from what the test shows. {slot:RR7} closes the investigation
-    with a report that a reader can check number by number, and a memory
+    its claim: each request for evidence that the laboratory can answer
+    becomes a test declared before it runs, one request stays open, and the
+    claim is revised from what the tests show. {slot:RR7} closes the
+    investigation with a report that a reader can check number by number, and a memory
     that hands a result on only with its limitations.
 
 method:
@@ -93,12 +94,15 @@ method:
     Most lessons run their investigation with a scripted route and no model
     at all, because the question they ask is what must be recorded, and that
     question does not depend on who does the work. The literature is a
-    small local corpus of quoted passages, and no search of the web is made
+    small local corpus of passages quoted from lessons of this site, and no
+    search of the web is made
     while the site is built.
   - >-
-    Where review agents appear, their runs are recordings stored with the
-    lesson and replayed, and the verdict comes from checks the build
-    recomputes, not from the reviewers' words. The systems are small: a
+    The review agents of {slot:RR5} are authored examples: their messages
+    were written to show the method, and the build runs every check they
+    ask for again and reads the verdict from the checks, not from the
+    reviewers' words. The votes that lesson counts at its end are decisions
+    of model sessions of {slot:AE6}. The systems are small: a
     simulated throw, a piece of simulation code, measured waves, and in the
     capstone a published spectrum and a circuit on a bench. The path
     teaches how a conclusion is

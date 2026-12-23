@@ -39,9 +39,11 @@ result = experiment.run()
 lesson_header()
 ```
 
-The earlier lessons went from parameters to motion: give the mass and the
+The mechanics lessons went from parameters to motion: give the mass and the
 spring constant, get the trajectory. A laboratory goes the other way. It has
-the trajectory, noisy, and wants the mass and the spring constant. That is an
+the trajectory, noisy, and wants the mass and the spring constant. The lesson
+on prior knowledge went that way for one spring and leaned on a least-squares
+fit; this one asks what such a fit can say. The task is an
 inverse problem, and it is harder than it looks for a reason that no amount
 of computing removes: a fit always returns numbers. The optimiser converges
 whether or not the data determine them, whether or not the model is right,

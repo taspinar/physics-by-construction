@@ -56,7 +56,7 @@ learn:
     sampling rate ({slot:SA3}, {slot:SA4}).
   - >-
     Bound an agent by tools, a protocol, a budget, and a stopping rule,
-    recompute every result of its recorded run, and compare it with a
+    recompute every result of its run, and compare it with a
     scripted route through the same protocol ({slot:SA5}).
   - >-
     Run an adaptive measurement campaign that links each point to the
@@ -96,15 +96,22 @@ order:
 method:
   - >-
     The method is the experiment run under rules that a build can check.
-    The systems are a thrown ball, an oscillator, a falling particle, and an
-    RLC circuit, simulated so that their true behaviour is known, with a
-    recorded sample of the circuit beside the simulator. A route through an
+    The systems are a thrown ball, an oscillator, a falling particle, a
+    compass needle, and an RLC circuit, simulated so that their true
+    behaviour is known, with a stored sample of simulated captures of the
+    circuit beside the simulator. Measured records of a real circuit appear
+    only in the capstone. A route through an
     experiment, scripted or driven by a model, is judged by what the build
     recomputes from its records, never by the route's own account.
   - >-
-    Several lessons let a language model choose the steps. The runs shown
-    are worked examples: recordings stored with the lesson and replayed, not
-    live calls to a provider, so another run may differ. They show how an
+    Several lessons show a language model choosing the steps, and their runs
+    are of two kinds. The first run of {slot:SA5} and the hunts of
+    {slot:SA7} are authored examples, written to show the method. The
+    bounded run of {slot:SA5}, the session of {slot:SA8}, and the two of
+    the extension {slot:AI6} are model sessions, in which a Claude model
+    worked through the task in a Claude Code session. None is a run through
+    a provider's API, and another run may differ. All are stored with the
+    lesson and replayed by the build, which calls no model. They show how an
     agent can be bounded and checked in toy worlds whose answers are known;
     they are not evidence that an agent finds new physics, and each lesson
     says where its evidence stops.

@@ -283,10 +283,11 @@ result.display("run")
 ```
 
 The model was a Claude model in a Claude Code session on
-`{python} result["recorded"]`, as a fresh sub-agent that knew nothing of this
-lesson. It was given the system prompt, the task, and the tool descriptions,
-and nothing else; it read the results the harness computed from a file the
-harness wrote and chose every call itself.
+`{python} result["recorded"]`, as a fresh sub-agent. Its task message
+held the system prompt, the task, and the tool descriptions; it ran inside
+Claude Code, whose own instructions and those of the project were in its
+context. It read the results the harness computed from a file the harness
+wrote and chose every call itself.
 
 ```{python}
 #| echo: false

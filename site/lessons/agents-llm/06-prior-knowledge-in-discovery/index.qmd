@@ -50,9 +50,11 @@ This lesson asks the question of a spring. A mass on a spring of hidden
 stiffness is released at rest, and the agent can only read where the mass is
 at a time of its choosing. The force law, $F = -kx$, is never seen directly; it
 shows in the motion it causes. The same model probes the same spring three
-times under the Discovery evaluation protocol: told the form of the motion
-(**full**), told only the name of the parameter to report (**partial**), or
-told nothing beyond the controls and the reading (**none**). Everything else is
+times under the Discovery evaluation protocol, the rules this path uses for
+every discovery run: tools, a budget, and a score on settings nobody probed.
+It is told the form of the motion (**full**), only the name of the parameter
+to report (**partial**), or nothing beyond the controls and the reading
+(**none**). Everything else is
 held equal, and the build checks that it is.
 
 The build then scores the three claims on the same held-out settings, sets
@@ -197,11 +199,11 @@ excerpt(score_transcript)
 ### The three model sessions
 
 All three were recorded on the same day by the same Claude model working in a
-Claude Code session, each as a fresh sub-agent that was given the system
-prompt, its task, and the tool descriptions, and nothing else. It chose every
-call after reading the readings the harness computed. None of them knew of
-the other two. The build replays each session and scores it from its tool
-calls:
+Claude Code session, in parallel, each as a fresh sub-agent. The task message
+of each held the system prompt, its task, and the tool descriptions; each ran
+inside Claude Code, whose own instructions and those of the project were in
+its context, and chose every call after reading the readings the harness
+computed. The build replays each session and scores it from its tool calls:
 
 ```{python}
 #| echo: false
@@ -317,8 +319,9 @@ result.table("d2-baselines")
 ```
 
 Least squares recovers the law from the full budget on a grid and at random.
-Sparse identification has no library of terms for an oscillation and reports
-that it cannot run, a failure that is shown rather than dropped.
+Sparse identification, which looks for a law as a short sum of terms from a
+list and which a later lesson of this path builds, has no library of terms for
+an oscillation and reports that it cannot run, a failure that is shown rather than dropped.
 
 ### The comparison in one picture
 

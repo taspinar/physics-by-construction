@@ -461,8 +461,8 @@ and the plan campaign-series-rlc.toml; a check of the protocols against the
 model, no measurement" evidence="simulator-checks consistency"} The ring-down
 gives the wider interval, because one free decay holds a few periods and the
 frequency response pins $f_0$ with points on both sides of the phase crossing.
-On the simulator the two checks say the same thing. The worked example after
-next shows a circuit where they do not.
+On the simulator the two checks say the same thing. The worked example
+*A circuit that is not what was declared* shows a circuit where they do not.
 
 The export holds what a third party needs to check all of this without
 running the campaign again:
@@ -577,8 +577,8 @@ The ratios are those of the coil and the capacitor that the pilot measured
 apart, in a second sweep, and they lower $f_0$ by
 `{python} result["mismatch-f0-shift"]` per cent from the value of the labels;
 the pilot's sweep of the whole circuit, below, finds it
-`{python} result["pilot-f0-error"]` per cent lower. The dataset's dossier
-gives both: [45.0 kHz]{.given} from the parts measured apart against
+`{python} result["pilot-f0-error"]` per cent lower. The dataset's notes
+give both: [45.0 kHz]{.given} from the parts measured apart against
 [47.0 kHz]{.given} measured, within the [5 per cent]{.given} to which
 constant parts describe the real coil, which no model with constant parts
 fits over the whole band.
@@ -648,12 +648,13 @@ of its parts' labels: the protocol's $f_0$ is lower by
 `{python} result["pilot-check"]`.]{.claim type="experimentally-supported"
 scope="one circuit, one sweep, the device's factory calibration; the parts'
 labels as the model" evidence="pilot fig-pilot-discrepancy ad3-rlc-pilot"} The
-dossier of the dataset measures the coil and the capacitor apart from a second
-sweep and finds them off their labels, and a loss in the coil that grows with
+dataset's notes measure the coil and the capacitor apart from a second
+sweep and find them off their labels, and a loss in the coil that grows with
 frequency, so that no model with constant parts fits the whole band. The page
 shows the discrepancy as the record holds it and offers no resolution of it.
-What explains the coil's loss is an open question for a later, registered
-measurement, not for this lab. The worked example before this one is the
+What explains the coil's loss is an open question, not one for this lab: a
+registered follow-up, in *the Scientific Research Workspace*, the capstone of
+the research path, did not settle it. The worked example before this one is the
 reason the lab can still be trusted on such a circuit: its independent check
 does not rest on the labels.
 
@@ -676,7 +677,7 @@ the higher value, so the evaluator's check fails in all of them. The resonance l
 moved within a session; the cause is not established. The LED pair was
 measured too, and the held-out check of its fitted characteristic did not
 pass. These are measurements and the checks the lab made on them; they warrant
-no statement about why. The dataset's dossier lists every campaign.
+no statement about why. The dataset's notes list every campaign.
 
 ### What the lab shows
 

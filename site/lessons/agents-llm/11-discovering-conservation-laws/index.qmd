@@ -71,7 +71,7 @@ calls no model.
    and the method works with the values of the terms along them. Neither the
    force nor the acceleration is estimated.
 3. **The trajectories come from a numerical integration.** Each system is a
-   simulation of a model of the course with a method and a step of its own,
+   simulation of a model of the mechanics course with a method and a step of its own,
    so a quantity conserved by the motion is conserved by the data only up to
    the integration error.
 4. **The rules come first.** The library, the tolerance on the conservation
@@ -272,9 +272,10 @@ result.display("run")
 ```
 
 The model was a Claude model working in a Claude Code session, recorded on
-`{python} result["recorded"]`: a fresh sub-agent that was given the system
-prompt, the task, and the tool descriptions above, and nothing else. It
-chose every call after reading the results the harness computed, from the
+`{python} result["recorded"]`: a fresh sub-agent. Its task message held the
+system prompt, the task, and the tool descriptions above; it ran inside
+Claude Code, whose own instructions and those of the project were in its
+context. It chose every call after reading the results the harness computed, from the
 file in which the harness wrote them; the session relayed only the name of
 that file. It was not called through the provider API, and the session
 reported no token count or price. Two earlier attempts were discarded before

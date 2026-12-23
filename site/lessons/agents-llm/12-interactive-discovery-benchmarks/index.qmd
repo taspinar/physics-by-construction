@@ -49,7 +49,7 @@ someone else.
 This lesson builds a small one. Three simulated systems from the mechanics
 course hide a parameter: a projectile in a world of unknown gravity, a mass
 on a spring of unknown stiffness, and a force that falls with an unknown
-power of the distance. On each, the same language model is asked to find the
+power of the distance. On each, the same language model, Claude Sonnet, is asked to find the
 law under three conditions of prior knowledge, **full**, **partial**, and
 **none**, as in the lesson on prior knowledge. That makes a grid of
 `{python} result["runs"]` runs. Four of them are the frozen runs of the
@@ -86,8 +86,8 @@ two further tasks close those gaps.
    has Gaussian noise that depends on the setting and the seed only: probing
    the same setting twice gives the same reading. A replay is therefore exact,
    and an agent that repeats a probe learns nothing new.
-4. **One run per cell.** Each system and condition was run once, by a Claude
-   model in a Claude Code session, as described under "The runs".
+4. **One run per cell.** Each system and condition was run once, by Claude
+   Sonnet in a Claude Code session, as described under "The runs".
 5. **The hidden values are the judge's.** The page never prints them as such,
    though a claim that scores exactly zero reveals the values it names, and the
    comparability check below names what differs between two protocols, never
@@ -182,13 +182,15 @@ excerpt(fit_readings)
 
 ### The runs
 
-The five new runs were recorded on the same day by the same Claude model
-working in a Claude Code session, each as a fresh sub-agent that was given the
-system prompt, its task, the tool descriptions, and an instruction to answer in
-the harness's format and to use no tool of its own. It chose every call after
-reading the readings the harness computed; none knew of the others. The four
-runs of the earlier lessons were recorded the same way, by the same model, on
-an earlier date.
+The five new runs of the grid were recorded on the same day by Claude Sonnet
+working in a Claude Code session, each as a fresh sub-agent. The task message
+of each held the system prompt, its task, the tool descriptions, and an
+instruction to answer in the harness's format and to use no tool of its own;
+each ran inside Claude Code, whose own instructions and those of the project
+were in its context, and chose every call after reading the readings the
+harness computed. The four runs of the earlier lessons were recorded the same
+way, also by Claude Sonnet, on an earlier date. The sessions of the two further
+tasks, later on this page, were by another model, Claude Opus.
 
 ```{python}
 #| echo: false
@@ -429,7 +431,7 @@ The second region differentiates the motion with respect to the frequency:
 a reading tells most about the frequency where a small change of it moves
 the curve most, and the code compares the first and the last second.
 
-Two model sessions were run, both by a Claude model in Claude Code on
+Two model sessions were run, both by Claude Opus in Claude Code on
 the same day, each a fresh sub-agent given the system prompt, the task, and
 the tool. One opened the two pictures as image files; the other was told
 that the pictures were not available and to answer from what it knows. That
@@ -517,9 +519,9 @@ excerpt(tasks.withheld_unreachable)
 result.table("ae2-withheld")
 ```
 
-The run is a model session of the same Claude model as the diagram task, a
-fresh sub-agent that received the harness's results in messages and chose
-every call itself.
+The run is a model session of Claude Opus, the model of the diagram task and
+not the Claude Sonnet of the grid: a fresh sub-agent that received the
+harness's results in messages and chose every call itself.
 
 ```{python}
 #| echo: false
@@ -587,7 +589,8 @@ that was given the same prompt.]{.claim type="numerically-verified"
 scope="the protocols of the drawn world and of the central-force column"
 evidence="ae2-world-comparisons"} The two runs read the same task text and
 the same tools; only the protocols show that the worlds and the evaluation
-cases differ.
+cases differ. The models differ too, Claude Sonnet in the grid and Claude Opus
+here, which the check does not test.
 
 So what does this benchmark let a reader say? Under one protocol per system,
 seven of the nine runs ended with a claim within the tolerance; the two that
@@ -620,8 +623,9 @@ uv run --locked --no-dev --extra openai python -m pbc.discovery.tasks world
 
 With `--record` the command writes the fixture of each run in the current
 directory. A benchmark worth stating runs every cell many times, on several
-seeds and several hidden values; it runs outside the build, and its results
-would be marked "not verified" here.
+seeds and several hidden values; it runs outside the build. Its recorded runs
+can then be replayed and scored by the build, as the capstone of this path
+does with its own.
 
 ## Limits {#limits}
 

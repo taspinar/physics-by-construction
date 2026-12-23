@@ -260,7 +260,7 @@ def draw_investigation_roles() -> Figure:
     boxes = {
         "extraction": ((3.3, top), "extraction\n(scripted)", 1),
         "implementation": ((7.0, top), "implementation\n(scripted)", 1),
-        "review": ((10.9, top), "review\n(3 models)", 0),
+        "review": ((10.9, top), "review (3 authored\nexamples)", 0),
         "build": ((10.9, bottom), "build\n(recomputes)", 2),
         "human": ((6.6, bottom), "human", 2),
     }

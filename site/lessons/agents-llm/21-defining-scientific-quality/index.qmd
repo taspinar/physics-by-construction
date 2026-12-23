@@ -65,14 +65,15 @@ in a few lines and treated in depth there.
   hidden parameter, crossed with the three conditions of the lesson on
   prior knowledge: the agent told the form of the law, told only the names
   of its parameters, or told nothing. That is nine runs of one language
-  model with two tools, `measure` and `submit`, and a budget of
+  model, Claude Sonnet, with two tools, `measure` and `submit`, and a budget of
   `{python} result["budget"]` probes each.
-- **The drawn world.** One more run, told nothing, on a central force whose
+- **The drawn world.** One more run, by another model, Claude Opus, told
+  nothing, on a central force whose
   strength and exponent the judge drew at random and never showed, scored
   on cases at distances the agent's tools cannot reach.
-- **The plain model.** The same language model with the agent's task told
-  the names, but no tool: it cannot measure and answers from what it
-  already knows. One run per system.
+- **The plain model.** The language model of the grid with the agent's task
+  told the names, but without the `measure` tool: it can only submit a claim,
+  from what it already knows. One run per system.
 - **Two methods without a model.** Least squares of the law's family on
   readings taken on a regular grid of settings, and on readings at random
   settings, each spending the whole budget. They are the baselines a
@@ -304,7 +305,7 @@ is the launcher:
 result.show("fig-task-launcher")
 ```
 
-Two model sessions answered them, one with the pictures and one told only
+Two model sessions of Claude Opus answered them, one with the pictures and one told only
 their descriptions. Scored by what each question asks for:
 
 ```{python}

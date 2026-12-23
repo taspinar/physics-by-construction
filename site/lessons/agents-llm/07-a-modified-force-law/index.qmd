@@ -210,10 +210,11 @@ result.display("run")
 ```
 
 The model was the Claude model of the force-law lesson, in a Claude Code
-session on `{python} result["recorded"]`, as a fresh sub-agent that knew
-nothing of that lesson's run. It was given the system prompt, the task, and
-the tool descriptions, and nothing else, and chose every call after reading the
-readings the harness computed.
+session on `{python} result["recorded"]`, as a fresh sub-agent. Its
+task message held the system prompt, the task, and the tool descriptions; it
+ran inside Claude Code, whose own instructions and those of the project were
+in its context. It chose every call after reading the readings the harness
+computed.
 
 ```{python}
 #| echo: false
