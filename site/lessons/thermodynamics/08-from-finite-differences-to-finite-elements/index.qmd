@@ -64,8 +64,8 @@ on NumPy and SciPy that later lessons reuse.
    becomes $-\nabla\cdot(k\nabla T) = q$, with a source $q$ in
    $\mathrm{W/m^3}$.
 2. **A constant conductivity per problem.** $k$ is the same everywhere in a
-   domain. The method handles a $k$ per triangle as easily; the lessons do not
-   need it.
+   domain. The method handles a $k$ per triangle as easily, which the capstone
+   of this course uses for a spreader of two materials.
 3. **Two-dimensional cross-sections.** The pipe is long, so its temperature
    depends on the position in the cross-section only, and heat flows are per
    metre of length.
@@ -129,8 +129,10 @@ triangles, which is constant per triangle and only first-order accurate.
 
 ### What to expect under refinement
 
-For a smooth solution and a mesh of size $h$ (the longest side of a triangle)
-whose triangles do not degenerate, linear elements have an error of order
+For a smooth solution and a mesh of size $h$ (the longest side of a triangle,
+here and in the figures and tables of the refinement, not the convection
+coefficient of the boundary conditions) whose triangles
+do not degenerate, linear elements have an error of order
 $h^2$ in the temperature (the $L^2$ norm) and of order $h$ in its gradient (the
 $H^1$ seminorm). A slender triangle with an angle near $180°$ spoils the
 gradient; the angles and the radius ratio $2r_{\mathrm{in}}/r_{\mathrm{out}}$
@@ -357,7 +359,7 @@ two to thirty-two layers" evidence="pipe fig-fem-convergence"}
 ```{python}
 #| label: fig-fem-convergence
 #| echo: false
-#| fig-cap: "Linear elements converge as expected: the temperature error falls with the square of the mesh size and the gradient error in proportion to it (top), and the pipe's heat loss from the residual falls with the square of the mesh size, the flux from the gradient only in proportion to it (bottom)."
+#| fig-cap: "Linear elements converge as expected: the temperature error falls with the square of the mesh size and the gradient error in proportion to it (top), and the pipe's heat loss from the residual falls with the square of the mesh size, the flux from the gradient only in proportion to it (bottom). The h of the axis is the mesh size, not the convection coefficient."
 #| fig-alt: "Two stacked log-log panels against the mesh size h. Top: the L2 error, solid with circles, parallel to a dotted reference labelled slope 2; the H1 error, dashed with squares, parallel to a dotted reference labelled slope 1. Bottom: the relative error of the heat loss from the residual, solid with circles, near the slope-two reference; from the gradient, dashed with squares, parallel to the slope-one reference and far above."
 #| fig-status: simulated
 result.show("fig-fem-convergence")

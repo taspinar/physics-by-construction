@@ -1,9 +1,9 @@
 ---
 title: "Newton’s laws as a first-order system"
 description: >-
-  Forces as functions of the state, Newton's second law as a stepper that the
-  rest of the course reuses, and a fall with linear drag checked against its
-  exact solution.
+  Forces as functions of the state, Newton's second law behind a stepping
+  interface that most of the course reuses, and a fall with linear drag checked
+  against its exact solution.
 lesson:
   id: newtons-laws
   strand: mechanics
@@ -14,7 +14,7 @@ lesson:
   methods: [simulation]
   outcomes:
     - Express a force as a function of the state and step Newton's second law
-    - Reuse one stepper for every system of the course
+    - Step different systems through one stepping interface
     - Check a fall with linear drag against its exact solution
   related: []
   format: 2
@@ -479,7 +479,8 @@ The same functions run a motion in a plane; only the vectors have two
 components. The particle is thrown from the ground with a horizontal and an
 upward velocity, with $y$ upward so that $\mathbf{g}$ is `[0, -g]`, and the
 loop stops at the first state below the ground. For comparison the cell also
-evaluates the drag-free motion, the parabola of the first lesson.
+evaluates the drag-free motion, a parabola: each component follows the first
+lesson's formula for a constant acceleration.
 
 ```{python}
 #| echo: false
@@ -661,8 +662,8 @@ The period is `{python} result["period"]` s and the simulation ends at
 The particle comes back further out than it started, and the excursion keeps
 growing in later periods. Explicit Euler uses the rates at the start of the
 step for the whole step, and on an oscillation that feeds energy in at every
-step; the harmonic oscillator lesson derives by how much. That lesson and the
-numerical integrators lesson introduce the steppers that avoid the growth.
+step; the harmonic oscillator lesson derives by how much. The numerical
+integrators lesson then introduces the steppers that avoid the growth.
 They plug into the same `simulate` through its `step` argument.
 :::
 :::

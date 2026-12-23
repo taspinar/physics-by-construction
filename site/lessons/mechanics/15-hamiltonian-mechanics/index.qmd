@@ -44,10 +44,14 @@ A simulation of the Solar System runs for millions of years, and a simulation
 of a pendulum for a few thousand swings, and the question is the same: does
 the energy stay where it should? The numerical-integrators lesson found that
 two methods of the same order differ in this, one losing or gaining energy
-without end and one keeping it inside a band. The Lean lesson on symplectic
-Euler proved why for the harmonic oscillator, with a quantity that each step
-leaves exactly unchanged. Both were about one force, a spring, where the
-algebra closes. This lesson asks what is behind the property in general.
+without end and one keeping it inside a band. For the harmonic oscillator the
+reason is proved in [What symplectic Euler
+conserves](../../lean/03-what-symplectic-euler-conserves/index.qmd): each step
+leaves a certain quantity exactly unchanged. That is a lesson of the formal
+proofs, written in the language Lean and checked by a machine; only its result
+is used here, and "the Lean lesson" below means that one.
+Both lessons were about one force, a spring, where the algebra closes.
+This lesson asks what is behind the property in general.
 
 The answer is a geometric one. Describe the state not by the position and the
 velocity but by the position and the momentum, so that the motion is a flow of
@@ -116,7 +120,10 @@ $$
 $$
 
 a pair of first-order equations whose state $(q, p)$ is a point of the **phase
-space**. For one degree of freedom this is a plane, and every motion is a
+space**. The earlier lessons drew the velocity in place of the momentum. For
+one body of fixed mass the two differ by a constant factor, so a ratio of areas
+is the same in both, and the figures below use the velocity.
+For one degree of freedom this is a plane, and every motion is a
 curve in it: the curves of the oscillator are the ellipses of the earlier
 lessons, and the curves of the pendulum are closed loops for swinging and
 open lines for going over the top.

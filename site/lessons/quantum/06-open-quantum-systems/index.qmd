@@ -104,8 +104,9 @@ $$
 
 The diagonal holds the **populations**; the off-diagonal **coherence**
 $\rho_{eg}$ carries the phase between the two states, which interference
-needs. The **Bloch vector** $(x, y, z)$ of the spin lesson describes every
-qubit state: its eigenvalues are $(1 \pm r)/2$ with $r$ its length, so
+needs. The **Bloch vector** $(x, y, z)$ extends the spin direction of the spin
+lesson to every qubit state: the eigenvalues of $\rho$ are $(1 \pm r)/2$
+with $r$ its length, so
 $\rho$ is positive exactly when the vector lies in the unit ball, pure on
 its surface and fully mixed at its centre.
 
@@ -179,14 +180,14 @@ $\rho$ into a vector turns it into $\dot{\mathbf r} = G\mathbf r$, with a
 $4\times4$ **generator** $G$. Every integrator of this lesson is then a
 matrix $M$ that advances one step:
 
-The three are those of the numerical integrators lesson of the mechanics
-course, where the order of a method is introduced:
-
 - **explicit Euler**, $M = 1 + \Delta t\,G$, of order one;
 - **the classical Runge-Kutta method**, the Taylor polynomial of
   $e^{\Delta t\,G}$ up to the fourth power of $\Delta t\,G$, of order four;
-- **the exponential integrator**, $M = e^{\Delta t\,G}$, exact for a
-  constant $G$.
+- **the exponential integrator**, $M = e^{\Delta t\,G}$, exact for a constant
+  $G$.
+
+The first two, and the order of a method, come from the numerical integrators
+lesson of the mechanics course; the exponential integrator is new here.
 
 The trace of $G\mathbf r$ is zero for every $\rho$, since the trace of a
 commutator and of each dissipator term vanishes. Each of the three steps is

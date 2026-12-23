@@ -413,8 +413,7 @@ both read from the area under each pulse. The reflection inverts the pulse,
 because glass is the denser medium. The power balances:
 $r^2 + (n_2/n_1)\,t^2 =$ `{python} result["flux-balance"]`.
 
-The opening asked how much the light bends and how much of it is reflected.
-It bends by Snell's law, which follows from nothing more than the shortest
+The light bends by Snell's law, which follows from nothing more than the shortest
 time of travel: the straw looks broken because the light from its lower part
 leaves the water bent away from the normal, and the eye traces it back along a
 straight line to a point higher than the straw. What is reflected follows

@@ -347,7 +347,7 @@ non-conservative one looks wrong: it is a clean jump between the right
 states, in the wrong place. The data are simulated on two hundred cells, and
 the reference is the exact solution of the Riemann problem.
 
-Back to the flood model of the opening. A scheme written as differences of
+A scheme written as differences of
 face fluxes cannot lose water: its budget closes to round-off on every run,
 for every kind of end. The same structure fixes the speed of a shock, which
 the non-conservative scheme gets wrong on every grid. Whether a run is stable,

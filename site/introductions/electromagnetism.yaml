@@ -71,8 +71,9 @@ order:
     The course builds from fields and forces to induction, waves, and
     devices. {slot:EM1} starts with charges at rest,
     and {slot:EM2} lets a charge move through the fields, which is also
-    where the integrators of {sequence:mechanics} meet a force that depends
-    on the velocity. {slot:EM3} adds the law that ties a changing magnetic
+    where the integrators of {sequence:mechanics} meet a force that turns the
+    velocity without changing the speed.
+    {slot:EM3} adds the law that ties a changing magnetic
     field to a voltage, and {slot:EM4} completes the set: with Maxwell's
     curl equations the fields carry themselves through space as light,
     which links the course to {sequence:waves}.

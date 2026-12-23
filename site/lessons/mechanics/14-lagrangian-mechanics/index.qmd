@@ -42,7 +42,7 @@ lesson_header()
 
 A bead slides on a wire bent into a curve, a bob swings on a rod, two masses
 are tied by springs. Newton's second law applies to every one of them, but in
-the form of the first lesson it needs the forces, and some of those are
+the form of the Newton's laws lesson it needs the forces, and some of those are
 forces nobody chooses: the push of the wire on the bead, the tension in the
 rod. They are whatever it takes to keep the motion on the curve, and they
 depend on the motion. The pendulum of the energy lesson avoided them by
@@ -93,8 +93,9 @@ goes wrong when it does not hold.
 
 Let the configuration of a system be given by the **generalised coordinates**
 $q_1, \dots, q_n$, and write $\dot q_i$ for their rates of change. The
-**Lagrangian** is the kinetic energy minus the potential energy, as a function
-of the coordinates and their rates,
+**Lagrangian** is the kinetic energy, written $T$ here and $K$ in the energy
+lesson, minus the potential energy, as a function of the coordinates and their
+rates,
 
 $$
 L(q, \dot q) = T(q, \dot q) - U(q),
@@ -436,8 +437,8 @@ start" evidence="double-pendulum-check"}. That removes the caveat of the
 previous lesson: its equations were checked by the linear modes and the energy,
 and now also by an independent derivation, the nonlinear terms included.
 
-The procedure answers the question of the opening. From one function of the
-energies it gave the equations of every system here with no force of
+From one function of the energies the procedure gave
+the equations of every system here with no force of
 constraint in them: the pendulum without the tension of its rod, the springs,
 the planet in the coordinates that fit it, and the double pendulum, in whose
 closed form of the previous lesson it found nothing wrong. It found nothing

@@ -79,8 +79,7 @@ way. For each stub it requires a module of the library, in
 `lean/PhysicsByConstruction/Exercises/`, with the same name and the same
 theorem statements, and a proof without `sorry` that it compiles and audits
 like every other proof. A stub without a solution, or with a statement that
-differs from its solution's, fails the check (the decision record on exercise
-stubs is [ADR 011]{.given}).
+differs from its solution's, fails the check.
 
 So on this page a stub is shown in a box marked **not verified**, because it
 proves nothing, and a solution is shown like any proof of the project, read

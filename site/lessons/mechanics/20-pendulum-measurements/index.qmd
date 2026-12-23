@@ -2,7 +2,7 @@
 title: "Pendulum measurements lab"
 description: >-
   A pendulum recorded by a rotary encoder at five lengths, in air and with a
-  paper baffle, against the pendulum of the harmonic-oscillator,
+  paper baffle, against the models of the harmonic-oscillator,
   energy-conservation and resonance lessons: the period against amplitude
   with the exact correction, the period against length with the spread of
   repeated trials as its uncertainty, and the damping law tested on trials
@@ -40,12 +40,14 @@ result = experiment.run()
 lesson_header()
 ```
 
-Three lessons of this course described the pendulum. The harmonic-oscillator
-lesson treated it at small angles, where it swings with the period
-$2\pi\sqrt{L/g}$ whatever its amplitude. The energy-conservation lesson
-found its exact period, which grows with the amplitude. The resonance lesson
-added a drag proportional to the velocity, under which the amplitude decays
-exponentially at a fixed rate. Each model was checked against its own
+Three lessons of this course hold the parts of a pendulum's motion. The
+harmonic-oscillator lesson gave the motion of a mass on a spring, with a period
+that does not depend on the amplitude. The energy-conservation lesson showed
+that a pendulum is that oscillator at small angles, with the period
+$2\pi\sqrt{L/g}$, and found its exact period, which grows with the amplitude.
+The resonance lesson added to the oscillator a drag proportional to the
+velocity, under which the amplitude decays exponentially at a fixed rate.
+Each model was checked against its own
 simulations, and none against a pendulum.
 
 This lab does that, with records someone else made and published. In a
@@ -146,8 +148,9 @@ cycle gives the same $T_0$, whatever its amplitude.
 ### A real pendulum and its effective length
 
 A real pendulum is a body, not a point on a massless rod. For a body of
-mass $m$ whose centre of mass lies a distance $d$ below the axis, with
-moment of inertia $I$ about the axis, the torque of its weight gives
+mass $m$ whose centre of mass lies a distance $d$ below the axis, with moment
+of inertia $I$ about the axis, the torque of its weight gives, by the second
+law for rotation of the rotational-motion lesson,
 $I\ddot\theta = -m g d \sin\theta$. That is the point mass's equation with
 
 $$
@@ -157,8 +160,8 @@ $$
 the **effective length**: the length of the simple pendulum with the same
 period. Everything above holds for the body with $L_\text{eff}$ in place of
 $L$, including the exact period. For a point mass $L_\text{eff} = d$. For a
-body of moment of inertia $I_c$ about its own centre of mass, the
-parallel-axis theorem gives $I = I_c + m d^2$, so
+body of moment of inertia $I_c$ about its own centre of mass, the parallel-axis
+theorem of that lesson gives $I = I_c + m d^2$, so
 $L_\text{eff} = d + I_c/(m d)$: always longer than $d$, by an amount that
 shrinks with $d$. Compared with a stated length to the bob, other parts can
 act either way: parts that turn on the axis itself add to $I$ but not to
@@ -562,7 +565,7 @@ trials'.
 
 ### What the lab shows
 
-The pendulum of the three earlier lessons survives the test where its
+The pendulum built from the three earlier lessons survives the test where its
 assumptions hold and shows its limits where they do not. For the shortest
 pendulum the exact period removes nearly all of the amplitude dependence of
 the measured period, as the energy-conservation lesson says it should, and

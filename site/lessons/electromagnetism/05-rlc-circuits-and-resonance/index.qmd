@@ -75,9 +75,12 @@ the width, and in the phase.
 ### The circuit equation
 
 Going once around the loop, the voltages across the three elements add up to
-the voltage of the source (Kirchhoff's voltage law). Across the inductor the
-voltage is $L\,di/dt$, by the induced electromotive force of the induction
-lesson; across the resistor $Ri$; across the capacitor $q/C$. With
+the voltage of the source (Kirchhoff's voltage law). Across the resistor it is
+$Ri$ and across the capacitor $q/C$. For the inductor, take up what the
+induction lesson left out: the flux that the current of a loop sends through
+the loop itself. In a coil that flux is the point. It is proportional to the
+current, $Li$, and Faraday's law makes its change a voltage $L\,di/dt$ against
+the change. With
 $i = dq/dt$,
 
 $$
@@ -130,8 +133,9 @@ three forms:
 ### Phasors and impedance
 
 For a source $V\cos\omega t$, write it as the real part of $Ve^{j\omega t}$
-($j$ is the imaginary unit of electrical engineering). After the transient
-the current is the real part of $Ie^{j\omega t}$, and each derivative becomes
+($j$ is the imaginary unit of electrical engineering). After the transient the
+current is the real part of $Ie^{j\omega t}$, with $I$ the complex amplitude of
+the resonance lesson and $j$ for its $i$, and each derivative becomes
 a factor $j\omega$. The equation becomes algebra:
 
 ::: {.equation-pair}
@@ -166,7 +170,8 @@ $$
 $$
 :::
 
-exactly, for any $Q$. The capacitor voltage $|I|/(\omega C)$ peaks a little
+exactly, for any $Q$; the resonance lesson found this width for weak damping.
+The capacitor voltage $|I|/(\omega C)$ peaks a little
 below $\omega_0$, at $\omega_0\sqrt{1 - 1/(2Q^2)}$, where it is about $Q$
 times the source voltage. And $Q$ is also $2\pi$ times the energy stored in
 the circuit over the energy the resistor turns into heat per cycle at
@@ -370,8 +375,8 @@ for about $Q/\pi$ cycles before its energy falls by $e^{-2}$.
   change with voltage; the resonance then depends on the amplitude, and the
   phasor method no longer applies.
 - **No measurement.** The simulation is checked against closed forms, not
-  against a real circuit; the measured-data lab of this course compares the
-  model with measurements, including the resistance of the components.
+  against a real circuit; the RLC circuit measurements lab of this course
+  compares the model with measurements, including the resistance of the components.
 
 ::: {.exercise .self-check}
 A series RLC circuit is driven at its natural frequency. You double the

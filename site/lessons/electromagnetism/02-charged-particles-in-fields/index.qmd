@@ -131,9 +131,9 @@ both $q$ and the sense of the turn change sign together.
 ### The Boris pusher
 
 The pusher keeps the position at whole steps and the velocity half a step
-later, as velocity Verlet of the numerical integrators lesson does, a scheme
-also called leapfrog. A step of length
-$\Delta t$ is
+later, a staggered form called leapfrog. Without a magnetic field it gives the
+same positions as the velocity Verlet of the numerical integrators lesson,
+which keeps both at whole steps. A step of length $\Delta t$ is
 
 1. half a kick by the electric field: $\mathbf{v}^- = \mathbf{v}_{n-1/2} + \tfrac{q}{m}\mathbf{E}\,\tfrac{\Delta t}{2}$;
 2. a rotation of $\mathbf{v}^-$ about $\mathbf{B}$ to $\mathbf{v}^+$, with
@@ -352,7 +352,7 @@ figure shows. The electron turns faster and on smaller arcs, yet in the same
 time it covers the same distance along $x$: the drift depends on the fields
 alone, not on the charge or the mass.
 
-The three questions of the opening have their answers. A proton in a field of
+A proton in a field of
 a tesla turns at $qB/m$ on a circle of $mv/(qB)$, whatever its speed; an
 electric field across the magnetic one moves the centre of every circle at
 $E/B$, the same way for both signs of charge; and a pusher whose magnetic step

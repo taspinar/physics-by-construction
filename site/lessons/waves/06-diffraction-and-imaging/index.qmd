@@ -57,7 +57,8 @@ afterwards. The lesson then turns to what diffraction does to an instrument:
 it sets the smallest angle a telescope can separate and the closest
 wavelengths a grating can tell apart. A measured pattern comes at the end of
 the course, in the Lycopodium diffraction lab: the halo of a laser beam
-behind a layer of spores, whose rings give the size of the spores.
+behind a layer of spores, whose rings scale with the wavelength as this lesson
+predicts.
 
 ## Assumptions
 

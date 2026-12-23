@@ -101,8 +101,7 @@ the theorems that carries each one:
 7. **The facts are algebraic.** No derivative appears in either statement.
    That the position formula solves $\ddot x = a$ is the content of the
    kinematics lesson, taken here as a hypothesis, and what the energy does
-   in continuous time is the content of the harmonic oscillator lesson. Both
-   are candidates for later lessons.
+   in continuous time is the content of the harmonic oscillator lesson.
 
 ## What a Lean theorem says {#explanation}
 
@@ -466,8 +465,7 @@ size, doubles" evidence="energy-factor"}
 The figure repeats the comparison for three time steps. For each it
 runs the simulation over three periods and computes the theorem's energy,
 the factor per step raised to the number of steps, times the energy at the
-start; these are the lines of its drawing that compute, and the rest, which
-sets out the plot, is behind the Figure source link under the figure.
+start.
 
 ```{python}
 #| echo: false

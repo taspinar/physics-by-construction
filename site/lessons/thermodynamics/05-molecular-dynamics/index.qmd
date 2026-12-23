@@ -331,8 +331,8 @@ attractive well. The pressure from the virial is above that of an ideal gas at
 the same density and temperature, so at this temperature, above the depth of
 the well, the repulsive cores dominate the interaction term.
 
-Both conditions of the opening hold for this fluid: velocity Verlet keeps its
-energy to a bounded error of second order, and the motion shares the energy
+For this fluid velocity Verlet keeps the energy to a bounded error
+of second order, and the motion shares the energy
 equally between light and heavy particles. Its averages therefore mean what
 thermodynamics says they mean, and the pressure follows from the motion
 alone, with no wall to push on.

@@ -73,14 +73,16 @@ order:
   - >-
     The lessons begin with the smallest working simulation and add one
     difficulty at a time. {slot:M1} and {slot:M2} fix the vocabulary and the
-    one stepper that the rest of the course reuses. {slot:M3} is the first
+    one stepping interface that most of the course reuses. {slot:M3} is the first
     motion with no exact answer to compare with, so it is where checking by
     limiting cases and by convergence is learnt; {slot:M4} supplies the test
     system that every integrator is held to afterwards.
   - >-
     Only then does the course compare the integrators ({slot:M5}) and use
-    energy and momentum as tests ({slot:M6}, {slot:M7}), because those tests
-    are what lets you say which method to believe. {slot:M8} puts the tools
+    energy as the test that separates them ({slot:M6}), because that test is
+    what lets you say which method to believe. {slot:M7} adds a conservation
+    law that every method of the course keeps, and so shows what such a check
+    cannot tell. {slot:M8} puts the tools
     together on the problem that gave the subject its shape. The lessons
     that follow stretch the same tools: chaos and bifurcations ({slot:M9},
     {slot:M14}), the same mechanics written from energies ({slot:M10},
@@ -117,7 +119,8 @@ capstone:
     against, and every tool of the earlier lessons put to use.
   - >-
     Two later lessons carry the same orbit further. {slot:M13} removes the
-    exact solution and keeps only the conserved quantities as a check, and
+    exact solution and trusts the simulation by its two-body limit, its
+    conserved quantities, and a periodic orbit that must close, and
     {slot:M16} sets a calculation beside the measured signal of two
     black holes spiralling together, saying at each step what was processed
     and what the comparison does and does not establish.
@@ -130,7 +133,9 @@ next:
     many-body code and chaos in {slot:AST1}, and the gravitational-wave
     strain in {slot:AST6}. Choose among {sequence:thermodynamics}, {sequence:waves},
     {sequence:electromagnetism}, {sequence:quantum}, {sequence:astrophysics},
-    and {sequence:materials} by the system you want to understand.
+    and {sequence:materials} by the system you want to understand;
+    {sequence:fluids} is best read after {sequence:thermodynamics}, whose
+    random walks its first lesson takes up.
   - >-
     If you would rather ask how a law can be found from data, continue with
     {sequence:law-discovery}, which uses the oscillator, the energy, and the

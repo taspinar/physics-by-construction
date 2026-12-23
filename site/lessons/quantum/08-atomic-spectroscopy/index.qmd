@@ -59,9 +59,9 @@ Sky Survey (SDSS). Young, hot stars in the galaxy ionise the hydrogen around
 them; when electrons fall back, the gas glows in hydrogen's lines and in the
 lines of oxygen, nitrogen, sulphur, neon, and argon. Does one constant
 describe the four hydrogen lines in the spectrum, as the level model
-says? How well does the spectrum know that constant? And when the galaxy
-moves away from us and shifts every line, how can one tell the motion from
-the atom?
+says? How well does the spectrum know that constant? And when every line of a
+distant galaxy arrives shifted to the red, how can one tell the shift from the
+atom?
 
 ## The spectrum {#first-look}
 
@@ -72,7 +72,7 @@ follow with the measurement below.
 ```{python}
 #| label: fig-spectrum
 #| echo: false
-#| fig-cap: "The light of a starburst galaxy is a sloping continuum of starlight with narrow bright lines on it: the four Balmer lines of hydrogen and the forbidden lines of other elements, all shifted to the red by the galaxy's motion."
+#| fig-cap: "The light of a starburst galaxy is a sloping continuum of starlight with narrow bright lines on it: the four Balmer lines of hydrogen and the forbidden lines of other elements, all shifted to the red by the same factor."
 #| fig-alt: "Line plot of flux density on a log scale against wavelength. A continuum falls gently from the blue end to the red end; many narrow spikes rise above it, the tallest near the middle and a group of them in the red half. Labels name four hydrogen lines and three lines of other elements. A few crosses mark masked pixels near the red end."
 #| fig-status: calibrated
 #| fig-dataset: sdss-balmer-spectrum
@@ -174,9 +174,11 @@ spectrum each group is one line.
 ### Redshift, and why it hides the Rydberg constant
 
 The galaxy recedes from us, and every wavelength arrives stretched by the
-same factor: $\lambda_\mathrm{obs} = (1 + z)\,\lambda_\mathrm{rest}$, with
-$cz$ close to the speed of recession when $z$ is small. For the hydrogen
-lines that gives
+same factor: $\lambda_\mathrm{obs} = (1 + z)\,\lambda_\mathrm{rest}$, with $cz$
+close to the speed of recession when $z$ is small. The cause is the expansion
+of space while the light is on its way, the subject of the cosmic expansion
+lesson; at the small $z$ of this galaxy it can be read as a speed of recession.
+For the hydrogen lines the common factor gives
 
 $$
 \frac{1}{\lambda_{\mathrm{obs},n}} = \frac{R_\mathrm{H}}{1 + z}\left(\frac14 - \frac1{n^2}\right):
@@ -290,10 +292,10 @@ data_card("sdss-balmer-spectrum")
 The sample holds the `{python} result["pixels"]` pixels of the spectrum,
 each line of the SDSS file unchanged. The card labels it a calibrated
 observation: the pipeline calibrated the flux on standard stars and the
-wavelengths on arc lamps and sky lines. The spectrum is public domain under
-the current SDSS data policy, by the owner's decision recorded on the card
-that this policy governs over an older non-commercial clause of SDSS
-Classic. As SDSS asks: *Funding for the SDSS and SDSS-II has been provided
+wavelengths on arc lamps and sky lines. The spectrum is public domain under the
+current SDSS data policy; the data card records how an older clause of SDSS
+Classic was weighed. As SDSS asks:
+*Funding for the SDSS and SDSS-II has been provided
 by the Alfred P. Sloan Foundation, the Participating Institutions, the
 National Science Foundation, the U.S. Department of Energy, the National
 Aeronautics and Space Administration, the Japanese Monbukagakusho, the Max

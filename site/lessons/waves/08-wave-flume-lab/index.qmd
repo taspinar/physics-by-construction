@@ -46,7 +46,8 @@ The wave equation of the first lesson of this course sends every wave at the
 same speed. The second lesson showed that a grid does not: a scheme on a grid
 is dispersive, and its short waves fall behind. Water is dispersive by
 nature. A wave on water of finite depth travels at a speed that depends on its
-length, and the energy of a wave train travels at yet another speed. This lab
+length, and the energy of a wave train travels at yet another speed, the group
+velocity. This lab
 puts that to a measurement.
 
 The measurement is a regular wave in a laboratory flume at Aalborg University,
@@ -100,7 +101,8 @@ $\omega = \sqrt{g h}\,k$: every frequency has the speed $\sqrt{g h}$, and the
 surface obeys the wave equation of the first lesson with that speed. For a
 short wave, $k h \gg 1$, $\tanh(kh) \approx 1$ and $\omega^2 = g k$: the depth
 no longer matters. Between the two the phase speed of a crest and the group
-speed of the energy are
+speed of the energy, the group velocity $\mathrm{d}\omega/\mathrm{d}k$ at which
+the packet of the second lesson travelled on its grid, are
 
 ::: {.equation-pair}
 $$
@@ -437,7 +439,7 @@ once with the wave equation, which delays it by
 measured there. The three solvers' records at the fifth gauge are compared in
 the same way, interpolated to the measurement's samples; they are in the
 comparator below the figure and in the table after it, not in the static
-figure, which keeps the page light. A solver whose run ended inside the window
+figure. A solver whose run ended inside the window
 would be left out; all three cover it.
 
 ```{python}

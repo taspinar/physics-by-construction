@@ -147,9 +147,10 @@ $\tfrac12 k_B T$ of kinetic energy per disc. Discs have an area, so
 the centres of $N$ of them are confined to less room than their box suggests,
 and the pressure is higher. Kinetic theory writes the pressure of a dilute gas
 as a series in the density, $P = n k_B T\,(1 + B_2\,n + \dots)$, with the
-second virial coefficient $B_2 = \tfrac12\int (1 - e^{-u/k_B T})\,\mathrm d^2 r$
-for a pair of discs with the interaction energy $u$ at the distance $r$ of
-their centres. That series is quoted here, not derived. For hard discs of
+second virial coefficient
+$B_2 = \tfrac12\int (1 - e^{-u/k_B T})\,\mathrm d^2 s$ for a pair of discs with
+the interaction energy $u$ at the distance $s$ of their centres.
+That series is quoted here, not derived. For hard discs of
 radius $r$, $u$ is infinite when the centres are closer than $2r$ and zero
 beyond, so the integrand is one inside a circle of radius $2r$ and zero
 outside, and $B_2 = \tfrac12\pi(2r)^2 = 2\pi r^2$. With $n = N/A$ the first
@@ -251,8 +252,8 @@ about one run's spread below $1 + 2\varphi$, mostly because of the time step,
 and a check of a few standard errors fails or passes with the sample, not with
 the physics.
 
-A simpler tolerance, the one the later lessons of the thermodynamics course
-use, is four standard errors of six runs: chance alone exceeds it in about one
+A simpler tolerance, the one the next three lessons use, is
+four standard errors of six runs: chance alone exceeds it in about one
 case in a hundred for one comparison, where a Gaussian error would do so in one
 case in fifteen thousand. It treats the theory as the model's exact value and
 needs no allowance, which suits a quantity the model has no reason to miss;
@@ -424,8 +425,8 @@ the speeds of all discs of the twelve runs, which is allowed for a picture and
 not for the standard error, since the discs of one run are not independent
 (the sixth assumption).
 
-So the opening question has its answer in this model. No rule mentions a
-pressure or a curve of speeds, yet many collisions turn one speed into the
+No rule of this model mentions a pressure
+or a curve of speeds, yet many collisions turn one speed into the
 Maxwell distribution, and the impulses on the walls add up to the pressure of
 kinetic theory within the stated tolerance, which is tight enough to see the
 area the discs take up.

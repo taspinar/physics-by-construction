@@ -780,7 +780,7 @@ amplitude gives for the mass of the planet. The lesson does not need it; it
 shows only the motion that the method measures.
 :::
 
-So the question of the opening has its answer. The exact orbit closes because
+The exact orbit closes because
 the inverse-square force conserves a third quantity, the eccentricity vector,
 which holds the perihelion in place; the energy and the angular momentum
 alone would allow a rosette. A simulation keeps the orbit closed only as

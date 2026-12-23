@@ -310,10 +310,8 @@ lesson's modulus, at every stress $S < 700\ \mathrm{MPa}$. The offset line is th
 fitted line moved to the right by the largest offset, $0.2\,\%$ of strain.
 In the upper panel each line is drawn only below $1000\ \mathrm{MPa}$, just
 under the top of the plot, and the offset line only above zero stress; this
-limits what is shown, not what is computed. These are the lines of the
-drawing that compute what is plotted and limit what is drawn, and the line
-that returns the figure; the rest of it sets out the plot and is behind the
-link to the full function:
+limits what is shown, not what is computed. The lines that compute what is
+plotted:
 
 ```{python}
 #| echo: false

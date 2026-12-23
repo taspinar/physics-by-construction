@@ -430,8 +430,8 @@ the zero-order plate stays above `{python} result["zero-worst"]`, while the
 multi-order plate reaches `{python} result["multi-worst"]`: the opposite circular
 state. A multi-order plate works only near its design wavelength.
 
-The sunglasses of the opening behave as the matrices say. Two crossed pairs
-go dark because the second passes only the part of the field along its axis,
+Two crossed pairs of sunglasses go dark
+because the second passes only the part of the field along its axis,
 and the first left none there. A third pair between them, turned halfway,
 passes half of what reaches it, and the light it passes has a part along the
 last axis again: a quarter of the light that left the first pair gets through,

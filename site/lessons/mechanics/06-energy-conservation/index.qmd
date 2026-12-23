@@ -48,8 +48,8 @@ shrinks. Most forces have no exact solution, and the pendulum is the
 simplest of them. Let the angle grow beyond a few degrees and the restoring
 force is no longer proportional to the displacement, the period depends on
 the amplitude, and no combination of elementary functions gives the angle as
-a function of time. A clock, a swing, and the escapement of a watch are
-pendulums of this kind. The question of the lesson is how to trust a
+a function of time. A pendulum clock and a swing are pendulums of this kind.
+The question of the lesson is how to trust a
 simulation of a motion that nothing can be compared with.
 
 What can be compared is the **energy**. For a force that depends on the

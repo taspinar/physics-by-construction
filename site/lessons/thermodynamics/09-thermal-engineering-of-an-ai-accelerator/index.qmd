@@ -96,8 +96,9 @@ at least the clearance apart and from the edges.
 ### The model and its assumptions
 
 The spreader is described by the temperature $T(x, y)$ of its middle plane.
-Per unit area it stores heat as $\rho c t$, conducts it sideways as $k t$,
-and gives it to the coolant through the resistance below its middle plane:
+With $t$ the thickness of the spreader, it stores heat per unit area as
+$\rho c t$, conducts it sideways as $k t$, and gives it
+to the coolant through the resistance below its middle plane:
 
 $$
 \rho c t\,\frac{\partial T}{\partial t}
@@ -108,7 +109,9 @@ $$
 R_\mathrm{base} = \frac{t}{2k} + R_\mathrm{lid\text{-}plate} + \frac{1}{h},
 $$
 
-with $q''(x, y)$ the heat flux of the dies. Its assumptions:
+with $q''(x, y)$ the heat flux of the dies. Only in the derivative
+$\partial T/\partial t$ is $t$ the time; everywhere else in the two equations
+it is the thickness. The assumptions of the model:
 
 1. **A thin plate.** The temperature varies across the plate's area, and its
    variation through the thickness is summarised by the middle plane.
@@ -137,8 +140,10 @@ with $q''(x, y)$ the heat flux of the dies. Its assumptions:
 
 The weak form of the plate equation is that of the lesson on finite elements
 with two
-new terms, and both are the mass matrix $M_{ij} = \int c\,\phi_i\phi_j\,dA$:
-with $c = \rho c t$ it stores heat, with $c = 1/R_\mathrm{base}$ it hands heat
+new terms, and both are the mass matrix $M_{ij} = \int c\,\phi_i\phi_j\,dA$,
+whose $c$ is a coefficient per area and not the specific heat, the $c$ inside
+$\rho c t$: with $c = \rho c t$ it stores heat, with
+$c = 1/R_\mathrm{base}$ it hands heat
 to the coolant at every point of the plate, as a convective edge does along
 a boundary. The system is
 

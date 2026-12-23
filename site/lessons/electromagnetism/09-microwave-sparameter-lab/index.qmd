@@ -122,7 +122,9 @@ $$
 L = -10 \log_{10} |S_{21}|^2 = -20 \log_{10} |S_{21}|,
 $$
 
-the same number written either way. A pad of exactly [3 dB]{.given} passes half the
+the same number written either way. This $L$ is a loss in decibels, not the
+inductance that has the same letter further down. A pad
+of exactly [3 dB]{.given} passes half the
 power and $1/\sqrt{2}$ of the amplitude. The common slip is to take ten
 times the logarithm of the amplitude, which halves every loss.
 
@@ -163,7 +165,8 @@ $$
 :::
 
 The pad is matched, $S_{11} = 0$, when $R_\text{series} = Z_0 (k-1)/(k+1)$
-and $R_\text{shunt} = 2 Z_0 k/(k^2 - 1)$ with $k = 10^{L/20}$. The
+and $R_\text{shunt} = 2 Z_0 k/(k^2 - 1)$ with $k = 10^{L/20}$, where $L$ is the
+loss in decibels of the pad and not the inductance of its arms. The
 reference planes of the calibration need not be at the resistors: there
 may be a length of line between each plane and the pad. The waveguide lesson
 gave a guided wave the factor $e^{-j\beta z}$; a line with no cut-off
@@ -462,13 +465,14 @@ or in the calibration.
 As in the lab on real RLC circuit measurements, the first lab of this
 course, the residuals are smooth, and the standard errors of the fit table
 are not uncertainties. They assume that the residuals at different
-frequencies are independent. The last column of the residuals table checks it: the residuals at
+frequencies are independent. The column of the neighbour correlation in the
+residuals table checks it: the residuals at
 neighbouring frequencies correlate at `{python} result["correlation-low"]`
 to `{python} result["correlation-high"]`, far from zero. A residual that
 moves smoothly with frequency counts as `{python} result["coax-points"]`
 independent samples in the standard error when the data hold far fewer
 independent pieces of information, so the standard errors are too small, and the lab does not use them as
-uncertainties. The correlation of the last column is averaged over the four
+uncertainties. That correlation is averaged over the four
 sequences of residuals of each fit, the real and imaginary parts of
 $S_{11}$ and $S_{21}$:
 

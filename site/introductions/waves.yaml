@@ -102,10 +102,11 @@ method:
     the analytic mode frequencies, Snell's law, Malus's law, or the zeros
     of a diffraction pattern.
   - >-
-    In {slot:W6} and in the labs the method extends to inference. A fit
-    is first tested on synthetic data whose true values are known, so that
-    its stated errors can be trusted before it meets a real record, and a
-    lesson says plainly what the data cannot decide. None of the lessons of
+    In {slot:W6} the method extends to inference: a fit is first tested on
+    synthetic data whose true values are known, so that its stated errors can
+    be trusted. The labs then meet real records, state where their
+    uncertainties come from, and say plainly what the data cannot decide. None
+    of the lessons of
     this course uses an artificial-intelligence agent.
 
 capstone:

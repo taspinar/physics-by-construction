@@ -45,9 +45,9 @@ A radio picks one station out of thousands by tuning a circuit until it answers
 to that frequency alone, and a bridge, a building, and the atoms of a gas
 in a field all answer most strongly to a rhythm of their own. The same equation
 describes them: an oscillator with some friction, driven by a force that varies
-sinusoidally in time. The question of the lesson is what such a system does in
-the long run, how much it moves, at what delay behind the push, and how sharply
-it prefers one rhythm over the others.
+sinusoidally in time. What does such a system do in the long run: how much does
+it move, at what delay behind the push, and how sharply does it prefer one
+rhythm over the others?
 
 The equation is linear, so it has a closed form, and the simulated response
 over a whole range of driving frequencies is compared with it: the resonance
@@ -63,8 +63,8 @@ goes wrong when it does not hold.
    same frequency. A spring that stiffens or softens with the stretch bends the
    resonance curve and can make it jump between two amplitudes; that jump is
    not treated in this course.
-2. **Linear drag.** The damping force is proportional to the velocity, as in the
-   drag lesson at low speed. Friction of another kind, such as dry friction or
+2. **Linear drag.** The damping force is proportional to the velocity, as in
+   the Newton's laws lesson. Friction of another kind, such as dry friction or
    quadratic drag, changes the shape of the peak and the closed form no longer
    holds.
 3. **A sinusoidal force of fixed amplitude.** The driving force is
