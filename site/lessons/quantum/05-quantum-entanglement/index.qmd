@@ -92,8 +92,8 @@ directions are the same.
 
 The joint probability of Alice's outcome $a$ and Bob's outcome $b$ is
 $p(a,b) = \langle\Psi^-|P_a(\alpha)\otimes P_b(\beta)|\Psi^-\rangle$, with
-the projectors of the spin lesson. The singlet has the same form along
-every axis, so only the angle between the two settings matters, and the
+the projectors of the spin lesson. By the same symmetry only the angle between
+the two settings matters, and the
 result, quoted here from that calculation, is
 
 ::: {.equation-pair}
@@ -356,7 +356,7 @@ $3\cos\theta - \cos 3\theta$ falls back to $2$. The local model stays on
 its bound until the spread reaches a third of a half turn, where the
 setting $b'$ wraps past the opposite of $a$, and then falls.
 
-So the opening question has its answer. No set of instructions carried from
+No set of instructions carried from
 the source can produce the singlet's correlations: every local model keeps
 $|S|$ at or below $2$, which the four-line argument shows and the sixteen
 strategies confirm, and the singlet's sampled value stands

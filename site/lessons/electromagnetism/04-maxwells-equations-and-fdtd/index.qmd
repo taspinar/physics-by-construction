@@ -198,7 +198,8 @@ $$
 \qquad S = \frac{v\,\Delta t}{\Delta x},
 $$
 
-with $S$ the Courant number. For long waves this is $\omega = vk$; for waves
+with $S$ the Courant number, the $C$ of the wave equation lesson. For
+long waves this is $\omega = vk$; for waves
 a few cells long $\omega$ falls below $vk$, and a pulse travels at the group
 velocity $d\omega/dk$, slower than $v$ by about
 $(k\Delta x)^2(1 - S^2)/8$. At $S = 1$ in one dimension the relation is
@@ -468,7 +469,6 @@ Gauss's law for the magnetic field by construction. The ring behind the
 front has the opposite sign; in two dimensions a pulse leaves a wake behind
 it, unlike a pulse on a line.
 
-The three questions of the opening are answered by the grid's own theory.
 Waves on the grid travel slower than light, by the amount its dispersion
 relation predicts, and the gap falls with the square of the cell. Pulses
 reflect and enter at an interface with the Fresnel coefficients, more closely
@@ -568,8 +568,8 @@ result.table("light-crossing")
 The time step shrinks with $1/\sqrt{d}$, but the number of cells grows with
 the power $d$: three dimensions need billions of cells for a room at
 microwave frequencies, which is why full-wave solvers of large spaces run on
-clusters, and why simpler models, rays and the array factor of later lessons,
-exist.
+clusters, and why simpler models, the rays of the refraction lesson and the
+array factor of later lessons, exist.
 :::
 :::
 

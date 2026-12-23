@@ -341,14 +341,13 @@ depth is below the threshold only over the last
 `{python} result["threshold-lag"]` m of the rarefaction. The computed lag
 shrinks with the cell width, slowly.
 
-Back to the dam of the opening. The wall of water runs into the shallow water
+The wall of water of the opening runs into the shallow water
 at the speed that mass and momentum conserved across the jump give, and the
 computed front follows it on every grid because the scheme's fluxes conserve
 both. A lake at rest over an uneven bed stays at rest only when the bed source
 is built to balance the flux differences, and the depth stays non-negative,
 also where the water runs onto a dry bed, because of the wave speeds of the
-Riemann solver. What the ideal model leaves out, friction and the vertical
-motion at a real front, is the subject of the Limits.
+Riemann solver.
 
 ## Limits {#limits}
 

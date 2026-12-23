@@ -201,8 +201,9 @@ difference can see.
 
 ### Time step and stability
 
-Central differences of advection, taken with a single forward step, are
-unstable for every step, as the advection lesson showed. The solver takes
+Without viscosity, central differences of advection taken with a single forward
+step are unstable for every step, as the advection lesson showed, and a small
+viscosity allows only small steps. The solver takes
 three stages instead, the strong-stability-preserving Runge-Kutta method of
 third order, with a projection after each stage; its region of stability
 contains a stretch of the imaginary axis, where central advection lives. The
@@ -472,12 +473,13 @@ up to `{python} result["budget-dissipated"]`; they differ by
 `{python} result["budget-mismatch"]` relative to the energy lost, which is the
 error of the time stepping and of the trapezoidal sum of the dissipation rate.
 The lower panel of the figure divides the same difference by the energy at the
-start instead, so its scale is smaller.
+start instead, so its scale is smaller. The budget is that of the discrete
+equations: it checks that the solver does what its equations say, not that the
+equations describe a real fluid.
 
 The figure compares the energy with its budget: the energy at the start
 minus the energy dissipated so far, and, below, their difference divided by
-the energy at the start. These are the lines of the drawing that compute
-it; the rest sets out the plot and is behind the Source link.
+the energy at the start:
 
 ```{python}
 #| echo: false
@@ -493,15 +495,12 @@ excerpt(experiment.draw_energy_budget, lines=[(5, 6), (27, 29)], digest="3048498
 result.show("fig-energy-budget")
 ```
 
-Back to the opening: the pressure of an incompressible fluid is whatever keeps
+The pressure of an incompressible fluid is whatever keeps
 the flow free of compression, and the solver finds it by one Poisson solve per
 stage. The checks say that it does so. The projection leaves a divergence at
 round-off, the solver converges at second order to an exact and a manufactured
 solution, in the velocity and in the pressure, and the energy the flow loses is
 the energy its viscosity dissipates.
-
-The budget is that of the discrete equations. It checks that the solver
-does what its equations say, not that the equations describe a real fluid.
 
 ## Limits {#limits}
 

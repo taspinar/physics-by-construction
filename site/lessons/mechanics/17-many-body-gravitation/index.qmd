@@ -142,11 +142,14 @@ statements about the true motion, and so exact checks of a simulation.
 Each integrator of the course changes the three quantities in its own way,
 and the reason is in the update.
 
-A **momentum** error never arises for any of them: every step adds to the
+A **momentum** error never arises for any of them, as the momentum lesson
+showed: every step adds to the
 velocities $\Delta t$ times the accelerations, and the forces of each pair
 cancel in the sum $\sum_i m_i \ddot{\mathbf x}_i$, whatever the method.
 
-The **angular momentum** depends on the method. Symplectic Euler first
+The **angular momentum** depends on the method. The Kepler lesson showed that
+the symplectic methods keep it for one body about a fixed centre; what is new
+here is that the torques of each pair cancel in the sum. Symplectic Euler first
 **kicks** the velocities, $\mathbf v_i \to \mathbf v_i + \Delta t\,\mathbf a_i$,
 with the accelerations at the current positions, then **drifts** the
 positions with the new velocities, $\mathbf x_i \to \mathbf x_i + \Delta t\,
@@ -197,7 +200,7 @@ excerpt(
 )
 ```
 
-The state of the system is the stacked vector of the collisions lesson, one
+The state of the system is the stacked vector of the momentum lesson, one
 row per body, so the four integrators of the course step it unchanged. The
 conserved quantities follow the formulas of the explanation:
 
@@ -257,7 +260,7 @@ step the largest error of the relative position is
 `{python} result["two-body-error"]` AU. A wrong sign, a wrong power of the
 distance, or a body that acted on itself would break the agreement or the
 order. The acceleration is also tested against the pairwise forces of the
-collisions lesson for four bodies of different masses.
+momentum lesson for four bodies of different masses.
 
 ### Three bodies of the solar system
 

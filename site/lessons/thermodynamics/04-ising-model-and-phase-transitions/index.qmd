@@ -85,7 +85,13 @@ $$
 P(s) = \frac{e^{-E(s)/k_BT}}{Z}, \qquad Z = \sum_s e^{-E(s)/k_BT},
 $$
 
-and a thermal average is $\langle A\rangle = \sum_s A(s)P(s)$. The sum has
+and a thermal average is $\langle A\rangle = \sum_s A(s)P(s)$. The weight is
+quoted here, not derived. The equal chances of every microstate in the entropy
+lesson hold for an isolated system. A lattice that exchanges energy with
+surroundings at the temperature $T$ has this weight instead, and for the
+kinetic energy of a disc it is the exponential of the kinetic-theory lesson.
+
+The sum over the configurations has
 $2^{L^2}$ terms. For a lattice of four by four sites that is $65\,536$, and a
 computer adds them in a moment; for $L = 32$ it is about $10^{308}$. Instead of
 summing, the computer draws configurations with probability $P(s)$ and

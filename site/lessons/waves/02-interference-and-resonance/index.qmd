@@ -129,9 +129,9 @@ mode.
 ### Resonance
 
 Push the string with a force that has the shape of mode $n$ and varies as
-$\cos\Omega t$. The amplitude $a$ of the mode follows an oscillator driven
-at the frequency $\Omega$, as the harmonic oscillator of the mechanics
-course did,
+$\cos\Omega t$. The amplitude $a$ of the mode follows an oscillator driven at
+the frequency $\Omega$, as in the resonance lesson of the mechanics course,
+here without friction,
 
 ::: {.equation-pair}
 $$
@@ -261,7 +261,7 @@ source_link(experiment.draw_superposition, figure=True)
 [The field of two pulses released together equals the sum of the fields of
 each released alone.]{.claim type="numerically-verified"
 scope="two Gaussian pulses, fixed ends, Courant number one half" evidence="superposition-run"}
-The largest difference between the two, over every node and every step of the
+The largest difference between the two, over every grid point and every step of the
 run, is below `{python} result["linearity-bound"]`, which is round-off. The
 figure shows what that means: after the inner halves have met in the middle,
 each continues with its own shape and sign. The data in this lesson are
@@ -271,7 +271,7 @@ any real string.
 ### The notes of a plucked string
 
 The string is plucked into a triangle at a third of its length, held at rest,
-and let go. The program records the displacement at one node, at forty-five
+and let go. The program records the displacement at one grid point, at forty-five
 hundredths of the length, for twenty periods of the fundamental, and the
 spectrum of the record is read.
 
@@ -294,7 +294,7 @@ result.table("modes-run")
 ```{python}
 #| label: fig-modes-spectrum
 #| echo: false
-#| fig-cap: "The spectrum of the displacement of one node of a plucked string. The peaks stand at the whole multiples of the fundamental, marked by dashed lines; the third mode, which has a node at the pluck, is missing."
+#| fig-cap: "The spectrum of the displacement of one grid point of a plucked string. The peaks stand at the whole multiples of the fundamental, marked by dashed lines; the third mode, which has a node at the pluck, is missing."
 #| fig-alt: "Line plot of spectrum magnitude against frequency from zero to three hundred hertz. A tall peak near fifty hertz, a lower one near one hundred, none near one hundred fifty, and lower ones near two hundred and two hundred fifty. Dashed vertical lines run through each whole multiple of fifty hertz including the empty one."
 #| fig-status: simulated
 result.show("fig-modes-spectrum")
@@ -326,7 +326,7 @@ for these four modes, and the peaks of the record agree with those.
 
 The same string is pushed with a force in the shape of the first mode, at the
 frequency of that mode and at seven tenths of it. The push is the `forcing`
-argument of `solve`, which adds the force to every node at every step. The
+argument of `solve`, which adds the force to every grid point at every step. The
 amplitude of the mode is read by projecting the field on the shape of the
 mode, and compared with the exact formula.
 
@@ -536,7 +536,7 @@ $\sin(n\pi a/L)$ at $a = L/2$.
 ::: {.exercise}
 **A pipe closed at one end.** A string with one end fixed and the other free
 has the modes $\sin((2n - 1)\pi x / 2L)$. Pluck the string at a fifth of its length,
-with the right end free, record a node at six tenths of its length for
+with the right end free, record a grid point at six tenths of its length for
 twice as long as before, and find the first three peaks. How do they compare with
 $(2n-1)\,c/4L$?
 

@@ -361,8 +361,8 @@ a little. In principle a fit with a near-field model could use that; in
 practice so small a difference is buried under the noise and under the errors
 of a real setup.
 
-The three questions of the opening have their answers for this aperture. The
-width and the separation of the slits come from the fit, the separation more
+For this aperture the width and the separation
+of the slits come from the fit, the separation more
 precisely, because the fringes fix it and only the envelope fixes the width.
 How sure the fit is, the pulls answer: its stated errors match its scatter
 over many data sets, so they can be trusted for data of this kind. What the

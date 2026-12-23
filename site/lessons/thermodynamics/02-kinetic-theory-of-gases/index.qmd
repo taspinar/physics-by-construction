@@ -45,14 +45,15 @@ move faster than some value is steady, and the value that marks the fastest
 tenth of them depends on one number, the temperature. Where does that
 distribution come from, and why does only the temperature appear in it?
 
-The gas lesson built a gas of colliding discs and showed that its speeds follow
-the Maxwell distribution, by one moment ratio. This lesson takes that gas as it
+The gas lesson built a gas of colliding discs and found that one number of its
+speeds, a moment ratio, agrees with the Maxwell distribution. One number does
+not fix a curve. This lesson takes that gas as it
 is, from `pbc.abm.gas`, and asks the question in the other order. First it
 derives what the distribution has to be, from two properties of the collisions.
 Then it measures the whole curve, not one moment, at the temperature the
 simulated gas has reached, and compares it with the derived curve at several
 points. The checks are numerical checks of a model against a theory, with the
-simpler tolerance of the gas lesson. No real gas is measured here.
+tolerance of the random-walks lesson. No real gas is measured here.
 
 ## Assumptions
 
@@ -94,9 +95,8 @@ direction, so the density depends only on the speed, $f(v_x, v_y) = g(v^2)$.
 And the two components are independent, so it is also a product,
 $f = h(v_x)\,h(v_y)$. A function of $v_x^2 + v_y^2$ that is also a product of
 a function of $v_x$ and a function of $v_y$ must be an exponential of the
-square: taking the logarithm, $\ln g(v_x^2 + v_y^2) = \ln h(v_x) + \ln h(v_y)$,
-and putting $v_y = 0$ and then differentiating shows that $\ln h$ is a
-constant minus a constant times $v_x^2$. In two steps: putting $v_y = 0$ gives
+square: taking the logarithm, $\ln g(v_x^2 + v_y^2) = \ln h(v_x) + \ln h(v_y)$.
+Putting $v_y = 0$ gives
 $\ln h(v_x) = \ln g(v_x^2) - \ln h(0)$, so with $a = v_x^2$, $b = v_y^2$ and $\phi(a) = \ln g(a) - 2\ln h(0)$ the
 logarithm of the product reads
 
@@ -122,9 +122,9 @@ properties. It does not show that they do; that is what the simulation tests.
 
 ### The distribution of speeds
 
-In polar coordinates the area element is $v\,\mathrm dv\,\mathrm d\theta$, and
-the density depends only on $v$, so integrating over the angle gives the
-density of the speed,
+The gas lesson turned Gaussian components into the density of the speed by
+integrating over the angle. There the Gaussian components were expected; here
+they follow from the two properties, so the density stands:
 
 $$
 f(v) = \frac{m v}{k_BT}\exp\!\left(-\frac{m v^2}{2k_BT}\right).
@@ -152,11 +152,13 @@ which the distribution says the fractions $p = 0.1, 0.25, 0.5, 0.75, 0.9$ lie,
 and counts the fraction of the gas that is really below each. If the distribution
 is right, the counted fraction is $p$. The count is made in each independent
 run, and the mean over the runs is compared with $p$ in units of its standard
-error, with the simpler tolerance of the gas lesson: agreement within $4$ standard
-errors, a chosen tolerance, not a law. With six runs the standard error is itself
-uncertain, so chance alone exceeds four standard errors in about one case in a
-hundred at one point, and a failure at several points is a reason to look at the
-model, not a proof against it.
+error: agreement within $4$ standard errors, the tolerance chosen in the
+random-walks lesson. As there, with six independent runs whose values are close
+to Gaussian, chance alone exceeds it in about one case in a hundred. New here is
+that five points are tested at once: that rate is the rate of one point, not of
+the whole check, and the five fractions come from the same runs, so they are not
+independent of each other. A failure at several points is a reason to look at
+the model, not a proof against it.
 
 ## Code
 
@@ -274,7 +276,7 @@ density requires, and the measured mean agrees with the predicted one: their rat
 is `{python} result["ratio-mean"]`, `{python} result["ratio-distance"]`
 standard errors from one.
 
-So the opening question has its answer. The shape of the distribution follows
+The shape of the distribution follows
 from two properties alone, that the plane has no preferred direction and that
 the two components are independent, and the temperature is the only scale left
 in it; the gas of the first lesson, whose rules know nothing of either, obeys

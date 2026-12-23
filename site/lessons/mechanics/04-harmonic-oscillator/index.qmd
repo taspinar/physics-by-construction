@@ -54,8 +54,8 @@ trades energy between the motion and the spring. It comes from the step
 itself, and this time the amount can be computed exactly, from the update
 rule alone. We derive it, see the program reproduce it to round-off, and
 measure what it costs to keep the growth small. The next lesson replaces
-the method; [a later lesson in the formal proofs
-strand](../../lean/01-proving-what-the-simulation-showed/index.qmd) proves the
+the method; [a later lesson on formal
+proofs](../../lean/01-proving-what-the-simulation-showed/index.qmd) proves the
 identity.
 
 ## Assumptions
@@ -557,9 +557,8 @@ excerpt(experiment.one_per_cent)
 The simulation needs `{python} result["needed"]` steps per period, and the energy after
 ten periods with them is `{python} result["growth-percent"]` per cent above the
 start. That is `{python} result["needed-in-all"]` steps in all to hold one per cent
-for ten periods. The next lesson holds the
-energy for a thousand periods with a few dozen steps per period, with a
-method that costs the same per step.
+for ten periods. The next lesson keeps the energy in a fixed band for a
+thousand periods, with a few dozen steps per period.
 :::
 :::
 

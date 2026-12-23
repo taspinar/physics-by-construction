@@ -422,7 +422,7 @@ $1/\sqrt{1 - (\omega\Delta t/2)^2}$, a relative excess of
 `{python} result["verlet-excess"]` at $k_0$, below the smallest gap of the
 table.
 
-Back to the opening question. A periodic chain carries a wave of every
+A periodic chain carries a wave of every
 wavelength, but each at its own frequency, and with two different atoms in a
 cell each wavenumber has two: an acoustic and an optical branch, with a gap
 between them in which no wave travels. Long waves travel at the sound

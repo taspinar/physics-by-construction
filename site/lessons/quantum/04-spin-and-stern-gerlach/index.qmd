@@ -341,7 +341,7 @@ shows what that predicts, which the sampling cannot test, since the model
 applies the projection by construction; real experiments with three magnets
 in a row give the same half.
 
-The three examples answer the opening questions in turn. An outcome is one
+An outcome is one
 of two values, so the beam splits into two spots and not a band. Each is as
 likely as the Born rule says, $\cos^2(\theta/2)$ for an analyser at the
 angle $\theta$, and a thousand atoms show it to within their scatter. What
@@ -358,7 +358,8 @@ nothing of the state before it.
 - **The outcomes are drawn from the Born rule.** The examples check that the
   code samples the predicted probabilities and that the statistics behave as
   stated. They are not evidence that nature obeys the rule; that comes from
-  measurements, which the measured-data lab of this course will analyse.
+  measurements, which the Quantum measurement statistics lab of this course
+  analyses.
 - **The spin's motion between magnets is ignored.** In a field the spin
   precesses about the field direction; the model treats the magnets as
   instantaneous measurements and the space between them as free of fields.

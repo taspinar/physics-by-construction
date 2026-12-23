@@ -49,8 +49,8 @@ one sideways, at right angles to the push. That is the strangest result of
 elementary mechanics, and it follows from one equation: torque is the rate of
 change of angular momentum.
 
-The question of the lesson is how a rigid body turns, and how fast a
-gyroscope precesses. By its end the reader can say why the axis of the
+How does a rigid body turn, and how fast does a gyroscope precess? By the end
+of the lesson the reader can say why the axis of the
 spinning top moves sideways instead of falling, and predict how fast it
 turns from its weight, its arm, and its spin, with a simulation in three
 dimensions to check the answer against.

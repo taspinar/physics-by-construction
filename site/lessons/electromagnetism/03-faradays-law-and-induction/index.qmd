@@ -367,7 +367,8 @@ themselves, from the Maxwell equations, and lets them travel as waves.
 
 ## Limits {#limits}
 
-- **No current.** The loops are open, or have no resistance to speak of. A
+- **No current.** The loops are open, or have a resistance so large that the
+  current is negligible. A
   current would add a field of its own, opposing the change, and for a
   superconducting loop it would keep the flux constant. The lesson computes
   the EMF, not the current.

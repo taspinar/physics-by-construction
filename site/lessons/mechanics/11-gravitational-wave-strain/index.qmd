@@ -70,7 +70,8 @@ in frequency in the last tenth of a second before the event time.
 3. **A slow shrinking.** The orbit changes little during one revolution, so at
    every moment it is a circle of the current radius. Near the merger this
    fails, and so does the Newtonian orbit itself: the lesson shows below that
-   the separation falls under the size of the black holes.
+   the separation comes down to about twice the horizon radius of a black hole
+   of the total mass.
 4. **The amplitude is free.** The strain depends on the distance and on the
    orientation of the orbit, which the frequency does not, so the fit
    leaves the amplitude of each detector free and fixes only the shape of the
@@ -133,8 +134,7 @@ carries the product of the two masses times their total. Kepler's third law
 ties the separation to the frequency and the total mass, and the chain rule
 carries that rate over to the frequency. Once the separation is written
 through the frequency, what is left of the masses is their product divided by
-the cube root of the total: the chirp mass to the power five thirds. The Lean
-lesson *The chirp law, proved* checks this algebra by machine.
+the cube root of the total: the chirp mass to the power five thirds.
 
 The masses enter only through the **chirp mass** $\mathcal{M}$. That is why a
 measurement of the frequency and of its rate fixes this one combination and not
@@ -587,8 +587,9 @@ What the Newtonian model does not capture: it is the leading order of the full t
   of the fit. The published masses come from waveforms that include them.
 - **The merger and the ringdown.** After the event time the signal is the
   collision and the settling of the final black hole, which no Newtonian orbit
-  describes: the separation of the example falls below the size of the horizon.
-  The fit window stops before.
+  describes: the integration of the example stops with the separation at about
+  twice the horizon radius, already too close for a Newtonian orbit to be
+  trusted. The fit window stops before.
 - **The two masses separately.** The chirp mass is one combination. The ratio
   of the masses enters through the next order and through the spins, and the
   data of this lesson do not constrain it.

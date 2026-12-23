@@ -64,7 +64,7 @@ with a prediction made before the run.
 2. **A passive quantity.** The dye does not change the flow. Heat that makes
    the water rise, or a sediment heavy enough to slow it, would couple back.
 3. **Constant diffusion.** The diffusion coefficient $\nu$ is the one of the
-   random-walk lesson, now carried by a flow, and it is the same
+   random-walks lesson, now carried by a flow, and it is the same
    everywhere. Turbulent mixing, which depends on the flow, is not.
 4. **A uniform grid and explicit steps.** The cells are equal and each step
    uses only the values of the step before. An implicit scheme, which solves
@@ -258,7 +258,8 @@ the modified equation, derived before the run.
 ### Physical diffusion under numerical diffusion
 
 The same sine on [one hundred cells]{.given}, now with a physical diffusion
-added to the upwind scheme, for viscosities from
+added to the upwind scheme, for diffusion coefficients (the viscosities of the
+table) from
 [two thousandths]{.given} of a square metre per second down to zero.
 
 ```{python}
@@ -276,9 +277,10 @@ result.table("physical-run")
 $\nu + a\,\Delta x\,(1 - C)/2$: the two add.]{.claim type="numerically-verified"
 scope="upwind scheme with explicit central diffusion, one hundred cells, Courant number one half"
 evidence="physical-run"}
-At the smallest viscosity the grid adds
+At the smallest diffusion coefficient the grid adds
 `{python} result["ratio-smallest"]` times more diffusion than the physics. A
-run on this grid of a flow with that viscosity computes the diffusion of the
+run on this grid of a flow with that diffusion coefficient computes
+the diffusion of the
 grid and calls it the flow. Before a simulation of a slightly diffusive flow
 is believed, the numerical diffusion has to be estimated and shown to be
 smaller than the physical one, as the first exercise does.
@@ -395,8 +397,8 @@ itself the smeared profile stays near one half, so the column of the sharp
 front rises towards one half as the grid is refined. The inflow boundary
 keeps the domain fed: the region behind the front stays at the inflow value.
 
-The three questions of the opening have their answers. A scheme spreads the
-dye on its own: the upwind scheme adds the diffusion of its modified equation,
+So a scheme does spread the dye on its own: the
+upwind scheme adds the diffusion of its modified equation,
 which halves with the cell width and, on a grid of one hundred cells, can be
 many times the diffusion of the physics. A scheme blows up when its Courant
 and diffusion numbers leave the limit its amplification factor sets, and the
@@ -498,7 +500,7 @@ number of `{python} result["fine-courant"]` and a diffusion number of
 `{python} result["fine-r"]`. Diffusion, not advection, sets the step. The
 numerical diffusion is `{python} result["fine-numerical"]` $\mathrm{m^2/s}$,
 and the run measures `{python} result["fine-diffusion"]` $\mathrm{m^2/s}$,
-the viscosity plus that. Taking the step of the advection alone, a Courant
+the physical diffusion plus that. Taking the step of the advection alone, a Courant
 number of one half, would have broken the stability limit.
 :::
 :::

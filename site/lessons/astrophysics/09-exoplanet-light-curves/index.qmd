@@ -68,7 +68,7 @@ Before any model, here is what the telescope recorded.
 #| label: fig-light-curve
 #| echo: false
 #| fig-cap: "The light curve as the file gives it: the star's flux every two minutes, flat apart from a dip once every orbit, with a gap in the middle of the sector and at its end where the file has no value. The cadences the pipeline flagged but gave a value are marked apart."
-#| fig-alt: "Two panels of flux in electrons per second against time in days. Top: almost four weeks of dense points along a flat band, with short dips to about one per cent below it at regular intervals, a gap of about four days in the middle and none after the last week; three crosses above the band mark flagged cadences. Bottom: two days of the same data with small error bars, the band interrupted by two U-shaped dips about a day apart."
+#| fig-alt: "Two panels of flux in electrons per second against time in days. Top: almost four weeks of dense points along a flat band, with short dips to about one per cent below it at regular intervals, a gap of about four days in the middle and no values in the last two days; three crosses above the band mark flagged cadences. Bottom: two days of the same data with small error bars, the band interrupted by two U-shaped dips about a day apart."
 #| fig-status: calibrated
 #| fig-dataset: tess-exoplanet-light-curves
 result.show("fig-light-curve")
@@ -152,7 +152,7 @@ The fit adjusts the five shape parameters $p$, $a$, $b$, $u_1$, $u_2$ until
 the model matches the normalised cadences of all transits at once, each
 weighted by the pipeline's error. The period and $t_0$ are fitted apart,
 from the mid-times of the single transits; their correlation with the shape
-is negligible (the dossier of the card computes it).
+is negligible (the dataset's notes, linked from the card, compute it).
 
 ### Uncertainties through correlations
 
@@ -305,7 +305,7 @@ at mid-transit, about a hundredth of the depth.
 excerpt(experiment.one_transit)
 ```
 
-The analysis of the card's dossier (`pbc.data.reference.tess_wasp18`) does
+The analysis behind the dataset's notes (`pbc.data.reference.tess_wasp18`) does
 this for every transit that has enough kept cadences on both sides and no
 gap inside: `{python} result["transits"]` of them, with
 `{python} result["fitted-cadences"]` cadences in their windows. The
@@ -412,7 +412,7 @@ propagation would give the depth an error of
 `{python} result["t14-err-independent"]` h instead of
 `{python} result["t14-err"]`. The data fix the depth and the duration
 tightly; they fix $a$ and $b$ only together, because a smaller orbit and a
-more central crossing make nearly the same dip.
+larger impact parameter make nearly the same dip.
 
 ### The mid-times
 

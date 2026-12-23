@@ -442,7 +442,7 @@ $\nu > 0$]{.not-verified}. A real wall yields a little, and real steel
 yields plastically when the stress reaches its yield stress; near such a
 corner, the model of this lesson stops describing the material.
 
-Back to the three questions of the opening. How far a loaded part moves is
+How far a loaded part moves is
 the displacement the finite elements compute: the closed form at the
 nodes of the hanging rod, and the closed form of uniform tension in the
 plate held on rollers. Where the load is

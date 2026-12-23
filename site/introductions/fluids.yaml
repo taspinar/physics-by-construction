@@ -79,8 +79,8 @@ order:
     The course starts with the simplest flow equation, a quantity carried
     by a steady flow while it spreads. {slot:FL1} is where the random walk
     of {slot:T1} meets a flow, and where the stability limit and the
-    diffusion that a grid adds are first measured; every later scheme is
-    held to those two checks.
+    diffusion that a grid adds are first measured; the later lessons come back
+    to them wherever a scheme needs them.
   - >-
     The next lessons let the flow carry itself. {slot:FL4} shows a wave
     that breaks, and that a shock is found from conservation rather than

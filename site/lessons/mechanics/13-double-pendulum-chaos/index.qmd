@@ -48,11 +48,11 @@ release it from a large angle twice, with the second start differing from the
 first by less than a hair's breadth, and for a while the two swings are the
 same and then they are not. The motion is deterministic and it cannot be
 predicted for long, and the same is true of weather, of the tumbling of
-bodies in orbit, and of a drop of dye in a stirred liquid. The question of the
-lesson is how to measure that, and how to tell a motion that is
-only complicated from one that is chaotic.
+bodies in orbit, and of a drop of dye in a stirred liquid. How fast do two such
+starts part, and how do we tell a motion that is only complicated from one that
+is chaotic?
 
-The measure is the rate at which two nearby starts move apart: the **Lyapunov
+The rate at which two nearby starts move apart has a name: the **Lyapunov
 exponent**. Its sign tells the two kinds of motion apart, and its size says
 how long a chaotic motion can be predicted from a start known to a given
 accuracy. What it cannot say is where the pendulum will be after that time.

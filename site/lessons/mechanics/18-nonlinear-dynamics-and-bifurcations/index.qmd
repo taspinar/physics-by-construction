@@ -50,10 +50,10 @@ states appear. Such a change is a **bifurcation**, and the states a system
 settles into, whatever its start, are its **attractors**.
 
 The linear systems of the earlier lessons cannot do this: their response is
-proportional to what drives them, and they have one state of rest. The
-question of the lesson is what a nonlinear system settles into, how that
-changes with a parameter, and how far the linear analysis that served so far
-can be trusted. Two mechanical systems carry the lesson: a bead on a hoop that
+proportional to what drives them, and they have one state of rest. What does a
+nonlinear system settle into, how does that change with a parameter, and how
+far can the linear analysis that served so far be trusted?
+Two mechanical systems carry the lesson: a bead on a hoop that
 spins about its vertical diameter, and an oscillator that pumps energy into
 its own small motions. Both have thresholds known in closed form, so the
 simulated bifurcation diagrams can be checked against them.
@@ -90,7 +90,8 @@ goes wrong when it does not hold.
 A bead of mass $m$ slides on a vertical hoop of radius $R$ that turns at the
 rate $\Omega$ about its vertical diameter. With $\theta$ the angle of the bead
 from the bottom, its kinetic energy has a part along the hoop and a part from
-being carried round, and its potential energy is that of its height:
+being carried round, and its potential energy is that of its height. The
+Lagrangian, the $L$ of the Lagrangian lesson, is written $\mathcal L$ here:
 
 $$
 \mathcal L = \tfrac12 m R^2\bigl(\dot\theta^2 + \Omega^2 \sin^2\theta\bigr)
@@ -454,8 +455,9 @@ result.show("fig-limit-cycle")
 
 The cycle does not depend on the start: that is what makes it an attractor.
 Its amplitude is set by the balance of energy, not by the initial condition,
-in contrast with the oscillators of the earlier lessons, whose amplitude was
-whatever they started with.
+in contrast with the free oscillator without friction, whose amplitude was
+whatever it started with, and with the driven one, whose steady amplitude an
+outside force sets.
 
 ## Limits {#limits}
 

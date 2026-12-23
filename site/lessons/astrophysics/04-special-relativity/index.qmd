@@ -50,9 +50,9 @@ moment, how long a moving clock takes to tick, and how long a moving rod is.
 What they still agree on is the subject of this lesson. A quantity that every
 observer computes to the same value, an **invariant**, is the solid ground of
 the theory, and checking that it really is invariant is the first test of any
-relativistic calculation. The spacetime and its invariants are what the
-next two lessons of the course build on: the relativistic orbits and the
-expanding universe. At everyday speeds the same theory has Newton's
+relativistic calculation. The spacetime and its invariants are what the next
+lesson of the course, on relativistic orbits, builds on. At
+everyday speeds the same theory has Newton's
 mechanics as its limit, which is why the lessons that use Newton's orbits
 may do so.
 
@@ -241,8 +241,7 @@ result.table("invariants")
 
 The figure's one calculation is the boost: each event is carried by the
 boosts of five speeds, and the axes of the moving frame are the lines
-$x = \beta t$ and $t = \beta x$. The rest of the drawing function is
-formatting.
+$x = \beta t$ and $t = \beta x$.
 
 ```{python}
 #| echo: false

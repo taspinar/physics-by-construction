@@ -53,8 +53,9 @@ tsunami. Two deep-ocean stations of the DART network, `21416` south-east of
 the rupture and `21415` further east, recorded it as a change of the pressure
 on the sea floor.
 
-The shallow-water lesson computed such waves in one dimension, over a bump
-and a dam break. Can the same equations, on a map of the real ocean floor and
+The shallow-water lesson solved the equations of such waves in one dimension:
+it kept a lake at rest over a bump, and followed a dam break.
+Can the same equations, on a map of the real ocean floor and
 started from a published model of the earthquake, say when the wave reached
 the two stations and how high it was? And how would we know whether the
 answer is right?
@@ -89,7 +90,7 @@ measure of agreement is fixed before any model is run:
 - **The records.** NCEI's event files of the stations, the sea level minus
   the tide that NCEI fitted, divided by [0.670]{.given}: the files carry NDBC's
   conversion from pressure to height twice, and NDBC's own files confirm it
-  (the dataset's dossier). At `21416` the first minutes after the origin are
+  (the dataset's notes). At `21416` the first minutes after the origin are
   the shaking of the sea floor, not the sea, so its window is
   `{python} result["window-21416"]` min; at `21415` the window is
   `{python} result["window-21415"]` min.
@@ -166,7 +167,9 @@ flow. Its assumptions:
 6. **Open boundaries.** A wave leaves the domain as if the ocean went on,
    into a sea at rest at its level: at each edge the ghost cell keeps the
    Riemann invariant that leaves the cell and takes the one that enters from
-   water at rest.
+   water at rest. The two invariants are $u + 2c$ and $u - 2c$, with $u$ the
+   velocity across the edge and $c = \sqrt{g h}$; the first is the quantity
+   that kept its value in the rarefaction of the dam break.
 7. **The record as sea level.** The bottom pressure above its mean is read as
    the height of the sea surface, which is hydrostatic for long waves.
 
@@ -206,8 +209,10 @@ grid.
 
 ### Second order
 
-With one value per cell, as in the earlier lessons, the scheme smears a wave
-by about a cell for every cell it travels. Here each cell holds a straight
+With one value per cell, as in the earlier lessons, the scheme diffuses a wave
+as it travels. In the advection lesson this numerical diffusion smeared a front
+over a width that grew as the square root of the time, and so of the number of
+cells crossed. Here each cell holds a straight
 line instead: the depth, the surface, and the two velocities get slopes from
 their neighbours, limited so that no new crest or trough appears. The
 minmod limiter takes the smaller one-sided slope, and so flattens every crest

@@ -234,8 +234,9 @@ pass before the simulation is asked for the best angle. Together they are
 the validation strategy of this lesson, and of every later one whose problem
 has no closed form.
 
-1. **Limiting cases.** Set $c = 0$ and the motion must become the parabola
-   of the first lesson, with the range $R_0 = v_0^2 \sin(2\theta) / g$ for a
+1. **Limiting cases.** Set $c = 0$ and the motion must become the parabola of a
+   throw without air, the first lesson's motion in each direction, with the
+   range $R_0 = v_0^2 \sin(2\theta) / g$ for a
    launch from the ground at speed $v_0$ and angle $\theta$. The first lesson
    even predicts how far explicit Euler misses it: the computed ball is higher
    than the exact one by $\tfrac{1}{2} g\,t\,\Delta t$. At the landing time

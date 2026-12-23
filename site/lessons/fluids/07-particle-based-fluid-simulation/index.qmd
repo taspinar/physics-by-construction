@@ -156,8 +156,8 @@ a linear invariant such as the momentum exactly, so the momentum stays at
 round-off. The angular momentum and the energy are not linear in the state,
 and an explicit method changes them by an amount that falls with the step.
 The program uses the midpoint method, second order: rates at the start carry
-the state half a step, and rates there carry it the whole step. The leapfrog
-of the mechanics lessons keeps angular momentum exactly when the forces
+the state half a step, and rates there carry it the whole step. The velocity
+Verlet of the mechanics lessons keeps angular momentum exactly when the forces
 depend on the positions alone; here the rate of the density depends on the
 velocities as well, and the midpoint method keeps its order for any rates.
 

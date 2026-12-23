@@ -120,8 +120,10 @@ s = (\mathbf{v}_1 - \mathbf{v}_2)\cdot\mathbf{n}.
 $$
 
 Here $s$ is how fast the spheres approach each other along $\mathbf{n}$. The
-momentum lesson proved that this rule conserves the momentum for *any*
-$\mathbf{n}$. The tempting conjecture is that it conserves $K$ just as
+lesson [Momentum in a collision,
+proved](../02-momentum-in-a-collision-proved/index.qmd) showed that this rule
+conserves the momentum for *any* $\mathbf{n}$.
+The tempting conjecture is that it conserves $K$ just as
 generally.
 
 Each step of the route has its own judge, and none of them can stand in for
@@ -139,8 +141,9 @@ another.
   pass means that the statement is the physical claim, as far as the
   reviewer could tell.
 
-The last of these is the one this lesson is about. Four earlier lessons of the
-Lean strand (all but the exercises) compared a theorem with a simulation; here the theorem was not
+The last of these is the one this lesson is about. Four earlier Lean lessons
+(all but the exercises) compared
+a theorem with a simulation; here the theorem was not
 written by the person who reads it, and the comparison that matters is the
 one between the statement and the claim.
 
@@ -554,7 +557,7 @@ before the start, and every diff read before you run it. Set it up before the
 agent starts.
 
 <details>
-<summary>The six rules of the profile in full</summary>
+<summary>The six rules of the profile</summary>
 
 1. **A scratch checkout.** The agent works in a fresh clone or an empty
    directory, never in a checkout you care about. A wrong command then
@@ -633,7 +636,7 @@ one-file rule are settings of the agent, not limits your machine enforces.
 Nor does the profile make the statement right; the review does what it can
 there.
 
-The question of the opening has an answer now. A compiled proof from an
+A compiled proof from an
 agent tells you that the statement in the file is true, and nothing about
 whether it is your claim. The review supplies that, and here it found the
 agent's statement to be the claim; it would have found `energy_without_approach`

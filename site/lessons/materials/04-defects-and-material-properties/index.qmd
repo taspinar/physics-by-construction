@@ -405,7 +405,7 @@ standard error and smaller than the markers. The atoms' points combine the
 measured $f$ and $D_v$ with the closed-form $c_v$, which no simulation here
 measures.
 
-Back to the two questions of the opening. A crystal holds vacancies at any
+A crystal holds vacancies at any
 temperature above zero because the first ones add more configurational
 entropy than they cost in energy: the minimum of the free energy puts their
 fraction near $\mathrm e^{-E_f/k_BT}$. And an atom of the crystal moves only

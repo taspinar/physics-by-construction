@@ -373,7 +373,8 @@ cut-off" evidence="transmission fig-guide-dispersion"} The cut-off is thus
 measured twice over: in the eigenvalues of the cross-section and in the
 time-domain behaviour of the guide, with nothing in the simulation that
 knows the formula. The remaining gap to $c/(2a)$ is the grid's: twenty cells
-across a wavelength of the transverse sine lower the cut-off of the grid
+across the width, half a wavelength of the transverse sine, lower the cut-off
+of the grid
 slightly, as they lowered the speed of the pulse in the FDTD lesson.
 
 ```{python}
@@ -459,7 +460,7 @@ array's pattern separates into what one element does and where the elements
 are. Steering an array, the subject of the capstone, changes only the
 weights of the array factor.
 
-The two questions of the opening have their answers. The standard guide of the X band is
+The standard guide of the X band is
 [22.86 mm]{.given} wide so that its lowest cut-off lies below the X band and the next
 one, at twice that frequency, above it: inside the band one mode travels
 alone, and below the cut-off the field dies away within centimetres. A wire

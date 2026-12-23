@@ -86,7 +86,8 @@ and the page says why.
 
 ### From one hole to many spores
 
-The far field of a round aperture of diameter $d$ at the angle $\theta$
+The far field of a round aperture of diameter $d$ (the $D$ of the diffraction
+lesson) at the angle $\theta$
 from the axis, normalised to one on the axis, is
 
 $$
@@ -388,13 +389,8 @@ ratio of two radii with independent errors.
 
 The figure that makes the test plots the fold of each profile against its
 radius divided by the wavelength, and the ratio at each width with its
-residual. These lines of its drawing compute what it shows: the fold about
-the centre, a processed series that records its step; a moving average over
-it of the analysis's nominal width, rounded to an odd count of samples and
-at least three, the count the ring analysis uses; the radius divided by the wavelength, for the
-profile and for its dark ring; the ratio of the two radii at each width; and
-that ratio minus the prediction. The rest sets out the panels and is behind
-the Source link.
+residual. Each fold is smoothed by a moving average of the analysis's nominal
+width, as for the ring radii. The code below computes both.
 
 ```{python}
 #| echo: false

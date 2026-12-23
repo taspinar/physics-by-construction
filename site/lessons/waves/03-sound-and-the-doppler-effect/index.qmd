@@ -101,8 +101,8 @@ $$
 \frac{\partial^2 p}{\partial t^2} = c^2\,\frac{\partial^2 p}{\partial x^2},
 $$
 
-the wave equation of the first lesson, for the pressure. Everything of that
-lesson holds for sound: the solution of d'Alembert, the scheme, the Courant
+the wave equation of the first lesson, for the pressure. Everything of the two
+string lessons holds for sound: the solution of d'Alembert, the scheme, the Courant
 limit, the modes. What sound adds is the meaning of the ends.
 
 At a **closed** end the gas cannot flow through the wall, $v = 0$, and by the
@@ -338,7 +338,7 @@ decides which of the two moves. At small speeds the two curves and the straight
 line of the first order are the same within the thickness of the line, as the
 figure shows.
 
-The two questions of the opening have their answers. A pipe answers at the
+A pipe answers at the
 frequencies whose standing wave fits its ends: whole multiples of $c/2L$ for
 a pipe open at both ends, odd multiples of $c/4L$ for one closed at an end,
 which is why covering the holes of a flute, making the air column longer,

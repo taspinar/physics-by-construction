@@ -666,7 +666,7 @@ because the record includes a model whose answer is known.
   °C, and no thermal expansion is applied; the difference between NIST's
   values and the certified one is reported, not explained. The crystal
   lattices lesson's harmonic springs could not explain it either: a
-  harmonic lattice does not expand when it is heated, and its limits name
+  harmonic lattice does not expand when it is heated, and its assumptions name
   the anharmonic bond as the cause of thermal expansion.
 - **Errors of other forms.** The extrapolation removes errors that vanish
   at $\theta = 90°$. Any error of another angular form stays in the

@@ -17,7 +17,7 @@ lesson:
   slot: FL8
   methods: [measured-data]
   outcomes:
-    - Read two boundary-layer records for what they are, mean profiles and second moments that their creators averaged from particle image velocimetry, particle tracking, and a hot wire, with no uncertainty or a statistical one only, and with the caveats their dossiers found
+    - Read two boundary-layer records for what they are, mean profiles and second moments that their creators averaged from particle image velocimetry, particle tracking, and a hot wire, with no uncertainty or a statistical one only, and with the caveats that the datasets' notes record
     - Derive the laminar flat-plate layer from the boundary-layer form of the Navier-Stokes equations, solve the Blasius equation and check the solution, and predict the thickness, the shape factor, and the skin friction of a laminar layer
     - Put the measured layers in wall units, fit the log law, and state the constants with the fit window as their dominant uncertainty after checking the assumption of independent residuals on the data
     - Compare two independent facilities on the same law and on the turbulence intensity, say where an agreement is partly imposed by the processing, and state where the laminar two-dimensional models of the course stop applying
@@ -52,8 +52,9 @@ slow fluid on the cylinder's surface.
 
 Air flowing along a wall forms exactly such a layer. At the wall the air is
 at rest; a short distance away it has the speed of the stream. Near the
-leading edge of a smooth plate the layer is laminar, and the equations of
-the course predict it in closed form. Further downstream it can turn
+leading edge of a smooth plate the layer is laminar, and the equations of the
+course reduce to one ordinary differential equation that predicts it.
+Further downstream it can turn
 turbulent; where it does depends on the speed, the disturbances of the
 stream, and the surface. In the two layers this lab measures, metres from
 the leading edge of a wind-tunnel wall, it is turbulent. How far from the laminar
@@ -251,12 +252,16 @@ data_card("grazing-flow-hwa-benchmark")
 The **TU Delft** record holds one profile per speed, at a station
 that the record's description places at $x =$ [6.8]{.given} m, measured by particle
 image velocimetry (PIV) across the whole layer and by particle tracking
-velocimetry (PTV) close to the wall. Its readme is wrong twice: the
+velocimetry (PTV) close to the wall. PIV photographs tracer particles twice, a
+short time apart, and takes one velocity for each small patch of the image, its
+interrogation window; the next lab describes it in full. The record's readme is
+wrong twice: the
 variables are not in the structure it names, and the PTV wall distance is
-in millimetres, not metres; the dossier shows why, and the lab reads it in
+in millimetres, not metres; the dataset's notes show why, and the lab reads it in
 millimetres. The **grazing-flow benchmark** holds hot-wire profiles of
 `{python} result["hw-points"]` points each across a solid and two porous
-wall inserts; the lab uses the solid wall, at the middle station of the
+wall inserts; a hot wire infers the speed at a point from the cooling of a
+heated wire. The lab uses the solid wall, at the middle station of the
 insert. Both cards label the files a processed measurement, so every figure
 of this page says processed; the attributions are on every figure.
 
@@ -280,8 +285,8 @@ scope="the four TU Delft profiles and the three solid-wall hot-wire profiles at 
 evidence="records tudelft-turbulent-boundary-layer grazing-flow-hwa-benchmark"}
 The TU Delft record does not say how its $\delta$ was defined. The lab
 therefore scales both records by a $\delta_{99}$ it reads from each profile
-in the same way, and keeps the record's $\delta$ only where the dossier's
-numbers use it (the Reynolds number $\mathrm{Re}_\tau$ and the end of the
+in the same way, and keeps the record's $\delta$ only where the numbers of the
+dataset's notes use it (the Reynolds number $\mathrm{Re}_\tau$ and the end of the
 log window). With the correlation's $u_\tau$, the hot-wire profiles reach
 $\mathrm{Re}_\tau$ `{python} result["hw-re-tau-low"]` to
 `{python} result["hw-re-tau-high"]`, and their $\mathrm{Re}_\theta$ lies
@@ -629,7 +634,7 @@ model of the Reynolds stress.]{.not-verified}
   is `{python} result["delta-record-low"]` to
   `{python} result["delta-record-high"]` times its $\delta_{99}$. The lab scales by its own
   $\delta_{99}$, but the end of the log window and $\mathrm{Re}_\tau$ use the
-  record's $\delta$, as the dossier does; the window sensitivity covers a
+  record's $\delta$, as the dataset's notes do; the window sensitivity covers a
   change of that end by a third either way.
 - **PIV and PTV differ.** Where both measure, the PTV velocities exceed the
   PIV ones by `{python} result["ptv-piv-low"]` to

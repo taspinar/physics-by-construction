@@ -45,7 +45,8 @@ lesson_header()
 The vortex lesson computed the wake of a cylinder in two dimensions: two
 shear layers leave the body, roll up in turn, and send a street of vortices
 of alternating sign downstream at a frequency fixed by the Strouhal number
-$\mathrm{St} = fD/U$. It compared that number with a fit to wind-tunnel
+$\mathrm{St} = fD/U$, written $S$ there. It compared
+that number with a fit to wind-tunnel
 measurements, and it named the biases of its own model: blockage raises the
 frequency, and above Roshko's stable range a two-dimensional computation no
 longer describes a real wake.
@@ -104,7 +105,8 @@ from the vectors.
 
 The vorticity in a plane is $\omega = \partial v/\partial x - \partial u/\partial y$.
 On a grid of spacing $h$ a derivative must be approximated. The central
-difference of the vortex lesson,
+difference, over two spacings because a PIV grid holds both components at the
+same points, unlike the staggered grid of the vortex lesson,
 
 $$
 f'(x) \approx \frac{f(x+h) - f(x-h)}{2h} = f'(x) + \frac{h^2}{6} f'''(x) + \dots,
@@ -244,7 +246,7 @@ the anemometer's calibrated output, filtered by the creators below
 ### The street in time and on average
 
 The first look at the recorded wake. The vorticity is derived from the
-vectors with the central stencil of the vortex lesson; the section after the
+vectors with the central stencil; the section after the
 stencils' check compares it with the least-squares one.
 
 ```{python}
@@ -374,7 +376,7 @@ noise formulas above are not the noise of this record; the free-stream
 vorticity, a few per cent of the peaks, bounds it from above. The largest
 values sit next to the mask, where single vectors are spurious. The peaks of
 the shear layers are not resolved by this grid: they depend on the stencil.
-The rest of the lab uses the central stencil, that of the vortex lesson.
+The rest of the lab uses the central stencil.
 
 ### The shedding frequency
 
@@ -511,7 +513,7 @@ source_link(experiment.draw_strouhal, figure=True)
 ```
 
 The error bars are ±`{python} result["hw-error"]` per cent per run, the
-spread the dataset's dossier found between sixteen-second segments of the
+spread that the dataset's notes report between sixteen-second segments of the
 full records, larger than the scatter of four blocks within the sample (at
 most `{python} result["hw-block-high"]` Hz). The PIV point carries the
 error of its spectral frequency alone, the scatter of its four blocks.
@@ -580,7 +582,8 @@ their checked assumptions do.
   channel; the one simple correction tried over-corrects, and no other is
   applied.
 - **Short hot-wire samples.** The lab reads sixteen seconds of each run; the
-  uncertainty per run is taken from the dossier's look at the full records.
+  uncertainty per run is taken from the dataset's notes, which looked at the
+  full records.
 
 ::: {.exercise .self-check}
 The crossings of the raw $v$ signal give a frequency well above the spectral

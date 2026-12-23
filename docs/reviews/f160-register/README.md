@@ -62,3 +62,10 @@ request that merged it (#745, #751, #754, #749, #755, #756, #762, #764,
 its follow-up Issue in its `status_note` (#747, #748, #757, #758, #759,
 #760, #761, #763). X715-1 is `closed` with the close-out pull request; its
 `status_note` says which wording was kept on purpose.
+
+**The book read** (2026-12-23, plan part 13). The lessons were read once
+more in the order of the courses and paths; the findings are the rows `BR-`,
+and those of the courses and the Lean lessons (batch `BR-A`, 90 rows) were
+handled in #772. Thirteen of them change a statement about physics or
+evidence; [book-read-courses-sources.md](book-read-courses-sources.md) sets
+each statement beside its source.

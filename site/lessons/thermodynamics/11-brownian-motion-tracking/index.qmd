@@ -2,7 +2,7 @@
 title: "Brownian motion tracking lab"
 description: >-
   A published video of latex spheres in water, tracked by this project,
-  against the random walk of the diffusion lesson: the mean squared
+  against the walker of the random-walks lesson: the mean squared
   displacement grows in proportion to the time, the diffusion coefficient
   follows from its slope with an uncertainty whose assumptions are checked,
   it falls a few per cent short of Stokes–Einstein at a temperature the
@@ -18,7 +18,7 @@ lesson:
   methods: [measured-data]
   outcomes:
     - Tell the measurement from the processing in a tracking experiment, the video frames as recorded, the positions and tracks as this project's processing, and the drift, the mean squared displacement and the fit as analysis
-    - Extend the random walk of the diffusion lesson to what a camera records, an exposure and a localisation error, check the formula on simulated walks, and state its prediction of a straight mean squared displacement with an intercept
+    - Extend the walk of the random-walks lesson to what a camera records, an exposure and a localisation error, check the formula on simulated walks, and state its prediction of a straight mean squared displacement with an intercept
     - Infer the diffusion coefficient from the drift-corrected mean squared displacement with a bootstrap over tracks, check the assumptions of that error on the data, and set the sensitivity to the processing beside it
     - Compare the result with Stokes–Einstein, say what the record leaves open, and say where the data depart from the model
   related: []
@@ -255,12 +255,12 @@ The record is a video of charge-stabilised latex spheres diffusing in water,
 published with the trackpy examples. Its README gives the frame rate and the
 scale and nothing else: no temperature, no exposure time, no objective, no
 tolerance of the sphere size. The lab uses the first forty frames, a little
-over one and a half seconds. The repository commits no image outside the
-site's assets, so the green channel of the first three frames is committed
-as an array of its grey levels, unchanged; the first figure showed a
+over one and a half seconds. The sample of this page holds the green channel of
+the first three frames, as an array of grey levels, unchanged; the first figure
+showed a
 corner of the first frame. The frames also carry the
 traces of a compression of the video before it was published, which the
-record does not mention: the dossier finds the edges of square blocks of
+record does not mention: the dataset's notes find the edges of square blocks of
 eight pixels in them. What the tracking makes
 of the forty frames:
 
@@ -511,7 +511,7 @@ error makes the camera formula fit both numbers; the exercise below shows
 the exposure that blur alone would need. Something else bends the curve at
 short lags. The record does not say how the video was made: a compression
 that smooths motion between frames, or blended frames, would correlate the
-steps without being blur, and the dossier finds traces of a block
+steps without being blur, and the dataset's notes find traces of a block
 compression. The lab reports the bend and does not explain it.
 
 ```{python}
@@ -539,7 +539,7 @@ does not separate them; its $D$ is the mean over the population it tracked.
 
 ### What the lab shows
 
-The random walk of the diffusion lesson describes the latex spheres of this
+The walk of the random-walks lesson describes the latex spheres of this
 video: after the drift of the sample is removed, their mean squared
 displacement grows in proportion to the time, and its slope gives
 $D =$ `{python} result["d"]` ± `{python} result["d-err"]`

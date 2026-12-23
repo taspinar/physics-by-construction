@@ -69,8 +69,9 @@ goes wrong when it does not hold.
 2. **No external force.** The particles act on each other and on nothing
    else, so the total momentum is constant and the centre of mass moves in
    a straight line. With gravity or walls added, the momentum changes by
-   the external impulse; the Kepler orbit lesson keeps the model, and the
-   agent-based modelling strand adds the walls.
+   the external impulse; the Kepler orbit lesson keeps the model, and
+   *Particles in a box*, the lesson that opens the thermodynamics course, adds
+   the walls.
 3. **The pairwise force is conservative: central, along the line between
    the pair, with a magnitude that depends on the distance alone,**
    $\mathbf F(\mathbf r) = f(r)\,\mathbf r/r$. Then it has a potential
@@ -190,7 +191,8 @@ Any $j$ conserves the momentum; the equal and opposite impulses are the
 third law, and [a later lesson](../../lean/02-momentum-in-a-collision-proved/index.qmd)
 proves in a proof assistant that the hard-sphere rule, one choice of $j$, conserves it for every direction. The component of the relative velocity along $\mathbf n$ is
 $w = (\mathbf v_1 - \mathbf v_2)\cdot\mathbf n$, and after the collision it
-is $w' = w - j/\mu$. The change of the kinetic energy of the pair is
+is $w' = w - j/\mu$. The change of the kinetic energy of the pair, written $T$
+here and $K$ in the energy lesson, is
 
 $$
 \Delta T = -j\,w + \frac{j^2}{2\mu},
