@@ -165,8 +165,8 @@ kept.
   focused element, and the theme's reveal on scrolling is motion.
   Between 640 and 768 CSS px the bar is compact: the mark and the title
   share a row with the search control, and the entries wrap onto two rows
-  below it; the lesson's contents are one wrapped row of section names above
-  the title, not a column, so that the title is on the first screen.
+  below it; the lesson's contents are one closed line after the title, so
+  that the title is on the first screen.
   Below 640 CSS px (F158, round 2) the bar is one line of 52 px: the mark
   (2.25rem, growing with the text to 44 px at most), the title's initials
   "PBC" (the full name stays rendered but clipped, as the link's name), the
@@ -199,16 +199,30 @@ kept.
   equations, code listings, figures, tables, and the widget take the full
   width of the main column, wider than the prose, so a figure is larger
   where the page has room. The table of contents is in the right margin
-  from 768 CSS px (the theme's breakpoint) and, below that width, in a
-  framed box above the title, never hidden; there it marks no current
-  section, since the reader is at the top, holds at most 14rem and scrolls
-  inside for a page of many sections (the evidence map), and the title
-  follows it at `space-3`. Below 576 CSS px the lesson header gives more
-  of the first screen to the lesson (F127, part 2; the F160 finding C7):
-  the place, the methods, and the difficulty stand as term and value side
-  by side; the outcomes, Previous, and Next keep the full width. Nothing
-  is hidden at any width (the no-script check reads the same text at
-  320 CSS px), and the header's markup is F174's, unchanged. The
+  from 768 CSS px (the theme's breakpoint). Below that width the page shows
+  a second list of its sections, "On this page", a native disclosure that
+  is closed in the HTML and needs no script: one framed line of 44 px after
+  the title (on a lesson directly above the lesson header, on an
+  introduction after the breadcrumb), whose open list takes at most 60 % of
+  the screen's height and scrolls inside (the evidence map). A reader meets
+  one of the two lists at any width. Below 576 CSS px the lesson header
+  gives the first screen to the lesson (F127, part 2; Issue #720): its six
+  rows stand as term and value side by side, in the small size with lines
+  of 1.4, the terms in at most a third of the width, so that a long course
+  or path name takes few lines; the outcomes are one line with their number
+  that opens the list. That list is a native disclosure, open in the HTML:
+  a reader without scripts has it as before, and
+  `site/learner/outcomes.js` closes it on a phone before the first paint.
+  The number is text of the page, not CSS generated content. From 576 CSS px
+  the list stands open without a control, for a screen reader too: the
+  script hides the number, which repeats the list, and without scripts the
+  style sheet clips it. `site/reading.py` puts
+  both disclosures into the built page after the render; the text, the
+  rows, and their order are F174's. The reader's progress (the completed
+  status with its button) and "What to do next" end the lesson, directly
+  before Previous and Next, at every width (the owner's decision of
+  2026-12-23, Issue #720): a reader marks a lesson when it is finished, and
+  the text follows the header. The
   "Run this experiment" section and its anchor are untouched (ADR 016).
 - **Capstone page** (F127; `.agents/plans/675-rollout-plan.md`, section 2).
   One template, recognised on every capstone, existing and future: a
@@ -260,11 +274,16 @@ kept.
   the underline thickens on hover. No arrow appended to link text.
 - **Code.** Listings on the plate with a 1px rule, IBM Plex Mono at the code
   size, the existing `a11y` highlight style; the excerpt's source line and
-  its numbered notes as today (F35). Not on `surface`: four colours of the
+  its numbered notes as today (F35). A Source link alone in its cell, under
+  printed output, a table, or a figure, stands as close and is not cut off by
+  the cell's scroll box (Issue #720). Not on `surface`: four colours of the
   highlight style have only 4.3 to 4.4:1 there, against at least 4.8:1 on
   the paper and 5.1:1 on the plate.
 - **Mathematics.** Native MathML in STIX Two Math; a wide display equation
-  scrolls in its own focusable box (as today).
+  scrolls in its own focusable box (as today). An inline equation and the
+  punctuation directly after it never split across lines: `site/reading.py`
+  puts the two in one span that does not wrap, together with an emphasis or
+  other inline element whose edge stands between them (Issue #730).
 - **Figures.** On a white plate with a 1px rule and a small inner margin;
   the caption under the plate in the body face, the figure-status label at
   its start as today (F28).
@@ -275,10 +294,15 @@ kept.
   at its width, so it reads whole while a wide table scrolls (F127, part 2;
   the F160 finding C8). Below 576 CSS px the cells take half the side
   padding.
-- **The scroll cue** (F127, part 2). A box that scrolls sideways (a result
-  table, a display equation, a code listing) shows a soft shade at an edge
+- **The scroll cue** (F127, part 2; Issue #719). A box that scrolls sideways
+  (a result table, a display equation, a code listing, an excerpt's
+  selection, printed output) shows a soft shade at an edge
   where more content waits, in ink at 24 % over the box's ground, and none
-  at an end that is reached or on a box that fits. It is the box's own
+  at an end that is reached or on a box that fits. The covers take the
+  colour of the ground the box sits on, the property `--scroll-ground`: the
+  paper, unless a container with a ground of its own sets it (the plate, the
+  surface boxes, the "Not verified" box). A new container with a ground of
+  its own sets it too. It is the box's own
   background (covers that move with the content over shades that stay with
   the box): no script, no markup, nothing for a screen reader to skip.
 - **Claim labels, figure status.** The chips of F44, in the body face, with
@@ -442,7 +466,7 @@ follow-up, not part of this feature.
 
 - Below 576 CSS px the page is one column: the header is the compact bar
   with its menu (below 640 CSS px), the table of
-  contents comes before the body, figures and tables scale or scroll inside
+  contents is one closed line after the title, figures and tables scale or scroll inside
   their own box, and nothing scrolls the page sideways at 320 CSS px, also
   at 200 % text.
 - The course atlas (F133, Issue #483) is an accordion at every width: each
@@ -467,8 +491,7 @@ front matter: the rules select a lesson by the header every lesson page has
 since Quarto reads `body-classes` from the front matter before Pandoc runs
 (F127, part 1, checked on a fixture build); so the default is the
 stylesheet's. A page that is not a lesson takes the shared rules (the
-measure, the title block, the contents above the title on a phone, the
-space above a section) with the front-matter line `body-classes:
+measure, the title block, the space above a section) with the front-matter line `body-classes:
 pbc-reading-column`, which selects them with the same specificity; the
 rules only a lesson needs (the header's box) select a lesson alone, so they
 never reach such a page. Since F127's part 2 the eight supporting pages
@@ -741,5 +764,28 @@ eight supporting pages:
   map's 124 sections made the contents box 778 px tall on a phone, and its
   claims broke inside words; the box scrolls inside at 14rem, and table
   links wrap between words.
+
+The automated detector of Impeccable did not run (ADR 019).
+
+**The mobile presentation** (Issues #720, #719, and #730; impeccable at
+08d5b470, frontend-design at dbd4588f), from screenshots at 375 and 1280 CSS
+px in Chromium of lessons, capstones, introductions, and supporting pages,
+before and after:
+
+- Impeccable's adapt playbook ("progressive disclosure", "prioritise primary
+  content"): the contents and the outcomes, about a screen together, are one
+  line each on a phone and open on a tap. Both are native disclosures, and
+  the order is title, contents, facts, text.
+- Impeccable's distill playbook ("reduce scope", "clear hierarchy"): the
+  header's facts are reference, not reading, so they take the small size and
+  tight lines there; no row and no word is removed.
+- Impeccable's craft floor ("verify by looking at the render"): the first
+  version of the closed contents line was in the page and passed the
+  measurements, and the theme hid it; the screenshot showed that it was
+  missing.
+- Frontend Design's "structural devices encode information": the cue has to
+  belong to its box, so its covers take the box's ground instead of one
+  fixed colour, which showed as a pale strip on a listing in a "Not
+  verified" box.
 
 The automated detector of Impeccable did not run (ADR 019).

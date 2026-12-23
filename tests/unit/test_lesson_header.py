@@ -202,6 +202,10 @@ def test_the_page_ends_with_the_pager_after_everything_the_render_wrote():
     before, _, end = built.partition(f'<nav class="{PAGER_CLASS}"')
     assert end.count(f'<nav class="{PAGER_CLASS}"') == 0
     assert "suggest-improvement" in before and "The data card above." in before
+    # The reader's progress stands between that text and the pager (#720).
+    text, _, progress = before.partition('<div id="learner-panel"')
+    assert "The data card above." in text and "learner-state-data" in text
+    assert '<div id="recommendations"' in progress and "<p>The" not in progress
     assert end.rstrip().endswith("</main><script></script>")
     assert "</nav>\n\n</main>" in end
     assert before.count("</main>") == 0

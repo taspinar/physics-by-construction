@@ -1044,7 +1044,9 @@ Delivered by F13 (progress and self-checks) and F14 (recommendations):
   `{"version": 1, "lessons": {"<lesson id>": {...}}}`, keyed by the stable
   lesson ids, written by `site/learner/progress.js` only when the reader acts.
   Data of another version, or of a wrong shape, is discarded.
-- **Display.** The lesson page shows its completed status; the learning path
+- **Display.** The lesson page shows its completed status, with the control
+  and "What to do next", at its end, directly before Previous and Next (Issue
+  #720; the post-render step that writes the pager writes their places); the learning path
   page marks completed lessons, explains what is stored, and has the control
   that clears it.
 - **Export.** The build writes `path.json`, the learning path as data, for
@@ -1262,7 +1264,16 @@ request, no storage; scanned like the other scripts of `site/learner/`,
 the scan of I16). From 640 CSS px the
 toggle is hidden and the items stand in the bar as before. The keyboard
 and navigation checks of the built site open the menu at phone width, so
-that every item is still measured and tabbed. About says who
+that every item is still measured and tabbed. The post-render script
+`site/reading.py` (Issue #720) finishes the reading layout of every built
+page in the same way: a second list of the page's sections in a closed
+`<details>` after the title, shown only below 768 CSS px, where the theme
+hides the margin; the outcomes of a lesson's header in a `<details open>`
+that `site/learner/outcomes.js`, parser-blocking right after it, closes
+below 576 CSS px and whose summary it hides from there on (no request, no
+storage); and one span that does not wrap
+around an inline equation and the punctuation directly after it, also when
+an inline element starts or ends between the two (Issue #730). About says who
 makes PBC, why, for whom, and how its scientific reliability is secured,
 and names the eight courses and four method paths.
 

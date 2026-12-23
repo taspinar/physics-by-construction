@@ -1363,7 +1363,12 @@ inside a native `<details class="pbc-menu" open>` with a `<summary>`
 toggle (a button named "Menu" with `aria-expanded`), placed after the
 search; `site/learner/menu.js`, loaded right after it, closes the menu
 below 640 CSS px before the first paint and on Escape. Without scripts the
-menu stands open with the four entries under the bar. The
+menu stands open with the four entries under the bar. `site/reading.py`
+runs next (Issue #720): it adds the closed "On this page" line after the
+title that a phone shows, puts the outcomes of the lesson header in a
+disclosure that is closed on a phone, and keeps an inline equation and the
+punctuation directly after it on one line, so an author writes `$x$,` as
+usual. The
 header takes the page's cobalt focus ring, which the built-site check `test_skip_link_and_navigation_focus_pass_the_keyboard_pass`
 measures, opening the menu at phone width to reach the entries. Browsers other than Chromium: run `pytest tests/e2e --engine firefox`
 (WebKit on macOS does not Tab to links, so the keyboard checks do not apply).
@@ -1881,7 +1886,9 @@ may not store anything. It contains no request, no other origin, and no storage
 but local storage. What it adds to a page sits in a `data-enhancement` element
 that the page has without it (`#learner-panel`, `#self-check-controls`,
 `#progress-controls`, `#recommendations`), so that nothing required depends on
-scripts.
+scripts. On a lesson page `#learner-panel` and `#recommendations` stand after
+all the content, directly before Previous and Next (Issue #720):
+`pbc.authoring.path.lesson_end` writes the three, and an author adds nothing.
 
 ### Recommendations
 

@@ -139,6 +139,19 @@ math {
   font-display: swap;
 }
 
+/* An inline equation and the punctuation directly after it stay on one line
+   (site/reading.py, Issue #730): a browser may otherwise break between them. */
+.math-tail {
+  white-space: nowrap;
+}
+
+/* An element in that span, such as an emphasis that ends with the equation:
+   its own text wraps as elsewhere, and only its edge beside the equation or
+   the punctuation does not. No specificity: a rule of the element wins. */
+:where(.math-tail > :not(math)) {
+  white-space: normal;
+}
+
 /* A wide display equation scrolls inside its own box instead of widening the
    page on a narrow screen. The box is focusable (_filters/scroll-regions.lua),
    so it can be scrolled with the keyboard. */
@@ -263,20 +276,22 @@ span.not-verified-label {
   }
 }
 
-/* On a phone the header gives more of the first screen to the lesson
-   (F127, part 2; the F160 finding C7): the place, the methods, and the
-   difficulty stand as term and value side by side; the outcomes, Previous,
-   and Next keep the full width, their term above them. Nothing is hidden:
-   a page shows the same text at every width. The visible list always
-   holds the same six rows in the same order (F174). */
+/* On a phone the header gives the first screen to the lesson (F127, part 2;
+   Issue #720): every row is a term and its value side by side, in the small
+   size with tight lines, so that a long course or path name takes few and
+   short lines; the outcomes are one line with their number, which opens the
+   list at the full width of the header. The visible list always holds the
+   same six rows in the same order (F174). */
 @media (max-width: 575.98px) {
   .lesson-header {
     padding: var(--pbc-space-2) var(--pbc-space-3);
+    font-size: var(--pbc-text-small);
+    line-height: 1.4;
   }
 
   .lesson-header > dl {
     display: grid;
-    grid-template-columns: max-content 1fr;
+    grid-template-columns: fit-content(33%) minmax(0, 1fr);
     column-gap: var(--pbc-space-3);
     row-gap: var(--pbc-space-1);
   }
@@ -285,17 +300,50 @@ span.not-verified-label {
     margin-top: 0;
   }
 
-  .lesson-header > dl > :is(dt, dd):nth-child(n + 7) {
-    grid-column: 1 / -1;
-  }
-
-  .lesson-header > dl > dd:nth-child(8) > ul {
-    margin-bottom: 0;
-    padding-left: var(--pbc-space-4);
-  }
-
   .lesson-header-details {
-    margin-top: var(--pbc-space-2);
+    margin: var(--pbc-space-2) 0 0;
+  }
+}
+
+/* The outcomes in the header (site/reading.py): a native disclosure, open in
+   the HTML. Its summary is a control of the phone layout, where
+   learner/outcomes.js closes the list; at every other width the list stands
+   open under its term, as if the disclosure were not there: the script hides
+   the summary. Without scripts it has no box of its own, so it takes no focus,
+   and its label, which repeats what the list shows, stays rendered but
+   clipped, as the short name in the header does. */
+.lesson-outcomes {
+  margin: 0;
+}
+
+@media (min-width: 576px) {
+  .lesson-outcomes > summary {
+    display: contents;
+  }
+
+  .lesson-outcomes > summary[hidden] {
+    display: none;
+  }
+
+  .lesson-outcomes-label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+  }
+}
+
+@media (max-width: 575.98px) {
+  .lesson-outcomes > summary {
+    color: var(--pbc-link);
+    cursor: pointer;
+  }
+
+  .lesson-outcomes[open] > ul {
+    margin: var(--pbc-space-1) 0 var(--pbc-space-2);
+    padding-left: var(--pbc-space-3);
   }
 }
 
@@ -392,6 +440,16 @@ span.not-verified-label {
 
 .excerpt-source p {
   margin: 0;
+}
+
+/* A Source link alone in its cell (under printed output, a table, or a
+   figure) has nothing to scroll. The theme's box around an output cuts off
+   what stands outside it, and with it the top of the link, which the margin
+   above pulls towards what it belongs to (Issue #720). It stays a box of its
+   own, so nothing around it moves. */
+.cell-output-display:has(> .excerpt-source:only-child) {
+  display: flow-root;
+  overflow-x: visible;
 }
 
 /* The compact display of a selection (Issue #536): one frame on the code
@@ -1681,38 +1739,66 @@ pre.excerpt-listing > code.sourceCode > .line.marked {
 }
 
 /* A box that scrolls sideways shows that it does (F127, part 2; the F160
-   finding C8): a soft shade at an edge where more content waits, which
-   disappears when that end is reached. The shade is the box's own
+   finding C8; Issue #719): a soft shade at an edge where more content waits,
+   which disappears when that end is reached. The shade is the box's own
    background (the covers move with the content, the shades stay with the
    box), so it needs no script and no extra markup, and a box that fits
-   shows none. A result table's box is the table's plate, so the table's
-   own cells are clear over it; the caption stays at the left edge of the
-   box at its width, so it reads whole while the table scrolls. */
-.display-math {
-  background:
-    linear-gradient(to right, var(--pbc-background) 40%, transparent)
-      left center / 1.5rem 100% no-repeat local,
-    linear-gradient(to left, var(--pbc-background) 40%, transparent)
-      right center / 1.5rem 100% no-repeat local,
-    linear-gradient(to right, color-mix(in srgb, var(--pbc-text) 24%, transparent), transparent)
-      left center / 0.75rem 100% no-repeat scroll,
-    linear-gradient(to left, color-mix(in srgb, var(--pbc-text) 24%, transparent), transparent)
-      right center / 0.75rem 100% no-repeat scroll,
-    var(--pbc-background);
+   shows none. The covers take the colour of the ground the box sits on,
+   --scroll-ground: the paper, unless a container with a ground of its own
+   names it. A result table's box is the table's plate, so the table's own
+   cells are clear over it; the caption stays at the left edge of the box at
+   its width, so it reads whole while the table scrolls. The right cover
+   reaches a pixel over the edge: a box of a fractional width would otherwise
+   show a hairline of the shade there although nothing waits. */
+:root {
+  --scroll-ground: var(--pbc-background);
+}
+
+.learn-box,
+.assumptions,
+.exercise.self-check,
+.learner-panel,
+.recommendations-panel {
+  --scroll-ground: var(--pbc-surface);
+}
+
+div.not-verified {
+  --scroll-ground: var(--pbc-warning-surface);
 }
 
 .table-scroll,
-main div.sourceCode {
+main div.sourceCode,
+main .excerpt-frame {
+  --scroll-ground: var(--pbc-plate);
+}
+
+.display-math,
+.table-scroll,
+main .excerpt-selection,
+main div.sourceCode,
+main pre:not(.sourceCode) {
   background:
-    linear-gradient(to right, var(--pbc-plate) 40%, transparent)
+    linear-gradient(to right, var(--scroll-ground) 40%, transparent)
       left center / 1.5rem 100% no-repeat local,
-    linear-gradient(to left, var(--pbc-plate) 40%, transparent)
-      right center / 1.5rem 100% no-repeat local,
+    linear-gradient(to left, var(--scroll-ground) 40%, transparent)
+      right -1px center / 1.5rem 100% no-repeat local,
     linear-gradient(to right, color-mix(in srgb, var(--pbc-text) 24%, transparent), transparent)
       left center / 0.75rem 100% no-repeat scroll,
     linear-gradient(to left, color-mix(in srgb, var(--pbc-text) 24%, transparent), transparent)
       right center / 0.75rem 100% no-repeat scroll,
-    var(--pbc-plate);
+    var(--scroll-ground);
+}
+
+/* The theme rounds the corners of printed output, where the shade would show
+   beside the cover; every other box that scrolls is square. */
+main pre:not(.sourceCode) {
+  border-radius: 0;
+}
+
+/* The parts of a selection scroll together in the selection's box, which has
+   the cue; a listing inside it has none of its own. */
+main .excerpt-selection div.sourceCode {
+  background: none;
 }
 
 .table-scroll {
@@ -2704,7 +2790,7 @@ main .atlas-title a:focus-visible {
    proof; the warning surface would leave its tokens below the contrast the
    scan requires, so the listing keeps the page background. */
 div.not-verified div.sourceCode {
-  background-color: var(--pbc-background);
+  --scroll-ground: var(--pbc-background);
 }
 
 /* Suggestions of what to do next (F14): the reason of each stays visible. */
@@ -2751,9 +2837,9 @@ body:is(.pbc-reading-column, .pbc-introduction, :has(.lesson-header)) #title-blo
 }
 
 /* The table of contents of every page: ink entries, the current section in
-   vermilion. In the right margin from the tablet width; below it the theme
-   hides the margin, so the reading column shows the contents before the
-   body instead. */
+   vermilion, in the right margin from the tablet width. Below it the theme
+   hides the margin, and the page shows its second list of the sections
+   (site/reading.py): one closed line after the title. */
 #TOC .nav-link {
   color: var(--pbc-text);
 }
@@ -2765,77 +2851,61 @@ body:is(.pbc-reading-column, .pbc-introduction, :has(.lesson-header)) #title-blo
   border-left-color: var(--pbc-accent);
 }
 
-@media (max-width: 767.98px) {
-  /* A row for the contents above the theme's content row. */
-  body:is(.pbc-reading-column, .pbc-introduction, :has(.lesson-header)) #quarto-content.page-rows-contents {
-    grid-template-rows:
-      [contents-top] max-content [content-top] minmax(max-content, 1fr)
-      [content-bottom] minmax(60px, max-content) [page-bottom];
-  }
+main nav.contents-phone {
+  display: none;
+}
 
-  body:is(.pbc-reading-column, .pbc-introduction, :has(.lesson-header)) #quarto-margin-sidebar {
+@media (max-width: 767.98px) {
+  /* The theme hides every contents list at this width; the element in the
+     selector outweighs its rule. */
+  main nav.contents-phone {
     display: block;
-    position: static;
-    grid-column: body-content-start / body-content-end;
-    grid-row: contents-top / content-top;
-    max-height: none;
-    margin: var(--pbc-space-4) 0 0;
-    padding: var(--pbc-space-3);
+    max-width: var(--pbc-measure);
+    margin: 0 0 var(--pbc-space-3);
     border: var(--pbc-rule-width) solid var(--pbc-rule);
   }
 
-  /* The contents above the title take a few lines, not a column: the
-     sections wrap in a row, so that the title is on the first screen. */
-  body:is(.pbc-reading-column, .pbc-introduction, :has(.lesson-header)) #quarto-margin-sidebar {
-    margin-top: var(--pbc-space-2);
-    padding: var(--pbc-space-2) var(--pbc-space-3);
+  /* On a lesson the contents stand in the cell of the lesson header, whose
+     theme box (overflow: auto) would cut the focus ring off at three sides.
+     Here the box has nothing to scroll: it cuts off nothing, and stays a box
+     of its own, so nothing around it moves. */
+  .cell-output-display:has(> .contents-phone) {
+    display: flow-root;
+    overflow-x: visible;
   }
 
-  /* A page of many sections (the evidence map lists every lesson) keeps
-     the box to a few lines that scroll inside it; every entry is a link,
-     so the keyboard reaches each one. */
-  body:is(.pbc-reading-column, .pbc-introduction, :has(.lesson-header)) #quarto-margin-sidebar #TOC {
-    max-height: 14rem;
-    overflow-y: auto;
-  }
-
-  body:is(.pbc-reading-column, .pbc-introduction, :has(.lesson-header)) #quarto-margin-sidebar #TOC > ul {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0 var(--pbc-space-3);
+  .contents-phone > details {
     margin: 0;
-    padding-left: 0;
   }
 
-  body:is(.pbc-reading-column, .pbc-introduction, :has(.lesson-header)) #quarto-margin-sidebar #TOC > ul > li {
-    padding: 0;
+  /* A row of 44 px, a comfortable target for a thumb. */
+  .contents-phone summary {
+    padding: 0.5rem var(--pbc-space-3);
+    font-weight: 600;
+    cursor: pointer;
   }
 
-  body:is(.pbc-reading-column, .pbc-introduction, :has(.lesson-header)) #quarto-margin-sidebar #TOC > ul > li > a {
-    padding: 0.125rem 0;
-    border-left: 0 !important;
+  /* A page of many sections (the evidence map lists every lesson) keeps the
+     open list to a part of the screen and scrolls inside it; every entry is
+     a link, so the keyboard reaches each one. The space above the first
+     entry holds its focus ring, which the box would cut off. */
+  .contents-phone ol {
+    max-height: 60vh;
+    margin: 0;
+    padding: var(--pbc-space-2) var(--pbc-space-3);
+    overflow-y: auto;
+    list-style: none;
   }
 
-  body:is(.pbc-reading-column, .pbc-introduction, :has(.lesson-header)) #quarto-margin-sidebar #toc-title {
-    margin-bottom: 0.25rem;
-  }
-
-  body:is(.pbc-reading-column, .pbc-introduction, :has(.lesson-header)) #quarto-margin-sidebar #TOC {
+  .contents-phone li > a {
     display: block;
+    padding: var(--pbc-space-1) 0;
+    line-height: var(--pbc-leading-tight);
   }
 
-  /* The framed contents already set the title apart from the bar; the
-     title follows them at the space of a section, not of a page top. */
   body:is(.pbc-reading-column, .pbc-introduction, :has(.lesson-header)) #title-block-header {
     margin-top: var(--pbc-space-3);
-  }
-
-  /* Above the body the contents mark no current section: the reader is at
-     the top, whatever the scroll script highlights. */
-  body:is(.pbc-reading-column, .pbc-introduction, :has(.lesson-header)) .sidebar nav[role="doc-toc"] ul > li > a.active,
-  body:is(.pbc-reading-column, .pbc-introduction, :has(.lesson-header)) .sidebar nav[role="doc-toc"] ul > li > ul > li > a.active {
-    color: var(--pbc-text) !important;
-    border-left-color: var(--pbc-rule);
+    margin-bottom: var(--pbc-space-3);
   }
 }
 
@@ -3501,6 +3571,12 @@ details.disclosure[open] > summary {
   gap: var(--pbc-space-4);
   align-items: center;
   margin: var(--pbc-space-3) 0 var(--pbc-space-5);
+}
+
+/* An introduction without an illustration (the Lean lessons) has no column
+   for one: its text takes the width. */
+.intro-head:not(:has(> .intro-figure)) {
+  grid-template-columns: minmax(0, 1fr);
 }
 
 .intro-figure {

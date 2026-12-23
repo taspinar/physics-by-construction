@@ -157,14 +157,15 @@ def markdown(
         ) from error
 
 
-def pager_markdown(site: Path, page: str) -> str:
-    """The previous and the next lesson of the lesson ``page``, which end the
-    page after all its content (F174), from the current front matter."""
-    from pbc.authoring.path import LearningPath, lesson_pager
+def end_markdown(site: Path, page: str) -> str:
+    """What ends the lesson ``page`` after all its content: the place of the
+    reader's progress (Issue #720) and the previous and the next lesson
+    (F174), from the current front matter."""
+    from pbc.authoring.path import LearningPath, lesson_end
 
     try:
         path = LearningPath.read(site)
-        return lesson_pager(path, path.at_page(page))
+        return lesson_end(path, path.at_page(page))
     except (KeyError, TypeError, ValueError, LookupError, OSError) as error:
         raise InvalidContext(
             f"{page}: the previous and next lesson cannot be built: {error}"
@@ -270,11 +271,12 @@ def regenerate_page(
     ]
     if not found:
         return text
-    # A lesson page ends with the previous and the next lesson, after all its
-    # content, whatever follows the last section's cell (F174).
+    # A lesson page ends with the reader's progress and the previous and the
+    # next lesson, after all its content, whatever follows the last section's
+    # cell (F174, Issue #720).
     pager = page.startswith(f"{LESSONS_DIRECTORY}/") and "reproduce" in kinds
     if pager:
-        chunks.append(pager_markdown(site, page))
+        chunks.append(end_markdown(site, page))
     regions = (convert or (lambda c: _pandoc(c, site)))(chunks)
     end = regions.pop() if pager else ""
     pieces = []

@@ -13,6 +13,7 @@ project:
     - mark.py
     - search-fallback.py
     - navigation.py
+    - reading.py
     - search-index.py
     - lesson-previews.py
     - learning-path-export.py

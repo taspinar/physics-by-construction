@@ -55,6 +55,18 @@ def recommendations_markup() -> str:
     )
 
 
+def lesson_progress_markup() -> str:
+    """The place of the completed status with its control, and of what to do
+    next, at the end of a lesson page (Issue #720): enhancements that the
+    script fills, each with a sentence for readers without scripts."""
+    return (
+        '<div id="learner-panel" class="learner-panel" data-enhancement="">'
+        "<p>With scripts, this page keeps a record in your browser of whether"
+        " you completed the lesson. Nothing is stored without them.</p></div>"
+        + recommendations_markup()
+    )
+
+
 def progress_markup(
     page: str, lesson: Lesson | None, path: LearningPath | None = None
 ) -> str:
@@ -81,16 +93,7 @@ def progress_markup(
             for item in path.lessons
         ]
     payload = json.dumps(data, separators=_SEPARATORS).replace("<", "\\u003c")
-    panel = (
-        '<div id="learner-panel" class="learner-panel" data-enhancement="">'
-        "<p>With scripts, this page keeps a record in your browser of whether"
-        " you completed the lesson. Nothing is stored without them.</p></div>"
-        if lesson
-        else ""
-    )
-    suggestions = recommendations_markup() if lesson and path is not None else ""
     return (
-        f"{panel}{suggestions}"
         f'<script type="application/json" id="{DATA_ID}">{payload}</script>'
         f'<script type="module" src="{"../" * depth}{escape(SCRIPT)}"></script>'
     )
