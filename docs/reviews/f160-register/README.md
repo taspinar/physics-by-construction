@@ -69,6 +69,4 @@ its findings are the rows with the prefix `BR-`, in the batches `BR-A`
 (courses and Lean, 90 rows, #772) and `BR-B` (method paths, #773). Thirteen
 rows of `BR-A` change a statement about physics or evidence;
 [book-read-courses-sources.md](book-read-courses-sources.md) sets each
-statement beside its source. The visual coherence check of the same read
-gave one finding to correct before 1.0, BR-V-04 (batch `BR-V`): labels that
-collide in nine figures, #774.
+statement beside its source.

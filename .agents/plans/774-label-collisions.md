@@ -38,6 +38,6 @@ captions and `fig-alt` texts, which describe no label's place and stay.
 3. Comparison of outputs and plotted data; the other figures of
    `reference_slope` looked at.
 4. Pages at both widths; images after.
-5. Register row BR-V-04 and the README's sentence; `./scripts/verify.sh
-   --targeted`. The row's `pr` is filled after the merge, by the register's
-   status rules.
+5. Register row BR-V-04, closed with this pull request (#778); the register's
+   README is in the supervisor's register step (#781). `./scripts/verify.sh
+   --targeted`.
