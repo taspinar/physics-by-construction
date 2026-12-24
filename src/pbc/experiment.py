@@ -10,7 +10,8 @@ result; a learner runs the module as a program, without the website:
 
 which writes every figure as ``out/<label>.png``, the data of an interactive
 figure as ``out/<name>.json``, and every number and table cell as the text
-the page shows into ``out/results.json``.
+the page shows into ``out/results.json`` (a number in e-notation, ``1e-08``,
+reads as a power of ten in the prose: ``pbc.number_format``).
 
 One encoder, ``encode``, produces the figure file of both: the page shows
 the bytes it returns and the program writes them, so the figure of the
@@ -34,6 +35,8 @@ from pathlib import Path
 from typing import TYPE_CHECKING, Any
 
 import matplotlib
+
+from pbc.number_format import InlineText, formatted, number_range, prose_number, share
 
 if TYPE_CHECKING:
     from matplotlib.figure import Figure
@@ -148,7 +151,7 @@ class _Table:
             ],
             "rows": [
                 [
-                    "" if value is None else format(value, spec)
+                    "" if value is None else formatted(value, spec)
                     for value, (_, _, spec) in zip(row, self.columns, strict=True)
                 ]
                 for row in self.rows
@@ -161,6 +164,7 @@ class Experiment:
     """What a lesson's experiment computed, by name.
 
     ``number`` records a number with the format the page shows it in,
+    ``range`` and ``share`` a range or a count that may be a single value,
     ``table`` a result table, ``figure`` a figure by the label of its cell,
     ``widget`` the data of an interactive figure, ``capture`` what a block
     prints, ``display`` the Markdown of a display object such as a replayed
@@ -183,11 +187,24 @@ class Experiment:
             raise ValueError(f"the experiment already has a {kind} {name!r}")
 
     def number(self, name: str, value: object, spec: str = "") -> str:
-        """Record ``value`` formatted with ``spec``, as the page shows it, and
-        return that text."""
+        """Record ``value`` formatted with ``spec`` and return that text.
+
+        The record keeps e-notation, which a program reads back; the page
+        shows it as a power of ten (``experiment[name]``)."""
         self._new("number", name, self.numbers)
-        self.numbers[name] = format(value, spec)
+        self.numbers[name] = formatted(value, spec)
         return self.numbers[name]
+
+    def range(
+        self, name: str, low: object, high: object, spec: str = "", join: str = "to"
+    ) -> str:
+        """Record the range from ``low`` to ``high`` as one text, "0.28 to
+        0.34", or the one value where both ends read alike in ``spec``."""
+        return self.number(name, number_range(low, high, spec, join))
+
+    def share(self, name: str, part: int, whole: int) -> str:
+        """Record the count ``part`` of ``whole``: "4 of the 5", or "all 5"."""
+        return self.number(name, share(part, whole))
 
     def table(
         self,
@@ -279,7 +296,9 @@ class Experiment:
         return Markdown(self.displays[name])
 
     def __getitem__(self, name: str) -> str:
-        return self.numbers[name]
+        """The number ``name`` as a sentence of the page shows it, never in
+        e-notation (``pbc.number_format.prose_number``)."""
+        return InlineText(prose_number(self.numbers[name]))
 
     def png(self, label: str) -> bytes:
         """The PNG of the figure ``label``, encoded once."""
@@ -313,7 +332,8 @@ class Experiment:
         return FigureImage(self.png(label))
 
     def results(self) -> dict:
-        """Every number and table as the text the page shows."""
+        """Every table as the text the page shows, and every number as it was
+        recorded; the prose shows one in e-notation as a power of ten."""
         return {
             "numbers": dict(self.numbers),
             "tables": {name: table.text() for name, table in self.tables.items()},

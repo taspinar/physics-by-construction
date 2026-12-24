@@ -229,21 +229,28 @@ def test_the_rendering_of_the_prose_keeps_a_number_at_its_place(placed):
             "The ball is at",
             "As Figure 1 shows and <a href='x'>the notes</a> say, Numerically"
             f" verified (here) : the <em>ball\u2019s</em> height {math} is below"
-            " 1e-12 and the ball is at",
+            " 10⁻¹² and the ball is at",
         )
     )
     assert compare_with_page(results, page, source) == []
+    # The page shows the power of ten of the recorded 1e-12 (Issue #783).
+    shown = page.read_text()
+    page.write_text(shown.replace("10⁻¹²", "1e-12"))
+    assert len(compare_with_page(results, page, source)) == 1
+    page.write_text(shown.replace("10⁻¹²", "10⁻¹¹"))
+    assert len(compare_with_page(results, page, source)) == 1
+    page.write_text(shown)
     assert (("height", "h", "is"), "below 1e-12", ()) in inline_places(
         source.read_text(), found["numbers"]
     )
     # And the place still binds: a stale value there fails, also when the
     # new value is on the page elsewhere.
-    stale = page.read_text().replace("is below 1e-12", "is below 1e-11")
+    stale = page.read_text().replace("is below 10⁻¹²", "is below 10⁻¹¹")
     page.write_text(
-        stale.replace("</main>", "<p>Elsewhere it is below 1e-12.</p></main>")
+        stale.replace("</main>", "<p>Elsewhere it is below 10⁻¹².</p></main>")
     )
     assert compare_with_page(results, page, source) == [
-        "the number drop = 'below 1e-12' is not at its place on the page"
+        "the number drop = 'below 10⁻¹²' is not at its place on the page"
         " ('height h is …')"
     ]
 

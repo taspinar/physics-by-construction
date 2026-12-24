@@ -422,7 +422,7 @@ as long, and the radius $v/\omega_c$ halves.
 ::: {.exercise}
 **A mass spectrometer.** Singly charged ions of carbon-12 and carbon-13
 (masses [12.000 u and 13.003 u]{.given}, with
-[1 u = 1.66054e-27 kg]{.given}) leave a source at [50 km/s]{.given} and are
+[1 u = $1.66054\times10^{-27}$ kg]{.given}) leave a source at [50 km/s]{.given} and are
 bent by a field of [0.5 T]{.given}. How far apart do they land after half a
 circle?
 

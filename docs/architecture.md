@@ -227,7 +227,8 @@ site/                    Quarto project: the website source
                          where Quarto's template partials live (scientific atelier, F123)
 src/pbc/                 Importable Python package with all reusable lesson code; every module is listed,
                          per package, in docs/modules/<package>.md (generated, Issue #676)
-  experiment.py, figure_language.py, figure_audit.py, sample.py, skills.py
+  experiment.py, figure_language.py, figure_audit.py, number_format.py,
+                 sample.py, skills.py
                          The shared top-level modules (docs/modules/pbc.md)
   mechanics/, thermodynamics/, waves/, electromagnetism/, fluids/, quantum/, astrophysics/, materials/
                          One package per course, added by the first feature of the course (final

@@ -85,3 +85,13 @@ points and are `deferred` to #758: FLUIDS-G8 and RESEARCH-P2-G3 (figures too
 small on a phone). Of five rows whose long lines or tables could also be
 wrapped or split (SA2-10.1, SA5-10.1, REASON-P1-G5, WAVES-G2, LEAN-G3), the
 box now shows that it scrolls; nothing was wrapped or split.
+
+**The deferred rows before F112** (the owner's decision of 2026-12-24). The
+rows deferred to #748, #757, #758, #759 and #761 are carried out before F112,
+per course, in the batches C0 to C5 that #783 lists; this replaces "after
+1.0" in their notes. C0 (#783) holds what several courses share. Its rows for
+number formats (MECH-G7, W1-8.1, QUANTUM-G7, FL4-7.1, FL8-7.2) are
+`implemented`, and [number-formats-783.md](number-formats-783.md) lists every
+displayed number that changed. Its rows for figures (FLUIDS-G8, MAT-G5,
+BR-V-02, BR-V-05, BR-V-06) have their central rule in `docs/authoring.md`
+and stay `deferred` until C1 to C5 have redrawn the figures of their lessons.

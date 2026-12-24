@@ -50,6 +50,11 @@ def test_internal_links_resolve_under_the_sub_path(site_dir: Path):
     assert not violations, describe(violations)
 
 
+def test_no_number_of_the_prose_reads_as_program_output(site_dir: Path):
+    violations = site_checks.check_prose_numbers(site_dir)
+    assert not violations, describe(violations)
+
+
 def test_pages_request_nothing_from_another_origin_and_set_no_cookie(
     browser: Browser, server: SiteServer, site_dir: Path
 ):

@@ -188,7 +188,9 @@ def test_the_stated_errors_rest_on_assumptions_that_were_checked(results):
     rows = found["tables"]["independence"]["rows"]
     near_one = [r for r in rows if float(r[2]) < 1.5]
     assert all(r[5] == "yes" for r in near_one)
-    assert _number(found, "near-one-inside") == _number(found, "near-one") == 5
+    assert len(near_one) == 5
+    assert found["numbers"]["near-one-inside"] == "all 5"
+    assert found["numbers"]["level-ratio"] == "4.00"
     outside = {r[0] for r in rows if r[5] == "no"}
     assert outside == {"H delta", "[O I] 6302"}
     for r in rows:

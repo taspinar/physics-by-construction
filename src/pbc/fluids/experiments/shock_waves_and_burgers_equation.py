@@ -308,7 +308,7 @@ def run() -> Experiment:
     experiment.number(
         "dissipation-gap",
         abs(shock_rates[-1] / shock_dissipation(*ENERGY_PAIR) - 1.0) * 100,
-        ".1f",
+        ".2f",
     )
 
     experiment.number("fan-order", rarefaction_run(experiment), ".2f")

@@ -315,8 +315,12 @@ def run() -> Experiment:
     experiment.number("q-difference", abs(w0 / width / q - 1.0), ".1%")
 
     rows = settling(experiment)
-    experiment.number("settling-decays-1", rows[0][1] / rows[0][2], ".1f")
-    experiment.number("settling-decays-2", rows[1][1] / rows[1][2], ".1f")
+    experiment.range(
+        "settling-decays",
+        *(settled / decay for _, settled, decay in rows[:2]),
+        ".1f",
+        join="and",
+    )
     experiment.number("q-ratio", rows[1][0] / rows[0][0], ".0f")
     experiment.number("settling-ratio", rows[1][1] / rows[0][1], ".1f")
 

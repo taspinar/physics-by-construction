@@ -2234,3 +2234,36 @@ def test_a_caption_that_names_another_dataset_than_its_png_is_reported(
 
     assert rules(violations) == {"figure-credit"}
     assert "is not the PNG's" in site_checks.describe(violations)
+
+
+@pytest.mark.parametrize(
+    ("body", "reported"),
+    [
+        ("<p>The drift is 3e+05 times larger.</p>", "e-notation"),
+        ("<p>below <strong>1e-12</strong>.</p>", "e-notation"),
+        ("<p>a frequency of 9.6\\xa0rad/s</p>", "escaped character"),
+        ("<p>its smallest -0.00: it is positive</p>", "negative zero"),
+        ("<p>every error by 4.00 to 4.00, the factor</p>", "equal ends"),
+        (
+            "<p>The drift is 3\u00a0\u00d7\u00a010⁵ larger, 0.28 to 0.34.</p>",
+            None,
+        ),
+        ("<p>from 4.0 to 4.05, from -5 to 5, and -0.007</p>", None),
+        ("<p><code>tolerance = 1e-12</code></p>", None),
+        ("<table><tr><td>1e-12</td><td>-0.00</td></tr></table>", None),
+        ('<div class="cell-output"><div>measured 7e-15</div></div>', None),
+        (
+            '<p><span class="claim" data-type="observational">Observational'
+            " (tolerance 1e-12)</span>: it holds.</p>",
+            None,
+        ),
+    ],
+)
+def test_a_number_that_reads_as_program_output_is_reported(
+    make_site: Site, body: str, reported: str | None
+):
+    violations = site_checks.check_prose_numbers(make_site(body=body))
+    if reported is None:
+        assert violations == []
+    else:
+        assert [reported in v.detail for v in violations] == [True]

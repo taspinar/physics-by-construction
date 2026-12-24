@@ -117,6 +117,90 @@ def _name(site_dir: Path, page: Path) -> str:
     return page.relative_to(site_dir).as_posix()
 
 
+# --- Numbers in the prose (Issue #783) ------------------------------------------
+
+# Where a number may keep its e-notation: code and printed output, a table, and
+# math; what a cell displays (a recorded run); and the label of a claim, whose
+# scope quotes the settings of the program.
+_CODE_ELEMENTS = {"code", "kbd", "math", "pre", "samp", "script", "style", "table"}
+_CODE_CLASSES = {"cell-output"}
+_VOID_ELEMENTS = {"area", "base", "br", "col", "embed", "hr", "img", "input"} | {
+    "link",
+    "meta",
+    "source",
+    "track",
+    "wbr",
+}
+_PROSE_NUMBERS = (
+    (
+        "a number in e-notation",
+        re.compile(r"(?<![\w.])\d+(?:\.\d+)?[eE][+-]?\d+(?!\w)"),
+    ),
+    ("an escaped character", re.compile(r"\\(?:x[0-9a-f]{2}|u[0-9a-f]{4})")),
+    ("a negative zero", re.compile(r"(?<![\w.)])-0(?:\.0+)?(?![\w.]*\d)")),
+    (
+        "a range with equal ends",
+        re.compile(r"(?<![\w.,^+-])([+-]?\d+(?:[.,]\d+)*) to \1(?!\w|[.,]\d)"),
+    ),
+)
+
+
+class _Prose(HTMLParser):
+    """The text of the ``main`` of a page outside code, tables and displays,
+    one entry per block, with the page's words joined as a reader sees them."""
+
+    def __init__(self) -> None:
+        super().__init__(convert_charrefs=True)
+        self.open: list[tuple[str, bool]] = []
+        self.blocks: list[str] = [""]
+
+    def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
+        if tag in ("p", "li", "figcaption", "dd", "div") or tag[:1] == "h":
+            self.blocks.append("")
+        if tag in _VOID_ELEMENTS:
+            return
+        attributes = dict(attrs)
+        classes = set((attributes.get("class") or "").split())
+        label = tag == "span" and "claim" in classes and "data-type" in attributes
+        skipped = tag in _CODE_ELEMENTS or bool(classes & _CODE_CLASSES) or label
+        self.open.append((tag, skipped))
+
+    def handle_endtag(self, tag: str) -> None:
+        if tag in (name for name, _ in self.open):
+            while self.open.pop()[0] != tag:
+                pass
+
+    def handle_data(self, data: str) -> None:
+        inside = any(name == "main" for name, _ in self.open)
+        if inside:
+            skipped = any(skipped for _, skipped in self.open)
+            self.blocks[-1] += " \x00 " if skipped else data
+
+
+def check_prose_numbers(site_dir: Path) -> list[Violation]:
+    """Find a number of the prose that reads as program output: e-notation, a
+    negative zero, a character shown as its escape, or a range whose two ends
+    are the same."""
+    violations = []
+    for page in html_pages(site_dir):
+        prose = _Prose()
+        prose.feed(page.read_text(encoding="utf-8"))
+        prose.close()
+        for block in prose.blocks:
+            text = " ".join(block.split())
+            for what, pattern in _PROSE_NUMBERS:
+                for found in pattern.finditer(text):
+                    near = text[max(0, found.start() - 40) : found.end() + 20]
+                    violations.append(
+                        Violation(
+                            "prose-numbers",
+                            _name(site_dir, page),
+                            f"{what}: {near!r}",
+                        )
+                    )
+    return violations
+
+
 # --- Checks on the files -----------------------------------------------------
 
 

@@ -62,7 +62,8 @@ of the site use.
 Each lesson's experiment is a Python module of the repository. Its command,
 from the folder of the clone, runs it and writes the figures of the page as
 `<label>.png` and every number and table of the page, as the page shows
-them, into `results/results.json`. For the first lesson:
+them, into `results/results.json`. A very small or large number stands there as
+`1e-08`, which the text of the page writes as a power of ten. For the first lesson:
 
 ```{.bash .experiment .simulation}
 uv run --locked --no-dev python -m pbc.mechanics.experiments.kinematics results

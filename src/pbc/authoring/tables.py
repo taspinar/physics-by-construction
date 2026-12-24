@@ -15,6 +15,7 @@ from html import escape
 from numbers import Real
 
 from pbc.authoring.widgets import _raw_html
+from pbc.number_format import formatted
 
 # A column is (name, unit, format): ``unit`` is empty for a quantity without
 # one, and ``format`` is a format specification such as ".3f" or "d".
@@ -34,7 +35,7 @@ def _header(name: str, unit: str, numeric: bool) -> str:
 def _cell(value: object, spec: str) -> str:
     if value is None:
         return "<td></td>"
-    text = escape(format(value, spec))
+    text = escape(formatted(value, spec))
     return f'<td class="num">{text}</td>' if _is_number(value) else f"<td>{text}</td>"
 
 

@@ -318,7 +318,7 @@ residuals by the counting error:
 
 ```{python}
 #| echo: false
-excerpt(experiment.draw_peaks, lines=[(15, 24), (66, 66), (74, 74)], digest="8e0ca04748a8")
+excerpt(experiment.draw_peaks, lines=[(10, 20), (59, 59), (67, 67)], digest="7afb0166e845")
 ```
 
 If the profile had the shape of the instrument's peaks, the residuals
@@ -329,7 +329,7 @@ errors.
 #| label: fig-peaks
 #| echo: false
 #| fig-cap: "A low-angle and a high-angle reflection with the fitted doublet and NIST's model. The symmetric fit misses the low-angle peak's asymmetric shape by many counting errors; at high angle the doublet is resolved and the fit is close, but NIST's model is closer still."
-#| fig-alt: "Two columns. Left, a single sharp peak with a shoulder on its high-angle side; measured points, a dashed fitted curve and a dotted model curve. Below it, residuals in units of the counting error: the dots of the fit swing well above and below zero across the peak, the crosses of the model stay near zero. Right, two separated peaks, the second about half as high, with the same three series lying almost on top of each other; below, both sets of residuals scatter around zero within a few units, the dots somewhat more."
+#| fig-alt: "Two pairs of panels, one above the other. The upper pair, a single sharp peak with a shoulder on its high-angle side; measured points, a dashed fitted curve and a dotted model curve. Below it, residuals in units of the counting error: the dots of the fit swing well above and below zero across the peak, the crosses of the model stay near zero. The lower pair, two separated peaks, the second about half as high, with the same three series lying almost on top of each other; below, both sets of residuals scatter around zero within a few units, the dots somewhat more."
 #| fig-status: processed
 #| fig-dataset: nist-srm660c-lab6
 #| fig-artifact: processed-measured

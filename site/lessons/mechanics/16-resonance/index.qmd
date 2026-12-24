@@ -446,8 +446,8 @@ excerpt(experiment.settling, lines=(4, 15), digest="bbdb7f7483de")
 result.table("settling")
 ```
 
-The settling time is a few decay times, `{python} result["settling-decays-1"]` and
-`{python} result["settling-decays-2"]` of them, and it grows with $Q$: the
+The settling time is a few decay times, `{python} result["settling-decays"]`
+of them, and it grows with $Q$: the
 oscillator with `{python} result["q-ratio"]` times the quality factor takes
 `{python} result["settling-ratio"]` times as long. The sharpness of the resonance and
 the time it takes to reach it are bought together.

@@ -28,7 +28,7 @@ from pbc.data.adapters import diffraction_pattern_series
 from pbc.data.figure_provenance import REFERENCE, RESIDUAL, FigureProvenance, role
 from pbc.data.fit import fit_curve
 from pbc.data.inverse import residual_autocorrelation
-from pbc.data.plotting import COLOURS
+from pbc.data.plotting import COLOURS, data_panels, legend_below
 from pbc.data.reference.srm660c import (
     CERTIFIED_A,
     CERTIFIED_T,
@@ -51,6 +51,7 @@ from pbc.data.reference.srm660c import (
 )
 from pbc.data.uncertainty import standard_from_expanded
 from pbc.experiment import Experiment, main
+from pbc.figure_language import LINE, MUTED, figure_style, finish
 from pbc.materials.diffraction import (
     bragg_two_theta,
     displacement_function,
@@ -655,89 +656,82 @@ def draw_pattern(patterns: dict, measured: dict) -> Figure:
 
 def draw_peaks(patterns: dict, measured: dict) -> Figure:
     """A low-angle and a high-angle reflection of the shown specimen with
-    the fitted doublet and NIST's model; below, the residuals of both."""
+    the fitted doublet and NIST's model; below each, the residuals of both."""
     shown = patterns[SHOWN]
     series = diffraction_pattern_series(shown)
     analysis = measured[SHOWN]
-    fig, axes = plt.subplots(
-        2,
-        2,
-        figsize=(6.0, 3.6),
-        constrained_layout=True,
-        sharex="col",
-        gridspec_kw={"height_ratios": [2.2, 1.0]},
-    )
-    for column, hkl in enumerate(SHOWN_PEAKS):
-        k = HKL.index(hkl)
-        peak = analysis.peaks[k]
-        ix = windows(series.x)[k]
-        # The peak and its K-alpha-2 with a margin: the flat ends of the
-        # window add points and no information.
-        ends = (peak.two_theta - PEAK_MARGIN, kalpha2(peak.two_theta, analysis.ratio))
-        ix = ix[(series.x[ix] > ends[0]) & (series.x[ix] < ends[1] + PEAK_MARGIN)]
-        x = series.x[ix]
-        fitted = doublet(peak.params, x, analysis.ratio, analysis.share)
-        top, bottom = axes[0, column], axes[1, column]
-        # One legend, on the right panel, names the series of both.
-        named = column == len(SHOWN_PEAKS) - 1
-        bars = top.errorbar(
-            x,
-            series.y[ix],
-            yerr=series.sigma[ix],
-            fmt="o",
-            ms=1.8,
-            color=COLOURS[0],
-            elinewidth=0.5,
-            label="measured, bars 1$\\sigma$ counting error" if named else None,
-        )
-        role(bars, series.status)
-        (line,) = top.plot(
-            x,
-            fitted,
-            "--",
-            color=COLOURS[1],
-            lw=1.2,
-            label="K$\\alpha_1$ + K$\\alpha_2$ doublet fit" if named else None,
-        )
-        role(line, "simulated")
-        (line,) = top.plot(
-            x,
-            shown.calc[ix],
-            ":",
-            color=COLOURS[2],
-            lw=1.4,
-            label="NIST's model (CIF)" if named else None,
-        )
-        role(line, "simulated")
-        top.set_ylabel("intensity [counts/time]")
-        top.set_title(
-            f"reflection {''.join(map(str, hkl))}, reduced χ² {peak.reduced_chi2:.1f}",
-            fontsize=10,
-        )
-        if named:
-            top.legend(fontsize=6, loc="upper right")
-        (rest,) = bottom.plot(
-            x,
-            (series.y[ix] - fitted) / series.sigma[ix],
-            "o",
-            ms=1.8,
-            color=COLOURS[1],
-        )
-        role(rest, RESIDUAL)
-        (rest,) = bottom.plot(
-            x,
-            (series.y[ix] - shown.calc[ix]) / series.sigma[ix],
-            "x",
-            ms=2.2,
-            color=COLOURS[2],
-        )
-        role(rest, RESIDUAL)
-        bottom.axhline(0, color="0.5", lw=0.8)
-        bottom.set_xlabel("2θ [degrees]")
-        bottom.set_ylabel("residual [$\\sigma$]")
-        bottom.set_title("minus the fit (dots), the model (crosses)", fontsize=8)
-    _compact(fig)
-    return fig
+    with figure_style():
+        fig, panels = data_panels(2.2, 1.25, 2.2, 1.25, legend=3)
+        pairs = (panels[:2], panels[2:])
+        for (top, bottom), hkl in zip(pairs, SHOWN_PEAKS, strict=True):
+            k = HKL.index(hkl)
+            peak = analysis.peaks[k]
+            ix = windows(series.x)[k]
+            # The peak and its K-alpha-2 with a margin: the flat ends of the
+            # window add points and no information.
+            second = kalpha2(peak.two_theta, analysis.ratio)
+            first = peak.two_theta - PEAK_MARGIN
+            ix = ix[(series.x[ix] > first) & (series.x[ix] < second + PEAK_MARGIN)]
+            x = series.x[ix]
+            fitted = doublet(peak.params, x, analysis.ratio, analysis.share)
+            bottom.sharex(top)
+            top.tick_params(labelbottom=False)
+            bars = top.errorbar(
+                x,
+                series.y[ix],
+                yerr=series.sigma[ix],
+                fmt="o",
+                ms=1.8,
+                color=COLOURS[0],
+                elinewidth=0.5,
+                label="measured, bars 1$\\sigma$ counting error",
+            )
+            role(bars, series.status)
+            (line,) = top.plot(
+                x,
+                fitted,
+                "--",
+                color=COLOURS[1],
+                lw=LINE["model"],
+                label="K$\\alpha_1$ + K$\\alpha_2$ doublet fit",
+            )
+            role(line, "simulated")
+            (line,) = top.plot(
+                x,
+                shown.calc[ix],
+                ":",
+                color=COLOURS[2],
+                lw=LINE["model"],
+                label="NIST's model (CIF)",
+            )
+            role(line, "simulated")
+            top.set_ylabel("intensity\n[counts/time]")
+            top.set_title(
+                f"reflection {''.join(map(str, hkl))},"
+                f" reduced χ² {peak.reduced_chi2:.1f}"
+            )
+            (rest,) = bottom.plot(
+                x,
+                (series.y[ix] - fitted) / series.sigma[ix],
+                "o",
+                ms=2.4,
+                color=COLOURS[1],
+            )
+            role(rest, RESIDUAL)
+            (rest,) = bottom.plot(
+                x,
+                (series.y[ix] - shown.calc[ix]) / series.sigma[ix],
+                "x",
+                ms=3.0,
+                color=COLOURS[2],
+            )
+            role(rest, RESIDUAL)
+            bottom.axhline(0, color=MUTED, lw=LINE["axis"])
+            bottom.set_xlabel("2θ [degrees]")
+            bottom.set_ylabel("residual [$\\sigma$]")
+            bottom.set_title("minus the fit (dots),\nthe model (crosses)")
+        legend_below(fig, panels)
+    return finish(fig)
 
 
 def draw_extrapolation(
@@ -747,78 +741,80 @@ def draw_extrapolation(
     function, measured and NIST's model by the same method, with their
     lines, NIST's refined and the certified a."""
     series = diffraction_pattern_series(patterns[SHOWN])
-    fig, ax = plt.subplots(figsize=(6.0, 4.0), constrained_layout=True)
-    ends = np.array([0.0, 2.9])
-    for analysis, colour, marker, style, name, status in (
-        (
-            measured[SHOWN],
-            COLOURS[0],
-            "o",
-            "--",
-            f"measured, {SHOWN}",
-            series.status,
-        ),
-        (
-            model[SHOWN],
-            COLOURS[2],
-            "s",
-            ":",
-            "NIST's model, same method",
-            "simulated",
-        ),
-    ):
-        x = nelson_riley([p.theta for p in analysis.peaks])
-        a = np.array([peak_lattice_parameter(p) for p in analysis.peaks])
-        err = np.array([p.a_error for p in analysis.peaks])
-        used = np.array([p.two_theta > LOWEST for p in analysis.peaks])
-        bars = ax.errorbar(
-            x[used],
-            a[used],
-            yerr=err[used],
-            fmt=marker,
-            ms=4,
-            mfc=colour if marker == "o" else "none",
-            color=colour,
-            capsize=2,
-            label=name,
+    with figure_style():
+        fig, (ax,) = data_panels(3.2, legend=6)
+        ends = np.array([0.0, 2.9])
+        for analysis, colour, marker, style, name, status in (
+            (
+                measured[SHOWN],
+                COLOURS[0],
+                "o",
+                "--",
+                f"measured, {SHOWN}",
+                series.status,
+            ),
+            (
+                model[SHOWN],
+                COLOURS[2],
+                "s",
+                ":",
+                "NIST's model, same method",
+                "simulated",
+            ),
+        ):
+            x = nelson_riley([p.theta for p in analysis.peaks])
+            a = np.array([peak_lattice_parameter(p) for p in analysis.peaks])
+            err = np.array([p.a_error for p in analysis.peaks])
+            used = np.array([p.two_theta > LOWEST for p in analysis.peaks])
+            bars = ax.errorbar(
+                x[used],
+                a[used],
+                yerr=err[used],
+                fmt=marker,
+                ms=4,
+                mfc=colour if marker == "o" else "none",
+                color=colour,
+                capsize=2,
+                label=name,
+            )
+            role(bars, status)
+            line = extrapolate(analysis.peaks)
+            (drawn,) = ax.plot(
+                ends,
+                line.at(ends),
+                style,
+                color=colour,
+                lw=LINE["model"],
+                label=f"line, {name}",
+            )
+            role(drawn, "simulated")
+        refined = ax.axhline(
+            nist,
+            color=COLOURS[3],
+            lw=LINE["guide"],
+            label="NIST's refined a (mean, 20.85 °C)",
         )
-        role(bars, status)
-        line = extrapolate(analysis.peaks)
-        (drawn,) = ax.plot(
-            ends,
-            line.at(ends),
-            style,
-            color=colour,
-            lw=1.2,
-            label=f"line, {name}",
+        # NIST's refined and the certified a, drawn for comparison as
+        # references.
+        role(refined, REFERENCE)
+        certified = ax.axhline(
+            CERTIFIED_A,
+            color=MUTED,
+            lw=LINE["guide"],
+            ls="-.",
+            label=f"certified a ({CERTIFIED_T} °C)",
         )
-        role(drawn, "simulated")
-    refined = ax.axhline(
-        nist, color=COLOURS[3], lw=1.0, label="NIST's refined a (mean, 20.85 °C)"
-    )
-    # NIST's refined and the certified a, drawn for comparison as
-    # references.
-    role(refined, REFERENCE)
-    certified = ax.axhline(
-        CERTIFIED_A,
-        color="0.3",
-        lw=1.0,
-        ls="-.",
-        label=f"certified a ({CERTIFIED_T} °C)",
-    )
-    role(certified, REFERENCE)
-    ax.set_xlim(*ends)
-    ax.set_ylim(4.15520, 4.15690)
-    ax.ticklabel_format(axis="y", useOffset=False)
-    ax.set_xlabel("Nelson-Riley function of θ [dimensionless], 0 at θ = 90°")
-    ax.set_ylabel("lattice parameter a [Å]")
-    ax.set_title(
-        f"a per reflection above 2θ = {LOWEST:.0f}°, extrapolated to θ = 90°",
-        fontsize=10,
-    )
-    ax.legend(fontsize=6.5, loc="upper center", bbox_to_anchor=(0.5, -0.16), ncol=2)
-    _compact(fig)
-    return fig
+        role(certified, REFERENCE)
+        ax.set_xlim(*ends)
+        ax.set_ylim(4.15520, 4.15690)
+        ax.ticklabel_format(axis="y", useOffset=False)
+        ax.set_xlabel("Nelson-Riley function of θ\n[dimensionless], 0 at θ = 90°")
+        ax.set_ylabel("lattice parameter a [Å]")
+        ax.set_title(
+            f"a per reflection above 2θ = {LOWEST:.0f}°,\nextrapolated to θ = 90°"
+        )
+        legend_below(fig, [ax])
+    return finish(fig)
 
 
 def draw_specimens(patterns: dict, measured_a, model_a, nist_a, slopes: dict) -> Figure:

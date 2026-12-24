@@ -8,6 +8,7 @@ from html import unescape
 from pathlib import Path
 
 from pbc.experiment import RESULTS_FILE, main
+from pbc.number_format import prose_number
 from support.paths import REPO_ROOT
 
 _FIGURE_LABEL = re.compile(r"^#\|\s*label:\s*(fig-[a-z0-9-]+)\s*$", re.MULTILINE)
@@ -306,6 +307,8 @@ def compare_with_page(
     if not (results / RESULTS_FILE).is_file():
         return [f"the experiment wrote no {RESULTS_FILE}"]
     found = json.loads((results / RESULTS_FILE).read_text(encoding="utf-8"))
+    # The page shows a recorded number by the rule for prose (Issue #783).
+    found["numbers"] = {n: prose_number(v) for n, v in found["numbers"].items()}
     html = page.read_text(encoding="utf-8")
     main = html[html.find("<main") : html.find("</main>")]
     text = _text(main)
