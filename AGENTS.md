@@ -3,7 +3,8 @@
 This repository uses a plan → act → evaluate workflow. Git and GitHub are the system of record.
 
 ## Before non-trivial work
-1. Read this file and relevant docs/architecture.md and accepted ADRs.
+1. Read this file, `docs/process.md` (the rules of the process in force), and
+   relevant docs/architecture.md and accepted ADRs.
 2. Read the GitHub issue and active `.agents/plans/<issue>-*.md`.
 3. Inspect the repository; do not rely on stale chat context.
 4. Work only in the assigned feature branch/worktree.
@@ -28,8 +29,8 @@ If a material conflict remains, stop and report it.
 - Evidence states (ADR 020 decision 2): each criterion names the gate that
   clears it (`implementation`, `pr_ci`, `owner_approval`, `post_merge`) and
   is `met`, `not_met`, `not_applicable`, or `pending` for a later gate, never
-  for `implementation`. `complete` means every criterion met; a feature whose
-  only unmet criteria are pending is ready for a pull request that does not
+  for `implementation`. `complete` means every criterion met or not
+  applicable; a feature whose only unmet criteria are pending is ready for a pull request that does not
   close the Issue.
 - Risk levels (ADR 020 decision 1): every change carries Level 1
   (documentation and process files), 2 (lessons, source, tests, other

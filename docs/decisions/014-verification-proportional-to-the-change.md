@@ -10,12 +10,16 @@
 
 **Current rules: see [`docs/process.md`](../process.md) (Issue #404,
 2026-11-07); this ADR is the history of the decision.** The text below is
-kept as it was written. In force from this record: decisions 1 to 10,
+kept as it was written, except that the paragraphs of this status refer to
+that document for every budget, timeout, and capacity boundary since
+2026-12-23 (Issue #676). In force from this record: decisions 1 to 10,
 accepted on 2026-10-15, with decision 7's budget and timeout as ADR 015 and
-the notes below give them (the `build` job at 120 minutes since 2026-11-04),
-and the lesson budget that decision 3 and the notes below name as 30 seconds
-read as ADR 020's addendum of 2026-11-05 decided it: a warning from 30 s, a
-limit of 60 s. Decision 11 (the lesson shards and the assembly, F113) is a
+the notes below amend them, and the lesson budget that decision 3 and the
+notes below name read as ADR 020's addendum of 2026-11-05 decided it. The
+dated notes at the end of this status (the interim full-run gate of
+2026-10-15 and the amendment notes) are the owner's decisions of their
+days, not a statement of the current numbers, and are kept unchanged; each
+later one supersedes the earlier. Decision 11 (the lesson shards and the assembly, F113) is a
 proposal that was not accepted; `docs/process.md` lists it under "Proposals,
 not rules".
 
@@ -39,7 +43,7 @@ decision 35), its implementation was closed unmerged (pull request #175,
 Issue #150 open, branch preserved for reference), and it stays unaccepted
 and unimplemented; [ADR 017](017-incremental-main-from-a-chain-of-verified-bases.md),
 proposed, would supersede it if the owner accepts it. Decision 7's budget
-of 12 minutes is amended by ADR 015, and its timeout of a full run by the
+is amended by ADR 015, and its timeout of a full run by the
 interim full-run gate recorded below. The criterion of F61 that asks for
 this acceptance is its criterion 8; the other criteria of F61 are decided
 on Issue #147.
@@ -64,12 +68,10 @@ merge decision, not with this note.
 
 Change cycle `pbc-planning-change-four-workstreams` (2026-10-15):
 
-- Decision 7's budget of 12 minutes for a typical pull request is amended
-  by [ADR 015](015-typical-pull-request-budget-of-twenty-minutes.md) to
-  20 minutes with warm caches, with 15 minutes as a non-blocking target
-  (requirements decision 34); the 35-minute planning budget for one job
-  of a full run, the 45-minute timeout, and the 25-minute cold-cache
-  budget are unchanged by that amendment.
+- Decision 7's budget for a typical pull request with warm caches is
+  amended by [ADR 015](015-typical-pull-request-budget-of-twenty-minutes.md)
+  (requirements decision 34); its other budgets and its timeout are
+  unchanged by that amendment.
 - Decision 11 (the lesson shards and the assembly, F113) is **paused** by
   requirements decision 35: pull request #175 was closed on 2026-10-15
   without a merge, Issue #150 stays open, and the branch is preserved. A
@@ -124,10 +126,9 @@ Change cycle `pbc-planning-change-four-workstreams` (2026-10-15):
   ([ADR 020](020-risk-proportionate-verification-and-review.md), requirements decision 39).** Decision 7 and the consequences
   are amended in one respect: an exceeded wall-clock budget is a
   measurement for the owner's decision at the re-assessment points ADR
-  020 decision 6 names (42 lessons measured, 44 decided, or a complete
-  run on `main` above 45 minutes), not a mandate; the consequence "no
+  020 decision 6 names, not a mandate; the consequence "no
   lesson feature takes the count past it before F113 is delivered" is
-  history since the interim full-run gate above (up to 45 lessons). ADR
+  history since the interim full-run gate above. ADR
   017 decisions 1 to 6 and 9 stay proposed and paused, not justified by
   lead-time evidence, and decision 11 of this record (F113, Issue #150)
   stays paused and open; both are reopened only at those triggers. F120's
@@ -135,8 +136,7 @@ Change cycle `pbc-planning-change-four-workstreams` (2026-10-15):
   2026-10-19 without accepting ADR 017. Decisions 1 to 6, 8, 9, and 10,
   the selection, the base provenance (with the stamped ref of F61 M3,
   pull request #216), and the check identity are unchanged, and any change
-  to them is Level 3 under ADR 020. The site publishes thirty-eight lessons
-  since 2026-10-17 (F66 and F72), within the interim gate.
+  to them is Level 3 under ADR 020.
 
 - *Amendment note (Issue #253, 2026-10-21).* The owner extended the
   interim full-run gate above from 45 to **64 lessons**, with the timeout

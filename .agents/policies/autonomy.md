@@ -22,7 +22,7 @@ the owner's approval.
 ## Level 3: high risk
 The protected paths of `guardrails.conf` (ADRs, planning documents,
 workflows, the gate, digest, selection, base provenance, build and deploy,
-skills), or an escalation trigger: a changed or removed published scientific
+skills, the history folders), or an escalation trigger: a changed or removed published scientific
 claim, weakened test strength, security (authentication/authorization,
 secrets, IAM, network, external content), verification guarantees,
 production data or infrastructure, or dependency selection. Require a full
@@ -35,4 +35,4 @@ exact commit at the merge gate.
 Each acceptance criterion names its gate (`implementation`, `pr_ci`,
 `owner_approval`, `post_merge`) and is `met`, `not_met`, `not_applicable`,
 or `pending` for a later gate (never for `implementation`). `complete` means
-every criterion met.
+every criterion met or not applicable.

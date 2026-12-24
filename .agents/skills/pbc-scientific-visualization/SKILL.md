@@ -63,8 +63,10 @@ the one `lesson.preview` names.
 - **Caption and alt text.** The status word comes first (the build adds
   it). The caption states the conclusion, not only the content. `fig-alt`
   describes the kind of plot, the axes, and what the curves do, for a
-  reader who cannot see it, with no computed values; a number in a caption
-  or alt text comes from an inline expression or is marked given. The
+  reader who cannot see it. Neither holds a number: the check reports every
+  decimal, exponent, or two digits in a row in them, math and `{.given}`
+  included, so the values go to the table or the prose
+  (`docs/authoring.md`, "Numbers in prose"). The
   sentence after the figure says what it shows, where the data come from,
   and what it does not show.
 

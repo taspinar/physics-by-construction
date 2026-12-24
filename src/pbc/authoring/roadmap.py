@@ -17,9 +17,7 @@ the region belongs, and the next ``--write`` keeps them there. The feature that
 fills a slot runs it.
 
 ``tests/unit/test_roadmap_slot_counts.py`` fails when the region differs from
-what the sources give, and when the roadmap has no region, except while it is
-still the roadmap before the change cycle of D2b: one with no region and with
-a section "State at the change cycle ...".
+what the sources give, and when the roadmap has no region.
 """
 
 import difflib
@@ -37,8 +35,6 @@ REGION = "slot-counts"
 _START = f"<!-- generated: {REGION} -->"
 _END = f"<!-- end generated: {REGION} -->"
 _WRITE = "uv run python -m pbc.authoring.roadmap --write"
-# The heading of a dated state section of the roadmap before D2b's cycle.
-_STATE_SECTION = re.compile(r"^## State at the change cycle ", re.MULTILINE)
 _PATTERN = re.compile(
     rf"^{re.escape(_START)}\n(.*?)^{re.escape(_END)}$", re.DOTALL | re.MULTILINE
 )
@@ -99,13 +95,6 @@ def with_region(text: str, body: str) -> str:
     return text.rstrip("\n") + "\n\n" + block + "\n"
 
 
-def before_the_cycle(text: str) -> bool:
-    """Whether ``text`` is still the roadmap before the change cycle of D2b:
-    it has no region and still has a dated state section. Only then may the
-    check of the counts skip."""
-    return region_text(text) is None and bool(_STATE_SECTION.search(text))
-
-
 def problems(text: str, counts: SlotCounts) -> list[str]:
     """What is wrong with the region of the roadmap ``text``."""
     current = region_text(text)
@@ -145,12 +134,6 @@ def main(argv: list[str]) -> int:
             print(f"wrote {ROADMAP}")
         return 0
     text = (REPO_ROOT / ROADMAP).read_text(encoding="utf-8")
-    if before_the_cycle(text):
-        print(
-            f"{ROADMAP} has no region {REGION!r} yet:"
-            " it is the roadmap before the cycle"
-        )
-        return 0
     found = problems(text, slot_counts(REPO_ROOT / SITE))
     for problem in found:
         print(problem, file=sys.stderr)

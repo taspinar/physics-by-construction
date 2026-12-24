@@ -2,11 +2,13 @@
 
 ## Status
 
-**Status:** Accepted, amended by ADR 022 and by its addendum of 2026-12-09 to decision 8
+**Status:** Accepted, amended by ADR 022 and by its addenda of 2026-12-09 to decision 8 and of 2026-12-23 to decision 2
 
 **Accepted:** 2026-10-13, merge commit d5c74fb of pull request #146.
 
 **Addendum to decision 8 (Issue #708, 2026-12-09):** Accepted on 2026-12-11, merge commit dae59ca of pull request #713.
+
+**Addendum to decision 2 (Issue #676, 2026-12-23):** Proposed with Issue #676; accepted by the merge of its pull request with the owner's approval of the exact commit.
 
 Proposed with the planning of the change cycle `final-curriculum`;
 accepted when that planning is approved. Supersedes decision 4 of
@@ -34,6 +36,8 @@ lesson's front matter holds. The other decisions below are unchanged.
 Decision 8 amended by its addendum of 2026-12-09 (Issue #708): Previous
 and next follow the curriculum's order inside a course, a method path, or
 the Lean lessons, and cross from one to the next only at their borders.
+Decision 2 amended by its addendum of 2026-12-23 (Issue #676): a Part B
+lesson lives in the strand of its primary subject.
 
 Date: 2026-10-12
 
@@ -244,6 +248,26 @@ be walked by Previous and next, and the order would still be kept twice.
 The rejected alternative below, making the linear order a topological
 order, stays rejected: the order is the curriculum's, checked against the
 prerequisites, never computed from them.
+
+### Addendum to decision 2 (Issue #676, 2026-12-23): a Part B lesson lives in the strand of its primary subject
+
+The owner's decision B1 of 2026-12-05 (Issue #676): the rule changes, not
+the lessons. Decision 2 placed the lessons of the four method paths "whose
+subject is the method" in `agents-llm` and did not say where the others
+live; twelve of them were published in `mechanics` and `electromagnetism`.
+Decision 2 is read with these rules and stands in everything else:
+
+- **A Part B lesson lives in the strand of its primary subject**: a physics
+  course's strand when its subject is that physics, `agents-llm` when its
+  subject is the method.
+- **A product capstone page lives in `agents-llm`** (ADR 022).
+- **Every existing address is kept.** No lesson moves, and no identifier,
+  strand, or order changes.
+
+The strand gives the address only. Where a lesson is read stays the home of
+its slot in `site/curriculum.yaml` (the addendum of 2026-12-09 to decision
+8). Moving the twelve lessons to `agents-llm` was the alternative; it was
+rejected because it breaks their published addresses.
 
 ## Alternatives considered
 

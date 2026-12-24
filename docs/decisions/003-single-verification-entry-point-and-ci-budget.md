@@ -8,15 +8,15 @@
 
 **Current rules: see [`docs/process.md`](../process.md) (Issue #404,
 2026-11-07); this ADR is the history of the decision.** The text below is
-kept as it was written. In force from this record: decision 1 as ADR 005
+kept as it was written, except that the paragraphs of this status refer to
+that document for every budget, timeout, and capacity boundary since
+2026-12-23 (Issue #676). In force from this record: decision 1 as ADR 005
 decision 5 restates it and ADR 017 decision 7 amends it (the targeted tier),
 decisions 3 and 4, decision 6's rule that a check is dropped only by a new
 decision record (with coverage evidence, ADR 017 decision 8), and decision 7
 as ADR 005 moved the self-tests. Superseded in part: decision 2 (one job) by
 ADR 012; the rows of decision 5 by ADR 015 (the typical pull request), ADR
-012 decision 9 and ADR 014's status (the job timeout, 120 minutes for the
-`build` job since 2026-11-04; the 60 minutes named below are history; 60
-minutes for the job `code` since 2026-12-07, Issue #695), and
+012 decision 9 and ADR 014's status (the job timeouts), and
 ADR 020's addendum of 2026-11-05 (the lesson page); the standing obligation
 of decision 6's order of responses by ADR 020 decision 6.
 
@@ -29,24 +29,22 @@ file changed; CI still runs every check.
 Decision 2 is superseded by
 [ADR 012](012-parallel-verification-jobs-behind-one-required-check.md): the
 checks run in parallel jobs behind one aggregate required check that keeps
-the name `verify`. The job timeout of decision 5 is 45 minutes per job, by
-decision 9 of the same ADR (except `build` and `code`, as the status line
-above gives them).
+the name `verify`. The job timeout of decision 5 is replaced by decision 9
+of the same ADR.
 
 [ADR 014](014-verification-proportional-to-the-change.md) is the new
 decision record that decision 6 requires before a check runs less often:
 on a pull request the lesson checks run for the lessons whose inputs
 changed, by content and failing safe; a run on `main` runs everything, in
-same-machine shards that keep every job within the timeout at 110 lessons
+same-machine shards that keep every job within the timeout
 (ADR 014 decisions 7 and 11). Since the owner's decision of 2026-11-15
-(Issue #543) the shards stay paused and a full run is one `build` job of
-at most 150 minutes up to 127 lessons (ADR 014, its note of 2026-11-15).
+(Issue #543) the shards stay paused and a full run is one `build` job
+(ADR 014, its note of 2026-11-15).
 
 The typical-pull-request row of decision 5 is amended by
 [ADR 015](015-typical-pull-request-budget-of-twenty-minutes.md)
-(2026-10-15, requirements decision 34): 20 minutes with warm caches, with
-15 minutes as a non-blocking target; the 12 minutes below are the budget
-of the day this record was written. The other rows stand. The consequence
+(2026-10-15, requirements decision 34); the row below is the budget of the
+day this record was written. The other rows stand. The consequence
 below on the prerequisites of local verification describes the
 maintainers' and agents' setup; the learner's setup is separate since
 [ADR 016](016-learners-run-experiments-not-the-site-build.md). Decision 4
@@ -70,16 +68,11 @@ evidence in `docs/verification-audit.md` and its regression test in
 Decisions 5 and 6 are amended in one respect by [ADR 020](020-risk-proportionate-verification-and-review.md)
 (2026-10-19, change cycle `risk-proportionate-workflow`, requirements
 decision 39): an exceeded wall-clock budget is recorded as a measurement
-and decided by the owner at the re-assessment points ADR 020 decision 6
-names (42 lessons measured, 44 decided, or a complete run on `main` above
-45 minutes); the order of responses of decision 6 is what the owner
+and decided by the owner at the re-assessment points (`docs/process.md`,
+"The verification architecture"); the order of responses of decision 6 is what the owner
 chooses from, not a standing obligation, and nothing of it ever changes
-scientific content; a hard check such as the lesson page limit (60 seconds since Issue #383, warning from 30)
-keeps failing, with the documented exception table. The "45 minutes per
-job" above is the timeout of every job but two: the one `build` job of a
-full run has had 60 minutes since the owner's interim full-run gate of
-2026-10-15 (ADR 014, status), and the job `code` has had 60 minutes since
-the owner's decision of 2026-12-07 (Issue #695). Decisions 1, 3, 4, and 7, as amended before,
+scientific content; a hard check such as the lesson page limit
+keeps failing, with the documented exception table. Decisions 1, 3, 4, and 7, as amended before,
 and the invariants they carry are unchanged by ADR 020; decision 1 as ADR
 005 decision 5 restates it reads, since ADR 017 decision 7, as the status
 line above says, and ADR 020 decision 5 adds only that an intermediate

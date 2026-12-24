@@ -363,7 +363,7 @@ a physics course's strand when its subject is that physics (twelve Part B
 lessons live in `mechanics` and `electromagnetism`), `agents-llm` when its
 subject is the method, and a product capstone page in `agents-llm`; every
 existing address is kept (the owner's decision B1 of 2026-12-05, Issue
-#676; the addendum to ADR 013 decision 2 that records it follows). The strand directory of a course is
+#676; ADR 013, the addendum of 2026-12-23 to decision 2). The strand directory of a course is
 created by the first roadmap feature that publishes a lesson of that course
 (ADR 013 decision 2, in place of ADR 008 decision 4), never by a
 placeholder; no lesson is placed by a method tag alone. A strand's display

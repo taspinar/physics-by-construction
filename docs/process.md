@@ -1,6 +1,6 @@
 # The process: verification, risk, and review, as they stand
 
-The rules in force, brought up to date on 2026-12-14 (Issue #676, D3a).
+The rules in force, brought up to date on 2026-12-23 (Issue #676, D3b).
 Each names its ADR decision and the script or file that carries it out;
 where an ADR and a script disagree the last section says so and decides
 nothing. This document is the one place that states the budgets, the
@@ -173,8 +173,10 @@ Every change carries one level, the highest of three readings, derived by
   `scripts/check-determinism.sh`, `scripts/fetch-built-site.sh`); the
   digest, the selection, and the execution store
   (`src/pbc/authoring/store.py`); the base and its provenance; the build
-  and the Lean reader (`src/pbc/authoring/lean.py`); the skills; and the
-  approval requests. `scripts/verify.conf` is on none of them: the builtin
+  and the Lean reader (`src/pbc/authoring/lean.py`); the skills; the
+  history folders `docs/roadmap-history/`, `docs/reviews/f160/`, and
+  `docs/products-history/` (ADR 020, the addendum of 2026-12-23 to decision
+  1); and the approval requests. `scripts/verify.conf` is on none of them: the builtin
   rule reads it, so an added check is sensitive and Level 2 by path, a
   changed or removed line protected and Level 3. Sensitive and Level 2 by
   path (D7 of #446): `src/pbc/authoring/evidence.py`,
@@ -383,23 +385,23 @@ third was accepted and is not yet implemented.
 
 Listed, not resolved:
 
-1. `build` timeout: the status paragraphs of ADR 003, 012, 014, and 015 say
-   120 minutes, the decision text of ADR 015 says 60;
-   `.github/workflows/ci.yml` and its test say 150 (ADR 014's amendment note
-   of 2026-11-15). The second part of Issue #676's corrections (D3b)
-   reduces those status paragraphs to a reference to this document.
+1. Job timeouts: the decision texts of ADR 003, 012, 014, and 015 and the
+   earlier notes in ADR 014's status name those of their day;
+   `.github/workflows/ci.yml` and its test hold the ones in "Budgets" above
+   (ADR 014's amendment note of 2026-11-15; Issue #695). The status
+   paragraphs of the ADRs refer to this document.
 2. Lesson page budget: ADR 014's note of 2026-11-04, ADR 003 decision 5, and
    ADR 014 decision 3 name 30 seconds; `scripts/lesson-budgets.conf` warns
    from 30 s and fails at 60 s (ADR 020's addendum of 2026-11-05).
 3. ADR 020 decision 5 runs, in an intermediate Level 3 round, the groups the
    changed paths touch; `scripts/lib/risk.sh` runs the fixed groups
    `default`, `code`, and `integration-other`.
-4. ADR 020 decision 3 lets an agent merge a Level 3 change on the owner's
-   explicit word until the identity exists; `scripts/merge-feature.sh` never
-   merges such a pull request, and the owner decided on 2026-12-05 that only
-   the owner initiates and authorises a merge (decision B2, Issue #676;
-   requirements decision 45 (d)). The addendum to ADR 020 that records it
-   follows in D3b.
+4. ADR 020 decision 3's text lets an agent merge a Level 3 change on the
+   owner's explicit word until the identity exists; its addendum of
+   2026-12-23 replaces that: only the owner initiates and authorises a merge
+   (decision B2, Issue #676; requirements decision 45 (d)), and
+   `scripts/merge-feature.sh` never merges such a pull request without the
+   identity's approval.
 5. ADR 020 decision 4 triages minor and suggestion findings mechanically per
    finding; `scripts/triage-review.sh` does so only when all findings are
    minor or suggestion.

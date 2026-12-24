@@ -17,7 +17,6 @@ from pbc.authoring.roadmap import SlotCounts
 
 ROADMAP = REPO_ROOT / "docs" / "roadmap.md"
 COUNTS = SlotCounts(core=116, filled=114, lessons=125)
-STATE = "## State at the change cycle `physics-next-phase`\n\nText.\n"
 
 
 @pytest.fixture(scope="module")
@@ -42,15 +41,6 @@ def test_the_counts_are_those_of_the_curriculum_file_and_the_lessons(
     assert counts.lessons == len(pages)
     assert 0 <= counts.filled <= counts.core
     assert counts.open == counts.core - counts.filled
-
-
-def test_a_roadmap_before_the_cycle_is_recognised_and_nothing_else():
-    assert roadmap.before_the_cycle("# Roadmap\n\n" + STATE)
-    # Without the state sections the region is required.
-    assert not roadmap.before_the_cycle("# Roadmap\n\nThe current state.\n")
-    # A region present is checked, state sections or not.
-    with_region = roadmap.with_region("# Roadmap\n\n" + STATE, "x")
-    assert not roadmap.before_the_cycle(with_region)
 
 
 def test_a_roadmap_without_the_region_fails():
