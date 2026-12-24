@@ -70,3 +70,18 @@ its findings are the rows with the prefix `BR-`, in the batches `BR-A`
 rows of `BR-A` change a statement about physics or evidence;
 [book-read-courses-sources.md](book-read-courses-sources.md) sets each
 statement beside its source.
+
+After #772 and #773 merged, their `implemented` rows, and the rows they
+rejected or found duplicate, are `closed` with the pull request (#776 and
+#775). One row, BR-R2-05, is `deferred` to #759. The rows `BR-V-01` to
+`BR-V-06` (batch `BR-V`) are the findings of the visual coherence check of
+2026-12-23, read from the figures of the site at desktop size in the light
+theme. BR-V-04 (labels that collide) is corrected before 1.0 by #774, whose
+pull request adds its row; the others are `deferred` to #758 and #748.
+
+**The mobile presentation** (2026-12-24). #777 merged for #720, #719 and
+#730, and the rows routed to them are `closed` with it. Two were outside its
+points and are `deferred` to #758: FLUIDS-G8 and RESEARCH-P2-G3 (figures too
+small on a phone). Of five rows whose long lines or tables could also be
+wrapped or split (SA2-10.1, SA5-10.1, REASON-P1-G5, WAVES-G2, LEAN-G3), the
+box now shows that it scrolls; nothing was wrapped or split.
