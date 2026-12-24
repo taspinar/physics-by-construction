@@ -10,6 +10,7 @@ from pbc.authoring.progress import (
     EXPLANATION_ANCHOR,
     SCRIPT,
     export_json,
+    lesson_progress_markup,
     path_export,
     progress_markup,
 )
@@ -119,9 +120,12 @@ def test_a_page_with_the_path_carries_the_lessons_with_pages_relative_to_itself(
     assert "http" not in progress_markup(PATH_PAGE, None, path)
 
 
-def test_only_a_lesson_page_gets_the_place_for_recommendations():
+def test_the_end_of_a_lesson_has_the_places_the_header_and_the_path_page_lack():
     path = LearningPath(tuple(LESSONS))
+    end = lesson_progress_markup()
 
-    assert 'id="recommendations"' in progress_markup(KINEMATICS.page, KINEMATICS, path)
-    assert 'id="recommendations"' not in progress_markup(PATH_PAGE, None, path)
-    assert 'id="recommendations"' not in progress_markup(KINEMATICS.page, KINEMATICS)
+    for place in ("learner-panel", "recommendations"):
+        assert end.count(f'id="{place}"') == 1
+        assert f'id="{place}"' not in progress_markup(KINEMATICS.page, KINEMATICS, path)
+        assert f'id="{place}"' not in progress_markup(PATH_PAGE, None, path)
+    assert end.index("learner-panel") < end.index("recommendations")

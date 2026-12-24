@@ -23,6 +23,7 @@ from pbc.authoring.progress import (
     EXPLANATION_ANCHOR,
     PROGRESS_SENTENCE,
     STORAGE_KEY,
+    lesson_progress_markup,
     progress_markup,
     raw_html,
     recommendations_markup,
@@ -1214,6 +1215,12 @@ def lesson_pager(path: LearningPath, lesson: Lesson) -> str:
         + _terms(previous_and_next(path, lesson))
         + "\n</nav>\n"
     )
+
+
+def lesson_end(path: LearningPath, lesson: Lesson) -> str:
+    """What ends a lesson page after all its content: the reader's progress
+    with what to do next (Issue #720), then the pager."""
+    return raw_html(lesson_progress_markup()) + "\n" + lesson_pager(path, lesson)
 
 
 def _level(lesson: Lesson) -> str:
