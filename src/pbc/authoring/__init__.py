@@ -31,7 +31,7 @@ from pbc.authoring.path import (
     lesson_header,
 )
 from pbc.authoring.repository import BuildCommit, build_commit
-from pbc.authoring.reproduce import Reproduction, reproduce_this
+from pbc.authoring.reproduce import ClosedRecording, Reproduction, reproduce_this
 from pbc.authoring.tables import ResultTable, is_numeric_console_block, table
 from pbc.authoring.widgets import WidgetScript, widget_asset, widget_data, widget_module
 
@@ -44,6 +44,7 @@ __all__ = [
     "METHODS",
     "STRANDS",
     "BuildCommit",
+    "ClosedRecording",
     "DataCard",
     "Edge",
     "EvidencePage",

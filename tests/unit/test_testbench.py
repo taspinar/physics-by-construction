@@ -508,7 +508,7 @@ def test_the_structural_check_fails_a_report_without_its_table_or_with_a_combine
 def test_the_earlier_recorded_runs_are_apart_and_not_the_candidate(v1):
     out, data = v1
     earlier = data["earlier"]
-    assert {e["lesson"] for e in earlier} == {"AE2", "EV2", "AE5"}
+    assert {e["lesson"] for e in earlier} == {"AE2", "AE5"}
     assert len(earlier) == 2 + 2 + 1 + 10
     assert all("Claude Code session" in e["model"] for e in earlier)
     assert all(e["mode"] == "replay" for e in earlier)

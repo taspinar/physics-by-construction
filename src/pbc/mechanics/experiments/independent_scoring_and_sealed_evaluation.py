@@ -263,9 +263,9 @@ def sealed_table(experiment: Experiment, ledger: Ledger) -> None:
             ("selected and frozen", "", ""),
             ("error on the sealed split", "", ""),
         ],
-        "D2's three recorded runs on the spring: the development evaluation"
-        " decided the selection; the sealed split was scored once, for the"
-        " frozen candidate only.",
+        "The three recorded runs of the lesson on prior knowledge (MD1) on the"
+        " spring: the development evaluation decided the selection; the sealed"
+        " split was scored once, for the frozen candidate only.",
     )
     development = next(
         e

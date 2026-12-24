@@ -73,9 +73,14 @@ def _footers() -> dict[str, str]:
     footers = {}
     for page in lesson_checks.lesson_pages(REPO_ROOT):
         experiment, kind, lean_modules = declaration(page)
-        live = ""
+        live = provider = guide = ""
         if kind == "replay":
-            live = importlib.import_module(experiment).LIVE
+            module = importlib.import_module(experiment)
+            recording = getattr(module, "CLOSED_RECORDING", None)
+            if recording is None:
+                live = module.LIVE
+            else:
+                provider, guide = recording.provider, recording.guide
         footers[page.relative_to(REPO_ROOT).as_posix()] = Reproduction(
             page=page.relative_to(REPO_ROOT).as_posix(),
             code=(),
@@ -86,6 +91,8 @@ def _footers() -> dict[str, str]:
             kind=kind,
             lean_modules=lean_modules,
             live=live,
+            provider=provider,
+            guide=guide,
         ).markdown()
     return footers
 

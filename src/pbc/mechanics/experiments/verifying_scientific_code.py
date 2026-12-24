@@ -429,13 +429,25 @@ def draw_driven_convergence() -> Figure:
                 markersize=MARKER,
                 linewidth=LINE["data"],
             )
+            if name == "reference solution":
+                # Above the line: its reference slope runs just below it.
+                direct_label(
+                    ax,
+                    h[2],
+                    errors[2],
+                    name,
+                    colour,
+                    offset=(-8.0, -1.0),
+                    ha="right",
+                    va="bottom",
+                )
+                reference_slope(ax, h, errors[0], 4, below=0.2)
+                continue
             direct_label(
                 ax, h[-1], errors[-1], name, colour, offset=(4.0, -9.0), va="top"
             )
-            if name == "reference solution":
-                reference_slope(ax, h, errors[0], 4, below=0.2)
             if name == "drive frozen":
-                reference_slope(ax, h, errors[0], 1, below=3.0)
+                reference_slope(ax, h, errors[0], 1, below=3.0, label_above=True)
         ax.set_xticks(h, labels=[f"{value:.2g}" for value in h])
         ax.minorticks_off()
         ax.set_xlabel("time step (s)")

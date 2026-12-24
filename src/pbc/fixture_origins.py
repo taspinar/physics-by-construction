@@ -35,6 +35,7 @@ import dataclasses
 import hashlib
 import json
 import re
+from collections.abc import Sequence
 from dataclasses import dataclass
 from functools import cache
 from pathlib import Path
@@ -262,3 +263,34 @@ def origin(recording: Recording, path: Path | None = None) -> Origin:
             f" content {digest}"
         )
     return check_entry(found[0], recording)
+
+
+def recording_origin(
+    recordings: Sequence[Recording], path: Path | None = None
+) -> Origin:
+    """The origin of one closed recording of runs through a provider's API
+    (Issue #763): its registered runs, at least one, stand for the whole.
+    Every run of it has to record the same provider model and the same date
+    as they do, so that no other run is counted among them."""
+    known = {entry.content for entry in registry(path).values()}
+    registered = [origin(r, path) for r in recordings if content_digest(r) in known]
+    if not registered:
+        raise KeyError(
+            "no run of the closed recording has an entry in"
+            f" {(path or REGISTRY).name}: record the origin of one there"
+        )
+    first = registered[0]
+    for found in registered:
+        if found.category != PROVIDER:
+            raise ValueError(
+                f"{found.fixture}: a closed recording holds provider runs only,"
+                f" not {found.category!r}"
+            )
+    for recording in recordings:
+        model, form = model_of(recording)
+        if (model, form, recording.recorded) != (first.model, PROVIDER, first.recorded):
+            raise ValueError(
+                f"a run of {recording.model!r} ({recording.recorded}) is not of"
+                f" the closed recording of {first.model!r} ({first.recorded})"
+            )
+    return first

@@ -86,6 +86,13 @@ small on a phone). Of five rows whose long lines or tables could also be
 wrapped or split (SA2-10.1, SA5-10.1, REASON-P1-G5, WAVES-G2, LEAN-G3), the
 box now shows that it scrolls; nothing was wrapped or split.
 
+**Before 1.0** (2026-12-24, #782). The owner took the necessary rows of #748
+(AE4-N2, AE6-2.1, AE6-N1, AE6-N3, AE7-N1, BENCH-P2-G2) and AE7-9.2 of #763
+out of the deferred rows; they are `implemented` by #782. The four rows of
+#747 (T3-9.2, MECH-G10, MECH-S5, LAWDISC-P1-S6) are `closed` as solved
+centrally, after a check of the built pages. The other rows of #748
+follow in the batches below.
+
 **The deferred rows before F112** (the owner's decision of 2026-12-24). The
 rows deferred to #748, #757, #758, #759 and #761 are carried out before F112,
 per course, in the batches C0 to C5 that #783 lists; this replaces "after

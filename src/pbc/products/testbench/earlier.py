@@ -42,8 +42,8 @@ AE5_DIRECTORY = robustness.DIRECTORY
 SOURCES = {
     "questions-text": ("AE2", ["text"]),
     "questions-pictures": ("AE2", ["pictures"]),
-    "discovery-projectile": ("EV2", ["projectile-none"]),
-    "discovery-central-force": ("EV2", ["central-none"]),
+    "discovery-projectile": ("AE2", ["projectile-none"]),
+    "discovery-central-force": ("AE2", ["central-none"]),
     "drawn-world": ("AE2", ["drawn-world"]),
     **{
         f"spring-{variant}": (
