@@ -58,7 +58,7 @@ def test_the_rules_and_ablations(results):
     _, found = results
     rules = {row[0]: (row[1], row[2]) for row in found["tables"]["ae6-rules"]["rows"]}
     assert rules["the contract's rule, both reviewers"] == ("0 of 5", "0 of 3")
-    assert rules["AI4's rule, both reviewers"] == ("0 of 5", "1 of 3")
+    assert rules["the three-reviewer rule, both reviewers"] == ("0 of 5", "1 of 3")
     assert rules["the contract's rule, physics only"][0] == "3 of 5"
     assert rules["the contract's rule, numerics only"][0] == "1 of 5"
     numbers = found["numbers"]

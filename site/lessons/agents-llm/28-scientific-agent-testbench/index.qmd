@@ -15,7 +15,7 @@ lesson:
   course: mechanics
   slot: AE7
   experiment: pbc.mechanics.experiments.scientific_agent_testbench
-  methods: [simulation]
+  methods: [simulation, llm-agents]
   outcomes:
     - Evaluate an agent configuration task by task, with the evaluator's scores, two comparisons, an interval, the cost, and the failures in every row and no score combined over tasks
     - Freeze a candidate before its sealed runs and show from the records that each sealed run is bound to that freeze
@@ -540,7 +540,7 @@ a run that fails among them moves its lower end down again.
 :::
 :::
 
-## Run this experiment {#reproduce-this}
+## Replay this experiment {#reproduce-this}
 
 ```{python}
 #| echo: false

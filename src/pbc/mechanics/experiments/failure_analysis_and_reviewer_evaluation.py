@@ -209,7 +209,7 @@ def rules(experiment: Experiment, found) -> dict[str, dict[int, str]]:
     every = [v for _, mine, _ in found.values() for v in mine]
     # region: rules
     variants = {
-        "AI4's rule, both reviewers": ablate(every, any_failure_rule),
+        "the three-reviewer rule, both reviewers": ablate(every, any_failure_rule),
         "the contract's rule, both reviewers": ablate(every, contract_rule),
         "the contract's rule, physics only": ablate(every, contract_rule, ["physics"]),
         "the contract's rule, numerics only": ablate(
@@ -281,7 +281,7 @@ def regression_checks(experiment: Experiment, variants) -> None:
     # endregion: code-regression
     experiment.number("code-regression", detected)
     frozen = variants["the contract's rule, both reviewers"]
-    current = variants["AI4's rule, both reviewers"]
+    current = variants["the three-reviewer rule, both reviewers"]
     found = regressions(frozen, current)
     experiment.table(
         "ae6-regressions",
@@ -296,8 +296,8 @@ def regression_checks(experiment: Experiment, variants) -> None:
             ("outcome now", "", ""),
             ("worse", "", ""),
         ],
-        "The outcomes of the contract's rule, frozen, against AI4's rule"
-        " applied to the same recorded checks: every case whose outcome"
+        "The outcomes of the contract's rule, frozen, against the three-reviewer"
+        " rule applied to the same recorded checks: every case whose outcome"
         " changed.",
     )
 

@@ -77,6 +77,33 @@ def test_the_earlier_runs_are_kept_apart_from_the_candidate(results):
     assert all("Claude Code session" in row[3] for row in rows)
 
 
+def test_the_earlier_runs_carry_the_present_slot_labels(results):
+    """The projectile and central-force runs are those of the lesson AE2,
+    under its present label, not the retired one."""
+    _, found = results
+    runs = {row[2] for row in found["tables"]["ae7-earlier"]["rows"]}
+    assert {"AE2: projectile-none", "AE2: central-none"} <= runs
+    assert {run.split(":")[0] for run in runs} == {"AE2", "AE5"}
+
+
+def test_the_last_section_names_every_run_the_page_replays(results):
+    """The closed recording holds the evaluation's runs, all of them and
+    nothing else, and ``FIXTURE_PAGES`` the directories the testbench reads
+    its earlier runs from (Issue #763)."""
+    from pbc.mechanics.experiments import scientific_agent_testbench as s
+    from pbc.products.testbench import earlier
+
+    _, found = results
+    traces = s.CLOSED_RECORDING.traces()
+    assert len(traces) == int(found["numbers"]["runs"])
+    metered = json.loads(METERING.read_text())["runs"]
+    assert {path.name for path in traces} == set(metered)
+    assert {p.relative_to(ROOT).as_posix() for p in s.FIXTURE_PAGES} == {
+        earlier.AE2_DIRECTORY,
+        earlier.AE5_DIRECTORY,
+    }
+
+
 def test_the_run_shown_is_a_recorded_model_run(results):
     _, found = results
     shown = found["displays"]["live-run"]

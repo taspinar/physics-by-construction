@@ -38,7 +38,8 @@ from matplotlib.ticker import LogLocator, NullFormatter
 
 from pbc.agents.display import RunDisplay
 from pbc.agents.replay import load_recording
-from pbc.authoring import FIGURE_COLOURS
+from pbc.authoring import FIGURE_COLOURS, ClosedRecording
+from pbc.authoring.repository import REPOSITORY_ROOT
 from pbc.evidence.robustness import success_interval
 from pbc.experiment import Experiment, main
 from pbc.figure_language import figsize, figure_style, finish
@@ -57,6 +58,23 @@ SHOWN = ("lab-frequency-response", 1)
 # where version 2 carries its defect, and two tasks where it carries none.
 REGRESSION_UNITS = ("questions-text", "discovery-projectile", "spring-repeated")
 # endregion: regression
+
+# The 36 runs of the live evaluation, made once through the provider's API and
+# closed: the testbench refuses to record them again, so the page's last
+# section names no live command (Issue #763).
+CLOSED_RECORDING = ClosedRecording(
+    directory=REPOSITORY_ROOT / "products/testbench/fixtures",
+    pattern="live-*-[0-9].json",
+    provider="anthropic",
+    guide="products/testbench/README.md",
+)
+# The lessons whose earlier model sessions the page replays: AE2 and AE5.
+AE2 = REPOSITORY_ROOT / "site/lessons/agents-llm/12-interactive-discovery-benchmarks"
+AE5 = (
+    REPOSITORY_ROOT
+    / "site/lessons/agents-llm/23-robustness-and-statistical-uncertainty"
+)
+FIXTURE_PAGES = (AE2, AE5)
 
 # The two hidden-world experiments, the units the page's count of
 # zero-error development runs is stated for.

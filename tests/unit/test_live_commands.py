@@ -23,6 +23,13 @@ AGENT_LESSONS = [
     for experiment, kind, _ in [declaration(page)]
     if kind == "replay"
 ]
+# A lesson whose provider runs are one closed recording names no live run
+# (Issue #763): its last section points to the guide of a recording instead.
+CLOSED = [
+    (page, experiment)
+    for page, experiment in AGENT_LESSONS
+    if hasattr(importlib.import_module(experiment), "CLOSED_RECORDING")
+]
 
 
 class _Parsed(Exception):
@@ -34,7 +41,9 @@ def test_there_are_agent_lessons():
 
 
 @pytest.mark.parametrize(
-    ("page", "experiment"), AGENT_LESSONS, ids=lambda v: getattr(v, "name", v)
+    ("page", "experiment"),
+    [lesson for lesson in AGENT_LESSONS if lesson not in CLOSED],
+    ids=lambda v: getattr(v, "name", v),
 )
 def test_the_live_command_parses(page, experiment, monkeypatch: pytest.MonkeyPatch):
     live = str(importlib.import_module(experiment).LIVE)
@@ -49,3 +58,19 @@ def test_the_live_command_parses(page, experiment, monkeypatch: pytest.MonkeyPat
     monkeypatch.setattr(argparse.ArgumentParser, "parse_args", parse_and_stop)
     with pytest.raises(_Parsed):
         importlib.import_module(module).main(arguments)
+
+
+def test_only_the_testbench_has_a_closed_recording_and_its_guide_records():
+    """The one lesson without a live command is the testbench: its module
+    names no ``LIVE``, and the guide its last section links holds the
+    commands of a live recording, their key's extra, and the refusal to
+    record the committed traces again."""
+    assert [page.parent.name for page, _ in CLOSED] == ["28-scientific-agent-testbench"]
+    ((_, experiment),) = CLOSED
+    module = importlib.import_module(experiment)
+    assert not hasattr(module, "LIVE")
+    recording = module.CLOSED_RECORDING
+    guide = (REPOSITORY_ROOT / recording.guide).read_text(encoding="utf-8")
+    command = "python -m pbc.products.testbench record"
+    assert f"--extra {recording.provider} {command}" in guide
+    assert "`record` and `freeze` refuse to run again" in " ".join(guide.split())

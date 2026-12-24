@@ -1042,8 +1042,10 @@ display object, such as the replayed run of an agent lesson, which the page
 shows as `result.display(name)`. The experiment of an agent lesson replays
 its fixtures and names its live run as `LIVE`, the module the last section
 gives for the run with a model, with every option its `main` requires (a unit
-test parses each `LIVE` with its module's own parser). A figure drawn from a dataset is found by
-what its experiment records it with: the lesson checks follow the names in
+test parses each `LIVE` with its module's own parser). The one exception is a
+lesson whose provider runs are a closed recording, which names it as
+`CLOSED_RECORDING` instead ("Agent lessons"). A figure drawn from a dataset
+is found by what its experiment records it with: the lesson checks follow the names in
 `experiment.figure(label, ...)` through the module, as they follow the
 cells, and ask for `fig-dataset` when they reach a dataset reader.
 
@@ -2113,7 +2115,9 @@ tests at the build commit. A Lean lesson adds `lake build` of the modules it
 shows; an agent lesson adds, inside the disclosure and after the replay, the
 live run as a separate block marked "not verified", which names its key and
 the optional dependency `openai`, and its experiment module names that run as
-`LIVE`. No command of the section renders or previews the website. A build
+`LIVE` (a lesson with a closed recording says in that block that its runs are
+not recorded again, and links the guide to a recording of the reader's own).
+No command of the section renders or previews the website. A build
 from a checkout with uncommitted changes shows the short notice "Local
 preview: results may differ from the linked source." under the sentence and
 explains in the disclosure that the linked commit does not contain those
@@ -2316,7 +2320,20 @@ check every lesson's fixtures against the registry. The last section's box
 names what it replays in the same categories, read from the fixtures next
 to the page (or from the pages the experiment module names as
 `FIXTURE_PAGES`), and says that the live run is a new run, neither a repeat
-of the examples or sessions nor evidence about them. The prose of the page
+of the examples or sessions nor evidence about them.
+
+A lesson whose runs went through a provider's API once, and are frozen and
+closed, still lists `llm-agents` among its methods and is a replay lesson; no
+command repeats its runs, so its experiment module names no `LIVE` but a
+`pbc.authoring.ClosedRecording` as `CLOSED_RECORDING`: the directory and the name
+pattern of the traces, the provider, and the guide that describes a live
+recording of the reader's own (Issue #763; the testbench lesson, AE7, is the
+example). At least one trace has an entry in the registry, of the category
+provider, and stands for the recording; a trace that records another model
+or another date fails the build. The other fixtures the page replays are
+named by `FIXTURE_PAGES` as always.
+
+The prose of the page
 follows the same rule: it never calls an authored example a recorded run or
 a model session, draws no conclusion about a model from an authored example,
 and limits what it concludes from sessions to the sessions run and their
