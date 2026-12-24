@@ -20,7 +20,9 @@ merged with pull request 724; **D3, part 1** is carried out on
 `feature/676-d3-teaching-rules-scope`, started by the owner on
 2026-12-13; see "D3, part 1" under D3. **D3a** is carried out on
 `feature/676-d3a-docs`, started by the owner on 2026-12-14; see "D3a as
-delivered" under D3.)
+delivered" under D3. **D3b** is carried out on
+`feature/676-d3b-protected-docs`, started by the owner on 2026-12-23; see
+"D3b as delivered" under D3.)
 
 A path in backticks exists on this branch. A path written without backticks
 and marked *(new, Dn)* is one that feature Dn creates.
@@ -993,6 +995,62 @@ folders is a line of `.agents/policies/guardrails.conf` and stays in D3b.
   `docs/reviews/f160/`, and `docs/products-history/`; the comment of
   `pyproject.toml` (A10); the scientific-visualization skill's caption
   sentence (W6); #721; `before_the_cycle` (point 4).
+
+**D3b as delivered (2026-12-23, branch `feature/676-d3b-protected-docs`,
+Level 3, with Issue #721).** Started on the owner's instruction of
+2026-12-23. Every item of "Left to D3b" was checked again at fd9030e
+(`main`) and all of them still held.
+
+- **B1.** The addendum of 2026-12-23 to ADR 013 decision 2, `Proposed`.
+  The twelve Part B lessons in `mechanics` (nine) and `electromagnetism`
+  (three) and the four capstones in `agents-llm` were counted again from
+  the front matter. `docs/architecture.md` cites the addendum.
+- **B2.** The addendum of 2026-12-23 to ADR 020 decisions 2 and 3,
+  `Proposed`. It covers decision 2's line on *done* (`met` or
+  `not_applicable`) too, because the roadmap ("Open decisions of the
+  owner") asks for both in one addendum and the correction of `AGENTS.md`
+  would otherwise contradict the record above it.
+- **The history folders.** `docs/roadmap-history/`, `docs/reviews/f160/`,
+  and `docs/products-history/` are a protected line of
+  `.agents/policies/guardrails.conf`. The list is ADR 020 decision 1's, so a
+  second addendum of the day, to decision 1, names them (the roadmap says
+  that the protection needs it). `docs/reviews/f160-register/` is not
+  protected. `tests/risk-level-test.sh` shows both. The gate reads the list
+  from the base branch, so the protection holds from the merge on.
+- **Point 1.** The status paragraphs of ADR 003, 012, 014, 015, 017, and
+  020 name no current budget, timeout, or capacity boundary and refer to
+  `docs/process.md`. Kept unchanged: the interim full-run gate of
+  2026-10-15 and the amendment notes in ADR 014's status, and the owner's
+  amendments of 2026-10-16 in ADR 017's. They are the only record of those
+  decisions, other documents cite them, and ADR 014's status now says that
+  they are no statement of the current numbers. No decision text changed.
+- **#721.** `Accepted in part` is the fifth fixed status, applied to ADR
+  017 and its index row. `tests/unit/test_decision_status.py` accepts it
+  only with an `**Accepted:** ` line that names the decisions, and no longer
+  accepts such a line under `Proposed, not accepted`. The title of ADR 017
+  keeps "(proposed)": its own status says that it stays until the owner has
+  decided on all of its decisions.
+- **The status line of a proposed addendum.** The test accepted only an
+  addendum with its merge commit, which does not exist before the merge. It
+  now also accepts one fixed sentence ("Proposed with Issue #<n>; accepted
+  by the merge of its pull request with the owner's approval of the exact
+  commit."). A later change replaces the three sentences by the date and
+  the merge commit.
+- **`AGENTS.md`** names `docs/process.md` and gives `complete` as met or
+  not applicable, and so does `.agents/policies/autonomy.md`.
+- **Q8 and A10.** The two comments are corrected; no mechanism and no
+  dependency changes (`uv.lock` is unchanged).
+- **W6.** The caption sentence of the scientific-visualization skill
+  follows the check. Its digest is renewed and the old one is kept under
+  `previous_digests`, for the plans that pin it.
+- **Point 4.** `before_the_cycle`, its use, its test, and the stale
+  sentence of the docstring are removed.
+- **`docs/process.md`** follows: the protected list, and items 1 and 4 of
+  "Where the ADRs and the scripts disagree".
+- **Seen and not done**, outside the scope: `docs/roadmap.md` still lists
+  D3b as open work (a planning document; its next cycle), and ADR 013, 022,
+  and 023 name roadmap sections that D2b moved to the history (suggestion
+  S2 in `docs/PLANNING_APPROVAL.md`).
 
 **Checks and tests that must keep passing:** `docs-references` (now also
 over code and pages, from D1), `skills-config`, `lesson-checks` (the

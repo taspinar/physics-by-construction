@@ -11,11 +11,16 @@ assessment: >-
   Prose only, no script. Supplements docs/authoring.md,
   docs/validation-contract.md, and the checks of scripts/verify.conf and
   defers to them; its examples are cells of existing lessons.
-reviewed: 2026-10-18
+reviewed: 2026-12-23
 update_policy: >-
   Changed by an ordinary pull request with the independent review, which
   confirms that it still contradicts no rule it refers to; the digest here
   is updated with every change (python -m pbc.skills --digest
   .agents/skills/pbc-scientific-visualization). Reviewed whenever
   docs/authoring.md changes a figure rule.
-digest: a70b501696ad469d06e1986ebb51083d163c684b2eada3aa984b1a59651a335b
+# The digests of earlier versions. The plans of the features made with one
+# keep it on their 'Skills:' line, and the check accepts it there.
+# a70b501...: F122 (2026-10-18) to Issue #676, D3b (2026-12-23).
+previous_digests:
+  - a70b501696ad469d06e1986ebb51083d163c684b2eada3aa984b1a59651a335b
+digest: 9b8017960564a09539cc0f9dfe1f7b60feb55b328cce4ad20457b47bd338a61d

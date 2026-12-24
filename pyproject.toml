@@ -27,8 +27,10 @@ anthropic = ["anthropic>=2.13.0"]
 # The Autonomous Physics Lab (docs/products.md, question 19): what the
 # product's optional routes need beyond the default environment, one group
 # per product. Its live agent route uses a provider SDK (OpenAI, Claude, or
-# a local model through the OpenAI one); the live adapter
-# of a device (F140) adds its driver here. Its simulated and recorded routes
+# a local model through the OpenAI one). The live adapter of a device
+# (F140) adds no package here: it loads the vendor's SDK, which the learner
+# installs with the vendor's software, with ctypes
+# (src/pbc/instruments/analog_discovery.py). Its simulated and recorded routes
 # and its local interface need nothing beyond the default environment. Only
 # a learner who runs an optional route installs it; the site build and CI
 # never do.

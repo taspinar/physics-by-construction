@@ -2,7 +2,7 @@
 
 ## Status
 
-**Status:** Superseded in part by the amendment notes of 2026-10-21, 2026-10-24, and 2026-11-04 in the status of ADR 014; amended by its addenda of 2026-11-05, 2026-11-08, 2026-11-09, 2026-11-10 (two), and 2026-12-06
+**Status:** Superseded in part by the amendment notes of 2026-10-21, 2026-10-24, and 2026-11-04 in the status of ADR 014; amended by its addenda of 2026-11-05, 2026-11-08, 2026-11-09, 2026-11-10 (two), 2026-12-06, and 2026-12-23 (two)
 
 **Accepted:** 2026-10-19, merge commit 2a1fea4 of pull request #234.
 
@@ -18,9 +18,15 @@
 
 **Addendum to decision 1 (Issue #676, 2026-12-06):** Accepted on 2026-12-07, merge commit 2028d7e of pull request #685.
 
+**Addendum to decision 1 (Issue #676, 2026-12-23):** Proposed with Issue #676; accepted by the merge of its pull request with the owner's approval of the exact commit.
+
+**Addendum to decisions 2 and 3 (Issue #676, 2026-12-23):** Proposed with Issue #676; accepted by the merge of its pull request with the owner's approval of the exact commit.
+
 **Current rules: see [`docs/process.md`](../process.md) (Issue #404,
 2026-11-07); this ADR is the history of the decision.** The text below is
-kept as it was written. In force from this record: decisions 1 to 7 and 9,
+kept as it was written, except that the paragraphs of this status refer to
+that document for every budget, timeout, and capacity boundary since
+2026-12-23 (Issue #676). In force from this record: decisions 1 to 7 and 9,
 and the addendum of 2026-11-05, delivered by F130 and F131 (decision 10).
 The addendum of 2026-11-08 to decision 1 (Issue #412), proposed with that
 Issue and accepted by its merge, takes `docs/architecture.md` and the
@@ -40,8 +46,11 @@ decision B3 of 2026-12-05), proposed with that Issue and accepted only by
 the merge of its pull request, keeps the descriptive module documentation
 of `docs/modules/` at Level 1 and keeps every decision, boundary,
 interface, and invariant out of it.
-Superseded in part: the re-assessment points of decisions 6 and 8 (42 and 44
-lessons, a run above 45 minutes) by the notes of 2026-10-21, 2026-10-24, and
+The two addenda of 2026-12-23 (Issue #676, D3b), proposed with that Issue
+and accepted only by the merge of their pull request, add three history
+folders to the protected list (decision 1) and state who merges and what
+*done* means (decisions 2 and 3).
+Superseded in part: the re-assessment points of decisions 6 and 8 by the notes of 2026-10-21, 2026-10-24, and
 2026-11-04 in ADR 014's status; decision 8's pause of ADR 017 and F113
 stands. The owner's actions of decision 3 (the second identity, the
 code-owners file, the ruleset) are accepted but not yet implemented, so the present practice it
@@ -789,6 +798,49 @@ instead of a shared row of `docs/project-map.md` or the layout of
 `docs/architecture.md`; the levels of the code itself do not change. What
 it does not change: no path leaves Level 3 or Level 2, no trigger, tier,
 budget, or check changes, and no test is removed.
+
+### Addendum to decision 1 (Issue #676, 2026-12-23): the history folders are protected
+
+The owner asked on 2026-12-09 that the history folders be protected
+(requirements decision 45). Decision 1's list of Level 3 paths, as the
+addendum of 2026-11-10 (Issue #465) left it, gains three paths and changes
+in no other respect:
+
+- `docs/roadmap-history/`, the roadmap as it was before it was reduced to
+  the current state;
+- `docs/reviews/f160/`, the records of the F160 assessment of 2026-12-09;
+- `docs/products-history/`, the products document as it was before it was
+  reduced.
+
+They are kept as they were written: a change to them is a change of the
+record, not maintenance. The tests that compare each file with its recorded
+SHA-256 stay (`tests/unit/test_roadmap_history.py`,
+`tests/unit/test_f160_records.py`, `tests/unit/test_products_history.py`);
+the protection adds that a change which also updates those digests needs the
+owner. `docs/reviews/f160-register/`, the working register of the F160
+corrections, is maintained and is not protected. `tests/risk-level-test.sh`
+shows the three paths reported as protected and Level 3, and the register
+as neither. No check, tier, budget, or trigger changes.
+
+### Addendum to decisions 2 and 3 (Issue #676, 2026-12-23): who merges, and what done means
+
+The owner's decision B2 of 2026-12-05 (Issue #676) and requirements
+decision 45 (d). Decisions 2 and 3 are read with these rules and stand in
+everything else:
+
+- **Only the owner initiates and authorises a merge**, possibly through
+  `scripts/merge-feature.sh`. The script is a tool the owner starts, and it
+  merges only on GitHub's decision. No agent merges on its own initiative.
+  This replaces, in decision 3 and in the consequences, the present
+  practice in which an agent merges a Level 3 change after the owner's word
+  in the conversation, and the sentence on "an agent that merges".
+- **`complete`, and the derived state *done*, mean every criterion `met` or
+  `not_applicable`**, as decision 2 defines `complete`; its line on *done*
+  named only the met ones.
+
+The owner's setup of decision 3 (the second identity, the code-owner rule,
+the ruleset) is still to be made, and what the scripts refuse is unchanged:
+the addendum changes no script, check, tier, or level.
 
 ## Alternatives considered
 

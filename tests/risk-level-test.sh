@@ -838,6 +838,7 @@ expected=(docs/decisions docs/PROJECT_REQUIREMENTS.md docs/roadmap.md .github/wo
   src/pbc/authoring/digest.py src/pbc/authoring/selection.py src/pbc/authoring/store.py
   scripts/fetch-base.sh scripts/collect-base.sh
   src/pbc/authoring/provenance.py scripts/build-site.sh src/pbc/authoring/lean.py .agents/approvals
+  docs/roadmap-history docs/reviews/f160 docs/products-history
   ':(glob)scripts/*-feature.sh' ':(glob)scripts/*-planning.sh')
 for path in "${expected[@]}"; do
   printf '%s\n' "$specs" | grep -Fx -- "$path" >/dev/null || fail "guardrails.conf does not protect the Level 3 path $path"
@@ -865,8 +866,9 @@ while IFS= read -r spec; do
   count=$((count + 1))
 done <<<"$specs"
 [[ "$count" -eq $((${#expected[@]} + 1)) ]] || fail "only $count protected paths were checked"
-# Nothing a Level 1 or 2 change touches is on the list.
-for path in docs/development.md site/lessons/x/index.qmd src/pbc/other.py tests/unit/test_x.py scripts/check-docs.sh \
+# Nothing a Level 1 or 2 change touches is on the list; the working register
+# of F160 is beside the protected records, not one of them.
+for path in docs/development.md docs/reviews/f160-register/register.csv site/lessons/x/index.qmd src/pbc/other.py tests/unit/test_x.py scripts/check-docs.sh \
   .agents/plans/5-thing.md pyproject.toml; do
   git -C "$repo" reset -q --hard
   git -C "$repo" clean -qfd
@@ -913,9 +915,12 @@ done
 
 # The paths the inventory of #446 adds (Issue #465): a change to each new
 # protected path is Level 3 by path (D1, D2, D5, D6), and a change to each
-# path of D7 is reported as sensitive only and stays Level 2 by path.
+# path of D7 is reported as sensitive only and stays Level 2 by path. The
+# history folders (Issue #676, the addendum of 2026-12-23 to decision 1) are
+# Level 3 by path too, although docs/ is Level 1 otherwise.
 for path in scripts/triage-review.sh scripts/apply-triage.sh scripts/check-lean.sh scripts/check-lesson-pages.sh \
-  scripts/check-determinism.sh scripts/fetch-built-site.sh src/pbc/authoring/store.py src/pbc/authoring/lean.py; do
+  scripts/check-determinism.sh scripts/fetch-built-site.sh src/pbc/authoring/store.py src/pbc/authoring/lean.py \
+  docs/roadmap-history/overview.md docs/reviews/f160/mechanics.md docs/products-history/04-physics-lab-part-1-f145.md; do
   repo="$(setup_repo "new-protected-$(basename "$path")")"
   mkdir -p "$repo/$(dirname "$path")"
   printf '# changed\n' >>"$repo/$path"

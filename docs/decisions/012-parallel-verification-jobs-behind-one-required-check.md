@@ -8,12 +8,12 @@
 
 **Current rules: see [`docs/process.md`](../process.md) (Issue #404,
 2026-11-07); this ADR is the history of the decision.** The text below is
-kept as it was written. In force from this record: decision 1 as ADR 017
+kept as it was written, except that the paragraphs of this status refer to
+that document for every budget, timeout, and capacity boundary since
+2026-12-23 (Issue #676). In force from this record: decision 1 as ADR 017
 decision 7 and ADR 020 decision 5 amended it, decisions 2, 4, 5, 6, and 7,
-and decision 9 for every job but `build`, which has had 120 minutes since
-2026-11-04 (ADR 014's status; the 60 minutes named below are history), and
-`code`, which has had 60 minutes since the owner's decision of 2026-12-07
-(Issue #695).
+and decision 9 for every job but `build` (ADR 014's status) and `code` (the
+owner's decision of 2026-12-07, Issue #695).
 Superseded in part: decision 3's table (the `integration` job is three jobs
 since F119, `e2e` is a matrix of three parts, and a `base` job publishes the
 base of ADR 014 decision 2); decision 8's budget by ADR 015 and ADR 020
@@ -28,7 +28,7 @@ of [ADR 005](005-workflow-self-tests-run-locally-on-workflow-changes.md); the
 other decisions of both stand. The feature that decision 8 names is F61,
 and its decision record is
 [ADR 014](014-verification-proportional-to-the-change.md); the timeout of
-decision 9 stays 45 minutes by that ADR's decision 7. ADR 014 decision 11
+decision 9 is kept by that ADR's decision 7. ADR 014 decision 11
 amends decisions 2, 3, and 6 of this ADR for a full run (F113): the group
 `build` runs in same-machine lesson shards that each execute a bounded
 share of the lessons and make the comparisons of decision 4 on their own
@@ -40,8 +40,7 @@ group in decision 2. The lesson shards are not the division of
 
 The budget restated in decision 8 is amended by
 [ADR 015](015-typical-pull-request-budget-of-twenty-minutes.md)
-(2026-10-15): 20 minutes for a typical pull request with warm caches, 15
-minutes as a non-blocking target; the 12 minutes below are history. The
+(2026-10-15); the number below is history. The
 amendment of decisions 2, 3, and 6 by ADR 014 decision 11 is paused with
 F113 (requirements decision 35, change cycle
 `pbc-planning-change-four-workstreams`): the group `build` runs in one
@@ -71,9 +70,7 @@ verification of the final tree before the final review. Decision 8: an
 exceeded wall-clock budget is a measurement for the owner's decision at
 the re-assessment points of ADR 020 decision 6, not a failed gate and not
 a mandate; the budgets themselves, the groups, the one required check, and
-decision 9's timeout (60 minutes for the one `build` job of a full run
-since 2026-10-15, 45 for every other job; the job `code` has had 60
-minutes since 2026-12-07, Issue #695) are unchanged. ADR 017
+decision 9's timeout are unchanged by it. ADR 017
 decisions 1 to 6 and 9 stay proposed and paused by ADR 020 decision 8, so
 the pause of decision 11 of ADR 014 (F113) continues.
 

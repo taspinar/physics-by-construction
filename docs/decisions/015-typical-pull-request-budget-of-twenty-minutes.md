@@ -8,11 +8,11 @@
 
 **Current rules: see [`docs/process.md`](../process.md) (Issue #404,
 2026-11-07); this ADR is the history of the decision.** The text below is
-kept as it was written. In force from this record: decisions 1, 2, and 5, and
+kept as it was written, except that the paragraphs of this status refer to
+that document for every budget, timeout, and capacity boundary since
+2026-12-23 (Issue #676). In force from this record: decisions 1, 2, and 5, and
 decision 4 as ADR 020 decision 6 amended it (an exceeded budget is a
-measurement for the owner), with the timeout of the `build` job at 120
-minutes since 2026-11-04 (ADR 014's status; the 60 minutes named below are
-history). Decision 3 was the acceptance criterion of F61 and is history.
+measurement for the owner). Decision 3 was the acceptance criterion of F61 and is history.
 
 Accepted: the decision of the project owner of 2026-10-14 (requirements
 decision 34; `docs/changes/pbc-planning-change-four-workstreams.md`,
@@ -28,13 +28,10 @@ is history.
 
 Amended in one respect by [ADR 020](020-risk-proportionate-verification-and-review.md) (2026-10-19, change
 cycle `risk-proportionate-workflow`, requirements decision 39): decision
-4's "nothing else changes" stands, and a run above the 20 minutes is
+4's "nothing else changes" stands, and a run above the budget is
 recorded as a measurement and decided by the owner at the re-assessment
 points ADR 020 decision 6 names, never as a mandate to optimise; the
-"45-minute timeout per job" it names has been 60 minutes for the one
-`build` job of a full run since the owner's interim gate of the same day
-(ADR 014, status), 45 for every other job; the job `code` has had 60
-minutes since the owner's decision of 2026-12-07 (Issue #695).
+timeout per job it names is history.
 
 Date: 2026-10-15
 

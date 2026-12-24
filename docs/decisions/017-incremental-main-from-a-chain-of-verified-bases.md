@@ -2,13 +2,15 @@
 
 ## Status
 
-**Status:** Proposed, not accepted
+**Status:** Accepted in part
 
 **Accepted:** decisions 7 and 8 only, on 2026-10-15, merge commit 5ff6273 of pull request #184; decisions 1 to 6 and 9 are not accepted (paused by ADR 020 decision 8).
 
 **Current rules: see [`docs/process.md`](../process.md) (Issue #404,
 2026-11-07); this ADR is the history of the decision.** The text below is
-kept as it was written. In force from this record: decisions 7 and 8,
+kept as it was written, except that the paragraphs of this status refer to
+that document for every budget, timeout, and capacity boundary since
+2026-12-23 (Issue #676). In force from this record: decisions 7 and 8,
 accepted on 2026-10-15 (the three verification tiers and the removal of a
 check only with coverage evidence). Decisions 1 to 6 and 9 are proposals
 that the owner has not accepted ("amend, not yet accept", 2026-10-16; paused
@@ -143,19 +145,15 @@ F120 is finished: its evidence was published by pull request #224 and
 Issue #196 was closed on 2026-10-19, with the owner's decision above
 (amend, not yet accept) as the record's state. F121 is not started. F113
 (Issue #150) stays paused and open. No further work on any of them is
-scheduled; they are reopened only at the owner's triggers: the measure at
-42 lessons, the capacity decision at 44 at the latest, or a complete run
-on `main` above 45 minutes (ADR 020 decision 6). Decisions 7 and 8 stay
+scheduled; they are reopened only at the owner's re-assessment points
+(ADR 020 decision 6, as ADR 014's amendment notes replaced them). Decisions 7 and 8 stay
 accepted and applied; ADR 020 builds on them (its decision 5 adds the
 intermediate partial runs of a Level 3 change as feedback that is never
 evidence). Two statements of the status above are stale and read as
 follows: the experiment check joined `scripts/check-lesson-pages.sh` and
 `site-checks-reproduction` when F117 delivered the entry points (pull
 request #205, 2026-10-17), and the measurement after F119 was recorded
-(pull request #199, `docs/release-readiness.md`). The site publishes
-thirty-eight lessons since 2026-10-17; the complete runs on `main` of
-2026-10-18 and 2026-10-19 took 29 to 39 minutes of wall clock, below the
-45-minute trigger.
+(pull request #199, `docs/release-readiness.md`).
 
 **What decision 7 amends on acceptance.** Decision 7 changes the accepted
 meaning of a local verification and of the finish and review gate of the

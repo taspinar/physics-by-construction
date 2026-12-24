@@ -157,8 +157,9 @@ setting, and never holds the identity's credentials:
     digest, the selection, the execution store
     (`src/pbc/authoring/store.py`), the base and its provenance,
     `scripts/build-site.sh`, the Lean reader
-    (`src/pbc/authoring/lean.py`), `/.agents/skills/`,
-    `/.agents/approvals/`, and `/.github/CODEOWNERS` itself, so that the
+    (`src/pbc/authoring/lean.py`), `/.agents/skills/`, the history folders
+    `/docs/roadmap-history/`, `/docs/reviews/f160/`, and
+    `/docs/products-history/`, `/.agents/approvals/`, and `/.github/CODEOWNERS` itself, so that the
     code-owners file cannot change without the identity's review. Name
     `scripts/verify.conf` too: it is on no protected line, but the builtin
     rule of `scripts/lib/guardrails.sh` protects a changed or removed line
