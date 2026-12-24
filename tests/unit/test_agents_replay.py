@@ -362,7 +362,7 @@ def test_a_replay_module_lists_every_page_whose_fixtures_it_names():
         source = (Path(experiments.__path__[0]) / f"{info.name}.py").read_text(
             encoding="utf-8"
         )
-        if "\nLIVE = " not in source:
+        if "\nLIVE = " not in source and "\nCLOSED_RECORDING = " not in source:
             continue
         module = importlib.import_module(f"{experiments.__name__}.{info.name}")
         named = _fixture_directories(module)

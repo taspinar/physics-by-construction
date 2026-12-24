@@ -27,7 +27,14 @@ from pbc.authoring.repository import (
     repository_url,
 )
 from pbc.authoring.website import PAGE_FILE, SITE_DIRECTORY, project_root
-from pbc.fixture_origins import AUTHORED, CATEGORIES, PROVIDER, SESSION, origin
+from pbc.fixture_origins import (
+    AUTHORED,
+    CATEGORIES,
+    PROVIDER,
+    SESSION,
+    origin,
+    recording_origin,
+)
 
 # The heading of the section for each kind of lesson.
 HEADINGS = {
@@ -54,6 +61,11 @@ SETUP_PAGE = "reproduce.html"
 # How the live run of an agent lesson is installed and what it needs.
 LIVE_EXTRA = "openai"
 LIVE_CREDENTIAL = "OPENAI_API_KEY"
+# The providers of a closed recording (``ClosedRecording``), by the optional
+# dependency of the project: whose account a live run needs. The variable of
+# the key is named by the provider's client alone
+# (``tests/unit/test_coding_agent_boundary.py``).
+RECORDING_PROVIDERS = {"anthropic": "an Anthropic"}
 
 _FRONT_MATTER = re.compile(r"\A---\n(.*?\n)---\s*\n", re.DOTALL)
 
@@ -102,6 +114,30 @@ def declaration(page: Path) -> tuple[str, str, tuple[str, ...]]:
 
 
 @dataclass(frozen=True)
+class ClosedRecording:
+    """The recording an agent lesson replays when its runs went through a
+    provider's API once and are closed (Issue #763): frozen, sealed, and
+    refused by the command that made them. Its experiment module names it as
+    ``CLOSED_RECORDING`` in place of ``LIVE``: no command repeats these runs,
+    and the last section says so and points to ``guide`` for a live run of the
+    reader's own."""
+
+    directory: Path  # where the traces are
+    pattern: str  # their names, as a glob
+    provider: str  # a key of RECORDING_PROVIDERS
+    guide: str  # the document on a live run, relative to the repository root
+
+    def traces(self) -> tuple[Path, ...]:
+        """The traces of the recording; none is an error."""
+        found = tuple(sorted(self.directory.glob(self.pattern)))
+        if not found:
+            raise FileNotFoundError(
+                f"no trace {self.pattern} of the closed recording in {self.directory}"
+            )
+        return found
+
+
+@dataclass(frozen=True)
 class Reproduction:
     """What a reader needs to run a lesson's experiment from a clone.
 
@@ -119,6 +155,10 @@ class Reproduction:
     kind: str  # "run", "replay", or "proof"
     lean_modules: tuple[str, ...] = ()  # the Lean modules the page displays
     live: str = ""  # the module of the live run of an agent lesson
+    # The provider and the guide of a closed recording (``ClosedRecording``),
+    # which a lesson has in place of a live run; "" for none.
+    provider: str = ""
+    guide: str = ""
     # The origins of the fixtures an agent lesson replays, as the registry of
     # origins gives them (``pbc.fixture_origins``, Issue #707): "provider",
     # "session", or "authored"; and the models of the session fixtures.
@@ -234,6 +274,8 @@ class Reproduction:
             "kind": self.kind,
             "lean_modules": list(self.lean_modules),
             "live": self.live,
+            "provider": self.provider,
+            "guide": self.guide,
             "origins": list(self.origins),
             "models": list(self.models),
             "data": self.data,
@@ -264,6 +306,8 @@ class Reproduction:
             kind=str(payload["kind"]),
             lean_modules=tuple(payload["lean_modules"]),
             live=str(payload["live"]),
+            provider=str(payload.get("provider", "")),
+            guide=str(payload.get("guide", "")),
             origins=tuple(payload.get("origins", ())),
             models=tuple(payload.get("models", ())),
             data=str(payload.get("data", "")),
@@ -444,7 +488,33 @@ class Reproduction:
             )
         return sentences
 
+    def _live_of_your_own(self) -> list[str]:
+        """The box of a lesson with a closed recording: a live run is the
+        reader's own recording, and the guide gives its commands."""
+        account = RECORDING_PROVIDERS[self.provider]
+        return [
+            "::: {.not-verified role=note}",
+            "::: {.not-verified-label}",
+            "**Not verified.** The build of this site did not run or check the"
+            " material in this box.",
+            ":::",
+            "",
+            "**Optional: a live run of your own.** The provider-API runs on this"
+            " page were recorded once, and their recording is closed: the command"
+            " that made them refuses to record them again. A live run is a new"
+            " recording of your own, neither a repeat of these runs nor evidence"
+            f" about them. It needs {account} account and its API key, and the"
+            f" optional dependency `{self.provider}`; without them the command"
+            " stops and says how to set both. The key stays in your shell, never"
+            " in a file."
+            f" The commands and their spend ceiling are in {self._link(self.guide)}.",
+            ":::",
+            "",
+        ]
+
     def _live(self) -> list[str]:
+        if self.guide:
+            return self._live_of_your_own()
         if not self.live:
             return []
         if self._kinds() not in ([], [PROVIDER]):
@@ -547,12 +617,15 @@ class Reproduction:
         )
 
 
-def fixture_origins(pages: Sequence[Path]) -> tuple[tuple[str, ...], tuple[str, ...]]:
+def fixture_origins(
+    pages: Sequence[Path], traces: Sequence[Path] = ()
+) -> tuple[tuple[str, ...], tuple[str, ...]]:
     """The categories of the replay fixtures (``replay*.json``) of ``pages``,
     as the registry of origins gives them (``pbc.fixture_origins``), and the
     models of the model sessions. An agent lesson without a fixture, and a
     fixture without an entry, fail the build: the last section names the
-    origin of what it replays, never a default."""
+    origin of what it replays, never a default. ``traces`` are those of a
+    closed recording, whose origin its registered runs give."""
     fixtures = sorted(
         path for page in pages for path in Path(page).glob("replay*.json")
     )
@@ -563,6 +636,8 @@ def fixture_origins(pages: Sequence[Path]) -> tuple[tuple[str, ...], tuple[str, 
             " hold them as FIXTURE_PAGES in its experiment module"
         )
     found = [origin(load_recording(path)) for path in fixtures]
+    if traces:
+        found.append(recording_origin([load_recording(path) for path in traces]))
     return (
         tuple(kind for kind in CATEGORIES if kind in {o.category for o in found}),
         tuple(sorted({o.model for o in found if o.category == SESSION})),
@@ -583,7 +658,8 @@ def reproduce_this(
     stays one sentence. The experiment, the kind of the lesson, and the Lean modules
     come from the front matter (``lesson.experiment``, ``lesson.methods``,
     ``lesson.lean-modules``); the live run of an agent lesson is the module
-    its experiment names as ``LIVE``, and the origin of what it replays is
+    its experiment names as ``LIVE``, or none when it names a
+    ``ClosedRecording`` as ``CLOSED_RECORDING``, and the origin of what it replays is
     read from the registry of origins (``fixture_origins``). Call it from a
     cell of the lesson's ``index.qmd``; the page is the one in the directory
     the cell runs in.
@@ -591,14 +667,26 @@ def reproduce_this(
     directory = Path.cwd().resolve()
     page = _lesson_page(directory)
     experiment, kind, lean_modules = declaration(directory / PAGE_FILE)
-    live = ""
+    live = provider = guide = ""
     origins: tuple[str, ...] = ()
     models: tuple[str, ...] = ()
     if kind == "replay":
         module = importlib.import_module(experiment)
-        live = str(module.LIVE)
+        recording = getattr(module, "CLOSED_RECORDING", None)
+        traces: tuple[Path, ...] = ()
+        if recording is None:
+            live = str(module.LIVE)
+        else:
+            if hasattr(module, "LIVE"):
+                raise ValueError(
+                    f"{experiment} names a CLOSED_RECORDING and a LIVE run; a"
+                    " closed recording is not run again"
+                )
+            provider, traces = recording.provider, recording.traces()
+            (guide,) = _repository_files("guide", (recording.guide,))
         origins, models = fixture_origins(
-            tuple(Path(p) for p in getattr(module, "FIXTURE_PAGES", (directory,)))
+            tuple(Path(p) for p in getattr(module, "FIXTURE_PAGES", (directory,))),
+            traces,
         )
     return Reproduction(
         page=page,
@@ -610,6 +698,8 @@ def reproduce_this(
         kind=kind,
         lean_modules=lean_modules,
         live=live,
+        provider=provider,
+        guide=guide,
         origins=origins,
         models=models,
         data=" ".join(data.split()),

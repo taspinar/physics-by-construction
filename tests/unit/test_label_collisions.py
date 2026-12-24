@@ -1,5 +1,5 @@
-"""No label lies on data, a line, or another label in the figures of Issue
-#774 (F160 book read, BR-V-04), measured on the drawing. The tsunami map and
+"""No label lies on data, a line, or another label in the figures of Issues
+#774 (F160 book read, BR-V-04) and #782, measured on the drawing. The tsunami map and
 the routes of the autonomous lab are measured in the tests of their lessons,
 which have their experiments at hand."""
 
@@ -20,6 +20,7 @@ from pbc.mechanics.experiments import (
     harmonic_oscillator,
     interactive_discovery_benchmarks,
     numerical_integrators,
+    verifying_scientific_code,
 )
 
 
@@ -46,18 +47,20 @@ FIGURES: dict[str, Callable[[], Figure]] = {
     "fig-bench-setup": measurement_quality.draw_bench_setup,
     "fig-replay-check": agent_experiment.draw_replay_check,
     "fig-drawn-world": drawn_world,
+    "fig-driven-convergence": verifying_scientific_code.draw_driven_convergence,
 }
 
 
-def slope(order: float) -> Figure:
+def slope(order: float, above: bool = False) -> Figure:
     """A reference line of slope ``order``, with its label, and nothing else."""
     with figure_style():
         fig, ax = plt.subplots()
-        reference_slope(ax, [1.0, 2.0, 4.0, 8.0, 16.0], 1.0, order)
+        reference_slope(ax, [1.0, 2.0, 4.0, 8.0, 16.0], 1.0, order, label_above=above)
     return fig
 
 
 FIGURES |= {f"slope {order}": partial(slope, order) for order in (4, 1, -0.5, -2)}
+FIGURES |= {f"slope {order}, above": partial(slope, order, True) for order in (1, -2)}
 
 
 @pytest.mark.parametrize("label", FIGURES)

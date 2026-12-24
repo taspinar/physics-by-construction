@@ -2,8 +2,10 @@ import ast
 import json
 import re
 import subprocess
+import sys
 from dataclasses import replace
 from pathlib import Path
+from types import SimpleNamespace
 
 import pytest
 import yaml
@@ -30,6 +32,7 @@ from pbc.authoring.reproduce import (
     MAIN_MAY_DIFFER,
     PAGE_VERSION,
     SKIP_PAGE_VERSION,
+    ClosedRecording,
 )
 from pbc.materials import stress_strain
 from pbc.mechanics import dynamics, kinematics
@@ -1161,6 +1164,111 @@ def test_fixtures_of_every_origin_are_all_named(lesson_directory: Path):
         "Replay this page's provider-API runs and model sessions and authored"
         " examples" in text
     )
+
+
+def _closed_recording(
+    directory: Path, monkeypatch: pytest.MonkeyPatch, **module
+) -> Path:
+    """A lesson whose experiment names two provider traces outside the page
+    as its closed recording, and one model session beside the page; the
+    directory of the traces. The registry holds an entry of the first trace
+    only, as the testbench's does."""
+    traces = directory.parent / "traces"
+    traces.mkdir()
+    _write_fixture(directory, "session")
+    _write_fixture(traces, "provider", "live-a-1.json")
+    data = json.loads((traces / "live-a-1.json").read_text(encoding="utf-8"))
+    (traces / "live-b-1.json").write_text(
+        json.dumps({**data, "task": "another task"}), encoding="utf-8"
+    )
+    recording = ClosedRecording(
+        traces, "live-*.json", "anthropic", "products/testbench/README.md"
+    )
+    monkeypatch.setitem(
+        sys.modules,
+        "sample_experiment",
+        SimpleNamespace(CLOSED_RECORDING=recording, **module),
+    )
+    _write_lesson(directory, "[simulation, llm-agents]", "sample_experiment")
+    return traces
+
+
+def test_a_closed_recording_is_replayed_and_names_no_live_command(
+    lesson_directory: Path, monkeypatch: pytest.MonkeyPatch
+):
+    """A lesson whose provider runs are closed (Issue #763) is a replay
+    lesson: it names both origins, and in place of a live command it says that
+    the runs are not recorded again and where a recording of the reader's own
+    is described, with its credential and dependency (ADR 016 decision 3)."""
+    _closed_recording(lesson_directory, monkeypatch)
+
+    reproduction = reproduce_this(code=[CODE])
+    text = replace(
+        reproduction, commit=BuildCommit(sha="abc123", dirty=False)
+    ).markdown()
+    main, own = text.split("::: {.not-verified role=note}")
+
+    assert reproduction.heading == "Replay this experiment"
+    assert "Replay this page's provider-API runs and model sessions on your" in main
+    assert "no model and no key" in main and "account and its API key" not in main
+    assert reproduction.live_commands == ()
+    assert "reproduce-live" not in text and "API_KEY" not in text
+    assert "**Not verified.**" in own and "**Optional: " in own
+    assert "their recording is closed" in own
+    assert (
+        "an Anthropic account and its API key" in own
+        and "optional dependency `anthropic`" in own
+    )
+    assert "/blob/abc123/products/testbench/README.md)" in own
+    again = type(reproduction).from_payload(
+        "lessons/mechanics/02-sample/index.qmd",
+        reproduction.payload(),
+        reproduction.commit,
+        reproduction.repository,
+    )
+    assert again == reproduction
+
+
+@pytest.mark.parametrize(
+    ("change", "problem"),
+    [
+        ({"recorded": "2026-12-10"}, "is not of the closed recording"),
+        ({"model": "another-model"}, "is not of the closed recording"),
+        (
+            {"model": "gpt-4o-mini in a Claude Code session"},
+            "is not of the closed recording",
+        ),
+    ],
+)
+def test_a_closed_recording_holds_the_runs_of_one_recording_only(
+    lesson_directory: Path, monkeypatch: pytest.MonkeyPatch, change, problem
+):
+    trace = _closed_recording(lesson_directory, monkeypatch) / "live-b-1.json"
+    data = json.loads(trace.read_text(encoding="utf-8"))
+    trace.write_text(json.dumps({**data, **change}), encoding="utf-8")
+
+    with pytest.raises(ValueError, match=problem):
+        reproduce_this(code=[CODE])
+
+
+def test_a_closed_recording_needs_a_registered_run_and_its_traces(
+    lesson_directory: Path, monkeypatch: pytest.MonkeyPatch
+):
+    traces = _closed_recording(lesson_directory, monkeypatch)
+    (traces / "live-a-1.json").unlink()
+    with pytest.raises(KeyError, match="no run of the closed recording"):
+        reproduce_this(code=[CODE])
+    (traces / "live-b-1.json").unlink()
+    with pytest.raises(FileNotFoundError, match="no trace"):
+        reproduce_this(code=[CODE])
+
+
+def test_a_closed_recording_and_a_live_run_exclude_each_other(
+    lesson_directory: Path, monkeypatch: pytest.MonkeyPatch
+):
+    _closed_recording(lesson_directory, monkeypatch, LIVE="pbc.agents.projectile_lab")
+    with pytest.raises(ValueError, match="is not run again"):
+        reproduce_this(code=[CODE])
 
 
 def test_a_fixture_without_an_entry_fails(lesson_directory: Path):

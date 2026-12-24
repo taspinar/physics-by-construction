@@ -85,3 +85,10 @@ points and are `deferred` to #758: FLUIDS-G8 and RESEARCH-P2-G3 (figures too
 small on a phone). Of five rows whose long lines or tables could also be
 wrapped or split (SA2-10.1, SA5-10.1, REASON-P1-G5, WAVES-G2, LEAN-G3), the
 box now shows that it scrolls; nothing was wrapped or split.
+
+**Before 1.0** (2026-12-24, #782). The owner took the necessary rows of #748
+(AE4-N2, AE6-2.1, AE6-N1, AE6-N3, AE7-N1, BENCH-P2-G2) and AE7-9.2 of #763
+out of the deferred rows; they are `implemented` by #782. The four rows of
+#747 (T3-9.2, MECH-G10, MECH-S5, LAWDISC-P1-S6) are `closed` as solved
+centrally, after a check of the built pages. The other rows of #748 stay
+`deferred`, after 1.0.
