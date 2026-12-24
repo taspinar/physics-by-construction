@@ -609,6 +609,43 @@ def _linestyle(handle: Any) -> str | None:
     return style if isinstance(style, str) else None
 
 
+def _look(handle: Any) -> tuple:
+    """What tells ``handle`` apart from another series in a legend: its line
+    style, its marker, and its colours, not its size or its data."""
+    from matplotlib.collections import Collection, PathCollection
+    from matplotlib.colors import to_hex, to_rgba_array
+    from matplotlib.lines import Line2D
+
+    lines = getattr(handle, "lines", None)
+    if lines is not None:  # an errorbar container: its data line, or its bars
+        handle = lines[0] if lines[0] is not None else lines[2][0]
+    elif getattr(handle, "patches", None):  # the bars of a bar chart
+        handle = handle.patches[0]
+    blank = ("None", "none", " ", "", None)
+    if isinstance(handle, Line2D):
+        style, marker = handle.get_linestyle(), handle.get_marker()
+        look: tuple = ()
+        if style not in blank:
+            look += (style, to_hex(handle.get_color()))
+        if marker not in blank:
+            faces = (handle.get_markerfacecolor(), handle.get_markeredgecolor())
+            look += (str(marker), *(to_hex(c, keep_alpha=True) for c in faces))
+        return look
+    if not hasattr(handle, "get_facecolor"):
+        return ()
+    colours = [
+        tuple(map(tuple, to_rgba_array(c).round(3)))
+        for c in (handle.get_facecolor(), handle.get_edgecolor())
+    ]
+    style = repr(handle.get_linestyle()) if isinstance(handle, Collection) else None
+    marker = (
+        handle.get_paths()[0].vertices.tobytes()
+        if isinstance(handle, PathCollection)
+        else None
+    )
+    return (style, marker, *colours)
+
+
 def _contour_style(
     k: int, contours: ContourSet, kind: str, measured: bool, modelled: bool
 ) -> list[str]:
@@ -641,7 +678,8 @@ def check_roles(fig: Figure, provenance: FigureProvenance) -> list[str]:
     every declared role is drawn (by a legend entry or, in a panel without
     one, such as an image, by a drawn artist with the role, Issue #531),
     every entry of a panel is in its legend or in the figure's, where one
-    entry has one meaning; in a panel that holds a
+    entry has one meaning (one role, line style, marker, and colour, since
+    the legend shows the first series of the name only); in a panel that holds a
     measurement a model is never a solid line, and in a panel that holds a
     model a measurement is never a dashed or dotted one. A ``REFERENCE``
     (a bound, a limit, a published value) may be drawn in any figure and
@@ -706,7 +744,7 @@ def check_roles(fig: Figure, provenance: FigureProvenance) -> list[str]:
             shown = [name for name in labels if name in entries]
             for handle, name in zip(handles, labels, strict=True):
                 if name in entries:
-                    entries[name].add((role_of(handle), _linestyle(handle)))
+                    entries[name].add((role_of(handle), _look(handle)))
         else:
             shown = [t.get_text() for t in legend.get_texts()]
         if shown != labels:

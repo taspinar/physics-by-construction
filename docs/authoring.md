@@ -1250,14 +1250,17 @@ lesson's own module.
   data, and then it is one legend of at most three entries, inside the axes
   only where it covers no data; otherwise it goes under the plot in one
   column (`fig.legend(loc="outside lower center", ncols=1)`), which takes
-  height, not width. A figure with a painted credit line has its foot
-  taken by the credit, so its panel's legend goes above the plot and its
-  title (`check_figure` reads the legend of the panel). A legend entry or a direct label is never dropped
+  height, not width. A figure with a painted credit line does the same with
+  `legend_below` ("Data figures on a phone" below): the credit is painted
+  under the legend, and a figure of measured data may there have more than
+  three entries, one for each series. A legend entry or a direct label is never dropped
   to save space where it carries the uncertainty, the model's identity,
   the unit, or the status. A figure that declares its provenance
   (`FigureProvenance`) carries its status at the caption and by the role
   of each line, not in a legend entry. Panel titles say what differs between panels; a
-  figure of one panel has none, its caption is its title.
+  figure of one panel has none, its caption is its title. A figure of
+  measured data is the exception: every panel keeps its title, also a single
+  one, because `check_figure` asks for it.
 - **By class.** Convergence: log-log, the error against the step, the
   reference slope drawn below the data and named "slope N" on the plot
   (`reference_slope`), a comparison and never a fit. Phase space: the
@@ -1325,11 +1328,16 @@ several panels:
   selection the caption names, and that choice is recorded.
 - **Text.** Drawn inside `figure_style()` and returned by `finish(fig)`, no
   text is smaller than `MIN_TEXT` (11 pt, 11 CSS px at 375 px): no
-  `fontsize` of its own, and long labels broken over lines. Labels keep the
-  unit in square brackets, which `check_figure` reads, and a panel keeps its
-  title.
+  `fontsize` of its own, and long labels broken over lines. The one
+  exception is the painted credit line, which `paint_credit` writes at 7 pt
+  in every declared figure; the caption's "Full provenance" gives the same
+  attribution as text of the page. Labels keep the
+  unit in square brackets, which `check_figure` reads, and every panel keeps
+  its title, also the only panel of a figure.
 - **Legend.** `legend_below(fig, panels)` puts one legend under the figure,
-  in one column, each name once; `legend=n` reserves its lines. A panel's
+  in one column, each name once; `legend=n` reserves its lines. Series that
+  share a name share the entry, so they look the same in every panel:
+  `check_roles` reports another role, line style, marker, or colour. A panel's
   own legend stays only where it has at most three entries and covers no
   data. `check_figure` and `check_roles` read both kinds. Look at the figure
   on the rendered page, not only as drawn: the credit line is painted when
@@ -1351,9 +1359,11 @@ form; its next revision applies them.
 
 - **Symbols are typeset.** A label, title, legend entry, or note writes a
   symbol as the prose does, in Matplotlib's math: `"$p^2$"`, `"$f_0$"`,
-  `"$\theta$"`, `"diffusivity (m²/s)"`, not `p^2`, `f0`, `theta`, `m^2/s`.
-  A Unicode sign that is the symbol itself ("2θ", "χ²", "Å") is typeset too.
-  Units are upright, never in italic math. Words stay words, and a name in
+  `"$\theta$"`, `"lattice parameter $a$ [Å]"`, not `p^2`, `f0`, `theta`, or
+  a plain `a`. A Greek letter or a superscript may also stand as its Unicode
+  sign ("2θ", "χ²"): that counts as typeset and needs no math. A symbol that
+  is a Latin letter is always in math. Units are upright, never in italic
+  math: "m²/s", "Å", not `m^2/s`. Words stay words, and a name in
   code (`rk4_step`) appears only where the page shows that code. A table
   header holds no math: it takes the Unicode signs, or the words.
 - **Open axes.** A plot of lines or points has no top and no right spine and

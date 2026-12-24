@@ -120,7 +120,11 @@ def data_panels(
 
 def legend_below(fig: Figure, panels: Sequence[plt.Axes]) -> None:
     """One legend for the named series of ``panels``, under the figure in one
-    column, clear of the data; a name that several panels use stands once."""
+    column, clear of the data; a name that several panels use stands once.
+
+    The entry shows the first series of the name, so the others look the same:
+    ``check_roles`` reports one with another role, line style, marker, or
+    colour."""
     named: dict[str, object] = {}
     for ax in panels:
         for handle, name in zip(*ax.get_legend_handles_labels(), strict=True):

@@ -164,6 +164,75 @@ def test_one_legend_entry_has_one_meaning_in_every_panel():
     assert any("'something else' stands for 0 kinds" in p for p in problems)
 
 
+def _shared_name(draw_upper, draw_lower):
+    """Two panels whose series share the name "measured", one legend below."""
+    x = np.linspace(0, 1, 5)
+    with figure_style():
+        fig, (top, bottom) = data_panels(2.2, 2.2, legend=1)
+        role(draw_upper(top, x), "processed")
+        role(draw_lower(bottom, x), "processed")
+        legend_below(fig, (top, bottom))
+    return finish(fig)
+
+
+def _points(**look):
+    look = {"marker": "o", "color": COLOURS[0], "ls": "", **look}
+    return lambda ax, x: ax.plot(x, x, label="measured", **look)[0]
+
+
+def _bars(**look):
+    look = {"fmt": "o", "color": COLOURS[0], **look}
+    return lambda ax, x: ax.errorbar(x, x, yerr=0.1, label="measured", **look)
+
+
+def _scatter(**look):
+    look = {"marker": "o", "color": COLOURS[0], **look}
+    return lambda ax, x: ax.scatter(x, x, label="measured", **look)
+
+
+def _band(**look):
+    look = {"color": COLOURS[0], **look}
+    return lambda ax, x: ax.fill_between(x, x - 0.1, x, label="measured", **look)
+
+
+MEASURED_ONLY = FigureProvenance(
+    status="processed",
+    dataset="nist-srm660c-lab6",
+    artifact="processed-measured",
+    processing="A test figure.",
+)
+
+
+@pytest.mark.parametrize(
+    ("series", "other"),
+    [
+        (_points, {"color": COLOURS[1]}),
+        (_points, {"marker": "s"}),
+        (_points, {"mfc": "none"}),
+        (_bars, {"color": COLOURS[1]}),
+        (_bars, {"fmt": "s"}),
+        (_scatter, {"color": COLOURS[1]}),
+        (_scatter, {"marker": "s"}),
+        (_band, {"color": COLOURS[1]}),
+    ],
+)
+def test_a_shared_name_with_another_colour_or_marker_is_reported(series, other):
+    # The legend shows the first series only: the second would be misread.
+    problems = check_roles(_shared_name(series(), series(**other)), MEASURED_ONLY)
+    assert problems == [
+        "the figure's legend entry 'measured' stands for 2 kinds of series, not one"
+    ]
+
+
+@pytest.mark.parametrize("series", [_points, _bars, _scatter, _band])
+def test_a_shared_name_that_looks_the_same_is_one_entry(series):
+    # Another size of the marker, or other data, is the same series to a reader.
+    def lower(ax, x):
+        return series()(ax, 2 * x + 1)
+
+    assert check_roles(_shared_name(series(), lower), MEASURED_ONLY) == []
+
+
 def test_a_short_panel_has_few_ticks_and_a_figure_needs_a_panel():
     with figure_style():
         fig, (high, low) = data_panels(2.2, 1.25)

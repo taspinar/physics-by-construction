@@ -792,7 +792,7 @@ def draw_extrapolation(
             nist,
             color=COLOURS[3],
             lw=LINE["guide"],
-            label="NIST's refined a (mean, 20.85 °C)",
+            label="NIST's refined $a$ (mean, 20.85 °C)",
         )
         # NIST's refined and the certified a, drawn for comparison as
         # references.
@@ -802,16 +802,16 @@ def draw_extrapolation(
             color=MUTED,
             lw=LINE["guide"],
             ls="-.",
-            label=f"certified a ({CERTIFIED_T} °C)",
+            label=f"certified $a$ ({CERTIFIED_T} °C)",
         )
         role(certified, REFERENCE)
         ax.set_xlim(*ends)
         ax.set_ylim(4.15520, 4.15690)
         ax.ticklabel_format(axis="y", useOffset=False)
         ax.set_xlabel("Nelson-Riley function of θ\n[dimensionless], 0 at θ = 90°")
-        ax.set_ylabel("lattice parameter a [Å]")
+        ax.set_ylabel("lattice parameter $a$ [Å]")
         ax.set_title(
-            f"a per reflection above 2θ = {LOWEST:.0f}°,\nextrapolated to θ = 90°"
+            f"$a$ per reflection above 2θ = {LOWEST:.0f}°,\nextrapolated to θ = 90°"
         )
         legend_below(fig, [ax])
     return finish(fig)
