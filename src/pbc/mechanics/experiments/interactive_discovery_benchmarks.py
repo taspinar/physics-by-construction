@@ -668,11 +668,11 @@ def draw_drawn_world(entries, seeds, worlds) -> Figure:
         ax.axvline(TOLERANCE, color=FIGURE_COLOURS[2], linestyle="--")
         ax.annotate(
             "tolerance",
+            # In the agent's row, whose one marker lies left of the line.
             (TOLERANCE, 0.0),
-            xycoords=("data", "axes fraction"),
-            xytext=(3, 3),
+            xytext=(6, 0),
             textcoords="offset points",
-            va="bottom",
+            va="center",
         )
         ax.set_xscale("log")
         ax.set_yticks(range(len(names)), labels)

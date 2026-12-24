@@ -48,7 +48,15 @@ from pbc.data.figure_provenance import FigureProvenance
 from pbc.electromagnetism import pilot_record
 from pbc.electromagnetism.circuits import SeriesRLC
 from pbc.experiment import Experiment, main
-from pbc.figure_language import LINE, MARKER, MUTED, figsize, figure_style, finish
+from pbc.figure_language import (
+    LINE,
+    MARKER,
+    MUTED,
+    PLATE,
+    figsize,
+    figure_style,
+    finish,
+)
 from pbc.instruments import SIMULATED, SINE, Capture, Driver, Refused
 from pbc.instruments.conformance import CallLog
 from pbc.instruments.contract import driver_waveforms
@@ -507,10 +515,18 @@ def draw_routes(histories: dict, common: float, target: float) -> Figure:
             )  # fmt: skip
         ax.axhline(common, color=MUTED, linewidth=LINE["guide"], linestyle="-.")
         ax.axhline(target, color=MUTED, linewidth=LINE["guide"], linestyle=":")
-        ax.annotate("common width", (ax.get_xlim()[0], common), xytext=(4, 3),
-                    textcoords="offset points", color=MUTED)  # fmt: skip
-        ax.annotate("plan's target", (ax.get_xlim()[0], target), xytext=(4, -12),
-                    textcoords="offset points", color=MUTED)  # fmt: skip
+        # Each label is above its line, at the end where no route passes, on the
+        # plate's white, so that no grid line runs through the words; drawn over
+        # the grid and under the data, so that the white hides no point or line.
+        beside = {
+            "textcoords": "offset points", "color": MUTED, "zorder": 1.5,
+            "bbox": {"facecolor": PLATE, "edgecolor": "none", "pad": 1.5},
+        }  # fmt: skip
+        left, right = ax.get_xlim()
+        ax.annotate(
+            "common width", (right, common), xytext=(0, 4.5), ha="right", **beside
+        )
+        ax.annotate("plan's target", (left, target), xytext=(4, 4.5), **beside)
         ax.set_yscale("log")
         ax.set_xlabel("frequency-response measurements")
         ax.set_ylabel("relative width of f0")

@@ -256,7 +256,7 @@ def draw_plan_stages() -> Figure:
     for x, label in bottom:
         diagrams.state_box(ax, (x, 3.9), label, width=2.9, height=1.1)
     diagrams.arrow(ax, (10.6, 6.85), (10.6, 4.45))
-    diagrams.text(ax, (10.75, 5.65), "passed", ha="left")
+    diagrams.text(ax, (10.45, 5.65), "passed", ha="right")
     diagrams.arrow(ax, (9.15, 3.9), (8.35, 3.9))
     diagrams.arrow(ax, (5.45, 3.9), (4.65, 3.9))
     diagrams.text(ax, (12.25, 5.65), "failed:\nstop", colour=1)

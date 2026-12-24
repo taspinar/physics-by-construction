@@ -5,6 +5,7 @@ conventions of measured data, and nothing reaches a device or a model."""
 
 from pathlib import Path
 
+import matplotlib.pyplot as plt
 import pytest
 from support.experiments import assert_the_page_and_the_results_agree, run_entry_point
 from support.figures import assert_cell_declared, dataset_figures
@@ -12,6 +13,7 @@ from support.figures import assert_cell_declared, dataset_figures
 from pbc.authoring.tables import is_numeric_console_block
 from pbc.electromagnetism import pilot_record
 from pbc.electromagnetism.experiments import autonomous_physics_lab as lab
+from pbc.figure_audit import label_collisions
 
 MODULE = "pbc.electromagnetism.experiments.autonomous_physics_lab"
 PAGE = "agents-llm/25-autonomous-physics-lab"
@@ -173,3 +175,11 @@ def test_the_figures_leave_room_in_the_payload_budget_of_the_page(results):
     directory, _ = results
     total = sum(p.stat().st_size for p in directory.glob("fig-*.png"))
     assert total < 750_000, total
+
+
+def test_no_label_of_the_routes_lies_on_a_series_a_line_or_an_axis(experiment):
+    figure = experiment.figures["fig-routes"]()
+    try:
+        assert label_collisions(figure) == []
+    finally:
+        plt.close(figure)

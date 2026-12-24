@@ -19,6 +19,7 @@ from pbc.data.figure_provenance import RESIDUAL, role_of
 from pbc.data.plotting import check_figure
 from pbc.data.reference import kamchatka_tsunami
 from pbc.experiment import encode
+from pbc.figure_audit import label_collisions
 from pbc.fluids.experiments import reconstructing_the_2025_kamchatka_tsunami as capstone
 
 MODULE = "pbc.fluids.experiments.reconstructing_the_2025_kamchatka_tsunami"
@@ -316,6 +317,21 @@ def test_the_figures_follow_the_conventions(experiment):
         assert check_figure(figure_map, declared="simulated") == []
     finally:
         plt.close(comparison)
+        plt.close(figure_map)
+
+
+def test_no_label_of_the_map_lies_on_a_line_or_a_label(experiment):
+    # Issue #774: a name in white reads on the yellow of the largest heights
+    # only with its dark casing.
+    figure_map = experiment.figures["fig-tsunami-map"]()
+    try:
+        names = [
+            t for t in figure_map.axes[0].texts if t.get_text() in capstone.STATIONS
+        ]
+        assert len(names) == len(capstone.STATIONS)
+        assert all(name.get_path_effects() for name in names)
+        assert label_collisions(figure_map) == []
+    finally:
         plt.close(figure_map)
 
 

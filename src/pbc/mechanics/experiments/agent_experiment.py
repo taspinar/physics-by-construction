@@ -168,7 +168,7 @@ def draw_replay_check() -> Figure:
     diagrams.state_box(ax, (11.2, 2.2), "page", width=1.8, height=0.8, colour=1)
     diagrams.state_box(ax, (11.2, 0.0), "build fails", width=1.8, height=0.8, colour=3)
     diagrams.arrow(ax, (2.8, 3.4), (3.8, 3.4), colour=0)
-    diagrams.text(ax, (3.3, 3.9), "same calls", colour=0)
+    diagrams.text(ax, (3.3, 4.12), "same calls", colour=0)
     diagrams.arrow(ax, (5.4, 3.0), (7.0, 1.0), colour=1)
     diagrams.text(ax, (6.9, 2.3), "new results", ha="left", colour=1)
     diagrams.arrow(ax, (2.8, 0.6), (6.4, 0.6), colour=0)

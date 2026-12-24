@@ -271,7 +271,13 @@ def draw_integrators_convergence(errors: dict) -> Figure:
             markersize=4,
             label=integrator.name,
         )
-    for slope, anchor in ((1, 1.5), (2, 0.15), (4, 1.5e-3)):
+    # Each slope label is beside the fine end of its line, on the side where no
+    # method's errors lie: below the line of slope 1, above the other two.
+    for slope, anchor, offset in (
+        (1, 1.5, (4, -8)),
+        (2, 0.15, (0, 8)),
+        (4, 1.5e-3, (0, 18)),
+    ):
         ax.loglog(
             steps,
             anchor * (steps / steps[0]) ** slope,
@@ -283,7 +289,7 @@ def draw_integrators_convergence(errors: dict) -> Figure:
             f"slope {slope}",
             (steps[-1], anchor * (steps[-1] / steps[0]) ** slope),
             textcoords="offset points",
-            xytext=(4, -8),
+            xytext=offset,
             fontsize=8,
             color="#555555",
         )
