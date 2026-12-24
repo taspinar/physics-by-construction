@@ -727,8 +727,7 @@ def run() -> Experiment:
 
     check = level_check(experiment)
     experiment.number("level-worst", check["worst-coarse"], ".1e")
-    experiment.number("level-ratio-low", check["ratio"], ".2f")
-    experiment.number("level-ratio-high", check["ratio-high"], ".2f")
+    experiment.range("level-ratio", check["ratio"], check["ratio-high"], ".2f")
     experiment.number("level-bound", "1e-7")
     experiment.number("mass-ratio", reduced_mass_ratio(ME_OVER_MP), ".6f")
 
@@ -792,8 +791,9 @@ def run() -> Experiment:
     independence = independence_table(experiment, analysis)
     inside = [k for k, (_, rho, band) in independence.items() if abs(rho) < band]
     near_one = [k for k, (chi2, _, _) in independence.items() if chi2 < 1.5]
-    experiment.number("near-one-inside", sum(1 for k in near_one if k in inside))
-    experiment.number("near-one", len(near_one))
+    experiment.share(
+        "near-one-inside", sum(1 for k in near_one if k in inside), len(near_one)
+    )
     experiment.number("hd-rho", independence["H delta"][1], "+.2f")
     experiment.number("oi-rho", independence["[O I] 6302"][1], "+.2f")
 

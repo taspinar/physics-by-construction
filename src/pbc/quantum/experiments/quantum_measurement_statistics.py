@@ -642,8 +642,9 @@ def run() -> Experiment:
     ratio_low, ratio_high, size_gaps = correlator_sizes(terms)
     experiment.number("size-ratio-low", ratio_low, ".2f")
     experiment.number("size-ratio-high", ratio_high, ".2f")
-    experiment.number("size-gap-low", min(size_gaps.values()), ".1f")
-    experiment.number("size-gap-high", max(size_gaps.values()), ".1f")
+    experiment.range(
+        "size-gap", min(size_gaps.values()), max(size_gaps.values()), ".1f"
+    )
     experiment.number("tsirelson", TSIRELSON, ".3f")
     found, n_excluded_pairs = chsh_values(experiment, run_, published)
     for key, name in (("Psi-", "minus"), ("Psi+", "plus"), ("pooled", "pooled")):

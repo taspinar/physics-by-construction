@@ -88,7 +88,8 @@ def test_the_run_and_the_correlators_say_what_the_page_says(results):
     sizes = [abs(float(r[5])) / experiment.IDEAL for r in rows]
     assert float(numbers["size-ratio-low"]) == pytest.approx(min(sizes), abs=0.006)
     assert float(numbers["size-ratio-high"]) == pytest.approx(max(sizes), abs=0.006)
-    assert float(numbers["size-gap-low"]) > 4
+    # A range, or its one value where the ends read alike: the first is the least.
+    assert float(numbers["size-gap"].split(" to ")[0]) > 4
     # No single pair differs by four standard errors: the page says "together".
     for state in ("Psi-", "Psi+"):
         e = {r[1]: (abs(float(r[5])), float(r[6])) for r in rows if r[0] == state}

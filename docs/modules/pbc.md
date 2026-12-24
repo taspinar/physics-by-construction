@@ -16,6 +16,7 @@ One line per module, from the first sentence of its docstring, written by
 - `pbc.figure_audit`: The audit of a lesson figure at desktop and phone widths (F170).
 - `pbc.figure_language`: The figure language (F170, revised by F171): one style for a lesson figure.
 - `pbc.fixture_origins`: The origin of a replay fixture's messages, from the registry of origins.
+- `pbc.number_format`: How a number reads on a page (Issue #783): one rule for every lesson.
 - `pbc.sample`: Sample curve for the rendering-check page of the site.
 - `pbc.skills`: The skills configuration check (ADR 019 decision 3, F122).
 <!-- end generated: modules -->

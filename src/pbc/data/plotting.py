@@ -6,16 +6,21 @@ a measured-versus-model figure has a residual panel, a colour scale that holds
 both signs is centred on zero and does not hide the sign, a false-colour image
 says so, and a smoothed series is never drawn as raw. ``check_figure`` returns
 the violations of a finished figure as plain messages.
+
+A data figure that is new or redrawn is drawn for the phone (Issue #783): in
+the figure language (``pbc.figure_language``), its panels in one column of
+the one width (``data_panels``) and its legend under them (``legend_below``).
 """
 
 import re
 import textwrap
-from collections.abc import Mapping
+from collections.abc import Mapping, Sequence
 
 import matplotlib.pyplot as plt
 import numpy as np
 from matplotlib.colors import Normalize
 from matplotlib.figure import Figure
+from matplotlib.ticker import MaxNLocator
 
 from pbc.data.series import Series
 from pbc.data.status import FIGURE_STATUSES
@@ -24,6 +29,10 @@ from pbc.data.status import FIGURE_STATUSES
 COLOURS = ("#0072B2", "#D55E00", "#009E73", "#CC79A7", "#E69F00", "#56B4E9")
 STATUS_GID = "pbc-status"
 CREDIT_GID = "pbc-credit"
+# A panel of ``data_panels`` lower than this, in inches with its title and its
+# labels, has room for at most ``SHORT_TICKS`` steps on its vertical axis.
+SHORT_PANEL = 1.5
+SHORT_TICKS = 3
 _UNIT = re.compile(r"\[[^\]]+\]")
 
 
@@ -75,6 +84,52 @@ def add_credit(fig: Figure, text: str) -> None:
     height = (len(lines) * 0.13 + 0.1) / fig.get_figheight()
     _reserve(fig, top=_margins(fig)[0], bottom=height)
     fig.text(0.01, 0.005, "\n".join(lines), fontsize=7, va="bottom", gid=CREDIT_GID)
+
+
+def data_panels(
+    *heights: float, legend: int = 0
+) -> tuple[Figure, tuple[plt.Axes, ...]]:
+    """One column of panels of the given ``heights`` in inches, each as wide
+    as the figure language's one ``WIDTH``, with room for ``legend`` lines of
+    a legend under them.
+
+    Draw inside ``figure_style()`` and return ``finish(fig)``, which set the
+    type at ``MIN_TEXT`` or more: at this width it stays above 11 CSS px on a
+    375 px phone. Panels are never side by side, where each would have half
+    the width; a grid becomes one column, each residual panel right below the
+    panel it belongs to (``lower.sharex(upper)``). A panel lower than
+    ``SHORT_PANEL``, such as one of residuals, gets fewer ticks, so that their
+    labels do not touch.
+    """
+    from pbc.figure_language import LEGEND_ROW, WIDTH
+
+    if not heights:
+        raise ValueError("a data figure has at least one panel")
+    fig, axes = plt.subplots(
+        len(heights),
+        1,
+        figsize=(WIDTH, round(sum(heights) + legend * LEGEND_ROW, 2)),
+        gridspec_kw={"height_ratios": heights},
+        squeeze=False,
+    )
+    for ax, height in zip(axes[:, 0], heights, strict=True):
+        if height < SHORT_PANEL:
+            ax.yaxis.set_major_locator(MaxNLocator(SHORT_TICKS))
+    return fig, tuple(axes[:, 0])
+
+
+def legend_below(fig: Figure, panels: Sequence[plt.Axes]) -> None:
+    """One legend for the named series of ``panels``, under the figure in one
+    column, clear of the data; a name that several panels use stands once.
+
+    The entry shows the first series of the name, so the others look the same:
+    ``check_roles`` reports one with another role, line style, marker, or
+    colour."""
+    named: dict[str, object] = {}
+    for ax in panels:
+        for handle, name in zip(*ax.get_legend_handles_labels(), strict=True):
+            named.setdefault(name, handle)
+    fig.legend(named.values(), named.keys(), loc="outside lower center", ncols=1)
 
 
 def _unit_label(name: str, unit: str) -> str:
@@ -250,6 +305,16 @@ def sequential_image(ax, field: np.ndarray, *, label: str, unit: str, **kwargs):
     return image
 
 
+def _has_legend(fig: Figure, ax) -> bool:
+    """Whether a legend names the series of ``ax``: its own, or one of the
+    figure that holds every name of the panel."""
+    if ax.get_legend() is not None:
+        return True
+    names = set(ax.get_legend_handles_labels()[1])
+    shown = {t.get_text() for legend in fig.legends for t in legend.get_texts()}
+    return bool(names) and names <= shown
+
+
 def _lines_with_label(ax) -> int:
     return sum(
         1
@@ -310,7 +375,7 @@ def check_figure(
         for name, axis in labels:
             if not _UNIT.search(axis):
                 out.append(f"{where}: {name} label {axis!r} has no unit in [...]")
-        if _lines_with_label(ax) > 1 and ax.get_legend() is None:
+        if _lines_with_label(ax) > 1 and not _has_legend(fig, ax):
             out.append(f"{where}: several series and no legend")
     if residuals and not any("residual" in a.get_ylabel().lower() for a in panels):
         out.append("no residual panel")

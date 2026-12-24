@@ -447,6 +447,7 @@ def paint_credit(fig: Figure, text: str, *, dpi: float | None = None) -> None:
         # measures what it draws, in display units.
         renderer = fig.canvas.get_renderer()
         fig.draw_without_rendering()
+        _hold_legends(fig)
         drawn = fig.get_tightbbox(renderer).transformed(fig.dpi_scale_trans)
         left = drawn.x0 / fig.bbox.width
         # Below the figure's edge, or a small gap below a label that
@@ -475,6 +476,23 @@ def paint_credit(fig: Figure, text: str, *, dpi: float | None = None) -> None:
         )
     finally:
         fig.set_dpi(original)
+
+
+def _hold_legends(fig: Figure) -> None:
+    """Keep each legend of the figure itself where the layout placed it.
+
+    Matplotlib puts such a legend at the edge of the canvas, and the tight
+    crop of the saved PNG makes the canvas larger by the credit: the legend
+    would move down over the credit (Issue #783). It is held to the figure's
+    own box instead; the layout, which reserves no room for a held legend, is
+    done by then and stays as it is. A figure without such a legend is not
+    touched.
+    """
+    if fig.legends:
+        fig.set_layout_engine("none")
+    for legend in fig.legends:
+        if legend.get_bbox_to_anchor() is fig.bbox:
+            legend.set_bbox_to_anchor((0, 0, 1, 1), fig.transFigure)
 
 
 def _wrap(line: str, fits: Callable[[str], bool]) -> list[str]:
@@ -591,6 +609,43 @@ def _linestyle(handle: Any) -> str | None:
     return style if isinstance(style, str) else None
 
 
+def _look(handle: Any) -> tuple:
+    """What tells ``handle`` apart from another series in a legend: its line
+    style, its marker, and its colours, not its size or its data."""
+    from matplotlib.collections import Collection, PathCollection
+    from matplotlib.colors import to_hex, to_rgba_array
+    from matplotlib.lines import Line2D
+
+    lines = getattr(handle, "lines", None)
+    if lines is not None:  # an errorbar container: its data line, or its bars
+        handle = lines[0] if lines[0] is not None else lines[2][0]
+    elif getattr(handle, "patches", None):  # the bars of a bar chart
+        handle = handle.patches[0]
+    blank = ("None", "none", " ", "", None)
+    if isinstance(handle, Line2D):
+        style, marker = handle.get_linestyle(), handle.get_marker()
+        look: tuple = ()
+        if style not in blank:
+            look += (style, to_hex(handle.get_color()))
+        if marker not in blank:
+            faces = (handle.get_markerfacecolor(), handle.get_markeredgecolor())
+            look += (str(marker), *(to_hex(c, keep_alpha=True) for c in faces))
+        return look
+    if not hasattr(handle, "get_facecolor"):
+        return ()
+    colours = [
+        tuple(map(tuple, to_rgba_array(c).round(3)))
+        for c in (handle.get_facecolor(), handle.get_edgecolor())
+    ]
+    style = repr(handle.get_linestyle()) if isinstance(handle, Collection) else None
+    marker = (
+        handle.get_paths()[0].vertices.tobytes()
+        if isinstance(handle, PathCollection)
+        else None
+    )
+    return (style, marker, *colours)
+
+
 def _contour_style(
     k: int, contours: ContourSet, kind: str, measured: bool, modelled: bool
 ) -> list[str]:
@@ -622,7 +677,9 @@ def check_roles(fig: Figure, provenance: FigureProvenance) -> list[str]:
     declaration names (a residual only in a figure of a measurement),
     every declared role is drawn (by a legend entry or, in a panel without
     one, such as an image, by a drawn artist with the role, Issue #531),
-    every entry of a panel is in its legend; in a panel that holds a
+    every entry of a panel is in its legend or in the figure's, where one
+    entry has one meaning (one role, line style, marker, and colour, since
+    the legend shows the first series of the name only); in a panel that holds a
     measurement a model is never a solid line, and in a panel that holds a
     model a measurement is never a dashed or dotted one. A ``REFERENCE``
     (a bound, a limit, a published value) may be drawn in any figure and
@@ -633,6 +690,10 @@ def check_roles(fig: Figure, provenance: FigureProvenance) -> list[str]:
 
     out: list[str] = []
     seen: set[str] = set()
+    # The entries of a legend of the whole figure (``legend_below``, Issue
+    # #783), which names the series of the panels without one of their own.
+    below = [t.get_text() for legend in fig.legends for t in legend.get_texts()]
+    entries: dict[str, set] = {name: set() for name in below}
     # A residual compares a measurement with a model: allowed beside the
     # model, or in a figure of the measurement that draws only the misfit
     # (EM9's wideband figure, PR #540).
@@ -669,13 +730,23 @@ def check_roles(fig: Figure, provenance: FigureProvenance) -> list[str]:
                     f"panel {k + 1}: an artist is {kind!r}; the figure declares"
                     f" {', '.join(sorted(allowed))}"
                 )
-            elif ax.get_legend() is None and kind != REFERENCE:
+            elif (
+                ax.get_legend() is None
+                and not (below and ax.get_legend_handles_labels()[1])
+                and kind != REFERENCE
+            ):
                 # A panel without a legend (an image, one series) shows its
                 # roles by its drawn artists; one with a legend by its entries.
                 seen.add(kind)
         handles, labels = ax.get_legend_handles_labels()
         legend = ax.get_legend()
-        shown = [] if legend is None else [t.get_text() for t in legend.get_texts()]
+        if legend is None:
+            shown = [name for name in labels if name in entries]
+            for handle, name in zip(handles, labels, strict=True):
+                if name in entries:
+                    entries[name].add((role_of(handle), _look(handle)))
+        else:
+            shown = [t.get_text() for t in legend.get_texts()]
         if shown != labels:
             out.append(f"panel {k + 1}: the legend shows {shown}, the panel {labels}")
         for handle, label in zip(handles, labels, strict=True):
@@ -703,6 +774,12 @@ def check_roles(fig: Figure, provenance: FigureProvenance) -> list[str]:
                 out.append(
                     f"panel {k + 1}: the measurement {label!r} is drawn as a model"
                 )
+    for name, meanings in entries.items():
+        if len(meanings) != 1:
+            out.append(
+                f"the figure's legend entry {name!r} stands for"
+                f" {len(meanings)} kinds of series, not one"
+            )
     missing = provenance.roles() - seen
     if missing:
         out.append(

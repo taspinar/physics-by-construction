@@ -314,8 +314,7 @@ excerpt(experiment.correlator_sizes)
 `{python} result["size-ratio-low"]` and `{python} result["size-ratio-high"]`
 of it in size, and they are not all the same size: in both states the two
 at the settings $(0, +45)$ and $(90, -45)$ together exceed the two at
-$(0, -45)$ and $(90, +45)$ by `{python} result["size-gap-low"]` to
-`{python} result["size-gap-high"]` standard errors of that
+$(0, -45)$ and $(90, +45)$ by `{python} result["size-gap"]` standard errors of that
 difference.]{.claim type="observational"
 scope="the first 5000 events of each heralded state, binomial standard errors"
 evidence="counts munich-bell-event-ready"}

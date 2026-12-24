@@ -2,6 +2,7 @@
 claims is what the committed samples give, the lattice parameters are the
 dossier's, and the figures follow the conventions of a measured-data lab."""
 
+import sys
 from pathlib import Path
 
 import matplotlib.pyplot as plt
@@ -22,7 +23,7 @@ PAGE = "materials/06-xray-diffraction-lab"
 FIGURES = ("fig-extrapolation", "fig-pattern", "fig-peaks", "fig-specimens")
 # The other labs keep their figures under 0.75 MB; the Linux build in CI has
 # come out up to 17 % larger than a local one, so this lab keeps its local
-# figures under 70 % of that bound.
+# figures under 70 % of that bound; the Linux build has the bound itself.
 FIGURE_BOUND = 750_000
 LOCAL_SHARE = 0.70
 
@@ -334,7 +335,8 @@ def test_no_printed_output_is_a_block_of_numbers(experiment):
 def test_the_figures_leave_room_in_the_payload_budget_of_the_page(results):
     directory, _ = results
     total = sum(p.stat().st_size for p in directory.glob("fig-*.png"))
-    assert total < LOCAL_SHARE * FIGURE_BOUND, total
+    share = 1.0 if sys.platform == "linux" else LOCAL_SHARE
+    assert total < share * FIGURE_BOUND, total
 
 
 def test_the_extrapolation_panel_shows_every_fitted_reflection(experiment, analyses):

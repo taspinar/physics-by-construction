@@ -268,8 +268,7 @@ result.table("level-check")
 [On the grid of step $h = 0.025\,a_0$ the lowest levels of the radial
 equation with the reduced mass agree with $E_n = -(\mu/m_e)/2n^2$ to within
 `{python} result["level-worst"]` of their value; halving the step divides
-every error by `{python} result["level-ratio-low"]` to
-`{python} result["level-ratio-high"]`, the factor of a second-order method,
+every error by `{python} result["level-ratio"]`, the factor of a second-order method,
 and the extrapolation of the two steps agrees with the formula, for
 $l = 0$ and $l = 1$, to better than `{python} result["level-bound"]`.]{.claim
 type="numerically-verified"
@@ -514,8 +513,7 @@ excerpt(experiment.independence_table, lines=(1, 11), digest="bb2980363626")
 result.table("independence")
 ```
 
-[In `{python} result["near-one-inside"]` of the
-`{python} result["near-one"]` fits with a reduced chi-square below one and
+[In `{python} result["near-one-inside"]` fits with a reduced chi-square below one and
 a half, the correlation of neighbouring residuals lies inside the band that
 independent residuals fill; it lies outside for H δ
 (`{python} result["hd-rho"]`) and for the oxygen line at [6302 Å]{.given}

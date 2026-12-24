@@ -933,6 +933,36 @@ Every result on the page is computed by the build.
   builds (times, paths, object addresses). Two builds of the same commit must
   be byte-identical.
 
+### How a number reads
+
+One rule for the whole site (Issue #783), in `pbc.number_format`:
+
+- **No e-notation in a sentence.** Record a very large or small number with
+  an `e` format as before (`experiment.number("drift", drift, ".0e")`). The
+  page's `result["drift"]` shows it as a power of ten, "3 × 10⁵" or "10⁻¹²"
+  for `1e-12`, held on one line by no-break spaces, or as a plain decimal
+  where that keeps exactly the digits (`5.9e-03` is "0.0059"). The value and
+  the number of digits stay. `results/results.json` keeps the recorded
+  `3e+05`, which a program reads back; a table, printed output, and code may
+  keep the e-format too. A given value typed in the prose is written in math:
+  `[$2\times10^{-8}$ m]{.given}`.
+- **No negative zero.** `number` and `table` drop the sign of a value that
+  rounds to zero. Do not work around a "0.00": where the reader needs to know
+  that a small number is not zero, give it one more digit ("0.04 per cent",
+  not "0.0").
+- **No range with equal ends.** Record a range between two computed numbers
+  as one text: `experiment.range("gap", low, high, ".2f")` is "0.28 to 0.34",
+  and "4.00" when both ends read alike (`join="and"` for two values that are
+  no range). When both ends of a range read alike because the format is too
+  coarse for its point, add a digit instead.
+- **A whole count.** `experiment.share("inside", part, whole)` is "4 of the
+  5", and "all 5" when the part is the whole; write the sentence so that both
+  fit ("In ... fits"). A score ("40 of 40 sessions") may stay as it is.
+
+`tests/unit/test_number_format.py` holds the rule and that every inline
+number of a lesson goes through it; the built-site check
+`check_prose_numbers` reads the pages for what slipped past.
+
 ### Result tables
 
 A table of numbers is a result table, built by `table()` from a cell and not
@@ -1010,7 +1040,9 @@ uv run --locked --no-dev python -m pbc.mechanics.experiments.kinematics results
 ```
 
 writes every figure of the page as `results/<label>.png` and every number
-and table cell, as the page shows it, into `results/results.json`. The
+and table cell, as the page shows it, into `results/results.json` (a number
+recorded as `1e-08` stands there so, and reads as a power of ten in the
+prose; "How a number reads"). The
 experiment needs the project's dependencies only, never the `dev` group.
 These are a reader's commands, in a clone of their own. In the checkout you
 develop in, leave out `--no-dev`: `uv run --locked python -m
@@ -1220,14 +1252,17 @@ lesson's own module.
   data, and then it is one legend of at most three entries, inside the axes
   only where it covers no data; otherwise it goes under the plot in one
   column (`fig.legend(loc="outside lower center", ncols=1)`), which takes
-  height, not width. A figure with a painted credit line has its foot
-  taken by the credit, so its panel's legend goes above the plot and its
-  title (`check_figure` reads the legend of the panel). A legend entry or a direct label is never dropped
+  height, not width. A figure with a painted credit line does the same with
+  `legend_below` ("Data figures on a phone" below): the credit is painted
+  under the legend, and a figure of measured data may there have more than
+  three entries, one for each series. A legend entry or a direct label is never dropped
   to save space where it carries the uncertainty, the model's identity,
   the unit, or the status. A figure that declares its provenance
   (`FigureProvenance`) carries its status at the caption and by the role
   of each line, not in a legend entry. Panel titles say what differs between panels; a
-  figure of one panel has none, its caption is its title.
+  figure of one panel has none, its caption is its title. A figure of
+  measured data is the exception: every panel keeps its title, also a single
+  one, because `check_figure` asks for it.
 - **By class.** Convergence: log-log, the error against the step, the
   reference slope drawn below the data and named "slope N" on the plot
   (`reference_slope`), a comparison and never a fit. Phase space: the
@@ -1274,11 +1309,78 @@ rollout, until the owner has reviewed a representative example: error
 bars, bars and histograms of their own, bands, scatter, diverging maps,
 polar axes, more than four panels and the other untested types; measured
 figures with declared provenance (their painted credit line set their
-width until Issue #546 wrapped it within the figure's width); M1 to M5
+width until Issue #546 wrapped it within the figure's width; since Issue #783
+they have the rule "Data figures on a phone" below); M1 to M5
 (the teaching pilots); AI6's model-input figures (I37); conceptual
 diagrams. The figures that already met the floor
 keep their form. The plan, `.agents/plans/544-figure-language-rollout.md`,
 lists each figure and the reason.
+
+*Data figures on a phone* (Issue #783). A figure of measured data that is
+new or redrawn follows the language as every other figure, also one of
+several panels:
+
+- **One column.** `data_panels(2.2, 1.25, 2.2, 1.25, legend=3)` of
+  `pbc.data.plotting` gives panels of these heights in inches, one above the
+  other, each with the full `WIDTH`. A grid becomes one column, read row by
+  row or pair by pair: a residual panel stands right below the panel it
+  belongs to and shares its axis (`lower.sharex(upper)`). Give a panel about
+  2.2 in, a residual panel 1.25 in; below 1.5 in it gets at most three steps
+  on its vertical axis. More than about four panels are two figures, or a
+  selection the caption names, and that choice is recorded.
+- **Text.** Drawn inside `figure_style()` and returned by `finish(fig)`, no
+  text is smaller than `MIN_TEXT` (11 pt, 11 CSS px at 375 px): no
+  `fontsize` of its own, and long labels broken over lines. The one
+  exception is the painted credit line, which `paint_credit` writes at 7 pt
+  in every declared figure; the caption's "Full provenance" gives the same
+  attribution as text of the page. Labels keep the
+  unit in square brackets, which `check_figure` reads, and every panel keeps
+  its title, also the only panel of a figure.
+- **Legend.** `legend_below(fig, panels)` puts one legend under the figure,
+  in one column, each name once; `legend=n` reserves its lines. Series that
+  share a name share the entry, so they look the same in every panel:
+  `check_roles` reports another role, line style, marker, or colour. A panel's
+  own legend stays only where it has at most three entries and covers no
+  data. `check_figure` and `check_roles` read both kinds. Look at the figure
+  on the rendered page, not only as drawn: the credit line is painted when
+  the PNG is written (`paint_credit`, which holds the legend above it).
+- **The same data.** The series, limits, scales, roles, and provenance stay.
+  The alt text and the prose change where they name a place ("left",
+  "right"). Add the figure to `DATA_FIGURES` of `pbc.figure_audit`, whose
+  test holds the width, the text at 375 and 320 px, the contrast, and that no
+  label lies on data or on another label.
+
+The two samples are `fig-peaks` (a grid of four panels) and
+`fig-extrapolation` (one panel with six legend entries) of the X-ray
+diffraction lab. The other data figures keep their form until the batch that
+revises their lesson redraws them.
+
+*Three rules for new and redrawn figures* (Issue #783, findings BR-V-02,
+BR-V-05 and BR-V-06 of the book read). A figure that nobody redraws keeps its
+form; its next revision applies them.
+
+- **Symbols are typeset.** A label, title, legend entry, or note writes a
+  symbol as the prose does, in Matplotlib's math: `"$p^2$"`, `"$f_0$"`,
+  `"$\theta$"`, `"lattice parameter $a$ [Å]"`, not `p^2`, `f0`, `theta`, or
+  a plain `a`. A Greek letter or a superscript may also stand as its Unicode
+  sign ("2θ", "χ²"): that counts as typeset and needs no math. A symbol that
+  is a Latin letter is always in math. Units are upright, never in italic
+  math: "m²/s", "Å", not `m^2/s`. Words stay words, and a name in
+  code (`rk4_step`) appears only where the page shows that code. A table
+  header holds no math: it takes the Unicode signs, or the words.
+- **Open axes.** A plot of lines or points has no top and no right spine and
+  no frame around its legend, as `figure_style()` sets it. The full frame is
+  for a field or an image, whose edge is the edge of the data. The batch that
+  revises a lesson brings all its plots to the open form, so that one lesson
+  does not mix the two.
+- **Exact and computed.** The exact result (a closed form, an analytic
+  curve) takes `FIGURE_COLOURS[0]`, and the first computed result compared
+  with it `FIGURE_COLOURS[1]`; further methods take the next colours in the
+  order the prose names them. In a figure without an exact result the
+  computed series start at the first colour. The line styles stay those of
+  "By class" above, so that colour never tells the two apart alone, and the
+  legend or the label names each. With measured data, the measurement takes
+  `COLOURS[0]` and its models the next ones that a line may take.
 
 **The reading column.** Every lesson reads in the calm column of the
 specification (`docs/atelier.md`, "Lesson reading column"), with no line in

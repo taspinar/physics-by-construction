@@ -923,8 +923,8 @@ def run() -> Experiment:
     outer = intensity_table(experiment, tudelft, hot_wire)
     experiment.number("hw-ti-bound", outer.pop("hw-bound"), ".4f")
     gaps = outer["tudelft"].mean(0) - outer["hot-wire"].mean(0)
-    experiment.number("ti-gap-low", gaps.min(), ".1f")
-    experiment.number("ti-gap-high", gaps.max(), ".1f")
+    experiment.number("ti-gap-low", gaps.min(), ".2f")
+    experiment.number("ti-gap-high", gaps.max(), ".2f")
     experiment.number(
         "ti-gap-relative", 100 * np.max(gaps / outer["hot-wire"].mean(0)), ".0f"
     )

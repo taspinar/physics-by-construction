@@ -456,6 +456,18 @@ ROLLOUT_F160_B09 = tuple(
 )
 ROLLOUT += ROLLOUT_F160_B09
 
+# The figures of measured data drawn for the phone (Issue #783, F160 rows
+# FLUIDS-G8 and MAT-G5): panels in one column, one legend under them
+# (``pbc.data.plotting.data_panels``, ``legend_below``). The batches C1 to C5
+# add theirs.
+DATA_FIGURES = tuple(
+    (f"pbc.{module}", label)
+    for module, label in (
+        ("materials.experiments.xray_diffraction_lab", "fig-extrapolation"),
+        ("materials.experiments.xray_diffraction_lab", "fig-peaks"),
+    )
+)
+
 
 @dataclass(frozen=True)
 class Audit:
@@ -728,11 +740,14 @@ def sample_figures() -> list[tuple[str, str, Callable[[], Figure]]]:
     return out
 
 
-def rollout_figures() -> list[tuple[str, str, Callable[[], Figure]]]:
-    """The module, the label, and the drawing of every figure of ``ROLLOUT``."""
+def rollout_figures(
+    figures: tuple[tuple[str, str], ...] = ROLLOUT,
+) -> list[tuple[str, str, Callable[[], Figure]]]:
+    """The module, the label, and the drawing of every figure of ``figures``,
+    those of ``ROLLOUT`` unless others are given."""
     runs: dict = {}
     out = []
-    for module, label in ROLLOUT:
+    for module, label in figures:
         if module not in runs:
             runs[module] = importlib.import_module(module).run()
         out.append((module, label, runs[module].figures[label]))
