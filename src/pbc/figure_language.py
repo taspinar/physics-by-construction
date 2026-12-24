@@ -256,15 +256,18 @@ def direct_label(
 
 
 def reference_slope(
-    ax: Axes, h: Iterable[float], anchor: float, order: int, *, below: float = 0.5
+    ax: Axes, h: Iterable[float], anchor: float, order: float, *, below: float = 0.5
 ) -> None:
     """The reference line of slope ``order`` on log-log axes through
     ``below * anchor`` at the first ``h``, in the guide's style, labelled
-    "slope <order>" below its middle: a comparison, never a fit."""
+    "slope <order>" below its middle, on the side the line rises away from: a
+    comparison, never a fit."""
     h = np.asarray(list(h), dtype=float)
     reference = below * anchor * (h / h[0]) ** order
     ax.loglog(h, reference, color=MUTED, linestyle=":", linewidth=LINE["guide"])
-    # Below and right of the middle of the line, away from the data above it.
+    # Below the middle of the line, away from the data above it: to the right of
+    # a rising line and to the left of a falling one, where the line is higher.
+    side = 1.0 if order > 0 else -1.0
     middle = int(np.argsort(h)[len(h) // 2])
     direct_label(
         ax,
@@ -272,7 +275,7 @@ def reference_slope(
         reference[middle],
         f"slope {order}",
         MUTED,
-        offset=(6.0, -6.0),
-        ha="left",
+        offset=(6.0 * side, -6.0),
+        ha="left" if order > 0 else "right",
         va="top",
     )

@@ -49,7 +49,7 @@ def draw_oscillator_energy_ellipse() -> Figure:
     fig, ax = canvas(6.4, 4.4, (-5.8, 7.4), (-3.4, 3.9))
     arrow(ax, (-5.2, 0.0), (6.9, 0.0), colour=PAGE["muted"])
     arrow(ax, (-5.2, 0.0), (-5.2, 3.6), colour=PAGE["muted"])
-    text(ax, (6.9, -0.18), "position $x$", colour=PAGE["muted"], ha="right")
+    text(ax, (6.9, -0.5), "position $x$", colour=PAGE["muted"], ha="right")
     text(ax, (-5.1, 3.6), "velocity $v$", colour=PAGE["muted"], ha="left")
     ax.add_patch(
         Ellipse(

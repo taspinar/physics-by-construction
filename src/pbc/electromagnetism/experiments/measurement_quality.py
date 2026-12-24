@@ -547,10 +547,17 @@ def draw_bench_setup() -> Figure:
     channel 1 across the generator and channel 2 across the capacitor."""
     fig, ax = diagrams.canvas(6.4, 3.6, (0.0, 12.8), (0.0, 7.2))
     # The loop: generator on the left, R and L on top, C on the right.
-    diagrams.line(ax, [(2.0, 1.2), (2.0, 6.0), (10.8, 6.0), (10.8, 1.2), (2.0, 1.2)])
+    # The wire ends at the edge of each part, so none runs through its letter.
+    for wire in (
+        [(2.0, 4.35), (2.0, 6.0), (4.1, 6.0)],
+        [(5.5, 6.0), (7.1, 6.0)],
+        [(8.5, 6.0), (10.8, 6.0), (10.8, 4.2)],
+        [(10.8, 3.0), (10.8, 1.2), (2.0, 1.2), (2.0, 2.85)],
+    ):
+        diagrams.line(ax, wire)
     diagrams.circle(ax, (2.0, 3.6), 0.75, colour=0)
     diagrams.text(ax, (2.0, 3.6), "~")
-    diagrams.text(ax, (0.55, 3.6), "generator", ha="center")
+    diagrams.text(ax, (1.05, 3.6), "generator", ha="right")
     diagrams.state_box(ax, (4.8, 6.0), "R", width=1.4, height=0.7, colour=0)
     diagrams.state_box(ax, (7.8, 6.0), "L", width=1.4, height=0.7, colour=0)
     diagrams.state_box(ax, (10.8, 3.6), "C", width=0.9, height=1.2, colour=0)

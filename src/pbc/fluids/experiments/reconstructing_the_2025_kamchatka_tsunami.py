@@ -27,6 +27,7 @@ from functools import cache
 
 import matplotlib.pyplot as plt
 import numpy as np
+from matplotlib import patheffects
 from matplotlib.colors import BoundaryNorm
 from matplotlib.figure import Figure
 from matplotlib.lines import Line2D
@@ -100,6 +101,11 @@ TSUNAMI_COMPARISON = FigureProvenance(
 )
 STYLES = ("-", "--", ":", "-.")
 MARKERS = ("o", "s", "^", "D")
+# The places of the labels on the map: of the arrival contours in degrees E and
+# N, of the station names in points from their markers.
+ARRIVAL_LABELS = ((160.0, 47.6), (162.0, 45.5), (168.0, 47.5), (171.0, 48.0),
+                  (172.0, 45.0), (174.8, 45.0))  # fmt: skip
+STATION_LABELS = {"21416": (0, 6), "21415": (-16, -2)}
 
 
 @cache
@@ -997,7 +1003,13 @@ def draw_map() -> Figure:
         colors="w",
         linewidths=0.6,
     )
-    ax.clabel(arrival, fmt="%d min", fontsize=6)
+    # One label per contour, in the open ocean: placed by Matplotlib, they lie on
+    # each other in the Sea of Okhotsk and on the uplift contours.
+    casing = [patheffects.withStroke(linewidth=1.4, foreground="k")]
+    for label in ax.clabel(
+        arrival, fmt="%d min", fontsize=6, manual=ARRIVAL_LABELS, zorder=5
+    ):
+        label.set_path_effects(casing)
     uplift = ax.contour(
         lon, lat, d.uplift, levels=[1.0, 3.0, 5.0], colors="k", linewidths=0.7
     )
@@ -1022,10 +1034,12 @@ def draw_map() -> Figure:
         ax.annotate(
             name,
             (site.lon, site.lat),
-            (4, -9),
+            STATION_LABELS[name],
             textcoords="offset points",
             fontsize=7,
             color="w",
+            ha="center",
+            path_effects=casing,
         )
     role(image, "simulated")
     handles = [

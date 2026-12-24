@@ -17,6 +17,9 @@ a program to print the audit of the pilot's samples:
 
     uv run --locked python -m pbc.figure_audit
 
+``label_collisions(fig)`` finds the labels of a figure that lie on data, on a
+line, on the edge of a box, or on another label (Issue #774).
+
 The audit is a tool of the pilot; no lesson imports it.
 """
 
@@ -24,6 +27,7 @@ from __future__ import annotations
 
 import argparse
 import importlib
+import itertools
 from collections.abc import Callable
 from dataclasses import dataclass
 from pathlib import Path
@@ -38,6 +42,7 @@ from matplotlib.image import AxesImage
 from matplotlib.lines import Line2D
 from matplotlib.patheffects import Stroke
 from matplotlib.text import Text
+from scipy.ndimage import binary_dilation
 
 from pbc.authoring.design import PAGE, contrast_ratio
 from pbc.data.plotting import CREDIT_GID, STATUS_GID
@@ -56,6 +61,13 @@ SMALL_PHONE_WIDTH = 320 - 51 - 2 * 8 - 2 * 1
 # Wider than any figure: on a desktop the page shows a figure at its
 # natural size (measured: half its pixel width, at 1280 CSS px).
 DESKTOP_WIDTH = 760
+
+# The clear space a label needs around its ink, in points.
+LABEL_CLEARANCE = 1.0
+# The resolution of the check, in pixels per inch.
+LABEL_DPI = 144
+# A difference between two pixels, of 255, that a reader could see.
+VISIBLE_DIFFERENCE = 8
 
 # The pilot's samples: the class of figure, the experiment module, and the
 # figure's label (docs/authoring.md, "Figure language").
@@ -654,6 +666,55 @@ def measure(draw: Callable[[], Figure]) -> Audit:
         phone_scale=min(1.0, PHONE_WIDTH / natural),
         **found,
     )
+
+
+def _drawing(fig: Figure) -> np.ndarray:
+    fig.canvas.draw()
+    return np.asarray(fig.canvas.buffer_rgba())[..., :3].astype(int)
+
+
+def label_collisions(fig: Figure) -> list[str]:
+    """What the labels of ``fig`` lie on, one line per collision.
+
+    Measured on the drawing itself: everything under the ink of a label and
+    within ``LABEL_CLEARANCE`` of it must have one colour, and the inks of two
+    labels stay as far apart. A background box of a label counts as what is
+    beneath it. A false-colour field is taken away first, since the labels of
+    a map lie on it by design; the lines and markers on the field stay. The
+    figure is changed: draw it for the check alone."""
+    fig.set_dpi(LABEL_DPI)
+    fig.canvas.draw()
+    # The layout is the one the reader sees; what is hidden must not move it.
+    fig.set_layout_engine("none")
+    for ax in fig.axes:
+        for image in ax.images:
+            image.set_visible(False)
+    texts = [t for t in fig.findobj(Text) if t.get_visible() and t.get_text().strip()]
+    for text in texts:
+        text.set_alpha(0.0)
+        text.set_path_effects([])
+    beneath = _drawing(fig)
+
+    found, inks = [], []
+    for text in texts:
+        # In a colour that no figure uses, so that all of its ink is seen.
+        colour = text.get_color()
+        text.set_alpha(1.0)
+        text.set_color("#ff00ff")
+        ink = np.abs(_drawing(fig) - beneath).max(axis=-1) > VISIBLE_DIFFERENCE
+        text.set_color(colour)
+        text.set_alpha(0.0)
+        if not ink.any():  # a tick label outside the limits of its axis
+            continue
+        near = binary_dilation(ink, iterations=round(LABEL_CLEARANCE * LABEL_DPI / 72))
+        under = beneath[near]
+        if (np.ptp(under, axis=0) > VISIBLE_DIFFERENCE).any():
+            found.append(f"{text.get_text()!r} lies on a line or on data")
+        inks.append((text.get_text(), near))
+    for (one, first), (other, second) in itertools.combinations(inks, 2):
+        if (first & second).any():
+            found.append(f"{one!r} lies on {other!r}")
+    return found
 
 
 def sample_figures() -> list[tuple[str, str, Callable[[], Figure]]]:
