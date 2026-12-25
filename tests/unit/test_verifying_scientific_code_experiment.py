@@ -33,6 +33,15 @@ def test_every_faulty_stepper_fails_a_check(results):
     assert all("FAIL" in line for line in matrix)
 
 
+def test_one_acceleration_fails_the_two_checks_the_solution_names(results):
+    _, found = results
+    findings = found["tables"]["one-acceleration"]["rows"]
+
+    failed = [row[1] for row in findings if row[0] == "FAIL"]
+    assert len(findings) == 5
+    assert failed == ["convergence-order", "bounded-energy"]
+
+
 def test_only_the_true_order_of_verlet_passes(results):
     _, found = results
     lines = found["outputs"]["claimed-orders"].splitlines()

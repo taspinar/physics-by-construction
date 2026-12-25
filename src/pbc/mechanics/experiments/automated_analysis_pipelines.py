@@ -194,7 +194,7 @@ def draw_flume_record(measured) -> Figure:
     """The surface elevation of the five repetitions: the whole record with
     the analysis window and the ends of the sweep, and two seconds of it."""
     time = measured.time
-    near = (7.0, 9.0)  # s, about four waves inside the window
+    near = (7.0, 9.0)  # s, a little more than one wave inside the window
     styles = zip(
         flume_analysis.REPETITIONS,
         (*line_colours(COLOURS), MUTED),

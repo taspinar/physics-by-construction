@@ -919,7 +919,7 @@ the limit test, which only needs a velocity update that is exact for a
 constant force, as this one is. The energy test fails as well, with a band
 that grows by many orders of magnitude over the run: a method that is
 second order in the position and first order in the velocity is not a
-symplectic method of any order. The three failures are one fault seen three
+symplectic method of any order. The two failures are one fault seen two
 ways, which is the pattern a verifier reads. The linear oscillator would not
 show a fault that only matters for a force that depends on the velocity; a
 test on the throw with drag of the earlier lessons would be the next one to

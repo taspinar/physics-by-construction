@@ -18,7 +18,7 @@ from matplotlib.figure import Figure
 
 from pbc.authoring import FIGURE_COLOURS
 from pbc.experiment import Experiment, main
-from pbc.figure_language import INK, figsize, figure_style, finish
+from pbc.figure_language import figsize, figure_style, finish
 from pbc.mechanics import chirp
 
 # region: example
@@ -110,12 +110,12 @@ def draw_countdown(tau0, times, left) -> Figure:
         ax.plot(
             times,
             tau0 - times,
-            color=FIGURE_COLOURS[1],
+            color=FIGURE_COLOURS[0],
             label="time left to coalescence",
         )
-        # The countdown every fifteenth time, as open circles in ink on the
+        # The countdown every fifteenth time, as open circles on the
         # line, so that both series stay visible where they coincide.
-        circles = {"linestyle": "none", "marker": "o", "color": INK}
+        circles = {"linestyle": "none", "marker": "o", "color": FIGURE_COLOURS[1]}
         ax.plot(
             times[::15],
             left[::15],
@@ -123,7 +123,7 @@ def draw_countdown(tau0, times, left) -> Figure:
             label=r"$3\omega / (8\omega')$ of the integrated inspiral",
             **circles,
         )
-        below.axhline(0.0, color=FIGURE_COLOURS[1])
+        below.axhline(0.0, color=FIGURE_COLOURS[0])
         below.plot(
             times[::15],
             1e9 * (left - (tau0 - times))[::15],

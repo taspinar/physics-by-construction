@@ -173,14 +173,14 @@ def draw_campaign_steps(measurements, f0_hz: float) -> Figure:
     """The frequency of each measurement against its order, by stage, with
     the resonance of the closed form as a reference line."""
     styles = {
-        SWEEP: ("o", FIGURE_COLOURS[0], "sweep"),
-        REFINE: ("s", FIGURE_COLOURS[1], "refinement"),
-        REPEAT: ("^", FIGURE_COLOURS[2], "repeat"),
+        SWEEP: ("o", FIGURE_COLOURS[1], "sweep"),
+        REFINE: ("s", FIGURE_COLOURS[2], "refinement"),
+        REPEAT: ("^", FIGURE_COLOURS[3], "repeat"),
     }
     with figure_style():
         fig, ax = plt.subplots(figsize=figsize("line", legend=4))
         ax.axhline(
-            f0_hz / 1e3, color=FIGURE_COLOURS[3], linestyle=":",
+            f0_hz / 1e3, color=FIGURE_COLOURS[0], linestyle=":",
             linewidth=LINE["guide"], label="$f_0$ of the closed form",
         )  # fmt: skip
         for stage, (marker, colour, label) in styles.items():

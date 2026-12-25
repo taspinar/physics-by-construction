@@ -19,6 +19,7 @@ no claim changes its text.
 | MD2-4.1 (MD2) | the step response stands only in the code | v_C(t)/(1 V) = 1 − e^(−αt)(cos ω_d t + (α/ω_d) sin ω_d t), ω_d = √(ω₀² − α²), before the listing | `step_by_rates`, term for term. It solves v″ + 2αv′ + ω₀²v = ω₀² with v(0) = v′(0) = 0: v(0) = 1 − 1, and v′ = e^(−αt)(α²/ω_d + ω_d) sin ω_d t, zero at the start |
 | D1-7.1 (D1) | strength "20" in the table beside "does not land exactly on the round numbers"; the held-out error as a third row | "20.00"; the error, 0.0058, in the sentence that reads it | the same fit, two more figures |
 | LAWDISC-P3-G10 (D3, D4, D5) | the baselines in two tables | one table, with the column of probes or configurations; the agent's error in the prose | The errors: D3, the agent 0.00417, least squares 0.00295 and 0.00127, sparse identification 0.158, the inverse square 1.91. D5, the agent 0.00025, least squares 0.00018, the two that failed 0.1 and 0.17, "hundreds of times" the agent's: 400 and 680 |
+| review 01, MIN1 (SA2) | the solution of "A fault of your own": "The three failures are one fault seen three ways" | "The two failures are one fault seen two ways" | The table `one-acceleration` above it: only `convergence-order` and `bounded-energy` fail. Held by `test_one_acceleration_fails_the_two_checks_the_solution_names` |
 | L5-6.1 (L5) | two series on each other | a second panel with the circles minus the line, in nanoseconds; "What is left between the two … is the error of the numerical integration" | The largest difference is 5.6 × 10⁻⁹ s. The theorem gives the equality for the exact solution, so what is left comes from the integration |
 | MD10, RR8, AE7, SA9 (Y3) | "The lessons of this path built …" | the decision the reader must make, then one sentence of recap | words only |
 
@@ -105,12 +106,35 @@ AE2 `fig-benchmark-errors`; AE3 `fig-agent-versus-baselines`,
 `fig-two-routes`; SA9 `fig-routes`, `fig-amplitude-response`,
 `fig-pilot-discrepancy`.
 
-**Exact first, computed second** (BR-V-06): the redrawn figures follow the
-rule of `docs/authoring.md`; no colours change places in a figure that is not
-redrawn.
+**Words and limits that changed in them** (symbols in place of ASCII maths
+apart): "spring" for "oscillator" in AE2 `fig-benchmark-errors` and AE3
+`fig-agent-versus-baselines`, and for "spring (oscillator)" in AE3
+`fig-knowledge-control`; "error 0: claim equals hidden value" for "error 0:
+the claim equals the hidden value" (AE3); the title "spring: development, then
+sealed" for "spring: development, then one sealed evaluation" (AE4); "direction
+length" for "length of the direction" (L6); "Gain residual, model − measured"
+for "Residual of the gain, model - measured" (SA9 `fig-pilot-discrepancy`);
+"blackbody at the fitted T₀" for "blackbody, fitted T" (RR8). Two figures have
+wider limits, for a label off the data: RR4 `fig-branch-shifts` ends at 45 s and
+not at 42 s; AE3 `fig-agent-versus-baselines` ends at 20 and not at 10 on the
+error axis, with a little more room beside the first and last environment.
+
+**Exact first, computed second** (BR-V-06): in L5 `fig-countdown` the line of
+the theorem and the zero line under it take the first colour and the circles
+of the integrated inspiral the second, where the line had the second and the
+circles were black; in L6 `fig-energy-change` the curve of the Lean identity
+takes the first and the sampled collisions the second, the reverse of `main`;
+in SA6 `fig-campaign-steps` f₀ of the closed form takes the first and the
+stages the next three. RR8 `fig-firas-spectrum` gives both measured series,
+the monopole and the paper's residuals, the colour of the measurement; the
+marker, a circle or a diamond, tells them apart. The other redrawn figures
+compare no exact result with a computed one. No colours
+change places in a figure that is not redrawn.
 
 **Labels only** (BR-V-02): symbols in place of ASCII maths in MD10
-`fig-equivalent-networks` and `fig-discriminability`, L2
+`fig-equivalent-networks` and `fig-discriminability` (whose two titles are also
+shorter: "Coupled pair against RLC circuit" and "Outcomes of the 40 sessions at
+each k"), SA5 `fig-agent-evidence`, L2
 `fig-momentum-residual`, D4 `fig-transfer`, MD3 `fig-pareto`, D14
 `fig-step-errors`, MD4 `fig-singular-values`.
 

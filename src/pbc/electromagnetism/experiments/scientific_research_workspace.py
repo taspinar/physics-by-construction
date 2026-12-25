@@ -261,7 +261,7 @@ def draw_spectrum(summary: dict) -> Figure:
             bars = ax.errorbar(
                 nu[shown], spectrum.residual[shown], yerr=spectrum.sigma[shown],
                 label="Table 4 residual, one sigma",
-                **{**points, "color": COLOURS[3], "marker": "D"},
+                **{**points, "marker": "D"},
             )  # fmt: skip
             role(bars, "processed")
             (line,) = ax.plot(

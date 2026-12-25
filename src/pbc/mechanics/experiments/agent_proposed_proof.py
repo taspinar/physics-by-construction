@@ -159,7 +159,7 @@ def draw_energy_change(transcript: Transcript) -> Figure:
             lengths,
             normalised,
             "o",
-            color=FIGURE_COLOURS[0],
+            color=FIGURE_COLOURS[1],
             markersize=2.5,
             alpha=0.6,
             label="sampled collisions (program)",
@@ -168,7 +168,7 @@ def draw_energy_change(transcript: Transcript) -> Figure:
             grid,
             grid**2 - 1.0,
             "--",
-            color=FIGURE_COLOURS[1],
+            color=FIGURE_COLOURS[0],
             linewidth=LINE["model"],
             label=r"$|\mathbf{n}|^2 - 1$ (Lean identity)",
             zorder=3,  # over the sampled dots, which would hide it
