@@ -40,11 +40,12 @@ lesson_header()
 ```
 
 A beam of protons in an accelerator is steered around a ring by magnets. The
-aurora shines where electrons from the Sun spiral down the field lines of the
-Earth into the air. A mass spectrometer sorts ions by the size of the circle
-a magnetic field bends them into. All three rest on one force: a charge that
-moves through a magnetic field is pushed sideways, at right angles to its
-velocity and to the field, and an electric field pushes it along.
+aurora shines where electrons, accelerated in the magnetosphere of the Earth,
+spiral down its magnetic field lines into the air. A mass spectrometer sorts
+ions by the size of the circle a magnetic field bends them into. All three rest
+on one force: a charge that moves through a magnetic field is pushed sideways,
+at right angles to its velocity and to the field, and an electric field pushes
+it along.
 
 The previous lesson computed the electric field of charges at rest. This one
 takes the fields as given and asks how a charge moves in them. How fast does
@@ -276,8 +277,8 @@ result.table("energy-run")
 ```{python}
 #| label: fig-gyration
 #| echo: false
-#| fig-cap: "Five turns of a proton in a uniform magnetic field with eighty steps per turn. The Boris orbit (blue, solid) stays on the circle of the Larmor radius (dotted); explicit Euler (red, dashed) spirals outwards, gaining energy at every step."
-#| fig-alt: "Plot of the orbit in the plane across the field, in units of the Larmor radius. A dotted circle marks the exact orbit. The solid blue Boris orbit lies on it, turn after turn. The dashed red Euler orbit starts on the circle and spirals outwards in widening loops."
+#| fig-cap: "Five turns of a proton in a uniform magnetic field with eighty steps per turn. The Boris orbit (solid) stays on the circle of the Larmor radius (dotted); explicit Euler (dashed) spirals outwards, gaining energy at every step."
+#| fig-alt: "Plot of the orbit in the plane across the field, in units of the Larmor radius. A dotted circle marks the exact orbit. The solid Boris orbit lies on it, turn after turn. The dashed Euler orbit starts on the circle and spirals outwards in widening loops."
 #| fig-status: simulated
 result.show("fig-gyration")
 ```

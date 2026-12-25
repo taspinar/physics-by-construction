@@ -16,9 +16,18 @@ import matplotlib.pyplot as plt
 import numpy as np
 from matplotlib.figure import Figure
 
-from pbc.authoring import FIGURE_COLOURS
+from pbc.authoring import FIGURE_COLOURS, diagrams
 from pbc.experiment import Experiment, main
-from pbc.figure_language import LINE, TEXT, figsize, figure_style, finish
+from pbc.figure_language import (
+    INK,
+    LINE,
+    MUTED,
+    TEXT,
+    figsize,
+    figure_style,
+    finish,
+)
+from pbc.figure_language import WIDTH as FIGURE_WIDTH
 from pbc.verification.estimates import fitted_order
 from pbc.waves.refraction import (
     bisect_root,
@@ -96,6 +105,58 @@ def least_time_run(experiment: Experiment):
         "incidence, to four decimals of a degree.",
     )
     return found, worst
+
+
+def draw_least_time_path() -> Figure:
+    """The path of least time from a source above the interface to a target
+    below it, with the lengths and the angles of the derivation, as a sketch.
+    The crossing point is the one that ``least_time_path`` finds."""
+    n1, n2, h1, h2, across = 1.0, 1.6, 1.7, 1.7, 3.6
+    x, theta1, theta2 = least_time_path(
+        height=h1, depth=h2, distance=across, n1=n1, n2=n2
+    )
+    source, crossing, target = np.array([(0.0, h1), (x, 0.0), (across, -h2)])
+    with figure_style():
+        fig, ax = diagrams.canvas(FIGURE_WIDTH, 4.1, (-0.75, 4.35), (-2.55, 2.55))
+        ax.axhspan(-2.0, 0.0, color=FIGURE_COLOURS[0], alpha=0.1, linewidth=0)
+        diagrams.line(ax, [(-0.75, 0), (4.35, 0)], colour=INK, width=1.2)
+        diagrams.line(ax, [(x, 1.7), (x, -1.7)], colour=MUTED, linestyle="--", width=1)
+        diagrams.arrow(ax, source, crossing, colour=1, width=2)
+        diagrams.arrow(ax, crossing, target, colour=1, width=2)
+        for end, foot in ((source, (0.0, 0.0)), (target, (across, 0.0))):
+            diagrams.line(ax, [end, foot], colour=MUTED, linestyle=":", width=1.4)
+            diagrams.circle(ax, end, 0.07, colour=INK, filled=True)
+        # The two angles from the normal.
+        for run, rise, up in ((-x, h1, 90.0), (across - x, -h2, 270.0)):
+            ray = np.degrees(np.arctan2(rise, run)) % 360.0
+            arc = np.radians(np.linspace(up, ray, 30))
+            curve = crossing + 0.75 * np.c_[np.cos(arc), np.sin(arc)]
+            diagrams.line(ax, curve, colour=INK, width=1.2)
+        near = 1.05
+        for (px, py), words, colour, ha in (
+            ((-0.1, h1 + 0.35), "source", INK, "center"),
+            ((across, -h2 - 0.6), "target", INK, "center"),
+            ((-0.12, h1 / 2), "$h_1$", INK, "right"),
+            ((across + 0.12, -h2 / 2), "$h_2$", INK, "left"),
+            ((0.42 * x, -0.25), "$x$", INK, "center"),
+            ((x + 0.55 * (across - x), 0.25), "$D - x$", INK, "center"),
+            (
+                (x - near * np.sin(theta1 / 2), near * np.cos(theta1 / 2)),
+                "$\\theta_1$",
+                INK,
+                "center",
+            ),
+            (
+                (x + near * np.sin(theta2 / 2), -near * np.cos(theta2 / 2)),
+                "$\\theta_2$",
+                INK,
+                "center",
+            ),
+            ((4.3, 2.1), "index $n_1$", FIGURE_COLOURS[0], "right"),
+            ((-0.65, -1.7), "index $n_2$", FIGURE_COLOURS[0], "left"),
+        ):
+            ax.text(px, py, words, color=colour, ha=ha, va="center")
+    return fig
 
 
 def draw_refraction(found) -> Figure:
@@ -212,8 +273,8 @@ def fresnel_run(experiment: Experiment):
             ("media", "", ""),
             ("largest difference, solved and closed amplitudes", "", ""),
             ("largest departure of R + T from one", "", ""),
-            ("Brewster angle, zero of r_p", "deg", ".6f"),
-            ("arctan(n2 / n1)", "deg", ".6f"),
+            ("Brewster angle, zero of the p amplitude", "deg", ".6f"),
+            ("arctan(n₂/n₁)", "deg", ".6f"),
         ],
         "The reflection and transmission amplitudes found by solving the boundary "
         "conditions at each of the sampled angles of incidence, against the closed "
@@ -245,14 +306,14 @@ def draw_fresnel() -> Figure:
                 np.degrees(theta),
                 reflectance(solved["rs"]),
                 color=FIGURE_COLOURS[0],
-                label="R_s",
+                label="$R_s$",
             )
             ax.plot(
                 np.degrees(theta),
                 reflectance(solved["rp"]),
                 color=FIGURE_COLOURS[1],
                 linestyle="--",
-                label="R_p",
+                label="$R_p$",
             )
             ax.axvline(
                 np.degrees(brewster_angle(n1, n2)),
@@ -397,6 +458,7 @@ def lake_glare():
 def run() -> Experiment:
     """Everything the lesson's page shows."""
     experiment = Experiment()
+    experiment.figure("fig-least-time-path", draw_least_time_path)
     found, worst = least_time_run(experiment)
     experiment.figure("fig-refraction", partial(draw_refraction, found))
     experiment.number("angle-gap", below(worst, 1e-7), "")

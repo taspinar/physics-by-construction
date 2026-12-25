@@ -182,6 +182,24 @@ E^{n+1}_i &= E^n_i \\
 $$
 :::
 
+```{python}
+#| label: fig-yee-grid
+#| echo: false
+#| fig-cap: "One step of Yee's scheme on a line: position runs to the right, time upwards. Each magnetic value (square) is advanced from the electric values (circles) on its two sides, and each electric value from the magnetic values on its two sides. A sketch."
+#| fig-alt: "A sketch of the grid in space and time, with three nodes along the horizontal and three moments up the vertical. Circles, the electric field, stand at the three nodes at the first and at the last moment; two squares, the magnetic field, stand halfway between the nodes at the moment halfway between. Two arrows run up into each square from the circles below it on its left and right. Two arrows run up from the squares into the middle circle of the last moment, and a dashed arrow runs up into it from the middle circle of the first moment."
+#| fig-status: conceptual
+result.show("fig-yee-grid")
+```
+
+```{python}
+#| echo: false
+source_link(experiment.draw_yee_grid, figure=True)
+```
+
+The sketch answers which values an update needs. The dashed arrow is the old
+value at the same place, which the update of $E$ adds to; the update of $H$
+adds to its own old value in the same way, half a step below the drawing.
+
 Both differences are accurate to second order. In two dimensions $E_z$ sits
 at the nodes, $H_x$ and $H_y$ on the edges between them, and the curl of each
 field is a difference around a cell. Because the two differences of the
@@ -191,7 +209,22 @@ the scheme.
 
 ### The dispersion relation of the grid
 
-A wave $e^{i(kx - \omega t)}$ solves the scheme only if
+Put a wave $e^{i(kx - \omega t)}$ with the amplitudes $E_0$ and $H_0$ into the
+two updates. A centred difference over half a cell to each side multiplies the
+wave by $2i\sin(k\Delta x/2)$, one over half a step to each side by
+$-2i\sin(\omega\Delta t/2)$, so that
+
+$$
+\begin{aligned}
+-\sin\frac{\omega\Delta t}{2}\,H_0
+&= \frac{\Delta t}{\mu_0\Delta x}\,\sin\frac{k\Delta x}{2}\,E_0, \\
+-\sin\frac{\omega\Delta t}{2}\,E_0
+&= \frac{\Delta t}{\varepsilon\Delta x}\,\sin\frac{k\Delta x}{2}\,H_0.
+\end{aligned}
+$$
+
+Multiply the two lines: $E_0H_0$ drops out, and $1/(\mu_0\varepsilon)$ is
+$v^2$. The wave solves the scheme only if
 
 $$
 \sin\frac{\omega\Delta t}{2} = S\,\sin\frac{k\Delta x}{2},
@@ -469,8 +502,8 @@ Gauss's law for the magnetic field by construction. The ring behind the
 front has the opposite sign; in two dimensions a pulse leaves a wake behind
 it, unlike a pulse on a line.
 
-Waves on the grid travel slower than light, by the amount its dispersion
-relation predicts, and the gap falls with the square of the cell. Pulses
+The pulses of these runs travel slower than light, by the amount the dispersion
+relation of the grid predicts, and the gap falls with the square of the cell. Pulses
 reflect and enter at an interface with the Fresnel coefficients, more closely
 the more cells resolve them, and keep their energy. The time step may grow up
 to the stability limit and not beyond, where the highest mode of the grid
@@ -480,16 +513,19 @@ problem needs by a finer grid.
 
 ## Limits {#limits}
 
-- **Numerical dispersion.** Every wave on the grid travels slower than in
-  nature, by an amount that depends on its wavelength and, in two and three
-  dimensions, on its direction. Ten cells per wavelength cost several per
-  cent of speed; a long path accumulates the error as a phase.
+- **Numerical dispersion.** The pulses simulated here travel slower than in
+  nature, by an amount that depends on their wavelength and, in two and three
+  dimensions, on their direction. The one exact case is a line of one medium at
+  $S = 1$, where the scheme moves every wave by one cell per step. Ten cells per
+  wavelength cost several per cent of speed; a long path accumulates the error
+  as a phase.
 - **The stability limit binds the cost.** Halving the cell size halves the
   time step; in three dimensions a grid twice as fine costs sixteen times as
   much.
 - **Staircased geometry.** Materials and walls are set node by node, so a
   curved or oblique surface becomes a staircase. The interface here lies
-  between nodes by construction; a general geometry needs sub-cell models.
+  on a node by construction, which takes the mean of the two permittivities; a
+  general geometry needs sub-cell models.
 - **No open boundaries.** Waves reflect from the conducting walls. Real
   solvers surround the grid by an absorbing layer (a perfectly matched
   layer); the lesson on waveguides and antennas uses a simpler graded
@@ -598,6 +634,39 @@ Each surface reflects the same fraction of the energy, but the field turns
 over only where the wave enters the denser medium ($n_2 > n_1$, $r < 0$). A
 window therefore reflects a little under twice that fraction in all, which
 is why an anti-reflection coating is worth adding to a lens.
+:::
+:::
+
+::: {.exercise}
+**A step without an error.** Every pulse of the first example came out slower
+than light. Run the same pulse in vacuum again with `pulse_speed`, now at the
+Courant number one, on the two coarsest grids. What happens to the deficit,
+and why does the size of the cells no longer matter?
+
+::: {.hint}
+Put this Courant number into the dispersion relation of the grid and solve it
+for $\omega$. Which waves of the pulse are then late?
+:::
+
+::: {.solution}
+```{python}
+#| echo: false
+excerpt(experiment.exact_step, lines=(1, 13), digest="2a967c25304d")
+```
+
+```{python}
+#| echo: false
+result.table("exact-step")
+```
+
+At $S = 1$ the relation reads $\sin(\omega\Delta t/2) = \sin(k\Delta x/2)$, so
+$\omega = k\Delta x/\Delta t = ck$ for every wave the grid can hold, however few
+cells it has. The error of the difference in time and that of the difference in
+space cancel exactly: no component of the pulse is late. The deficit is
+`{python} result["exact-step"]`, and what is left of it is not the grid's: the
+end of the line cuts off the faint tail of the pulse at the start. This works
+only on a line with one speed. In a dielectric on the same grid $S$ is smaller,
+and in the plane the stability limit already forbids $S = 1$.
 :::
 :::
 

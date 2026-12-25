@@ -20,7 +20,7 @@ import matplotlib.pyplot as plt
 import numpy as np
 from matplotlib.figure import Figure
 
-from pbc.authoring import FIGURE_COLOURS
+from pbc.authoring import FIGURE_COLOURS, diagrams
 from pbc.electromagnetism.fdtd import (
     MU_0,
     SPEED_OF_LIGHT,
@@ -39,7 +39,9 @@ from pbc.figure_language import (
     DIVERGING,
     INK,
     LINE,
+    MUTED,
     TEXT,
+    WIDTH,
     figsize,
     figure_style,
     finish,
@@ -106,7 +108,9 @@ def centroid(line: Line) -> float:
     return float(energy @ line.x / energy.sum())
 
 
-def pulse_speed(n: float, cells_per_wavelength: int) -> tuple[float, float, float]:
+def pulse_speed(
+    n: float, cells_per_wavelength: int, courant: float = COURANT
+) -> tuple[float, float, float]:
     """A pulse with a carrier of ``cells_per_wavelength`` cells per
     wavelength in a medium of index ``n``: return dx, the measured speed of
     its energy centroid, and the group velocity of the grid, m/s."""
@@ -116,7 +120,7 @@ def pulse_speed(n: float, cells_per_wavelength: int) -> tuple[float, float, floa
     line = Line(
         round((2 * start + TRAVEL * WAVELENGTH) / dx),
         dx,
-        COURANT,
+        courant,
         permittivity=n**2,
     )
     launch(
@@ -128,7 +132,7 @@ def pulse_speed(n: float, cells_per_wavelength: int) -> tuple[float, float, floa
     steps = round(TRAVEL * WAVELENGTH / (SPEED_OF_LIGHT / n * line.dt))
     line.run(steps)
     speed = (centroid(line) - before) / (steps * line.dt)
-    return dx, speed, float(group_velocity(k0, dx, COURANT, n))
+    return dx, speed, float(group_velocity(k0, dx, courant, n))
 
 
 def wave_speed(experiment: Experiment) -> dict:
@@ -343,6 +347,49 @@ def plane() -> tuple[Plane, list]:
     return grid, snapshots
 
 
+def draw_yee_grid() -> Figure:
+    """The staggered grid on a line, as a sketch: E at the nodes, H halfway
+    between them and half a step later, with the values each update uses."""
+    with figure_style():
+        fig, ax = diagrams.canvas(WIDTH, 3.9, (-1.0, 3.55), (-0.75, 3.55))
+        # E at three nodes at n and n + 1; H at the two half nodes at n + 1/2.
+        electric = {(i, n): (1.4 * i, 2.8 * n) for i in range(3) for n in (0, 1)}
+        magnetic = {i: (1.4 * (i + 0.5), 1.4) for i in range(2)}
+        for n, name in ((0, "$n$"), (0.5, "$n+1/2$"), (1, "$n+1$")):
+            diagrams.line(
+                ax, [(-0.3, 2.8 * n), (3.1, 2.8 * n)], colour=MUTED, width=0.8
+            )
+            ax.text(-0.4, 2.8 * n, name, ha="right", va="center", color=MUTED)
+
+        def update(start, end, colour, line="-"):
+            """An arrow between two values, short of both marks."""
+            start, end = np.array(start), np.array(end)
+            gap = 0.17 * (end - start) / np.hypot(*(end - start))
+            diagrams.arrow(ax, start + gap, end - gap, colour=colour, linestyle=line)
+
+        for i, centre in magnetic.items():
+            for node in (i, i + 1):
+                update(electric[(node, 0)], centre, 1)
+        for centre in magnetic.values():
+            update(centre, electric[(1, 1)], 0)
+        update(electric[(1, 0)], electric[(1, 1)], 0, "--")
+        for x, y in electric.values():
+            ax.plot(x, y, "o", color=FIGURE_COLOURS[0], markersize=9)
+        for x, y in magnetic.values():
+            ax.plot(x, y, "s", color=FIGURE_COLOURS[1], markersize=9)
+        for i, name in enumerate(("$i-1$", "$i$", "$i+1$")):
+            ax.text(1.4 * i, -0.45, name, ha="center", va="center", color=MUTED)
+        for (x, y), words, colour, ha in (
+            ((1.4, 3.2), "$E^{n+1}_i$", FIGURE_COLOURS[0], "center"),
+            ((magnetic[0][0] - 0.15, 1.7), "$H$", FIGURE_COLOURS[1], "right"),
+            ((magnetic[1][0] + 0.15, 1.7), "$H$", FIGURE_COLOURS[1], "left"),
+            ((-0.15, 0.32), "$E$", FIGURE_COLOURS[0], "center"),
+            ((2.95, 0.32), "$E$", FIGURE_COLOURS[0], "center"),
+        ):
+            ax.text(x, y, words, color=colour, ha=ha, va="center")
+    return fig
+
+
 def draw_interface(shown) -> Figure:
     """E_z along the line at the start, at the interface, and after."""
     x, snapshots, middle = shown
@@ -363,11 +410,11 @@ def draw_interface(shown) -> Figure:
         ax.text(
             centimetres[middle] + 1.0,
             0.85,
-            "dielectric, n = 2",
+            "dielectric, $n$ = 2",
             color=FIGURE_COLOURS[2],
             fontsize=TEXT["note"],
         )
-        ax.set_xlabel("x (cm)")
+        ax.set_xlabel("$x$ (cm)")
         ax.set_ylabel("$E_z$ / incident peak\n(dimensionless)")
         # The legend would cover the curves: under the plot, in one column.
         fig.legend(loc="outside lower center", ncols=1)
@@ -393,14 +440,14 @@ def draw_dispersion(gaps: dict) -> Figure:
                 color=colour,
                 marker=marker,
                 linestyle=line,
-                label="vacuum" if n == 1 else f"dielectric, n = {n:g}",
+                label="vacuum" if n == 1 else f"dielectric, $n$ = {n:g}",
             )
         h = 1e3 * np.array(gaps[INDICES[0]][0])
         reference_slope(ax, h, gaps[INDICES[0]][1][0], 2)
         ax.set_xticks(h, labels=[f"{value:.3g}" for value in h])
         ax.minorticks_off()
-        ax.set_xlabel("dx (mm)")
-        ax.set_ylabel("1 - measured speed / (c/n)")
+        ax.set_xlabel("$\\Delta x$ (mm)")
+        ax.set_ylabel("$1 -$ measured speed / $(c/n)$")
         ax.legend(loc="upper left")
     return finish(fig, grid=True)
 
@@ -422,7 +469,7 @@ def draw_stability(runs: dict) -> Figure:
                 )
             ax.set_title(f"{dimensions}D")
             ax.set_xlabel("step")
-            ax.set_ylabel("largest |E| / first\n(log scale)")
+            ax.set_ylabel("largest $|E_z|$ / first\n(log scale)")
         axes[0].legend(loc="upper left")
     return finish(fig)
 
@@ -459,8 +506,8 @@ def draw_plane(grid: Plane, snapshots: list) -> Figure:
                 )
             )
             ax.set_title(f"after {steps} steps")
-            ax.set_ylabel("y (cm)")
-        axes[1].set_xlabel("x (cm)")
+            ax.set_ylabel("$y$ (cm)")
+        axes[1].set_xlabel("$x$ (cm)")
         # The colour bar under the panels, so that each keeps the full width.
         fig.colorbar(
             image,
@@ -499,7 +546,7 @@ def light_crossing(experiment: Experiment) -> None:
         [
             ("dimensions", "", "d"),
             ("largest Courant number", "", ".4f"),
-            ("dt", "ps", ".3f"),
+            ("Δt", "ps", ".3f"),
             ("steps to cross 3 m", "", "d"),
             ("cells", "", ".2e"),
         ],
@@ -521,8 +568,8 @@ def impedance_step(experiment: Experiment) -> None:
         "glass",
         rows,
         [
-            ("n1", "", ".1f"),
-            ("n2", "", ".1f"),
+            ("n₁", "", ".1f"),
+            ("n₂", "", ".1f"),
             ("reflected E / incident E", "", ".3f"),
             ("transmitted E / incident E", "", ".3f"),
             ("energy reflected", "", ".3f"),
@@ -533,9 +580,37 @@ def impedance_step(experiment: Experiment) -> None:
     )
 
 
+def exact_step(experiment: Experiment) -> None:
+    """Exercise 3: the pulse of the first example in vacuum at the Courant
+    number one, against the speed of light, beside the lesson's one half;
+    record the table and a bound of the deficit at one."""
+    rows, exact = [], []
+    for cells in CELLS_PER_WAVELENGTH[:2]:
+        for courant in (COURANT, 1.0):
+            _, speed, _ = pulse_speed(1.0, cells, courant)
+            deficit = 1.0 - speed / SPEED_OF_LIGHT
+            if courant == 1.0:
+                exact.append(abs(deficit))
+            shown = f"{deficit:.1e}" if courant < 1.0 else below(deficit, 1e-7)
+            rows.append((cells, courant, shown))
+    experiment.table(
+        "exact-step",
+        rows,
+        [
+            ("cells per wavelength", "", "d"),
+            ("Courant number", "", ".1f"),
+            ("1 \N{MINUS SIGN} measured speed / c", "", ""),
+        ],
+        "The pulse of the first example in vacuum, at the Courant number of the "
+        "lesson and at one: how far its speed stays below that of light.",
+    )
+    experiment.number("exact-step", below(max(exact), 1e-7))
+
+
 def run() -> Experiment:
     """Everything the lesson's page shows."""
     experiment = Experiment()
+    experiment.figure("fig-yee-grid", draw_yee_grid)
     gaps = wave_speed(experiment)
     experiment.figure("fig-fdtd-dispersion", partial(draw_dispersion, gaps))
     shown = reflection(experiment)
@@ -551,6 +626,7 @@ def run() -> Experiment:
     experiment.figure("fig-fdtd-plane", partial(draw_plane, grid, snapshots))
     light_crossing(experiment)
     impedance_step(experiment)
+    exact_step(experiment)
     return experiment
 
 

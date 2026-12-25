@@ -474,6 +474,22 @@ ROLLOUT_F160_C1 = tuple(
 )
 ROLLOUT += ROLLOUT_F160_C1
 
+# Batch C2 of the deferred rows (Issue #792): the older electromagnetism plots
+# it redrew.
+ROLLOUT_F160_C2 = tuple(
+    (f"pbc.electromagnetism.experiments.{module}", label)
+    for module, label in (
+        ("electric_fields_and_potential", "fig-dipole-field"),
+        ("charged_particles_in_fields", "fig-gyration"),
+        ("faradays_law_and_induction", "fig-tube"),
+        ("waveguides_and_antenna_basics", "fig-guide-field"),
+        ("waveguides_and_antenna_basics", "fig-dipole-patterns"),
+        ("adaptive_phased_array_beam_steering", "fig-tracking-sequence"),
+        ("adaptive_phased_array_beam_steering", "fig-tracking-history"),
+    )
+)
+ROLLOUT += ROLLOUT_F160_C2
+
 # The figures of measured data drawn for the phone (Issue #783, F160 rows
 # FLUIDS-G8 and MAT-G5): panels in one column, one legend under them
 # (``pbc.data.plotting.data_panels``, ``legend_below``). The batches C1 to C5
@@ -496,6 +512,23 @@ DATA_FIGURES = tuple(
         ("mechanics.experiments.gravitational_wave_strain", "fig-spectrogram"),
         ("mechanics.experiments.gravitational_wave_strain", "fig-measured-vs-model"),
         ("mechanics.experiments.gravitational_wave_strain", "fig-profile"),
+        # Batch C2 (Issue #792).
+        ("waves.experiments.wave_flume_lab", "fig-records"),
+        ("waves.experiments.wave_flume_lab", "fig-arrival"),
+        ("waves.experiments.wave_flume_lab", "fig-phase"),
+        ("waves.experiments.wave_flume_lab", "fig-waveform"),
+        ("waves.experiments.lycopodium_diffraction_lab", "fig-profiles"),
+        ("waves.experiments.lycopodium_diffraction_lab", "fig-diameters"),
+        ("waves.experiments.lycopodium_diffraction_lab", "fig-halo-model"),
+        ("waves.experiments.lycopodium_diffraction_lab", "fig-scaling"),
+        ("electromagnetism.experiments.microwave_sparameter_lab", "fig-transmission"),
+        ("electromagnetism.experiments.microwave_sparameter_lab", "fig-smith-chart"),
+        ("electromagnetism.experiments.microwave_sparameter_lab", "fig-wideband"),
+        ("electromagnetism.experiments.rlc_circuit_measurements", "fig-impedance-fit"),
+        (
+            "electromagnetism.experiments.rlc_circuit_measurements",
+            "fig-resonance-detail",
+        ),
     )
 )
 

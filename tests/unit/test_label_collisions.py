@@ -1,5 +1,5 @@
 """No label lies on data, a line, or another label in the figures of Issues
-#774 (F160 book read, BR-V-04), #782 and #791, measured on
+#774 (F160 book read, BR-V-04), #782, #791 and #792, measured on
 the drawing. The tsunami map and the routes of the autonomous lab are measured
 in the tests of their lessons, which have their experiments at hand."""
 
@@ -10,7 +10,12 @@ import matplotlib.pyplot as plt
 import pytest
 from matplotlib.figure import Figure
 
-from pbc.electromagnetism.experiments import measurement_quality
+from pbc.electromagnetism.experiments import (
+    faradays_law_and_induction,
+    maxwells_equations_and_fdtd,
+    measurement_quality,
+    rlc_circuits_and_resonance,
+)
 from pbc.experiment import Experiment
 from pbc.figure_audit import label_collisions
 from pbc.figure_language import figure_style, reference_slope
@@ -27,6 +32,7 @@ from pbc.thermodynamics.experiments import (
     molecular_dynamics,
     thermal_engineering_of_an_ai_accelerator,
 )
+from pbc.waves.experiments import refraction_and_snells_law, wave_equation
 
 
 def convergence() -> Figure:
@@ -55,6 +61,11 @@ FIGURES: dict[str, Callable[[], Figure]] = {
     "fig-precession-vectors": rotational_motion.draw_precession_vectors,
     "fig-potential": molecular_dynamics.draw_potential,
     "fig-package": thermal_engineering_of_an_ai_accelerator.draw_package,
+    "fig-string-element": wave_equation.draw_string_element,
+    "fig-least-time-path": refraction_and_snells_law.draw_least_time_path,
+    "fig-swept-strip": faradays_law_and_induction.draw_swept_strip,
+    "fig-yee-grid": maxwells_equations_and_fdtd.draw_yee_grid,
+    "fig-series-circuit": rlc_circuits_and_resonance.draw_series_circuit,
     "fig-driven-convergence": verifying_scientific_code.draw_driven_convergence,
 }
 

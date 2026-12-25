@@ -109,3 +109,11 @@ review (#785) are added with it. [batch-c1-791.md](batch-c1-791.md) holds the
 calculation or source of every corrected statement and every executed output
 that changed. The rows BR-V-01, BR-V-02, BR-V-05 and BR-V-06 name what it did
 and stay `deferred` until C5.
+
+**Batch C2** (#792): waves and optics, and electromagnetism. Its 22 rows are
+`implemented`, and the rows X2, X4, X5, X11, Y5 (its W7 part) and Y6 of #785
+and the finding of #790 (`S783-1`) are added with it.
+[batch-c2-792.md](batch-c2-792.md) holds the same record as C1's. The rows
+BR-V-01, BR-V-02, BR-V-05 and BR-V-06 name what it did and stay `deferred`.
+With it the rows of C0 and C1 that were `implemented` are `closed`, with the
+pull requests that merged them (#788 and #796).

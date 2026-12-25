@@ -35,7 +35,15 @@ from pbc.electromagnetism.motion import (
     measured_angular_frequency,
 )
 from pbc.experiment import Experiment, main
-from pbc.figure_language import LINE, direct_label, figsize, figure_style, finish
+from pbc.figure_language import (
+    LEGEND_ROW,
+    LINE,
+    WIDTH,
+    direct_label,
+    figsize,
+    figure_style,
+    finish,
+)
 from pbc.verification.estimates import fitted_order
 
 NO_FIELD = np.zeros(3)
@@ -166,32 +174,34 @@ def draw_gyration(pushed: Trajectory, euler: Trajectory) -> Figure:
     the Larmor radius."""
     centre = np.array([0.0, -RADIUS])  # a proton moving along x turns towards -y
     angle = np.linspace(0, 2 * np.pi, 361)
-    fig, ax = plt.subplots(figsize=(5.6, 5.0))
-    ax.plot(
-        np.cos(angle),
-        np.sin(angle),
-        color=FIGURE_COLOURS[2],
-        linestyle=":",
-        label="Larmor circle",
-    )
-    ax.plot(
-        (pushed.x[:, 0] - centre[0]) / RADIUS,
-        (pushed.x[:, 1] - centre[1]) / RADIUS,
-        color=FIGURE_COLOURS[0],
-        label="Boris",
-    )
-    ax.plot(
-        (euler.x[:, 0] - centre[0]) / RADIUS,
-        (euler.x[:, 1] - centre[1]) / RADIUS,
-        color=FIGURE_COLOURS[1],
-        linestyle="--",
-        label="explicit Euler",
-    )
-    ax.set_aspect("equal")
-    ax.set_xlabel("x over the Larmor radius")
-    ax.set_ylabel("y over the Larmor radius")
-    ax.legend(fontsize=8, loc="upper right")
-    return fig
+    with figure_style():
+        fig, ax = plt.subplots(figsize=(WIDTH, WIDTH + 3 * LEGEND_ROW))
+        ax.plot(
+            np.cos(angle),
+            np.sin(angle),
+            color=FIGURE_COLOURS[0],
+            linestyle=":",
+            linewidth=3.0,
+            label="Larmor circle",
+        )
+        for orbit, colour, style, name in (
+            (pushed, FIGURE_COLOURS[1], "-", "Boris"),
+            (euler, FIGURE_COLOURS[3], "--", "explicit Euler"),
+        ):
+            ax.plot(
+                (orbit.x[:, 0] - centre[0]) / RADIUS,
+                (orbit.x[:, 1] - centre[1]) / RADIUS,
+                color=colour,
+                linestyle=style,
+                linewidth=LINE["model"],
+                label=name,
+            )
+        ax.set_aspect("equal")
+        ax.set_xlabel("$x$ / Larmor radius")
+        ax.set_ylabel("$y$ / Larmor radius")
+        # The legend would cover the orbits: under the plot, in one column.
+        fig.legend(loc="outside lower center", ncols=1)
+    return finish(fig)
 
 
 def drift_run(experiment: Experiment) -> dict[str, tuple[Trajectory, float]]:
@@ -280,8 +290,8 @@ def draw_drift(orbits: dict[str, tuple[Trajectory, float]]) -> Figure:
         ax.set_aspect("equal")
         # A flat plot: three ticks on y, so that their labels stay apart.
         ax.yaxis.set_major_locator(MaxNLocator(3))
-        ax.set_xlabel("x (μm)")
-        ax.set_ylabel("y (μm)")
+        ax.set_xlabel("$x$ (μm)")
+        ax.set_ylabel("$y$ (μm)")
     return finish(fig)
 
 

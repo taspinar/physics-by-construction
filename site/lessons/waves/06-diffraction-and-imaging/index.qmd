@@ -130,9 +130,9 @@ $$
 d\sin\theta = m\lambda ,
 $$
 
-of the width $\lambda/(Nd)$ in $\sin\theta$. The single-slit pattern is an
-envelope over them: where an envelope zero falls on a principal maximum, that
-order is **missing**.
+each with its first zero $\lambda/(Nd)$ away in $\sin\theta$. The single-slit
+pattern is an envelope over them: where an envelope zero falls on a principal
+maximum, that order is **missing**.
 
 ### Instruments: the Airy pattern and the Rayleigh limit
 
@@ -162,10 +162,15 @@ an eye can see.
 
 Two wavelengths $\lambda$ and $\lambda + \Delta\lambda$ in the order $m$ of a
 grating are separated when the maximum of one falls on the first zero beside
-the maximum of the other, which gives
+the maximum of the other. In $\sin\theta$ the maxima $m\lambda/d$ of the two are
+$m\,\Delta\lambda/d$ apart, and the first zero lies $\lambda/(Nd)$ beside a maximum.
+The two are equal at the limit:
 
 $$
-\frac{\lambda}{\Delta\lambda} = mN .
+\begin{aligned}
+\frac{m\,\Delta\lambda}{d} &= \frac{\lambda}{N d}, \\
+\frac{\lambda}{\Delta\lambda} &= mN .
+\end{aligned}
 $$
 
 The resolving power grows with the number of lit slits, not with their
