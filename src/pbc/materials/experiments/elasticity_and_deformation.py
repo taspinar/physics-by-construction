@@ -140,7 +140,7 @@ def draw_bar() -> Figure:
             markerfacecolor="none",
             label="four linear elements",
         )
-        top.set_ylabel("displacement u (mm)")
+        top.set_ylabel("displacement $u$ (mm)")
         bottom.plot(
             x,
             bar_stress(x, LENGTH, AREA, WEIGHT, FORCE) / 1e6,
@@ -164,9 +164,9 @@ def draw_bar() -> Figure:
             markerfacecolor="none",
             label="at the midpoints",
         )
-        bottom.set_ylabel("stress sigma (MPa)")
+        bottom.set_ylabel(r"stress $\sigma$ (MPa)")
         for ax in (top, bottom):
-            ax.set_xlabel("distance x from the support (m)")
+            ax.set_xlabel("distance $x$ from the support (m)")
             ax.set_xlim(0, LENGTH)
             # From 0 to 100 Matplotlib's five intervals would place six ticks.
             ax.xaxis.set_major_locator(MaxNLocator(4, steps=[1, 2, 2.5, 5, 10]))
@@ -310,12 +310,12 @@ def draw_plate(profiles) -> Figure:
         )
         top.axvline(0, color=FIGURE_COLOURS[1], linewidth=3, label="clamped edge")
         top.set_aspect("equal")
-        top.set_xlabel("x (cm); displacements exaggerated")
-        top.set_ylabel("y (cm)")
+        top.set_xlabel("$x$ (cm); displacements exaggerated")
+        top.set_ylabel("$y$ (cm)")
         bar = fig.colorbar(
             image, ax=top, orientation="horizontal", location="top", extend="both"
         )
-        bar.set_label("sigma_xx / sigma (false colour)")
+        bar.set_label(r"$\sigma_{xx}/\sigma_0$ (false colour)")
         bar.set_ticks([0.9, 1.0, 1.1])
         markers = ("o", "s", "^")
         styles = ("-", "--", ":")
@@ -338,8 +338,8 @@ def draw_plate(profiles) -> Figure:
             linewidth=LINE["guide"],
             label="free contraction (rollers, closed form)",
         )
-        bottom.set_xlabel("distance from the clamp\n(units of the height H)")
-        bottom.set_ylabel("change of height\n/ (-nu sigma H / E)")
+        bottom.set_xlabel("distance from the clamp\n(units of the height $H$)")
+        bottom.set_ylabel("change of height\nover $-\\nu\\sigma_0 H/E$")
         bottom.set_ylim(0, 1.1)
         # Six entries from the two panels: under the plot, in one column.
         fig.legend(loc="outside lower center", ncols=1)

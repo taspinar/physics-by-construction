@@ -175,7 +175,7 @@ def draw_stability(rows, curves) -> Figure:
                 departure,
                 color=FIGURE_COLOURS[colour],
                 linestyle=line,
-                label=f"q = {q:g}",
+                label=f"$q$ = {q:g}",
             )
         top.set_xlabel("time (periods)")
         top.set_ylabel("departure from\nequilateral")
@@ -197,9 +197,9 @@ def draw_stability(rows, curves) -> Figure:
             label="measured",
         )
         bottom.axvline(1.0, color=MUTED, linestyle=":", linewidth=LINE["guide"])
-        bottom.text(1.15, 0.62, "27 beta = 1", fontsize=TEXT["note"])
-        bottom.set_xlabel("27 beta")
-        bottom.set_ylabel("growth rate / omega")
+        bottom.text(1.15, 0.62, "27$\\beta$ = 1", fontsize=TEXT["note"])
+        bottom.set_xlabel("27$\\beta$")
+        bottom.set_ylabel("growth rate / $\\omega$")
         bottom.legend(loc="lower right")
     return finish(fig)
 
@@ -323,9 +323,9 @@ def draw_pythagorean(times, run) -> Figure:
             # Equal scales, with the box fitted to the paths: the limits stay
             # the extent of the data, never stretched to fill the panel.
             ax.set_aspect("equal", adjustable="box")
-            ax.set_title(f"t from {begin:g} to {end:g}")
-            ax.set_xlabel("x (units of the problem)")
-            ax.set_ylabel("y (units of the problem)")
+            ax.set_title(f"$t$ from {begin:g} to {end:g}")
+            ax.set_xlabel("$x$ (units of the problem)")
+            ax.set_ylabel("$y$ (units of the problem)")
         axes[0].legend(loc="upper left")
         # The late panel is narrow: three ticks keep its labels apart.
         axes[1].xaxis.set_major_locator(MaxNLocator(3))
@@ -343,14 +343,14 @@ def draw_divergence(times, runs, separations) -> Figure:
             times[1:],
             separations[0][1:],
             color=FIGURE_COLOURS[0],
-            label="tolerance 1e-13 against 1e-12",
+            label="tolerance $10^{-13}$ against $10^{-12}$",
         )
         ax.semilogy(
             times[1:],
             separations[1][1:],
             color=FIGURE_COLOURS[1],
             linestyle="--",
-            label="start moved by 1e-6",
+            label="start moved by $10^{-6}$",
         )
         ax.semilogy(
             times[1:],

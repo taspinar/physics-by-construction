@@ -88,7 +88,7 @@ def draw_orbit(path) -> Figure:
             r * np.sin(path.phi),
             color=FIGURE_COLOURS[1],
             linewidth=LINE["guide"],
-            label=f"Schwarzschild orbit, m/p = {strong_m}",
+            label=f"Schwarzschild orbit, $m/p$ = {strong_m}",
         )
         nu = np.linspace(0.0, 2 * np.pi, 400)
         kepler = P / (1 + E * np.cos(nu))
@@ -112,8 +112,8 @@ def draw_orbit(path) -> Figure:
         )
         ax.plot(0.0, 0.0, "+", color=MUTED, markersize=10, label="central mass")
         ax.set_aspect("equal")
-        ax.set_xlabel("x (units of p)")
-        ax.set_ylabel("y (units of p)")
+        ax.set_xlabel("$x$ (units of $p$)")
+        ax.set_ylabel("$y$ (units of $p$)")
         # Four entries: under the plot, in one column.
         fig.legend(loc="outside lower center", ncols=1)
     return finish(fig)
@@ -185,7 +185,7 @@ def draw_precession(exact, pn) -> Figure:
             color=FIGURE_COLOURS[0],
             linestyle="--",
             linewidth=LINE["model"],
-            label="first order, 6 pi m/p",
+            label="first order, $6\\pi m/p$",
         )
         top.loglog(
             fields,
@@ -211,7 +211,7 @@ def draw_precession(exact, pn) -> Figure:
             "o",
             color=FIGURE_COLOURS[1],
             markerfacecolor="none",
-            label="exact - first order",
+            label="exact \N{MINUS SIGN} first order",
         )
         bottom.loglog(
             fields,
@@ -219,7 +219,7 @@ def draw_precession(exact, pn) -> Figure:
             "^",
             color=FIGURE_COLOURS[2],
             markerfacecolor="none",
-            label="|post-Newtonian - first order|",
+            label="|post-Newtonian \N{MINUS SIGN} first order|",
         )
         bottom.loglog(
             x,
@@ -227,9 +227,9 @@ def draw_precession(exact, pn) -> Figure:
             color=MUTED,
             linestyle=":",
             linewidth=LINE["model"],
-            label="(3 pi / 2)(18 + e^2)(m/p)^2",
+            label="$(3\\pi/2)(18 + e^2)(m/p)^2$",
         )
-        bottom.set_xlabel("field strength m/p")
+        bottom.set_xlabel("field strength $m/p$")
         bottom.set_ylabel("gap from first\norder (rad)")
         # Inside the panels the legends would cover the data: the six
         # entries under the plot, in one column.
@@ -319,7 +319,7 @@ def draw_potential() -> Figure:
                 effective_potential(r, h, 1.0),
                 color=colour,
                 linestyle=style,
-                label=f"h/m = {h:.3g}",
+                label=f"$h/m$ = {h:.3g}",
             )
             radii = circular_orbit_radii(h, 1.0)
             if radii is not None:
@@ -335,10 +335,10 @@ def draw_potential() -> Figure:
             color=MUTED,
             linestyle=(0, (1, 4)),
             linewidth=LINE["guide"],
-            label="innermost stable orbit, r = 6m",
+            label="innermost stable orbit, $r = 6m$",
         )
         ax.set_ylim(0.85, 1.05)
-        ax.set_xlabel("r (units of m = GM/c^2)")
+        ax.set_xlabel("$r$ (units of $m = GM/c^2$)")
         ax.set_ylabel("effective potential\n(squared energy\nper rest energy)")
         # Five entries: under the plot, in one column.
         fig.legend(loc="outside lower center", ncols=1)

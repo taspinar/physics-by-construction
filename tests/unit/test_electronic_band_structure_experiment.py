@@ -70,3 +70,26 @@ def test_the_gap_is_two_delta_and_the_bands_are_mirror_images(results):
         assert float(twice) == pytest.approx(2 * float(delta))
     numbers = found["numbers"]
     assert numbers["width-lower"] == numbers["width-upper"] == numbers["width-closed"]
+
+
+def test_the_translation_turns_at_a_constant_rate_and_carries_the_centre():
+    # Issue #794: d<T>/dt = -i F a <T> / hbar for a state far from the ends,
+    # and the conserved energy then gives the centre.
+    sites, hopping, force = 121, 1.0, 0.4  # a = hbar = 1
+    n = np.arange(sites) - sites // 2
+    shift = np.diag(np.ones(sites - 1), -1)  # T|n> = |n+1>
+    energies, states = np.linalg.eigh(-hopping * (shift + shift.T) - np.diag(force * n))
+    start = np.exp(-(n**2) / 20 + 0.6j * n)
+    start = start / np.linalg.norm(start)
+
+    def mean(operator, state):
+        return np.vdot(state, operator @ state)
+
+    for time in (0.5, 3.0, 9.0):
+        phase = np.exp(-1j * energies * time)
+        state = states @ (phase * (states.conj().T @ start))
+        moved = mean(shift, state)
+        first = mean(shift, start)
+        assert moved == pytest.approx(np.exp(-1j * force * time) * first, abs=1e-9)
+        centre = 2 * hopping * (first.real - moved.real) / force
+        assert mean(np.diag(n), state).real == pytest.approx(centre, abs=1e-9)

@@ -16,7 +16,6 @@ a program to write the figures and the numbers of the page:
 
 from functools import partial
 
-import matplotlib.pyplot as plt
 import numpy as np
 from matplotlib.figure import Figure
 
@@ -25,7 +24,7 @@ from pbc.data.adapters import stress_strain_series
 from pbc.data.figure_provenance import REFERENCE, RESIDUAL, FigureProvenance, role
 from pbc.data.fit import FitResult, fit_curve
 from pbc.data.inverse import residual_autocorrelation
-from pbc.data.plotting import COLOURS
+from pbc.data.plotting import COLOURS, data_panels, legend_below
 from pbc.data.reference.nist_numisheet import (
     THICKNESS_MM,
     WIDTH_MM,
@@ -38,6 +37,7 @@ from pbc.data.reference.nist_numisheet import (
     stress_from_load_cells,
 )
 from pbc.experiment import Experiment, main
+from pbc.figure_language import LINE, MUTED, figure_style, finish
 from pbc.materials.experiments.elasticity_and_deformation import E as MAT3_E
 from pbc.materials.stress_strain import (
     closed_loop_work,
@@ -70,9 +70,9 @@ ELASTIC_REGIME = FigureProvenance(
     dataset=DATASET,
     combines=("simulated",),
     processing="The record's engineering stress and strain of the first tension of"
-    " test R01, unmodified; Hooke's law fitted in the stress window, the MAT3 line,"
-    " the 0.2 % offset line and yield, and the residuals of both lines: this"
-    " lesson's code, not part of the record.",
+    " test R01, unmodified; Hooke's law fitted in the stress window, the line of the"
+    " elasticity lesson's modulus, the 0.2 % offset line and yield, and the residuals"
+    " of both lines: this lesson's code, not part of the record.",
 )
 UNLOADING = FigureProvenance(
     status="processed",
@@ -447,139 +447,139 @@ def draw_stress_strain(test: Test, cycle: dict) -> Figure:
     seg = segments(test)
     neck = reload_maximum(test)
     e, s = series.x, series.y
-    fig, ax = plt.subplots(figsize=(7.0, 4.8), constrained_layout=True)
-    for k, (part, name, marker, style) in enumerate(_segment_parts(seg)):
-        (line,) = ax.plot(
-            e[part],
-            s[part],
-            color=COLOURS[k],
-            marker=marker,
-            ms=2.2,
-            lw=0.7,
-            ls=style,
-            markevery=4,
-            label=name,
+    with figure_style():
+        fig, (ax,) = data_panels(3.6, legend=7)
+        for k, (part, name, marker, style) in enumerate(_segment_parts(seg)):
+            (line,) = ax.plot(
+                e[part],
+                s[part],
+                color=COLOURS[k],
+                marker=marker,
+                ms=2.6,
+                lw=0.8,
+                ls=style,
+                markevery=4,
+                label=name,
+            )
+            role(line, series.status)
+        rows = slice(cycle["start"], cycle["end"] + 1)
+        (loop,) = ax.fill(
+            e[rows], s[rows], color="0.85", zorder=0, label="hysteresis loop"
         )
-        role(line, series.status)
-    rows = slice(cycle["start"], cycle["end"] + 1)
-    (loop,) = ax.fill(e[rows], s[rows], color="0.85", zorder=0, label="hysteresis loop")
-    role(loop, series.status)
-    marks = [
-        (seg.reversal, "kD", "stress maximum, first tension"),
-        (seg.compression, "kv", "most compressive stress"),
-        (neck, "k^", "highest stress, last tension"),
-    ]
-    for k, style, label in marks:
-        (mark,) = ax.plot(e[k], s[k], style, ms=6, ls="none", label=label)
-        role(mark, series.status)
-    ax.axhline(0, color="0.5", lw=0.8)
-    ax.set_xlabel("engineering strain e [mm/mm]")
-    ax.set_ylabel("engineering stress S [MPa]")
-    ax.set_title("DP980 steel: tension, compression, tension to fracture")
-    ax.legend(fontsize=7.5, loc="lower right")
-    return fig
+        role(loop, series.status)
+        marks = [
+            (seg.reversal, "kD", "stress maximum, first tension"),
+            (seg.compression, "kv", "most compressive stress"),
+            (neck, "k^", "highest stress, last tension"),
+        ]
+        for k, style, label in marks:
+            (mark,) = ax.plot(e[k], s[k], style, ms=6, ls="none", label=label)
+            role(mark, series.status)
+        ax.axhline(0, color=MUTED, lw=LINE["axis"])
+        ax.set_xlabel("engineering strain $e$ [mm/mm]")
+        ax.set_ylabel("engineering stress $S$ [MPa]")
+        ax.set_title("DP980 steel: tension, compression,\ntension to fracture")
+        legend_below(fig, [ax])
+    return finish(fig)
 
 
 def draw_elastic_regime(test: Test, result: FitResult, yield_stress: float) -> Figure:
-    """The first loading at small strain with the fitted line, the MAT3
-    line, and the 0.2 % offset line; below, the residuals of both lines."""
+    """The first loading at small strain with the fitted line, the line of
+    the elasticity lesson's modulus, and the 0.2 % offset line; below, the
+    residuals of the first two."""
     series = stress_strain_series(test)
     e, s = first_loading(test)
     small = e < 0.012
     grid = np.linspace(0, 0.012, 200)
     modulus, s0 = result.value("E"), result.value("S0")
-    fig, (top, bottom) = plt.subplots(
-        2,
-        1,
-        figsize=(6.4, 7.0),
-        constrained_layout=True,
-        gridspec_kw={"height_ratios": [1.4, 1.0]},
-    )
-    role(top.axhspan(*WINDOW, color="0.92", label="fit window"), series.status)
-    (points,) = top.plot(
-        e[small],
-        s[small],
-        color=COLOURS[0],
-        marker="o",
-        ms=2.5,
-        ls="none",
-        label="measured first tension, no uncertainty per point given",
-    )
-    role(points, series.status)
-    fitted = hooke_stress(grid, modulus, s0)
-    shown = fitted < 1000
-    (line,) = top.plot(
-        grid[shown],
-        fitted[shown],
-        "--",
-        color=COLOURS[1],
-        lw=1.3,
-        label="Hooke's law, fitted E and intercept",
-    )
-    role(line, "simulated")
-    model = hooke_stress(grid, MODEL_MODULUS)
-    shown = model < 1000
-    (line,) = top.plot(
-        grid[shown],
-        model[shown],
-        ":",
-        color=COLOURS[2],
-        lw=1.6,
-        label="Hooke's law, E of the MAT3 lesson",
-    )
-    role(line, "simulated")
-    shifted = hooke_stress(grid - OFFSETS[-1], modulus, s0)
-    keep = (shifted > 0) & (shifted < 1000)
-    (line,) = top.plot(
-        grid[keep],
-        shifted[keep],
-        "-.",
-        color=COLOURS[3],
-        lw=1.2,
-        label="fitted line shifted by 0.2 %",
-    )
-    role(line, "simulated")
-    # The yield is where the measurement meets the shifted model line: the
-    # line of a rule, drawn for comparison (a reference, Issue #531).
-    role(
-        top.axhline(yield_stress, color="0.4", lw=0.8, label="0.2 % offset yield"),
-        REFERENCE,
-    )
-    top.set_xlim(0, 0.012)
-    top.set_ylim(0, 1050)
-    top.set_xlabel("engineering strain e [mm/mm]")
-    top.set_ylabel("engineering stress S [MPa]")
-    top.set_title("The elastic regime and where the curve leaves the line")
-    top.legend(fontsize=7, loc="lower right")
+    with figure_style():
+        fig, (top, bottom) = data_panels(3.0, 2.2, legend=7)
+        role(top.axhspan(*WINDOW, color="0.92", label="fit window"), series.status)
+        (points,) = top.plot(
+            e[small],
+            s[small],
+            color=COLOURS[0],
+            marker="o",
+            ms=2.8,
+            ls="none",
+            label="measured first tension,\nno uncertainty per point given",
+        )
+        role(points, series.status)
+        fitted = hooke_stress(grid, modulus, s0)
+        shown = fitted < 1000
+        (line,) = top.plot(
+            grid[shown],
+            fitted[shown],
+            "--",
+            color=COLOURS[1],
+            lw=LINE["model"],
+            label="Hooke's law, fitted $E$ and intercept",
+        )
+        role(line, "simulated")
+        model = hooke_stress(grid, MODEL_MODULUS)
+        shown = model < 1000
+        (line,) = top.plot(
+            grid[shown],
+            model[shown],
+            ":",
+            color=COLOURS[2],
+            lw=LINE["data"],
+            label="Hooke's law, $E$ of the elasticity lesson",
+        )
+        role(line, "simulated")
+        shifted = hooke_stress(grid - OFFSETS[-1], modulus, s0)
+        keep = (shifted > 0) & (shifted < 1000)
+        (line,) = top.plot(
+            grid[keep],
+            shifted[keep],
+            "-.",
+            color=COLOURS[3],
+            lw=LINE["model"],
+            label="fitted line shifted by 0.2 %",
+        )
+        role(line, "simulated")
+        # The yield is where the measurement meets the shifted model line: the
+        # line of a rule, drawn for comparison (a reference, Issue #531).
+        role(
+            top.axhline(
+                yield_stress, color=MUTED, lw=LINE["guide"], label="0.2 % offset yield"
+            ),
+            REFERENCE,
+        )
+        top.set_xlim(0, 0.012)
+        top.set_ylim(0, 1050)
+        top.set_xlabel("engineering strain $e$ [mm/mm]")
+        top.set_ylabel("engineering stress $S$ [MPa]")
+        top.set_title("The elastic regime and where\nthe curve leaves the line")
 
-    upto = s < 700
-    role(bottom.axvspan(*WINDOW, color="0.92", label="fit window"), series.status)
-    (rest,) = bottom.plot(
-        s[upto],
-        (s - hooke_stress(e, modulus, s0))[upto],
-        color=COLOURS[1],
-        marker="o",
-        ms=2.5,
-        ls="none",
-        label="measured minus fitted line",
-    )
-    role(rest, RESIDUAL)
-    (rest,) = bottom.plot(
-        s[upto],
-        (s - hooke_stress(e, MODEL_MODULUS))[upto],
-        color=COLOURS[2],
-        marker="x",
-        ms=3,
-        ls="none",
-        label="measured minus MAT3 line",
-    )
-    role(rest, RESIDUAL)
-    bottom.axhline(0, color="0.5", lw=0.8)
-    bottom.set_xlabel("engineering stress S [MPa]")
-    bottom.set_ylabel("residual [MPa]")
-    bottom.set_title("Residuals against stress: scatter in the window, then a bend")
-    bottom.legend(fontsize=7, loc="lower left")
-    return fig
+        upto = s < 700
+        role(bottom.axvspan(*WINDOW, color="0.92", label="fit window"), series.status)
+        (rest,) = bottom.plot(
+            s[upto],
+            (s - hooke_stress(e, modulus, s0))[upto],
+            color=COLOURS[1],
+            marker="o",
+            ms=2.8,
+            ls="none",
+        )
+        role(rest, RESIDUAL)
+        (rest,) = bottom.plot(
+            s[upto],
+            (s - hooke_stress(e, MODEL_MODULUS))[upto],
+            color=COLOURS[2],
+            marker="x",
+            ms=3.2,
+            ls="none",
+        )
+        role(rest, RESIDUAL)
+        bottom.axhline(0, color=MUTED, lw=LINE["axis"])
+        bottom.set_xlabel("engineering stress $S$ [MPa]")
+        bottom.set_ylabel("residual [MPa]")
+        bottom.set_title(
+            "measured minus the fitted line (dots),\nthe lesson's line (crosses)"
+        )
+        legend_below(fig, (top, bottom))
+    return finish(fig)
 
 
 def behind_elastic(
@@ -605,80 +605,74 @@ def draw_unloading(test: Test, modulus: float, found: dict) -> Figure:
     e, s = series.x[rows], series.y[rows]
     e0, s0 = found["start-strain"], found["start-stress"]
     near = e > e0 - 0.012
-    fig, (top, bottom) = plt.subplots(
-        2,
-        1,
-        figsize=(6.4, 6.8),
-        constrained_layout=True,
-        gridspec_kw={"height_ratios": [1.3, 1.0]},
-    )
-    (measured,) = top.plot(
-        e[near],
-        s[near],
-        color=COLOURS[1],
-        marker="s",
-        ms=2.5,
-        lw=0.6,
-        label="measured unloading, no uncertainty per point given",
-    )
-    role(measured, series.status)
-    # A straight line, drawn from its two ends: Agg rasterises a long run of
-    # collinear segments differently from one call to the next, and the
-    # page's figure has to be the same bytes on every run.
-    grid = np.array([e0 - (s0 + 1000) / (modulus * 1e3), e0])
-    (line,) = top.plot(
-        grid,
-        elastic_unloading(grid, e0, s0, modulus),
-        "--",
-        color=COLOURS[0],
-        lw=1.3,
-        label="elastic unloading, slope of the fitted E",
-    )
-    role(line, "simulated")
-    top.axhline(0, color="0.5", lw=0.8)
-    # The reverse yield and the offset are the lines of a rule, drawn for
-    # comparison: references (Issue #531); the lag is a residual.
-    reverse = top.axhline(
-        found["reverse-yield"],
-        color="0.4",
-        lw=0.8,
-        ls="-.",
-        label="reverse yield: 0.2 % behind the elastic unloading",
-    )
-    role(reverse, REFERENCE)
-    top.set_xlim(e0 - 0.012, e0 + 0.0005)
-    top.set_ylim(-1050, 1050)
-    top.set_xlabel("engineering strain e [mm/mm]")
-    top.set_ylabel("engineering stress S [MPa]")
-    top.set_title("The reversal: the measured unloading against an elastic one")
-    top.legend(fontsize=7, loc="lower right")
+    with figure_style():
+        fig, (top, bottom) = data_panels(2.8, 2.2, legend=6)
+        (measured,) = top.plot(
+            e[near],
+            s[near],
+            color=COLOURS[1],
+            marker="s",
+            ms=2.6,
+            lw=0.8,
+            label="measured unloading,\nno uncertainty per point given",
+        )
+        role(measured, series.status)
+        # A straight line, drawn from its two ends: Agg rasterises a long run
+        # of collinear segments differently from one call to the next, and the
+        # page's figure has to be the same bytes on every run.
+        grid = np.array([e0 - (s0 + 1000) / (modulus * 1e3), e0])
+        (line,) = top.plot(
+            grid,
+            elastic_unloading(grid, e0, s0, modulus),
+            "--",
+            color=COLOURS[0],
+            lw=LINE["model"],
+            label="elastic unloading, slope of the fitted $E$",
+        )
+        role(line, "simulated")
+        top.axhline(0, color=MUTED, lw=LINE["axis"])
+        # The reverse yield and the offset are the lines of a rule, drawn for
+        # comparison: references (Issue #531); the lag is a residual.
+        reverse = top.axhline(
+            found["reverse-yield"],
+            color=MUTED,
+            lw=LINE["model"],
+            ls="-.",
+            label="reverse yield: 0.2 % behind\nthe elastic unloading",
+        )
+        role(reverse, REFERENCE)
+        top.set_xlim(e0 - 0.012, e0 + 0.0005)
+        top.set_ylim(-1050, 1050)
+        top.set_xlabel("engineering strain $e$ [mm/mm]")
+        top.set_ylabel("engineering stress $S$ [MPa]")
+        top.set_title("The reversal: the measured unloading\nagainst an elastic one")
 
-    stress, lag = behind_elastic(test, modulus, found)
-    (behind,) = bottom.plot(
-        stress,
-        lag,
-        color=COLOURS[1],
-        marker="s",
-        ms=2.0,
-        ls="none",
-        label="measured, behind the elastic unloading",
-    )
-    role(behind, RESIDUAL)
-    offset = bottom.axhline(
-        REVERSE_OFFSET, color="0.4", lw=0.8, ls="-.", label="0.2 % offset"
-    )
-    role(offset, REFERENCE)
-    bottom.axhline(0, color="0.5", lw=0.8)
-    bottom.set_xlim(1050, -1050)
-    # The lag grows to several per cent in the compression (the first
-    # figure shows that part); the panel keeps the start, where the offset
-    # is reached.
-    bottom.set_ylim(-0.0005, 0.006)
-    bottom.set_xlabel("engineering stress S [MPa], falling to the right")
-    bottom.set_ylabel("strain behind the line [mm/mm]")
-    bottom.set_title("Inelastic strain of the reversal: its first 0.6 %")
-    bottom.legend(fontsize=7, loc="upper left")
-    return fig
+        stress, lag = behind_elastic(test, modulus, found)
+        (behind,) = bottom.plot(
+            stress, lag, color=COLOURS[1], marker="s", ms=2.4, ls="none"
+        )
+        role(behind, RESIDUAL)
+        offset = bottom.axhline(
+            REVERSE_OFFSET,
+            color=MUTED,
+            lw=LINE["model"],
+            ls=(0, (1, 2)),
+            label="0.2 % offset",
+        )
+        role(offset, REFERENCE)
+        bottom.axhline(0, color=MUTED, lw=LINE["axis"])
+        bottom.set_xlim(1050, -1050)
+        # The lag grows to several per cent in the compression (the first
+        # figure shows that part); the panel keeps the start, where the offset
+        # is reached.
+        bottom.set_ylim(-0.0005, 0.006)
+        bottom.set_xlabel("engineering stress $S$ [MPa],\nfalling to the right")
+        bottom.set_ylabel("strain behind the line\n[mm/mm]")
+        bottom.set_title(
+            "The strain by which the measurement\nlies behind: its first 0.6 %"
+        )
+        legend_below(fig, (top, bottom))
+    return finish(fig)
 
 
 def recovery_exercise() -> None:

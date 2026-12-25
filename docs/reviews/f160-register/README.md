@@ -109,3 +109,11 @@ review (#785) are added with it. [batch-c1-791.md](batch-c1-791.md) holds the
 calculation or source of every corrected statement and every executed output
 that changed. The rows BR-V-01, BR-V-02, BR-V-05 and BR-V-06 name what it did
 and stay `deferred` until C5.
+
+**Batch C4** (#794): astrophysics, and condensed matter and materials. Its
+nineteen rows are `implemented` and AST1-N1 is `closed`; #785 assigns it no
+row. [batch-c4-794.md](batch-c4-794.md) holds the calculation or source of
+every added step, every executed output that changed, and every limit of a
+figure that changed. The rows BR-V-01, BR-V-02, BR-V-03, BR-V-05 and BR-V-06
+name what it did and stay `deferred` until C5 (BR-V-03 until C3 is merged
+too).

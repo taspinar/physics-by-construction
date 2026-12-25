@@ -289,7 +289,7 @@ excerpt(experiment, region="walk")
 ```{python}
 #| label: walk-run
 #| echo: false
-excerpt(experiment.against_t1, lines=(6, 18), digest="d50a88226a0a")
+excerpt(experiment.against_t1, lines=(6, 20), digest="1fb552e77350")
 ```
 
 ```{python}

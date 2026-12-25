@@ -144,7 +144,20 @@ $$
 one outside the ring on the source's side and one inside it on the other
 side. A lens keeps the surface brightness of what it images and changes its
 area, so the **magnification** of an image is the ratio of its area to the
-source's. Adding the two gives
+source's. In these units the lens equation reads $u = x - 1/x$ and keeps the
+direction from the lens. A small patch of the source, $\mathrm du$ along that
+direction and $u\,\mathrm d\varphi$ across it, is therefore seen as a patch
+$\mathrm dx$ by $|x|\,\mathrm d\varphi$, and the ratio of the two areas is
+
+$$
+A_\pm = \left|\frac{x_\pm}{u}\,\frac{\mathrm dx_\pm}{\mathrm du}\right|
+= \frac{x_\pm^2}{u\sqrt{u^2 + 4}} .
+$$
+
+The last step uses $\mathrm dx_\pm/\mathrm du = \pm x_\pm/\sqrt{u^2 + 4}$,
+the derivative of the formula for $x_\pm$. The two solutions have the sum $u$
+and the product $-1$, so $x_+^2 + x_-^2 = u^2 + 2$, and adding the two
+magnifications gives
 
 $$
 A(u) = \frac{u^2 + 2}{u\sqrt{u^2 + 4}} ,

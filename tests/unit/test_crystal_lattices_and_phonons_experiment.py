@@ -79,3 +79,15 @@ def test_the_gap_closes_for_equal_masses_and_the_optical_branch_flattens(results
     assert widths == sorted(widths, reverse=True)
     for _, ring, closed in found["tables"]["flat-optical"]["rows"]:
         assert float(ring) == pytest.approx(float(closed), abs=1e-5)
+
+
+def test_the_acoustic_branch_starts_at_the_sound_speed_of_the_page():
+    # Issue #794: omega² = K S - K sqrt(S² - 4 sin²(ka/2) / (m1 m2)) starts as
+    # K a² k² / (2 (m1 + m2)).
+    stiffness, spacing, m1, m2 = 1.3, 0.7, 1.0, 2.5
+    total = 1 / m1 + 1 / m2
+    k = 1e-3
+    x = 4 * np.sin(k * spacing / 2) ** 2 / (m1 * m2)
+    acoustic = stiffness * (total - np.sqrt(total**2 - x))
+    speed = spacing * np.sqrt(stiffness / (2 * (m1 + m2)))
+    assert np.sqrt(acoustic) / k == pytest.approx(speed, rel=1e-6)

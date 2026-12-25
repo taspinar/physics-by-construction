@@ -206,7 +206,7 @@ def draw_impacts(curves) -> Figure:
                 flux,
                 color=FIGURE_COLOURS[k % len(FIGURE_COLOURS)],
                 linestyle=line,
-                label=f"b = {b:.2f}",
+                label=f"$b$ = {b:.2f}",
             )
         ax.set_xlabel("time from mid-transit (hours)")
         ax.set_ylabel("flux / flux out of transit")
@@ -271,7 +271,7 @@ def draw_limb(hours, uniform_curve, darker_curve) -> Figure:
             color=FIGURE_COLOURS[2],
             linestyle=":",
             linewidth=LINE["guide"],
-            label="1 - p^2",
+            label="$1 - p^2$",
         )
         ax.set_xlabel("time from mid-transit (hours)")
         ax.set_ylabel("flux / flux out of transit")

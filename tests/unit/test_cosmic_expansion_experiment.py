@@ -2,9 +2,13 @@
 
 from pathlib import Path
 
+import matplotlib.pyplot as plt
 import numpy as np
 import pytest
 from support.experiments import assert_the_page_and_the_results_agree, run_entry_point
+
+from pbc.astrophysics.cosmology import Model, transverse_distance
+from pbc.astrophysics.experiments import cosmic_expansion
 
 MODULE = "pbc.astrophysics.experiments.cosmic_expansion"
 PAGE = "astrophysics/06-cosmic-expansion"
@@ -71,3 +75,34 @@ def test_the_angular_diameter_distance_turns_over_and_the_exercises(results):
         np.cbrt(2 * 0.7 / 0.3) - 1, abs=1e-4
     )
     assert float(numbers["fainter-eds"]) > float(numbers["fainter-milne"]) > 0
+
+
+@pytest.mark.parametrize("curvature", [0.4, 0.0, -0.4])
+def test_the_transverse_distance_has_the_three_cases_of_the_page(curvature):
+    # Issue #794: sinh in an open model, D_C itself in a flat one, sin in a
+    # closed one.
+    comoving, root = 0.8, np.sqrt(abs(curvature))
+    page = {
+        0.4: np.sinh(root * comoving) / 0.4**0.5,
+        0.0: comoving,
+        -0.4: np.sin(root * comoving) / 0.4**0.5,
+    }[curvature]
+    model = Model(matter=1 - curvature)
+    assert transverse_distance(model, comoving) == pytest.approx(page, rel=1e-12)
+
+
+def test_the_figure_shows_the_distance_over_the_hubble_law():
+    # Issue #794: the markers of the empty model are D_L / z = 1 + z / 2.
+    figure = cosmic_expansion.run().figures["fig-distances"]()
+    try:
+        (ax,) = figure.axes
+        (empty,) = (
+            line
+            for line in ax.lines
+            if str(line.get_label()).startswith("empty")
+            and line.get_marker() not in ("None", None, "")
+        )
+        z = np.asarray(empty.get_xdata())
+        assert empty.get_ydata() == pytest.approx(1 + z / 2, rel=1e-6)
+    finally:
+        plt.close(figure)

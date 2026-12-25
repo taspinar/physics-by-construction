@@ -245,7 +245,7 @@ $x = \beta t$ and $t = \beta x$.
 
 ```{python}
 #| echo: false
-excerpt(experiment.draw_spacetime, lines=[(35, 49), (58, 66)], digest="a9f430241905")
+excerpt(experiment.draw_spacetime, lines=[(35, 49), (58, 66)], digest="a6d072430da1")
 ```
 
 ```{python}

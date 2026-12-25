@@ -20,7 +20,6 @@ file. Run it as a program to write the figures and the numbers of the page:
 from collections.abc import Callable
 from functools import partial
 
-import matplotlib.pyplot as plt
 import numpy as np
 from matplotlib.figure import Figure
 
@@ -36,10 +35,11 @@ from pbc.data import SAMPLES_DIR
 from pbc.data.adapters import light_curve_series
 from pbc.data.figure_provenance import RESIDUAL, FigureProvenance, role
 from pbc.data.fit import FitResult, fit_curve
-from pbc.data.plotting import COLOURS
+from pbc.data.plotting import COLOURS, data_panels, legend_below
 from pbc.data.reference import tess_wasp18 as reference
 from pbc.data.reference.tess_wasp18 import Analysis, LightCurve
 from pbc.experiment import Experiment, main
+from pbc.figure_language import LINE, MUTED, figure_style, finish
 
 DATASET = "tess-exoplanet-light-curves"
 # region: tic
@@ -445,6 +445,21 @@ def tic_density() -> float:
 # The figures.
 
 
+def _typeset(label: str) -> str:
+    """A unit or a number of the file as a figure writes it: a raised minus
+    for the electron's charge, a minus sign and not a hyphen elsewhere."""
+    return label.replace("e-/s", "e⁻/s").replace("-", "\N{MINUS SIGN}")
+
+
+def _show_dots(fig: Figure, name: str) -> None:
+    """Enlarge the marker of ``name`` in the legend: at the size of the
+    thousands of dots in the panel a reader would not see it."""
+    legend = fig.legends[0]
+    for text, handle in zip(legend.get_texts(), legend.legend_handles, strict=True):
+        if text.get_text() == name:
+            handle.set_markersize(3)
+
+
 def _binned(x: np.ndarray, y: np.ndarray, edges: np.ndarray):
     """Mean and standard error of the mean of ``y`` in the bins of ``x``
     with more than five points."""
@@ -464,56 +479,57 @@ def draw_light_curve(lc: LightCurve, analysis: Analysis) -> Figure:
     two days, with the pipeline's errors."""
     series = light_curve_series(lc)
     flagged = (lc.quality != 0) & np.isfinite(lc.flux)
-    # Every cadence is drawn as a small square without an edge: thousands of
-    # round, outlined dots cost the page tens of kilobytes more as PNG.
-    fig, (top, bottom) = plt.subplots(2, 1, figsize=(6.4, 4.8), constrained_layout=True)
-    (kept,) = top.plot(
-        series.x[~flagged],
-        series.y[~flagged],
-        ls="none",
-        marker="s",
-        ms=1.0,
-        mew=0,
-        color=COLOURS[0],
-        label="PDCSAP flux, quality 0",
-    )
-    role(kept, series.status)
-    (marked,) = top.plot(
-        series.x[flagged],
-        series.y[flagged],
-        ls="none",
-        marker="x",
-        ms=6,
-        color=COLOURS[1],
-        label="PDCSAP flux with a quality flag",
-    )
-    role(marked, series.status)
-    top.set_xlabel(f"time [{series.x_unit}]")
-    top.set_ylabel(f"PDCSAP flux [{series.y_unit}]")
-    top.set_ylim(47300, 48450)
-    top.set_title("The light curve of the file, sector 29: gaps where no value is")
-    top.legend(fontsize=7.5, loc="upper center", ncols=2)
-    eph = analysis.ephemeris
-    start = eph.t0 + analysis.folded.epochs[0] * eph.period - 0.5
-    near = (series.x > start) & (series.x < start + 2.0)
-    bars = bottom.errorbar(
-        series.x[near],
-        series.y[near],
-        yerr=series.sigma[near],
-        ls="none",
-        marker=".",
-        ms=2.5,
-        elinewidth=0.5,
-        color=COLOURS[0],
-        label="PDCSAP flux with the pipeline's one-sigma error",
-    )
-    role(bars, series.status)
-    bottom.set_xlabel(f"time [{series.x_unit}]")
-    bottom.set_ylabel(f"PDCSAP flux [{series.y_unit}]")
-    bottom.set_ylim(47100, 48100)
-    bottom.set_title("Two days of it: two transits")
-    bottom.legend(fontsize=7.5, loc="lower center")
-    return fig
+    time, flux = _typeset(series.x_unit), _typeset(series.y_unit)
+    with figure_style():
+        fig, (top, bottom) = data_panels(2.2, 2.2, legend=3)
+        # Every cadence is drawn as a small square without an edge: thousands
+        # of round, outlined dots cost the page tens of kilobytes more as PNG.
+        (kept,) = top.plot(
+            series.x[~flagged],
+            series.y[~flagged],
+            ls="none",
+            marker="s",
+            ms=1.0,
+            mew=0,
+            color=COLOURS[0],
+            label="PDCSAP flux, quality 0",
+        )
+        role(kept, series.status)
+        (marked,) = top.plot(
+            series.x[flagged],
+            series.y[flagged],
+            ls="none",
+            marker="x",
+            ms=6,
+            color=COLOURS[1],
+            label="PDCSAP flux with a quality flag",
+        )
+        role(marked, series.status)
+        top.set_ylim(47300, 48250)
+        top.set_title("The light curve of the file, sector 29:\ngaps where no value is")
+        eph = analysis.ephemeris
+        start = eph.t0 + analysis.folded.epochs[0] * eph.period - 0.5
+        near = (series.x > start) & (series.x < start + 2.0)
+        bars = bottom.errorbar(
+            series.x[near],
+            series.y[near],
+            yerr=series.sigma[near],
+            ls="none",
+            marker=".",
+            ms=2.5,
+            elinewidth=0.5,
+            color=COLOURS[0],
+            label="with the pipeline's one-sigma error",
+        )
+        role(bars, series.status)
+        bottom.set_ylim(47300, 48100)
+        bottom.set_title("Two days of it: two transits")
+        for ax in (top, bottom):
+            ax.set_xlabel(f"time [{time}]")
+            ax.set_ylabel(f"PDCSAP flux [{flux}]")
+        legend_below(fig, (top, bottom))
+        _show_dots(fig, "PDCSAP flux, quality 0")
+    return finish(fig)
 
 
 def draw_detrending(curve: dict, window: dict, epoch: int) -> Figure:
@@ -523,101 +539,99 @@ def draw_detrending(curve: dict, window: dict, epoch: int) -> Figure:
     hours = window["offset"] * 24
     dense = np.linspace(-reference.HALF_WINDOW, reference.HALF_WINDOW, 300)
     base = window["base"]
-    fig = plt.figure(figsize=(6.4, 7.0), constrained_layout=True)
-    grid = fig.add_gridspec(3, 1, height_ratios=(1.0, 1.0, 1.0))
-    phase = fig.add_subplot(grid[0])
-    top = fig.add_subplot(grid[1])
-    bottom = fig.add_subplot(grid[2], sharex=top)
-    bars = phase.errorbar(
-        curve["phase"],
-        curve["ppm"],
-        yerr=curve["sem"],
-        ls="none",
-        marker="o",
-        ms=3,
-        color=COLOURS[0],
-        label="measured outside the transits, bins of 0.02 in phase, "
-        "standard error of the mean",
-    )
-    role(bars, "processed")
-    left_out = phase.axvspan(
-        -curve["mask"],
-        curve["mask"],
-        color="0.85",
-        zorder=0,
-        label="the transit, left out",
-    )
-    role(left_out, "processed")
-    phase.axhline(0.0, color="0.5", lw=0.8)
-    phase.set_ylim(-700, 800)
-    phase.set_xlabel("orbital phase from mid-transit [1]")
-    phase.set_ylabel("relative flux [ppm]")
-    phase.set_title(
-        f"{curve['orbits']} orbits folded, flux over the median: "
-        "the baseline is not flat"
-    )
-    phase.legend(fontsize=7, loc="upper center")
-    for ax in (top, bottom):
-        excluded = ax.axvspan(
-            -reference.HALF_MASK * 24,
-            reference.HALF_MASK * 24,
-            color="0.92",
-            zorder=0,
-            label="excluded from the baseline fit" if ax is top else None,
+    with figure_style():
+        fig, (phase, top, bottom) = data_panels(2.2, 2.2, 2.2, legend=9)
+        bottom.sharex(top)
+        bars = phase.errorbar(
+            curve["phase"],
+            curve["ppm"],
+            yerr=curve["sem"],
+            ls="none",
+            marker="o",
+            ms=3,
+            color=COLOURS[0],
+            label="outside the transits, bins of 0.02 in\n"
+            "phase, standard error of the mean",
         )
-        role(excluded, "processed")
-    (used,) = top.plot(
-        hours[base],
-        window["flux"][base],
-        ls="none",
-        marker="o",
-        ms=2.5,
-        color=COLOURS[0],
-        label="measured, quality 0, used for the baseline",
-    )
-    role(used, "calibrated")
-    (inside,) = top.plot(
-        hours[~base],
-        window["flux"][~base],
-        ls="none",
-        marker="o",
-        ms=2.5,
-        mfc="none",
-        color=COLOURS[0],
-        label="measured, quality 0, in the transit",
-    )
-    role(inside, "calibrated")
-    (parabola,) = top.plot(
-        dense * 24,
-        np.polyval(window["parabola"], dense),
-        "--",
-        color=COLOURS[1],
-        lw=1.4,
-        label="baseline model: parabola, fitted",
-    )
-    role(parabola, "simulated")
-    top.set_ylim(46500, 48100)
-    top.set_ylabel("PDCSAP flux [e-/s]")
-    top.set_title(f"Transit number {epoch}: the flux and its baseline")
-    top.legend(fontsize=7, loc="lower center")
-    top.tick_params(labelbottom=False)
-    (normalised,) = bottom.plot(
-        hours,
-        window["normalised"],
-        ls="none",
-        marker=".",
-        ms=3,
-        color="0.35",
-        label="measured flux divided by the parabola",
-    )
-    role(normalised, "processed")
-    bottom.axhline(1.0, color="0.5", lw=0.8)
-    bottom.set_ylim(0.980, 1.003)
-    bottom.set_ylabel("normalised flux [1]")
-    bottom.set_xlabel("time from mid-transit [h]")
-    bottom.set_title("The same transit, normalised")
-    bottom.legend(fontsize=7, loc="lower center")
-    return fig
+        role(bars, "processed")
+        left_out = phase.axvspan(
+            -curve["mask"],
+            curve["mask"],
+            color="0.85",
+            zorder=0,
+            label="the transit, left out",
+        )
+        role(left_out, "processed")
+        phase.axhline(0.0, color=MUTED, lw=LINE["axis"])
+        phase.set_ylim(-450, 450)
+        phase.set_xlabel("orbital phase from mid-transit [1]")
+        phase.set_ylabel("relative flux [ppm]")
+        phase.set_title(
+            f"{curve['orbits']} orbits folded, flux over the\n"
+            "median: the baseline is not flat"
+        )
+        for ax in (top, bottom):
+            excluded = ax.axvspan(
+                -reference.HALF_MASK * 24,
+                reference.HALF_MASK * 24,
+                color="0.92",
+                zorder=0,
+                label="excluded from the baseline fit" if ax is top else None,
+            )
+            role(excluded, "processed")
+        (used,) = top.plot(
+            hours[base],
+            window["flux"][base],
+            ls="none",
+            marker="o",
+            ms=2.5,
+            color=COLOURS[0],
+            label="quality 0, used for the baseline",
+        )
+        role(used, "calibrated")
+        (inside,) = top.plot(
+            hours[~base],
+            window["flux"][~base],
+            ls="none",
+            marker="o",
+            ms=2.5,
+            mfc="none",
+            color=COLOURS[0],
+            label="quality 0, in the transit",
+        )
+        role(inside, "calibrated")
+        (parabola,) = top.plot(
+            dense * 24,
+            np.polyval(window["parabola"], dense),
+            "--",
+            color=COLOURS[1],
+            lw=LINE["model"],
+            label="baseline model: parabola, fitted",
+        )
+        role(parabola, "simulated")
+        top.set_ylim(47250, 48100)
+        top.set_ylabel("PDCSAP flux [e⁻/s]")
+        top.set_title(
+            f"Transit number {_typeset(str(epoch))}:\nthe flux and its baseline"
+        )
+        top.tick_params(labelbottom=False)
+        (normalised,) = bottom.plot(
+            hours,
+            window["normalised"],
+            ls="none",
+            marker=".",
+            ms=3,
+            color="0.35",
+            label="flux divided by the parabola",
+        )
+        role(normalised, "processed")
+        bottom.axhline(1.0, color=MUTED, lw=LINE["axis"])
+        bottom.set_ylim(0.986, 1.003)
+        bottom.set_ylabel("normalised flux [1]")
+        bottom.set_xlabel("time from mid-transit [h]")
+        bottom.set_title("The same transit, normalised")
+        legend_below(fig, (phase, top, bottom))
+    return finish(fig)
 
 
 def draw_transit_fit(analysis: Analysis, uniform: FitResult) -> Figure:
@@ -655,94 +669,101 @@ def draw_transit_fit(analysis: Analysis, uniform: FitResult) -> Figure:
             COLOURS[2],
         ),
     }
-    fig, (top, bottom) = plt.subplots(
-        2,
-        1,
-        figsize=(6.4, 5.8),
-        sharex=True,
-        constrained_layout=True,
-        gridspec_kw={"height_ratios": [2.0, 1.0]},
-    )
-    (cadences,) = top.plot(
-        hours,
-        folded.flux,
-        ls="none",
-        marker="s",
-        ms=1.0,
-        mew=0,
-        color="0.75",
-        label="cadences, normalised",
-    )
-    role(cadences, TRANSIT_FIT.status)
-    x, mean, sem = _binned(hours, folded.flux, edges)
-    binned = top.errorbar(
-        x,
-        mean,
-        yerr=sem,
-        ls="none",
-        marker="o",
-        ms=3,
-        color=COLOURS[0],
-        label="6-minute bins, standard error",
-    )
-    role(binned, TRANSIT_FIT.status)
-    for k, (name, (curve, at_data, style, colour)) in enumerate(models.items()):
-        (model,) = top.plot(
-            dense_h, curve, ls=style, color=colour, lw=1.5, label=f"{name}, fitted"
+    with figure_style():
+        fig, (top, bottom) = data_panels(2.9, 1.8, legend=4)
+        bottom.sharex(top)
+        top.tick_params(labelbottom=False)
+        (cadences,) = top.plot(
+            hours,
+            folded.flux,
+            ls="none",
+            marker="s",
+            ms=1.0,
+            mew=0,
+            color="0.55",
+            label="cadences, normalised",
         )
-        role(model, "simulated")
-        rx, rmean, rsem = _binned(hours, (folded.flux - at_data) * 1e6, edges)
-        rest = bottom.errorbar(
-            rx,
-            rmean,
-            yerr=rsem,
-            ls=style,
-            lw=1.0,
-            marker="os"[k],
+        role(cadences, TRANSIT_FIT.status)
+        x, mean, sem = _binned(hours, folded.flux, edges)
+        binned = top.errorbar(
+            x,
+            mean,
+            yerr=sem,
+            ls="none",
+            marker="o",
             ms=3,
-            color=colour,
-            label=name,
+            color=COLOURS[0],
+            label="6-minute bins, standard error",
         )
-        role(rest, RESIDUAL)
-    top.set_ylim(0.9805, 1.002)
-    top.set_ylabel("normalised flux [1]")
-    top.set_title(f"{len(folded.epochs)} transits folded on the measured period")
-    top.legend(fontsize=7, loc="lower center", ncols=2)
-    bottom.axhline(0.0, color="0.4", lw=0.8)
-    bottom.set_ylabel("residual [ppm]")
-    bottom.set_xlabel("time from mid-transit [h]")
-    bottom.set_ylim(-1400, 1000)
-    bottom.set_title("Measured minus model, 6-minute bins")
-    bottom.legend(fontsize=7, loc="lower center", ncols=2)
-    return fig
+        role(binned, TRANSIT_FIT.status)
+        for k, (name, (curve, at_data, style, colour)) in enumerate(models.items()):
+            (model,) = top.plot(
+                dense_h,
+                curve,
+                ls=style,
+                color=colour,
+                lw=LINE["model"],
+                label=f"{name}, fitted",
+            )
+            role(model, "simulated")
+            rx, rmean, rsem = _binned(hours, (folded.flux - at_data) * 1e6, edges)
+            rest = bottom.errorbar(
+                rx,
+                rmean,
+                yerr=rsem,
+                ls=style,
+                lw=LINE["guide"],
+                marker="os"[k],
+                ms=3,
+                color=colour,
+            )
+            role(rest, RESIDUAL)
+        top.set_ylim(0.987, 1.002)
+        top.set_ylabel("normalised flux [1]")
+        top.set_title(f"{len(folded.epochs)} transits folded\non the measured period")
+        bottom.axhline(0.0, color=MUTED, lw=LINE["axis"])
+        bottom.set_ylabel("residual [ppm]")
+        bottom.set_xlabel("time from mid-transit [h]")
+        bottom.set_ylim(-650, 1000)
+        bottom.set_title(
+            "bins minus the limb-darkened star\n(circles), the uniform star (squares)"
+        )
+        legend_below(fig, (top, bottom))
+        _show_dots(fig, "cadences, normalised")
+    return finish(fig)
 
 
 def draw_mid_times(analysis: Analysis) -> Figure:
     """Observed minus computed mid-time of every transit with its standard
     error from the pipeline's errors."""
-    fig, ax = plt.subplots(figsize=(6.4, 3.8), constrained_layout=True)
-    bars = ax.errorbar(
-        analysis.epochs,
-        reference.o_minus_c(analysis),
-        yerr=analysis.errors * 1440,
-        ls="none",
-        marker="o",
-        ms=4,
-        color=COLOURS[0],
-        label="mid-time of each transit, one standard error",
-    )
-    role(bars, "processed")
-    role(
-        ax.axhline(
-            0.0, color=COLOURS[1], ls="--", lw=1.2, label="the fitted ephemeris"
-        ),
-        "simulated",
-    )
-    ax.set_xlabel("transit number from t0 [1]")
-    ax.set_ylabel("observed minus computed [min]")
-    ax.set_title("The mid-times against a constant period")
-    ax.legend(fontsize=7.5, loc="upper left")
-    return fig
+    with figure_style():
+        fig, (ax,) = data_panels(2.9, legend=2)
+        bars = ax.errorbar(
+            analysis.epochs,
+            reference.o_minus_c(analysis),
+            yerr=analysis.errors * 1440,
+            ls="none",
+            marker="o",
+            ms=4,
+            color=COLOURS[0],
+            label="mid-time of each transit, 1 std. error",
+        )
+        role(bars, "processed")
+        role(
+            ax.axhline(
+                0.0,
+                color=COLOURS[1],
+                ls="--",
+                lw=LINE["model"],
+                label="the fitted ephemeris",
+            ),
+            "simulated",
+        )
+        ax.set_xlabel("transit number from $t_0$ [1]")
+        ax.set_ylabel("observed minus computed\n[min]")
+        ax.set_title("The mid-times against\na constant period")
+        legend_below(fig, [ax])
+    return finish(fig)
 
 
 # The exercises.

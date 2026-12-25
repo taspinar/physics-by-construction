@@ -119,7 +119,7 @@ def draw_rosette(paths) -> Figure:
             color=FIGURE_COLOURS[1],
             linestyle="-",
             linewidth=LINE["guide"],
-            label=f"power law, delta = {shown_delta}",
+            label=f"power law, $\\delta$ = {shown_delta}",
         )
         ax.plot(
             *newtonian.x.T,
@@ -137,8 +137,8 @@ def draw_rosette(paths) -> Figure:
         )
         ax.plot(0.0, 0.0, "+", color=MUTED, markersize=10, label="centre")
         ax.set_aspect("equal")
-        ax.set_xlabel("x (units of a)")
-        ax.set_ylabel("y (units of a)")
+        ax.set_xlabel("$x$ (units of $a$)")
+        ax.set_ylabel("$y$ (units of $a$)")
         # Four entries: under the plot, in one column.
         fig.legend(loc="outside lower center", ncols=1)
     return finish(fig)
@@ -189,7 +189,7 @@ def draw_power_law(measured) -> Figure:
             color=FIGURE_COLOURS[0],
             linestyle="--",
             linewidth=LINE["model"],
-            label="first-order prediction, e = 0.5",
+            label="first-order prediction, $e$ = 0.5",
         )
         ax.loglog(
             deltas,
@@ -197,7 +197,7 @@ def draw_power_law(measured) -> Figure:
             "o",
             color=FIGURE_COLOURS[1],
             markerfacecolor="none",
-            label="measured, e = 0.5",
+            label="measured, $e$ = 0.5",
         )
         ax.loglog(
             d,
@@ -205,9 +205,11 @@ def draw_power_law(measured) -> Figure:
             color=FIGURE_COLOURS[2],
             linestyle=":",
             linewidth=LINE["model"],
-            label="nearly circular orbit, any delta",
+            label="nearly circular orbit, any $\\delta$",
         )
-        ax.set_xlabel("delta, the departure of the exponent\nfrom 2 (dimensionless)")
+        ax.set_xlabel(
+            "$\\delta$, the departure of the exponent\nfrom 2 (dimensionless)"
+        )
         ax.set_ylabel("turn of the periapsis\nper orbit (rad)")
         # The legend would cover the curves: under the plot, in one column.
         fig.legend(loc="outside lower center", ncols=1)
@@ -276,7 +278,7 @@ def draw_yukawa(measured) -> Figure:
             "o",
             color=FIGURE_COLOURS[1],
             markerfacecolor="none",
-            label="measured, alpha = 0.001",
+            label="measured, $\\alpha$ = 0.001",
         )
         for r, name in ((A * (1 - E), "periapsis"), (A * (1 + E), "apoapsis")):
             ax.axvline(r, color=MUTED, linestyle=":", linewidth=LINE["guide"])
@@ -290,8 +292,8 @@ def draw_yukawa(measured) -> Figure:
                 va="bottom",
                 transform=ax.get_xaxis_transform(),
             )
-        ax.set_xlabel("range lambda / a (dimensionless)")
-        ax.set_ylabel("turn per orbit / alpha (rad)")
+        ax.set_xlabel("range $\\lambda/a$ (dimensionless)")
+        ax.set_ylabel("turn per orbit / $\\alpha$ (rad)")
         # The legend would cover the curves: under the plot, in one column.
         fig.legend(loc="outside lower center", ncols=1)
     return finish(fig)

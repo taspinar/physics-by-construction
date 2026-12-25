@@ -1,5 +1,5 @@
 """No label lies on data, a line, or another label in the figures of Issues
-#774 (F160 book read, BR-V-04), #782 and #791, measured on
+#774 (F160 book read, BR-V-04), #782, #791 and #794, measured on
 the drawing. The tsunami map and the routes of the autonomous lab are measured
 in the tests of their lessons, which have their experiments at hand."""
 
@@ -10,10 +10,12 @@ import matplotlib.pyplot as plt
 import pytest
 from matplotlib.figure import Figure
 
+from pbc.astrophysics.experiments import cosmic_expansion, gravitational_wave_chirp
 from pbc.electromagnetism.experiments import measurement_quality
 from pbc.experiment import Experiment
-from pbc.figure_audit import label_collisions
-from pbc.figure_language import figure_style, reference_slope
+from pbc.figure_audit import label_collisions, measure
+from pbc.figure_language import MIN_TEXT, figure_style, reference_slope
+from pbc.materials.experiments import crystal_lattices_and_phonons
 from pbc.mechanics.experiments import (
     agent_experiment,
     from_question_to_research_plan,
@@ -44,6 +46,14 @@ def drawn_world() -> Figure:
     return interactive_discovery_benchmarks.draw_drawn_world(*world)
 
 
+def distances() -> Figure:
+    return cosmic_expansion.draw_distances(cosmic_expansion.distances(Experiment()))
+
+
+def corrections() -> Figure:
+    return gravitational_wave_chirp.run().figures["fig-corrections"]()
+
+
 FIGURES: dict[str, Callable[[], Figure]] = {
     "fig-oscillator-energy-ellipse": harmonic_oscillator.draw_oscillator_energy_ellipse,
     "fig-integrators-convergence": convergence,
@@ -56,6 +66,9 @@ FIGURES: dict[str, Callable[[], Figure]] = {
     "fig-potential": molecular_dynamics.draw_potential,
     "fig-package": thermal_engineering_of_an_ai_accelerator.draw_package,
     "fig-driven-convergence": verifying_scientific_code.draw_driven_convergence,
+    "fig-distances": distances,
+    "fig-corrections": corrections,
+    "fig-cells": crystal_lattices_and_phonons.draw_cells,
 }
 
 
@@ -99,3 +112,9 @@ def test_the_measurement_finds_a_label_on_a_line_a_marker_and_a_label():
         ]
     finally:
         plt.close(fig)
+
+
+def test_the_type_of_a_sketch_is_legible_on_a_phone():
+    audit = measure(FIGURES["fig-cells"])
+    assert audit.smallest_text >= MIN_TEXT
+    assert audit.smallest_phone_px >= 11.0  # CSS px at 375 px

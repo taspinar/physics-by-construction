@@ -144,7 +144,7 @@ def draw_spacetime() -> Figure:
             color=FIGURE_COLOURS[0],
             linestyle="--",
             linewidth=LINE["guide"],
-            label="squared interval -1 (timelike)",
+            label="squared interval \N{MINUS SIGN}1 (timelike)",
         )
         ax.plot(
             np.cosh(w),
@@ -169,13 +169,13 @@ def draw_spacetime() -> Figure:
                 [1.0, 0.0, 0.0, 0.0],
                 FIGURE_COLOURS[0],
                 "o",
-                "boosted images of (t, x) = (1, 0)",
+                "boosted images of ($t$, $x$) = (1, 0)",
             ),
             (
                 [0.0, 1.0, 0.0, 0.0],
                 FIGURE_COLOURS[1],
                 "s",
-                "boosted images of (t, x) = (0, 1)",
+                "boosted images of ($t$, $x$) = (0, 1)",
             ),
         ):
             moved = np.array([boost([b, 0.0, 0.0]) @ event for b in shown])
@@ -193,14 +193,14 @@ def draw_spacetime() -> Figure:
             edge,
             color=FIGURE_COLOURS[2],
             linewidth=LINE["model"],
-            label=f"axes of the frame moving with {beta} c",
+            label=f"axes of the frame moving with {beta}$c$",
         )
         ax.plot(edge, edge * beta, color=FIGURE_COLOURS[2], linewidth=LINE["model"])
         ax.set_xlim(-1.9, 1.9)
         ax.set_ylim(-1.9, 1.9)
         ax.set_aspect("equal")
-        ax.set_xlabel("x (light-seconds)")
-        ax.set_ylabel("t (s)")
+        ax.set_xlabel("$x$ (light-seconds)")
+        ax.set_ylabel("$t$ (s)")
         # Six entries: under the plot, in one column.
         fig.legend(loc="outside lower center", ncols=1)
     return finish(fig)
@@ -304,14 +304,14 @@ def draw_collision(newtonian_at, relativistic_at) -> Figure:
             relativistic_at(w),
             color=FIGURE_COLOURS[0],
             linestyle="--",
-            label="relativistic momentum m gamma v\n(conserved)",
+            label="relativistic momentum $m\\gamma v$\n(conserved)",
         )
         ax.plot(
             w,
             newtonian_at(w),
             color=FIGURE_COLOURS[1],
             linestyle="-",
-            label="Newtonian momentum m v",
+            label="Newtonian momentum $mv$",
         )
         ax.plot(
             frames,
@@ -321,8 +321,8 @@ def draw_collision(newtonian_at, relativistic_at) -> Figure:
             markerfacecolor="none",
             label="observers of the table",
         )
-        ax.set_xlabel("observer's velocity along x (c)")
-        ax.set_ylabel("change of total\nmomentum (m c)")
+        ax.set_xlabel("observer's velocity along $x$ ($c$)")
+        ax.set_ylabel("change of total\nmomentum ($mc$)")
         # Three long names: under the plot, in one column.
         fig.legend(loc="outside lower center", ncols=1)
     return finish(fig)
@@ -432,7 +432,7 @@ def draw_limit(gaps) -> Figure:
             linewidth=LINE["model"],
             label="reference: slope two",
         )
-        ax.set_xlabel("speed beta (units of c)")
+        ax.set_xlabel("speed $\\beta$ (units of $c$)")
         ax.set_ylabel("relative gap from\nNewton's result")
         # Four entries: under the plot, in one column.
         fig.legend(loc="outside lower center", ncols=1)
