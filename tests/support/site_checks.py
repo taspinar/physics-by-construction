@@ -1133,19 +1133,29 @@ def _focus_ring_problem(focused: dict) -> str | None:
 def check_keyboard_navigation(
     browser: Browser, server: SiteServer, site_dir: Path
 ) -> list[Violation]:
-    """The keyboard pass of the accessibility audit, on every page: the first
-    Tab reaches a skip link that is on the screen and has a visible focus ring,
-    Enter on it moves to the content, and every entry of the navigation bar
-    shows a focus ring that passes WCAG 2.2's focus appearance contrast. At
-    phone width the entries are in the bar's menu (F158 round 2): its toggle
-    takes focus, opens on Enter, and the entries follow it in the tab order,
-    so they are checked there too."""
+    """The keyboard pass of the accessibility audit, on every page: there is
+    one link to the content (Issue #786), the first Tab reaches a skip link
+    that is on the screen and has a visible focus ring, Enter on it moves to
+    the content, and every entry of the navigation bar shows a focus ring that
+    passes WCAG 2.2's focus appearance contrast. At phone width the entries
+    are in the bar's menu (F158 round 2): its toggle takes focus, opens on
+    Enter, and the entries follow it in the tab order, so they are checked
+    there too."""
     violations = []
     for viewport in (DESKTOP, PHONE):
         with _context(browser, server, lambda url: None, viewport=viewport) as context:
             for name, url in _urls(site_dir, server):
                 where = f"{viewport['width']}px wide"
                 page = _open(context, url)
+                links = page.locator('a[href$="#quarto-document-content"]').count()
+                if links > 1:
+                    violations.append(
+                        Violation(
+                            "skip-link",
+                            name,
+                            f"is there {links} times, not once ({where})",
+                        )
+                    )
                 page.keyboard.press("Tab")
                 focused = page.evaluate(_FOCUSED)
                 if not focused or not focused["skipLink"]:

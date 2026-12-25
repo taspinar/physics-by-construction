@@ -127,6 +127,40 @@ def test_the_post_render_script_is_idempotent(
     assert once.count("width=") == 2
 
 
+# --- The skip link (skip-link.py) ----------------------------------------------
+
+
+def test_a_built_page_keeps_one_skip_link_ours(
+    tmp_path, monkeypatch: pytest.MonkeyPatch
+):
+    """Quarto's own skip link is taken out, whatever the order of its
+    attributes (Issue #786); a second run changes nothing."""
+    ours = '<a class="skip-link" href="#quarto-document-content">'
+    main = '<main id="quarto-document-content"><p>Text.</p></main>'
+    quarto = '<a {} href="#quarto-document-content">Skip to\nmain content</a>'
+    for number, attributes in enumerate(
+        ['id="quarto-skip-link" class="x"', 'class="x" id="quarto-skip-link"']
+    ):
+        page = tmp_path / f"{number}.html"
+        page.write_text(f'<body class="a">{quarto.format(attributes)}\n{main}</body>')
+    spec = importlib.util.spec_from_file_location(
+        "skip_link", SITE_SOURCE / "skip-link.py"
+    )
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    monkeypatch.setenv("QUARTO_PROJECT_OUTPUT_DIR", str(tmp_path))
+
+    module.main()
+    first = {page: page.read_text() for page in tmp_path.glob("*.html")}
+    module.main()
+
+    for page, text in first.items():
+        assert text.count('href="#quarto-document-content"') == 1
+        assert text.startswith(f'<body class="a">\n{ours}')
+        assert '<main id="quarto-document-content" tabindex="-1"><p>Text.' in text
+        assert page.read_text() == text
+
+
 # --- The compact header (navigation.py) ----------------------------------------
 
 

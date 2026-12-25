@@ -348,10 +348,12 @@ def _tab_reaches(page: Page, target: Locator) -> bool:
             return False
 
 
-def test_the_outcomes_are_closed_on_a_phone_and_open_everywhere_else(
-    browser: Browser, server: SiteServer
+@pytest.mark.parametrize("width", WIDTHS.values(), ids=WIDTHS)
+def test_the_outcomes_are_one_closed_line_that_the_keyboard_opens(
+    browser: Browser, server: SiteServer, width: int
 ):
-    context = browser.new_context(viewport=site_checks.PHONE)
+    """At every width (Issue #786)."""
+    context = browser.new_context(viewport={"width": width, "height": 800})
     page = context.new_page()
     page.goto(server.url + LESSON, wait_until="load")
     outcomes = page.locator(".lesson-outcomes")
@@ -363,35 +365,56 @@ def test_the_outcomes_are_closed_on_a_phone_and_open_everywhere_else(
     assert label == f"{outcomes.locator('li').count()} outcomes"
     assert control.bounding_box()["height"] > 10
     assert control.get_attribute("aria-label") == f"What you'll learn: {label}"
-    page.locator(".contents-phone summary").focus()
+    page.locator(".skip-link").focus()
     assert _tab_reaches(page, control)
+    assert control.evaluate(_RING_CUT) == []
     page.keyboard.press("Enter")
     assert entry.is_visible()
-    # Closed again and the window widened: the list stands open, without a
-    # control that would do nothing there, also for a screen reader.
-    page.keyboard.press("Enter")
-    assert not entry.is_visible()
-    page.set_viewport_size({"width": 1280, "height": 800})
-    entry.wait_for(state="visible")
-    assert not control.is_visible()
-    assert "outcomes" not in outcomes.aria_snapshot()
-    page.locator(".skip-link").focus()
-    assert not _tab_reaches(page, control)
-    page.set_viewport_size(site_checks.PHONE)
-    control.wait_for(state="visible")
+    # What the reader opened stays open when the window changes its width.
+    page.set_viewport_size({"width": 1655 - width, "height": 800})
+    assert entry.is_visible()
+    page.locator(".lesson-outcomes summary").press("Enter")
     assert not entry.is_visible()
     context.close()
 
-    context = browser.new_context(viewport=site_checks.PHONE, java_script_enabled=False)
+
+def test_the_outcomes_are_open_without_scripts(browser: Browser, server: SiteServer):
+    for width in WIDTHS.values():
+        context = browser.new_context(
+            viewport={"width": width, "height": 800}, java_script_enabled=False
+        )
+        page = context.new_page()
+        page.goto(server.url + LESSON, wait_until="load")
+        outcomes = page.locator(".lesson-outcomes")
+        assert outcomes.locator("summary").is_visible()
+        assert all(entry.is_visible() for entry in outcomes.locator("li").all())
+        context.close()
+
+
+@pytest.mark.parametrize("opened", [False, True], ids=["closed", "opened"])
+def test_a_print_has_the_outcomes_and_leaves_them_as_the_reader_had_them(
+    browser: Browser, server: SiteServer, opened: bool
+):
+    """A real print, to PDF: the list is open and laid out while the browser
+    prints, and afterwards as before (Issue #786)."""
+    context = browser.new_context(viewport=site_checks.DESKTOP)
     page = context.new_page()
     page.goto(server.url + LESSON, wait_until="load")
-    assert page.locator(".lesson-outcomes li").first.is_visible()
-    control = page.locator(".lesson-outcomes summary")
-    assert control.inner_text() == label
-    # Without the script a wide window keeps the label, clipped.
-    page.set_viewport_size({"width": 1280, "height": 800})
-    box = control.locator("span").bounding_box()
-    assert (box["width"], box["height"]) == (1, 1)
+    outcomes = page.locator(".lesson-outcomes")
+    if opened:
+        outcomes.locator("summary").click()
+    # Registered after the page's own listener, so it sees what is printed.
+    page.evaluate("""() => {
+      window.printed = [];
+      window.addEventListener("beforeprint", () => {
+        window.printed = [...document.querySelectorAll(".lesson-outcomes li")]
+          .map((entry) => entry.checkVisibility()
+            && entry.getBoundingClientRect().height > 0);
+      });
+    }""")
+    page.pdf()
+    assert page.evaluate("window.printed") == [True] * outcomes.locator("li").count()
+    assert outcomes.locator("li").first.is_visible() is opened
     context.close()
 
 
