@@ -9,6 +9,8 @@ import pytest
 from support.experiments import assert_the_page_and_the_results_agree, run_entry_point
 from support.figures import assert_cell_declared, dataset_figures
 
+from pbc.authoring.tables import is_numeric_console_block
+
 MODULE = "pbc.mechanics.experiments.gravitational_wave_strain"
 PAGE = "mechanics/11-gravitational-wave-strain"
 
@@ -74,11 +76,12 @@ def test_the_exercises_band_leaves_the_spread_of_the_table(results):
     # The exercise and its solution say so (Issue #791, row M16-8.1).
     _, found = results
     text = found["outputs"]["another-band"]
-    low, high = map(float, re.search(r"([\d.]+) to ([\d.]+) solar", text).groups())
+    assert not is_numeric_console_block(text)
+    low, high = (float(found["numbers"][f"spread-{end}"]) for end in ("low", "high"))
     mass = float(re.search(r"Hz: ([\d.]+) solar masses", text).group(1))
 
     assert mass < low < high
-    assert round(mass) == 34 and round(high) == 42
+    assert round(mass) == 34 and high == 42
     assert float(found["numbers"]["published-detector"]) < mass
     assert "at the end of the search: no" in text
     enters = float(re.search(r"at (-?\d+) ms", text).group(1))

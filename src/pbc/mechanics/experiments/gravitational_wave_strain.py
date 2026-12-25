@@ -553,9 +553,8 @@ def draw_profile(primary, published_detector) -> Figure:
     return finish(fig)
 
 
-def another_band(strains, seg, corr, spread):
-    """Exercise 1: the fit with the lower edge of the band raised to 50 Hz,
-    against the spread of the table."""
+def another_band(strains, seg, corr):
+    """Exercise 1: the fit with the lower edge of the band raised to 50 Hz."""
     band = (50.0, 350.0)
     result, _, _ = analyse(
         strains, seg, corr, band, PRIMARY_WINDOW, step=2.0, span=(26.0, 48.0)
@@ -563,7 +562,6 @@ def another_band(strains, seg, corr, spread):
     times = np.linspace(*PRIMARY_WINDOW, 2001)
     frequency = chirp.chirp_frequency(times, result.mc, result.t_c)
     enters = times[np.argmax(frequency > band[0])]
-    print(f"spread of the table: {spread[0]:.1f} to {spread[1]:.1f} solar masses")
     print(f"band {band[0]:g} to {band[1]:g} Hz: {result.mc:.1f} solar masses")
     print("at the end of the search:", "yes" if result.at_edge else "no")
     print(f"reduced chi-square: {result.reduced_chi2:.2f}")
@@ -685,7 +683,7 @@ def run() -> Experiment:
         provenance=PROFILE,
     )
     with experiment.capture("another-band"):
-        other = another_band(strains, seg, corr, spread)
+        other = another_band(strains, seg, corr)
     experiment.number("another-band-mass", other.mc, ".0f")
     experiment.number("published-source", PUBLISHED_CHIRP_MASS_SOURCE)
     experiment.number("published-redshift", PUBLISHED_REDSHIFT)

@@ -654,8 +654,9 @@ excerpt(experiment.another_band)
 print(result.output("another-band"), end="")
 ```
 
-The result leaves the spread, on the side of the published value. Nothing in
-the fit itself warns of it: the search did not run into its end, and the
+The result leaves the spread of the table, `{python} result["spread-low"]` to
+`{python} result["spread-high"]` solar masses, on the side of the published value.
+Nothing in the fit itself warns of it: the search did not run into its end, and the
 reduced chi-square is near one. But the fitted chirp is inside the band for
 only the last eighth of the window, hardly more than one oscillation, so the
 mass now rests on the end of the chirp and the slow part before it hardly
