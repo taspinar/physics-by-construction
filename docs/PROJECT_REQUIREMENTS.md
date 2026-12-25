@@ -2607,6 +2607,14 @@ of them changes.
       Python excerpts get the same deterministic build-time syntax
       highlighting, with no runtime CDN, and copied code is never polluted
       by line numbers or annotation glyphs. Lean code is never simplified.
+
+      *Note of the owner's decision of 2026-12-25 (https://github.com/taspinar/physics-by-construction/issues/786#issuecomment-8051012810).* The key
+      outcomes of the header may stand in a closed native disclosure at
+      every screen width: a closed "What you'll learn" whose summary gives
+      the number of outcomes meets "key outcomes visible". The list opens
+      by keyboard and is complete in print and without JavaScript. The note
+      also covers the form on a phone since #720.
+
     - *Derived code on the page* (owner's answer, 2026-11-13; amends the
       UX expectation "Code shown on the site is the code that CI ran"):
       exact fragments taken automatically from the source are the

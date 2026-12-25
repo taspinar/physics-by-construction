@@ -12,11 +12,10 @@ rewrites three things on every built page:
   reader meets one of the two, and it opens without a script.
 - **The outcomes.** The list in the header's row "What you'll learn" is put in
   a native ``<details>`` that is open in the HTML, so a reader without scripts
-  has the list as before; ``site/learner/outcomes.js``, loaded right after the
-  header, closes it on a phone before the first paint. Its summary holds the
-  number of outcomes as text, so it has a label without the style sheet too;
-  it is a control of the phone layout only, and at every other width the script
-  takes it away, and without scripts the style sheet clips its label.
+  has the list; ``site/learner/outcomes.js``, loaded right after the list,
+  closes it before the first paint, at every width (Issue #786), and opens it
+  for a print. Its summary holds the number of outcomes as text, so it has a
+  label without the style sheet too.
 - **Inline mathematics and the punctuation directly after it** (Issue #730).
   A browser may break the line between an equation and the comma after it, so
   the two are put in one ``<span class="math-tail">`` that does not wrap. When

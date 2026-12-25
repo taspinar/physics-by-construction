@@ -1,5 +1,5 @@
 """The post-render script of the reading layout (site/reading.py, Issue #720)
-and the script that closes the outcomes on a phone: the second contents list,
+and the script that closes the outcomes: the second contents list,
 the disclosure around the outcomes, and the span that keeps an inline equation
 and its punctuation together (Issue #730). What a reader sees is tested on the
 built site (tests/e2e/test_reading_layout.py)."""
@@ -11,7 +11,6 @@ import pytest
 from support.paths import SITE_SOURCE
 
 SCRIPT = SITE_SOURCE / "learner" / "outcomes.js"
-STYLE = (SITE_SOURCE / "assets" / "site.css").read_text(encoding="utf-8")
 CODE = "\n".join(
     line
     for line in SCRIPT.read_text(encoding="utf-8").splitlines()
@@ -278,10 +277,11 @@ def test_the_script_rewrites_every_built_page_once(
     assert page.read_text(encoding="utf-8") == once
 
 
-def test_the_browser_script_does_one_thing_at_the_header_s_break_point():
-    (query,) = re.findall(r'matchMedia\("([^"]+)"\)', CODE)
-    assert query == "(max-width: 575.98px)"
-    assert ".lesson-outcomes > summary" in "".join(STYLE.split(f"@media {query}")[1:])
-    assert re.findall(r"addEventListener\(\"(\w+)\"", CODE) == ["change"]
+def test_the_browser_script_knows_no_width_and_listens_to_the_print_alone():
+    assert "matchMedia" not in CODE
+    assert re.findall(r"addEventListener\(\"(\w+)\"", CODE) == [
+        "beforeprint",
+        "afterprint",
+    ]
     for word in ("fetch", "import", "Storage", "cookie", "http", "innerHTML", "setT"):
         assert word not in CODE, word

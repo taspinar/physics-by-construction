@@ -1270,9 +1270,9 @@ that every item is still measured and tabbed. The post-render script
 page in the same way: a second list of the page's sections in a closed
 `<details>` after the title, shown only below 768 CSS px, where the theme
 hides the margin; the outcomes of a lesson's header in a `<details open>`
-that `site/learner/outcomes.js`, parser-blocking right after it, closes
-below 576 CSS px and whose summary it hides from there on (no request, no
-storage); and one span that does not wrap
+that `site/learner/outcomes.js`, parser-blocking right after it, closes at
+every width and opens for a print (Issue #786; no request, no storage), and
+whose summary gives their number; and one span that does not wrap
 around an inline equation and the punctuation directly after it, also when
 an inline element starts or ends between the two (Issue #730). About says who
 makes PBC, why, for whom, and how its scientific reliability is secured,
@@ -2024,7 +2024,10 @@ artifact and reproduction comparisons.
 
 **The reading experience** (U1a to U1d, F174). The lesson header keeps
 visible the title, the position in its course, difficulty and method, a
-short learner-oriented purpose, and the key outcomes; the full
+short learner-oriented purpose, and the number of key outcomes, whose list
+stands in a native disclosure that is closed at every width, opens by
+keyboard, and is complete in print and without scripts (requirements
+decision 44, note of 2026-12-25); the full
 connections, prerequisites, glossary links, and related lessons move into
 a native closed `<details>` on the same page, previous and next stay easy
 to find (and at the end of the lesson). The reproduction section keeps its

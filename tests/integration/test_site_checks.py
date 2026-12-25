@@ -1740,6 +1740,20 @@ def test_a_page_without_a_skip_link_is_reported(make_site: Site, browser: Browse
     assert "is not the first tab stop" in violations[0].detail
 
 
+def test_a_second_skip_link_is_reported(make_site: Site, browser: Browser):
+    second = (
+        '<a id="quarto-skip-link" class="visually-hidden-focusable" '
+        'href="#quarto-document-content">Skip</a>'
+    )
+    site = navigated_site(make_site, skip_link=_SKIP_LINK + second)
+
+    with served(site) as server:
+        violations = site_checks.check_keyboard_navigation(browser, server, site)
+
+    assert rules(violations) == {"skip-link"}
+    assert "2 times" in violations[0].detail
+
+
 def test_a_skip_link_target_that_cannot_take_focus_is_reported(
     make_site: Site, browser: Browser
 ):

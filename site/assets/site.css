@@ -306,43 +306,23 @@ span.not-verified-label {
 }
 
 /* The outcomes in the header (site/reading.py): a native disclosure, open in
-   the HTML. Its summary is a control of the phone layout, where
-   learner/outcomes.js closes the list; at every other width the list stands
-   open under its term, as if the disclosure were not there: the script hides
-   the summary. Without scripts it has no box of its own, so it takes no focus,
-   and its label, which repeats what the list shows, stays rendered but
-   clipped, as the short name in the header does. */
+   the HTML, which learner/outcomes.js closes at load at every width (Issue
+   #786). Its summary, the number of outcomes, opens the list. */
 .lesson-outcomes {
   margin: 0;
 }
 
-@media (min-width: 576px) {
-  .lesson-outcomes > summary {
-    display: contents;
-  }
+.lesson-outcomes > summary {
+  color: var(--pbc-link);
+  cursor: pointer;
+}
 
-  .lesson-outcomes > summary[hidden] {
-    display: none;
-  }
-
-  .lesson-outcomes-label {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    overflow: hidden;
-    clip: rect(0, 0, 0, 0);
-    white-space: nowrap;
-  }
+.lesson-outcomes[open] > ul {
+  margin: var(--pbc-space-1) 0 var(--pbc-space-2);
 }
 
 @media (max-width: 575.98px) {
-  .lesson-outcomes > summary {
-    color: var(--pbc-link);
-    cursor: pointer;
-  }
-
   .lesson-outcomes[open] > ul {
-    margin: var(--pbc-space-1) 0 var(--pbc-space-2);
     padding-left: var(--pbc-space-3);
   }
 }

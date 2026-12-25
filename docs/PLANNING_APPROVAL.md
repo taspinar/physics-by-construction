@@ -5,7 +5,7 @@ Approved at: 2026-12-12T17:44:53Z
 Planning branch: planning/current-state-and-history
 Change request: docs/changes/current-state-and-history.md
 Final review: round 4, PASS WITH MINOR FINDINGS, by claude (opus)
-Planning fingerprint: 68a2c125e3001542f7d0855c8912410cad0a744b
+Planning fingerprint: 7d79bffd73734bee153f1bf345b7ec77ed95624b
 
 Recorded by `scripts/finish-planning.sh`. The approval covers these planning
 documents. A change to the description, the requirements, a change request, or the
@@ -189,3 +189,17 @@ Suggestions of the final review round; they needed no revision round.
 - Round 1, DEFER: S1 [suggestion] Architecture still treats F129 as an active pilot after its retirement by decision 45 (c). Valid. The architecture still refers to F129 as a pilot in the coverage rows (line 2857 and the 'Teaching by construction' row), in the atelier heading (line 1058), and in the asset-class and display-form text, but the roadmap and the decision 38 note record F129 as retired. P6 does not allow these edits in this cycle. The cleanup belongs to the D3a reduction of the architecture (#676). Because MIN1 is adopted, the D3a follow-up list in the roadmap will name the F129 references too, so they are not lost.
 - Round 1, ESCALATE: S2 [suggestion] Requirements "Rules in force" cites ADR 017 decision 7 for the pull-request selection rule. The finding is right. A pull request choosing what to verify by content digest (what it changes and what depends on it) is ADR 014 decisions 1 to 4 (and 10). ADR 017 decision 7 covers the agent's local targeted run and the verification tiers. But the pointer sits in the "Rules in force" list of docs/PROJECT_REQUIREMENTS.md, and the planner may not change the approved requirements except to add notes of owner decisions. Correcting the citation (decision 30 and ADR 014, keeping ADR 017 decision 7 only for the tiers bullet) needs the owner to edit the requirements text in this change cycle.
 - Round 2, ESCALATE: S2 [suggestion] Approved requirements: the "Rules in force" list still cites ADR 017 decision 7 for the pull-request selection rule (escalated in round 1, still unresolved). Fixing the citation means editing a line of docs/PROJECT_REQUIREMENTS.md (the Capacity bullet in "Rules in force"). The planning reviser may not change the requirements. It may only add notes of owner decisions, and no owner decision exists to cite here, because this is a wrong citation, not a stale requirement. Like S2 in round 1, this stays with the owner: they can correct the citation to decision 30 and ADR 014 (decisions 1 to 4 and 10) in this cycle, or carry it to the next cycle. The planning documents (architecture, ADRs) already cite ADR 014 for selection by content digest, so the planning work is not blocked.
+
+## Amendments after the approval
+
+The review rounds above cover the planning as it was first approved. Each
+amendment below changed only the architecture or the ADRs, or added dated
+notes of decisions the owner had already taken.
+
+- 2026-12-25T02:12:57Z: before the amendment below, merged work had updated the architecture or the ADRs since the approval, each change under its own review:
+  - cf5343fb Issue 676, D3a: budgets and timeouts in one place, products.md split into its current state and a frozen history, the architecture's verification sections cut to their invariants, and the Level 1-2 corrections of the docs audit (#731) (Issue #676; review: round 3, PASS, by codex (gpt-6-luna); triage published on #676)
+  - adc900d6 F127 follow-up: the mobile presentation of lessons and introductions (version 1.0) (#777) (Issue #720; review: round 9, PASS, by codex (gpt-6-astra); triage published on #720)
+  - 721c16d0 Documentation D3b: the protected documents show the current state (#676, #721) (#780)
+  - 6ee80d26 F160 deferred rows, batch C0: number formats, data figures on a phone, figure conventions (#783) (#788)
+- 2026-12-25T02:12:57Z, feature/786-one-skip-link-folded-outcomes: Decision 44: the learning outcomes in the header may be closed at every width, and the architecture describes that form (owner, 2026-12-25, Issue 786; the owner confirmed the note and the two architecture passages by phone in the session, and Claude entered the answer on the owner's instruction) (changed: docs/PROJECT_REQUIREMENTS.md, docs/architecture.md). Approved by the project owner with `finish-planning.sh --amend`, without an independent planning review.
+  - Note: docs/PROJECT_REQUIREMENTS.md:2611: *Note of the owner's decision of 2026-12-25 (https://github.com/taspinar/physics-by-construction/issues/786#issuecomment-8051012810).* The key

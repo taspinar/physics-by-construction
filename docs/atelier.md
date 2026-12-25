@@ -209,14 +209,13 @@ kept.
   gives the first screen to the lesson (F127, part 2; Issue #720): its six
   rows stand as term and value side by side, in the small size with lines
   of 1.4, the terms in at most a third of the width, so that a long course
-  or path name takes few lines; the outcomes are one line with their number
-  that opens the list. That list is a native disclosure, open in the HTML:
-  a reader without scripts has it as before, and
-  `site/learner/outcomes.js` closes it on a phone before the first paint.
-  The number is text of the page, not CSS generated content. From 576 CSS px
-  the list stands open without a control, for a screen reader too: the
-  script hides the number, which repeats the list, and without scripts the
-  style sheet clips it. `site/reading.py` puts
+  or path name takes few lines. At every width the outcomes are one line
+  with their number that opens the list (Issue #786; on a phone since Issue
+  #720), so that the opening paragraph starts on the first screen of nearly
+  every lesson. That list is a native disclosure, open in the HTML: a reader
+  without scripts has it whole, `site/learner/outcomes.js` closes it before
+  the first paint, and it opens for a print. The number is text of the page,
+  not CSS generated content. `site/reading.py` puts
   both disclosures into the built page after the render; the text, the
   rows, and their order are F174's. The reader's progress (the completed
   status with its button) and "What to do next" end the lesson, directly
