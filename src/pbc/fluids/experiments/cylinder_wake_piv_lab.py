@@ -550,14 +550,14 @@ def draw_shedding(wake: cylinder_wake.Wake, crossing: dict) -> Figure:
             frequency = multiple * cylinder_wake.F_PUBLISHED
             (line,) = power.plot(
                 [frequency, frequency],
-                [1e-9, 1e-2],
+                [1e-9, 1e-1],
                 style,
                 color=COLOURS[1],
                 lw=LINE["model"],
                 label="published $f$" if multiple == 1 else "twice published $f$",
             )
             role(line, REFERENCE)  # a published value, drawn for comparison
-        power.set_ylim(1e-8, 5e-3)
+        power.set_ylim(1e-8, 2e-2)
         power.yaxis.set_major_locator(LogLocator(100))
         power.set_xlabel("frequency [Hz]")
         power.set_ylabel("power density [(m/s)²/Hz]")

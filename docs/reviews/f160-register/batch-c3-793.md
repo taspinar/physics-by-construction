@@ -66,14 +66,17 @@ two), `fig-calibration`, `fig-rydberg-law`. All stand in `DATA_FIGURES`, whose
 tests hold the text at 11 CSS px or more at 375 px, one column, contrast 3:1
 for every line, and no label on data.
 
-**Limits that changed**, all of them height kept free for a legend that now
-stands below the figure:
+**Limits that changed.** All but one are height kept free for a legend that
+now stands below the figure. The spectra of FL7 had their axis end below the
+highest peak of the spectrum of v, also on `main`; the owner decided on
+2026-12-25 that the whole peak shows (Issue #793):
 
 | Figure | Old | New |
 |---|---|---|
 | FL8 `fig-wall-units`, velocity, top | 40 | 32 |
 | FL8 `fig-wall-units`, residual, bottom | −0.6 | −0.3 |
 | FL7 `fig-shedding`, velocity, top | 75 | 60 |
+| FL7 `fig-shedding`, spectra, top | 0.005 | 0.02 |
 | Q7 `fig-balmer-fits`, flux, top | 1.4 times the largest pixel | the extent of the data |
 | Q7 `fig-rydberg-law`, offsets, bottom | −34 | −20 |
 
