@@ -158,8 +158,23 @@ direction the string is moving, and no loss stops it in the model.
 
 ### Dispersion from the grid
 
-A mode of the grid with wavenumber $k$ oscillates, by the calculation of the
-previous lesson, at the angular frequency
+The previous lesson found the factor $\lambda$ by which one step multiplies a
+mode of the grid with wavenumber $k$, from $\lambda + 1/\lambda = 2 -
+4C^2\sin^2(k\Delta x/2)$. Below the Courant limit that factor has modulus one,
+so it can be written $\lambda = e^{-\mathrm{i}\omega\Delta t}$: the mode turns
+by the phase $\omega\Delta t$ in one step, which is what an angular frequency
+$\omega$ means. The left side is then
+
+$$
+\begin{aligned}
+\lambda + \frac{1}{\lambda} &= 2\cos\omega\Delta t
+= 2 - 4\sin^2\frac{\omega\Delta t}{2}, \\
+\sin\frac{\omega\Delta t}{2} &= C\,\sin\frac{k\,\Delta x}{2},
+\end{aligned}
+$$
+
+where the second line compares the first with the right side of the equation
+for $\lambda$. Solved for the frequency,
 
 $$
 \omega(k) = \frac{2}{\Delta t}\,\arcsin\!\left(C\,\sin\frac{k\,\Delta x}{2}\right),
@@ -442,7 +457,7 @@ excerpt(experiment.interference_run)
 ```{python}
 #| label: fig-interference
 #| echo: false
-#| fig-cap: "The intensity on a far screen of two coherent sources, in units of the intensity of one source: the waves added one by one (solid) and the cosine-squared formula (dashed). The dashed line at two is the sum of the two intensities."
+#| fig-cap: "The intensity on a far screen of two coherent sources, in units of the intensity of one source: the waves added one by one (solid) and the cosine-squared formula (dashed). The dotted line at two is the sum of the two intensities."
 #| fig-alt: "Line plot of intensity against angle from minus point two to plus point two radians. A periodic series of bright humps reaching four and dark points reaching zero, regularly spaced. A dashed horizontal line at the value two lies in the middle between them, and a dashed curve lies on the solid curve."
 #| fig-status: simulated
 result.show("fig-interference")
@@ -581,22 +596,69 @@ largest value `{python} result["envelope-largest"]` of the envelope.
 :::
 
 ::: {.exercise}
-**Where is the first dark line?** For the two sources of the example, at what
-angle does the first dark line of the pattern lie?
+**Cells per wavelength.** How many cells must a wavelength have if the
+frequency on the grid may be at most [one per cent]{.given} too low, at a
+Courant number of [one half]{.given}? Someone wants fewer cells and makes the
+time step ten times shorter instead. Before you compute: does that help?
 
 ::: {.hint}
-The path difference is half a wavelength.
+Expand the two sines of the dispersion relation of the grid for small
+arguments, one term beyond the first.
+:::
+
+::: {.hint}
+Write the frequency as the exact $ck$ less the fraction $\varepsilon$ of it. The
+terms of the third power in $k\Delta x$ give $\varepsilon$. How does it depend on
+$C$?
 :::
 
 ::: {.solution}
+With $\omega = ck(1 - \varepsilon)$ and $q = k\Delta x$, the angle on the left
+is $(1 - \varepsilon)\,ck\Delta t/2 = (1 - \varepsilon)\,Cq/2$. Keeping the third
+powers, with $\sin z \approx z - z^3/6$,
+
+$$
+\begin{aligned}
+\frac{Cq}{2}(1 - \varepsilon) - \frac{C^3q^3}{48}
+&= \frac{Cq}{2} - \frac{Cq^3}{48}, \\
+\varepsilon &= \frac{q^2}{24}\,(1 - C^2).
+\end{aligned}
+$$
+
+A wavelength of $N$ cells has $q = 2\pi/N$, so one per cent needs about
+`{python} result["needed-estimate-half"]` cells at $C = \tfrac12$. The program
+looks for the smallest whole number with the full formula, and counts the
+frequency in a run of a mode of that wavelength:
+
 ```{python}
 #| echo: false
-excerpt(experiment.first_dark_fringe)
+excerpt(experiment, region="resolution")
 ```
 
-The first dark line is at $\sin\theta = \lambda/2d$, which is
-`{python} result["first-dark"]` rad here, and the formula gives the intensity
-`{python} result["dark-value"]` there, zero to round-off.
+```{python}
+#| echo: false
+excerpt(experiment.formula_shortfall)
+```
+
+```{python}
+#| echo: false
+excerpt(experiment.counted_shortfall)
+```
+
+```{python}
+#| label: cells-needed
+#| echo: false
+result.table("cells-needed")
+```
+
+The shorter time step does not help; it needs more cells,
+`{python} result["needed-smallest"]` instead of `{python} result["needed-half"]`.
+The errors of the two differences have opposite signs: the one in space makes
+the wave slower, the one in time makes it faster, and the longer the step, up to
+the limit at $C = 1$, the more of the first the second takes away. For
+$\Delta t \to 0$ only the error in space is left, the dispersion of the chain of
+beads, and one per cent takes `{python} result["needed-estimate-limit"]` cells by
+the estimate.
 :::
 :::
 

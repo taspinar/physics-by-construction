@@ -16,15 +16,16 @@ it as a program to write the figures and the numbers of the page:
 
 from functools import partial
 
-import matplotlib.pyplot as plt
 import numpy as np
+from matplotlib import rc_context
 from matplotlib.figure import Figure
+from matplotlib.patches import Rectangle
 
 from pbc.data import SAMPLES_DIR
 from pbc.data.adapters import reflection_series, transmission_series
 from pbc.data.figure_provenance import REFERENCE, RESIDUAL, FigureProvenance, role
 from pbc.data.fit import FitResult, fit_curve
-from pbc.data.plotting import COLOURS
+from pbc.data.plotting import COLOURS, data_panels, legend_below
 from pbc.data.reference.npl_sparameters import FILES
 from pbc.data.touchstone import Network, read_touchstone
 from pbc.electromagnetism.two_port import (
@@ -38,6 +39,7 @@ from pbc.electromagnetism.two_port import (
     reflection,
 )
 from pbc.experiment import Experiment, main
+from pbc.figure_language import INK, LINE, MUTED, figure_style, finish
 
 DATASET = "npl-onwafer-sparameters"
 PADS = ("3", "6", "10")  # the losses the pads are labelled with, dB
@@ -80,8 +82,13 @@ WIDEBAND = FigureProvenance(
     " S-parameters (_CORR files): this lesson's code, not part of the record.",
 )
 MEASURED_STYLE = {"lw": 1.6, "ls": "-"}
-MODEL_STYLE = {"lw": 1.2, "ls": "--", "color": "0.15"}
+MODEL_STYLE = {"lw": 1.2, "ls": "--", "color": INK}
 MARKERS = ("o", "s", "^")
+
+
+# The lines of a figure drawn without antialiasing: at twice the pixels of the
+# page they look the same, and the PNG is up to half as large.
+SMALLER_PNG = {"lines.antialiased": False}
 
 
 def coaxial(pad: str) -> str:
@@ -154,12 +161,12 @@ def power_table(experiment: Experiment, networks: dict[str, Network]) -> dict:
         rows,
         columns=[
             ("pad labelled", "dB", "s"),
-            ("|S21|", "", ".3f"),
-            ("|S21|^2 transmitted", "", ".3f"),
-            ("|S11|^2 reflected", "", ".4f"),
+            ("|S₂₁|", "", ".3f"),
+            ("|S₂₁|² transmitted", "", ".3f"),
+            ("|S₁₁|² reflected", "", ".4f"),
             ("absorbed", "", ".3f"),
-            ("loss, -20 log10 |S21|", "dB", ".2f"),
-            ("|S21| of the label", "", ".3f"),
+            ("loss, \N{MINUS SIGN}20 log₁₀ |S₂₁|", "dB", ".2f"),
+            ("|S₂₁| of the label", "", ".3f"),
         ],
         caption="The three coaxial sweeps, averaged over 2.5-50 GHz: the "
         "transmitted amplitude, the fractions of the incident power transmitted, "
@@ -222,7 +229,7 @@ def matched_pad_check(experiment: Experiment) -> float:
             ("loss designed", "dB", "s"),
             ("R_series", "ohm", ".2f"),
             ("R_shunt", "ohm", ".1f"),
-            ("|S11| of the network", "", "s"),
+            ("|S₁₁| of the network", "", "s"),
             ("loss of the network", "dB", ".3f"),
         ],
         caption="The resistive T pads matched to 50 ohm for the three labelled "
@@ -444,7 +451,7 @@ def beyond_the_band(networks: dict[str, Network], full: FitResult) -> dict:
 def smith_grid(ax) -> None:
     """The Smith chart's grid: circles of constant normalised resistance and
     arcs of constant normalised reactance, drawn by mapping z to Gamma."""
-    grid = {"color": "0.82", "lw": 0.6, "zorder": 0}
+    grid = {"color": "0.55", "lw": 0.6, "zorder": 0}
     for r in (0.0, 0.2, 0.5, 1.0, 2.0, 5.0):
         g = reflection(r + 1j * np.tan(np.linspace(-1.55, 1.55, 241)))
         ax.plot(g.real, g.imag, **grid)
@@ -458,117 +465,136 @@ def smith_grid(ax) -> None:
 def draw_transmission(networks: dict[str, Network], fits: dict) -> Figure:
     """|S21| and |S11| in dB of the coaxial sweeps against the fitted T
     networks, and the misfit of each fit; one legend for the three panels."""
-    fig, (top, middle, bottom) = plt.subplots(
-        3,
-        1,
-        figsize=(6.0, 5.4),
-        sharex=True,
-        constrained_layout=True,
-        gridspec_kw={"height_ratios": [1.0, 1.0, 0.9]},
-    )
-    for pad, colour, marker in zip(PADS, COLOURS, MARKERS, strict=False):
-        network = networks[coaxial(pad)]
-        transmission = transmission_series(network)
-        reflected = reflection_series(network)
-        tee = model_of(fits[pad])
-        s = tee.s(network.frequency)
-        style = {"color": colour, "marker": marker, "markevery": 19, "ms": 4}
-        (line,) = top.plot(
-            transmission.x,
-            transmission.y,
-            label=f"{pad} dB pad",
-            **style,
-            **MEASURED_STYLE,
+    with figure_style(), rc_context(SMALLER_PNG):
+        fig, (top, middle, bottom) = data_panels(2.4, 2.4, 2.2, legend=4)
+        middle.sharex(top)
+        bottom.sharex(top)
+        for pad, colour, marker in zip(PADS, COLOURS, MARKERS, strict=False):
+            network = networks[coaxial(pad)]
+            transmission = transmission_series(network)
+            reflected = reflection_series(network)
+            tee = model_of(fits[pad])
+            s = tee.s(network.frequency)
+            style = {"color": colour, "marker": marker, "markevery": 19, "ms": 4}
+            (line,) = top.plot(
+                transmission.x,
+                transmission.y,
+                label=f"{pad} dB pad",
+                **style,
+                **MEASURED_STYLE,
+            )
+            role(line, transmission.status)
+            (line,) = middle.plot(reflected.x, reflected.y, **style, **MEASURED_STYLE)
+            role(line, reflected.status)
+            (line,) = top.plot(transmission.x, amplitude_db(s[:, 1, 0]), **MODEL_STYLE)
+            role(line, "simulated")
+            (line,) = middle.plot(reflected.x, amplitude_db(s[:, 0, 0]), **MODEL_STYLE)
+            role(line, "simulated")
+            (line,) = bottom.plot(
+                transmission.x, misfit(network, tee), lw=LINE["guide"], **style
+            )
+            role(line, RESIDUAL)
+        (line,) = top.plot([], [], label="fitted T network", **MODEL_STYLE)
+        role(line, "simulated")
+        top.set_ylabel("$|S_{21}|$ [dB]")
+        top.set_title("Transmission, coaxial system")
+        top.set_ylim(-11.5, -2.0)
+        middle.set_ylabel("$|S_{11}|$ [dB]")
+        middle.set_title("Reflection at port 1 (same symbols)")
+        bottom.set_ylabel("residual misfit [1]")
+        bottom.set_xlabel("frequency [GHz]")
+        bottom.set_title(
+            "Residual: larger of $|S_{11}|$ and $|S_{21}|$,\nmodel minus measured"
         )
-        role(line, transmission.status)
-        (line,) = middle.plot(reflected.x, reflected.y, **style, **MEASURED_STYLE)
-        role(line, reflected.status)
-        (line,) = top.plot(transmission.x, amplitude_db(s[:, 1, 0]), **MODEL_STYLE)
-        role(line, "simulated")
-        (line,) = middle.plot(reflected.x, amplitude_db(s[:, 0, 0]), **MODEL_STYLE)
-        role(line, "simulated")
-        (line,) = bottom.plot(transmission.x, misfit(network, tee), lw=1.0, **style)
-        role(line, RESIDUAL)
-    (line,) = top.plot([], [], label="fitted T network", **MODEL_STYLE)
-    role(line, "simulated")
-    top.set_ylabel("|S21| [dB]")
-    top.set_title("Transmission, coaxial system")
-    top.legend(fontsize=7, loc="lower center", ncol=2)
-    top.set_ylim(-17.5, -2.0)
-    middle.set_ylabel("|S11| [dB]")
-    middle.set_title("Reflection at port 1 (same symbols)")
-    bottom.set_ylabel("residual misfit [1]")
-    bottom.set_xlabel("frequency [GHz]")
-    bottom.set_title("Residual: larger of |S11| and |S21| model - measured")
-    return fig
+        legend_below(fig, (top,))
+    return finish(fig)
 
 
 def draw_smith_chart(networks: dict[str, Network], fits: dict) -> Figure:
     """S11 of the three coaxial sweeps and of the single sweep on the centre
-    of the Smith chart, with the fitted T networks."""
-    fig, ax = plt.subplots(figsize=(5.0, 4.6), constrained_layout=True)
-    smith_grid(ax)
-    for r, x in ((1.0, 0.0), (2.0, 0.0)):
-        g = reflection(r + 1j * x)
-        ax.annotate(
-            f"r = {r:g}",
-            (g.real, g.imag),
-            xytext=(3, 3),
-            textcoords="offset points",
-            fontsize=7,
-            color="0.45",
+    of the Smith chart, with the fitted T networks; below, the part that holds
+    the coaxial sweeps, enlarged."""
+    detail = ((0.045, 0.11), (0.005, 0.055))
+    with figure_style(), rc_context(SMALLER_PNG):
+        fig, (whole, near) = data_panels(3.0, 3.5, legend=6)
+        for ax in (whole, near):
+            smith_grid(ax)
+            for pad, colour, marker in zip(PADS, COLOURS, MARKERS, strict=False):
+                network = networks[coaxial(pad)]
+                gamma = network.s[:, 0, 0]
+                (line,) = ax.plot(
+                    gamma.real,
+                    gamma.imag,
+                    color=colour,
+                    marker=marker,
+                    markevery=38,
+                    ms=4,
+                    label=f"{pad} dB pad, coaxial",
+                    **MEASURED_STYLE,
+                )
+                role(line, "calibrated")
+                model = model_of(fits[pad]).s(network.frequency)[:, 0, 0]
+                (line,) = ax.plot(
+                    model.real, model.imag, label="fitted T networks", **MODEL_STYLE
+                )
+                role(line, "simulated")
+            gamma = networks[SINGLE].s[:, 0, 0]
+            (line,) = ax.plot(
+                gamma.real,
+                gamma.imag,
+                color=COLOURS[3],
+                lw=LINE["guide"],
+                label="3 dB pad, single sweep to 220 GHz",
+            )
+            role(line, "calibrated")
+            starts = np.array([networks[coaxial(p)].s[0, 0, 0] for p in PADS])
+            (line,) = ax.plot(
+                starts.real,
+                starts.imag,
+                color=INK,
+                ls="none",
+                marker="x",
+                ms=6,
+                label="2.5 GHz, start of each sweep",
+            )
+            role(line, "calibrated")
+            ax.set_aspect("equal")
+            ax.set_xlabel("Re $S_{11}$ [1]")
+            ax.set_ylabel("Im $S_{11}$ [1]")
+        for z, words, place in (
+            (1.0, "$r$ = 1", (3, -4)),
+            (2.0, "$r$ = 2", (3, -4)),
+            (1.0 + 0.2j, "$x$ = +0.2", (12, 3)),
+            (1.0 - 0.2j, "$x$ = $-0.2$", (12, -3)),
+        ):
+            g = reflection(z)
+            whole.annotate(
+                words,
+                (g.real, g.imag),
+                xytext=place,
+                textcoords="offset points",
+                color=MUTED,
+                va="top" if place[1] < 0 else "bottom",
+            )
+        whole.set_xlim(-0.06, 0.38)
+        whole.set_ylim(-0.13, 0.13)
+        whole.set_title("Centre of the Smith chart\n(grey: constant $r$ and $x$)")
+        near.set_xlim(*detail[0])
+        near.set_ylim(*detail[1])
+        whole.add_patch(
+            Rectangle(
+                (detail[0][0], detail[1][0]),
+                np.ptp(detail[0]),
+                np.ptp(detail[1]),
+                fill=False,
+                edgecolor=INK,
+                linewidth=LINE["axis"],
+                zorder=5,
+            )
         )
-    for x in (0.2, -0.2):
-        g = reflection(1.0 + 1j * x)
-        ax.annotate(
-            f"x = {x:+g}",
-            (g.real, g.imag),
-            xytext=(3, 3),
-            textcoords="offset points",
-            fontsize=7,
-            color="0.45",
-        )
-    for pad, colour, marker in zip(PADS, COLOURS, MARKERS, strict=False):
-        network = networks[coaxial(pad)]
-        gamma = network.s[:, 0, 0]
-        (line,) = ax.plot(
-            gamma.real,
-            gamma.imag,
-            color=colour,
-            marker=marker,
-            markevery=38,
-            ms=3.5,
-            label=f"{pad} dB pad, coaxial",
-            **MEASURED_STYLE,
-        )
-        role(line, "calibrated")
-        model = model_of(fits[pad]).s(network.frequency)[:, 0, 0]
-        (line,) = ax.plot(model.real, model.imag, **MODEL_STYLE)
-        role(line, "simulated")
-    gamma = networks[SINGLE].s[:, 0, 0]
-    (line,) = ax.plot(
-        gamma.real,
-        gamma.imag,
-        color=COLOURS[3],
-        lw=0.9,
-        label="3 dB pad, single sweep to 220 GHz",
-    )
-    role(line, "calibrated")
-    starts = np.array([networks[coaxial(p)].s[0, 0, 0] for p in PADS])
-    (line,) = ax.plot(
-        starts.real, starts.imag, "kx", ms=6, label="2.5 GHz, start of each sweep"
-    )
-    role(line, "calibrated")
-    (line,) = ax.plot([], [], label="fitted T networks", **MODEL_STYLE)
-    role(line, "simulated")
-    ax.set_aspect("equal")
-    ax.set_xlim(-0.06, 0.38)
-    ax.set_ylim(-0.17, 0.13)
-    ax.set_xlabel("Re S11 [1]")
-    ax.set_ylabel("Im S11 [1]")
-    ax.set_title("Centre of the Smith chart (grey: constant r and x)")
-    ax.legend(fontsize=6.8, loc="lower right")
-    return fig
+        near.set_title("The part in the frame, enlarged")
+        legend_below(fig, (whole, near))
+    return finish(fig)
 
 
 def draw_wideband(
@@ -577,58 +603,61 @@ def draw_wideband(
     """The absorbed fraction of every file to 220 GHz, and the misfit of the
     3 dB fit against the single sweep beside the two instruments' difference."""
     single = networks[SINGLE]
-    fig, (top, bottom) = plt.subplots(
-        2, 1, figsize=(6.0, 4.6), sharex=True, constrained_layout=True
-    )
     names = [coaxial(p) for p in PADS] + [SINGLE]
-    for name, colour, line in zip(names, COLOURS, ("-", "--", "-.", ":"), strict=False):
-        network = networks[name]
-        (curve,) = top.plot(
-            network.frequency / 1e9,
-            absorbed_fraction(network.s)[:, 0],
-            color=colour,
-            ls=line,
-            lw=1.4,
-            label=name,
+    with figure_style():
+        fig, (top, bottom) = data_panels(2.6, 2.6, legend=9)
+        bottom.sharex(top)
+        for name, colour, line in zip(
+            names, COLOURS, ("-", "--", "-.", ":"), strict=False
+        ):
+            network = networks[name]
+            (curve,) = top.plot(
+                network.frequency / 1e9,
+                absorbed_fraction(network.s)[:, 0],
+                color=colour,
+                ls=line,
+                label=name,
+            )
+            # Computed from S11 and S21 of the record: processed (PR #540).
+            role(curve, "processed")
+        # A limit, drawn for comparison: a reference (Issue #531).
+        role(
+            top.axhline(0, color=INK, lw=LINE["axis"], label="lossless"),
+            REFERENCE,
         )
-        # Computed from S11 and S21 of the record: processed (PR #540).
+        top.set_ylim(-0.05, 1.0)
+        top.set_ylabel("absorbed fraction [1]")
+        top.set_title("Fraction of the power absorbed,\n$1 - |S_{11}|^2 - |S_{21}|^2$")
+        ghz = single.frequency / 1e9
+        (curve,) = bottom.plot(
+            ghz,
+            misfit(single, model_of(full)),
+            color=COLOURS[3],
+            lw=LINE["model"],
+            label="3 dB fit (2.5-50 GHz)\nagainst the single sweep",
+        )
+        role(curve, RESIDUAL)
+        coax = networks[coaxial("3")]
+        (curve,) = bottom.plot(
+            coax.frequency / 1e9,
+            compared["difference"],
+            color=MUTED,
+            lw=LINE["guide"],
+            label="single sweep minus coaxial, same pad",
+        )
         role(curve, "processed")
-    # A limit, drawn for comparison: a reference (Issue #531).
-    role(top.axhline(0, color="k", lw=0.8, label="lossless"), REFERENCE)
-    top.set_ylim(-0.05, 1.0)
-    top.set_ylabel("1 - |S11|^2 - |S21|^2 [1]")
-    top.set_title("Fraction of the power entering port 1 that is absorbed")
-    top.legend(fontsize=6.5, loc="lower left", ncol=2)
-    ghz = single.frequency / 1e9
-    (curve,) = bottom.plot(
-        ghz,
-        misfit(single, model_of(full)),
-        color=COLOURS[3],
-        lw=1.2,
-        label="3 dB fit (2.5-50 GHz) against the single sweep",
-    )
-    role(curve, RESIDUAL)
-    coax = networks[coaxial("3")]
-    (curve,) = bottom.plot(
-        coax.frequency / 1e9,
-        compared["difference"],
-        color="0.35",
-        lw=0.9,
-        label="single sweep minus coaxial, same pad",
-    )
-    role(curve, "processed")
-    role(
-        bottom.axvspan(
-            ghz[0], BAND_TOP / 1e9, color="0.9", zorder=0, label="fitted band"
-        ),
-        RESIDUAL,
-    )
-    bottom.set_yscale("log")
-    bottom.set_ylabel("residual misfit [1]")
-    bottom.set_xlabel("frequency [GHz]")
-    bottom.set_title("Misfit of the 3 dB fit, and two instruments on one pad")
-    bottom.legend(fontsize=6.5, loc="lower right")
-    return fig
+        role(
+            bottom.axvspan(
+                ghz[0], BAND_TOP / 1e9, color="0.9", zorder=0, label="fitted band"
+            ),
+            RESIDUAL,
+        )
+        bottom.set_yscale("log")
+        bottom.set_ylabel("residual misfit [1]")
+        bottom.set_xlabel("frequency [GHz]")
+        bottom.set_title("Misfit of the 3 dB fit, and two\ninstruments on one pad")
+        legend_below(fig, (top, bottom))
+    return finish(fig)
 
 
 def decibel_exercise() -> None:
@@ -650,6 +679,29 @@ def design_exercise() -> None:
     print(f"|S11|: {abs(s[0, 0, 0]):.0e}")
     print(f"normalised input impedance: {normalised_impedance(s[0, 0, 0]).real:.3f}")
     print(f"power absorbed: {absorbed_fraction(s)[0, 0]:.3f} of the incident power")
+
+
+def without_inductance_exercise(
+    experiment: Experiment, networks: dict[str, Network], fits: dict
+) -> None:
+    """Exercise 3: each coaxial file fitted again with the inductance held at
+    zero; record the rms residual of the fit with and without it."""
+    rows = []
+    for pad in PADS:
+        full = np.sqrt(np.mean(np.asarray(fits[pad].residuals) ** 2))
+        without = fit_without_inductance(networks[coaxial(pad)])
+        rows.append((f"{pad} dB", full, without))
+    experiment.table(
+        "without-inductance",
+        rows,
+        [
+            ("pad", "", "s"),
+            ("rms residual, all four values", "", ".4f"),
+            ("rms residual, L = 0", "", ".4f"),
+        ],
+        "The rms residual of the T network fitted to each coaxial file, with the "
+        "inductance fitted and with it held at zero.",
+    )
 
 
 def run() -> Experiment:
@@ -770,6 +822,7 @@ def run() -> Experiment:
         decibel_exercise()
     with experiment.capture("design-exercise"):
         design_exercise()
+    without_inductance_exercise(experiment, networks, fits)
     return experiment
 
 

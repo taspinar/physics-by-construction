@@ -146,7 +146,7 @@ def modes_run(experiment: Experiment):
         ],
         [
             ("mode", "", "d"),
-            ("analytic n c / 2L", "Hz", ".2f"),
+            ("analytic nc/(2L)", "Hz", ".2f"),
             ("simulated", "Hz", ".2f"),
             ("difference", "%", ".3f"),
         ],
@@ -355,11 +355,11 @@ def draw_interference(angle, intensity, formula) -> Figure:
     """The intensity of two sources against the angle."""
     with figure_style():
         fig, ax = plt.subplots(figsize=figsize("line"))
-        ax.plot(angle, intensity, color=FIGURE_COLOURS[0], label="waves added")
+        ax.plot(angle, intensity, color=FIGURE_COLOURS[1], label="waves added")
         ax.plot(
             angle,
             formula,
-            color=FIGURE_COLOURS[1],
+            color=FIGURE_COLOURS[0],
             linestyle="--",
             linewidth=LINE["model"],
             label="formula",
@@ -409,12 +409,66 @@ def beats():
     return total, envelope, beat_rate
 
 
-def first_dark_fringe():
-    """Exercise 3: the angle of the first dark fringe and the intensity
-    there."""
-    first_dark = np.arcsin(0.5 * wavelength / separation)
-    value = two_source_pattern(first_dark, separation=separation, wavelength=wavelength)
-    return first_dark, value
+# region: resolution
+SHORTFALL = 0.01  # the largest relative error of the frequency that is allowed
+courant_numbers = [0.5, 0.25, 0.05]
+# endregion: resolution
+
+
+def formula_shortfall(cells_per_wavelength, courant):
+    """How far the grid's frequency falls below the analytic one, relative,
+    from the dispersion relation of the scheme (in cells and c = 1)."""
+    k = 2 * np.pi / cells_per_wavelength
+    return 1.0 - numerical_angular_frequency(k, c=1.0, dx=1.0, dt=courant) / k
+
+
+def counted_shortfall(cells_per_wavelength, courant):
+    """The same, from the frequency counted in a run of the tenth mode of the
+    string over forty of its periods."""
+    n = 10
+    cells = n * cells_per_wavelength // 2
+    dx = LENGTH / cells
+    dt = courant * dx / SPEED
+    expected = string_frequency(n, length=LENGTH, c=SPEED)
+    xs = grid(LENGTH, cells)
+    run = solve(
+        np.sin(n * np.pi * xs / LENGTH),
+        np.zeros_like(xs),
+        c=SPEED,
+        dx=dx,
+        dt=dt,
+        n_steps=round(40 / expected / dt),
+    )
+    antinode = round(cells_per_wavelength / 4)
+    return 1.0 - measured_frequency(run.u[:, antinode], run.t) / expected
+
+
+def cells_needed(experiment: Experiment):
+    """Exercise 3: the fewest whole cells per wavelength with a frequency
+    error below ``SHORTFALL``, at three Courant numbers; record the table."""
+    rows = []
+    for courant in courant_numbers:
+        cells = 2
+        while formula_shortfall(cells, courant) >= SHORTFALL:
+            cells += 1
+        formula = formula_shortfall(cells, courant)
+        counted = counted_shortfall(cells, courant)
+        rows.append((courant, cells, 100 * formula, 100 * counted))
+    assert all(abs(row[2] - row[3]) < 0.01 for row in rows)
+    experiment.table(
+        "cells-needed",
+        rows,
+        [
+            ("Courant number", "", ".2f"),
+            ("cells per wavelength", "", "d"),
+            ("shortfall, formula of the grid", "%", ".2f"),
+            ("shortfall, counted in a run", "%", ".2f"),
+        ],
+        "The fewest whole cells per wavelength that keep the frequency within the "
+        "allowed error, at three Courant numbers, and how far the frequency then "
+        "falls below the analytic one.",
+    )
+    return rows
 
 
 def run() -> Experiment:
@@ -464,9 +518,12 @@ def run() -> Experiment:
     experiment.number("beat-rate", beat_rate, ".0f")
     experiment.number("beat-largest", np.max(np.abs(total)), ".2f")
     experiment.number("envelope-largest", envelope.max(), ".0f")
-    first_dark, value = first_dark_fringe()
-    experiment.number("first-dark", first_dark, ".4f")
-    experiment.number("dark-value", float(value), ".3f")
+    needed = cells_needed(experiment)
+    experiment.number("needed-half", needed[0][1], "d")
+    experiment.number("needed-smallest", needed[-1][1], "d")
+    estimate = 2 * np.pi / np.sqrt(24 * SHORTFALL)
+    experiment.number("needed-estimate-half", estimate * np.sqrt(0.75), ".1f")
+    experiment.number("needed-estimate-limit", estimate, ".1f")
     return experiment
 
 

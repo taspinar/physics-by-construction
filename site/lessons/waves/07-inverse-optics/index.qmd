@@ -243,7 +243,7 @@ from the same expected counts.
 
 ```{python}
 #| echo: false
-excerpt(experiment.pulls_run, lines=(5, 27), digest="4c0599a9de75")
+excerpt(experiment.pulls_run, lines=(5, 28), digest="fd1637958247")
 ```
 
 ```{python}
@@ -255,8 +255,8 @@ result.table("pulls-run")
 ```{python}
 #| label: fig-pulls
 #| echo: false
-#| fig-cap: "The pulls of the width and of the separation, the error of each estimate over its standard error (dimensionless), over many independent synthetic data sets, as histograms of the probability density per unit pull (dimensionless) on a pull axis from minus four to four, against the unit normal distribution they follow if the fit is unbiased and its errors honest."
-#| fig-alt: "Two histograms of the probability density per unit pull, dimensionless, against the pull, the dimensionless error over the standard error, from minus four to four, one for the width and one, hatched, for the separation. Each is bell-shaped and centred on zero, and a dashed unit normal curve follows the bars closely."
+#| fig-cap: "The pulls of the four fitted parameters, the error of each estimate over its standard error, over many independent synthetic data sets, as histograms against the unit normal distribution they follow if the fit is unbiased and its errors honest. Those of the width, the separation, and the amplitude do. Those of the background have the same spread and lie to the right: its estimate is too high."
+#| fig-alt: "Four stacked histograms of the probability density per unit pull against the pull, from minus four to seven, for the width, the separation, the amplitude, and the background, each with the same dashed unit normal curve centred on zero. The first three are bell-shaped and follow the curve closely. The fourth has the same shape, but it is centred near three, and hardly any of it lies below zero."
 #| fig-status: simulated
 result.show("fig-pulls")
 ```
@@ -271,14 +271,47 @@ source_link(experiment.draw_pulls, figure=True)
 excerpt(experiment.model_bias)
 ```
 
-[Over many independent synthetic data sets the pulls of the width and of the
-separation have a mean within four standard errors of zero and a spread
-within four standard errors of one: the fit is unbiased at that precision and
-its stated errors match its scatter.]{.claim type="numerically-verified"
+[Over many independent synthetic data sets the pulls of the width, of the
+separation, and of the amplitude have a mean within four standard errors of zero
+and a spread within four standard errors of one: for these three the fit is
+unbiased at that precision and its stated errors match its scatter. The pulls of
+the background have the spread but not the mean: its estimate is too
+high.]{.claim type="numerically-verified"
 scope="the stated detector, light level, and geometry; Poisson noise; a fixed seed"
 evidence="pulls-run"}
 The mean chi-square per degree of freedom over the data sets is
-`{python} result["mean-chi2"]`. The difference between the generator, the exact
+`{python} result["mean-chi2"]`, so the chi-square of a single fit gives no
+warning: the mean pull of the background is `{python} result["background-pull"]`,
+and nothing in the first example showed it.
+
+The background is too high because the chi-square takes the variance of each
+pixel from the model. A term $(n - \mu)^2/\mu$ falls when $\mu$ rises, in its
+numerator if the count lies above the model and in its denominator always, and
+the fit gains a little by raising the model everywhere. How much follows from the
+derivative of a term, averaged over the noise at the true $\mu$, where
+$\langle n - \mu\rangle = 0$ and $\langle (n - \mu)^2\rangle = \mu$, and at a model
+that is higher by a small $\delta$, where to first order the first part
+becomes $2\delta/\mu$:
+
+$$
+\begin{aligned}
+\frac{\partial}{\partial\mu}\frac{(n-\mu)^2}{\mu}
+&= -\frac{2(n-\mu)}{\mu} - \frac{(n-\mu)^2}{\mu^2}, \\
+\Bigl\langle\cdots\Bigr\rangle &\approx \frac{2\delta}{\mu} - \frac{1}{\mu},
+\end{aligned}
+$$
+
+when many photons are counted. This vanishes at $\delta = \tfrac12$ in every
+pixel, whatever its $\mu$. Raising the whole model by half a photon is exactly
+what the background does, so it takes the whole shift and leaves the other
+three parameters where they are. Over the data sets the estimate of the
+background is on average `{python} result["background-shift"]` photons above
+the value used. Half a photon is little, but the average over so many pixels is
+more precise still, and in units of its standard error the shift is large. A
+fit that needs the background would keep the variances fixed while it varies
+the model, or maximise the Poisson likelihood.
+
+The difference between the generator, the exact
 sum at a finite distance, and the Fraunhofer model leaves a bias that a fit to
 the expected counts without noise shows directly: `{python} result["bias-width"]`
 standard errors in the width and `{python} result["bias-separation"]` in the separation,
@@ -364,8 +397,10 @@ of a real setup.
 For this aperture the width and the separation
 of the slits come from the fit, the separation more
 precisely, because the fringes fix it and only the envelope fixes the width.
-How sure the fit is, the pulls answer: its stated errors match its scatter
-over many data sets, so they can be trusted for data of this kind. What the
+How sure the fit is, the pulls answer: for the slits its stated errors match its
+scatter about the true values over many data sets, so they can be trusted for
+data of this kind. For the background they match the scatter but not the
+offset, which the fit makes by itself and reports nowhere. What the
 pattern cannot tell is the size in metres without the wavelength, and which
 of two unequal slits is the wider. A real image would add what the synthetic
 one leaves out, read noise, uneven pixels, and an aperture that is not quite

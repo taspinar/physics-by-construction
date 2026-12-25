@@ -47,7 +47,16 @@ from pbc.electromagnetism.waveguides import (
     phase_velocity,
 )
 from pbc.experiment import Experiment, main
-from pbc.figure_language import figsize, figure_style, finish, reference_slope
+from pbc.figure_language import (
+    DIVERGING,
+    INK,
+    LINE,
+    WIDTH,
+    figsize,
+    figure_style,
+    finish,
+    reference_slope,
+)
 from pbc.verification.estimates import fitted_order
 
 # region: guide
@@ -365,8 +374,8 @@ def draw_cutoff_convergence(spacings, errors) -> Figure:
         reference_slope(ax, h, errors[0], 2)
         ax.set_xticks(h, labels=[f"{value:.3g}" for value in h])
         ax.minorticks_off()
-        ax.set_xlabel("dx (mm)")
-        ax.set_ylabel("largest relative error of f_c")
+        ax.set_xlabel("$\\Delta x$ (mm)")
+        ax.set_ylabel("largest relative error of $f_c$")
         ax.legend(loc="upper left")
     return finish(fig, grid=True)
 
@@ -374,28 +383,34 @@ def draw_cutoff_convergence(spacings, errors) -> Figure:
 def draw_guide_field(snapshots) -> Figure:
     """E_y (the solver's E_z) in the first SHOWN_CELLS cells of the guide
     above and below the cut-off, false colour centred on zero."""
-    fig, axes = plt.subplots(2, 1, figsize=(7.2, 3.6), sharex=True)
     shown = SHOWN_CELLS
-    for ax, f in zip(axes, SHOWN, strict=True):
-        x, field = snapshots[f]
-        part = field[:shown].T
-        scale = float(np.max(np.abs(part)))
-        image = ax.imshow(
-            part / scale,
-            origin="lower",
-            extent=(0.0, 100 * x[shown], 0.0, 100 * A),
-            cmap="PuOr",
-            vmin=-1.0,
-            vmax=1.0,
-            aspect="auto",
+    with figure_style():
+        fig, axes = plt.subplots(2, 1, figsize=(WIDTH, 4.6), sharex=True)
+        for ax, f in zip(axes, SHOWN, strict=True):
+            x, field = snapshots[f]
+            part = field[:shown].T
+            scale = float(np.max(np.abs(part)))
+            image = ax.imshow(
+                part / scale,
+                origin="lower",
+                extent=(0.0, 100 * x[shown], 0.0, 100 * A),
+                cmap=DIVERGING,
+                vmin=-1.0,
+                vmax=1.0,
+                aspect="auto",
+            )
+            side = "above" if f > cutoff_frequency(1, 0, A, B) else "below"
+            ax.set_title(f"{f / 1e9:g} GHz, {side} the cut-off")
+            ax.set_ylabel("across (cm)")
+        axes[-1].set_xlabel("distance along the guide\nfrom its closed end (cm)")
+        # The colour bar under the panels, so that each keeps the full width.
+        fig.colorbar(
+            image,
+            ax=axes,
+            location="bottom",
+            label="$E_y$ / its largest value\n(false colour, zero at the centre)",
         )
-        side = "above" if f > cutoff_frequency(1, 0, A, B) else "below"
-        ax.set_title(f"{f / 1e9:g} GHz, {side} the cut-off", fontsize="medium")
-        ax.set_ylabel("across (cm)")
-    axes[-1].set_xlabel("distance along the guide from its closed end (cm)")
-    bar = fig.colorbar(image, ax=axes)
-    bar.set_label("$E_y$ / its largest value\n(false colour, zero at the centre)")
-    return fig
+    return finish(fig)
 
 
 def draw_dispersion(measured: dict) -> Figure:
@@ -436,7 +451,10 @@ def draw_dispersion(measured: dict) -> Figure:
             label=r"$\alpha$, FDTD",
         )
         ax.axvline(
-            1e-9 * f_c, color=FIGURE_COLOURS[2], linestyle=":", label="cut-off, TE10"
+            1e-9 * f_c,
+            color=FIGURE_COLOURS[2],
+            linestyle=":",
+            label=r"cut-off, TE$_{10}$",
         )
         ax.set_xlabel("frequency (GHz)")
         ax.set_ylabel(r"$\beta$ (rad/m) or $\alpha$ (Np/m)")
@@ -448,62 +466,53 @@ def draw_dispersion(measured: dict) -> Figure:
 def draw_patterns(curves: dict, arrays: dict) -> Figure:
     """Polar patterns: the two wires by superposition against the closed
     forms, and the two-element arrays across the wires."""
-    fig, (left, right) = plt.subplots(
-        1, 2, figsize=(7.2, 3.8), subplot_kw={"projection": "polar"}
-    )
-    for (name, (theta, pattern, reference)), colour, line, marker in zip(
-        curves.items(),
-        (FIGURE_COLOURS[0], FIGURE_COLOURS[1]),
-        ("-", "--"),
-        ("o", "s"),
-        strict=True,
-    ):
-        for side in (1, -1):  # the pattern is the same on both sides of the wire
-            left.plot(
-                side * theta,
-                reference,
-                color=colour,
-                linestyle=line,
-                label=f"{name}, closed form" if side == 1 else None,
-            )
-            left.plot(
-                side * theta[::30],
-                pattern[::30],
-                color=colour,
-                marker=marker,
-                linestyle="none",
-                markersize=3,
-                label=f"{name}, superposition" if side == 1 else None,
-            )
-    left.set_theta_zero_location("N")
-    left.set_theta_direction(-1)
-    left.set_title(
-        "one wire, plane through it\n(angle from the wire)", fontsize="small"
-    )
-    left.set_yticklabels([])
-    left.legend(
-        frameon=False,
-        loc="upper center",
-        bbox_to_anchor=(0.5, -0.08),
-        fontsize="x-small",
-    )
-    for (name, (phi, pattern)), colour, line in zip(
-        arrays.items(), (FIGURE_COLOURS[4], FIGURE_COLOURS[3]), ("-", "-."), strict=True
-    ):
-        right.plot(phi, pattern, color=colour, linestyle=line, label=name)
-    right.set_title(
-        "two wires, plane across them\n(angle from the line joining them)",
-        fontsize="small",
-    )
-    right.set_yticklabels([])
-    right.legend(
-        frameon=False,
-        loc="upper center",
-        bbox_to_anchor=(0.5, -0.08),
-        fontsize="x-small",
-    )
-    fig.tight_layout()
-    return fig
+    with figure_style():
+        fig, (top, bottom) = plt.subplots(
+            2, 1, figsize=(WIDTH, 9.8), subplot_kw={"projection": "polar"}
+        )
+        for (name, (theta, pattern, reference)), colour, line, marker in zip(
+            curves.items(),
+            (FIGURE_COLOURS[0], FIGURE_COLOURS[1]),
+            ("-", "--"),
+            ("o", "s"),
+            strict=True,
+        ):
+            for side in (1, -1):  # the pattern is the same on both sides of the wire
+                top.plot(
+                    side * theta,
+                    reference,
+                    color=colour,
+                    linestyle=line,
+                    linewidth=LINE["model"],
+                    label=f"{name}, closed form" if side == 1 else None,
+                )
+                top.plot(
+                    side * theta[::30],
+                    pattern[::30],
+                    color=colour,
+                    marker=marker,
+                    linestyle="none",
+                )
+        # One entry for the markers of both wires.
+        top.plot([], [], "o", color=INK, label="superposition (markers)")
+        top.set_theta_zero_location("N")
+        top.set_theta_direction(-1)
+        top.set_title("one wire, plane through it\n(angle from the wire)")
+        for (name, (phi, pattern)), colour, line in zip(
+            arrays.items(),
+            (FIGURE_COLOURS[0], FIGURE_COLOURS[1]),
+            ("-", "-."),
+            strict=True,
+        ):
+            bottom.plot(phi, pattern, color=colour, linestyle=line, label=name)
+        bottom.set_title(
+            "two wires, plane across them\n(angle from the line joining them)"
+        )
+        for ax in (top, bottom):
+            ax.set_yticklabels([])
+            ax.set_xticks(np.radians(np.arange(0, 360, 90)))
+            ax.legend(loc="upper center", bbox_to_anchor=(0.5, -0.1))
+    return finish(fig)
 
 
 def cavity(experiment: Experiment) -> None:
@@ -540,6 +549,30 @@ def evanescent_length(experiment: Experiment) -> None:
     )
 
 
+def one_way_pair(experiment: Experiment) -> None:
+    """Exercise 3: two elements a quarter of a wavelength apart on the x axis,
+    the second fed a quarter of a period late: the array factor along the
+    line and across it, over its largest value; record the table."""
+    centres = np.array([[0.0, 0.0, 0.0], [0.25 * WAVELENGTH, 0.0, 0.0]])
+    weights = [1.0, np.exp(-0.5j * np.pi)]
+    phi = np.radians([0.0, 90.0, 180.0])
+    field = np.abs(
+        array_factor(np.full(3, 0.5 * np.pi), phi, centres, weights, WAVELENGTH)
+    )
+    along, across, back = field / 2.0
+    experiment.table(
+        "one-way-pair",
+        [
+            ("along the line, first element to second", f"{along:.3f}"),
+            ("across the line", f"{across:.3f}"),
+            ("along the line, second element to first", below(back, 1e-12)),
+        ],
+        [("direction", "", ""), ("field / its largest value", "", "")],
+        "Two elements a quarter of a wavelength apart, the second fed a quarter "
+        "of a period after the first: the array factor in three directions.",
+    )
+
+
 def run() -> Experiment:
     """Everything the lesson's page shows."""
     experiment = Experiment()
@@ -555,6 +588,7 @@ def run() -> Experiment:
     experiment.figure("fig-dipole-patterns", partial(draw_patterns, curves, arrays))
     cavity(experiment)
     evanescent_length(experiment)
+    one_way_pair(experiment)
     return experiment
 
 

@@ -497,9 +497,9 @@ excerpt(experiment.point_noise)
 ```
 
 The same
-fit weighted by it, started at the fitted values, moves none of them, and
-its reduced chi-square, the last column of the residuals table, is
-[`{python} result["chi2-low"]` to `{python} result["chi2-high"]`, far above
+fit weighted by it, started at the fitted values, moves none of them.
+[Its reduced chi-square, the last column of the residuals table, is
+`{python} result["chi2-low"]` to `{python} result["chi2-high"]`, far above
 one: the residuals are not noise from one frequency to the next but a
 misfit of the model, and the fit helper warns of it.]{.claim
 type="experimentally-supported"
@@ -542,8 +542,8 @@ band is fitted.
 ```{python}
 #| label: fig-smith-chart
 #| echo: false
-#| fig-cap: "On the Smith chart the three pads sit close to the centre, a near match, slightly to the resistive side and moving into the inductive upper half with frequency; the single sweep of the 3 dB pad continues the same path to the top of its band, where it bends away."
-#| fig-alt: "A detail of the Smith chart around its centre, with grey circles of constant resistance and arcs of constant reactance, two of each labelled. Three short curves with markers start just right of the centre, on or just above the horizontal axis, marked by crosses, and climb up and to the right; dashed model curves lie on them. A thinner curve, the wide sweep of one pad, starts on top of one of them, continues up and to the right in a ragged arc, levels off, and ends turning down further to the right."
+#| fig-cap: "On the Smith chart the three pads sit close to the centre, a near match, slightly to the resistive side and moving into the inductive upper half with frequency; the single sweep of the 3 dB pad continues the same path to the top of its band, where it bends away. The lower panel enlarges the framed part of the upper one."
+#| fig-alt: "Two stacked panels. Top: the part of the Smith chart around its centre, with grey circles of constant resistance and arcs of constant reactance, two of each labelled. Three short curves lie together just right of the centre and just above the horizontal axis, inside a small frame; a thinner curve, the wide sweep of one pad, leaves the frame up and to the right in a ragged arc, levels off, and ends turning down further to the right. Bottom: the frame enlarged. Each of the three measured curves starts at a cross and climbs in ragged steps up and to the right, with a smooth dashed model curve through it; one of the three stands apart on the left, and the wide sweep runs along the middle one."
 #| fig-status: calibrated
 #| fig-dataset: npl-onwafer-sparameters
 result.show("fig-smith-chart")
@@ -710,6 +710,36 @@ print(result.output("design-exercise"), end="")
 
 The pad presents exactly the reference impedance, transmits one per cent of the power, and
 absorbs the rest.
+:::
+:::
+
+::: {.exercise}
+**The other pads without their inductance.** For the [3 dB]{.given} pad the fit
+got much worse when the inductance was held at zero. Fit the [6 dB]{.given} and
+the [10 dB]{.given} pad the same way. Does every pad need it, and in which of
+the figures above could you have seen that before fitting?
+
+::: {.hint}
+With the inductance at zero the arms are pure resistances and the delay only
+turns the phase, so the model reflects the same amplitude at every frequency.
+:::
+
+::: {.solution}
+```{python}
+#| echo: false
+excerpt(experiment.without_inductance_exercise, lines=(1, 10), digest="e91988f12edd")
+```
+
+```{python}
+#| echo: false
+result.table("without-inductance")
+```
+
+Every pad needs it: without the inductance the residual is several times
+larger for each. The middle panel of the transmission figure showed it before
+any fit. There the measured reflection of all three pads rises with
+frequency, while a network of resistances behind a delay reflects the same
+amplitude at every frequency.
 :::
 :::
 

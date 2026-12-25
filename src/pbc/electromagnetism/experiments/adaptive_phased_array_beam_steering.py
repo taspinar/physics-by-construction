@@ -46,7 +46,15 @@ from pbc.electromagnetism.arrays import (
 )
 from pbc.electromagnetism.fdtd import SPEED_OF_LIGHT
 from pbc.experiment import Experiment, main
-from pbc.figure_language import LINE, figsize, figure_style, finish
+from pbc.figure_language import (
+    LEGEND_ROW,
+    LINE,
+    TEXT,
+    WIDTH,
+    figsize,
+    figure_style,
+    finish,
+)
 
 # region: requirements
 FREQUENCY = 10e9  # Hz, the carrier
@@ -683,11 +691,14 @@ def tracking(experiment: Experiment, bits: int):
         history.append((t, receiver, placed, gain, level, realised))
     placed = [row for row in history if row[2]]
     skipped = [row for row in history if not row[2]]
+    # Every twelfth update, and the one nearest the interferer's direction.
+    nearest = min(range(STEPS), key=lambda i: abs(history[i][1] - INTERFERER))
+    rows = [history[i] for i in sorted({*range(0, STEPS, 12), nearest})]
     experiment.table(
         "tracking",
         [
             (t, np.degrees(receiver), "yes" if on else "no", gain, level)
-            for t, receiver, on, gain, level, _ in history[::12]
+            for t, receiver, on, gain, level, _ in rows
         ],
         [
             ("time", "s", ".1f"),
@@ -696,7 +707,8 @@ def tracking(experiment: Experiment, bits: int):
             ("gain toward receiver", "dB", ".2f"),
             ("interferer below receiver", "dB", ".1f"),
         ],
-        f"Every twelfth of the {STEPS} weight updates of the pass: the "
+        f"Every twelfth of the {STEPS} weight updates of the pass, and the one "
+        f"at which the receiver is nearest the interferer's direction: the "
         f"receiver's direction, whether the null was placed, the power toward "
         f"the receiver relative to an ideal equal-amplitude beam steered to "
         f"it, and the interferer's level relative to the receiver's, for one "
@@ -726,11 +738,11 @@ def draw_steered_pattern(direct, closed, nulls) -> Figure:
     every = slice(0, None, 40)
     with figure_style():
         fig, ax = plt.subplots(figsize=figsize("line", legend=4))
-        ax.plot(degrees, power, color=FIGURE_COLOURS[0], label="direct sum")
+        ax.plot(degrees, power, color=FIGURE_COLOURS[1], label="direct sum")
         ax.plot(
             degrees[every],
             db(np.maximum(closed[every] ** 2 / COUNT**2, 1e-12)),
-            color=FIGURE_COLOURS[1],
+            color=FIGURE_COLOURS[0],
             marker="o",
             markersize=3,
             linestyle="none",
@@ -871,85 +883,101 @@ def draw_quantisation(measured) -> Figure:
 def draw_tracking_sequence(frames) -> Figure:
     """Six moments of the pass: the realised array's power pattern, the
     receiver and the interferer."""
-    fig, axes = plt.subplots(2, 3, figsize=(7.2, 4.4), sharex=True, sharey=True)
     degrees = np.degrees(ANGLES)
-    for ax, (t, receiver, placed, _, _, realised) in zip(
-        axes.flat, frames, strict=True
-    ):
-        ax.plot(degrees, pattern_db(realised), color=FIGURE_COLOURS[0], linewidth=1.0)
-        ax.axvline(
-            np.degrees(receiver), color=FIGURE_COLOURS[1], linestyle="--", linewidth=1.0
+    with figure_style():
+        fig, axes = plt.subplots(
+            3, 2, figsize=(WIDTH, 5.6 + 3 * LEGEND_ROW), sharex=True, sharey=True
         )
-        ax.axvline(
-            np.degrees(INTERFERER),
-            color=FIGURE_COLOURS[3],
-            linestyle=":",
-            linewidth=1.2,
-        )
-        ax.set_title(
-            f"t = {t:.1f} s, {'null placed' if placed else 'no null'}", fontsize="small"
-        )
-        ax.set_ylim(-60, 3)
-        ax.set_xlim(-90, 90)
-    for ax in axes[-1]:
-        ax.set_xlabel("direction (deg)")
-    for ax in axes[:, 0]:
-        ax.set_ylabel("power (dB)")
-    handles = [
-        plt.Line2D([], [], color=FIGURE_COLOURS[0], label="realised pattern"),
-        plt.Line2D([], [], color=FIGURE_COLOURS[1], linestyle="--", label="receiver"),
-        plt.Line2D([], [], color=FIGURE_COLOURS[3], linestyle=":", label="interferer"),
-    ]
-    fig.legend(
-        handles=handles, loc="lower center", ncol=3, frameon=False, fontsize="small"
-    )
-    fig.tight_layout(rect=(0, 0.06, 1, 1))
-    return fig
+        for ax, (t, receiver, placed, _, _, realised) in zip(
+            axes.flat, frames, strict=True
+        ):
+            ax.plot(
+                degrees,
+                pattern_db(realised),
+                color=FIGURE_COLOURS[0],
+                linewidth=LINE["guide"],
+                label="realised pattern",
+            )
+            ax.axvline(
+                np.degrees(receiver),
+                color=FIGURE_COLOURS[1],
+                linestyle="--",
+                linewidth=LINE["model"],
+                label="receiver",
+            )
+            ax.axvline(
+                np.degrees(INTERFERER),
+                color=FIGURE_COLOURS[3],
+                linestyle=":",
+                linewidth=LINE["model"],
+                label="interferer",
+            )
+            ax.set_title(
+                f"$t$ = ${t:.1f}$ s,\n{'null placed' if placed else 'no null'}"
+            )
+            ax.set_ylim(-60, 3)
+            ax.set_xlim(-90, 90)
+            ax.set_xticks([-60, 0, 60])
+        for ax in axes[-1]:
+            ax.set_xlabel("direction (deg)")
+        fig.supylabel("power below the peak (dB)", fontsize=TEXT["label"])
+        handles, labels = axes[0, 0].get_legend_handles_labels()
+        fig.legend(handles, labels, loc="outside lower center", ncols=1)
+    return finish(fig)
 
 
 def draw_tracking_history(history) -> Figure:
     """Over the pass: the gain toward the receiver and the interferer's
     level below it, with the requirement and the steps without a null."""
-    fig, (top, bottom) = plt.subplots(2, 1, figsize=(6.4, 4.4), sharex=True)
     t = np.array([row[0] for row in history])
     skipped = np.array([not row[2] for row in history])
-    for ax in (top, bottom):
-        ax.fill_between(
-            t,
-            0,
-            1,
-            where=skipped,
-            color=FIGURE_COLOURS[2],
-            alpha=0.15,
-            transform=ax.get_xaxis_transform(),
-            label="no null (infeasible)",
+    with figure_style():
+        fig, (top, bottom) = plt.subplots(
+            2, 1, figsize=figsize("stacked", legend=4), sharex=True
         )
-    top.plot(
-        t,
-        [row[3] for row in history],
-        color=FIGURE_COLOURS[0],
-        marker="o",
-        markersize=2,
-        label="gain toward receiver",
-    )
-    top.set_ylabel("gain (dB)")
-    top.legend(frameon=False, loc="lower left", fontsize="x-small")
-    bottom.plot(
-        t,
-        [row[4] for row in history],
-        color=FIGURE_COLOURS[1],
-        marker="s",
-        markersize=2,
-        label="interferer below receiver",
-    )
-    bottom.axhline(
-        -NULL_DEPTH, color=FIGURE_COLOURS[3], linestyle="--", label="requirement"
-    )
-    bottom.set_ylabel("level (dB)")
-    bottom.set_xlabel("time from the closest approach (s)")
-    bottom.legend(frameon=False, loc="lower left", fontsize="x-small")
-    fig.tight_layout()
-    return fig
+        top.plot(
+            t,
+            [row[3] for row in history],
+            color=FIGURE_COLOURS[0],
+            linewidth=LINE["model"],
+            marker="o",
+            markersize=2.5,
+            label="gain toward the receiver",
+        )
+        top.set_ylabel("gain (dB)")
+        bottom.plot(
+            t,
+            [row[4] for row in history],
+            color=FIGURE_COLOURS[1],
+            linewidth=LINE["model"],
+            marker="s",
+            markersize=2.5,
+            label="interferer below the receiver",
+        )
+        bottom.axhline(
+            -NULL_DEPTH,
+            color=FIGURE_COLOURS[3],
+            linewidth=LINE["model"],
+            linestyle="--",
+            label="requirement",
+        )
+        for ax in (top, bottom):
+            ax.fill_between(
+                t,
+                0,
+                1,
+                where=skipped,
+                color=FIGURE_COLOURS[2],
+                alpha=0.2,
+                linewidth=0,
+                transform=ax.get_xaxis_transform(),
+                label="no null (infeasible)" if ax is bottom else None,
+            )
+        bottom.set_ylabel("level (dB)")
+        bottom.set_xlabel("time from the closest approach (s)")
+        # The legend would cover the curves: under the plot, in one column.
+        fig.legend(loc="outside lower center", ncols=1)
+    return finish(fig)
 
 
 def largest_spacing(experiment: Experiment) -> None:

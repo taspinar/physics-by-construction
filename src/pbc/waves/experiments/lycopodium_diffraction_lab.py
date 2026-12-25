@@ -18,15 +18,15 @@ numbers of the page:
 
 from functools import partial
 
-import matplotlib.pyplot as plt
 import numpy as np
+from matplotlib import rc_context
 from matplotlib.figure import Figure
 from scipy.special import jn_zeros
 
 from pbc.data import SAMPLES_DIR
 from pbc.data.adapters import luma_profile_series
 from pbc.data.figure_provenance import REFERENCE, RESIDUAL, FigureProvenance, role
-from pbc.data.plotting import COLOURS
+from pbc.data.plotting import COLOURS, data_panels, legend_below
 from pbc.data.reference.lycopodium import (
     MORPHOMETRY,
     SATURATED,
@@ -49,6 +49,7 @@ from pbc.data.reference.lycopodium import (
 )
 from pbc.data.series import Series
 from pbc.experiment import Experiment, main
+from pbc.figure_language import INK, LINE, MUTED, figure_style, finish
 from pbc.waves import halo
 
 DATASET = "lycopodium-spore-diffraction"
@@ -91,6 +92,11 @@ SCALING = FigureProvenance(
     " the ratio of the wavelengths, and its residual: this lesson's code, not"
     " part of the record.",
 )
+
+
+# The lines of a figure drawn without antialiasing: at twice the pixels of the
+# page they look the same, and the PNG is up to half as large.
+SMALLER_PNG = {"lines.antialiased": False}
 
 
 def nm(wavelength: float) -> str:
@@ -169,7 +175,7 @@ def model_check(experiment: Experiment, diameters: np.ndarray) -> dict:
         ],
         columns=[
             ("ring", "", "d"),
-            ("zero of J1 / pi", "", ".4f"),
+            ("zero of J₁, over π", "", ".4f"),
             ("one disk, dark", "", ".4f"),
             ("measured diameters, dark", "", ".4f"),
             ("measured diameters, bright", "", ".4f"),
@@ -284,7 +290,7 @@ def order_table(
         "ring-order",
         rows,
         columns=[
-            ("", "", "s"),
+            ("source", "", "s"),
             ("bright / dark", "", ".2f"),
             ("lowest over widths", "", ".2f"),
             ("highest over widths", "", ".2f"),
@@ -337,80 +343,78 @@ def draw_profiles(
     level, and the dark ring of the fold on both sides: its radius at the
     nominal smoothing width, and the range of its radius over the widths of
     the sensitivity range (an analysis sensitivity, not a statistical error)."""
-    fig, ax = plt.subplots(figsize=(5.6, 3.2), constrained_layout=True)
-    for w, p in profiles.items():
-        colour, ls, _ = STYLES[w]
-        series = luma_profile_series(p)
-        (line,) = ax.plot(
-            series.x - centre(p),
-            series.y,
-            color=colour,
-            ls=ls,
-            lw=0.7,
-            # The trace is speckle from sample to sample: without antialiasing
-            # its PNG is a third smaller and looks the same at screen size.
-            antialiased=False,
-            label=f"{nm(w)}, measured",
-        )
-        role(line, series.status)
-        low, high = ranges[w]
-        for sign in (-1, 1):
-            ax.axvline(sign * radii[w], color=colour, ls=":", lw=1.0)
-            ax.axvspan(
-                sign * low,
-                sign * high,
+    with figure_style():
+        fig, (ax,) = data_panels(3.2, legend=3)
+        for w, p in profiles.items():
+            colour, ls, _ = STYLES[w]
+            series = luma_profile_series(p)
+            (line,) = ax.plot(
+                series.x - centre(p),
+                series.y,
                 color=colour,
-                alpha=0.2,
-                lw=0,
+                ls=ls,
+                lw=0.7,
+                # The trace is speckle from sample to sample: without antialiasing
+                # its PNG is a third smaller and looks the same at screen size.
+                antialiased=False,
+                label=f"{nm(w)}, measured",
             )
-    role(
-        ax.axhline(
-            SATURATED,
-            color="0.35",
-            lw=0.8,
-            label=f"saturated: luma {SATURATED:.0f} and up",
-        ),
-        REFERENCE,  # the camera's threshold, drawn for comparison (Issue #531)
-    )
-    ax.set_xlim(-45, 45)
-    ax.set_ylim(0, 300)
-    ax.set_xlabel("x minus the centre [unit of the record, not stated]")
-    ax.set_ylabel("luma [0-255, camera brightness]")
-    ax.set_title(
-        "The two line profiles; dotted: the dark ring of the fold;\n"
-        "band: its range over the smoothing widths, a sensitivity, not an error",
-        fontsize=9,
-    )
-    ax.legend(fontsize=7, loc="upper right")
-    return fig
+            role(line, series.status)
+            low, high = ranges[w]
+            for sign in (-1, 1):
+                ax.axvline(sign * radii[w], color=colour, ls=":", lw=LINE["guide"])
+                ax.axvspan(
+                    sign * low,
+                    sign * high,
+                    color=colour,
+                    alpha=0.2,
+                    lw=0,
+                )
+        role(
+            ax.axhline(
+                SATURATED,
+                color=INK,
+                lw=LINE["axis"],
+                label=f"saturated: luma {SATURATED:.0f} and up",
+            ),
+            REFERENCE,  # the camera's threshold, drawn for comparison (Issue #531)
+        )
+        ax.set_xlim(-45, 45)
+        ax.set_ylim(0, 270)
+        ax.set_xlabel("$x$ minus the centre\n[unit of the record, not stated]")
+        ax.set_ylabel("luma\n[0-255, camera brightness]")
+        ax.set_title("The two line profiles;\ndotted: the dark ring of the fold")
+        legend_below(fig, (ax,))
+    return finish(fig)
 
 
 def draw_diameters(tables: dict) -> Figure:
     """Histograms of the diameters of whole spores at both magnifications."""
-    fig, ax = plt.subplots(figsize=(5.4, 2.8), constrained_layout=True)
     bins = np.arange(15.0, 52.0, 1.5)
-    for (name, table), colour, ls in zip(
-        tables.items(), (COLOURS[2], COLOURS[3]), ("-", "--"), strict=True
-    ):
-        spores = whole_spores(table)
-        _, _, patches = ax.hist(
-            spores,
-            bins=bins,
-            density=True,
-            histtype="step",
-            color=colour,
-            ls=ls,
-            lw=1.3,
-            label=f"{name}, {spores.size} whole spores, measured",
-        )
-        for patch in patches:
-            role(patch, "processed")
-    ax.set_xlabel("diameter of the circle of equal area d [um]")
-    ax.set_ylabel("fraction per um [1/um]")
-    ax.set_title("Microscope diameters of whole spores (d > 15 um)", fontsize=10)
-    ax.set_ylim(0, 0.3)
-    ax.legend(fontsize=7, loc="upper right")
-    return fig
+    with figure_style():
+        fig, (ax,) = data_panels(2.8, legend=2)
+        for (name, table), colour, ls in zip(
+            tables.items(), (COLOURS[2], COLOURS[3]), ("-", "--"), strict=True
+        ):
+            spores = whole_spores(table)
+            _, _, patches = ax.hist(
+                spores,
+                bins=bins,
+                density=True,
+                histtype="step",
+                color=colour,
+                ls=ls,
+                lw=LINE["model"],
+                label=f"$\\times${name.lstrip('x')}, {spores.size} whole spores, "
+                "measured",
+            )
+            for patch in patches:
+                role(patch, "processed")
+        ax.set_xlabel("diameter of the circle of\nequal area $d$ [µm]")
+        ax.set_ylabel("fraction per µm [1/µm]")
+        ax.set_title("Microscope diameters of\nwhole spores ($d$ > 15 µm)")
+        legend_below(fig, (ax,))
+    return finish(fig)
 
 
 def draw_halo_model(diameters: np.ndarray, minima) -> Figure:
@@ -420,137 +424,133 @@ def draw_halo_model(diameters: np.ndarray, minima) -> Figure:
     u = np.linspace(0.0, 4.0, 801)
     one = halo.halo(u / mean, [mean])
     many = halo.halo(u / mean, diameters)
-    fig, ax = plt.subplots(figsize=(5.4, 3.0), constrained_layout=True)
-    (line,) = ax.plot(
-        u,
-        one,
-        color=COLOURS[4],
-        ls=":",
-        lw=1.3,
-        label="one disk of the mean diameter (Airy)",
-    )
-    role(line, "simulated")
-    (line,) = ax.plot(
-        u,
-        many,
-        color=COLOURS[0],
-        ls="--",
-        lw=1.3,
-        label=f"halo of the {diameters.size} measured diameters",
-    )
-    role(line, "simulated")
-    (line,) = ax.plot(
-        mean * minima,
-        halo.halo(minima, diameters),
-        ls="none",
-        marker="v",
-        ms=6,
-        color=COLOURS[0],
-        label="its dark rings",
-    )
-    role(line, "simulated")
-    ax.set_yscale("log")
-    # Room above the curves for the legend.
-    ax.set_ylim(1e-5, 10)
-    ax.set_xlim(0, 4)
-    ax.set_xlabel("q times the mean diameter, d sin(theta) / lambda [1]")
-    ax.set_ylabel("intensity / centre [1]")
-    ax.set_title("The halo of the measured diameters (log scale)", fontsize=10)
-    ax.legend(fontsize=7, loc="upper right")
-    return fig
+    with figure_style(), rc_context(SMALLER_PNG):
+        fig, (ax,) = data_panels(3.0, legend=3)
+        (line,) = ax.plot(
+            u,
+            one,
+            color=COLOURS[1],
+            ls=":",
+            lw=LINE["model"],
+            label="one disk of the mean diameter (Airy)",
+        )
+        role(line, "simulated")
+        (line,) = ax.plot(
+            u,
+            many,
+            color=COLOURS[0],
+            ls="--",
+            lw=LINE["model"],
+            label=f"halo of the {diameters.size} measured diameters",
+        )
+        role(line, "simulated")
+        (line,) = ax.plot(
+            mean * minima,
+            halo.halo(minima, diameters),
+            ls="none",
+            marker="v",
+            ms=6,
+            color=COLOURS[0],
+            label="its dark rings",
+        )
+        role(line, "simulated")
+        ax.set_yscale("log")
+        ax.set_ylim(1e-5, 2)
+        ax.set_xlim(0, 4)
+        ax.set_xlabel("$q$ times the mean diameter,\n$d\\,\\sin\\theta/\\lambda$ [1]")
+        ax.set_ylabel("intensity / centre [1]")
+        ax.set_title("The halo of the measured\ndiameters (log scale)")
+        legend_below(fig, (ax,))
+    return finish(fig)
 
 
 def draw_scaling(
     profiles: dict[float, Profile], radii: dict[float, np.ndarray], predicted: float
 ) -> Figure:
     """The folded profiles on radius over wavelength with their dark rings;
-    the ratio of the radii at each width against the prediction set by the
-    two wavelengths alone, and its residual."""
-    fig = plt.figure(figsize=(6.0, 3.6), constrained_layout=True)
-    grid = fig.add_gridspec(2, 2, width_ratios=[1.35, 1.0], height_ratios=[1.3, 1.0])
-    ax_fold = fig.add_subplot(grid[:, 0])
-    ax_ratio = fig.add_subplot(grid[0, 1])
-    ax_res = fig.add_subplot(grid[1, 1], sharex=ax_ratio)
+    below, the ratio of the radii at each width against the prediction set by
+    the two wavelengths alone, and its residual."""
     nominal = WIDTHS.index(WIDTH)
-    for w, p in profiles.items():
-        colour, ls, _ = STYLES[w]
-        r, luma = folded(p, centre(p))
-        fold = Series(
-            x=r,
-            y=luma,
-            artifact="processed-measured",
-            x_name="radius",
-            x_unit="unit of x",
-            y_name="luma",
-            y_unit="0-255",
-            steps=("folded about the centre of symmetry",),
-        )
-        # The moving average of the analysis: WIDTH in x, an odd count of samples.
-        smoothed = fold.smooth(max(3, round(WIDTH / (r[1] - r[0])) | 1))
-        keep = r / w <= 60
-        (line,) = ax_fold.plot(
-            r[keep] / w,
-            smoothed.y[keep],
-            color=colour,
-            ls=ls,
-            lw=1.1,
-            label=f"{nm(w)}, folded, moving average {WIDTH:g}",
-        )
-        role(line, smoothed.status)
-        ax_fold.axvline(radii[w][nominal] / w, color=colour, ls=":", lw=1.0)
-    ax_fold.set_xlim(0, 60)
-    ax_fold.set_ylim(0, 300)
-    ax_fold.set_xlabel("radius / wavelength [unit of x per um]")
-    ax_fold.set_ylabel("luma [0-255, camera brightness]")
-    ax_fold.set_title("Folded profiles; dotted: dark rings", fontsize=10)
-    ax_fold.legend(fontsize=6.5, loc="upper right")
+    guide = LINE["guide"]
+    with figure_style(), rc_context(SMALLER_PNG):
+        fig, (ax_fold, ax_ratio, ax_res) = data_panels(2.7, 2.0, 1.7, legend=7)
+        ax_res.sharex(ax_ratio)
+        for w, p in profiles.items():
+            colour, ls, _ = STYLES[w]
+            r, luma = folded(p, centre(p))
+            fold = Series(
+                x=r,
+                y=luma,
+                artifact="processed-measured",
+                x_name="radius",
+                x_unit="unit of x",
+                y_name="luma",
+                y_unit="0-255",
+                steps=("folded about the centre of symmetry",),
+            )
+            # The moving average of the analysis: WIDTH in x, an odd count of samples.
+            smoothed = fold.smooth(max(3, round(WIDTH / (r[1] - r[0])) | 1))
+            keep = r / w <= 60
+            (line,) = ax_fold.plot(
+                r[keep] / w,
+                smoothed.y[keep],
+                color=colour,
+                ls=ls,
+                lw=LINE["model"],
+                label=f"{nm(w)}, folded,\nmoving average {WIDTH:g}",
+            )
+            role(line, smoothed.status)
+            ax_fold.axvline(radii[w][nominal] / w, color=colour, ls=":", lw=guide)
+        ax_fold.set_xlim(0, 60)
+        ax_fold.set_ylim(0, 270)
+        ax_fold.set_xlabel("radius / wavelength [unit of $x$ per µm]")
+        ax_fold.set_ylabel("luma [0-255,\ncamera brightness]")
+        ax_fold.set_title("Folded profiles; dotted: dark rings")
 
-    widths = np.array(WIDTHS)
-    ratios = radii[VIOLET] / radii[RED]
-    ends = np.array([0.3, 2.2])
-    (line,) = ax_ratio.plot(
-        ends,
-        [predicted, predicted],
-        color="0.2",
-        ls="--",
-        lw=1.1,
-        label="prediction: 405 / 632.8, no fit",
-    )
-    role(line, "simulated")
-    (line,) = ax_ratio.plot(
-        widths,
-        ratios,
-        ls="none",
-        marker="o",
-        ms=5,
-        color=COLOURS[2],
-        label="measured ratio",
-    )
-    role(line, "processed")
-    ax_ratio.set_xlim(*ends)
-    ax_ratio.set_ylim(0.58, 0.72)
-    ax_ratio.set_ylabel("ratio [1]")
-    ax_ratio.set_title("Ratio r(405) / r(632.8)", fontsize=10)
-    ax_ratio.legend(fontsize=6.5, loc="lower right")
-    ax_ratio.tick_params(labelbottom=False)
-    ax_res.axhline(0, color="0.4", lw=0.8)
-    (line,) = ax_res.plot(
-        widths,
-        ratios - predicted,
-        ls="-",
-        lw=0.6,
-        marker="o",
-        ms=4,
-        color=COLOURS[2],
-        label="measured minus predicted",
-    )
-    role(line, RESIDUAL)
-    ax_res.set_ylim(-0.04, 0.06)
-    ax_res.set_xlabel("smoothing width [unit of x]")
-    ax_res.set_ylabel("residual [1]")
-    ax_res.set_title("Residual of the ratio", fontsize=10)
-    ax_res.legend(fontsize=6.5, loc="lower right")
-    return fig
+        widths = np.array(WIDTHS)
+        ratios = radii[VIOLET] / radii[RED]
+        ends = np.array([0.3, 2.2])
+        (line,) = ax_ratio.plot(
+            ends,
+            [predicted, predicted],
+            color=INK,
+            ls="--",
+            lw=LINE["model"],
+            label="prediction: 405 / 632.8, no fit",
+        )
+        role(line, "simulated")
+        (line,) = ax_ratio.plot(
+            widths,
+            ratios,
+            ls="none",
+            marker="o",
+            ms=5,
+            color=COLOURS[2],
+            label="measured ratio",
+        )
+        role(line, "processed")
+        ax_ratio.set_xlim(*ends)
+        ax_ratio.set_ylim(0.58, 0.72)
+        ax_ratio.set_ylabel("ratio [1]")
+        ax_ratio.set_title("Ratio $r$(405 nm) / $r$(632.8 nm)")
+        ax_res.axhline(0, color=MUTED, lw=LINE["axis"])
+        (line,) = ax_res.plot(
+            widths,
+            ratios - predicted,
+            ls="-",
+            lw=0.6,
+            marker="o",
+            ms=4,
+            color=COLOURS[2],
+            label="residual, measured minus predicted",
+        )
+        role(line, RESIDUAL)
+        ax_res.set_ylim(-0.04, 0.06)
+        ax_res.set_xlabel("smoothing width [unit of $x$]")
+        ax_res.set_ylabel("residual [1]")
+        ax_res.set_title("Residual of the ratio")
+        legend_below(fig, (ax_fold, ax_ratio, ax_res))
+    return finish(fig)
 
 
 # The exercises.
