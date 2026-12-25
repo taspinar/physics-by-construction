@@ -111,7 +111,7 @@ that changed. The rows BR-V-01, BR-V-02, BR-V-05 and BR-V-06 name what it did
 and stay `deferred` until C5.
 
 **Batch C5** (#795): the four method paths and Lean. Seventeen of its
-eighteen rows are `implemented`; RESEARCH-P1-G8 stays `deferred` for the
-owner's decision on the vocabulary. The rows X7, Y3, Y4 and Y5 of #785 are
+eighteen rows are `implemented`; RESEARCH-P1-G8 stays `deferred` to
+#802, the figure status the owner chose. The rows X7, Y3, Y4 and Y5 of #785 are
 added with it. [batch-c5-795.md](batch-c5-795.md) holds the calculation or
 source of every corrected statement and every executed output that changed.
