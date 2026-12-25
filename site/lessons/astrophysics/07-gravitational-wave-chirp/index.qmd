@@ -151,13 +151,19 @@ a^{-3/2}$, that is $a^2 \propto (t_c - t)^{1/2}$ and $\omega \propto
 Differentiating these powers gives the three dropped ratios in terms of
 $\varepsilon$:
 
+::: {.equation-pair}
 $$
 \frac{\ddot{(a^2)}}{4\omega^2a^2} = -\varepsilon^2,
-\qquad
+$$
+
+$$
 \frac{\dot{(a^2)}}{\omega a^2} = -2\varepsilon,
-\qquad
+$$
+
+$$
 \frac{\dot\omega}{2\omega^2} = \tfrac34\,\varepsilon ,
 $$
+:::
 
 so the bracket is $1 + \varepsilon^2 + \bigl(2 - \tfrac34\bigr)\mathrm i\,
 \varepsilon = 1 + \varepsilon^2 + \tfrac54\mathrm i\,\varepsilon$.

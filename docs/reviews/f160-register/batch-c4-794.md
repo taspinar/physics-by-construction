@@ -77,6 +77,13 @@ stands below the figure:
 | AST9 `fig-degeneracy`, reduced χ² | 0.2 to 3000 | 0.3 to 150 |
 | MAT5 `fig-pattern`, intensity | 0.06 times the smallest, 6 times the mark | 0.6 times, 8 times |
 
+`test_the_limits_of_a_data_figure_keep_its_points_in_view` holds that no
+point of a series is cut by these limits, apart from the cases it names: four
+single cadences of 4,819 above 1.002 in `fig-transit-fit` (cut on `main` as
+well), the negative speeds of the gas in `fig-mass-models`, the first rows
+below zero stress in `fig-elastic-regime`, and the later part of the lag in
+`fig-unloading`, whose title says that the panel shows its first 0.6 %.
+
 **Other changes of form.**
 
 - AST9 `fig-curves` stays one figure of five panels, one more than the "about
@@ -99,6 +106,39 @@ stands below the figure:
 
 **Exact first, computed second** (BR-V-06): AST6 `fig-waveform`, MAT4
 `fig-msd`; the new `fig-corrections` follows it.
+
+AST5 `fig-distances` runs from 0.91 to 12.4 where it ran from 0.07 to 156,
+because the distances are now divided by the Hubble law. MAT5 `fig-specimens`
+has the same limits with its axes exchanged.
+
+**Words that changed in the redrawn figures** (the units, the signs and the
+symbols apart):
+
+| Figure | Old | New |
+|---|---|---|
+| AST8 `fig-detrending` | "measured flux divided by the parabola"; "measured, quality 0, …"; "measured outside the transits, …" | the same without "measured" |
+| AST8 `fig-light-curve` | "PDCSAP flux with the pipeline's one-sigma error" | "with the pipeline's one-sigma error" |
+| AST8 `fig-mid-times` | "one standard error" | "1 std. error" |
+| AST8 `fig-transit-fit` | "Measured minus model, 6-minute bins", with a legend entry for each star | "bins minus the limb-darkened star (circles), the uniform star (squares)" |
+| AST9, all three | "Vobs, measured"; "circular speed" | "measured ± errV"; "speed" |
+| AST9 `fig-curves` | "gas, Vgas (SPARC model)"; "stars, Vdisk and Vbul at Y = 1 (SPARC model)" | "gas (SPARC)"; "stars, ϒ = 1 (SPARC)" |
+| AST9 `fig-mass-models` | titles "NGC 3198: the stars and gas fall, the curve stays flat", "DDO 154: the gas dominates the baryons"; "measured minus each fit (markers as in the key), bars ± errV" | "NGC 3198"; "DDO 154"; "measured minus fits" |
+| AST9 `fig-degeneracy` | "isothermal halo"; "NFW halo"; "halo-dominated disk"; "near-maximum disk"; title "NGC 2403: chi2/dof against Y"; "residual, chi2/dof 10.7" and "12.0" | "core"; "NFW"; "halo-dominated"; "near-maximum"; "the best halo at each ϒ"; "first fit ▲, second fit ○" |
+| MAT6 `fig-elastic-regime` | title "Residuals against stress: scatter in the window, then a bend", with a legend entry for each line | "measured minus the fitted line (dots), the lesson's line (crosses)" |
+| MAT6 `fig-unloading` | "Inelastic strain of the reversal: its first 0.6 %"; a legend entry for the lag | "The strain by which the measurement lies behind: its first 0.6 %" |
+| MAT5 `fig-pattern` | "LaB6, specimen 100a: 24 scan windows, every third hkl named" | "LaB₆, every fourth hkl named" |
+| MAT5 `fig-specimens` | "NIST's model, same method"; "displacement s refined by NIST"; "the slope follows the displacement"; "(CIF)" after the refined a | "NIST's model"; "NIST's displacement s"; "slope against displacement"; without "(CIF)" |
+
+**Two exceptions to "the measurement takes the first colour"**, kept because
+the colour there follows a series from one figure to the next:
+
+- MAT6 `fig-unloading` draws the measured unloading in the second colour, the
+  colour of that part of the test in `fig-stress-strain`, and the elastic line
+  in the first.
+- AST9 draws the measured speeds in ink in all three figures. The four colours
+  name the parts and the models of the galaxy, up to seven curves in a panel.
+
+The markers, the line styles and the legend tell the series apart in both.
 
 **Labels only** (BR-V-02), in every other figure of the two courses: q, 27β,
 ω, x, y, t and powers of ten (AST1); δ, e, α, λ/a (AST2); 4m/b, 15π/4, M☉
