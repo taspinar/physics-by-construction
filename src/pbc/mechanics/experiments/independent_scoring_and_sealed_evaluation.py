@@ -348,7 +348,7 @@ def draw_evaluator_scores(scored: Ledger, chosen: Ledger) -> Figure:
         bottom.set_xticks(
             range(len(labels)), [n.replace("told ", "told\n") for n in labels]
         )
-        bottom.set_title("spring: development, then one sealed evaluation")
+        bottom.set_title("spring: development, then sealed")
         for ax, tolerance in (
             (top, pilot.protocol().tolerance),
             (bottom, sealed.PROTOCOL.tolerance),

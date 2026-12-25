@@ -98,9 +98,15 @@ def countdown():
 
 
 def draw_countdown(tau0, times, left) -> Figure:
-    """The time left and the countdown against time."""
+    """The time left and the countdown against time, and their difference."""
     with figure_style():
-        fig, ax = plt.subplots(figsize=figsize("line", legend=2))
+        fig, (ax, below) = plt.subplots(
+            2,
+            1,
+            figsize=figsize("pair", legend=2),
+            sharex=True,
+            gridspec_kw={"height_ratios": [1.6, 1.0]},
+        )
         ax.plot(
             times,
             tau0 - times,
@@ -109,16 +115,24 @@ def draw_countdown(tau0, times, left) -> Figure:
         )
         # The countdown every fifteenth time, as open circles in ink on the
         # line, so that both series stay visible where they coincide.
+        circles = {"linestyle": "none", "marker": "o", "color": INK}
         ax.plot(
             times[::15],
             left[::15],
-            "o",
-            color=INK,
             markerfacecolor="none",
             label=r"$3\omega / (8\omega')$ of the integrated inspiral",
+            **circles,
         )
-        ax.set_xlabel("time (s)")
+        below.axhline(0.0, color=FIGURE_COLOURS[1])
+        below.plot(
+            times[::15],
+            1e9 * (left - (tau0 - times))[::15],
+            markerfacecolor="none",
+            **circles,
+        )
         ax.set_ylabel("seconds")
+        below.set_xlabel("time (s)")
+        below.set_ylabel("difference\n(nanoseconds)")
         fig.legend(loc="outside lower center", ncols=1)
     return finish(fig)
 

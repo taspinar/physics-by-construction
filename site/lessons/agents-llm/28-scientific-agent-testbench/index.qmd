@@ -40,14 +40,13 @@ result = experiment.run()
 lesson_header()
 ```
 
-The lessons of this path built an evaluation in parts: what scientific
-quality means for an agent's run, tasks whose truth the agent cannot reach,
-fair baselines, scores that only the evaluator computes, a sealed final
-evaluation, repeats with their uncertainty, and the analysis of failures and
-regressions. This capstone puts them into one program you can run on your
-own machine and turns it on one agent, and asks the question the parts
-leave open: **when an agent's run scores well, what does that number
-support, and what has to be in place before anyone may believe it?**
+An agent's run scores well, and you decide what to believe on the strength of
+that number. **What does the score support, and what has to be in place
+before anyone may believe it?** The lessons of this path supplied the parts
+of an answer, from tasks whose truth the agent cannot reach and fair
+baselines to a sealed final evaluation and the analysis of failures, and this
+capstone puts them into one program you can run on your own machine and turns
+it on one agent.
 
 The program is the *Scientific Agent Testbench*, the package
 `pbc.products.testbench` with its learner material in `products/testbench/`.

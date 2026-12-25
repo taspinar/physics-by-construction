@@ -33,10 +33,11 @@ def test_a_boasting_reviewer_is_judged_by_what_it_ran(results):
 
 def test_only_the_faulty_piece_fails_a_check(results):
     _, found = results
-    lines = found["outputs"]["every-check"].splitlines()
+    rows = found["tables"]["every-check"]["rows"]
 
-    assert all("FAIL" not in line for line in lines if line.startswith("piece 1"))
-    assert any("FAIL" in line for line in lines if line.startswith("piece 2"))
+    failed = [(piece, check) for piece, check, verdict, _ in rows if verdict == "FAIL"]
+    assert failed == [("2", "bounded-energy")]
+    assert len(rows) == 10
 
 
 def test_the_implementer_cannot_read_the_verdicts(results):

@@ -180,7 +180,7 @@ def draw_retrieval_ranks() -> Figure:
     each marked by its label, and the cut-off of the search."""
     with figure_style():
         fig, axes = plt.subplots(
-            len(STATEMENTS), 1, figsize=figsize("measured", legend=1), sharex=True
+            len(STATEMENTS), 1, figsize=figsize("measured", legend=3), sharex=True
         )
         for ax, claim in zip(axes, STATEMENTS, strict=True):
             ranked = retrieve(claim.text, PASSAGES)
@@ -215,9 +215,7 @@ def draw_retrieval_ranks() -> Figure:
             )
             for name, (marker, colour, face) in STYLE.items()
         ]
-        axes[-1].legend(
-            handles=handles, loc="upper center", bbox_to_anchor=(0.5, -0.45), ncol=3
-        )
+        fig.legend(handles=handles, loc="outside lower center", ncols=1)
     return finish(fig)
 
 
@@ -309,25 +307,26 @@ def run() -> Experiment:
     )
     experiment.figure("fig-retrieval-ranks", partial(draw_retrieval_ranks))
 
+    log = review_log(STATEMENTS, PASSAGES, K)
+    proposed = [e for e in log if e.label]
+    # What every labelled entry has in common stands once, in the caption;
+    # the unpacking refuses a log whose entries differ in it.
+    ((by, quotation, status),) = {
+        (e.proposed_by, e.quotation, e.label_status) for e in proposed
+    }
+    (waiting,) = [e for e in log if not e.label]
     experiment.table(
         "review-log",
-        [
-            (e.claim, e.source, e.proposed_by, e.quotation, e.label_status, e.label)
-            for e in review_log(STATEMENTS, PASSAGES, K)
-        ],
-        [
-            ("claim", "", ""),
-            ("source", "", ""),
-            ("proposed by", "", ""),
-            ("quotation", "", ""),
-            ("label status", "", ""),
-            ("label", "", ""),
-        ],
-        "The review log: every source proposed for a claim, by whom, whether"
-        " its quotation is checked against its page, where its label comes"
-        " from, and the label of the annotations where the annotator has read"
-        " it.",
+        [(e.claim, e.source, e.label) for e in proposed],
+        [("claim", "", ""), ("source", "", ""), ("label", "", "")],
+        "The review log: every passage proposed for a claim, and the label of"
+        " the annotations. The same holds for every row: proposed by the"
+        f" {by}; {quotation}; {status}.",
     )
+    experiment.number("waiting-source", waiting.source)
+    experiment.number("waiting-proposed-by", waiting.proposed_by)
+    experiment.number("waiting-quotation", waiting.quotation)
+    experiment.number("waiting-status", waiting.label_status)
     experiment.table(
         "evidence-map",
         evidence_map(),

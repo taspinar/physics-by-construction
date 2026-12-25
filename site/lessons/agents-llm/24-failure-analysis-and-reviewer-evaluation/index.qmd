@@ -77,7 +77,7 @@ own, applied to the same recomputed checks.
 
 Every decision on a case of known truth is one of four outcomes:
 
-| | accepted | rejected |
+| piece | accepted | rejected |
 |---|---|---|
 | **correct piece** | correct acceptance | false alarm |
 | **faulty piece** | missed error | correct rejection |
@@ -177,11 +177,16 @@ result.display("physics-run")
 result.table("ae6-sessions")
 ```
 
+The eight pieces, with the truth of each:
+
 ```{python}
 #| label: ae6-cases
 #| echo: false
 result.table("ae6-cases")
 ```
+
+The figure below shows what each session decided on each piece, and the table
+of causes after it names the wrong decisions.
 
 [Both numerics sessions missed only the explicit Euler step posing as
 symplectic Euler and raised no false alarm; the two physics sessions
@@ -189,7 +194,7 @@ agreed on `{python} result["physics-agreement"]` of the
 `{python} result["cases"]` pieces, and only the first raised a false
 alarm, on the classical Runge–Kutta method.]{.claim type="numerically-verified" scope="four
 model sessions of one model over the eight controlled pieces"
-evidence="ae6-sessions ae6-cases"} The numerics repeats agreed on
+evidence="ae6-sessions fig-review-outcomes"} The numerics repeats agreed on
 `{python} result["numerics-agreement"]` of `{python} result["cases"]`.
 Repeating the physics session changed two decisions, on the two
 fourth-order pieces, so a single session would have given either of two

@@ -350,7 +350,7 @@ def draw_discriminability(series: Mapping[str, Any]) -> Figure:
             guide = top.axhline(value, color=MUTED, ls=ls, lw=LINE["guide"], label=name)
             role(guide, REFERENCE)
         top.set_ylabel("distance [dimensionless]")
-        top.set_title("How far the coupled pair is from the RLC circuit")
+        top.set_title("Coupled pair against RLC circuit")
         for index, (name, counts) in enumerate(series["counts"].items()):
             (line,) = bottom.plot(
                 k, counts, color=COLOURS[index], ms=5.0, lw=LINE["data"],
@@ -360,8 +360,8 @@ def draw_discriminability(series: Mapping[str, Any]) -> Figure:
         bottom.set_xscale("log")
         bottom.set_ylim(-2, 42)
         bottom.set_ylabel("sessions of 40")
-        bottom.set_xlabel("coupling k [dimensionless]")
-        bottom.set_title("The outcomes of the 40 sessions at each k")
+        bottom.set_xlabel("coupling $k$ [dimensionless]")
+        bottom.set_title("Outcomes of the 40 sessions at each $k$")
         handles = top.get_legend_handles_labels()
         more = bottom.get_legend_handles_labels()
         bottom.legend(
@@ -423,7 +423,7 @@ def draw_equivalent_networks(series: Mapping[str, Any]) -> Figure:
             (line,) = bottom.loglog(
                 f, np.maximum(series[("difference", node)], FLOOR), color=colour,
                 marker=marker, ms=3.0, lw=LINE["data"],
-                label=f"|F5a - F5b| / SE, {node} node",
+                label=f"|F5a $-$ F5b| / SE, {node} node",
             )  # fmt: skip
             role(line, "simulated")
         guide = bottom.axhline(

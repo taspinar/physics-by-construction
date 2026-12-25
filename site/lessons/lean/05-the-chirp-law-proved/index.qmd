@@ -256,8 +256,8 @@ excerpt(experiment.countdown)
 ```{python}
 #| label: fig-countdown
 #| echo: false
-#| fig-cap: "The quantity 3ω/(8ω′) along an integrated inspiral (open circles), with the time left to coalescence (solid line). It follows the line of slope minus one."
-#| fig-alt: "Plot of seconds against time in seconds. A straight line of slope minus one, the time left to coalescence, falls from left to right. Open circles of the quantity from the integrated inspiral sit on the line at regular times, every circle on it."
+#| fig-cap: "The quantity 3ω/(8ω′) along an integrated inspiral (open circles), with the time left to coalescence (solid line). It follows the line of slope minus one. Below, the circles minus the line, on a scale of nanoseconds."
+#| fig-alt: "Two stacked plots against time in seconds. Top, in seconds: a straight line of slope minus one, the time left to coalescence, falls from left to right. Open circles of the quantity from the integrated inspiral sit on the line at regular times, every circle on it. Bottom, in nanoseconds: the same circles minus the line scatter on both sides of zero with no trend."
 #| fig-status: simulated
 result.show("fig-countdown")
 ```
@@ -267,7 +267,9 @@ result.show("fig-countdown")
 source_link(experiment.draw_countdown, figure=True)
 ```
 
-The fitted slope is `{python} result["slope"]`, as the theorem says. The
+The fitted slope is `{python} result["slope"]`, as the theorem says. What is
+left between the two, in the lower panel, is the error of the numerical
+integration of the inspiral. The
 theorem holds wherever the law holds. Near the end of a real inspiral the law
 stops describing the system, and the lab says where.
 

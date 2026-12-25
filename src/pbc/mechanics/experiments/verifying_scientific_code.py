@@ -94,24 +94,47 @@ def correct_steppers():
     return correct
 
 
-def verlet_findings(correct):
-    """What each check measured for velocity Verlet."""
-    for finding in correct["velocity Verlet"][0].values():
-        print(
-            f"{finding.check:18} measured {finding.measured:9.3g}"
-            f"  tolerance {finding.tolerance:7.2g}  {finding.detail}"
-        )
-        print(f"{'':18} claim: {finding.claim}")
-        print(f"{'':18} reproduce: {finding.reproduction}")
+def verlet_findings(experiment: Experiment, correct) -> None:
+    """What each check measured for velocity Verlet; record the table."""
+    experiment.table(
+        "verlet-findings",
+        [
+            (f.check, f.claim, f"{f.measured:.3g}", f"{f.tolerance:.2g}", f.detail)
+            for f in correct["velocity Verlet"][0].values()
+        ],
+        [
+            ("check", "", ""),
+            ("claim", "", ""),
+            ("measured", "", ""),
+            ("tolerance", "", ""),
+            ("evidence", "", ""),
+        ],
+        "The findings of the five checks on velocity Verlet: the claim each check"
+        " tests, the value it measured, and the tolerance.",
+    )
 
 
-def verlet_convergence():
+def verlet_convergence(experiment: Experiment) -> None:
     """The error of velocity Verlet on the oscillator for each step, with
-    the observed order."""
+    the observed order; record the table."""
     errors = [oscillator_error(lambda: verlet_step, n) for n in counts]
-    print(" steps per period   step (s)     error (m)   observed order")
-    for n, (h, e, p) in zip(counts, convergence_table(steps, errors), strict=True):
-        print(f"{n:17d}{h:11.5f}{e:14.3e}{'' if p is None else f'{p:15.2f}'}")
+    experiment.table(
+        "verlet-convergence",
+        [
+            (n, h, e, p)
+            for n, (h, e, p) in zip(
+                counts.tolist(), convergence_table(steps, errors), strict=True
+            )
+        ],
+        [
+            ("steps per period", "", ""),
+            ("time step", "s", ".5f"),
+            ("largest error", "m", ".3e"),
+            ("observed order", "", ".2f"),
+        ],
+        "The error of velocity Verlet against the exact oscillator over two"
+        " periods, and the order observed between each step and the one before.",
+    )
 
 
 def draw_verification_convergence() -> Figure:
@@ -184,15 +207,26 @@ def claimed_orders():
         )
 
 
-def report(name, build, claim):
-    findings = verify(build, claim)
+FINDING_COLUMNS = [
+    ("verdict", "", ""),
+    ("check", "", ""),
+    ("claim", "", ""),
+    ("evidence", "", ""),
+]
+
+
+def finding_rows(findings):
+    """One row per finding: the verdict, the check, the claim it tests, and
+    the evidence."""
+    return [
+        ("pass" if f.passed else "FAIL", f.check, f.claim, f.detail) for f in findings
+    ]
+
+
+def print_verdict(findings) -> None:
+    """The verdict of a report, the failed checks or that none failed, and
+    the call that reproduces each finding."""
     failed = [f.check for f in findings if not f.passed]
-    bound = "claimed" if claim.bounded_energy else "not claimed"
-    print(f"subject: {name}; claim: order {claim.order}, energy bound {bound}")
-    for f in findings:
-        print(f"  {'pass' if f.passed else 'FAIL'}  {f.check:18} {f.detail}")
-        print(f"{'':26}claim: {f.claim}")
-        print(f"{'':26}reproduce: {f.reproduction}")
     print(
         "verdict: "
         + (
@@ -201,14 +235,35 @@ def report(name, build, claim):
             else "claim supported"
         )
     )
-    print("covered: the oscillator at 50 to 800 steps per period")
-    print("not covered: nonlinear forces, velocity-dependent forces, the Kepler orbit")
+    for f in findings:
+        print(f"reproduce: {f.reproduction}")
 
 
-def report_on_equal_weights():
+def report(experiment: Experiment, name, build, claim) -> None:
+    """The report of a verification of a stepper, in the form of the
+    contract: the findings as a table, the rest as text."""
+    findings = verify(build, claim)
+    bound = "claimed" if claim.bounded_energy else "not claimed"
+    experiment.table(
+        "report-findings",
+        finding_rows(findings),
+        FINDING_COLUMNS,
+        "The findings of the report: the verdict of each check that applies, the"
+        " claim it tests, and what was measured.",
+    )
+    with experiment.capture("report"):
+        print(f"subject: {name}; claim: order {claim.order}, energy bound {bound}")
+        print_verdict(findings)
+        print("covered: the oscillator at 50 to 800 steps per period")
+        print(
+            "not covered: nonlinear forces, velocity-dependent forces, the Kepler orbit"
+        )
+
+
+def report_on_equal_weights(experiment: Experiment) -> None:
     """The worked example: the report on Runge-Kutta 4 with equal weights."""
-    rk4_equal_weights = next(g for g in GALLERY if g.name == "rk4 with equal weights")
-    report(rk4_equal_weights.name, rk4_equal_weights.build, rk4_equal_weights.claim)
+    faulty = next(g for g in GALLERY if g.name == "rk4 with equal weights")
+    report(experiment, faulty.name, faulty.build, faulty.claim)
 
 
 def margins():
@@ -235,14 +290,19 @@ def verlet_with_one_acceleration(state, acceleration, dt):
     )
 
 
-def one_acceleration():
+def one_acceleration(experiment: Experiment) -> None:
     """Exercise 2: the checks on a Verlet step that evaluates the
-    acceleration once."""
+    acceleration once; record the table."""
     findings = verify(
         lambda: verlet_with_one_acceleration, Claim(order=2, bounded_energy=True)
     )
-    for f in findings:
-        print(f"{'pass' if f.passed else 'FAIL'}  {f.check:18} {f.detail}")
+    experiment.table(
+        "one-acceleration",
+        finding_rows(findings),
+        FINDING_COLUMNS,
+        "The five checks on the stepper that uses the acceleration at the start"
+        " of the step only, claimed to be of order two with a bounded energy.",
+    )
 
 
 # --- From a model to tested code: the damped driven oscillator (SA2). ---
@@ -270,16 +330,8 @@ def reference_findings(experiment: Experiment) -> None:
     findings = verify_simulation(simulate_driven, REFERENCE_CLAIM)
     experiment.table(
         "driven-findings",
-        [
-            ("pass" if f.passed else "FAIL", f.check, f.claim, f.detail)
-            for f in findings
-        ],
-        [
-            ("verdict", "", ""),
-            ("check", "", ""),
-            ("claim", "", ""),
-            ("evidence", "", ""),
-        ],
+        finding_rows(findings),
+        FINDING_COLUMNS,
         "The four checks of the model on the reference solution, claimed to be"
         " of order four: the verdict, the claim each check tests, and what was"
         " measured against which tolerance.",
@@ -365,38 +417,37 @@ def at_unit_mass(experiment: Experiment) -> None:
     )
 
 
-def model_report(name, simulate, claim):
+def model_report(experiment: Experiment, name, simulate, claim) -> None:
     """The report of a verification of a simulation of the driven
-    oscillator, in the form of the contract."""
+    oscillator, in the form of the contract: the findings as a table, the
+    rest as text."""
     findings = verify_simulation(simulate, claim)
-    failed = [f.check for f in findings if not f.passed]
-    print(f"subject: {name}; claim: order {claim.order}")
-    for f in findings:
-        print(f"  {'pass' if f.passed else 'FAIL'}  {f.check:18} {f.detail}")
-        print(f"{'':26}claim: {f.claim}")
-        print(f"{'':26}reproduce: {f.reproduction}")
-    print(
-        "verdict: "
-        + (
-            "claim not supported by " + ", ".join(failed)
-            if failed
-            else "claim supported"
+    experiment.table(
+        "submission-findings",
+        finding_rows(findings),
+        FINDING_COLUMNS,
+        "The findings of the report on the submission: the verdict of each check"
+        " of the model, the claim it tests, and what was measured.",
+    )
+    with experiment.capture("submission-report"):
+        print(f"subject: {name}; claim: order {claim.order}")
+        print_verdict(findings)
+        print(
+            "covered: one underdamped oscillator, driven below its natural"
+            f" frequency, at {driven.COUNTS[0]} to {driven.COUNTS[-1]} steps per period"
         )
-    )
-    print(
-        "covered: one underdamped oscillator, driven below its natural"
-        f" frequency, at {driven.COUNTS[0]} to {driven.COUNTS[-1]} steps per period"
-    )
-    print(
-        "not covered: overdamped motion, driving at or above resonance,"
-        " the refusal of invalid inputs, stiff parameters"
-    )
+        print(
+            "not covered: overdamped motion, driving at or above resonance,"
+            " the refusal of invalid inputs, stiff parameters"
+        )
 
 
-def report_on_a_submission():
+def report_on_a_submission(experiment: Experiment) -> None:
     """The report on a submission that reads the driving frequency as
     cycles per second."""
-    model_report("a submitted simulate_driven", frequency_in_hertz, REFERENCE_CLAIM)
+    model_report(
+        experiment, "a submitted simulate_driven", frequency_in_hertz, REFERENCE_CLAIM
+    )
 
 
 def draw_driven_convergence() -> Figure:
@@ -545,29 +596,24 @@ def run() -> Experiment:
         list_checks()
     with experiment.capture("correct"):
         correct = correct_steppers()
-    with experiment.capture("verlet-findings"):
-        verlet_findings(correct)
-    with experiment.capture("verlet-convergence"):
-        verlet_convergence()
+    verlet_findings(experiment, correct)
+    verlet_convergence(experiment)
     experiment.figure("fig-verification-convergence", draw_verification_convergence)
     with experiment.capture("gallery"):
         gallery()
     with experiment.capture("claimed-orders"):
         claimed_orders()
-    with experiment.capture("report"):
-        report_on_equal_weights()
+    report_on_equal_weights(experiment)
     with experiment.capture("margins"):
         margins()
-    with experiment.capture("one-acceleration"):
-        one_acceleration()
+    one_acceleration(experiment)
     steppers_on_the_model(experiment)
     reference_findings(experiment)
     experiment.figure("fig-driven-limits", draw_driven_limits)
     experiment.figure("fig-driven-convergence", draw_driven_convergence)
     faulty_simulations(experiment)
     at_unit_mass(experiment)
-    with experiment.capture("submission-report"):
-        report_on_a_submission()
+    report_on_a_submission(experiment)
     return experiment
 
 

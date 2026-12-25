@@ -39,6 +39,7 @@ from pbc.discovery.benchmark import (
     Cell,
     entry,
     replay_cell,
+    shown_name,
 )
 from pbc.discovery.protocol import CONDITIONS
 from pbc.discovery.quality import (
@@ -128,7 +129,7 @@ def profile_table(experiment: Experiment, found: dict[str, Profile]) -> None:
         "ae1-profiles",
         [
             (
-                q.environment,
+                shown_name(q.environment),
                 q.who,
                 _yes(q.correct),
                 _yes(q.reasoning),
@@ -260,7 +261,7 @@ def draw_probe_information(found: dict[str, Profile]) -> Figure:
             linewidths=0.8,
             linestyles=":",
         )
-        ax.clabel(lines, fmt=lambda v: f"A t = {v:g}")
+        ax.clabel(lines, fmt=lambda v: rf"$A\,t$ = {v:g}")
         probes = found["oscillator, partial"].probes  # every spring run spent as many
         grid = grid_probe(type(world)(budget=probes)).settings
         ax.scatter(

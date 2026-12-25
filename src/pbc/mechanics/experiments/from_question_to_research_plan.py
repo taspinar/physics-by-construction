@@ -19,19 +19,18 @@ import copy
 import itertools
 from functools import partial
 
-import matplotlib.pyplot as plt
 from matplotlib.figure import Figure
 
 from pbc.agents.specification import execute as route
 from pbc.agents.specification import parse
 from pbc.authoring import FIGURE_COLOURS, diagrams
+from pbc.data.plotting import data_panels, legend_below
 from pbc.experiment import Experiment, main
 from pbc.figure_language import (
     LINE,
     MARKER,
     MUTED,
     direct_label,
-    figsize,
     figure_style,
     finish,
 )
@@ -280,13 +279,20 @@ def draw_plan_stages() -> Figure:
     return fig
 
 
+# The margin of the enlarged panels on each side of the route's bracket and the
+# predicted bound, in degrees.
+NEAR = 2.0
+
+
 def draw_plan_results(replication: PlanRecord, original: PlanRecord) -> Figure:
     """The runs of each plan: the route's, its bracket, the grid baseline,
-    the withheld test, and the predicted bound."""
+    the withheld test, and the predicted bound; below each, the same runs
+    around the maximum."""
     with figure_style():
-        fig, axes = plt.subplots(2, 1, figsize=figsize("pair", legend=2), sharex=True)
-        for ax, record, title in zip(
-            axes,
+        # A panel of all runs, and right below it the part around the maximum.
+        fig, axes = data_panels(1.9, 1.9, 1.9, 1.9, legend=3)
+        for (whole, near), record, title in zip(
+            (axes[:2], axes[2:]),
             (replication, original),
             ("replication, 25 m/s", "original, 10 m/s"),
             strict=True,
@@ -295,45 +301,62 @@ def draw_plan_results(replication: PlanRecord, original: PlanRecord) -> Figure:
                 (r for r in record.record.runs if r.stage != "check"),
                 key=lambda r: r.arguments["angle"],
             )
-            ax.plot(
-                record.grid.settings,
-                record.grid.values,
-                linestyle="none",
-                marker="s",
-                markersize=MARKER,
-                markerfacecolor="none",
-                color=MUTED,
-                label="grid baseline",
-            )
-            ax.plot(
-                [r.arguments["angle"] for r in runs],
-                [r.value for r in runs],
-                linestyle="none",
-                marker="o",
-                markersize=MARKER,
-                color=FIGURE_COLOURS[0],
-                label="route",
-            )
-            for test in record.withheld:
-                ax.plot(
-                    test.settings,
-                    test.values,
-                    linestyle="none",
-                    marker="^",
-                    markersize=MARKER,
-                    color=FIGURE_COLOURS[1],
-                    label="withheld test",
-                )
+            route = ([r.arguments["angle"] for r in runs], [r.value for r in runs])
             low, _, high = record.record.bracket
-            ax.axvspan(low, high, color=FIGURE_COLOURS[0], alpha=0.2, linewidth=0)
             bound = record_bound(record)
-            ax.axvline(bound, color=MUTED, linestyle=":", linewidth=LINE["guide"])
-            bottom, top = ax.get_ylim()
-            direct_label(ax, bound, bottom + 0.15 * (top - bottom), "bound", MUTED)
-            ax.set_ylabel("range (m)")
-            ax.set_title(title, loc="left")
+            for ax in (whole, near):
+                ax.plot(
+                    record.grid.settings,
+                    record.grid.values,
+                    linestyle="none",
+                    marker="s",
+                    markersize=MARKER,
+                    markerfacecolor="none",
+                    color=MUTED,
+                    label="grid baseline",
+                )
+                ax.plot(
+                    *route,
+                    linestyle="none",
+                    marker="o",
+                    markersize=MARKER,
+                    color=FIGURE_COLOURS[0],
+                    label="route",
+                )
+                for test in record.withheld:
+                    ax.plot(
+                        test.settings,
+                        test.values,
+                        linestyle="none",
+                        marker="^",
+                        markersize=MARKER,
+                        color=FIGURE_COLOURS[1],
+                        label="withheld test",
+                    )
+                ax.axvspan(low, high, color=FIGURE_COLOURS[0], alpha=0.2, linewidth=0)
+                ax.axvline(bound, color=MUTED, linestyle=":", linewidth=LINE["guide"])
+                ax.set_ylabel("range (m)")
+            whole.set_title(title, loc="left")
+            near.set_title("the same, around the maximum", loc="left")
+            left, right = min(low, bound) - NEAR, max(high, bound) + NEAR
+            near.set_xlim(left, right)
+            shown = [
+                value
+                for line in near.get_lines()
+                for angle, value in zip(*line.get_data(), strict=True)
+                if line.get_label() in ("grid baseline", "route", "withheld test")
+                and left <= angle <= right
+            ]
+            spread = max(shown) - min(shown)
+            near.set_ylim(min(shown) - 0.1 * spread, max(shown) + 0.35 * spread)
+            # Named on the side away from the band.
+            side = 1.0 if bound > high else -1.0
+            direct_label(
+                near, bound, max(shown) + 0.2 * spread, "bound", MUTED,
+                offset=(5.0 * side, 0.0), ha="left" if side > 0 else "right",
+            )  # fmt: skip
         axes[-1].set_xlabel("launch angle (deg)")
-        axes[-1].legend(loc="upper center", bbox_to_anchor=(0.5, -0.3), ncol=3)
+        legend_below(fig, axes)
     return finish(fig)
 
 

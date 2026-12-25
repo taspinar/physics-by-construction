@@ -350,11 +350,17 @@ Everything a search proposes is logged; nothing is accepted by the program.
 result.table("review-log")
 ```
 
+One entry of the log is not a passage of the corpus and stands apart from
+the table: "`{python} result["waiting-source"]`", proposed by
+`{python} result["waiting-proposed-by"]`. Its quotation is
+"`{python} result["waiting-quotation"]`", its label
+"`{python} result["waiting-status"]`".
+
 Each passage the search proposed has two statuses, kept apart. Its
 quotation is checked against its page by a test, a check of the text only.
 Its label is the annotator's reading, written once by the coding agent that
 wrote this page and checked by nobody else, so the log says so instead of
-calling it verified. The last entry has neither: the paper the register's own
+calling it verified. The entry apart has neither: the paper the register's own
 search turned up is waiting for a person to open it, and until then it is
 not evidence for or against anything on this page, whatever its title
 promises.

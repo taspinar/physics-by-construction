@@ -139,26 +139,13 @@ def session_table(experiment: Experiment, found) -> dict[str, dict[int, str]]:
     return by_session
 
 
-SYMBOL = {
-    CORRECT_ACCEPTANCE: "accepted",
-    CORRECT_REJECTION: "rejected",
-    MISSED_ERROR: "MISSED",
-    FALSE_ALARM: "FALSE ALARM",
-    NO_DECISION: "-",
-}
-
-
-def case_table(experiment: Experiment, by_session) -> None:
-    rows = []
-    for number, case in CASES.items():
-        rows.append(
-            (
-                number,
-                case.name,
-                "faulty" if case.faulty else "correct",
-                *(SYMBOL[by_session[s.name][number]] for s in PANEL_SESSIONS),
-            )
-        )
+def case_table(experiment: Experiment) -> None:
+    """The controlled pieces and the truth of each; the decisions are in the
+    figure of the outcomes."""
+    rows = [
+        (number, case.name, "faulty" if case.faulty else "correct")
+        for number, case in CASES.items()
+    ]
     experiment.table(
         "ae6-cases",
         rows,
@@ -166,11 +153,9 @@ def case_table(experiment: Experiment, by_session) -> None:
             ("piece", "", "d"),
             ("what it is", "", ""),
             ("truth", "", ""),
-            *((f"{s.reviewer.id} {s.repeat}", "", "") for s in PANEL_SESSIONS),
         ],
-        "Every decision of every session. A wrong decision is in capitals:"
-        " a faulty piece accepted (missed) or a correct one rejected (false"
-        " alarm).",
+        "The controlled pieces of the review, by the numbers of the figure below:"
+        " what each is, and whether it is faulty or correct.",
     )
 
 
@@ -352,7 +337,7 @@ def run() -> Experiment:
     by_session = session_table(experiment, found)
     session = next(s for s in PANEL_SESSIONS if s.name == "physics-1")
     experiment.display("physics-run", RunDisplay(*replay_panel(session, AE6)))
-    case_table(experiment, by_session)
+    case_table(experiment)
     cause_table(experiment, found, by_session)
     variants = rules(experiment, found)
     overfitting(experiment, variants)

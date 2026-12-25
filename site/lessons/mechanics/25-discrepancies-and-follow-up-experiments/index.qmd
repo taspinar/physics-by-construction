@@ -145,7 +145,7 @@ still says the request was not answered.
 #| echo: false
 #| fig-cap: "From a review finding to a revised claim. A finding opens a gap; two explanations predict the outcome of a test, which is refused when they predict alike; the test runs once and its record enters the log; the claim is revised from it; and each line of follow-up is continued or stopped. A revision of the prose with no new record leads back to the finding, which stays open."
 #| fig-status: conceptual
-#| fig-alt: "A diagram. Four boxes in a row: review finding, knowledge gap, two explanations with their predictions, and discriminating test, joined by arrows. A dashed arrow from the explanations points to the words refused if both predict alike. An arrow labelled run once goes down from the test to a box named new record in the log, then left to revised claim, then down to continue or stop, with the reason. At the left a grey box named prose revised, no new record has a dotted arrow back up to review finding, labelled finding stays open."
+#| fig-alt: "A diagram in one column. Boxes from top to bottom: review finding, knowledge gap, two explanations with their predictions, discriminating test, new record in the log, revised claim, and continue or stop, with the reason, joined by arrows; the arrow from the test to the new record is labelled run once. A dashed arrow from the explanations points to the words refused if both predict alike. At the side a grey box named prose revised, no new record has a dotted arrow back up to review finding, and under it stand the words finding stays open."
 result.show("fig-follow-up-chain")
 ```
 
@@ -204,7 +204,7 @@ the table of the review below carries all four:
 
 ```{python}
 #| echo: false
-excerpt(experiment, lines=[(166, 166), (176, 183), (200, 200)], digest="c02b9e1db14c")
+excerpt(experiment, lines=[(168, 168), (178, 185), (202, 202)], digest="c02b9e1db14c")
 ```
 
 ### A test, declared before it runs

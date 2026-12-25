@@ -104,6 +104,12 @@ def test_the_report_on_the_submission_names_the_failed_checks(results):
 
     assert "verdict: claim not supported by convergence-order, energy-balance" in report
     assert "not covered:" in report and "reproduce:" in report
+    failed = {
+        check
+        for verdict, check, *_ in found["tables"]["submission-findings"]["rows"]
+        if verdict == "FAIL"
+    }
+    assert failed == {"convergence-order", "energy-balance"}
 
 
 def test_no_evidence_text_of_the_model_shows_a_value_at_round_off(results):
@@ -114,6 +120,7 @@ def test_no_evidence_text_of_the_model_shows_a_value_at_round_off(results):
     _, found = results
     texts = [row[3] for row in found["tables"]["driven-findings"]["rows"]]
     texts.append(found["outputs"]["submission-report"])
+    texts += [row[3] for row in found["tables"]["submission-findings"]["rows"]]
     for text in texts:
         for exponent in re.findall(r"\d\.\de-(\d\d)", text):
             assert int(exponent) < 12, text

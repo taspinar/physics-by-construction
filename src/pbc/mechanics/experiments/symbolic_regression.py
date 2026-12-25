@@ -399,6 +399,11 @@ def grammars(
     return chosen
 
 
+def _typeset(shape: str) -> str:
+    """The shape of a form, such as ``L^(1/2) g^(-1/2)``, in mathtext."""
+    return f"${shape.replace('^(', '^{').replace(')', '}').replace(' ', r'\,')}$"
+
+
 def draw_pareto(search: Search) -> Figure:
     """The best chi-square of each complexity, the limit of consistency, and
     the chosen form."""
@@ -427,11 +432,11 @@ def draw_pareto(search: Search) -> Figure:
             marker="*",
             markersize=16,
             color=FIGURE_COLOURS[2],
-            label="chosen: " + chosen.shape,
+            label="chosen: " + _typeset(chosen.shape),
         )
         for form in front:
             ax.annotate(
-                "constant" if form.shape == "1" else form.shape,
+                "constant" if form.shape == "1" else _typeset(form.shape),
                 (form.complexity, form.chi2),
                 textcoords="offset points",
                 xytext=(6, 6),

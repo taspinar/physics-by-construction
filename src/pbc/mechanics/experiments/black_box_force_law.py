@@ -94,15 +94,15 @@ def probe_fit(experiment: Experiment, transcript):
             for name, value, error in zip(
                 fit.names, fit.params, fit.stderr, strict=True
             )
-        ]
-        + [("held-out error of this fit", environment(RUN).held_out_error(own), None)],
+        ],
         [
             ("parameter", "", ""),
-            ("fitted value", "", ".4g"),
+            ("fitted value", "", "#.4g"),
             ("standard error", "", ".2g"),
         ],
         "The family fitted to the agent's four readings, as recomputed by the replay.",
     )
+    experiment.number("fit-error", environment(RUN).held_out_error(own), ".2g")
     return data, own
 
 

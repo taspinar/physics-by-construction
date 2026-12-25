@@ -42,7 +42,7 @@ from pbc.authoring import FIGURE_COLOURS, ClosedRecording
 from pbc.authoring.repository import REPOSITORY_ROOT
 from pbc.evidence.robustness import success_interval
 from pbc.experiment import Experiment, main
-from pbc.figure_language import figsize, figure_style, finish
+from pbc.figure_language import LEGEND_ROW, figsize, figure_style, finish
 from pbc.products.testbench import evaluate, record, regression, report, tasks
 from pbc.products.testbench.tasks import DEVELOPMENT, EXAMPLES
 
@@ -491,7 +491,7 @@ def draw_per_task(data: Mapping[str, Any]) -> Figure:
         fig, axes = plt.subplots(
             rows,
             2,
-            figsize=(width, PANEL_HEIGHT * rows + 0.9),
+            figsize=(width, PANEL_HEIGHT * rows + 4 * LEGEND_ROW),
             squeeze=False,
         )
         fig.get_layout_engine().set(wspace=0.12)
@@ -531,14 +531,14 @@ def draw_per_task(data: Mapping[str, Any]) -> Figure:
                 ax.set_xscale("log")
                 ax.xaxis.set_major_locator(LogLocator(numticks=4))
                 ax.xaxis.set_minor_formatter(NullFormatter())
-                scale = "relative error, log"
+                scale = "relative error"
             else:
                 ax.set_xlim(-0.05, 1.05)
                 ax.set_xticks([0, 0.5, 1])
                 scale = "share correct"
             ax.set_yticks([0, 1, 2], ["cand.", "A", "2nd"] if i % 2 == 0 else [])
             ax.set_ylim(2.6, -0.6)
-            name = textwrap.fill(u["unit"], 21, break_on_hyphens=True)
+            name = textwrap.fill(u["unit"], 18, break_on_hyphens=True)
             ax.set_title(f"{u['task']}: {scale}\n{name}", loc="left")
         handles = [
             plt.Line2D(
@@ -571,7 +571,7 @@ def draw_per_task(data: Mapping[str, Any]) -> Figure:
                 label="second comparison, range over its runs",
             ),
         ]
-        fig.legend(handles=handles, loc="outside lower center", ncols=2)
+        fig.legend(handles=handles, loc="outside lower center", ncols=1)
     return finish(fig)
 
 

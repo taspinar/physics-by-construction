@@ -1,5 +1,5 @@
 """No label lies on data, a line, or another label in the figures of Issues
-#774 (F160 book read, BR-V-04), #782 and #791, measured on
+#774 (F160 book read, BR-V-04), #782, #791 and #795, measured on
 the drawing. The tsunami map and the routes of the autonomous lab are measured
 in the tests of their lessons, which have their experiments at hand."""
 
@@ -12,15 +12,18 @@ from matplotlib.figure import Figure
 
 from pbc.electromagnetism.experiments import measurement_quality
 from pbc.experiment import Experiment
-from pbc.figure_audit import label_collisions
-from pbc.figure_language import figure_style, reference_slope
+from pbc.figure_audit import label_collisions, measure
+from pbc.figure_language import MIN_TEXT, figure_style, reference_slope
 from pbc.mechanics.experiments import (
     agent_experiment,
+    checkable_reports_and_research_memory,
+    discrepancies_and_follow_up_experiments,
     from_question_to_research_plan,
     harmonic_oscillator,
     interactive_discovery_benchmarks,
     numerical_integrators,
     rotational_motion,
+    scientific_review,
     verifying_scientific_code,
 )
 from pbc.thermodynamics.experiments import (
@@ -43,6 +46,15 @@ def drawn_world() -> Figure:
     world = interactive_discovery_benchmarks.drawn_world(Experiment())
     return interactive_discovery_benchmarks.draw_drawn_world(*world)
 
+
+# The diagrams in one column (``pbc.authoring.diagrams.column``).
+COLUMNS: dict[str, Callable[[], Figure]] = {
+    "fig-investigation-roles": scientific_review.draw_investigation_roles,
+    "fig-follow-up-chain": (
+        discrepancies_and_follow_up_experiments.draw_follow_up_chain
+    ),
+    "fig-report-trace": checkable_reports_and_research_memory.draw_report_trace,
+}
 
 FIGURES: dict[str, Callable[[], Figure]] = {
     "fig-oscillator-energy-ellipse": harmonic_oscillator.draw_oscillator_energy_ellipse,
@@ -67,6 +79,7 @@ def slope(order: float, above: bool = False) -> Figure:
     return fig
 
 
+FIGURES |= COLUMNS
 FIGURES |= {f"slope {order}": partial(slope, order) for order in (4, 1, -0.5, -2)}
 FIGURES |= {f"slope {order}, above": partial(slope, order, True) for order in (1, -2)}
 
@@ -78,6 +91,13 @@ def test_no_label_of_the_figure_lies_on_anything(label):
         assert label_collisions(figure) == []
     finally:
         plt.close(figure)
+
+
+@pytest.mark.parametrize("label", COLUMNS)
+def test_a_diagram_in_one_column_is_legible_on_a_phone(label):
+    audit = measure(COLUMNS[label])
+    assert audit.smallest_text >= MIN_TEXT
+    assert audit.smallest_phone_px >= 11.0
 
 
 def test_the_measurement_finds_a_label_on_a_line_a_marker_and_a_label():

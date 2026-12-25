@@ -54,23 +54,25 @@ TWO_MASSES = ("x1", "v1", "x2", "v2")
 TRUE = {"x1": -(STIFFNESS + COUPLING), "x2": COUPLING}
 
 
-def coupled(t: float, x: np.ndarray, v: np.ndarray) -> np.ndarray:
+def coupled(
+    t: float, x: np.ndarray, v: np.ndarray, coupling: float = COUPLING
+) -> np.ndarray:
     """The true accelerations (m/s²) of the two masses."""
     return np.array(
         [
-            -(STIFFNESS + COUPLING) * x[0] + COUPLING * x[1],
-            -(STIFFNESS + COUPLING) * x[1] + COUPLING * x[0],
+            -(STIFFNESS + coupling) * x[0] + coupling * x[1],
+            -(STIFFNESS + coupling) * x[1] + coupling * x[0],
         ]
     )
 
 
-def recorded(start) -> tuple[np.ndarray, np.ndarray]:
+def recorded(start, coupling: float = COUPLING) -> tuple[np.ndarray, np.ndarray]:
     """The positions (m) of both masses every ``DT`` over ``DURATION``,
     simulated with the fourth-order Runge-Kutta method from ``start``."""
     x1, v1, x2, v2 = start
     motion = simulate(
         State(0.0, [x1, x2], [v1, v2]),
-        coupled,
+        partial(coupled, coupling=coupling),
         DT,
         round(DURATION / DT),
         step=rk4_step,
@@ -78,13 +80,13 @@ def recorded(start) -> tuple[np.ndarray, np.ndarray]:
     return motion.x[:, 0], motion.x[:, 1]
 
 
-def samples() -> tuple[np.ndarray, ...]:
+def samples(coupling: float = COUPLING) -> tuple[np.ndarray, ...]:
     """The state of both masses and their accelerations at every interior
     sample of the four orbits, from central differences of the positions,
     with the orbit and the time (s) of each sample."""
     states, first, second, orbits, times = [], [], [], [], []
     for orbit, start in enumerate(STARTS):
-        one, two = (central_differences(x, DT) for x in recorded(start))
+        one, two = (central_differences(x, DT) for x in recorded(start, coupling))
         states.append(np.column_stack([one.x, one.v, two.x, two.v]))
         first.append(one.a)
         second.append(two.a)
@@ -155,6 +157,48 @@ def draw_missing_state(t: np.ndarray, paths: dict[str, np.ndarray]) -> Figure:
     return finish(fig)
 
 
+# region: weaker
+# The couplings of the exercise, k_c / m in 1/s², from the lesson's to none.
+WEAKER = (COUPLING, 0.5, 0.1, 0.0)
+
+
+def weaker_coupling(coupling: float):
+    """The search and the state test on the first mass alone, x1 and v1, at
+    ``coupling``."""
+    values, a1, _, orbits, times = samples(coupling)
+    alone = values[:, : len(ONE_MASS)]
+    return search(ONE_MASS, alone, a1, DEGREE), state_test(alone, a1, orbits, times)
+
+
+# endregion: weaker
+
+
+def exercise(experiment: Experiment) -> None:
+    """Exercise: the state of the first mass as the coupling goes to zero;
+    record the table."""
+    experiment.table(
+        "weaker-coupling",
+        [
+            (
+                coupling,
+                test.largest,
+                "passes" if test.passes else "fails",
+                found.formula(),
+            )
+            for coupling in WEAKER
+            for found, test in (weaker_coupling(coupling),)
+        ],
+        columns=[
+            ("coupling", "1/s²", "g"),
+            ("largest acceleration difference", "rms acceleration", ".2g"),
+            ("state test", "", ""),
+            ("found equation of the first mass", "", ""),
+        ],
+        caption="The state test and the search on the first mass's position and"
+        " velocity alone, at four couplings of the two masses.",
+    )
+
+
 def extend(experiment: Experiment):
     """The choice of state variables, for the lesson's page;
     returns the drawing of its figure, which the lesson's experiment
@@ -196,6 +240,7 @@ def extend(experiment: Experiment):
         " mass's position from the held-out start over ten seconds, to two"
         " significant digits.",
     )
+    exercise(experiment)
     (one, one_test, one_error), (two, two_test, two_error) = found.values()
     experiment.number("radius", RADIUS, "g")
     experiment.number("apart", APART, "g")
@@ -227,7 +272,7 @@ def extend(experiment: Experiment):
     t = np.arange(round(DURATION / DT) + 1) * DT
     paths = {
         "true motion": recorded(HELD_OUT)[0],
-        "found equation, state x1, v1": integrate_state(
+        "found equation, state $x_1$, $v_1$": integrate_state(
             [one[0].acceleration], HELD_OUT, t
         ),
         "found equations, state of both masses": integrate_state(

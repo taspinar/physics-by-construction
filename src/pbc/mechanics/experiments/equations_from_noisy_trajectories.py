@@ -99,6 +99,11 @@ def step_errors() -> dict[float, list[float]]:
     return errors
 
 
+def _power(noise: float) -> str:
+    """A noise level that is a power of ten, as a figure writes it."""
+    return f"$10^{{{round(np.log10(noise))}}}$"
+
+
 def draw_step_errors(errors: dict[float, list[float]]) -> Figure:
     """Log-log error of the second difference against the step, one curve
     per noise, with the slope of truncation and the predicted noise of the
@@ -116,7 +121,7 @@ def draw_step_errors(errors: dict[float, list[float]]) -> Figure:
                 marker=marker,
                 linestyle=line,
                 color=FIGURE_COLOURS[colour],
-                label="no noise" if noise == 0 else f"noise {noise:g} m",
+                label="no noise" if noise == 0 else f"noise {_power(noise)} m",
             )
         clean = errors[0.0]
         ax.loglog(
@@ -133,7 +138,7 @@ def draw_step_errors(errors: dict[float, list[float]]) -> Figure:
             color=FIGURE_COLOURS[2],
             linestyle=(0, (1, 4)),
             linewidth=2.5,
-            label=f"predicted noise for {top:g} m",
+            label=f"predicted noise for {_power(top)} m",
         )
         ax.set_ylim(min(clean) / 3, max(max(e) for e in errors.values()) * 3)
         ax.set_xlabel("sampling interval (s)")

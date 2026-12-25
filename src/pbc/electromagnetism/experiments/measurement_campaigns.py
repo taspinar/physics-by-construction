@@ -178,10 +178,10 @@ def draw_campaign_steps(measurements, f0_hz: float) -> Figure:
         REPEAT: ("^", FIGURE_COLOURS[2], "repeat"),
     }
     with figure_style():
-        fig, ax = plt.subplots(figsize=figsize("line", legend=1))
+        fig, ax = plt.subplots(figsize=figsize("line", legend=4))
         ax.axhline(
             f0_hz / 1e3, color=FIGURE_COLOURS[3], linestyle=":",
-            linewidth=LINE["guide"], label="f0 of the closed form",
+            linewidth=LINE["guide"], label="$f_0$ of the closed form",
         )  # fmt: skip
         for stage, (marker, colour, label) in styles.items():
             chosen = [(n, m) for n, m in enumerate(measurements, 1) if m.stage == stage]
@@ -193,7 +193,7 @@ def draw_campaign_steps(measurements, f0_hz: float) -> Figure:
         ax.set_yscale("log")
         ax.set_xlabel("measurement number")
         ax.set_ylabel("frequency (kHz)")
-        ax.legend(loc="lower right")
+        fig.legend(loc="outside lower center", ncols=1)
     return finish(fig)
 
 
@@ -213,7 +213,7 @@ def comparison(full) -> list[tuple[int, float, float]]:
 def draw_adaptive_against_sweep(rows) -> Figure:
     """The error of f0 against the number of measurements, log scale."""
     with figure_style():
-        fig, ax = plt.subplots(figsize=figsize("line", legend=1))
+        fig, ax = plt.subplots(figsize=figsize("line", legend=2))
         counts = [r[0] for r in rows]
         ax.plot(
             counts, [r[2] for r in rows], marker="o", markersize=MARKER,
@@ -226,8 +226,8 @@ def draw_adaptive_against_sweep(rows) -> Figure:
         )  # fmt: skip
         ax.set_yscale("log")
         ax.set_xlabel("measurements")
-        ax.set_ylabel("|relative error of f0|")
-        ax.legend(loc="center right")
+        ax.set_ylabel("|relative error of $f_0$|")
+        fig.legend(loc="outside lower center", ncols=1)
     return finish(fig, grid=True)
 
 
@@ -404,21 +404,29 @@ def run() -> Experiment:
         experiment.table(
             "campaign-result",
             [
-                ("f0 of the campaign", analysis.f0_hz, "Hz"),
-                ("its standard error, from the repeats", analysis.f0_error_hz, "Hz"),
-                ("f0 of the closed form", ref["f0_hz"], "Hz"),
+                ("f₀ of the campaign", f"{analysis.f0_hz:.2f}", "Hz"),
                 (
-                    "relative error of f0",
-                    evaluation.metrics["f0_relative_error"],
+                    "its standard error, from the repeats",
+                    f"{analysis.f0_error_hz:.2g}",
+                    "Hz",
+                ),
+                ("f₀ of the closed form", f"{ref['f0_hz']:.2f}", "Hz"),
+                (
+                    "relative error of f₀",
+                    f"{evaluation.metrics['f0_relative_error']:.1e}",
                     "",
                 ),
-                ("Q of the campaign", analysis.q, ""),
-                ("Q of the closed form", ref["q"], ""),
-                ("relative error of Q", evaluation.metrics["q_relative_error"], ""),
-                ("final bracket, low end", analysis.bracket_hz[0], "Hz"),
-                ("final bracket, high end", analysis.bracket_hz[1], "Hz"),
+                ("Q of the campaign", f"{analysis.q:.5f}", ""),
+                ("Q of the closed form", f"{ref['q']:.5f}", ""),
+                (
+                    "relative error of Q",
+                    f"{evaluation.metrics['q_relative_error']:.1e}",
+                    "",
+                ),
+                ("final bracket, low end", f"{analysis.bracket_hz[0]:.2f}", "Hz"),
+                ("final bracket, high end", f"{analysis.bracket_hz[1]:.2f}", "Hz"),
             ],
-            [("quantity", "", ""), ("value", "", ".6g"), ("unit", "", "")],
+            [("quantity", "", ""), ("value", "", ""), ("unit", "", "")],
             "The estimates of the uninterrupted campaign, recomputed by the"
             " evaluator from its checkpoint, against the closed form.",
         )
@@ -429,11 +437,11 @@ def run() -> Experiment:
             [(n, a, s, s / a) for n, a, s in rows],
             [
                 ("measurements", "", "d"),
-                ("|error of f0|, adaptive", "", ".2e"),
-                ("|error of f0|, fixed sweep", "", ".2e"),
+                ("|error of f₀|, adaptive", "", ".2e"),
+                ("|error of f₀|, fixed sweep", "", ".2e"),
                 ("ratio", "", ".0f"),
             ],
-            "The relative error of f0 after as many measurements of the adaptive"
+            "The relative error of f₀ after as many measurements of the adaptive"
             " campaign and of a fixed log-spaced sweep over the same range.",
         )
         at = next(r for r in rows if r[0] == COMPARE_AT)
@@ -493,17 +501,17 @@ def run() -> Experiment:
                 ("measurements", len(full.measurements), len(second.measurements)),
                 ("taken from the checkpoint", 0, kept),
                 ("at the same frequencies as uninterrupted", same, same),
-                ("f0 (Hz)", analysis.f0_hz, resumed.f0_hz),
+                ("f₀ (Hz)", f"{analysis.f0_hz:.2f}", f"{resumed.f0_hz:.2f}"),
                 (
-                    "standard error of f0 (Hz)",
-                    analysis.f0_error_hz,
-                    resumed.f0_error_hz,
+                    "standard error of f₀ (Hz)",
+                    f"{analysis.f0_error_hz:.2g}",
+                    f"{resumed.f0_error_hz:.2g}",
                 ),
             ],
             [
                 ("quantity", "", ""),
-                ("uninterrupted", "", ".6g"),
-                ("resumed", "", ".6g"),
+                ("uninterrupted", "", ""),
+                ("resumed", "", ""),
             ],
             "The resumed campaign against the uninterrupted one. The measurements"
             " after the checkpoint are new: the bench's noise is drawn again.",
@@ -536,8 +544,8 @@ def run() -> Experiment:
             [
                 ("repeats at each end", "", "d"),
                 ("measurements", "", "d"),
-                ("standard error of f0", "Hz", ".4f"),
-                ("f0 minus the closed form", "Hz", ".4f"),
+                ("standard error of f₀", "Hz", ".4f"),
+                ("f₀ minus the closed form", "Hz", ".4f"),
             ],
             "The campaign with three and with ten measurements at each end of the"
             " final bracket.",

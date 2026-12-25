@@ -41,7 +41,14 @@ from pbc.agents.review_lab import (
 from pbc.authoring import FIGURE_COLOURS, diagrams
 from pbc.authoring.repository import REPOSITORY_ROOT
 from pbc.experiment import Experiment, main
-from pbc.figure_language import LINE, MARKER, figsize, figure_style, finish
+from pbc.figure_language import (
+    LINE,
+    MARKER,
+    MIN_TEXT,
+    figsize,
+    figure_style,
+    finish,
+)
 from pbc.verification import checks, oscillator_error, verify
 
 # The live run of the lesson: a model, its key, and the extra openai.
@@ -151,15 +158,25 @@ def draw_review_evidence(replays) -> Figure:
     return finish(fig)
 
 
-def every_check():
+def every_check(experiment: Experiment) -> None:
     """Exercise 1: every check of the claim on both pieces, without a
-    reviewer."""
-    for piece, build in CANDIDATES.items():
-        for finding in verify(build, CLAIM):
-            print(
-                f"piece {piece}  {'pass' if finding.passed else 'FAIL'}"
-                f"  {finding.check:18} {finding.detail}"
-            )
+    reviewer; record the table."""
+    experiment.table(
+        "every-check",
+        [
+            (piece, finding.check, "pass" if finding.passed else "FAIL", finding.detail)
+            for piece, build in CANDIDATES.items()
+            for finding in verify(build, CLAIM)
+        ],
+        [
+            ("piece", "", ""),
+            ("check", "", ""),
+            ("verdict", "", ""),
+            ("evidence", "", ""),
+        ],
+        "The five checks of the contract on both pieces, under the claim of first"
+        " order and a bounded energy.",
+    )
 
 
 def a_conflict():
@@ -255,38 +272,46 @@ def vote_against_checks(experiment: Experiment) -> int:
 
 def draw_investigation_roles() -> Figure:
     """The roles of the investigation and what each hands on, as a sketch."""
-    fig, ax = diagrams.canvas(6.4, 3.6, (-0.6, 13.0), (-1.0, 5.4))
-    top, bottom = 4.0, 0.8
-    boxes = {
-        "extraction": ((3.3, top), "extraction\n(scripted)", 1),
-        "implementation": ((7.0, top), "implementation\n(scripted)", 1),
-        "review": ((10.9, top), "review (3 authored\nexamples)", 0),
-        "build": ((10.9, bottom), "build\n(recomputes)", 2),
-        "human": ((6.6, bottom), "human", 2),
-    }
-    for centre, label, colour in boxes.values():
-        diagrams.state_box(ax, centre, label, width=2.8, height=1.1, colour=colour)
-    diagrams.text(ax, (-0.5, top), "handover", ha="left")
-    diagrams.arrow(ax, (1.5, top), (1.9, top), colour=1)
-    for left, right, label in (
-        ("extraction", "implementation", "claim"),
-        ("implementation", "review", "pieces"),
-    ):
-        (x0, y), (x1, _) = boxes[left][0], boxes[right][0]
-        diagrams.arrow(ax, (x0 + 1.4, y), (x1 - 1.4, y), colour=1)
-        diagrams.text(ax, ((x0 + x1) / 2, y + 0.8), label)
-    diagrams.arrow(ax, (10.9, top - 0.55), (10.9, bottom + 0.55), colour=1)
-    diagrams.text(ax, (11.1, 2.4), "tool calls", ha="left")
-    diagrams.arrow(ax, (9.5, bottom), (8.0, bottom), colour=1)
-    diagrams.text(ax, (8.75, bottom - 0.8), "failed checks")
-    diagrams.arrow(ax, (5.2, bottom), (3.4, bottom), colour=2)
-    diagrams.text(ax, (3.2, bottom), "decision", ha="right")
-    diagrams.text(ax, (4.3, bottom - 0.8), "accept")
-    diagrams.arrow(
-        ax, (6.6, bottom + 0.55), (7.0, top - 0.55), colour=2, linestyle="--"
-    )
-    diagrams.text(ax, (7.1, 2.4), "send back", ha="left")
-    fig.tight_layout()
+    with figure_style():
+        fig, ax = diagrams.column(6.9)
+        x, width, height = 1.5, 2.2, 0.56
+        boxes = (
+            (5.8, "extraction\n(scripted)", 1),
+            (4.6, "implementation\n(scripted)", 1),
+            (3.4, "review (3 authored\nexamples)", 0),
+            (2.2, "build\n(recomputes)", 2),
+            (1.0, "human", 2),
+        )
+        for y, label, colour in boxes:
+            diagrams.state_box(
+                ax, (x, y), label, width=width, height=height, colour=colour,
+                size=MIN_TEXT,
+            )  # fmt: skip
+        # What is handed on, beside each arrow from one box down to the next.
+        steps = (
+            (6.55, "handover", 1),
+            (5.8, "claim", 1),
+            (4.6, "pieces", 1),
+            (3.4, "tool calls", 1),
+            (2.2, "failed checks", 1),
+            (1.0, "accept", 2),
+        )
+        for y, label, colour in steps:
+            top = y if label == "handover" else y - height / 2
+            foot = 5.8 + height / 2 if label == "handover" else top - 0.62
+            diagrams.arrow(ax, (x, top), (x, foot), colour=colour)
+            diagrams.text(
+                ax, (x + 0.1, (top + foot) / 2 + 0.03), label, ha="left", size=MIN_TEXT
+            )
+        diagrams.text(ax, (x, 0.0), "decision", va="center", size=MIN_TEXT)
+        edge, turn = x + width / 2, 3.15
+        diagrams.line(
+            ax, [(edge, 1.0), (turn, 1.0), (turn, 4.6)], colour=2, linestyle="--",
+            width=1.6,
+        )  # fmt: skip
+        diagrams.arrow(ax, (turn, 4.6), (edge, 4.6), colour=2, linestyle="--")
+        diagrams.text(ax, (turn + 0.1, 2.8), "send\nback", ha="left", size=MIN_TEXT)
+        ax.set_ylim(-0.15, 6.75)
     return fig
 
 
@@ -334,8 +359,7 @@ def run() -> Experiment:
     with experiment.capture("stricter-check"):
         stricter_check(replays)
     experiment.figure("fig-review-evidence", partial(draw_review_evidence, replays))
-    with experiment.capture("every-check"):
-        every_check()
+    every_check(experiment)
     with experiment.capture("a-conflict"):
         a_conflict()
 

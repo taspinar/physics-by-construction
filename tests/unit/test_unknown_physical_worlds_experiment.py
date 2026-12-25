@@ -26,9 +26,9 @@ def test_the_command_writes_what_the_page_shows(results):
 def test_least_squares_recovers_and_newton_and_whole_powers_fail(results):
     _, found = results
     baselines = _rows(found, "d5-baselines")
-    assert baselines["random + least squares"][3] == "yes"
-    assert baselines["random + Newton's gravity"][2:4] == ["no", "no"]
-    assert baselines["random + sparse identification"][2:4] == ["no", "no"]
+    assert baselines["random + least squares"][4] == "yes"
+    assert baselines["random + Newton's gravity"][3:5] == ["no", "no"]
+    assert baselines["random + sparse identification"][3:5] == ["no", "no"]
     # The sparse sum dropped a pair altogether.
     assert {t.split()[0] for t in _rows(found, "d5-sparse")} != {"k12", "k13", "k23"}
 

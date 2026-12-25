@@ -32,7 +32,7 @@ def test_the_replayed_claim_and_the_fit_to_its_readings_both_recover_the_law(
     fit = _rows(found, "d1-probe-fit")
 
     assert found["numbers"]["outcome"] == "recovered"
-    assert float(fit["held-out error of this fit"][0]) <= tolerance
+    assert float(found["numbers"]["fit-error"]) <= tolerance
     # The fit has standard errors well above zero: the exact score came from
     # the agent's rounding, as the self-check says.
     assert float(fit["exponent"][1]) > 0

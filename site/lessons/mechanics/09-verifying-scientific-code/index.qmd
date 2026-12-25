@@ -24,6 +24,7 @@ lesson:
     - Turn a physical model into code with a specification, and check its limits, convergence, units, and energy balance
     - Verify and review code a coding agent wrote, under a sandbox profile, a budget, and a rubric
   related: []
+  format: 2
   prerequisites:
     lessons: [numerical-integrators, energy-conservation]
     outside:
@@ -114,8 +115,8 @@ the page uses.
    uniform, $x = x_0 + v_0 t$; under a constant force $a$ the velocity is
    $v_0 + a t$ exactly, for every method of the course, because the velocity
    update of each is exact for a constant acceleration, and the position is
-   $x_0 + v_0 t + \tfrac12 a t^2$, exactly for a method of order 2 or more.
-   A method of order 1 may be off by $\tfrac12 a\,\Delta t^2$ in each step,
+   $x_0 + v_0 t + \tfrac12 a t^2$, exactly for a method of order two or more.
+   A method of order one may be off by $\tfrac12 a\,\Delta t^2$ in each step,
    and only the excess over that allowance counts.
 4. **`convergence-order`.** Halving the step divides the error by $2^p$ for a
    method of order $p$. The reference is the exact oscillator of the earlier
@@ -194,8 +195,8 @@ source_link(experiment.list_checks)
 ### The correct steppers pass
 
 Three methods of the course, with what each claims: velocity Verlet is of
-order 2 and keeps the energy bounded, symplectic Euler is of order 1 and keeps
-it bounded, and Runge-Kutta 4 is of order 4 and loses energy steadily, so it
+order two and keeps the energy bounded, symplectic Euler is of order one and keeps
+it bounded, and Runge-Kutta [4]{.given} is of order four and loses energy steadily, so it
 claims no bound. For each method the cell calls `verify(build, claim)`, which
 runs every test that applies to the claim, and prints the verdict of each as
 `pass` or `FAIL`, with `-` where the claim does not include the test.
@@ -212,11 +213,14 @@ source_link(experiment.correct_steppers, text="Source of the verdicts")
 
 Every applicable test passes, and the tolerances were fixed before this cell
 ran. The evidence behind a verdict is the finding: for each test of velocity
-Verlet, the value measured, the tolerance, the claim, and how to reproduce it.
+Verlet, the claim, the value measured, the tolerance, and the evidence. Each is
+reproduced by calling the function of its check in `pbc.verification.checks`,
+`check_clock(build, claim)` for the first, with a `build()` that returns a
+fresh stepper.
 
 ```{python}
 #| echo: false
-print(result.output("verlet-findings"), end="")
+result.table("verlet-findings")
 ```
 
 ```{python}
@@ -240,7 +244,7 @@ excerpt(experiment.verlet_convergence)
 
 ```{python}
 #| echo: false
-print(result.output("verlet-convergence"), end="")
+result.table("verlet-convergence")
 ```
 
 The slope on logarithmic axes is the order. The figure puts the correct
@@ -261,11 +265,11 @@ result.show("fig-verification-convergence")
 source_link(experiment.draw_verification_convergence, figure=True)
 ```
 
-The dotted lines are reference slopes 1, 2, and 4, for comparison and not
-fits. Velocity Verlet and Runge-Kutta 4 run parallel to the slopes they
-claim. Verlet without the half falls off its claimed slope 2 onto slope 1,
-and Runge-Kutta 4 with equal weights runs parallel to velocity Verlet, at
-slope 2 and not the 4 it claims.
+The dotted lines are reference slopes one, two, and four, for comparison and not
+fits. Velocity Verlet and Runge-Kutta [4]{.given} run parallel to the slopes they
+claim. Verlet without the half falls off its claimed slope two onto slope one,
+and Runge-Kutta [4]{.given} with equal weights runs parallel to velocity Verlet, at
+slope two and not the four it claims.
 
 ### Six faulty steppers
 
@@ -322,7 +326,7 @@ pattern matters more than the count.
 - *Verlet with a stopped clock* is exact in every physical test, because the
   oscillator does not depend on time. Only the interface test, `clock`, finds
   it, and it would corrupt every simulation with a time-dependent force.
-- *Runge-Kutta 4 with equal weights* is of order 2, not 4: accurate enough to
+- *Runge-Kutta [4]{.given} with equal weights* is of order two, not four: accurate enough to
   look like a good method, until the fitted order is compared with the claim.
 - *Explicit Euler as symplectic* is a first-order method, as claimed, so the
   convergence test passes. Only the energy test sees that the updates are in
@@ -337,7 +341,7 @@ pattern matters more than the count.
 A test that passes everything is not evidence. The first protection is the
 gallery: every test has a faulty stepper it must fail. The second is to claim
 the wrong thing about a correct method. Velocity Verlet claimed to be of order
-1 or of order 4 must fail the convergence test, and the true claim must pass:
+one or of order four must fail the convergence test, and the true claim must pass:
 
 ```{python}
 #| echo: false
@@ -356,10 +360,15 @@ be is the subject of the first exercise.
 
 Given a stepper and a claim, the evaluation is the table of findings, a
 verdict, and a sentence on what was covered. For a stepper someone else wrote,
-here the Runge-Kutta 4 with equal weights, claimed to be Runge-Kutta 4, the
+here the Runge-Kutta [4]{.given} with equal weights, claimed to be Runge-Kutta [4]{.given}, the
 report is generated from the findings of `verify(build, claim)` and nothing
-is judged by eye: a line for each test, the verdict, and what the run covered
+is judged by eye: a row for each test, the verdict, and what the run covered
 and did not.
+
+```{python}
+#| echo: false
+result.table("report-findings")
+```
 
 ```{python}
 #| echo: false
@@ -681,7 +690,7 @@ Set it up before the agent starts; each rule names what it prevents.
    reach.
 
 The profile is a way of working that limits the damage of a mistake. It is
-not a security boundary: without further isolation, rules 2 and 3 are
+not a security boundary: without further isolation, rules two and three are
 settings of the agent, not limits the machine enforces, and an agent that
 leaves them is stopped only by a container or a separate machine with no
 credential but the agent's own. Nor does the profile make the code right.
@@ -716,6 +725,11 @@ The page cannot show an agent's code as verified, so it verifies a stand-in
 the build can run: one of the faulty simulations above, handed in as if it
 were a submission. The report is generated from the findings, in the form
 of the contract.
+
+```{python}
+#| echo: false
+result.table("submission-findings")
+```
 
 ```{python}
 #| echo: false
@@ -789,12 +803,73 @@ route: a pull request, read by a person, checked by the same tests, and
 marked as drafted with an agent. The transcript is never an input of a
 build.
 
+## Limits {#limits}
+
+- **A pass covers the tests that were run.** No test proves a method right. A
+  method that passes has passed these tests, on this model, at these steps,
+  and no more.
+- **The oscillator cannot show every fault.** It is linear, and its force
+  depends on neither the velocity nor the time. The driven oscillator adds
+  both dependences, but it is one underdamped oscillator driven below its
+  natural frequency; a nonlinear force is not covered by either.
+- **Each faulty piece of code has one fault.** Real faults come in groups and
+  hide each other, and the pattern of failures becomes harder to read.
+- **The checks test the code, not the physics.** An error is a distance from
+  the exact motion of the equation. It does not show that the equation
+  describes a real oscillator.
+- **The model session is an example.** The build did not run it and cannot
+  check it, and one session says nothing about how often an agent succeeds.
+
+::: {.exercise .self-check}
+A stepper follows the exact oscillator to its claimed order and keeps the
+energy bounded, but every state it returns carries the time of the state it
+was given. Which test catches it on the oscillator?
+
+::: {.choices}
+::: {.choice}
+`convergence-order`: a wrong clock makes the error too large.
+
+::: {.feedback}
+The error is measured at the times of the experiment, not of the stepper, and
+the force of the oscillator does not depend on the time. The positions are
+exact to the claimed order, so this test passes.
+:::
+:::
+
+::: {.choice}
+`purity`: the stepper returns the same time again and again.
+
+::: {.feedback}
+A step taken again from the same state gives the same result, wrong time
+included. The stepper has no hidden state, so this test passes.
+:::
+:::
+
+::: {.choice correct="true"}
+`clock`: a step must advance the time by the step it was asked for.
+
+::: {.feedback}
+Right. It is the only test whose reference is the time itself. Every physical
+test of the oscillator passes.
+:::
+:::
+:::
+
+::: {.solution}
+`clock`, and only `clock`. This is *Verlet with a stopped clock* of the
+gallery. On the oscillator the fault does no harm, which is why the physical
+tests are silent. Inside the simulation of the driven oscillator, whose force
+depends on the time, the same fault makes the motion wrong, and the model's
+own checks see it.
+:::
+:::
+
 ## Exercises
 
 ::: {.exercise}
 **A tolerance that is too loose.** The convergence test accepts a fitted order
 within 0.4 of the claim. Compute the fitted orders of velocity Verlet and of
-Verlet without the half, and judge each against the claim of order 2 with a
+Verlet without the half, and judge each against the claim of order two with a
 margin of 0.4 and with a margin of 1.5. What does the loose margin do, and what
 does that say about choosing a tolerance after seeing the faulty result?
 
@@ -809,8 +884,8 @@ excerpt(experiment.margins)
 print(result.output("margins"), end="")
 ```
 
-A margin of 1.5 passes both: the fault has made the method first order, and
-the distance from order 2 is smaller than the margin. The margin has to be
+A margin of [1.5]{.given} passes both: the fault has made the method first order, and
+the distance from order two is smaller than the margin. The margin has to be
 chosen from the scatter of a correct method, here a few hundredths, before the
 faulty one is seen; fixed that way, it fails the fault with room to spare.
 :::
@@ -819,7 +894,7 @@ faulty one is seen; fixed that way, it fails the fault with room to spare.
 ::: {.exercise}
 **A fault of your own.** Write a stepper that is velocity Verlet except that
 the velocity update uses the acceleration at the start of the step only, and
-claim order 2 with a bounded energy for it. Predict which tests fail, then run
+claim order two with a bounded energy for it. Predict which tests fail, then run
 `verify`.
 
 ::: {.solution}
@@ -835,10 +910,10 @@ excerpt(experiment.one_acceleration)
 
 ```{python}
 #| echo: false
-print(result.output("one-acceleration"), end="")
+result.table("one-acceleration")
 ```
 
-The velocity is updated as in explicit Euler, so the method is of order 1
+The velocity is updated as in explicit Euler, so the method is of order one
 and the convergence test fails. The clock and purity tests pass, and so does
 the limit test, which only needs a velocity update that is exact for a
 constant force, as this one is. The energy test fails as well, with a band
@@ -864,8 +939,8 @@ does not promise that an agent succeeds.
 ```bash
 # needs: an account with the coding agent's provider, and its credential in
 # your environment (see the agent's own documentation)
-git clone https://github.com/taspinar/physics-by-construction.git scratch
-cd scratch
+# start in a fresh clone of the repository, made with the first commands under
+# "Run this experiment" below
 uv sync --locked
 mkdir exercise
 # put the specification and the provided test of

@@ -477,8 +477,8 @@ def draw_amplitude_response(evaluation: dict[str, Any]) -> Figure:
             a, [p["h3"] for p in points], yerr=[p["h3_se"] for p in points],
             linestyle="none", marker="o", markersize=MARKER, color=FIGURE_COLOURS[0],
         )  # fmt: skip
-        top.set_ylabel("gain G1 (V/V)")
-        bottom.set_ylabel("h3 = V3 / V1 (V/V)")
+        top.set_ylabel("gain $G_1$ (V/V)")
+        bottom.set_ylabel("$h_3 = V_3 / V_1$ (V/V)")
         bottom.set_xlabel("source amplitude (V)")
         bottom.legend(
             *top.get_legend_handles_labels(),
@@ -529,7 +529,7 @@ def draw_routes(histories: dict, common: float, target: float) -> Figure:
         ax.annotate("plan's target", (left, target), xytext=(4, 4.5), **beside)
         ax.set_yscale("log")
         ax.set_xlabel("frequency-response measurements")
-        ax.set_ylabel("relative width of f0")
+        ax.set_ylabel("relative width of $f_0$")
         ax.legend(
             loc="upper center", bbox_to_anchor=(0.5, -0.22), ncol=1, frameon=False
         )

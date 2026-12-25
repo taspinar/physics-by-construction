@@ -19,6 +19,7 @@ program to write the figures and numbers of the page:
 """
 
 import copy
+import itertools
 from functools import partial
 
 import matplotlib.pyplot as plt
@@ -42,6 +43,7 @@ from pbc.experiment import Experiment, main
 from pbc.figure_language import (
     LINE,
     MARKER,
+    MIN_TEXT,
     MUTED,
     direct_label,
     figsize,
@@ -445,38 +447,46 @@ def summary(content: dict) -> str:
 def draw_follow_up_chain() -> Figure:
     """A finding, its gap, the test, the record, the revised claim, and a
     revision of the prose that leaves the finding open, as a sketch."""
-    fig, ax = diagrams.canvas(6.4, 4.4, (0.0, 12.8), (0.0, 8.8))
-    top = (
-        (1.5, "review\nfinding"),
-        (4.4, "knowledge\ngap"),
-        (7.5, "two explanations,\ntheir predictions"),
-        (11.0, "discriminating\ntest"),
-    )
-    widths = (2.2, 2.2, 3.4, 2.8)
-    for (x, label), width in zip(top, widths, strict=True):
-        diagrams.state_box(ax, (x, 7.4), label, width=width, height=1.1)
-    for left, right in ((2.6, 3.3), (5.5, 5.8), (9.2, 9.6)):
-        diagrams.arrow(ax, (left, 7.4), (right, 7.4))
-    diagrams.text(ax, (8.4, 5.9), "refused if both\npredict alike", colour=1)
-    diagrams.arrow(ax, (8.4, 6.85), (8.4, 6.35), colour=1, linestyle="--")
-    bottom = ((11.0, "new record\nin the log"), (6.4, "revised claim"))
-    for x, label in bottom:
-        diagrams.state_box(ax, (x, 3.9), label, width=2.8, height=1.1)
-    diagrams.arrow(ax, (11.0, 6.85), (11.0, 4.45))
-    diagrams.arrow(ax, (9.6, 3.9), (7.8, 3.9))
-    diagrams.text(ax, (11.15, 5.65), "run once", ha="left")
-    diagrams.state_box(
-        ax,
-        (2.2, 3.9),
-        "prose revised,\nno new record",
-        width=3.0,
-        height=1.1,
-        colour=MUTED,
-    )
-    diagrams.arrow(ax, (1.5, 4.45), (1.5, 6.85), colour=MUTED, linestyle=":")
-    diagrams.text(ax, (1.7, 5.65), "finding\nstays open", ha="left", colour=MUTED)
-    diagrams.state_box(ax, (6.4, 1.3), "continue or stop,\nwith the reason", width=3.6)
-    diagrams.arrow(ax, (6.4, 3.35), (6.4, 1.85))
+    with figure_style():
+        fig, ax = diagrams.column(6.7)
+        x, width, height, pitch = 1.15, 2.0, 0.56, 0.98
+        chain = (
+            "review\nfinding",
+            "knowledge\ngap",
+            "two explanations,\ntheir predictions",
+            "discriminating\ntest",
+            "new record\nin the log",
+            "revised claim",
+            "continue or stop,\nwith the reason",
+        )
+        rows = [6.3 - pitch * k for k in range(len(chain))]
+        for y, label in zip(rows, chain, strict=True):
+            diagrams.state_box(
+                ax, (x, y), label, width=width, height=height, size=MIN_TEXT
+            )
+        for y, below in itertools.pairwise(rows):
+            diagrams.arrow(ax, (x, y - height / 2), (x, below + height / 2))
+        diagrams.text(
+            ax, (x + 0.1, rows[3] - pitch / 2), "run once", ha="left", size=MIN_TEXT
+        )
+        edge, side = x + width / 2, 3.25
+        # The branch that is refused, and the revision that changes no record.
+        diagrams.arrow(ax, (edge, rows[2]), (2.55, rows[2]), colour=1, linestyle="--")
+        diagrams.text(
+            ax, (2.62, rows[2]), "refused if both\npredict alike", ha="left",
+            colour=1, size=MIN_TEXT,
+        )  # fmt: skip
+        diagrams.state_box(
+            ax, (side, rows[0]), "prose revised,\nno new record", width=1.4,
+            height=height, colour=MUTED, size=MIN_TEXT,
+        )  # fmt: skip
+        diagrams.arrow(
+            ax, (side - 0.7, rows[0]), (edge, rows[0]), colour=MUTED, linestyle=":"
+        )
+        diagrams.text(
+            ax, (side, rows[0] - 0.55), "finding\nstays open", colour=MUTED,
+            size=MIN_TEXT,
+        )  # fmt: skip
     return fig
 
 
@@ -489,7 +499,7 @@ def draw_ablation_brackets(rows: list[tuple[str, Record]], bound: float) -> Figu
         REFUTED: ("^", FIGURE_COLOURS[2], "refuted"),
     }
     with figure_style():
-        fig, ax = plt.subplots(figsize=figsize("pair", legend=2))
+        fig, ax = plt.subplots(figsize=figsize("pair", legend=3))
         positions = range(len(rows))[::-1]
         first_low, _, first_high = rows[0][1].bracket
         ax.axvspan(first_low, first_high, color=MUTED, alpha=0.15, linewidth=0)
@@ -509,11 +519,11 @@ def draw_ablation_brackets(rows: list[tuple[str, Record]], bound: float) -> Figu
             )
             shown.add(label)
         ax.axvline(bound, color=MUTED, linestyle=":", linewidth=LINE["guide"])
-        direct_label(ax, bound, len(rows) - 0.4, "bound", MUTED)
+        direct_label(ax, bound, len(rows) - 0.4, "bound", MUTED, offset=(5.0, 0.0))
         ax.set_yticks(list(positions), [name for name, _ in rows])
         ax.set_ylim(-0.7, len(rows) - 0.1)
         ax.set_xlabel("best launch angle (deg)")
-        ax.legend(loc="upper center", bbox_to_anchor=(0.5, -0.1), ncol=3)
+        fig.legend(loc="outside lower center", ncols=1)
     return finish(fig)
 
 

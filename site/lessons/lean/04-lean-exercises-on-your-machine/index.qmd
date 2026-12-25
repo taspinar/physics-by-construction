@@ -39,7 +39,7 @@ lesson_header()
 ```
 
 This lesson needs the Lean toolchain on your machine: the page
-[Reproduce this site](../../../reproduce.qmd#optional-check-a-proof) says how
+[Run the code](../../../reproduce.qmd#optional-check-a-proof) says how
 to add it. The first Lean lesson showed finished proofs. Reading a proof is not
 writing one: the tactics only make sense once you have been stuck with a goal
 that will not close. This lesson gives you three theorems to prove yourself, in

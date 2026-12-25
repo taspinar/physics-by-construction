@@ -507,7 +507,9 @@ class Reproduction:
             f" optional dependency `{self.provider}`; without them the command"
             " stops and says how to set both. The key stays in your shell, never"
             " in a file."
-            f" The commands and their spend ceiling are in {self._link(self.guide)}.",
+            f" The commands and their spend ceiling are in {self._link(self.guide)}."
+            " A recording of your own needs its own evaluation file, with its own"
+            " trace prefix and metering file, as that guide describes.",
             ":::",
             "",
         ]

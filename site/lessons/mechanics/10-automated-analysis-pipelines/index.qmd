@@ -268,7 +268,27 @@ data_card("aalborg-submerged-bar")
 The record of one gauge has five repetitions of the same experiment, aligned in
 time, and three numerical runs of it. They are different artifacts: the
 repetitions are measured and processed, the runs are modelled references, and
-they are never merged. The pipeline cuts one window out of every record, takes the
+they are never merged. Before any number is taken from it, here is the record itself.
+
+```{python}
+#| label: fig-flume-record
+#| echo: false
+#| fig-cap: "The measured surface elevation at gauge five of the first wave condition, in five aligned repetitions. Top: the whole record, with the analysis window shaded and dotted lines at the ends that the sweep tries; the last of them is the end of the window. Bottom: two seconds inside the window, where the five repetitions lie almost on one curve."
+#| fig-status: processed
+#| fig-dataset: aalborg-submerged-bar
+#| fig-artifact: processed-measured
+#| fig-alt: "Two stacked plots of surface elevation in millimetres against time in seconds. Top: the water is still at first, then a small wave arrives, then larger ones follow that keep nearly the same height to the end of the record, with crests a little higher than the troughs are deep. A shaded band begins soon after the arrival and covers about six of the waves, with four dotted vertical lines in its second part and at its end. Bottom: a stretch of a little more than one wave, in which the five curves can hardly be told apart."
+result.show("fig-flume-record")
+```
+
+```{python}
+#| echo: false
+source_link(experiment.draw_flume_record, figure=True)
+```
+
+The paddle starts from still water, so the first seconds hold no steady
+wave, and where the steady train begins and ends is a judgement. The
+pipeline cuts one window out of every record, takes the
 RMS elevation (the standard deviation of the surface about its mean, a measure
 of the wave height) and the dominant period of each repetition, and then the
 mean of the five with its standard error.
@@ -637,6 +657,38 @@ derivative times the uncertainty of the speed, so it is proportional to it, and
 halving the input halves the result. A pipeline that propagates an uncertainty
 makes the answer to "what would a better instrument buy" a computation, not a
 guess.
+:::
+:::
+
+::: {.exercise}
+**How far does the tangent reach?** The lesson's speed uncertainty is under
+two per cent of the speed. Raise it step by step, throw the same draws each
+time scaled to the new uncertainty, and compare the spread of the ranges
+with the spread that the tangent predicts for those launches. At which
+speed uncertainty do the two part by more than the Monte Carlo run's own
+scatter of about `{python} result["spread-uncertainty"]` per cent?
+
+::: {.solution}
+```{python}
+#| echo: false
+excerpt(experiment, region="large-uncertainties")
+```
+
+```{python}
+#| label: large-uncertainties
+#| echo: false
+result.table("large-uncertainties")
+```
+
+Of these uncertainties only the largest, `{python} result["parting-sigma"]`
+m/s, passes the scatter: `{python} result["parting-share"]` per cent of the
+launch speed. The difference is negative and grows with the uncertainty. With
+this drag the range climbs with the speed most steeply close to the lesson's
+own speed, and less steeply for slower and faster throws; the tangent takes
+the steepest slope for every draw, so it predicts too wide a spread. Because
+all rows use the same draws, the luck of the draw is nearly the same in each,
+and a difference below the scatter is still a trend one can see. A single
+Monte Carlo run with its own draws could not tell it from chance.
 :::
 :::
 

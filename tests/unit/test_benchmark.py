@@ -24,6 +24,7 @@ from pbc.discovery.benchmark import (
     entry,
     plain_allowlist,
     replay_cell,
+    shown_name,
     task_of,
     verdict,
 )
@@ -190,3 +191,11 @@ def test_the_check_refuses_entries_told_different_things_only_when_both_say():
     assert comparable(told, blind) == ("prior knowledge differs (the form, nothing)",)
     assert comparable(told, silent) == ()
     assert comparable(told, replace(blind, knowledge="the form")) == ()
+
+
+def test_a_table_shows_the_oscillator_as_the_spring_and_every_other_name_as_it_is():
+    # The lessons call it the spring; the environment, the protocol, and the
+    # recordings keep the name they were made under.
+    assert {name for name in ENVIRONMENTS if shown_name(name) != name} == {"oscillator"}
+    assert shown_name("oscillator") == "spring"
+    assert len({shown_name(name) for name in ENVIRONMENTS}) == len(ENVIRONMENTS)

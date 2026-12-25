@@ -34,9 +34,9 @@ def test_the_command_writes_what_the_page_shows(results):
 def test_the_campaign_agrees_with_the_closed_form_within_its_error(results):
     """Claim 'campaign-result': f0 within about one standard error of the
     repeats (here: within one), Q within a few parts in 1e5."""
-    f0 = value(results, "campaign-result", "f0 of the campaign")
+    f0 = value(results, "campaign-result", "f₀ of the campaign")
     error = value(results, "campaign-result", "its standard error, from the repeats")
-    truth = value(results, "campaign-result", "f0 of the closed form")
+    truth = value(results, "campaign-result", "f₀ of the closed form")
     q_error = value(results, "campaign-result", "relative error of Q")
     assert results[1]["numbers"]["full-status"] == "complete"
     assert abs(f0 - truth) <= 1.0 * error
@@ -86,7 +86,7 @@ def test_the_resume_agrees_within_the_combined_error_at_the_same_frequencies(
         numbers["measurements"],
     ]
     assert float(numbers["f0-difference"]) < float(numbers["f0-combined-error"])
-    assert table["f0 (Hz)"][0] != table["f0 (Hz)"][1]  # new noise, not a replay
+    assert table["f₀ (Hz)"][0] != table["f₀ (Hz)"][1]  # new noise, not a replay
 
 
 def test_the_suggestion_from_the_lost_measurement_is_refused(results):

@@ -315,7 +315,7 @@ system: the exercise below asks how much such a count can say.
 
 ```{python}
 #| echo: false
-excerpt(experiment.beside_the_baselines, lines=(1, 17), digest="7eaa782665cb")
+excerpt(experiment.beside_the_baselines, lines=(1, 17), digest="49b98e22840c")
 ```
 
 ```{python}
@@ -335,7 +335,7 @@ apart.
 
 ```{python}
 #| echo: false
-excerpt(experiment.comparisons, lines=(1, 34), digest="af711dfdb421")
+excerpt(experiment.comparisons, lines=(1, 34), digest="a1a864a16d16")
 ```
 
 ```{python}
@@ -361,7 +361,7 @@ shows it; the protocols do.
 #| echo: false
 #| fig-status: simulated
 #| fig-cap: "Held-out error of every claim (filled) and of a fit to the same run's readings (open), by system and condition, with the tolerance dashed. Every fit is below the tolerance; two claims on the spring are above it. Claims equal to the hidden value score zero and are drawn on the dotted floor."
-#| fig-alt: "A scatter plot of held-out error, on a logarithmic vertical axis, against three systems, projectile, oscillator and central force, with three conditions side by side in each, told apart by marker shape and colour. Filled markers are the agents' claims, open markers the fits to each run's readings. A dashed horizontal line marks the tolerance and a dotted line near the bottom marks a floor labelled error zero. All open markers lie below the tolerance. On the projectile and the central force the filled markers lie at or near the floor. On the oscillator the full claim is below the tolerance and the partial and none claims are above it."
+#| fig-alt: "A scatter plot of held-out error, on a logarithmic vertical axis, against three systems, projectile, spring and central force, with three conditions side by side in each, told apart by marker shape and colour. Filled markers are the agents' claims, open markers the fits to each run's readings. A dashed horizontal line marks the tolerance and a dotted line near the bottom marks a floor labelled error zero. All open markers lie below the tolerance. On the projectile and the central force the filled markers lie at or near the floor. On the spring the full claim is below the tolerance and the partial and none claims are above it."
 result.show("fig-benchmark-errors")
 ```
 

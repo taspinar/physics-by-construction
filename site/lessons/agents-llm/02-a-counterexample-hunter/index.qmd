@@ -25,6 +25,7 @@ lesson:
     - Reject a plausible formula with a check of its dimensions, symmetries, limiting cases, or conservation, and name its counterexample
     - Explain why a formula that passes every constraint check is not thereby correct
   related: [verifying-scientific-code]
+  format: 2
   prerequisites:
     lessons: [agent-experiment, numerical-integrators]
     outside:
@@ -190,7 +191,7 @@ excerpt(experiment.bounds)
 
 ```{python}
 #| echo: false
-print(result.output("bounds"), end="")
+result.table("bounds")
 ```
 
 A rejected call does not use the budget. The budget is used only by calls that
@@ -279,7 +280,7 @@ excerpt(experiment.what_the_agent_says)
 print(result.output("what-the-agent-says"), end="")
 ```
 
-Second, the results stored in a transcript are overwritten with a drift of 90
+Second, the results stored in a transcript are overwritten with a drift of [90]{.given}
 per cent in every experiment. The judge does not read them:
 
 ```{python}
@@ -294,15 +295,15 @@ print(result.output("forged-results"), end="")
 
 ### What the agent saw, and what it did not
 
-The figure is a fresh scan of the same tool at 50 periods, with the two limits.
-The points are the experiments of the two worked hunts at 50 periods.
+The figure is a fresh scan of the same tool at [50]{.given} periods, with the two limits.
+The points are the experiments of the two worked hunts at [50]{.given} periods.
 
 ```{python}
 #| label: fig-hunt
 #| echo: false
 #| fig-status: simulated
-#| fig-cap: "Largest energy drift of the oscillator against steps per period, for symplectic Euler and velocity Verlet over 50 periods. Dashed lines are the limits of the two claims; the dots are experiments of the worked hunts."
-#| fig-alt: "A log-log chart of energy drift against steps per period from 16 to 200. Both curves fall as the step shrinks. The symplectic Euler curve, falling slowly, crosses its dashed line at 5 per cent between 64 and 100 steps per period. The velocity Verlet curve, falling faster, stays below its dashed line at 4 per cent for every step from 16 on, and comes close to it at the coarsest step."
+#| fig-cap: "Largest energy drift of the oscillator against steps per period, for symplectic Euler and velocity Verlet over the longest run the claims allow. Dashed lines are the limits of the two claims; the dots are experiments of the worked hunts."
+#| fig-alt: "A log-log chart of energy drift against steps per period, over the steps the claims allow. Both curves fall as the step shrinks. The symplectic Euler curve, falling slowly, starts above its dashed line and crosses it a little to the right of the middle. The velocity Verlet curve, falling faster, stays below its own dashed line, slightly lower, for every step, and comes close to it at the coarsest step."
 result.show("fig-hunt")
 ```
 
@@ -314,7 +315,7 @@ source_link(experiment.draw_hunt, figure=True)
 Verlet's curve stays under its limit on this scan, so on these steps the claim
 holds. That is a scan of nine steps at one run length: it is a better look than
 the agent's eight experiments, and it is not a proof either. The claim is about
-every step from 16 to 200 and every run from 1 to 50 periods.
+every step from [16 to 200]{.given} and every run from [1 to 50]{.given} periods.
 
 ### Run the agent yourself
 
@@ -554,6 +555,47 @@ found in these trials.
   its energy, and a driven one does not have time reversal. The candidates
   are written for the page, not produced by a model.
 
+::: {.exercise .self-check}
+An agent spends its whole budget on experiments inside the domain. None of them,
+recomputed, breaks the predicate, and its last message says: "The claim holds."
+What does the page report?
+
+::: {.choices}
+::: {.choice}
+The claim is true for the domain, because every experiment agrees with it.
+
+::: {.feedback}
+The claim is about every step and every run length of the domain. The
+experiments visited a few of them, and a counterexample can lie between.
+:::
+:::
+
+::: {.choice correct="true"}
+The hunt is inconclusive, and the experiments that were tried.
+
+::: {.feedback}
+Right. No recomputed experiment broke the predicate, and the verdict says only
+that. It has no claim type.
+:::
+:::
+
+::: {.choice}
+The claim is `numerically-verified`, because the build recomputed every value.
+
+::: {.feedback}
+Recomputing makes each value trustworthy, not the claim. The type goes to a
+statement a recomputed experiment settles, which is a counterexample.
+:::
+:::
+:::
+
+::: {.solution}
+Inconclusive. One recomputed experiment that breaks the predicate refutes a
+claim about all cases; any number that do not break it leaves the claim open.
+The agent's sentence is data: the judge does not read it.
+:::
+:::
+
 ## Exercises
 
 ::: {.exercise}
@@ -570,10 +612,10 @@ excerpt(experiment.smallest_counterexample)
 
 ```{python}
 #| echo: false
-print(result.output("smallest-counterexample"), end="")
+result.table("smallest-counterexample")
 ```
 
-Below this step the claim has counterexamples, and from here up to 200 it has
+Below this step the claim has counterexamples, and from here up to [200]{.given} it has
 none at this run length. A hunter with a budget of eight finds the first
 quickly, by trying a coarse step; it would take a scan to find the boundary.
 :::
@@ -595,8 +637,8 @@ excerpt(experiment.stricter_claim)
 print(result.output("stricter-claim"), end="")
 ```
 
-The experiment at 16 steps per period drifts by about 3.86 per cent, above
-3.5, so the stricter claim is refuted by an experiment the agent already ran.
+The experiment at [16]{.given} steps per period drifts by about
+`{python} result["coarsest-drift"]` per cent, above [3.5]{.given}, so the stricter claim is refuted by an experiment the agent already ran.
 That says nothing new about the original claim: its limit is a different
 number, and its verdict is still inconclusive.
 :::

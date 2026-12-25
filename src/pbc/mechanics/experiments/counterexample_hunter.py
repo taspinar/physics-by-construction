@@ -65,9 +65,9 @@ good = {"method": "velocity Verlet", "steps_per_period": 32, "periods": 5}
 # endregion: good
 
 
-def bounds():
+def bounds(experiment: Experiment) -> None:
     """Seven experiments that a model might ask for, through the
-    allowlist."""
+    allowlist; record the table."""
     allowlist = tools()
     attempts = [
         ("a valid experiment", good),
@@ -78,14 +78,22 @@ def bounds():
         ("a fractional number of steps", {**good, "steps_per_period": 32.5}),
         ("an extra argument", {**good, "code": "1+1"}),
     ]
+    rows = []
     for label, arguments in attempts:
         result = allowlist.dispatch(ToolCall("x", TOOL, arguments))
         outcome = (
-            f"{result.content['max_energy_drift']:.4f}"
+            f"energy drift {result.content['max_energy_drift']:.4f}"
             if result.ok
-            else result.content["error"]
+            else f"refused: {result.content['error']}"
         )
-        print(f"{label}: {outcome}")
+        rows.append((label, outcome))
+    experiment.table(
+        "bounds",
+        rows,
+        [("what is asked for", "", ""), ("what the allowlist answers", "", "")],
+        "Seven calls of the new tool and the answer of the allowlist: a result"
+        " for the valid experiment, a reason for each of the others.",
+    )
 
 
 def budget():
@@ -177,22 +185,30 @@ def draw_hunt(transcript, open_transcript) -> Figure:
     return finish(fig)
 
 
-def smallest_counterexample():
+def smallest_counterexample(experiment: Experiment) -> None:
     """Exercise 1: the smallest number of steps per period at which
-    symplectic Euler keeps the false claim over twenty periods."""
+    symplectic Euler keeps the false claim over twenty periods; record the
+    table."""
     function = tools().tool(TOOL).function
-    smallest = next(
-        n
-        for n in range(16, 201)
-        if FALSE_CLAIM.holds_on(function("symplectic Euler", n, 20)["max_energy_drift"])
-    )
-    print(
-        smallest,
-        f"{function('symplectic Euler', smallest, 20)['max_energy_drift']:.4f}",
-    )
-    print(
-        smallest - 1,
-        f"{function('symplectic Euler', smallest - 1, 20)['max_energy_drift']:.4f}",
+
+    def drift(steps_per_period):
+        found = function("symplectic Euler", steps_per_period, 20)
+        return found["max_energy_drift"]
+
+    smallest = next(n for n in range(16, 201) if FALSE_CLAIM.holds_on(drift(n)))
+    experiment.table(
+        "smallest-counterexample",
+        [
+            (n, drift(n), "yes" if FALSE_CLAIM.holds_on(drift(n)) else "no")
+            for n in (smallest - 1, smallest)
+        ],
+        [
+            ("steps per period", "", ""),
+            ("largest energy drift", "", ".4f"),
+            ("within the limit", "", ""),
+        ],
+        "Symplectic Euler over twenty periods on both sides of the boundary of"
+        " the first claim.",
     )
 
 
@@ -202,6 +218,7 @@ def stricter_claim(open_transcript):
     new_verdict = judge(stricter, open_transcript, tools())
     print(new_verdict.outcome, new_verdict.witness)
     print("original claim:", judge(OPEN_CLAIM, open_transcript, tools()).outcome)
+    return new_verdict.witness.value
 
 
 # --- Physical constraints as hunts for a counterexample (SA7). ---
@@ -342,8 +359,7 @@ def run() -> Experiment:
     experiment.number("tool", TOOL)
     experiment.number("budget", BUDGET)
     experiment.number("max-steps", MAX_STEPS)
-    with experiment.capture("bounds"):
-        bounds()
+    bounds(experiment)
     with experiment.capture("budget"):
         budget()
 
@@ -361,10 +377,11 @@ def run() -> Experiment:
     with experiment.capture("forged-results"):
         forged_results(open_transcript)
     experiment.figure("fig-hunt", partial(draw_hunt, transcript, open_transcript))
-    with experiment.capture("smallest-counterexample"):
-        smallest_counterexample()
+    smallest_counterexample(experiment)
     with experiment.capture("stricter-claim"):
-        stricter_claim(open_transcript)
+        drift = stricter_claim(open_transcript)
+    # In per cent, as the claims state their limits.
+    experiment.number("coarsest-drift", 100 * drift, ".2f")
     constraints_on_the_page(experiment)
     return experiment
 

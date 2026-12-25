@@ -26,7 +26,14 @@ from pbc.authoring import FIGURE_COLOURS, diagrams
 from pbc.evidence.records import digest_value
 from pbc.evidence.report import MARKED
 from pbc.experiment import Experiment, main
-from pbc.figure_language import MARKER, MUTED, figsize, figure_style, finish
+from pbc.figure_language import (
+    MARKER,
+    MIN_TEXT,
+    MUTED,
+    figsize,
+    figure_style,
+    finish,
+)
 from pbc.mechanics.experiments import discrepancies_and_follow_up_experiments as rr6
 from pbc.mechanics.experiments import generating_and_selecting_research_ideas as rr1
 from pbc.mechanics.experiments.from_question_to_research_plan import (
@@ -437,38 +444,43 @@ def reuse(kept: Memory, key: str, presented: dict) -> tuple[str, str]:
 def draw_report_trace() -> Figure:
     """A sentence of the report, its number to a record and the bundle, its
     citation to a passage and its page, and a marked sentence, as a sketch."""
-    fig, ax = diagrams.canvas(6.4, 4.4, (0.0, 12.8), (0.0, 8.8))
-    diagrams.state_box(ax, (1.9, 4.4), "sentence\nof the report", width=3.0, height=1.2)
-    rows = (
-        (7.4, "number", "field of\na record", "bundle: computed\nagain, compared"),
-        (4.4, "citation", "quoted\npassage", "label for\nthe claim"),
-    )
-    for y, what, first, second in rows:
-        diagrams.arrow(ax, (3.4, 4.4 + (y - 4.4) * 0.15), (5.0, y))
+    with figure_style():
+        fig, ax = diagrams.column(4.7)
+        middle, height = 2.05, 0.56
+        diagrams.state_box(
+            ax, (middle, 4.35), "sentence\nof the report", width=1.6, height=height,
+            size=MIN_TEXT,
+        )  # fmt: skip
+        columns = (
+            (0.95, "number", "right", "field of\na record",
+             "bundle: computed\nagain, compared"),
+            (3.15, "citation", "left", "quoted\npassage", "label for\nthe claim"),
+        )  # fmt: skip
+        for x, what, ha, first, second in columns:
+            towards = -1.0 if x < middle else 1.0
+            start = (middle + 0.45 * towards, 4.35 - height / 2)
+            diagrams.arrow(ax, start, (x, 3.05 + height / 2))
+            diagrams.text(
+                ax, (middle + 0.95 * towards, 3.78), what, ha=ha, size=MIN_TEXT
+            )
+            for y, label in ((3.05, first), (2.0, second)):
+                diagrams.state_box(
+                    ax, (x, y), label, width=1.75, height=height, size=MIN_TEXT
+                )
+            diagrams.arrow(ax, (x, 3.05 - height / 2), (x, 2.0 + height / 2))
+        diagrams.arrow(
+            ax, (middle, 4.35 - height / 2), (middle, 0.95 + height / 2),
+            colour=MUTED, linestyle=":",
+        )  # fmt: skip
+        diagrams.state_box(
+            ax, (middle, 0.95), "marked: proposed,\nnot evaluated", width=1.9,
+            height=height, colour=MUTED, size=MIN_TEXT,
+        )  # fmt: skip
         diagrams.text(
-            ax,
-            (4.0, 6.6) if y > 5 else (4.2, 4.85),
-            what,
-            ha="right" if y > 5 else "center",
-        )
-        diagrams.state_box(ax, (6.3, y), first, width=2.6, height=1.1)
-        diagrams.arrow(ax, (7.6, y), (8.7, y))
-        diagrams.state_box(ax, (10.6, y), second, width=3.4, height=1.1)
-    diagrams.arrow(ax, (1.9, 3.8), (1.9, 2.2), colour=MUTED, linestyle=":")
-    diagrams.state_box(
-        ax,
-        (1.9, 1.5),
-        "marked: proposed,\nnot evaluated",
-        width=3.2,
-        height=1.1,
-        colour=MUTED,
-    )
-    diagrams.text(
-        ax,
-        (6.3, 1.5),
-        "a number or citation\nthat resolves to\nnothing: refused",
-        colour=1,
-    )
+            ax, (middle, 0.25),
+            "a number or citation that\nresolves to nothing: refused",
+            colour=1, size=MIN_TEXT,
+        )  # fmt: skip
     return fig
 
 
@@ -485,7 +497,7 @@ def draw_report_checks(panels) -> Figure:
     (columns), marked by what it resolved to; one panel per report."""
     with figure_style():
         fig, axes = plt.subplots(
-            len(panels), 1, figsize=figsize("pair", legend=2), sharex=True
+            len(panels), 1, figsize=figsize("pair", legend=4), sharex=True
         )
         shown = set()
         for ax, (title, resolutions) in zip(axes, panels, strict=True):
@@ -509,14 +521,12 @@ def draw_report_checks(panels) -> Figure:
             ax.set_yticks(range(len(keys))[::-1], keys)
             ax.set_ylim(-0.7, len(keys) - 0.3)
             ax.set_title(title, loc="left")
-        axes[-1].set_xlabel("number or citation, in the order of the sentence")
+        axes[-1].set_xlabel("number or citation,\nin the order of the sentence")
         widest = max(int(ax.get_xlim()[1]) for ax in axes)
         axes[-1].set_xticks(range(1, widest + 1))
         axes[-1].set_xlim(0.5, widest + 0.5)
         handles = [h for ax in axes for h in ax.get_legend_handles_labels()[0]]
-        axes[-1].legend(
-            handles=handles, loc="upper center", bbox_to_anchor=(0.5, -0.3), ncol=2
-        )
+        fig.legend(handles=handles, loc="outside lower center", ncols=1)
     return finish(fig)
 
 

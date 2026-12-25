@@ -201,6 +201,7 @@ def draw_singular_values(
 ) -> Figure:
     """The singular values of the library on one orbit and on four."""
     index = np.arange(1, len(single) + 1)
+    limit = f"$10^{{{round(np.log10(floor))}}}$"
     with figure_style():
         fig, ax = plt.subplots(figsize=figsize("line", legend=2))
         ax.semilogy(
@@ -209,7 +210,7 @@ def draw_singular_values(
             color=FIGURE_COLOURS[1],
             marker="s",
             linestyle="--",
-            label=f"one orbit (below {floor:g} drawn at {floor:g})",
+            label=f"one orbit (below {limit} drawn at {limit})",
         )
         ax.semilogy(
             index,

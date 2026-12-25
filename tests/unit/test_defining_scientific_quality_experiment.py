@@ -28,7 +28,7 @@ def test_the_spring_failures_had_the_evidence_and_concluded_consistently(results
     profiles = _profiles(found)
     for condition in ("partial", "none"):
         correct, reasoning, evidence, completed, *_ = profiles[
-            "oscillator", f"agent, {condition}"
+            "spring", f"agent, {condition}"
         ]
         assert (correct, reasoning, evidence, completed) == ("no", "yes", "yes", "yes")
 
@@ -51,13 +51,13 @@ def test_refused_calls_and_informative_settings_are_measured_apart(results):
     named = [
         ("projectile", "agent, full"),
         ("projectile", "agent, partial"),
-        ("oscillator", "agent, full"),
+        ("spring", "agent, full"),
     ]
     for run in named:
         assert int(profiles[run][-2]) > 0, run
         assert float(profiles[run][-1]) > 1, run
-    partial = profiles["oscillator", "agent, partial"]
-    assert partial[-2] == profiles["oscillator", "agent, full"][-2]
+    partial = profiles["spring", "agent, partial"]
+    assert partial[-2] == profiles["spring", "agent, full"][-2]
     assert float(partial[-1]) < 0.5
     assert (
         hidden["the readings support a recovery, yet the claim is not correct"] == "2"

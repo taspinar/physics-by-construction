@@ -263,19 +263,13 @@ exponent, a little above the fitted one, so the values from the larger
 distances came out higher and pulled the average up; it lies many standard
 errors from the fit. The difference is small against the tolerance,
 which is why the claim still recovers the law, but it is a difference between
-the claim and its evidence, and the score alone would not show it. The comparison of the agent with the
-baselines:
+the claim and its evidence, and the score alone would not show it.
 
-```{python}
-#| echo: false
-source_link(experiment.beside_the_baselines, text="Source of the comparison table")
-```
-
-```{python}
-#| label: d3-comparison
-#| echo: false
-result.table("d3-comparison")
-```
+Set beside the baselines' table, the agent's claim has a held-out error of
+`{python} result["agent-error"]` from `{python} result["probes"]` probes. The
+two least-squares fits of the free family, with
+`{python} result["budget"]` probes each, have smaller errors, and sparse
+identification and the inverse square, with as many, have far larger ones.
 
 ### The signature of the modification
 

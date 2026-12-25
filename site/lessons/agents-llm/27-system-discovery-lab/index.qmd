@@ -42,14 +42,14 @@ result = experiment.run()
 lesson_header()
 ```
 
-The lessons of this path built a discovery in parts: a parameter fitted
-with its uncertainty, a form searched for under noise, the next
-measurement chosen by how much it could tell, and a law that had to hold
-on systems it was never fitted to. This capstone puts them into one
-program you can run on your own machine, and asks the question each part
-leaves open: **when may a program say which of several circuits is in a
-box, when must it say that it cannot tell, and when must it say that none
-of them fits?**
+A closed box holds one of several circuits, or none of them, and after a
+limited number of readings you must commit to an answer. **When may a program
+say which circuit is in the box, when must it say that it cannot tell, and
+when must it say that none of them fits?** The lessons of this path fitted a
+parameter with its uncertainty, searched for a form under noise, chose the
+next measurement by how much it could tell, and tested a law on systems it
+was never fitted to, and this capstone puts those steps into one program you
+can run on your own machine.
 
 The program is the *System Discovery Lab*, the package
 `pbc.products.discovery_lab` with its learner material in

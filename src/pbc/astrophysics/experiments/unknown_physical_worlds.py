@@ -28,7 +28,6 @@ from pbc.agents.display import AllowlistDisplay, RunDisplay
 from pbc.agents.loop import MAX_CALLS_PER_MESSAGE
 from pbc.authoring import FIGURE_COLOURS
 from pbc.authoring.repository import REPOSITORY_ROOT
-from pbc.discovery import comparison
 from pbc.discovery.world_lab import (
     BUDGET,
     CONDITION,
@@ -73,6 +72,7 @@ def the_baselines(experiment: Experiment):
         [
             (
                 b.name,
+                b.probes,
                 b.claim.get("exponent") if b.claim and "exponent" in b.claim else None,
                 b.held_out_error,
                 "yes" if b.success else "no",
@@ -83,6 +83,7 @@ def the_baselines(experiment: Experiment):
         ],
         [
             ("method", "", ""),
+            ("configurations", "", "d"),
             ("exponent", "", ".4g"),
             ("prediction error", "relative", ".2g"),
             ("fit consistent", "", ""),
@@ -139,30 +140,6 @@ def the_agents_readings(experiment: Experiment, transcript, score) -> None:
     experiment.number("agent-fit-consistent", "yes" if fit.success else "no")
     experiment.number("agent-fit-error", fit.held_out_error, ".2g")
     experiment.number("agent-readings", 6 * len(data))
-
-
-def beside_the_baselines(experiment: Experiment, score, results) -> None:
-    """The agent and the baselines scored on the motion; record the table."""
-    rows = comparison((score,), results, TOLERANCE)
-    experiment.table(
-        "d5-comparison",
-        [
-            (
-                r["who"],
-                r["probes"],
-                r["held_out_error"],
-                "yes" if r["recovered"] else "no",
-            )
-            for r in rows
-        ],
-        [
-            ("method", "", ""),
-            ("configurations", "", "d"),
-            ("prediction error", "relative", ".2g"),
-            ("recovered", "", ""),
-        ],
-        "The agent and the baselines, with the same budget, scored on the motion.",
-    )
 
 
 def errors_in_time(score, results) -> dict[str, np.ndarray]:
@@ -285,9 +262,9 @@ def run() -> Experiment:
     experiment.number("recorded", recording.recorded)
     experiment.number("outcome", score.outcome)
     experiment.number("probes", score.probes)
+    experiment.number("agent-error", score.held_out_error, ".2g")
     score_table(experiment, score)
     the_agents_readings(experiment, transcript, score)
-    beside_the_baselines(experiment, score, results)
     curves = errors_in_time(score, results)
     experiment.figure("fig-predictive-test", partial(draw_predictive_test, curves))
     coupling_ratios(experiment, score)

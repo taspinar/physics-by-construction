@@ -80,7 +80,7 @@ def draw_momentum_residual(ratio, change) -> Figure:
     """The relative change of the momentum against the mass ratio."""
     fig, ax = plt.subplots(figsize=(6.4, 3.6))
     ax.loglog(ratio, np.maximum(change, 1e-18), ".", color="#00429d", markersize=3)
-    ax.set_xlabel("mass ratio m1 / m2")
+    ax.set_xlabel("mass ratio $m_1 / m_2$")
     ax.set_ylabel("relative change of the momentum")
     return fig
 

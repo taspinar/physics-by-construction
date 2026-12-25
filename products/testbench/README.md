@@ -177,6 +177,30 @@ the live traces committed, `record` and `freeze` refuse to run again on this
 file. A provider's error and a stop at the ceiling end the run, which is
 saved and reported with its class.
 
+### A recording of your own
+
+The recording above is closed, so its commands refuse to run as written. A
+recording of your own needs its own evaluation file, with its own trace
+prefix and its own metering file:
+
+1. Copy `examples/evaluation-live.toml` to a new file beside it, such as
+   `examples/evaluation-own.toml`. Its paths are relative to the file, so a
+   copy in the same directory finds the candidate and the sealed split.
+2. In the copy, set `prefix` to a name of your own, such as `own`, and
+   `metering` to a file that does not exist yet, such as
+   `../fixtures/own-metering.json`. Your traces are then named
+   `own-*.json`, and no trace of the closed recording is in their way.
+3. Give both files to every `record` and `freeze` command above in place of
+   the live ones: `--evaluation products/testbench/examples/evaluation-own.toml`
+   and `--metering products/testbench/fixtures/own-metering.json`. The
+   order stays the same: development, `freeze`, and then the sealed runs
+   with the digest that your own freeze recorded.
+4. Name the same evaluation file to `evaluate`, with `--evaluation`.
+
+The calls are paid from your own account, under the ceiling of the copied
+`[recording]` table. The file, the traces, and the metering stay on your
+machine; they are not part of the published evaluation.
+
 ### The recording of 2026-12-07, as it happened
 
 - **What was recorded.** The supervisor session, from the merged commit of

@@ -7,6 +7,9 @@ from pathlib import Path
 import pytest
 from support.experiments import assert_the_page_and_the_results_agree, run_entry_point
 
+from pbc.experiment import Experiment
+from pbc.mechanics.experiments import failure_analysis_and_reviewer_evaluation as lab
+
 MODULE = "pbc.mechanics.experiments.failure_analysis_and_reviewer_evaluation"
 PAGE = "agents-llm/24-failure-analysis-and-reviewer-evaluation"
 
@@ -17,29 +20,44 @@ def results(tmp_path_factory: pytest.TempPathFactory) -> tuple[Path, dict]:
     return directory, run_entry_point(MODULE, directory)
 
 
-def _cases(found) -> dict[str, list[str]]:
-    return {row[1]: row[3:] for row in found["tables"]["ae6-cases"]["rows"]}
+@pytest.fixture(scope="module")
+def cases() -> dict[str, list[str]]:
+    """The outcome of every session for each piece: the two physics sessions,
+    then the two numerics sessions. The page shows them in its figure."""
+    by_session = lab.session_table(Experiment(), lab.sessions())
+    assert list(by_session) == ["physics-1", "physics-2", "numerics-1", "numerics-2"]
+    return {
+        case.name: [outcomes[number] for outcomes in by_session.values()]
+        for number, case in lab.CASES.items()
+    }
 
 
 def test_the_command_writes_what_the_page_shows(results):
     assert_the_page_and_the_results_agree(PAGE, *results)
 
 
-def test_the_numerics_sessions_miss_only_the_energy_fault(results):
+def test_the_table_of_the_pieces_states_the_truth_of_each(results, cases):
     _, found = results
-    for name, outcomes in _cases(found).items():
+    rows = found["tables"]["ae6-cases"]["rows"]
+    assert {name: truth for _, name, truth in rows} == {
+        case.name: "faulty" if case.faulty else "correct" for case in lab.CASES.values()
+    }
+    assert set(cases) == {name for _, name, _ in rows}
+
+
+def test_the_numerics_sessions_miss_only_the_energy_fault(cases):
+    for name, outcomes in cases.items():
         numerics = outcomes[2:]
-        expected = "MISSED" if name == "explicit Euler as symplectic" else None
-        assert all((o == "MISSED") == (expected == "MISSED") for o in numerics), name
-        assert "FALSE ALARM" not in numerics
+        missed = name == "explicit Euler as symplectic"
+        assert all((o == "missed error") == missed for o in numerics), name
+        assert "false alarm" not in numerics
 
 
-def test_the_physics_sessions_disagree_on_the_fourth_order_pieces_only(results):
+def test_the_physics_sessions_disagree_on_the_fourth_order_pieces_only(results, cases):
     _, found = results
-    cases = _cases(found)
     differ = {name for name, o in cases.items() if o[0] != o[1]}
     assert differ == {"rk4 with equal weights", "Runge-Kutta 4"}
-    assert cases["Runge-Kutta 4"][0] == "FALSE ALARM"
+    assert cases["Runge-Kutta 4"][0] == "false alarm"
     assert found["numbers"]["physics-agreement"] == "6"
     assert found["numbers"]["numerics-agreement"] == "8"
 
