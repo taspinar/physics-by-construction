@@ -1459,7 +1459,8 @@ pointed at the first lesson of the learning path); the footer holds the
 attribution, the licences, and the secondary pages with the source (Run the
 code, Glossary, Scientific evidence, For educators, Contribute, Source), none
 of them also in the header. `site/skip-link.py` runs after the
-render and puts a skip link before the navigation bar of every page.
+render, puts a skip link before the navigation bar of every page, and takes
+out Quarto's own skip link, so a page has one (Issue #786).
 `site/navigation.py` runs after it and gives the header its compact form
 below 640 CSS px (F158, round 2): the title in two spans (the full name and
 "PBC", of which the style sheet shows one), and the two lists of entries
@@ -1470,9 +1471,9 @@ below 640 CSS px before the first paint and on Escape. Without scripts the
 menu stands open with the four entries under the bar. `site/reading.py`
 runs next (Issue #720): it adds the closed "On this page" line after the
 title that a phone shows, puts the outcomes of the lesson header in a
-disclosure that is closed on a phone, and keeps an inline equation and the
-punctuation directly after it on one line, so an author writes `$x$,` as
-usual. The
+disclosure that is closed at every width (Issue #786), and keeps an inline
+equation and the punctuation directly after it on one line, so an author
+writes `$x$,` as usual. The
 header takes the page's cobalt focus ring, which the built-site check `test_skip_link_and_navigation_focus_pass_the_keyboard_pass`
 measures, opening the menu at phone width to reach the entries. Browsers other than Chromium: run `pytest tests/e2e --engine firefox`
 (WebKit on macOS does not Tab to links, so the keyboard checks do not apply).
