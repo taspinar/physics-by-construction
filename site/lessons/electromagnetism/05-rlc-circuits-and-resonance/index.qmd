@@ -74,6 +74,24 @@ the width, and in the phase.
 
 ### The circuit equation
 
+```{python}
+#| label: fig-series-circuit
+#| echo: false
+#| fig-cap: "The series circuit: one loop, so one current through the source, the resistor, the coil, and the capacitor. A sketch."
+#| fig-alt: "A circuit diagram of a single rectangular loop. On the left side stands the source, a circle with a wave in it. Along the top follow a resistor, drawn as a zigzag, and a coil, drawn as a row of half circles. On the right side is a capacitor, two parallel plates, with the voltage across it marked plus at the upper plate and minus at the lower one. An arrow along the bottom wire points left, the direction of the current, clockwise round the loop."
+#| fig-status: conceptual
+result.show("fig-series-circuit")
+```
+
+```{python}
+#| echo: false
+source_link(experiment.draw_series_circuit, figure=True)
+```
+
+The sketch fixes the names and the signs of the equations: the current $i$ is
+counted clockwise, out of the upper side of the source, and the capacitor
+voltage $v_C = q/C$ from its upper plate to its lower one.
+
 Going once around the loop, the voltages across the three elements add up to
 the voltage of the source (Kirchhoff's voltage law). Across the resistor it is
 $Ri$ and across the capacitor $q/C$. For the inductor, take up what the
@@ -157,8 +175,15 @@ inductor dominates and it lags.
 ### Width and quality
 
 The power taken by the resistor is $R|I|^2/2$. It falls to half its peak where
-$|Z|^2 = 2R^2$, that is where $\omega L - 1/(\omega C) = \pm R$. The two
-positive roots satisfy
+$|Z|^2 = 2R^2$, that is where $\omega L - 1/(\omega C) = \pm R$. Times
+$\omega/L$ this is $\omega^2 \mp (R/L)\,\omega - \omega_0^2 = 0$, a quadratic
+with one positive root for each sign:
+
+$$
+\omega_{2,1} = \sqrt{\omega_0^2 + \left(\frac{R}{2L}\right)^2} \pm \frac{R}{2L}.
+$$
+
+Their difference and their product are
 
 ::: {.equation-pair}
 $$

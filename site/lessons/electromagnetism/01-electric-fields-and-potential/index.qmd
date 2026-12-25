@@ -9,7 +9,7 @@ lesson:
   id: electric-fields-and-potential
   strand: electromagnetism
   order: 1
-  difficulty: 1
+  difficulty: 2
   course: electromagnetism
   slot: EM1
   methods: [simulation]

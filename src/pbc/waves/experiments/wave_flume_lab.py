@@ -18,8 +18,8 @@ computed here and are *simulated*. Nothing merges them.
 
 from functools import partial
 
-import matplotlib.pyplot as plt
 import numpy as np
+from matplotlib import rc_context
 from matplotlib.figure import Figure
 
 from pbc.data import SAMPLES_DIR
@@ -36,10 +36,11 @@ from pbc.data.flume import (
     depth_at,
     harmonics,
 )
-from pbc.data.plotting import COLOURS, measured_vs_model
+from pbc.data.plotting import COLOURS, data_panels, legend_below, residual
 from pbc.data.reference.aalborg_flume import LAB_END, load_lab
 from pbc.data.series import Series
 from pbc.experiment import Experiment, main
+from pbc.figure_language import INK, LINE, MUTED, figure_style, finish
 from pbc.waves.water import (
     G,
     accumulated_phase,
@@ -118,6 +119,11 @@ CLUSTERS = {
 FROM_GAUGE, TO_GAUGE = 1, 5  # both on the flat bed before the bar
 STEADY = (6.0, 12.0)  # s; four whole periods, steady at both gauges
 # endregion: propagation
+
+
+# The lines of a figure drawn without antialiasing: at twice the pixels of the
+# page they look the same, and the PNG is up to half as large.
+SMALLER_PNG = {"lines.antialiased": False}
 
 
 def wrap(phase):
@@ -481,78 +487,91 @@ def draw_records(experiment_data, rows) -> Figure:
     """The measured mean at three gauges along the flume, with the band of one
     standard uncertainty, the arrival, and the analysis window."""
     shown = (1, 9, 13)
-    fig, axes = plt.subplots(
-        len(shown), 1, figsize=(5.4, 3.9), sharex=True, constrained_layout=True
-    )
-    for row, (ax, gauge) in enumerate(zip(axes, shown, strict=True)):
-        series = measured_elevation(experiment_data[gauge], gauge)
-        keep = series.x <= LAB_END
-        mm = 1000
-
-        def label(text, first=row == 0):  # the legend of the first panel
-            return text if first else "_nolegend_"
-
-        band = ax.fill_between(
-            series.x[keep], mm * (series.y - series.sigma)[keep],
-            mm * (series.y + series.sigma)[keep], color=COLOURS[0], alpha=0.3, lw=0,
-            label=label("1 standard uncertainty of the mean"),
-        )  # fmt: skip
-        (line,) = ax.plot(
-            series.x[keep], mm * series.y[keep], color=COLOURS[0], lw=0.9,
-            label=label("measured mean"),
-        )  # fmt: skip
-        window = ax.axvspan(
-            *rows[gauge]["window"], color="0.5", alpha=0.18, lw=0,
-            label=label("window"),
-        )  # fmt: skip
-        arrival = ax.axvline(
-            rows[gauge]["arrival"], color=COLOURS[1], ls=":", lw=1.4,
-            label=label("arrival"),
-        )  # fmt: skip
-        for artist in (band, line, window, arrival):
-            role(artist, "processed")
-        ax.set_ylabel("η [mm]")
-        ax.set_title(f"gauge {gauge}, x = {GAUGE_X[gauge]:.2f} m", fontsize=9)
-    axes[0].legend(fontsize=7, ncols=2, loc="lower center", bbox_to_anchor=(0.5, 1.35))
-    axes[-1].set_xlabel("time [s]")
-    return fig
+    mm = 1000
+    with figure_style(), rc_context(SMALLER_PNG):
+        fig, panels = data_panels(1.5, 1.5, 1.7, legend=4)
+        for ax, gauge in zip(panels, shown, strict=True):
+            ax.sharex(panels[-1])
+            series = measured_elevation(experiment_data[gauge], gauge)
+            keep = series.x <= LAB_END
+            (line,) = ax.plot(
+                series.x[keep],
+                mm * series.y[keep],
+                color=COLOURS[0],
+                lw=LINE["guide"],
+                label="measured mean",
+            )
+            band = ax.fill_between(
+                series.x[keep],
+                mm * (series.y - series.sigma)[keep],
+                mm * (series.y + series.sigma)[keep],
+                color=COLOURS[0],
+                alpha=0.3,
+                lw=0,
+                label="1 standard uncertainty of the mean",
+            )
+            window = ax.axvspan(
+                *rows[gauge]["window"], color="0.5", alpha=0.18, lw=0, label="window"
+            )
+            arrival = ax.axvline(
+                rows[gauge]["arrival"],
+                color=COLOURS[1],
+                ls=":",
+                lw=LINE["model"],
+                label="arrival",
+            )
+            for artist in (band, line, window, arrival):
+                role(artist, "processed")
+            ax.set_ylabel("$\\eta$ [mm]")
+            ax.set_title(f"gauge {gauge}, $x$ = {GAUGE_X[gauge]:.2f} m")
+        panels[-1].set_xlabel("time [s]")
+        legend_below(fig, panels)
+    return finish(fig)
 
 
 def draw_arrival(x, arrival, fits) -> Figure:
     """The arrival of the front against position, with the three travel
     times, and the residuals."""
-    fig, (top, bottom) = plt.subplots(
-        2, 1, figsize=(5.4, 4.2), sharex=True, constrained_layout=True,
-        gridspec_kw={"height_ratios": [2, 1]},
-    )  # fmt: skip
-    (line,) = top.plot(x, arrival, "o", color=COLOURS[0], label="measured arrival")
-    role(line, "processed")
-    styles = ("--", "-.", ":")
-    s = np.linspace(0, x.max(), 400)
-    for k, (name, fit) in enumerate(fits.items()):
-        colour = COLOURS[k + 1]
-        tau = np.interp(s, x, fit["tau"])  # for the line only, between gauges
-        (line,) = top.plot(
-            s[s >= x[0]], (tau + fit["offset"])[s >= x[0]], styles[k], color=colour,
-            label=f"travel at the {name}, linear theory",
-        )  # fmt: skip
-        role(line, "simulated")
-        (line,) = bottom.plot(
-            x, arrival - fit["tau"] - fit["offset"], styles[k], marker="s",
-            color=colour, ms=4, label=f"{name}: RMS {fit['rms']:.2f} s",
-        )  # fmt: skip
-        role(line, RESIDUAL)
-    bottom.axhline(0, color="0.5", lw=0.8)
-    top.set_ylabel("time [s]")
-    top.set_ylim(top=19)  # room for the legend above the arrivals
-    top.set_title("Arrival of the front (half its final RMS) and three travel times")
-    top.legend(fontsize=7, loc="upper left")
-    bottom.set_ylabel("residual [s]")
-    bottom.set_xlabel("position along the flume [m]")
-    bottom.set_title("Residual: measured minus travel time and its best offset")
-    bottom.set_ylim(-1.6, 3.2)
-    bottom.legend(fontsize=6.5, loc="upper left", ncols=2)
-    return fig
+    with figure_style():
+        fig, (top, bottom) = data_panels(2.6, 1.9, legend=7)
+        bottom.sharex(top)
+        (line,) = top.plot(x, arrival, "o", color=COLOURS[0], label="measured arrival")
+        role(line, "processed")
+        styles = ("--", "-.", ":")
+        s = np.linspace(0, x.max(), 400)
+        for k, (name, fit) in enumerate(fits.items()):
+            colour = COLOURS[k + 1]
+            tau = np.interp(s, x, fit["tau"])  # for the line only, between gauges
+            (line,) = top.plot(
+                s[s >= x[0]],
+                (tau + fit["offset"])[s >= x[0]],
+                styles[k],
+                color=colour,
+                lw=LINE["model"],
+                label=f"linear theory, at the {name}",
+            )
+            role(line, "simulated")
+            (line,) = bottom.plot(
+                x,
+                arrival - fit["tau"] - fit["offset"],
+                styles[k],
+                marker="s",
+                color=colour,
+                lw=LINE["guide"],
+                ms=4,
+                label=f"residual, {name}: RMS {fit['rms']:.2f} s",
+            )
+            role(line, RESIDUAL)
+        bottom.axhline(0, color=MUTED, lw=LINE["axis"])
+        top.set_ylabel("time [s]")
+        top.set_title(
+            "Arrival of the front (half its final\nRMS) and three travel times"
+        )
+        bottom.set_ylabel("residual [s]")
+        bottom.set_xlabel("position along the flume [m]")
+        bottom.set_title("Residual: measured minus travel\ntime and its best offset")
+        legend_below(fig, (top, bottom))
+    return finish(fig)
 
 
 def draw_phase(rows, residual_linear, residual_long, solvers) -> Figure:
@@ -561,76 +580,143 @@ def draw_phase(rows, residual_linear, residual_long, solvers) -> Figure:
     with the gauges below."""
     x = np.array([GAUGE_X[g] for g in GAUGES])
     sigma = np.array([rows[g]["sigma"] for g in GAUGES])
-    fig, (top, middle, bed) = plt.subplots(
-        3, 1, figsize=(6.4, 6), sharex=True, constrained_layout=True,
-        gridspec_kw={"height_ratios": [2, 1.4, 1]},
-    )  # fmt: skip
-    bars = top.errorbar(
-        x, residual_linear, yerr=sigma, fmt="o", color=COLOURS[0], capsize=2,
-        label="measured minus linear dispersion",
-    )  # fmt: skip
-    role(bars, "processed")
-    bars = top.errorbar(
-        x, residual_long, yerr=sigma, fmt="s", mfc="none", color=COLOURS[1], capsize=2,
-        label="measured minus long-wave limit, no dispersion",
-    )  # fmt: skip
-    role(bars, "processed")
-    top.axhline(0, color="0.5", lw=0.8)
-    top.set_ylim(-np.pi, np.pi)
-    top.set_ylabel("phase difference [rad]")
-    top.set_title(
-        "Phase of the fundamental from gauge 1: measured minus prediction, wrapped"
-    )
-    top.legend(fontsize=8, loc="lower left")
-    measured = np.array([rows[g]["phase"] for g in GAUGES])
-    markers = ("^", "v", "D")
-    for k, (name, phases) in enumerate(solvers.items()):
-        shown = np.array([phases[g] for g in GAUGES])
-        (line,) = middle.plot(
-            x, wrap(shown - measured), markers[k], ls="--", lw=0.8,
-            color=COLOURS[k + 2],
-            label=f"{name}, {SOLVER_LABEL}, minus measured",
-        )  # fmt: skip
-        role(line, "simulated")
-    middle.axhline(0, color="0.5", lw=0.8)
-    middle.set_ylabel("phase difference [rad]")
-    middle.set_title("Solvers: their phase from their gauge 1 minus the measured one")
-    middle.set_ylim(-0.5, 0.1)
-    middle.legend(fontsize=6.5, loc="lower left")
-    s = np.linspace(0, 15.5, 600)
-    for k, name in enumerate(BED):
-        # The bed the solvers were given: an input of the modelled reference.
+    with figure_style():
+        fig, (top, middle, bed) = data_panels(2.4, 2.0, 1.7, legend=11)
+        middle.sharex(top)
+        bed.sharex(top)
+        bars = top.errorbar(
+            x,
+            residual_linear,
+            yerr=sigma,
+            fmt="o",
+            color=COLOURS[0],
+            capsize=2,
+            label="measured minus linear dispersion",
+        )
+        role(bars, "processed")
+        bars = top.errorbar(
+            x,
+            residual_long,
+            yerr=sigma,
+            fmt="s",
+            mfc="none",
+            color=COLOURS[1],
+            capsize=2,
+            label="measured minus long-wave limit,\nno dispersion",
+        )
+        role(bars, "processed")
+        top.axhline(0, color=MUTED, lw=LINE["axis"])
+        top.set_ylim(-3.4, 3.4)  # the whole wrapped range, -pi to pi
+        top.set_ylabel("phase\ndifference [rad]")
+        top.set_title("Phase from gauge 1, wrapped:\nmeasured minus prediction")
+        measured = np.array([rows[g]["phase"] for g in GAUGES])
+        looks = (("^", COLOURS[2]), ("v", COLOURS[3]), ("D", MUTED))
+        for (name, phases), (marker, colour) in zip(
+            solvers.items(), looks, strict=True
+        ):
+            shown = np.array([phases[g] for g in GAUGES])
+            (line,) = middle.plot(
+                x,
+                wrap(shown - measured),
+                marker,
+                ls="--",
+                lw=LINE["guide"],
+                color=colour,
+                label=f"{name},\n{SOLVER_LABEL}, minus measured",
+            )
+            role(line, "simulated")
+        middle.axhline(0, color=MUTED, lw=LINE["axis"])
+        middle.set_ylabel("phase\ndifference [rad]")
+        middle.set_title(
+            "Solvers: phase from their own\ngauge 1 minus the measured one"
+        )
+        s = np.linspace(0, 15.5, 600)
+        for k, name in enumerate(BED):
+            # The bed the solvers were given: an input of the modelled reference.
+            (line,) = bed.plot(
+                s,
+                -100 * depth_at(s, name),
+                ("-", "--")[k],
+                color=(INK, MUTED)[k],
+                lw=LINE["model"],
+                label=f"bed of the {name} input files",
+            )
+            role(line, "simulated")
         (line,) = bed.plot(
-            s, -100 * depth_at(s, name), ("-", "--")[k], color=("0.2", "0.55")[k],
-            label=f"bed of the {name} input files",
-        )  # fmt: skip
-        role(line, "simulated")
-    (line,) = bed.plot(
-        x, np.zeros_like(x), "|", color=COLOURS[0], ms=10, label="gauges"
-    )
-    # Where the gauges stand, a fixed value drawn for comparison: a reference
-    # (Issue #531), so the panel holds no measurement beside the bed.
-    role(line, REFERENCE)
-    bed.set_ylabel("height [cm]")
-    bed.set_xlabel("position along the flume [m]")
-    bed.set_title("The bed below still water", fontsize=9)
-    bed.legend(fontsize=7, ncols=3, loc="lower right")
-    return fig
+            x, np.zeros_like(x), "|", color=COLOURS[0], ms=10, label="gauges"
+        )
+        # Where the gauges stand, a fixed value drawn for comparison: a reference
+        # (Issue #531), so the panel holds no measurement beside the bed.
+        role(line, REFERENCE)
+        bed.set_ylabel("height [cm]")
+        bed.set_xlabel("position along the flume [m]")
+        bed.set_title("The bed below still water")
+        legend_below(fig, (top, middle, bed))
+    return finish(fig)
 
 
 def draw_waveform(measured, predictions) -> Figure:
     """Gauge 5, measured, against the two predictions from gauge 1, with the
     residuals. The solvers are in the comparator and its table."""
-    fig, (top, bottom) = measured_vs_model(
-        measured, predictions, window=STEADY, figsize=(5.8, 4.8), declared=True
-    )
-    top.set_title(
-        f"Gauge {TO_GAUGE}: measured mean (solid), predictions from gauge "
-        f"{FROM_GAUGE} (dashed)"
-    )
-    top.legend(fontsize=6.5, loc="upper center", bbox_to_anchor=(0.5, -0.1))
-    bottom.legend(fontsize=6.5, loc="upper center", bbox_to_anchor=(0.5, -0.48))
-    return fig
+    mm = 1000
+    start, stop = STEADY
+    with figure_style(), rc_context(SMALLER_PNG):
+        fig, (top, bottom) = data_panels(2.6, 2.0, legend=9)
+        bottom.sharex(top)
+        (line,) = top.plot(
+            measured.x,
+            mm * measured.y,
+            color=COLOURS[0],
+            label=f"measured mean, selected {start:g} to {stop:g} s",
+        )
+        role(line, measured.status)
+        band = top.fill_between(
+            measured.x,
+            mm * (measured.y - measured.sigma),
+            mm * (measured.y + measured.sigma),
+            color=COLOURS[0],
+            alpha=0.3,
+            lw=0,
+            label="its standard uncertainty",
+        )
+        role(band, measured.status)
+        looks = (("--", COLOURS[1]), ("-.", COLOURS[2]))
+        for (name, model), (style, colour) in zip(
+            predictions.items(), looks, strict=True
+        ):
+            words = name.replace("equation, no", "equation,\nno")
+            (line,) = top.plot(
+                model.x,
+                mm * model.y,
+                style,
+                color=colour,
+                lw=LINE["model"],
+                label=words,
+            )
+            role(line, model.status)
+            rest = residual(measured, model)
+            rms = np.sqrt(np.mean(rest**2))
+            (line,) = bottom.plot(
+                measured.x,
+                mm * rest,
+                style,
+                color=colour,
+                lw=LINE["guide"],
+                label=f"residual {'with' if style == '--' else 'without'}"
+                f" dispersion: RMS {mm * rms:.2f} mm",
+            )
+            role(line, RESIDUAL)
+        bottom.axhline(0, color=MUTED, lw=LINE["axis"])
+        top.set_ylabel("surface elevation\n[mm]")
+        top.set_title(
+            f"Gauge {TO_GAUGE}: measured mean and the\n"
+            f"predictions from gauge {FROM_GAUGE}"
+        )
+        bottom.set_ylabel("residual [mm]")
+        bottom.set_xlabel("time [s]")
+        bottom.set_title("Residual: model minus measured,\nmodel interpolated")
+        legend_below(fig, (top, bottom))
+    return finish(fig)
 
 
 def waveform_table(experiment: Experiment, comparison) -> None:
@@ -717,14 +803,14 @@ def run() -> Experiment:
         [
             ("depth", "cm", ".1f"),
             ("k", "rad/m", ".3f"),
-            ("k h", "", ".2f"),
+            ("kh", "", ".2f"),
             ("wavelength", "m", ".3f"),
             ("phase speed", "m/s", ".3f"),
             ("group speed", "m/s", ".3f"),
             ("long-wave speed", "m/s", ".3f"),
         ],
         "The wave of the flume, period 1.5 s, by the linear dispersion relation "
-        "on the flat bed and on the crest of the bar, with the speed sqrt(g h) "
+        "on the flat bed and on the crest of the bar, with the speed √(gh) "
         "that the wave equation would give it.",
     )
     flat, crest = example

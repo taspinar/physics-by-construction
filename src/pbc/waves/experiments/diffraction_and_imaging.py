@@ -103,7 +103,7 @@ def slits_run(experiment: Experiment):
         [
             ("aperture", "", ""),
             ("order m", "", "d"),
-            ("sin(theta) found, times 1000", "", ".6f"),
+            ("sin θ found, times 1000", "", ".6f"),
             ("closed form, times 1000", "", ".6f"),
         ],
         "The zeros of one and of two slits and the principal maxima of a grating, "
@@ -188,7 +188,7 @@ def draw_slits() -> Figure:
                 linestyle=":",
                 linewidth=LINE["axis"],
             )
-        axes[2].set_xlabel("sin(theta), the direction\non the screen")
+        axes[2].set_xlabel("$\\sin\\theta$, the direction\non the screen")
     return finish(fig)
 
 
@@ -212,7 +212,7 @@ def airy_run(experiment: Experiment):
         "airy-run",
         rows,
         [
-            ("separation", "lambda / D", ".3f"),
+            ("separation", "λ/D", ".3f"),
             ("centre over the brightest point of the image", "", ".3f"),
             ("a dip between the two", "", ""),
         ],
@@ -244,7 +244,7 @@ def draw_airy_rayleigh() -> Figure:
             linestyle=":",
             linewidth=LINE["guide"],
         )
-        top.set_xlabel("sin(theta) in units of lambda / D")
+        top.set_xlabel("$\\sin\\theta$ in units of $\\lambda/D$")
         top.set_ylabel("intensity\n(of the centre,\ndimensionless)")
         top.set_title("one point: the Airy pattern")
         styles = [
@@ -258,7 +258,7 @@ def draw_airy_rayleigh() -> Figure:
             image = two_points(s * unit, sep * unit, DIAMETER, GREEN)
             image = image / image.max()
             bottom.plot(
-                s, image, color=colour, linestyle=line, label=f"{sep:.2f} lambda / D"
+                s, image, color=colour, linestyle=line, label=f"{sep:.2f} $\\lambda/D$"
             )
             # The separation named beside its curve (S5), by a thin leader
             # line to a point of it that no other curve hides: the peaks of
@@ -270,7 +270,7 @@ def draw_airy_rayleigh() -> Figure:
                 ((0.0, 0.398), (0.0, 0.2)),
             )[k]
             bottom.annotate(
-                f"{sep:.2f} lambda / D",
+                f"{sep:.2f} $\\lambda/D$",
                 anchor,
                 xytext=text,
                 color=colour,
@@ -286,7 +286,7 @@ def draw_airy_rayleigh() -> Figure:
                 },
             )
         bottom.set_xlim(-2.5, 2.5)
-        bottom.set_xlabel("sin(theta) in units of lambda / D")
+        bottom.set_xlabel("$\\sin\\theta$ in units of $\\lambda/D$")
         bottom.set_ylabel("intensity\n(of the brightest,\ndimensionless)")
         bottom.set_title("two points", pad=20)
     return finish(fig)
@@ -361,7 +361,7 @@ def draw_doublet() -> Figure:
                 color=FIGURE_COLOURS[3],
                 linewidth=LINE["guide"],
             )
-        ax.set_xlabel("sin(theta), times 1000")
+        ax.set_xlabel("$\\sin\\theta$, times 1000")
         ax.set_ylabel("intensity\n(of the brightest, dimensionless)")
         # The legend would cover the curves: under the plot, in one column.
         fig.legend(loc="outside lower center", ncols=1)
@@ -403,7 +403,7 @@ def fraunhofer_run(experiment: Experiment):
         "fraunhofer-run",
         rows,
         [
-            ("Fresnel number a^2 / (lambda L)", "", ".2f"),
+            ("Fresnel number a²/(λL)", "", ".2f"),
             ("distance L", "cm", ".2f"),
             ("largest departure from the far-field pattern", "", ".1e"),
         ],
@@ -424,7 +424,7 @@ def draw_fraunhofer_limit(numbers, departures) -> Figure:
             departures,
             "o-",
             color=FIGURE_COLOURS[0],
-            label="sum of wavelets at L",
+            label="sum of wavelets at $L$",
         )
         ax.loglog(
             numbers,
@@ -434,7 +434,7 @@ def draw_fraunhofer_limit(numbers, departures) -> Figure:
             linewidth=LINE["guide"],
             label="slope 2 (reference, drawn above)",
         )
-        ax.set_xlabel("Fresnel number a^2 / (lambda L),\ndimensionless")
+        ax.set_xlabel("Fresnel number $a^2/(\\lambda L)$,\ndimensionless")
         ax.set_ylabel(
             "largest departure\nof the intensity (of the\ncentre, dimensionless)"
         )

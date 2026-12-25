@@ -100,9 +100,23 @@ says. For a long wave, $k h \ll 1$, $\tanh(kh) \approx kh$ and the relation is
 $\omega = \sqrt{g h}\,k$: every frequency has the speed $\sqrt{g h}$, and the
 surface obeys the wave equation of the first lesson with that speed. For a
 short wave, $k h \gg 1$, $\tanh(kh) \approx 1$ and $\omega^2 = g k$: the depth
-no longer matters. Between the two the phase speed of a crest and the group
-speed of the energy, the group velocity $\mathrm{d}\omega/\mathrm{d}k$ at which
-the packet of the second lesson travelled on its grid, are
+no longer matters. Between the two a crest moves at the phase speed
+$c = \omega/k$, and the energy at the group speed $c_g$, the group velocity
+$\mathrm{d}\omega/\mathrm{d}k$ at which the packet of the second lesson travelled
+on its grid. Differentiate the relation with respect to $k$, with the depth
+fixed, and divide by $2\omega$:
+
+$$
+\begin{aligned}
+2\omega\,\frac{\mathrm{d}\omega}{\mathrm{d}k}
+&= g\tanh kh + \frac{g k h}{\cosh^2 kh}, \\
+\frac{\mathrm{d}\omega}{\mathrm{d}k}
+&= \frac{g\tanh kh}{2\omega}\left(1 + \frac{kh}{\sinh kh\,\cosh kh}\right).
+\end{aligned}
+$$
+
+By the relation itself $g\tanh kh = \omega^2/k$, so the factor in front is
+$c/2$, and $\sinh kh\cosh kh$ is half of $\sinh 2kh$. The two speeds are
 
 ::: {.equation-pair}
 $$
@@ -115,7 +129,9 @@ c_g = \frac{\mathrm{d}\omega}{\mathrm{d}k}
 $$
 :::
 
-and both depend on the frequency: the water is dispersive.
+and both depend on the frequency: the water is dispersive. The bracket runs
+from two for a long wave, where the energy keeps up with the crests, to one for
+a short wave, where it travels at half their speed.
 
 ### The wave of the flume
 
@@ -462,8 +478,8 @@ excerpt(experiment.propagation_run)
 ```{python}
 #| label: fig-waveform
 #| echo: false
-#| fig-cap: "The measured mean at the fifth gauge (solid, with its band) against the record of the first gauge carried there by linear theory with and without dispersion (dashed, simulated), with the residuals below. Only the dispersive prediction keeps the crests in place."
-#| fig-alt: "Two stacked panels sharing a time axis. The upper panel shows four regular waves: the solid measured curve, a dashed prediction close to it with slightly deeper troughs, and a dashed prediction visibly shifted earlier. The lower panel shows the residuals: the shifted prediction gives a large oscillation, the other prediction a smaller one."
+#| fig-cap: "The measured mean at the fifth gauge (solid, with its band) against the record of the first gauge carried there by linear theory with dispersion (dashed) and without it (dash-dotted), both simulated, with the residuals below. Only the dispersive prediction keeps the crests in place."
+#| fig-alt: "Two stacked panels sharing a time axis. The upper panel shows four regular waves in millimetres: the solid measured curve, a dashed prediction close to it with slightly deeper troughs, and a dash-dotted prediction visibly shifted earlier. The lower panel shows the residuals: the shifted prediction gives a large oscillation, the other prediction a smaller one."
 #| fig-status: processed
 #| fig-dataset: aalborg-submerged-bar
 #| fig-artifact: processed-measured

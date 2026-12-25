@@ -85,9 +85,9 @@ def malus_run(experiment: Experiment):
         [
             ("analyser angle", "deg", ".0f"),
             ("ideal, from the field", "", ".6f"),
-            ("cos^2", "", ".6f"),
+            ("cos² θ", "", ".6f"),
             ("leaky, from the field", "", ".6f"),
-            ("cos^2 + leak sin^2", "", ".6f"),
+            ("cos² θ + ε sin² θ", "", ".6f"),
         ],
         "The intensity behind an analyser, in units of the incident intensity, "
         "measured as the time average of the sampled field, for an ideal "
@@ -108,14 +108,14 @@ def draw_malus() -> Figure:
                 np.degrees(fine),
                 malus(fine),
                 color=FIGURE_COLOURS[0],
-                label="cos^2, ideal",
+                label=r"$\cos^2\theta$, ideal",
             )
             ax.plot(
                 np.degrees(fine),
                 malus(fine, LEAK),
                 color=FIGURE_COLOURS[1],
                 linestyle="--",
-                label="cos^2 + leak sin^2",
+                label=r"$\cos^2\theta + \varepsilon\,\sin^2\theta$, leaky",
             )
             ax.plot(
                 np.degrees(angles),
@@ -210,7 +210,7 @@ def chain_run(experiment: Experiment):
         [
             ("polarisers", "", "d"),
             ("transmitted, from the field", "", ""),
-            ("cos^(2N)(pi / 2N)", "", ".6f"),
+            ("closed form", "", ".6f"),
         ],
         "The intensity that passes N ideal polarisers, each turned by a right "
         "angle over N from the one before, behind light polarised along the "
@@ -228,7 +228,7 @@ def draw_polariser_chain(counts, computed) -> Figure:
             fine,
             [chain_transmission(n) for n in fine],
             color=FIGURE_COLOURS[0],
-            label="cos^(2N)(pi / 2N)",
+            label=r"$\cos^{2N}(\pi/2N)$",
         )
         ax.plot(
             counts,
@@ -243,12 +243,12 @@ def draw_polariser_chain(counts, computed) -> Figure:
             1 - np.pi**2 / (4 * fine[1:]),
             color=FIGURE_COLOURS[2],
             linestyle=":",
-            label="1 - pi^2 / (4N), large N",
+            label=r"$1 - \pi^2/(4N)$, large $N$",
         )
         ax.set_xscale("log")
         ax.set_xticks([1, 2, 5, 10, 20, 50], labels=["1", "2", "5", "10", "20", "50"])
         ax.set_ylim(-0.02, 1.02)
-        ax.set_xlabel("number of polarisers N")
+        ax.set_xlabel("number of polarisers $N$")
         ax.set_ylabel("transmitted intensity\n(of the incident,\ndimensionless)")
         # Three entries over the curves: under the plot, in one column.
         fig.legend(loc="outside lower center", ncols=1)

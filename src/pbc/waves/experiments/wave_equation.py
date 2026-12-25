@@ -14,9 +14,18 @@ import matplotlib.pyplot as plt
 import numpy as np
 from matplotlib.figure import Figure
 
-from pbc.authoring import FIGURE_COLOURS
+from pbc.authoring import FIGURE_COLOURS, diagrams
 from pbc.experiment import Experiment, main
-from pbc.figure_language import LINE, TEXT, figsize, figure_style, finish
+from pbc.figure_language import (
+    INK,
+    LINE,
+    MUTED,
+    TEXT,
+    WIDTH,
+    figsize,
+    figure_style,
+    finish,
+)
 from pbc.waves.wave import (
     amplitude_growth,
     error_norm,
@@ -33,6 +42,46 @@ from pbc.waves.wave import (
 LENGTH = 1.0  # string length, m
 SPEED = 100.0  # wave speed, m/s
 # endregion: setup
+
+
+def draw_string_element() -> Figure:
+    """The pulls at the two ends of a short piece of a string, and their
+    vertical parts, as a sketch: the horizontal parts cancel, the vertical
+    ones are the tension times the slope at each end."""
+    left, right, steep, flat = 1.5, 3.5, 0.8, 0.2  # the piece and its slopes
+
+    def slope(x):
+        return steep + (flat - steep) * (x - left) / (right - left)
+
+    def shape(x):
+        return 1.6 + (steep + slope(x)) / 2 * (x - left)
+
+    tension = 1.5  # the length of the horizontal part of a pull
+    whole = np.linspace(0.35, 4.15, 80)
+    piece = np.linspace(left, right, 40)
+    with figure_style():
+        fig, ax = diagrams.canvas(WIDTH, 3.15, (-0.45, 5.6), (-0.35, 4.3))
+        diagrams.line(ax, np.c_[whole, shape(whole)], colour=MUTED, width=1.2)
+        diagrams.line(ax, np.c_[piece, shape(piece)], colour=0, width=4.5)
+        for x, sign in ((left, -1.0), (right, 1.0)):
+            end = np.array([x, shape(x)])
+            diagrams.line(ax, [(x, 0.15), end], colour=MUTED, linestyle=":", width=1)
+            across = end + sign * np.array([tension, 0.0])
+            pull = across + sign * np.array([0.0, tension * slope(x)])
+            diagrams.line(ax, [end, across], colour=MUTED, linestyle=":", width=1)
+            diagrams.arrow(ax, end, pull, colour=1, width=2)
+            diagrams.arrow(ax, across, pull, colour=2, linestyle="--", width=1.6)
+        for (x, y), words, colour, ha in (
+            ((0.62, 1.32), "$T$", FIGURE_COLOURS[1], "right"),
+            ((4.35, 3.12), "$T$", FIGURE_COLOURS[1], "center"),
+            ((0.1, 0.2), "$T\\,u_x(x)$", FIGURE_COLOURS[2], "center"),
+            ((5.55, 2.15), "$T\\,u_x(x+dx)$", FIGURE_COLOURS[2], "right"),
+            ((2.3, 2.72), "$\\mu\\,dx$", FIGURE_COLOURS[0], "center"),
+            ((left, -0.1), "$x$", INK, "center"),
+            ((right, -0.1), "$x + dx$", INK, "center"),
+        ):
+            ax.text(x, y, words, color=colour, ha=ha, va="center")
+    return fig
 
 
 def bump(s):
@@ -76,11 +125,11 @@ def draw_pulse_reflections(pulse, pick, exact) -> Figure:
         fig, ax = plt.subplots(figsize=figsize("line"))
         for row, (j, e) in enumerate(zip(pick, exact, strict=True)):
             offset = -1.2 * row
-            ax.plot(x, pulse.u[j] + offset, color=FIGURE_COLOURS[0])
+            ax.plot(x, pulse.u[j] + offset, color=FIGURE_COLOURS[1])
             ax.plot(
                 x,
                 e + offset,
-                color=FIGURE_COLOURS[1],
+                color=FIGURE_COLOURS[0],
                 linestyle="--",
                 linewidth=LINE["model"],
             )
@@ -250,7 +299,7 @@ def draw_cfl(runs) -> Figure:
             strict=True,
         ):
             size = np.max(np.abs(runs[c].u), axis=1) / 1e-10
-            ax.semilogy(size, color=colour, linestyle=style, label=f"C = {c}")
+            ax.semilogy(size, color=colour, linestyle=style, label=f"$C$ = {c}")
         ax.set_xlabel("step")
         ax.set_ylabel("largest value\n(units of the start)")
         # Five entries: under the plot, in one column.
@@ -308,6 +357,7 @@ def growth_to_one():
 def run() -> Experiment:
     """Everything the lesson's page shows."""
     experiment = Experiment()
+    experiment.figure("fig-string-element", draw_string_element)
     pulse, pick, exact, worst = pulse_run()
     experiment.figure(
         "fig-pulse-reflections", partial(draw_pulse_reflections, pulse, pick, exact)

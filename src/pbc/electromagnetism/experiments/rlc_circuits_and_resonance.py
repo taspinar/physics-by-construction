@@ -21,7 +21,7 @@ import numpy as np
 from matplotlib.figure import Figure
 from scipy.optimize import brentq, minimize_scalar
 
-from pbc.authoring import FIGURE_COLOURS
+from pbc.authoring import FIGURE_COLOURS, diagrams
 from pbc.electromagnetism.circuits import (
     SeriesRLC,
     simulate,
@@ -29,7 +29,15 @@ from pbc.electromagnetism.circuits import (
     step_response,
 )
 from pbc.experiment import Experiment, main
-from pbc.figure_language import LINE, TEXT, figsize, figure_style, finish
+from pbc.figure_language import (
+    INK,
+    LINE,
+    TEXT,
+    WIDTH,
+    figsize,
+    figure_style,
+    finish,
+)
 
 # region: circuit
 INDUCTANCE = 10e-3  # H
@@ -99,7 +107,7 @@ def step_responses(experiment: Experiment) -> dict:
         [
             ("regime", "", ""),
             ("R", "ohm", ".1f"),
-            ("alpha / omega_0", "", ".3f"),
+            ("\N{GREEK SMALL LETTER ALPHA}/ω₀", "", ".3f"),
             ("largest capacitor voltage / step", "", ".4f"),
             ("largest gap, simulated to closed form, / step", "", ""),
         ],
@@ -145,7 +153,7 @@ def resonance_curve(experiment: Experiment):
         "resonance-curve",
         rows,
         [
-            ("omega / omega_0", "", ".2f"),
+            ("ω/ω₀", "", ".2f"),
             ("current, simulated", "A", ".5f"),
             ("V / |Z|", "A", ".5f"),
             ("phase, simulated", "degrees", ".3f"),
@@ -204,7 +212,7 @@ def resonance_measures(experiment: Experiment) -> tuple[float, float]:
         "resonance-measures",
         rows,
         [
-            ("quantity, / omega_0 (squared for the product)", "", ""),
+            ("quantity, over ω₀ (squared for the product)", "", ""),
             ("simulated", "", ".6f"),
             ("closed form", "", ".6f"),
         ],
@@ -248,7 +256,7 @@ def energy_per_cycle(experiment: Experiment) -> None:
             ("energy stored", "uJ", ".4f"),
             ("its relative change over the cycle", "", ""),
             ("energy lost per cycle", "uJ", ".4f"),
-            ("2 pi stored / lost", "", ".4f"),
+            ("2π stored / lost", "", ".4f"),
             ("Q", "", ".4f"),
         ],
         "At resonance, over one period of the simulated steady state: the "
@@ -288,6 +296,52 @@ def tuning(experiment: Experiment) -> None:
         "station 9 kHz away for the same signal voltage, relative to the "
         "tuned station's.",
     )
+
+
+def draw_series_circuit() -> Figure:
+    """The series circuit as a sketch: source, resistor, coil, capacitor in
+    one loop, with the current and the voltage across the capacitor."""
+    right, top = 5.0, 2.6  # the corners of the loop; the others at zero
+    with figure_style():
+        fig, ax = diagrams.canvas(WIDTH, 2.9, (-1.25, 6.35), (-0.85, 3.85))
+
+        def wire(*points):
+            diagrams.line(ax, points, colour=INK, width=1.4)
+
+        # The resistor, a zigzag, and the coil, four half circles, on top.
+        teeth = np.linspace(1.0, 2.1, 13)
+        zigzag = np.where(np.arange(13) % 2 == 0, 0.0, 0.2)
+        zigzag[3::4] *= -1.0
+        diagrams.line(ax, np.c_[teeth, top + zigzag], colour=0, width=1.8)
+        angle = np.linspace(np.pi, 0.0, 30)
+        coil = [
+            np.c_[c + 0.15 * np.cos(angle), top + 0.24 * np.sin(angle)]
+            for c in (3.15, 3.45, 3.75, 4.05)
+        ]
+        diagrams.line(ax, np.concatenate(coil), colour=0, width=1.8)
+        # The capacitor on the right side, the source on the left.
+        for y in (1.15, 1.45):
+            diagrams.line(ax, [(right - 0.4, y), (right + 0.4, y)], width=2.4)
+        diagrams.circle(ax, (0.0, top / 2), 0.42, colour=1)
+        s = np.linspace(-1.0, 1.0, 40)
+        diagrams.line(ax, np.c_[0.26 * s, top / 2 + 0.17 * np.sin(np.pi * s)], colour=1)
+        wire((0, top / 2 + 0.42), (0, top), (1.0, top))
+        wire((2.1, top), (3.0, top))
+        wire((4.2, top), (right, top), (right, 1.45))
+        wire((right, 1.15), (right, 0), (0, 0), (0, top / 2 - 0.42))
+        diagrams.arrow(ax, (1.7, 0.3), (0.9, 0.3), colour=2)
+        for (x, y), words, colour, ha in (
+            ((-0.55, top / 2), "$V(t)$", FIGURE_COLOURS[1], "right"),
+            ((1.55, top + 0.6), "$R$", FIGURE_COLOURS[0], "center"),
+            ((3.6, top + 0.6), "$L$", FIGURE_COLOURS[0], "center"),
+            ((right - 0.55, 1.3), "$C$", FIGURE_COLOURS[0], "right"),
+            ((right + 0.5, 1.75), "$+$", INK, "center"),
+            ((right + 0.5, 1.3), "$v_C$", INK, "left"),
+            ((right + 0.5, 0.85), "$-$", INK, "center"),
+            ((1.85, 0.42), "$i$", FIGURE_COLOURS[2], "left"),
+        ):
+            ax.text(x, y, words, color=colour, ha=ha, va="center")
+    return fig
 
 
 def draw_step_response(curves: dict) -> Figure:
@@ -332,7 +386,7 @@ def draw_resonance(rlc: SeriesRLC, omegas, simulated, band) -> Figure:
         for ax in (top, bottom):
             ax.axvspan(band[0] / w0, band[1] / w0, color=FIGURE_COLOURS[2], alpha=0.15)
         top.plot(
-            fine / w0, 1e3 * np.abs(exact), color=FIGURE_COLOURS[0], label="V / |Z|"
+            fine / w0, 1e3 * np.abs(exact), color=FIGURE_COLOURS[0], label="$V/|Z|$"
         )
         top.plot(
             omegas / w0,
@@ -369,6 +423,7 @@ def draw_resonance(rlc: SeriesRLC, omegas, simulated, band) -> Figure:
 def run() -> Experiment:
     """Everything the lesson's page shows."""
     experiment = Experiment()
+    experiment.figure("fig-series-circuit", draw_series_circuit)
     curves = step_responses(experiment)
     experiment.figure("fig-step-response", partial(draw_step_response, curves))
     rlc, omegas, simulated = resonance_curve(experiment)

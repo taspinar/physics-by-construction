@@ -95,6 +95,25 @@ $$
 \end{aligned}
 $$
 
+```{python}
+#| label: fig-string-element
+#| echo: false
+#| fig-cap: "Why a curved string accelerates. The two pulls on a short piece have the same horizontal part, and their vertical parts are the tension times the slope at each end. The slope changes along the piece, so the vertical parts do not cancel: here the downward one is the larger, and the piece is pulled back down."
+#| fig-alt: "Sketch of a string that rises to the right and bends over. A short thick piece between x and x plus dx is pulled at both ends along the string: a solid arrow down and to the left at its steep left end, and one up and to the right at its flatter right end. A dashed arrow shows the vertical part of each pull, long and downward at the left, short and upward at the right."
+#| fig-status: conceptual
+result.show("fig-string-element")
+```
+
+```{python}
+#| echo: false
+source_link(experiment.draw_string_element, figure=True)
+```
+
+The sketch draws the slopes far steeper than the second assumption allows, so
+that they can be seen. It answers where the second derivative comes from: a
+straight piece, however steep, has two vertical pulls that cancel, and only the
+bend is left over.
+
 The speed $c$ is the only scale of the equation. It is a speed because of
 what the solutions look like. Any function $f$ gives a solution
 $u = f(x - ct)$, as the chain rule shows: both sides of the equation equal
