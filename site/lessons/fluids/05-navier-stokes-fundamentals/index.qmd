@@ -241,8 +241,9 @@ $$
 
 The quarter is a choice, not the limit. For diffusion alone a single forward
 step is stable up to $1/2$ here, the $r \le 1/2$ of the advection lesson with
-the two directions added, and the three stages up to a little more; half of it
-leaves room for the advection that acts in the same step.
+the two directions added, and the three stages up to a little more. Half of
+the limit of the forward step leaves room for the advection that acts in the
+same step.
 
 ### Energy
 

@@ -430,8 +430,8 @@ which drives currents that look like flow, as the lake example measured.
 Round-off accumulates over the many steps of an hour.
 
 ::: {.feedback}
-Round-off stays far below that; the well-balanced run of the lake example kept
-the speeds below its bound through all of its
+Round-off stays far below that; in the well-balanced run of the lake example
+the speeds were still below its bound after all of its
 `{python} result["lake-steps"]` steps on the finest grid.
 :::
 :::
