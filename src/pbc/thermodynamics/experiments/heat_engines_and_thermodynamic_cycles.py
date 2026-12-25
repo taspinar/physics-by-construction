@@ -285,7 +285,7 @@ def draw_otto_against_carnot() -> Figure:
             color=FIGURE_COLOURS[2],
             fontsize=TEXT["note"],
         )
-        bottom.set_xlabel("compression ratio r")
+        bottom.set_xlabel("compression ratio $r$")
         bottom.set_ylabel("work per cycle (J)")
     return finish(fig)
 

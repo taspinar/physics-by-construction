@@ -150,7 +150,7 @@ def draw_entropy_growth(mean_estimate, exact_entropy) -> Figure:
             color=FIGURE_COLOURS[1],
             linestyle="--",
             linewidth=LINE["guide"],
-            label="N ln 2",
+            label=r"$N\ln 2$",
         )
         ax.set_xlabel("step")
         ax.set_ylabel(r"entropy $S/k_B$")

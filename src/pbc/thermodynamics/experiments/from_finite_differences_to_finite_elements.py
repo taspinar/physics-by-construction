@@ -393,8 +393,8 @@ def draw_annulus_mesh() -> Figure:
                     linewidth=1.6,
                 )
         top.set_aspect("equal")
-        top.set_xlabel("x (cm)")
-        top.set_ylabel("y (cm)")
+        top.set_xlabel("$x$ (cm)")
+        top.set_ylabel("$y$ (cm)")
         for layers, line, colour in (
             (LAYERS[1], "-", FIGURE_COLOURS[0]),
             (LAYERS[2], "--", FIGURE_COLOURS[1]),
@@ -438,9 +438,14 @@ def draw_fem_convergence(manufactured_errors, pipe_errors) -> Figure:
     hp = 1e3 * hp
     with figure_style():
         fig, (top_ax, bottom_ax) = plt.subplots(2, 1, figsize=figsize("pair"))
-        top_ax.loglog(h, l2, color=FIGURE_COLOURS[0], marker="o", label="L2 error")
+        top_ax.loglog(h, l2, color=FIGURE_COLOURS[0], marker="o", label="$L^2$ error")
         top_ax.loglog(
-            h, h1, color=FIGURE_COLOURS[1], marker="s", linestyle="--", label="H1 error"
+            h,
+            h1,
+            color=FIGURE_COLOURS[1],
+            marker="s",
+            linestyle="--",
+            label="$H^1$ error",
         )
         bottom_ax.loglog(
             hp, consistent, color=FIGURE_COLOURS[0], marker="o", label="residual flux"
@@ -466,9 +471,9 @@ def draw_fem_convergence(manufactured_errors, pipe_errors) -> Figure:
             low, high = ax.get_ylim()
             ax.set_ylim(low, high * 100)
             ax.legend(loc="upper left")
-        top_ax.set_xlabel("h (dimensionless)")
+        top_ax.set_xlabel("$h$ (dimensionless)")
         top_ax.set_ylabel("error (dimensionless)")
-        bottom_ax.set_xlabel("h (mm)")
+        bottom_ax.set_xlabel("$h$ (mm)")
         bottom_ax.set_ylabel("relative error of\nthe heat loss")
     return finish(fig)
 
@@ -492,8 +497,8 @@ def draw_pipe_temperature() -> Figure:
         linewidth=0.3,
     )
     left.set_aspect("equal")
-    left.set_xlabel("x (cm)")
-    left.set_ylabel("y (cm)")
+    left.set_xlabel("$x$ (cm)")
+    left.set_ylabel("$y$ (cm)")
     fig.colorbar(image, ax=left, label="temperature (°C) (false colour)")
     r = np.hypot(*mesh.nodes.T)
     fine = np.linspace(R_PIPE, R_OUTER, 200)

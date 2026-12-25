@@ -10,6 +10,7 @@ import matplotlib.pyplot as plt
 import numpy as np
 import pytest
 from support.experiments import assert_the_page_and_the_results_agree, run_entry_point
+from support.figure_bounds import assert_figures_within_bound
 from support.figures import assert_cell_declared, dataset_figures
 
 from pbc.authoring.tables import is_numeric_console_block
@@ -341,10 +342,5 @@ def test_no_printed_output_is_a_block_of_numbers(experiment):
 
 
 def test_the_figures_leave_room_in_the_payload_budget_of_the_page(results):
-    # The figures of a page with measured data stay below 525,000 bytes
-    # (0.7 of the 0.75 MB the labs keep of the page's 3 MB): the Linux
-    # build in CI comes out up to 17 % larger than the local one, so the
-    # local total is kept at most 82 % of the bound (W7, FL8, MAT5).
     directory, _ = results
-    total = sum(p.stat().st_size for p in directory.glob("fig-*.png"))
-    assert total < 525_000, total
+    assert_figures_within_bound("reconstructing_the_2025_kamchatka_tsunami", directory)

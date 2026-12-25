@@ -233,9 +233,9 @@ def draw_orbit_four_methods() -> Figure:
             va="top",
         )
         for ax in axes[1]:
-            ax.set_xlabel("x (AU)")
+            ax.set_xlabel("$x$ (AU)")
         for ax in axes[:, 0]:
-            ax.set_ylabel("y (AU)")
+            ax.set_ylabel("$y$ (AU)")
     return finish(fig)
 
 
@@ -477,21 +477,41 @@ def two_body_simulation(experiment: Experiment):
 
 def draw_two_bodies(positions) -> Figure:
     """The paths of the planet and of the star about the centre of mass."""
-    fig, ax = plt.subplots(figsize=(6.4, 4.2))
-    ax.plot(positions[:, 1, 0], positions[:, 1, 1], color="#93003a", label="planet")
-    ax.plot(
-        1000 * positions[:, 0, 0],
-        1000 * positions[:, 0, 1],
-        color="#00429d",
-        linestyle="--",
-        label="star, ×1000",  # noqa: RUF001, the multiplication sign
-    )
-    ax.plot(0, 0, color="#555555", marker="+", linestyle="none", label="centre of mass")
-    ax.set_aspect("equal")
-    ax.set_xlabel("x (AU)")
-    ax.set_ylabel("y (AU)")
-    ax.legend(loc="upper left")
-    return fig
+    with figure_style():
+        fig, ax = plt.subplots(figsize=figsize("line"))
+        ax.plot(
+            positions[:, 1, 0],
+            positions[:, 1, 1],
+            color=FIGURE_COLOURS[1],
+            label="planet",
+        )
+        ax.plot(
+            1000 * positions[:, 0, 0],
+            1000 * positions[:, 0, 1],
+            color=FIGURE_COLOURS[0],
+            linestyle="--",
+            label="star, ×1000",  # noqa: RUF001, the multiplication sign
+        )
+        ax.plot(
+            0,
+            0,
+            color=FIGURE_COLOURS[2],
+            marker="+",
+            linestyle="none",
+            label="centre of mass",
+        )
+        ax.set_aspect("equal")
+        ax.set_xlabel("$x$ (AU)")
+        ax.set_ylabel("$y$ (AU)")
+        # Each path named inside it: the dashes of the star's path close up
+        # over several periods, and a legend lay over the planet's path.
+        for x, y, text, colour in (
+            (-1.0, 0.0, "planet", FIGURE_COLOURS[1]),
+            (1.0, 0.0, "star,\n×1000", FIGURE_COLOURS[0]),  # noqa: RUF001
+            (0.0, -0.25, "centre\nof mass", FIGURE_COLOURS[2]),
+        ):
+            direct_label(ax, x, y, text, colour, offset=(0, 0), ha="center")
+    return finish(fig)
 
 
 def third_law(experiment: Experiment) -> list:

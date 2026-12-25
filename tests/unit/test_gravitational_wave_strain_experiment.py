@@ -2,6 +2,7 @@
 
 import importlib
 import json
+import re
 from pathlib import Path
 
 import pytest
@@ -67,3 +68,26 @@ def test_each_figure_states_one_status_and_carries_its_provenance(experiment, la
     assert_cell_declared(
         experiment, PAGE, label, residuals=label == "fig-measured-vs-model"
     )
+
+
+def test_the_exercises_band_leaves_the_spread_of_the_table(results):
+    # The exercise and its solution say so (Issue #791, row M16-8.1).
+    _, found = results
+    text = found["outputs"]["another-band"]
+    low, high = map(float, re.search(r"([\d.]+) to ([\d.]+) solar", text).groups())
+    mass = float(re.search(r"Hz: ([\d.]+) solar masses", text).group(1))
+
+    assert mass < low < high
+    assert round(mass) == 34 and round(high) == 42
+    assert float(found["numbers"]["published-detector"]) < mass
+    assert "at the end of the search: no" in text
+    enters = float(re.search(r"at (-?\d+) ms", text).group(1))
+    assert enters == pytest.approx(-25, abs=3)
+
+
+def test_the_change_of_the_arms_is_a_few_thousandths_of_a_proton():
+    # The opening of the lesson (F160, X3): the peak strain of the event,
+    # 1.0e-21 (Abbott et al. 2016, doi 10.1103/PhysRevLett.116.061102), over
+    # arms of 4 km, against twice the proton's charge radius, 0.841 fm.
+    share = 1.0e-21 * 4e3 / (2 * 0.841e-15)
+    assert 1e-3 < share < 5e-3

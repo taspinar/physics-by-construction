@@ -13,16 +13,19 @@ the page:
 
 from functools import partial
 
-import matplotlib.pyplot as plt
 import numpy as np
 from matplotlib.figure import Figure
 from scipy import signal as sp_signal
 from scipy.optimize import brentq
 
-from pbc.authoring import FIGURE_COLOURS
 from pbc.data import SAMPLES_DIR
 from pbc.data.comparison import waveform_comparison
-from pbc.data.figure_provenance import REFERENCE, FigureProvenance, role
+from pbc.data.figure_provenance import (
+    REFERENCE,
+    RESIDUAL,
+    FigureProvenance,
+    role,
+)
 from pbc.data.fit import SLOPPY_RATIO
 from pbc.data.gwosc import (
     FILES,
@@ -40,12 +43,14 @@ from pbc.data.gwstrain import (
     noise_sigma,
 )
 from pbc.data.plotting import (
-    check_figure,
-    measured_vs_model,
-    sequential_image,
+    COLOURS,
+    data_panels,
+    legend_below,
+    residual,
 )
 from pbc.data.series import Series
 from pbc.experiment import Experiment, main
+from pbc.figure_language import LINE, MUTED, figure_style, finish
 from pbc.mechanics import chirp
 from pbc.mechanics.dynamics import State
 from pbc.mechanics.orbit import orbital_elements
@@ -149,29 +154,30 @@ def load_strain():
 
 
 def draw_calibrated_strain(strains) -> Figure:
-    """Four seconds of the calibrated strain and the noise spectrum."""
+    """Four seconds of the calibrated strain and, below it, the noise
+    spectrum of each detector."""
     segments = {name: cut_segment(s) for name, s in strains.items()}
-    fig, (top, bottom) = plt.subplots(2, 1, figsize=(7.2, 6.2), constrained_layout=True)
-    for k, (name, seg) in enumerate(segments.items()):
-        (line,) = top.plot(
-            seg.time, seg.strain * 1e19, lw=0.6, color=FIGURE_COLOURS[k], label=name
+    with figure_style():
+        fig, (top, bottom) = data_panels(2.4, 2.6, legend=2)
+        for k, (name, seg) in enumerate(segments.items()):
+            look = {"lw": LINE["guide"], "color": COLOURS[k]}
+            label = f"{name}, in both panels"
+            (line,) = top.plot(seg.time, seg.strain * 1e19, label=label, **look)
+            role(line, "calibrated")
+            freqs, asd = amplitude_spectrum(strains[name])
+            (line,) = bottom.loglog(freqs[1:], asd[1:], **look)
+            role(line, "processed")
+        top.set_xlabel("time since the event [s]")
+        top.set_ylabel("strain [$10^{-19}$]")
+        top.set_title("Calibrated strain of the two\ndetectors, four seconds")
+        bottom.set_xlim(10, 2000)
+        bottom.set_xlabel("frequency [Hz]")
+        bottom.set_ylabel("amplitude spectral\ndensity [1/√Hz]")
+        bottom.set_title(
+            "Noise spectrum: Welch estimate\nover the whole file (processed)"
         )
-        role(line, "calibrated")
-        freqs, asd = amplitude_spectrum(strains[name])
-        (line,) = bottom.loglog(
-            freqs[1:], asd[1:], lw=0.9, color=FIGURE_COLOURS[k], label=name
-        )
-        role(line, "processed")
-    top.set_xlabel("time since the event [s]")
-    top.set_ylabel("strain, calibrated [1e-19]")
-    top.set_title("Calibrated strain of the two detectors, four seconds")
-    top.legend(loc="upper right")
-    bottom.set_xlim(10, 2000)
-    bottom.set_xlabel("frequency [Hz]")
-    bottom.set_ylabel("amplitude spectral density [1/sqrt(Hz)]")
-    bottom.set_title("Noise spectrum: Welch estimate over the whole file (processed)")
-    bottom.legend(loc="upper right")
-    return fig
+        legend_below(fig, (top,))
+    return finish(fig)
 
 
 def whitened(strains):
@@ -234,29 +240,33 @@ def spectrogram_data(big, white_big, corr, rate):
 
 
 def draw_spectrogram(f_grid, t_grid, shown_t, shown_f, excess) -> Figure:
-    """The spectrogram of the two detectors combined."""
-    fig, ax = plt.subplots(figsize=(7.4, 4.6), constrained_layout=True)
+    """The spectrogram of the two detectors combined, its colour scale in a
+    bar below it."""
     extent = (
         t_grid[shown_t][0],
         t_grid[shown_t][-1],
         f_grid[shown_f][0],
         f_grid[shown_f][-1],
     )
-    image = sequential_image(
-        ax,
-        excess,
-        label="excess power",
-        unit="dB",
-        extent=extent,
-        aspect="auto",
-        vmin=0,
-        vmax=np.percentile(excess, 99.5),
-    )
-    ax.set_xlabel("time since the event [s]")
-    ax.set_ylabel("frequency [Hz]")
-    ax.set_title("Spectrogram of the two detectors combined (processed)")
-    role(image, "processed")
-    return fig
+    with figure_style():
+        fig, (ax, scale) = data_panels(3.2, 0.12)
+        image = ax.imshow(
+            excess,
+            cmap="viridis",
+            origin="lower",
+            extent=extent,
+            aspect="auto",
+            vmin=0,
+            vmax=np.percentile(excess, 99.5),
+        )
+        role(image, "processed")
+        fig.colorbar(image, cax=scale, orientation="horizontal")
+        scale.set_label("<colorbar>")
+        scale.set_xlabel("excess power [dB] (false colour)")
+        ax.set_xlabel("time since the event [s]")
+        ax.set_ylabel("frequency [Hz]")
+        ax.set_title("Spectrogram of the two detectors\ncombined (processed)")
+    return finish(fig)
 
 
 def analyse(strains, seg, corr, band, window, step=1.0, span=(22.0, 50.0)):
@@ -330,16 +340,64 @@ def measured_and_model(seg, primary, data_fit, sigma_fit, steps):
 
 
 def draw_measured_vs_model(measured, model) -> Figure:
-    """The measured strain against the fitted chirp, with the residuals."""
-    fig, _ = measured_vs_model(
-        measured,
-        {"Newtonian chirp (fitted)": model},
-        window=PRIMARY_WINDOW,
-        figsize=(8.6, 6.0),
-        declared=True,
-    )
-    check_figure(fig, residuals=True, declared=MEASURED_VS_MODEL.status)
-    return fig
+    """The measured strain against the fitted chirp and, below, the
+    residuals, model minus measurement."""
+    rest = residual(measured, model)
+    inside = (measured.x >= PRIMARY_WINDOW[0]) & (measured.x <= PRIMARY_WINDOW[1])
+    rms = np.sqrt(np.mean(rest[inside] ** 2))
+    with figure_style():
+        fig, (top, bottom) = data_panels(2.6, 1.8, legend=5)
+        bottom.sharex(top)
+        (line,) = top.plot(
+            measured.x,
+            measured.y,
+            color=COLOURS[0],
+            lw=LINE["guide"],
+            label="measured strain, Hanford",
+        )
+        role(line, measured.status)
+        band = top.fill_between(
+            measured.x,
+            measured.y - measured.sigma,
+            measured.y + measured.sigma,
+            color=COLOURS[0],
+            alpha=0.3,
+            lw=0,
+            label="its noise, 1 standard deviation",
+        )
+        role(band, measured.status)
+        (line,) = top.plot(
+            model.x,
+            model.y,
+            "--",
+            color=COLOURS[1],
+            lw=LINE["model"],
+            label="fitted Newtonian chirp",
+        )
+        role(line, model.status)
+        (line,) = bottom.plot(
+            measured.x,
+            rest,
+            color=COLOURS[1],
+            lw=LINE["guide"],
+            label="residual, model minus measured",
+        )
+        role(line, RESIDUAL)
+        bottom.axhline(0, color=MUTED, lw=LINE["axis"])
+        for ax in (top, bottom):
+            role(
+                ax.axvspan(
+                    *PRIMARY_WINDOW, color="0.92", zorder=0, label="window of the fit"
+                ),
+                measured.status,
+            )
+        top.set_ylabel("whitened strain [1]")
+        top.set_title("Whitened, band-passed strain\nand the fitted chirp")
+        bottom.set_ylabel("residual [1]")
+        bottom.set_xlabel("time since the event [s]")
+        bottom.set_title(f"Residuals: RMS {rms:.3g} in the window")
+        legend_below(fig, (top, bottom))
+    return finish(fig)
 
 
 def chirp_masses(strains, seg, corr, primary, data_fit, sigma_fit):
@@ -464,43 +522,63 @@ def sensitivity(experiment: Experiment, strains, seg, corr, primary):
 
 def draw_profile(primary, published_detector) -> Figure:
     """The profile of the chi-square over the chirp mass."""
-    fig, ax = plt.subplots(figsize=(6.8, 3.8), constrained_layout=True)
     delta = primary.profile_chi2 - primary.profile_chi2.min()
-    (line,) = ax.semilogy(
-        primary.profile_mc,
-        np.maximum(delta, 1e-2),
-        color=FIGURE_COLOURS[0],
-        label="profile of the fit",
-    )
-    role(line, "processed")
-    role(
-        ax.axhline(1.0, color="0.4", linestyle=":", label="minimum plus one"),
-        REFERENCE,  # a threshold and a published value, drawn for comparison
-    )
-    role(
-        ax.axvline(
+    with figure_style():
+        fig, (ax,) = data_panels(2.8, legend=3)
+        (line,) = ax.semilogy(
+            primary.profile_mc,
+            np.maximum(delta, 1e-2),
+            color=COLOURS[0],
+            lw=LINE["model"],
+            label="profile of the fit",
+        )
+        role(line, "processed")
+        # A threshold and a published value, drawn for comparison.
+        threshold = ax.axhline(
+            1.0, color=MUTED, ls=":", lw=LINE["model"], label="minimum plus one"
+        )
+        role(threshold, REFERENCE)
+        published = ax.axvline(
             published_detector,
-            color=FIGURE_COLOURS[1],
-            linestyle="--",
+            color=COLOURS[1],
+            ls="--",
+            lw=LINE["model"],
             label="published value, detector frame",
-        ),
-        REFERENCE,
+        )
+        role(published, REFERENCE)
+        ax.set_xlabel("chirp mass, detector frame\n[solar masses]")
+        ax.set_ylabel("$\\chi^2$ above its minimum [1]")
+        ax.set_title("Fit of the Newtonian chirp:\nprofile over the chirp mass")
+        legend_below(fig, (ax,))
+    return finish(fig)
+
+
+def another_band(strains, seg, corr, spread):
+    """Exercise 1: the fit with the lower edge of the band raised to 50 Hz,
+    against the spread of the table."""
+    band = (50.0, 350.0)
+    result, _, _ = analyse(
+        strains, seg, corr, band, PRIMARY_WINDOW, step=2.0, span=(26.0, 48.0)
     )
-    ax.set_xlabel("chirp mass, detector frame [solar masses]")
-    ax.set_ylabel("chi-square above its minimum [1]")
-    ax.set_title("Fit of the Newtonian chirp: profile over the chirp mass")
-    ax.legend()
-    return fig
+    times = np.linspace(*PRIMARY_WINDOW, 2001)
+    frequency = chirp.chirp_frequency(times, result.mc, result.t_c)
+    enters = times[np.argmax(frequency > band[0])]
+    print(f"spread of the table: {spread[0]:.1f} to {spread[1]:.1f} solar masses")
+    print(f"band {band[0]:g} to {band[1]:g} Hz: {result.mc:.1f} solar masses")
+    print("at the end of the search:", "yes" if result.at_edge else "no")
+    print(f"reduced chi-square: {result.reduced_chi2:.2f}")
+    print(f"the fitted chirp enters the band at {1e3 * enters:.0f} ms")
+    return result
 
 
 def mass_from_a_rate():
-    """Exercise 1: the chirp mass of a signal at 60 Hz rising by 120 Hz/s."""
+    """Exercise 2: the chirp mass of a signal at 60 Hz rising by 120 Hz/s."""
     exercise_mc = float(chirp.chirp_mass_from_rate(60.0, 120.0))
     print(f"chirp mass: {exercise_mc:.1f} solar masses")
 
 
 def frequency_at_three_radii():
-    """Exercise 2: the frequency at which two bodies of 65 solar masses are
+    """Exercise 3: the frequency at which two bodies of 65 solar masses are
     three Schwarzschild radii apart."""
     total = 65.0
     target = 3 * chirp.schwarzschild_radius(total)
@@ -606,6 +684,9 @@ def run() -> Experiment:
         partial(draw_profile, primary, published_detector),
         provenance=PROFILE,
     )
+    with experiment.capture("another-band"):
+        other = another_band(strains, seg, corr, spread)
+    experiment.number("another-band-mass", other.mc, ".0f")
     experiment.number("published-source", PUBLISHED_CHIRP_MASS_SOURCE)
     experiment.number("published-redshift", PUBLISHED_REDSHIFT)
     experiment.number("published-detector", published_detector, ".1f")

@@ -9,6 +9,7 @@ page:
         python -m pbc.thermodynamics.experiments.particles_in_a_box out
 """
 
+from dataclasses import replace
 from functools import partial
 
 import matplotlib.pyplot as plt
@@ -115,14 +116,14 @@ def draw_relaxation(times, ratio_history) -> Figure:
         ax.plot(
             times,
             ratio_history,
-            color=FIGURE_COLOURS[0],
+            color=FIGURE_COLOURS[1],
             marker="o",
             markersize=3,
             label="gas",
         )
         ax.axhline(
             2.0,
-            color=FIGURE_COLOURS[1],
+            color=FIGURE_COLOURS[0],
             linestyle="--",
             linewidth=LINE["model"],
             label="Maxwell distribution",
@@ -199,14 +200,14 @@ def draw_speeds(measurements) -> Figure:
             pooled,
             bins=40,
             density=True,
-            color=FIGURE_COLOURS[0],
+            color=FIGURE_COLOURS[1],
             alpha=0.3,
             label="gas",
         )
         ax.plot(
             v,
             rayleigh_pdf(v, kt, 1.0),
-            color=FIGURE_COLOURS[1],
+            color=FIGURE_COLOURS[0],
             linestyle="--",
             linewidth=LINE["model"],
             label="Maxwell distribution",
@@ -264,6 +265,49 @@ def same_seed(experiment: Experiment) -> None:
     )
 
 
+# region: two-speeds
+SLOW, FAST, ONE_IN = 0.5, 3.0, 10  # one disc in ten starts six times as fast
+
+
+def two_speed_gas(seed):
+    """The gas of the lesson with two speeds at the start: the same places,
+    directions, zero total momentum, and kinetic energy, another
+    distribution."""
+    gas0 = initial_gas(N_DISCS, RADIUS, SIDE, SPEED, np.random.default_rng(seed))
+    factors = np.where(np.arange(N_DISCS) % ONE_IN == 0, FAST, SLOW)
+    v = gas0.velocities * factors[:, np.newaxis]
+    v -= v.mean(axis=0)
+    v *= SPEED / np.sqrt(np.mean(np.sum(v**2, axis=1)))
+    return replace(gas0, velocities=v)
+
+
+# endregion: two-speeds
+
+
+def another_start(experiment: Experiment, one_speed):
+    """Exercise 3: the moment ratio of twelve gases that start with two
+    speeds, beside the history ``one_speed`` of the lesson; record the table
+    and return the agreement of the last snapshots with the Maxwell value."""
+    runs = [run_gas(two_speed_gas(seed), RELAX, DT, EVERY) for seed in SEEDS]
+    histories = np.array([[speed_ratio(row) for row in r.speeds] for r in runs])
+    times, two_speeds = runs[0].times, histories.mean(axis=0)
+    last = agreement(histories[:, -1], 2.0, ratio_allowance(N_DISCS))
+
+    shown = [0, *(np.argmin(np.abs(times - t)) for t in (0.1, 0.5, 1.0)), -1]
+    experiment.table(
+        "another-start",
+        [(times[i], one_speed[i], two_speeds[i]) for i in shown],
+        [
+            ("time", "s", ".2f"),
+            ("started with one speed", "", ".2f"),
+            ("started with two speeds", "", ".2f"),
+        ],
+        "The ratio of the moments, averaged over twelve runs, for the start of the "
+        "lesson and for a start with two speeds and the same energy.",
+    )
+    return last
+
+
 def run() -> Experiment:
     """Everything the lesson's page shows."""
     experiment = Experiment()
@@ -315,6 +359,9 @@ def run() -> Experiment:
 
     denser_gas(experiment)
     same_seed(experiment)
+    last = another_start(experiment, ratio_history)
+    experiment.number("another-difference", abs(last.difference), ".2f")
+    experiment.number("another-tolerance", last.tolerance, ".2f")
     return experiment
 
 

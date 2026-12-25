@@ -37,9 +37,8 @@ result = experiment.run()
 lesson_header()
 ```
 
-A drop of ink in still water spreads, though no current carries it. A smell
-crosses a room faster than the air moves. Nothing pushes the ink or the smell
-in any direction: each molecule is knocked about by its neighbours, and the
+A drop of ink in still water spreads, though no current carries it.
+Nothing pushes the ink in any direction: each molecule is knocked about by its neighbours, and the
 spreading belongs to the crowd. How fast does the crowd spread, and what does
 that speed have to do with the knocks?
 

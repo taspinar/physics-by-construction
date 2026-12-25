@@ -19,7 +19,6 @@ the figures and the numbers of the page:
 from dataclasses import dataclass
 from functools import partial
 
-import matplotlib.pyplot as plt
 import numpy as np
 from matplotlib.figure import Figure
 
@@ -28,7 +27,7 @@ from pbc.data.adapters import pendulum_angle_series
 from pbc.data.figure_provenance import RESIDUAL, FigureProvenance, role
 from pbc.data.fit import FitResult, fit_curve
 from pbc.data.inverse import residual_autocorrelation
-from pbc.data.plotting import COLOURS
+from pbc.data.plotting import COLOURS, data_panels, legend_below
 from pbc.data.reference.xu_pendulum import (
     CLEAN_WINDOW,
     ENCODER_STEP,
@@ -43,6 +42,7 @@ from pbc.data.reference.xu_pendulum import (
     release,
 )
 from pbc.experiment import Experiment, main
+from pbc.figure_language import INK, LINE, MUTED, figure_style, finish
 from pbc.mechanics.damped_pendulum import (
     amplitude_envelope,
     damped_pendulum,
@@ -728,38 +728,43 @@ def draw_record(sample: Sample) -> Figure:
     trial, sample by sample, with the release and the analysed window."""
     raw = sample.runs[run_name(SHORTEST, AIR, 1)]
     series = pendulum_angle_series(raw).select(0.0, RECORD_SHOWN)
-    fig, ax = plt.subplots(figsize=(6.2, 3.3), constrained_layout=True)
     start, end = CLEAN_WINDOW
-    role(
-        ax.axvspan(
-            start, end, color="0.92", label="start of the analysed window of 60 s"
-        ),
-        series.status,
-    )
-    (line,) = ax.plot(
-        series.x,
-        series.y,
-        color=COLOURS[0],
-        lw=0.8,
-        label="recorded angle, every 0.01 s",
-    )
-    role(line, series.status)
-    role(
-        ax.axvline(
-            raw.time[release(raw)], color="0.3", ls=":", lw=1.2, label="release by hand"
-        ),
-        series.status,
-    )
-    ax.set_xlabel("time since the recording started [s]")
-    ax.set_ylabel("angle [rad]")
-    ax.set_xlim(0, RECORD_SHOWN)
-    ax.set_ylim(-0.9, 1.45)
-    ax.set_title(
-        f"The record's first {RECORD_SHOWN:.0f} s, L = {raw.length:.3f} m: "
-        "lifted by hand, released, swinging"
-    )
-    ax.legend(fontsize=7, loc="upper center", ncol=2)
-    return fig
+    with figure_style():
+        fig, (ax,) = data_panels(2.6, legend=3)
+        role(
+            ax.axvspan(
+                start, end, color="0.92", label="start of the analysed window of 60 s"
+            ),
+            series.status,
+        )
+        (line,) = ax.plot(
+            series.x,
+            series.y,
+            color=COLOURS[0],
+            lw=LINE["guide"],
+            label="recorded angle, every 0.01 s",
+        )
+        role(line, series.status)
+        role(
+            ax.axvline(
+                raw.time[release(raw)],
+                color=INK,
+                ls=":",
+                lw=LINE["model"],
+                label="release by hand",
+            ),
+            series.status,
+        )
+        ax.set_xlabel("time since the recording started [s]")
+        ax.set_ylabel("angle [rad]")
+        ax.set_xlim(0, RECORD_SHOWN)
+        ax.set_ylim(-0.9, 1.1)
+        ax.set_title(
+            f"The record's first {RECORD_SHOWN:.0f} s, $L$ = {raw.length:.3f} m:\n"
+            "lifted by hand, released, swinging"
+        )
+        legend_below(fig, (ax,))
+    return finish(fig)
 
 
 def draw_period_amplitude(traces: dict[str, Trace]) -> Figure:
@@ -767,92 +772,80 @@ def draw_period_amplitude(traces: dict[str, Trace]) -> Figure:
     pendulum against its amplitude, before and after the correction, with
     the exact period of the energy-conservation lesson for their common T0
     and 2 pi sqrt(L/g) of the stated length; below, the residuals of the
-    measured periods against the exact period."""
+    measured periods against the exact period, with the same markers."""
     runs = [traces[run_name(SHORTEST, AIR, t)] for t in TRIALS]
     all_t0 = np.concatenate(
         [small_amplitude_period(c.period, c.amplitude) for c in map(cycles_of, runs)]
     )
     common = float(all_t0.mean())
     length = runs[0].length
-    fig, (top, bottom) = plt.subplots(
-        2,
-        1,
-        figsize=(6.0, 5.0),
-        sharex=True,
-        constrained_layout=True,
-        gridspec_kw={"height_ratios": [1.4, 1.0]},
-    )
     markers = ("o", "s", "^")
     lowest, highest = np.inf, 0.0
-    for k, trace in enumerate(runs):
-        c = cycles_of(trace)
-        degrees = np.degrees(c.amplitude)
-        lowest, highest = min(lowest, degrees.min()), max(highest, degrees.max())
-        (cycle,) = top.plot(
-            degrees,
-            c.period,
-            color=COLOURS[k],
-            marker=markers[k],
-            ms=3,
-            ls="none",
-            mfc="none",
-            label=f"T of each cycle, trial {k + 1}",
+    with figure_style():
+        fig, (top, bottom) = data_panels(2.8, 1.8, legend=8)
+        bottom.sharex(top)
+        for k, trace in enumerate(runs):
+            c = cycles_of(trace)
+            degrees = np.degrees(c.amplitude)
+            lowest, highest = min(lowest, degrees.min()), max(highest, degrees.max())
+            look = {"color": COLOURS[k], "marker": markers[k], "ls": "none"}
+            (cycle,) = top.plot(
+                degrees,
+                c.period,
+                mfc="none",
+                label=f"$T$ of each cycle, trial {k + 1}",
+                **look,
+            )
+            role(cycle, "processed")
+            (corrected,) = top.plot(
+                degrees,
+                small_amplitude_period(c.period, c.amplitude),
+                label=f"$T_0$, corrected, trial {k + 1}",
+                **look,
+            )
+            role(corrected, "processed")
+            model = np.array(
+                [
+                    pendulum_period(effective_length(common, G), a, G)
+                    for a in c.amplitude
+                ]
+            )
+            (rest,) = bottom.plot(
+                degrees, 1000 * (c.period - model), mfc="none", **look
+            )
+            role(rest, RESIDUAL)
+        grid = np.radians(np.linspace(lowest - 1, highest + 1, 40))
+        exact = [pendulum_period(effective_length(common, G), a, G) for a in grid]
+        (exact_line,) = top.plot(
+            np.degrees(grid),
+            exact,
+            "--",
+            color=INK,
+            lw=LINE["model"],
+            label="exact period, mean $T_0$",
         )
-        role(cycle, "processed")
-        (corrected,) = top.plot(
-            degrees,
-            small_amplitude_period(c.period, c.amplitude),
-            color=COLOURS[k],
-            marker=markers[k],
-            ms=3,
-            ls="none",
-            label=f"T0, corrected, trial {k + 1}",
+        role(exact_line, "simulated")
+        small = 2 * np.pi * np.sqrt(length / G)
+        (small_line,) = top.plot(
+            [np.degrees(grid[0]), np.degrees(grid[-1])],
+            [small, small],
+            ":",
+            color=MUTED,
+            lw=LINE["model"],
+            label=f"$2\\pi\\sqrt{{L/g}}$, $L$ = {length:.3f} m",
         )
-        role(corrected, "processed")
-        model = np.array(
-            [pendulum_period(effective_length(common, G), a, G) for a in c.amplitude]
+        role(small_line, "simulated")
+        top.set_ylim(0.968, 1.06)
+        top.set_ylabel("period $T$ [s]")
+        top.set_title(
+            "Period of each cycle against its\namplitude, shortest pendulum, air"
         )
-        (rest,) = bottom.plot(
-            degrees,
-            1000 * (c.period - model),
-            color=COLOURS[k],
-            marker=markers[k],
-            ms=3,
-            ls="none",
-            label=f"residual, trial {k + 1}",
-        )
-        role(rest, RESIDUAL)
-    grid = np.radians(np.linspace(lowest - 1, highest + 1, 40))
-    exact = [pendulum_period(effective_length(common, G), a, G) for a in grid]
-    (exact_line,) = top.plot(
-        np.degrees(grid),
-        exact,
-        "--",
-        color="0.2",
-        lw=1.3,
-        label="exact period, mean T0",
-    )
-    role(exact_line, "simulated")
-    small = 2 * np.pi * np.sqrt(length / G)
-    (small_line,) = top.plot(
-        [np.degrees(grid[0]), np.degrees(grid[-1])],
-        [small, small],
-        ":",
-        color="0.35",
-        lw=1.3,
-        label=f"2 pi sqrt(L/g), L = {length:.3f} m",
-    )
-    role(small_line, "simulated")
-    top.set_ylim(0.968, 1.095)
-    top.set_ylabel("period [s]")
-    top.set_title("Period of each cycle against its amplitude, shortest pendulum, air")
-    top.legend(fontsize=6.2, loc="upper left", ncol=2)
-    bottom.axhline(0, color="0.2", ls="--", lw=1.0)
-    bottom.set_xlabel("amplitude of the cycle [deg]")
-    bottom.set_ylabel("residual, T minus exact [ms]")
-    bottom.set_title("Residuals against the exact period")
-    bottom.legend(fontsize=7, loc="upper left", ncol=3)
-    return fig
+        bottom.axhline(0, color=INK, ls="--", lw=LINE["guide"])
+        bottom.set_xlabel("amplitude of the cycle [°]")
+        bottom.set_ylabel("residual, $T$\nminus exact [ms]")
+        bottom.set_title("Residuals against the exact period,\nthe same markers")
+        legend_below(fig, (top,))
+    return finish(fig)
 
 
 def draw_length(points: list[LengthPoint], models: dict) -> Figure:
@@ -866,138 +859,143 @@ def draw_length(points: list[LengthPoint], models: dict) -> Figure:
     # the same bytes on every draw.
     ends = np.array([0.2, 0.65])
     smooth = np.linspace(0.2, 0.65, 46)
-    fig, ax = plt.subplots(figsize=(6.2, 4.2), constrained_layout=True)
-    for trial in range(len(TRIALS)):
-        excess = 1000 * (
-            effective_length(np.array([p.t0[trial] for p in points]), G) - lengths
+    with figure_style():
+        fig, (ax,) = data_panels(3.2, legend=7)
+        for trial in range(len(TRIALS)):
+            excess = 1000 * (
+                effective_length(np.array([p.t0[trial] for p in points]), G) - lengths
+            )
+            (each,) = ax.plot(
+                lengths,
+                excess,
+                color=COLOURS[0],
+                marker=("o", "s", "^")[trial],
+                ls="none",
+                mfc="none" if trial else COLOURS[0],
+                label=f"trial {trial + 1}",
+            )
+            role(each, "processed")
+        means = 1000 * (
+            effective_length(np.array([p.mean for p in points]), G) - lengths
         )
-        (each,) = ax.plot(
-            lengths,
-            excess,
-            color=COLOURS[0],
-            marker=("o", "s", "^")[trial],
-            ms=3.5,
+        bars = ax.errorbar(
+            lengths + 0.008,
+            means,
+            yerr=models["sigma-mm"],
+            color=INK,
+            marker="D",
             ls="none",
-            mfc="none" if trial else COLOURS[0],
-            label=f"trial {trial + 1}",
+            capsize=2,
+            label="mean of the trials, bar 1 standard error",
         )
-        role(each, "processed")
-    means = 1000 * (effective_length(np.array([p.mean for p in points]), G) - lengths)
-    bars = ax.errorbar(
-        lengths + 0.008,
-        means,
-        yerr=models["sigma-mm"],
-        color="k",
-        marker="D",
-        ms=3.5,
-        ls="none",
-        capsize=2,
-        label="mean of the trials, bar 1 standard error",
-    )
-    role(bars, "processed")
-    (simple,) = ax.plot(
-        ends, [0, 0], ":", color="0.35", lw=1.3, label="simple pendulum, 2 pi sqrt(L/g)"
-    )
-    role(simple, "simulated")
-    (straight,) = ax.plot(
-        ends,
-        1000 * (G * (line.value("a") * ends + line.value("b")) / (4 * np.pi**2) - ends),
-        "--",
-        color=COLOURS[1],
-        lw=1.2,
-        label="fitted straight line, a L + b",
-    )
-    role(straight, "simulated")
-    (physical,) = ax.plot(
-        smooth,
-        1000 * c / smooth,
-        "-.",
-        color=COLOURS[2],
-        lw=1.2,
-        label="fitted physical pendulum, L + c/L",
-    )
-    role(physical, "simulated")
-    ax.set_xlim(0.2, 0.65)
-    ax.set_ylim(-1, 15)
-    ax.set_xlabel("stated length L [m]")
-    ax.set_ylabel("residual of the simple pendulum, L_eff - L [mm]")
-    ax.set_title("How much longer than stated each pendulum swings")
-    ax.legend(fontsize=6.6, loc="upper right", ncol=2)
-    return fig
+        role(bars, "processed")
+        (simple,) = ax.plot(
+            ends,
+            [0, 0],
+            ":",
+            color=MUTED,
+            lw=LINE["model"],
+            label="simple pendulum, $2\\pi\\sqrt{L/g}$",
+        )
+        role(simple, "simulated")
+        (straight,) = ax.plot(
+            ends,
+            1000
+            * (G * (line.value("a") * ends + line.value("b")) / (4 * np.pi**2) - ends),
+            "--",
+            color=COLOURS[1],
+            lw=LINE["model"],
+            label="fitted straight line, $aL + b$",
+        )
+        role(straight, "simulated")
+        (physical,) = ax.plot(
+            smooth,
+            1000 * c / smooth,
+            "-.",
+            color=COLOURS[2],
+            lw=LINE["model"],
+            label="fitted physical pendulum, $L + c/L$",
+        )
+        role(physical, "simulated")
+        ax.set_xlim(0.2, 0.65)
+        ax.set_ylim(-1, 15)
+        ax.set_xlabel("stated length $L$ [m]")
+        ax.set_ylabel("residual of the simple\npendulum, $L_{\\mathrm{eff}} - L$ [mm]")
+        ax.set_title("How much longer than stated\neach pendulum swings")
+        legend_below(fig, (ax,))
+    return finish(fig)
 
 
 def draw_damping(fits: dict[str, list[DampingFit]]) -> Figure:
-    """The cycle amplitudes of the shortest pendulum in air and with the
-    large baffle, three trials each, with the linear-plus-quadratic law as
-    fitted to trial 1 and as predicted for trials 2 and 3; below, the
-    residuals of both laws, the linear one as dashed lines."""
-    fig, axes = plt.subplots(
-        2,
-        2,
-        figsize=(7.4, 5.0),
-        sharex="col",
-        constrained_layout=True,
-        gridspec_kw={"height_ratios": [1.3, 1.0]},
-    )
+    """The cycle amplitudes of the shortest pendulum in air and, further down,
+    with the large baffle, three trials each, with the linear-plus-quadratic
+    law as fitted to trial 1 and as predicted for trials 2 and 3; below each,
+    the residuals of both laws, the linear one as dashed lines."""
     markers = ("o", "s", "^")
-    for column, (setting, label) in enumerate(((AIR, "air"), (BAFFLE, "large baffle"))):
-        top, bottom = axes[0, column], axes[1, column]
-        first = fits[setting][0]
-        for k, f in enumerate(fits[setting]):
-            use = "fitted" if f.trial == FIT_TRIAL else "held out"
-            (amplitudes,) = top.plot(
-                f.t,
-                np.degrees(f.amplitude),
-                color=COLOURS[k],
-                marker=markers[k],
-                ms=2.2,
-                ls="none",
-                label=f"trial {f.trial} ({use})",
-            )
-            role(amplitudes, "processed")
-            gamma_l = first.linear.value("gamma")
-            gamma_b, kappa_b = first.both.value("gamma"), first.both.value("kappa")
-            lin = _with_rates(f.t, f.amplitude, gamma_l, 0.0)
-            both = _with_rates(f.t, f.amplitude, gamma_b, kappa_b)
-            (law,) = top.plot(
-                f.t,
-                np.degrees(amplitude_envelope(f.t, both.value("A1"), gamma_b, kappa_b)),
-                "--",
-                color="0.15",
-                lw=0.7,
-                label="linear plus quadratic law" if k == 0 else None,
-            )
-            role(law, "simulated")
-            (lin_rest,) = bottom.plot(
-                f.t,
-                1000 * lin.residuals,
-                color=COLOURS[k],
-                ls="--",
-                lw=0.9,
-                label="linear law (colour: trial)" if k == 0 else None,
-            )
-            role(lin_rest, RESIDUAL)
-            (both_rest,) = bottom.plot(
-                f.t,
-                1000 * both.residuals,
-                color=COLOURS[k],
-                marker=markers[k],
-                ms=2.2,
-                ls="none",
-                label="linear plus quadratic" if k == 0 else None,
-            )
-            role(both_rest, RESIDUAL)
-        top.set_ylabel("amplitude [deg]")
-        top.set_title(f"{label.capitalize()}: the law fitted to trial 1")
-        if setting == AIR:
-            top.set_ylim(20, 70)  # room above the swings for the legend
-        top.legend(fontsize=6.6, loc="upper right")
-        bottom.axhline(0, color="0.5", lw=0.8)
-        bottom.set_xlabel("time from the first used cycle [s]")
-        bottom.set_ylabel("residual [mrad]")
-        bottom.set_title(f"Residuals, {label}")
-        bottom.legend(fontsize=6.6, loc="upper right")
-    return fig
+    with figure_style():
+        fig, panels = data_panels(2.2, 1.5, 2.2, 1.5, legend=6)
+        for (setting, label), top, bottom in zip(
+            ((AIR, "air"), (BAFFLE, "large baffle")),
+            panels[::2],
+            panels[1::2],
+            strict=True,
+        ):
+            bottom.sharex(top)
+            first = fits[setting][0]
+            for k, f in enumerate(fits[setting]):
+                use = "fitted" if f.trial == FIT_TRIAL else "held out"
+                points = {
+                    "color": COLOURS[k],
+                    "marker": markers[k],
+                    "ms": 3,
+                    "ls": "none",
+                }
+                (amplitudes,) = top.plot(
+                    f.t,
+                    np.degrees(f.amplitude),
+                    label=f"trial {f.trial} ({use})",
+                    **points,
+                )
+                role(amplitudes, "processed")
+                gamma_l = first.linear.value("gamma")
+                gamma_b, kappa_b = first.both.value("gamma"), first.both.value("kappa")
+                lin = _with_rates(f.t, f.amplitude, gamma_l, 0.0)
+                both = _with_rates(f.t, f.amplitude, gamma_b, kappa_b)
+                (law,) = top.plot(
+                    f.t,
+                    np.degrees(
+                        amplitude_envelope(f.t, both.value("A1"), gamma_b, kappa_b)
+                    ),
+                    "--",
+                    color=INK,
+                    lw=LINE["guide"],
+                    label="linear plus quadratic law" if k == 0 else None,
+                )
+                role(law, "simulated")
+                (lin_rest,) = bottom.plot(
+                    f.t,
+                    1000 * lin.residuals,
+                    color=COLOURS[k],
+                    ls="--",
+                    lw=LINE["guide"],
+                    label="residual, linear law (colour: trial)" if k == 0 else None,
+                )
+                role(lin_rest, RESIDUAL)
+                (both_rest,) = bottom.plot(
+                    f.t,
+                    1000 * both.residuals,
+                    label="residual, linear plus quadratic law" if k == 0 else None,
+                    **points,
+                )
+                role(both_rest, RESIDUAL)
+            top.set_ylabel("amplitude [°]")
+            top.set_title(f"{label.capitalize()}: the law fitted to trial 1")
+            bottom.axhline(0, color=MUTED, lw=LINE["axis"])
+            bottom.set_ylabel("residual\n[mrad]")
+            bottom.set_title(f"Residuals, {label}")
+            bottom.set_xlabel("time from the first used cycle [s]")
+        legend_below(fig, panels)
+    return finish(fig)
 
 
 # Exercises.

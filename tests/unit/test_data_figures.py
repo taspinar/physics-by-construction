@@ -52,7 +52,9 @@ def test_a_data_figure_is_legible_on_a_phone(drawings, key):
     assert audit.smallest_text >= MIN_TEXT
     assert audit.smallest_phone_px >= AT_375
     assert audit.smallest_small_phone_px >= AT_320
-    assert audit.least_line_contrast >= CONTROL_CONTRAST
+    # An image alone, such as a spectrogram, draws no line.
+    if audit.least_line_contrast is not None:
+        assert audit.least_line_contrast >= CONTROL_CONTRAST
     figure = draw()
     assert figure.get_figwidth() == WIDTH
     # One column: every panel starts at the same place and none is beside another.

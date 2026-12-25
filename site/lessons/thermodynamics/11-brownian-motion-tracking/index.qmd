@@ -287,7 +287,7 @@ matter.
 #| label: fig-tracks
 #| echo: false
 #| fig-cap: "Each sphere wanders around where it started, and the whole sample also moves slowly in one direction: the drift, which the analysis has to remove before it can measure the wandering."
-#| fig-alt: "Two panels. Left, the same corner of the frame with circles where spheres were found in the first frame and short wiggly lines for their tracks over forty frames, each staying within a few pixels of its circle. Right, the displacement of the whole sample against time, two lines for the two directions, both rising steadily, the one for x about three times as steeply as the one for y."
+#| fig-alt: "Two panels. Above, the same corner of the frame with circles where spheres were found in the first frame and short wiggly lines for their tracks over forty frames, each staying within a few pixels of its circle. Below, the displacement of the whole sample against time, two lines for the two directions, both rising steadily, the one for x about three times as steeply as the one for y."
 #| fig-status: processed
 #| fig-dataset: trackpy-bulk-water
 result.show("fig-tracks")
@@ -325,7 +325,7 @@ excerpt(trackpy_bulk_water.analyse, lines=(17, 38), digest="9552dfcd709f")
 #| label: fig-msd
 #| echo: false
 #| fig-cap: "The mean squared displacement grows in proportion to the lag, as the random walk predicts, and gives D from its slope; but the residuals bend, and D from each frame's increase climbs over the first few lags before it levels off a little below the Stokes–Einstein value for the cooler of the two assumed temperatures."
-#| fig-alt: "Three panels. Top left, mean squared displacement against lag time: ten points with small error bars rising along a straight dashed line that crosses zero slightly below the origin; a dash-dot line through the origin is a little shallower, and two dotted lines, one for each assumed temperature, are steeper. Bottom left, the residuals of the dashed line: positive at the first lag, negative in the middle, rising again at the end, a smooth bend. Right, the diffusion coefficient from each increase against lag: squares with error bars rising from well below the dashed line of the fit to just above it, and staying there, below the lower dotted line of the cooler temperature; the dotted line of the warmer temperature lies far above all of them."
+#| fig-alt: "Three panels, one above the other. First, mean squared displacement against lag time: ten points with small error bars rising along a straight dashed line that crosses zero slightly below the origin; a dash-dot line through the origin is a little shallower, and two dotted lines, one for each assumed temperature, are steeper. Below it, the residuals of the dashed line: positive at the first lag, negative in the middle, rising again at the end, a smooth bend. Last, the diffusion coefficient from each increase against lag: squares with error bars rising from well below the dashed line of the fit to just above it, and staying there, below the lower dotted line of the cooler temperature; the dotted line of the warmer temperature lies far above all of them."
 #| fig-status: processed
 #| fig-dataset: trackpy-bulk-water
 result.show("fig-msd")
@@ -502,8 +502,11 @@ excerpt(trackpy_bulk_water.analyse, lines=(39, 55), digest="f8346aa0b9aa")
 [The intercept, `{python} result["intercept"]` $\mu\mathrm{m^2}$, is below
 the `{python} result["blur-floor"]` that blur over a whole frame could cause
 with no localisation error at all. Read through the camera formula, that
-intercept predicts a correlation of successive steps of
-`{python} result["rho-predicted"]`; the measured correlation is
+intercept fixes the covariance of successive steps. Divided by the measured
+variance of a step it predicts a correlation of
+`{python} result["rho-predicted"]`, and divided by the variance that the
+formula itself gives, from the fitted line, one of
+`{python} result["rho-formula"]`; the measured correlation is
 `{python} result["rho-measured"]`.]{.claim type="experimentally-supported"
 scope="the line through lags one to ten frames, the one-frame steps of the long tracks after the drift, both coordinates; the exposure and the error of the record unknown"
 evidence="fig-msd msd trackpy-bulk-water"} No exposure and no localisation

@@ -51,5 +51,15 @@ def test_the_momentum_column_compares_against_a_bound(monkeypatch):
     monkeypatch.setattr(lab, "tolerance", 0.0)
     experiment = Experiment()
     lab.steps_per_contact(experiment)
-    rows = experiment.tables["steps-per-contact"].rows
+    rows = experiment.tables["steps-per-contact-kept"].rows
     assert {row[-1] for row in rows} == {"no"}
+
+
+def test_the_two_tables_of_the_steps_are_the_same_runs(results):
+    _, found = results
+
+    one, kept = (
+        found["tables"][name]["rows"]
+        for name in ("steps-per-contact", "steps-per-contact-kept")
+    )
+    assert [row[0] for row in one] == [row[0] for row in kept]

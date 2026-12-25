@@ -75,14 +75,14 @@ def draw_transient(driven, exact) -> Figure:
         ax.plot(
             driven.t,
             driven.x[:, 0],
-            color=FIGURE_COLOURS[0],
+            color=FIGURE_COLOURS[1],
             linestyle="-",
             label="simulation",
         )
         ax.plot(
             driven.t,
             exact.x[:, 0],
-            color=FIGURE_COLOURS[1],
+            color=FIGURE_COLOURS[0],
             linestyle="--",
             linewidth=LINE["model"],
             label="exact",
@@ -132,37 +132,60 @@ def resonance_curve(experiment: Experiment):
     return omegas, measured, phase, analytic, analytic_phase
 
 
-def draw_resonance_curve(omegas, measured) -> Figure:
-    """The resonance curve, closed form and simulated."""
+def draw_resonance_curve(omegas, measured, phase) -> Figure:
+    """The amplitude and, below it, the phase lag of the steady state, closed
+    form and simulated."""
     dense = np.linspace(0.4, 4.0, 600)
+    amplitude_line = steady_state_amplitude(mass, k, b, force, dense)
+    phase_line = steady_state_phase(mass, k, b, dense)
     with figure_style():
-        fig, ax = plt.subplots(figsize=figsize("line", legend=3))
-        ax.plot(
-            dense,
-            steady_state_amplitude(mass, k, b, force, dense),
-            color=FIGURE_COLOURS[0],
-            linestyle="-",
-            linewidth=LINE["model"],
-            label="closed form",
+        fig, (upper, lower) = plt.subplots(
+            2, 1, figsize=figsize("stacked", legend=3), sharex=True
         )
-        ax.plot(
-            omegas,
-            measured,
-            color=FIGURE_COLOURS[1],
-            marker="o",
-            linestyle="",
-            label="simulation",
-        )
-        ax.axvline(
-            w0,
+        for ax, line, points in (
+            (upper, amplitude_line, measured),
+            (lower, phase_line, phase),
+        ):
+            ax.plot(
+                dense,
+                line,
+                color=FIGURE_COLOURS[0],
+                linestyle="-",
+                linewidth=LINE["model"],
+                label="closed form",
+            )
+            ax.plot(
+                omegas,
+                points,
+                color=FIGURE_COLOURS[1],
+                marker="o",
+                linestyle="",
+                label="simulation",
+            )
+            ax.axvline(
+                w0,
+                color=MUTED,
+                linestyle=":",
+                linewidth=LINE["guide"],
+                label="natural frequency",
+            )
+        lower.axhline(np.pi / 2, color=MUTED, linestyle=":", linewidth=LINE["guide"])
+        lower.annotate(
+            "a quarter turn",
+            (4.0, np.pi / 2),
+            xytext=(0, -4),
+            textcoords="offset points",
             color=MUTED,
-            linestyle=":",
-            linewidth=LINE["guide"],
-            label="natural frequency",
+            ha="right",
+            va="top",
         )
-        ax.set_xlabel("driving frequency (rad/s)")
-        ax.set_ylabel("amplitude (m)")
-        fig.legend(loc="outside lower center", ncols=1)
+        lower.set_yticks([0, np.pi / 2, np.pi], ["0", "$\\pi/2$", "$\\pi$"])
+        lower.set_xlabel("driving frequency $\\Omega$ (rad/s)")
+        upper.set_ylabel("amplitude $A$ (m)")
+        lower.set_ylabel("phase lag $\\delta$ (rad)")
+        fig.legend(
+            *upper.get_legend_handles_labels(), loc="outside lower center", ncols=1
+        )
     return finish(fig)
 
 
@@ -292,7 +315,7 @@ def run() -> Experiment:
 
     omegas, measured, phase, analytic, analytic_phase = resonance_curve(experiment)
     experiment.figure(
-        "fig-resonance-curve", partial(draw_resonance_curve, omegas, measured)
+        "fig-resonance-curve", partial(draw_resonance_curve, omegas, measured, phase)
     )
     experiment.number(
         "amplitude-difference", np.max(np.abs(measured / analytic - 1.0)), ".0e"

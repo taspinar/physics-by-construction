@@ -42,8 +42,8 @@ Two black holes, each tens of times the mass of the Sun, circled each other,
 spiralled together, and merged, a billion years ago. The wave they sent out
 reached the two detectors of the Laser Interferometer Gravitational-Wave
 Observatory (LIGO), in Hanford and in Livingston, as a change in the distance
-between mirrors four kilometres apart of less than a thousandth of the width of
-a proton. Can the masses be read from that record with the mechanics of this
+between mirrors four kilometres apart of a few thousandths of the width of a
+proton. Can the masses be read from that record with the mechanics of this
 course? The earlier lessons give most of the tools. The Kepler orbit gives the
 frequency of a circular orbit from its size, and a slow loss of energy makes
 the orbit shrink and the frequency rise: a chirp. The measured strain gives the
@@ -391,18 +391,18 @@ excerpt(experiment.measured_and_model)
 ```
 
 ```{python}
-#| echo: false
-excerpt(experiment.draw_measured_vs_model)
-```
-
-```{python}
 #| label: fig-measured-vs-model
 #| echo: false
 #| fig-cap: "The whitened Hanford strain (solid, with one standard deviation of the noise as a band) and the fitted Newtonian chirp (dashed) around the event, with the residuals below. The model is a fit to the data in the shaded window and is drawn apart from it."
-#| fig-alt: "Two stacked panels sharing a time axis from minus point two five to plus point zero five seconds. The upper panel shows a noisy solid curve with a grey band and a dashed curve of rising frequency and growing amplitude that follows its oscillations in the shaded window. The lower panel shows the residuals, a noisy curve around zero."
+#| fig-alt: "Two stacked panels sharing a time axis from minus point two five to plus point zero five seconds. The upper panel shows a noisy solid curve with a pale band and a dashed curve of rising frequency and growing amplitude that follows its oscillations in the shaded window. The lower panel shows the residuals, a noisy curve around zero."
 #| fig-status: processed
 #| fig-dataset: gw150914-strain
 result.show("fig-measured-vs-model")
+```
+
+```{python}
+#| echo: false
+source_link(experiment.draw_measured_vs_model, figure=True)
 ```
 
 ::: {.widget-controls}
@@ -545,8 +545,9 @@ source_link(experiment.draw_profile, figure=True)
 The statistical interval is narrow, because the noise is taken as white and the
 model as exact, and neither is true. The spread over the choices of the table,
 from `{python} result["spread-low"]` to `{python} result["spread-high"]` solar masses, is
-the honest size of the uncertainty of this method, and it is several times the
-statistical interval.
+several times the statistical interval. It is the more honest size of the
+uncertainty of this method, and still not a bound: it holds only the choices
+that were tried. The first [exercise](#exercises) tries one more.
 
 #### Against the published value
 
@@ -572,7 +573,7 @@ scope="Newtonian-order model, window ending before the merger, white-noise assum
 evidence="primary-fit sensitivity gw150914-strain"}
 The comparison shows that the Newtonian chirp follows the measured rise but
 puts the chirp mass well above the published value, by more than the spread
-over the analysis choices. The [Limits](#limits) name the causes, which this
+of the table. The [Limits](#limits) name the causes, which this
 lesson does not separate; the interval and the spread do not hold the whole
 systematic uncertainty, so the result is not a precision measurement.
 
@@ -625,6 +626,49 @@ strain at a known distance, or the ringdown after the merger.
 :::
 
 ## Exercises
+
+::: {.exercise}
+**One more choice of the analysis.** The table changes the band at both ends,
+but never raises its lower edge above 35 Hz. Fit once more with the band 50 to
+350 Hz and the window of the first row. First say what the fit loses: how much
+of the window does the fitted chirp spend above 50 Hz? Then compare the chirp
+mass with the spread of the table. Does it stay inside, and what may the
+lesson say about its uncertainty afterwards?
+
+::: {.hint}
+`analyse(strains, seg, corr, band, window)` is the whole fit; `at_edge` says
+whether the search ran into its end, and `chirp_frequency(t, mc, t_c)` gives
+the frequency of the fitted chirp during the window.
+:::
+
+::: {.solution}
+Only the band changes; the noise is estimated again in the new band.
+
+```{python}
+#| echo: false
+excerpt(experiment.another_band)
+```
+
+```{python}
+#| echo: false
+print(result.output("another-band"), end="")
+```
+
+The result leaves the spread, on the side of the published value. Nothing in
+the fit itself warns of it: the search did not run into its end, and the
+reduced chi-square is near one. But the fitted chirp is inside the band for
+only the last eighth of the window, hardly more than one oscillation, so the
+mass now rests on the end of the chirp and the slow part before it hardly
+counts.
+
+That does not make the new value better: moving towards the published mass is
+no reason to prefer a band, since the published mass is not part of the
+analysis. It makes the uncertainty larger. A spread over five choices is a
+spread over those five, and with this one it would run from
+`{python} result["another-band-mass"]` to `{python} result["spread-high"]` solar
+masses. The published value still lies below it.
+:::
+:::
 
 ::: {.exercise}
 **Mass from a frequency and a rate.** A chirp passes $60$ Hz with a rate of

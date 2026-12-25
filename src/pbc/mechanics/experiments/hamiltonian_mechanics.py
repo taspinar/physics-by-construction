@@ -336,25 +336,27 @@ def draw_modified_energy_pendulum(runs) -> Figure:
     """The energy and the modified energy over six periods."""
     trajectory, energy, modified = runs[100]
     early = trajectory.t <= 6.0 * t0
-    fig, ax = plt.subplots(figsize=(6.4, 3.6))
-    ax.plot(
-        trajectory.t[early],
-        (energy - energy[0])[early],
-        color=FIGURE_COLOURS[0],
-        linestyle="-",
-        label="energy",
-    )
-    ax.plot(
-        trajectory.t[early],
-        (modified - modified[0])[early],
-        color=FIGURE_COLOURS[1],
-        linestyle="--",
-        label="modified energy",
-    )
-    ax.set_xlabel("time (s)")
-    ax.set_ylabel("deviation from the start (J)")
-    ax.legend(loc="upper right")
-    return fig
+    with figure_style():
+        fig, ax = plt.subplots(figsize=figsize("line", legend=2))
+        ax.plot(
+            trajectory.t[early],
+            (energy - energy[0])[early],
+            color=FIGURE_COLOURS[0],
+            linestyle="-",
+            label="energy",
+        )
+        ax.plot(
+            trajectory.t[early],
+            (modified - modified[0])[early],
+            color=FIGURE_COLOURS[1],
+            linestyle="--",
+            label="modified energy",
+        )
+        ax.set_xlabel("time (s)")
+        ax.set_ylabel("deviation from\nthe start (J)")
+        # Under the plot: inside, the legend lay over the energy.
+        fig.legend(loc="outside lower center", ncols=1)
+    return finish(fig, grid=True)
 
 
 def long_run(experiment: Experiment) -> float:

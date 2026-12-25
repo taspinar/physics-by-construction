@@ -201,7 +201,7 @@ def draw_magnetisation(runs) -> Figure:
                 linestyle=line,
                 linewidth=LINE["guide"],
                 capsize=2,
-                label=f"L = {size}",
+                label=f"$L$ = {size}",
             )
         ax.axvline(
             critical_temperature(),
@@ -302,7 +302,7 @@ def draw_binder_crossing(moments) -> Figure:
                 linestyle=line,
                 linewidth=LINE["guide"],
                 capsize=2,
-                label=f"L = {size}",
+                label=f"$L$ = {size}",
             )
         ax.axvline(
             critical_temperature(),

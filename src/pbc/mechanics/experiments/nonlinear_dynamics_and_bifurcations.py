@@ -378,7 +378,7 @@ def draw_limit_cycle() -> Figure:
             label=r"circle of radius $2\sqrt{\mu}$",
         )
         ax.set_aspect("equal")
-        ax.set_xlabel("x (dimensionless)")
+        ax.set_xlabel("$x$ (dimensionless)")
         ax.set_ylabel("velocity (dimensionless)")
         # The series named beside the curves (S5), the start inside by a
         # thin leader line from its starting point.

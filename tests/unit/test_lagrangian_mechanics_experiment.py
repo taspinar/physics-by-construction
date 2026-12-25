@@ -53,3 +53,14 @@ def test_the_page_checks_both_normal_modes(results):
         assert difference.startswith("below")
     assert float(rows[0][1]) == pytest.approx((4.0 / 0.5) ** 0.5, abs=1e-4)
     assert float(rows[1][1]) == pytest.approx(((4.0 + 3.0) / 0.5) ** 0.5, abs=1e-4)
+
+
+def test_the_marble_in_the_cone_keeps_only_the_momentum_around_the_axis(results):
+    _, found = results
+
+    along, around = found["tables"]["cone"]["rows"]
+    # The angle is cyclic, the distance from the tip is not.
+    assert around[2] == around[3] == around[4]
+    assert float(along[3]) < float(along[4])
+    # The closest approach against the root of the energy at a turning point.
+    assert found["numbers"]["cone-closest"] == found["numbers"]["cone-predicted"]

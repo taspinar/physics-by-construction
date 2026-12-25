@@ -21,9 +21,19 @@ from matplotlib.ticker import MaxNLocator, NullFormatter, NullLocator
 from pbc.abm.gas import mean_and_error
 from pbc.authoring import FIGURE_COLOURS
 from pbc.experiment import Experiment, main
-from pbc.figure_language import LINE, TEXT, WIDTH, figsize, figure_style, finish
+from pbc.figure_language import (
+    LINE,
+    MUTED,
+    TEXT,
+    WIDTH,
+    figsize,
+    figure_style,
+    finish,
+)
 from pbc.thermodynamics.molecular import (
+    CUTOFF,
     initial_velocities,
+    lennard_jones,
     shifted_force,
     square_lattice,
     velocity_verlet,
@@ -82,6 +92,47 @@ def potential_table(experiment: Experiment) -> None:
         "inside sigma, deepest near the minimum of the full potential at 2^(1/6) "
         "sigma, and zero at the cut-off.",
     )
+
+
+def draw_potential() -> Figure:
+    """The Lennard-Jones potential and its shifted-force form: above, the
+    whole curve; below, the last stretch before the cut-off, enlarged."""
+    r = np.linspace(0.95, 3.0, 800)
+    with figure_style():
+        fig, (whole, end) = plt.subplots(2, 1, figsize=figsize("stacked", legend=3))
+        for ax in (whole, end):
+            ax.plot(
+                r,
+                lennard_jones(r),
+                color=FIGURE_COLOURS[0],
+                linewidth=LINE["model"],
+                label=r"$u$, Lennard-Jones",
+            )
+            ax.plot(
+                r,
+                shifted_force(r),
+                color=FIGURE_COLOURS[1],
+                linestyle="--",
+                label=r"$u_{\mathrm{sf}}$, shifted force",
+            )
+            ax.axvline(
+                CUTOFF,
+                color=MUTED,
+                linestyle=":",
+                linewidth=LINE["guide"],
+                label="cut-off $r_c$",
+            )
+            ax.set_ylabel(r"potential ($\epsilon$)")
+        whole.set_ylim(-1.15, 1.5)
+        end.set(xlim=(2.0, 3.0), ylim=(-0.07, 0.01))
+        end.set_xticks([2.0, 2.25, 2.5, 2.75, 3.0])
+        whole.set_title("the whole curve")
+        end.set_title("near the cut-off, enlarged")
+        end.set_xlabel(r"distance $r$ ($\sigma$)")
+        fig.legend(
+            *whole.get_legend_handles_labels(), loc="outside lower center", ncols=1
+        )
+    return finish(fig)
 
 
 def settled_state():
@@ -157,7 +208,9 @@ def draw_energy_drift(runs, fluctuations) -> Figure:
                 linewidth=LINE["guide"],
             )
             top.set_title(f"step {dt:g}", loc="right", fontsize=TEXT["note"], pad=2)
-            top.ticklabel_format(axis="y", style="sci", scilimits=(0, 0))
+            top.ticklabel_format(
+                axis="y", style="sci", scilimits=(0, 0), useMathText=True
+            )
             top.yaxis.get_offset_text().set_fontsize(TEXT["tick"])
             top.yaxis.set_major_locator(MaxNLocator(3, symmetric=True))
             if top is not tops[-1]:
@@ -348,6 +401,7 @@ def run() -> Experiment:
     """Everything the lesson's page shows."""
     experiment = Experiment()
     potential_table(experiment)
+    experiment.figure("fig-potential", draw_potential)
     runs = energy_runs()
     fluctuations, drift_ratio = energy_check(experiment, runs)
     experiment.number("energy-order", fitted_order(time_steps, fluctuations), ".2f")

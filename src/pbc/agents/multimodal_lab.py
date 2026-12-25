@@ -5,6 +5,8 @@ Each picture is a verified figure of the site, drawn by its own lesson's
 velocity of that particle (Newton's laws), the field of two charges
 (electric fields), and the calibrated strain of GW150914 with its noise
 spectrum (gravitational-wave strain, a measurement under CC BY 4.0). The
+strain lesson has redrawn its figure since the runs were recorded, so this
+module keeps the drawing that they saw (``draw_strain``). The
 questions ask for object properties, spatial relations, and counterfactual
 predictions; the build computes every answer from the physics code
 (``key``) and scores the recorded answers (``pbc.agents.vision``).
@@ -32,6 +34,7 @@ import sys
 from functools import cache
 from pathlib import Path
 
+import matplotlib.pyplot as plt
 import numpy as np
 
 from pbc.agents.loop import Step, run
@@ -50,7 +53,8 @@ from pbc.agents.multimodal_questions import (
 from pbc.agents.replay import save_recording
 from pbc.agents.secrets import Secret, redact
 from pbc.agents.vision import Source, answer_sheet
-from pbc.data.gwstrain import amplitude_spectrum
+from pbc.authoring import FIGURE_COLOURS
+from pbc.data.gwstrain import amplitude_spectrum, cut_segment
 from pbc.data.plotting import add_credit, label_status
 from pbc.mechanics.experiments import gravitational_wave_strain as strain
 
@@ -72,9 +76,27 @@ PICTURE_CREDIT = (
 
 
 def draw_strain():
-    """Picture D, drawn by the lesson on gravitational-wave strain, with the
-    status and the credit painted as the recorded runs saw it."""
-    figure = strain.draw_calibrated_strain(strains())
+    """Picture D as the recorded runs saw it: the figure of the lesson on
+    gravitational-wave strain before Issue #791 redrew it for the phone, with
+    the status and the credit painted. A change here changes a model input."""
+    segments = {name: cut_segment(s) for name, s in strains().items()}
+    figure, (top, bottom) = plt.subplots(
+        2, 1, figsize=(7.2, 6.2), constrained_layout=True
+    )
+    for k, (name, seg) in enumerate(segments.items()):
+        look = {"color": FIGURE_COLOURS[k], "label": name}
+        top.plot(seg.time, seg.strain * 1e19, lw=0.6, **look)
+        freqs, asd = amplitude_spectrum(strains()[name])
+        bottom.loglog(freqs[1:], asd[1:], lw=0.9, **look)
+    top.set_xlabel("time since the event [s]")
+    top.set_ylabel("strain, calibrated [1e-19]")
+    top.set_title("Calibrated strain of the two detectors, four seconds")
+    top.legend(loc="upper right")
+    bottom.set_xlim(10, 2000)
+    bottom.set_xlabel("frequency [Hz]")
+    bottom.set_ylabel("amplitude spectral density [1/sqrt(Hz)]")
+    bottom.set_title("Noise spectrum: Welch estimate over the whole file (processed)")
+    bottom.legend(loc="upper right")
     label_status(figure, PICTURE_STATUS)
     add_credit(figure, PICTURE_CREDIT)
     return figure

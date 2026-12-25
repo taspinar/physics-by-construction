@@ -19,6 +19,7 @@ from scipy.constants import g
 
 from pbc.authoring import FIGURE_COLOURS
 from pbc.experiment import Experiment, main
+from pbc.figure_language import LEGEND_ROW, WIDTH, figure_style, finish
 from pbc.mechanics.chaos import double_pendulum
 from pbc.mechanics.dynamics import State, newton, simulate
 from pbc.mechanics.integrators import rk4_step
@@ -215,30 +216,32 @@ def draw_planet_orbit(orbit_run) -> Figure:
     """The orbit in the plane."""
     x_plane = orbit_run.x[:, 0] * np.cos(orbit_run.x[:, 1])
     y_plane = orbit_run.x[:, 0] * np.sin(orbit_run.x[:, 1])
-    fig, ax = plt.subplots(figsize=(6.4, 3.6))
-    ax.plot(x_plane, y_plane, color=FIGURE_COLOURS[0], linestyle="-", label="orbit")
-    ax.plot(
-        [0.0],
-        [0.0],
-        marker="*",
-        color=FIGURE_COLOURS[1],
-        linestyle="",
-        markersize=10,
-        label="centre",
-    )
-    ax.plot(
-        [x_plane[0]],
-        [y_plane[0]],
-        marker="o",
-        color=FIGURE_COLOURS[2],
-        linestyle="",
-        label="start",
-    )
-    ax.set_aspect("equal")
-    ax.set_xlabel("x (m)")
-    ax.set_ylabel("y (m)")
-    ax.legend(loc="upper right")
-    return fig
+    with figure_style():
+        fig, ax = plt.subplots(figsize=(WIDTH, 3.6 + 3 * LEGEND_ROW))
+        ax.plot(x_plane, y_plane, color=FIGURE_COLOURS[0], linestyle="-", label="orbit")
+        ax.plot(
+            [0.0],
+            [0.0],
+            marker="*",
+            color=FIGURE_COLOURS[1],
+            linestyle="",
+            markersize=10,
+            label="centre",
+        )
+        ax.plot(
+            [x_plane[0]],
+            [y_plane[0]],
+            marker="o",
+            color=FIGURE_COLOURS[2],
+            linestyle="",
+            label="start",
+        )
+        ax.set_aspect("equal")
+        ax.set_xlabel("$x$ (m)")
+        ax.set_ylabel("$y$ (m)")
+        # Under the plot: inside, the legend lay over the orbit.
+        fig.legend(loc="outside lower center", ncols=1)
+    return finish(fig)
 
 
 def double_pendulum_check(experiment: Experiment) -> None:
@@ -302,8 +305,66 @@ def atwood_machine(experiment: Experiment) -> None:
     )
 
 
+# region: cone
+half_angle = np.radians(30.0)  # of the cone, standing on its tip
+distance, launch = 1.0, 1.5  # m from the tip along the wall, m/s horizontally
+
+
+def cone(q, qdot):
+    """The distance s from the tip along the wall and the angle phi around it."""
+    s = q[0]
+    around = s * np.sin(half_angle) * qdot[1]
+    return 0.5 * (qdot[0] ** 2 + around**2) - g * s * np.cos(half_angle)
+
+
+# endregion: cone
+
+
+def marble_in_a_cone(experiment: Experiment) -> tuple[float, float]:
+    """Exercise 2: three seconds of a marble in a cone from its Lagrangian,
+    its two momenta, and its closest approach to the tip against the one the
+    conserved momentum and the energy give; record the table of the momenta
+    and return the two distances, in m."""
+    start = State(0.0, [distance, 0.0], [0.0, launch / (distance * np.sin(half_angle))])
+    marble = simulate(start, euler_lagrange(cone), 0.002, 1500, step=rk4_step)
+    momenta = np.array(
+        [
+            generalised_momentum(cone, q, qdot)
+            for q, qdot in zip(marble.x, marble.v, strict=True)
+        ]
+    )
+    closest = np.min(marble.x[:, 0])
+    # 2 g cos(half angle) s^2 - v^2 s - v^2 s_0 = 0: the energy at a turning
+    # point, with the rate of the angle taken from the conserved momentum.
+    predicted = np.max(
+        np.roots(
+            [2 * g * np.cos(half_angle), -(launch**2), -(launch**2) * distance]
+        ).real
+    )
+
+    experiment.table(
+        "cone",
+        [
+            (name, unit, momenta[0, i], np.min(momenta[:, i]), np.max(momenta[:, i]))
+            for i, (name, unit) in enumerate(
+                (("along the wall", "kg m/s"), ("around the axis", "kg m²/s"))
+            )
+        ],
+        columns=[
+            ("momentum of the coordinate", "", ""),
+            ("unit", "", ""),
+            ("at the start", "", ".5f"),
+            ("smallest", "", ".5f"),
+            ("largest", "", ".5f"),
+        ],
+        caption="The two momenta of a marble of one kilogram in the cone over three "
+        "seconds, from the Lagrangian, to five decimals.",
+    )
+    return closest, predicted
+
+
 def difference_steps(experiment: Experiment) -> list:
-    """Exercise 2: the accelerations of the double pendulum for five
+    """Exercise 3: the accelerations of the double pendulum for five
     difference steps against the closed form; record the table and return
     its rows."""
     rows = []
@@ -360,6 +421,9 @@ def run() -> Experiment:
     double_pendulum_check(experiment)
     atwood_machine(experiment)
     experiment.number("tension", 2 * m_heavy * m_light / (m_heavy + m_light) * g, ".2f")
+    closest, predicted = marble_in_a_cone(experiment)
+    experiment.number("cone-closest", closest, ".4f")
+    experiment.number("cone-predicted", predicted, ".4f")
     rows = difference_steps(experiment)
     experiment.number("best-step", min(rows, key=lambda r: r[1])[0], ".0e")
     return experiment

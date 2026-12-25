@@ -456,6 +456,24 @@ ROLLOUT_F160_B09 = tuple(
 )
 ROLLOUT += ROLLOUT_F160_B09
 
+# F160, batch C1 (Issue #791): the mechanics and thermodynamics figures
+# redrawn in the figure language with the same values, and the new figure of
+# the pair potential and its force.
+ROLLOUT_F160_C1 = tuple(
+    (f"pbc.{module}", label)
+    for module, label in (
+        ("mechanics.experiments.momentum_and_collisions", "fig-pair-on-a-spring"),
+        ("mechanics.experiments.kepler_orbit", "fig-two-bodies"),
+        (
+            "mechanics.experiments.hamiltonian_mechanics",
+            "fig-modified-energy-pendulum",
+        ),
+        ("mechanics.experiments.lagrangian_mechanics", "fig-planet-orbit"),
+        ("thermodynamics.experiments.molecular_dynamics", "fig-potential"),
+    )
+)
+ROLLOUT += ROLLOUT_F160_C1
+
 # The figures of measured data drawn for the phone (Issue #783, F160 rows
 # FLUIDS-G8 and MAT-G5): panels in one column, one legend under them
 # (``pbc.data.plotting.data_panels``, ``legend_below``). The batches C1 to C5
@@ -465,6 +483,19 @@ DATA_FIGURES = tuple(
     for module, label in (
         ("materials.experiments.xray_diffraction_lab", "fig-extrapolation"),
         ("materials.experiments.xray_diffraction_lab", "fig-peaks"),
+        # Batch C1 (Issue #791).
+        ("thermodynamics.experiments.brownian_motion_tracking", "fig-frame"),
+        ("thermodynamics.experiments.brownian_motion_tracking", "fig-tracks"),
+        ("thermodynamics.experiments.brownian_motion_tracking", "fig-msd"),
+        ("thermodynamics.experiments.brownian_motion_tracking", "fig-steps"),
+        ("mechanics.experiments.pendulum_measurements", "fig-record"),
+        ("mechanics.experiments.pendulum_measurements", "fig-period-amplitude"),
+        ("mechanics.experiments.pendulum_measurements", "fig-length"),
+        ("mechanics.experiments.pendulum_measurements", "fig-damping"),
+        ("mechanics.experiments.gravitational_wave_strain", "fig-calibrated-strain"),
+        ("mechanics.experiments.gravitational_wave_strain", "fig-spectrogram"),
+        ("mechanics.experiments.gravitational_wave_strain", "fig-measured-vs-model"),
+        ("mechanics.experiments.gravitational_wave_strain", "fig-profile"),
     )
 )
 

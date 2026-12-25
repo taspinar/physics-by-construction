@@ -10,6 +10,7 @@ import matplotlib.pyplot as plt
 import numpy as np
 import pytest
 from support.experiments import assert_the_page_and_the_results_agree, run_entry_point
+from support.figure_bounds import assert_figures_within_bound
 from support.figures import assert_cell_declared, dataset_figures
 
 from pbc.authoring.tables import is_numeric_console_block
@@ -241,7 +242,7 @@ def test_every_figure_is_processed_measurement_and_follows_the_conventions(
                 if "measured" in text or re.fullmatch(r"\d+ cm", text):
                     panel = "residual" in ax.get_ylabel()
                     assert kind == (RESIDUAL if panel else "processed"), (label, text)
-                if "exp(-z/d)" in text or "lag z/d" in text:
+                if "$e^{-z/d}$" in text or "lag $z/d$" in text:
                     assert kind == "simulated", (label, text)
     finally:
         plt.close(figure)
@@ -267,10 +268,5 @@ def test_no_printed_output_is_a_block_of_numbers(experiment):
 
 
 def test_the_figures_leave_room_in_the_payload_budget_of_the_page(results):
-    # The page budget is 3 MB; the labs keep their figures under 0.75 MB.
-    # Locally these are about 0.55 MB. The Linux build in CI is larger: on
-    # a3263c1 it measured 669,684 bytes against 580,399 locally, about
-    # 15 % more, so the local total is kept below 0.56 MB.
     directory, _ = results
-    total = sum(p.stat().st_size for p in directory.glob("fig-*.png"))
-    assert total < 650_000, total
+    assert_figures_within_bound("soil_temperature_measurements", directory)

@@ -465,9 +465,10 @@ would not show.
   evidence of their use and not a proof of their generality.
 - The tension of a rod and the push of a wire are not found. A design that
   needs them returns to Newton's law with the constraint.
-- The conserved quantities are checked on one bound orbit. That the angular
-  momentum is conserved whenever the angle is absent is the content of the
-  derivation above and is not tested for other systems.
+- The conserved quantities are checked on one bound orbit, and in an exercise
+  on a marble in a cone. That a momentum is conserved whenever its coordinate
+  is absent is the content of the derivation above; two systems illustrate it
+  and do not prove it.
 
 ::: {.exercise .self-check}
 The Lagrangian method gives the equation of the pendulum without ever
@@ -529,6 +530,73 @@ tension in it. Newton's law needs the tension to be eliminated between the two
 masses, and gives it as a by-product,
 `{python} result["tension"]` N, which the
 Lagrangian never computes.
+:::
+:::
+
+::: {.exercise}
+**A marble in a cone.** A marble slides without friction on the inside of a
+cone that stands on its tip, with its wall at [30 degrees]{.given} to the
+vertical. Take as coordinates the distance $s$ from the tip along the wall and
+the angle $\phi$ around the axis. The marble starts [one metre]{.given} from the
+tip, moving horizontally at [1.5 metres per second]{.given}, too slowly to stay
+at that height. Before you simulate: which of the two momenta stays constant,
+and does the marble reach the tip?
+
+::: {.hint}
+Write the kinetic energy of the motion along the wall and around the axis, and
+the height as a function of $s$. Which of the two coordinates, and not its rate,
+does $L$ not contain?
+:::
+
+::: {.hint}
+Use the constant momentum to write the rate of the angle as a function of $s$.
+What does the kinetic energy of the motion around the axis do as $s$ goes to
+zero, and where can it come from?
+:::
+
+::: {.solution}
+With the half-angle $\alpha$ of the cone,
+
+$$
+L = \tfrac12 m\bigl(\dot s^2 + s^2\sin^2\!\alpha\;\dot\phi^2\bigr)
+- m g s\cos\alpha .
+$$
+
+The angle $\phi$ does not occur in it, only its rate, so
+$p_\phi = m s^2\sin^2\!\alpha\;\dot\phi$ is conserved: the angular momentum
+about the axis. The distance $s$ does occur, so $p_s = m\dot s$ is not.
+
+```{python}
+#| echo: false
+excerpt(experiment, region="cone")
+```
+
+```{python}
+#| echo: false
+excerpt(experiment.marble_in_a_cone, lines=(6, 21), digest="e2e85105de12")
+```
+
+```{python}
+#| label: cone
+#| echo: false
+result.table("cone")
+```
+
+The momentum around the axis keeps its value to every printed digit, while the
+one along the wall swings between two signs as the marble slides down and climbs
+back. The constant momentum also keeps the marble off the tip. With
+$\dot\phi$ eliminated, the kinetic energy around the axis is
+$p_\phi^2/(2 m s^2\sin^2\!\alpha)$, which grows without bound as $s$ goes to zero,
+and the energy available is finite. At the closest point $\dot s = 0$, and
+setting the energy there equal to the energy at the start $s_0$, with the speed
+$v_0$, leaves, after division by $s_0 - s$,
+
+$$
+2 g\cos\alpha\; s^2 - v_0^2\, s - v_0^2\, s_0 = 0 .
+$$
+
+Its positive root is `{python} result["cone-predicted"]` m, and the simulated
+marble comes to `{python} result["cone-closest"]` m from the tip.
 :::
 :::
 

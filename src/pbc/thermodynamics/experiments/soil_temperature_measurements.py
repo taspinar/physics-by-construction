@@ -496,7 +496,7 @@ def draw_soil_record(hourly: Readings) -> Figure:
         )
         role(line, series.status)
     bottom.set_xlabel(f"days from {WEEK_START} 00 h (station time) [d]")
-    bottom.set_ylabel("soil temperature [degC]")
+    bottom.set_ylabel("soil temperature [°C]")
     bottom.set_title("Hourly readings, one summer week", fontsize=10)
     bottom.set_ylim(10, 46)
     bottom.legend(fontsize=8.5, ncols=3, loc="upper center")
@@ -561,7 +561,7 @@ def draw_harmonic_fits(
         )
         role(rest, RESIDUAL)
     year_ax.set_xlabel(f"day of {SHOWN_YEAR} [d]")
-    year_ax.set_ylabel("soil temperature [degC]")
+    year_ax.set_ylabel("soil temperature [°C]")
     year_ax.set_title(f"One year ({SHOWN_YEAR}), four a day", fontsize=10)
     year_ax.legend(fontsize=6, loc="upper left", ncols=2)
     year_ax.set_ylim(-6, 50)
@@ -613,7 +613,7 @@ def draw_harmonic_fits(
         role(rest, RESIDUAL)
     when = str(day)
     day_ax.set_xlabel(f"hour of {when} (MESS_DATUM) [h]")
-    day_ax.set_ylabel("soil temperature [degC]")
+    day_ax.set_ylabel("soil temperature [°C]")
     day_ax.set_title(f"One summer day ({when}), hourly", fontsize=10)
     low, high = day_ax.get_ylim()
     day_ax.set_ylim(low, high + 0.6 * (high - low))
@@ -680,7 +680,7 @@ def draw_depth_profiles(annual: Wave, diurnal: Wave, found: dict) -> Figure:
             ls="--",
             lw=1.2,
             color=colour,
-            label=f"{name}: exp(-z/d), $\\alpha$ = "
+            label=f"{name}: $e^{{-z/d}}$, $\\alpha$ = "
             f"{1e6 * f['amplitude']['alpha']:.2f} $\\times$ 10⁻⁶ m²/s",
         )
         role(line, "simulated")
@@ -702,7 +702,7 @@ def draw_depth_profiles(annual: Wave, diurnal: Wave, found: dict) -> Figure:
             ls="--",
             lw=1.2,
             color=colour,
-            label=f"{name}: lag z/d, $\\alpha$ = "
+            label=f"{name}: lag $z/d$, $\\alpha$ = "
             f"{1e6 * f['phase']['alpha']:.2f} $\\times$ 10⁻⁶ m²/s",
         )
         role(line, "simulated")
@@ -741,11 +741,11 @@ def draw_depth_profiles(annual: Wave, diurnal: Wave, found: dict) -> Figure:
     lag_ax.legend(fontsize=6, loc="upper left")
     for ax in (amp_res, lag_res):
         ax.axhline(0, color="0.4", lw=0.8)
-        ax.set_xlabel("depth z [m]")
+        ax.set_xlabel("depth $z$ [m]")
         ax.set_ylim(-0.065, 0.065)
         ax.legend(fontsize=6.5, loc="upper right", ncols=2)
-    amp_res.set_ylabel("residual of ln A [1]")
-    amp_res.set_title("Residuals of the line in ln A", fontsize=10)
+    amp_res.set_ylabel(r"residual of $\ln A$ [1]")
+    amp_res.set_title(r"Residuals of the line in $\ln A$", fontsize=10)
     lag_res.set_ylabel("residual of the lag [rad]")
     lag_res.set_title("Residuals of the line in the lag", fontsize=10)
     return fig

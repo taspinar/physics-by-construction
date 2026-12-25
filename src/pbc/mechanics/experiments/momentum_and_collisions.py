@@ -17,7 +17,15 @@ from matplotlib.figure import Figure
 
 from pbc.authoring import FIGURE_COLOURS, diagrams
 from pbc.experiment import Experiment, main
-from pbc.figure_language import LINE, direct_label, figsize, figure_style, finish
+from pbc.figure_language import (
+    LEGEND_ROW,
+    LINE,
+    WIDTH,
+    direct_label,
+    figsize,
+    figure_style,
+    finish,
+)
 from pbc.mechanics.dynamics import State, simulate
 from pbc.mechanics.integrators import INTEGRATORS
 from pbc.mechanics.oscillator import harmonic_motion
@@ -182,37 +190,37 @@ def relative_motion():
 def draw_pair_on_a_spring(positions) -> Figure:
     """The paths of the two masses and of their centre of mass."""
     centre = centre_of_mass(masses, positions)
-    fig, ax = plt.subplots(figsize=(6.4, 3.6))
-    for i, (label, style) in enumerate(
-        ((f"{masses[0]:g} kg", "-"), (f"{masses[1]:g} kg", "--"))
-    ):
+    with figure_style():
+        fig, ax = plt.subplots(figsize=(WIDTH, 2.6 + 3 * LEGEND_ROW))
+        for i, (label, style) in enumerate(
+            ((f"{masses[0]:g} kg", "-"), (f"{masses[1]:g} kg", "--"))
+        ):
+            ax.plot(
+                positions[:, i, 0],
+                positions[:, i, 1],
+                color=FIGURE_COLOURS[1],
+                linestyle=style,
+                label=label,
+            )
+            ax.plot(
+                positions[::50, i, 0],
+                positions[::50, i, 1],
+                color=FIGURE_COLOURS[1],
+                marker="o",
+                linestyle="none",
+            )
         ax.plot(
-            positions[:, i, 0],
-            positions[:, i, 1],
-            color="#93003a",
-            linestyle=style,
-            label=label,
+            centre[:, 0],
+            centre[:, 1],
+            color=FIGURE_COLOURS[0],
+            linestyle=":",
+            label="centre of mass",
         )
-        ax.plot(
-            positions[::50, i, 0],
-            positions[::50, i, 1],
-            color="#93003a",
-            marker="o",
-            markersize=3,
-            linestyle="none",
-        )
-    ax.plot(
-        centre[:, 0],
-        centre[:, 1],
-        color="#00429d",
-        linestyle=":",
-        label="centre of mass",
-    )
-    ax.set_xlabel("x (m)")
-    ax.set_ylabel("y (m)")
-    ax.set_aspect("equal")
-    ax.legend(loc="upper left")
-    return fig
+        ax.set_xlabel("$x$ (m)")
+        ax.set_ylabel("$y$ (m)")
+        ax.set_aspect("equal")
+        fig.legend(loc="outside lower center", ncols=1)
+    return finish(fig)
 
 
 def collide(steps_per_contact, duration=1.2):
@@ -302,7 +310,7 @@ def draw_head_on_collision(trajectory, positions, velocities) -> Figure:
 
 
 def steps_per_contact(experiment: Experiment):
-    """The head-on collision at eight step sizes; record the table and return
+    """The head-on collision at eight step sizes; record its two tables and return
     the errors by steps per contact and how close the drift comes to the
     band from twenty steps on."""
     rows = []
@@ -339,19 +347,28 @@ def steps_per_contact(experiment: Experiment):
 
     experiment.table(
         "steps-per-contact",
-        rows,
+        [row[:4] for row in rows],
         columns=[
             ("steps per contact", "", "d"),
             ("outgoing velocity, first sphere", "m/s", ".5f"),
             ("outgoing velocity, second sphere", "m/s", ".5f"),
             ("error against hard spheres", "m/s", ".1e"),
+        ],
+        caption="The head-on collision at eight step sizes: outgoing velocities, "
+        "and the larger error against the hard-sphere velocities.",
+    )
+    experiment.table(
+        "steps-per-contact-kept",
+        [(row[0], *row[4:]) for row in rows],
+        columns=[
+            ("steps per contact", "", "d"),
             ("total energy drift", "", ".1e"),
             ("band", "", ".1e"),
             ("momentum constant within the bound", "", ""),
         ],
-        caption="The head-on collision at eight step sizes: outgoing velocities, "
-        "the larger error against the hard-sphere velocities, the largest "
-        "relative drift of the total energy, and the band from the oscillator.",
+        caption="What the same eight runs conserve: the largest relative drift of "
+        "the total energy, the band from the oscillator, and whether the total "
+        "momentum stays constant.",
     )
     return errors, close
 
@@ -461,8 +478,8 @@ def draw_glancing_collision(moment, hard, paths) -> Figure:
         ax.set_xlim(-1.1, 1.0)
         ax.set_ylim(-0.6, 0.9)
         ax.set_aspect("equal")
-        ax.set_xlabel("x (m)")
-        ax.set_ylabel("y (m)")
+        ax.set_xlabel("$x$ (m)")
+        ax.set_ylabel("$y$ (m)")
         # Under the plot: inside, the legend would lie over the paths.
         fig.legend(loc="outside lower center", ncols=1)
     return finish(fig)
