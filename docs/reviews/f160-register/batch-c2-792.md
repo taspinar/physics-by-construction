@@ -173,10 +173,13 @@ capstone page EM9, so the same text stands at 10.9 px and 10.6 px. The cause
 is the page's column, as [batch-c1-791.md](batch-c1-791.md) records; it holds
 for every figure of the site.
 
+## A second level corrected
+
+EM7 has the defect of Y6 too: the microwave lab was level 2 and needs
+"Waveguides and antenna basics", which is level 3. The owner decided on
+2026-12-25 that it becomes level 3 (Issue #792).
+
 ## Found and not changed
 
-- **EM7 has the defect of Y6 too:** the microwave lab is level 2 and needs
-  "Waveguides and antenna basics", which is level 3. The Issue lets only the
-  level of EM1 change, so it is left for a decision of the owner.
 - The captions of some tables write formulas in ASCII ("m lambda / a" in W5).
   They are not labels of a figure or headers, which is what the rows name.
