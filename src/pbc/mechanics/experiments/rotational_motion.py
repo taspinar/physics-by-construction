@@ -84,7 +84,11 @@ def draw_precession_vectors() -> Figure:
     axis = np.array([np.sin(theta), 0.0, np.cos(theta)])
     torque = np.cross(axis, [0.0, 0.0, -1.0])  # l e_3 x (-m g z), its direction
     torque /= np.linalg.norm(torque)
-    tip, centre, change = 3.2 * axis, 1.75 * axis, 1.25 * torque
+    tip, centre = 3.2 * axis, 1.75 * axis
+    # A moment later the tip has moved along the ring: the same height and the
+    # same distance from the pivot, so the same tilt and the same length.
+    turn = np.radians(28.0)
+    later = np.array([tip[0] * np.cos(turn), tip[0] * np.sin(turn), tip[2]])
     circle = np.linspace(0.0, 2.0 * np.pi, 200)
     ring = [seen((tip[0] * np.cos(a), tip[0] * np.sin(a), tip[2])) for a in circle]
     # The disc: a circle about the axis, across it.
@@ -101,8 +105,8 @@ def draw_precession_vectors() -> Figure:
         ax.plot(*np.array(disc).T, color=MUTED, linewidth=1.2, zorder=2.7)
         arrows = (
             ((0, 0, 0), tip, 0, "-"),
-            ((0, 0, 0), tip + change, 0, ":"),
-            (tip, tip + change, 1, "-"),
+            ((0, 0, 0), later, 0, ":"),
+            (tip, later, 1, "-"),
             ((0, 0, 0), 1.25 * torque, 1, "-"),
             (centre, centre - np.array([0.0, 0.0, 1.15]), 2, "--"),
         )

@@ -405,10 +405,13 @@ source_link(experiment.draw_resonance_curve, figure=True)
 The figure is the table in full: the markers are the simulation at all
 frequencies, the line the closed form. The peak is within a few per cent of the
 natural frequency and its height is far above the static displacement. The
-phase answers the other half of the question: the delay turns from almost
-nothing to almost half a turn within the width of the peak, and it passes the
+phase answers the other half of the question: the delay passes a
 quarter of a turn at the natural frequency itself, a little to the right of the
-amplitude peak.
+amplitude peak. Between the two frequencies of half power,
+$|\omega_0^2 - \Omega^2| = 2\gamma\Omega$ makes $\tan\delta = \pm 1$, so within
+the width of the peak the delay turns from an eighth to three eighths of a
+turn. Only well away from the peak is it almost nothing, below, or almost half
+a turn, above.
 
 ### Peak, width, and quality factor
 

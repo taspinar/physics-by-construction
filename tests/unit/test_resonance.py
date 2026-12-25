@@ -41,6 +41,14 @@ def test_the_phase_lag_goes_from_zero_through_a_quarter_turn_to_a_half_turn():
     assert high == pytest.approx(np.pi, abs=1e-3)
 
 
+def test_the_phase_lag_turns_a_quarter_turn_across_the_half_power_width():
+    gamma = damping_rate(MASS, B)
+    edges = np.sqrt(W0**2 + gamma**2) + np.array([-gamma, gamma])
+    low, high = steady_state_phase(MASS, K, B, edges)
+    assert low == pytest.approx(np.pi / 4)
+    assert high == pytest.approx(3 * np.pi / 4)
+
+
 def test_the_peak_is_where_the_amplitude_is_largest():
     omegas = np.linspace(0.5, 3.0, 200001)
     amplitudes = steady_state_amplitude(MASS, K, B, FORCE, omegas)

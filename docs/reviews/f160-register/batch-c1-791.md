@@ -27,12 +27,19 @@ The other two exercises and figures use physics the lessons already have:
   one-speed start from 1.05 to 1.98; the final difference 0.01 is within the
   tolerance 0.24.
 - **M17-3.1.** The torque in `fig-precession-vectors` is the cross product of
-  the axis and the weight, and dL is parallel to it, computed and projected.
+  the axis and the weight, computed and projected. The later L is the first
+  one turned 28° about the vertical, so its tip stays on the ring and it keeps
+  its tilt and its length; dL is the chord between the two tips, along the
+  torque in the limit of a small turn.
 - **T5-3.1.** `fig-potential` draws `lennard_jones` and `shifted_force`, the
   functions of the simulation.
 - **T11-6.2.** The plan in `fig-package` is `dies()` and `inserts()` at
   their size; the cut is a sketch and says so.
-- **M12-6.2.** The phase panel shows the lags the table already had.
+- **M12-6.2.** The phase panel shows the lags the table already had. The
+  text beside it: tan δ = 2γΩ/(ω₀² − Ω²) is ±1 at the frequencies of half
+  power, where |ω₀² − Ω²| = 2γΩ, so the lag there is π/4 and 3π/4, an eighth
+  and three eighths of a turn. Held by
+  `test_the_phase_lag_turns_a_quarter_turn_across_the_half_power_width`.
 
 ## Changes in the claims and their evidence
 
