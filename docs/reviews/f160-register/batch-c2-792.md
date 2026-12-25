@@ -92,6 +92,10 @@ Each is computed from its geometry and has the status `conceptual`:
 | EM9 | table `tracking` | every twelfth update | one more row: 2.9 s, 19.7 degrees, "no", −0.66 dB, 0.0 dB; the caption names it |
 | W1, W3, EM3, EM4, EM5 | the five diagrams above | none | new |
 
+The list was checked after review 01 against a comparison of both trees: every
+number, table (caption, headers and cells) and text and limit of every figure
+of the 18 changed experiments.
+
 **Column headers**, with every cell unchanged:
 
 | Table | Old | New |
@@ -107,6 +111,9 @@ Each is computed from its geometry and has the status `conceptual`:
 | W8 `dispersion-example` | k h; "sqrt(g h)" in the caption | kh; √(gh) |
 | EM4 `light-crossing`, `glass` | dt; n1, n2 | Δt; n₁, n₂ |
 | EM5 `step-response`, `resonance-curve`, `resonance-measures`, `energy-per-cycle` | alpha / omega_0; omega / omega_0; quantity, / omega_0; 2 pi stored / lost | α/ω₀; ω/ω₀; quantity, over ω₀; 2π stored / lost |
+| EM6 `cutoff-convergence` | dx | Δx |
+| EM7 `matched-pads` | R_series; R_shunt; \|S11\| of the network | series resistance; shunt resistance; \|S₁₁\| of the network |
+| EM7 `fit`, `sensitivity` | R_series; R_shunt; tau | series resistance; shunt resistance; τ |
 | EM7 `power-balance` | S21, S11, ^2, -20 log10 | S₂₁, S₁₁, ², −20 log₁₀ |
 | EM8 `band-sensitivity` | 1/(2 pi sqrt(LC)) | 1/(2π√(LC)) |
 
@@ -126,12 +133,13 @@ EM7-6.1, #790), same series, scales and roles, in one column:
   `fig-tracking-history`;
 - W6 `fig-pulls` has four panels for four parameters.
 
-**Limits that changed.** All but the phase panel are height kept free for a
+**Limits that changed.** All but the phase panel and the pulls are height kept free for a
 legend that now stands below the figure:
 
 | Figure | Old | New |
 |---|---|---|
 | W7 `fig-profiles`, and the upper panel of `fig-scaling`, top | 300 | 270 |
+| W6 `fig-pulls`, pulls | −4.4 to 4.4 | −4.55 to 7.55: the pulls of the background lie around 3 |
 | W7 `fig-diameters`, top | 0.3 | the extent of the data |
 | W7 `fig-halo-model`, top | 10 | 2 |
 | W8 `fig-arrival`, upper panel, top; lower panel | 19; −1.6 to 3.2 | the extent of the data |
@@ -148,7 +156,7 @@ and follow the rule in EM2 `fig-gyration`.
 **Labels only** (BR-V-02): C (W1); R_s, R_p (W3); cos² θ, ε, N, the closed form
 and its limit for large N (W4); sin θ, λ/D, L, the Fresnel number (W5); sin θ, σ,
 d (W6); x and
-y, n, Δx, |E_z| (EM4); V/|Z| (EM5); Δx, f_c, TE₁₀ (EM6).
+y (EM2 `fig-drift`); x and y, n, Δx, |E_z| (EM4); V/|Z| (EM5); Δx, f_c, TE₁₀ (EM6).
 
 **Two captions** beside these figures: W2 `fig-interference` calls the line at
 two dotted, as it is drawn (it said dashed), and W3 `fig-fresnel` typesets R_s

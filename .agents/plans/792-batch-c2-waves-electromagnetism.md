@@ -53,4 +53,5 @@ Skills: pbc-physics-teaching
 
 - C3 to C5: BR-V-01, BR-V-02, BR-V-05 and BR-V-06 for the other courses, and
   the other lessons of Y5.
-- The level of EM7 against that of its prerequisite: a decision of the owner.
+- The level of EM7 against that of its prerequisite: decided by the owner on
+  2026-12-25, level 3.

@@ -227,8 +227,8 @@ def matched_pad_check(experiment: Experiment) -> float:
         rows,
         columns=[
             ("loss designed", "dB", "s"),
-            ("R_series", "ohm", ".2f"),
-            ("R_shunt", "ohm", ".1f"),
+            ("series resistance", "ohm", ".2f"),
+            ("shunt resistance", "ohm", ".1f"),
             ("|S₁₁| of the network", "", "s"),
             ("loss of the network", "dB", ".3f"),
         ],
@@ -363,10 +363,10 @@ def fit_table(
         values,
         columns=[
             ("pad labelled", "dB", "s"),
-            ("R_series", "ohm", "s"),
-            ("R_shunt", "ohm", "s"),
+            ("series resistance", "ohm", "s"),
+            ("shunt resistance", "ohm", "s"),
             ("L", "pH", "s"),
-            ("tau", "ps", "s"),
+            ("τ", "ps", "s"),
         ],
         caption="The T network fitted to the complex S11 and S21 of each coaxial "
         "sweep (191 frequencies, 2.5-50 GHz), with the standard errors that "
@@ -422,10 +422,10 @@ def sensitivity_table(
         rows,
         columns=[
             ("3 dB pad, fitted to", "", "s"),
-            ("R_series", "ohm", ".3f"),
-            ("R_shunt", "ohm", ".2f"),
+            ("series resistance", "ohm", ".3f"),
+            ("shunt resistance", "ohm", ".2f"),
             ("L", "pH", ".2f"),
-            ("tau", "ps", ".3f"),
+            ("τ", "ps", ".3f"),
         ],
         caption="The fit of the 3 dB pad on the coaxial sweep, on the single "
         "sweep of the other instrument over the same band, and on the two halves "

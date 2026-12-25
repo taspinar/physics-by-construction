@@ -458,7 +458,7 @@ excerpt(experiment.interference_run)
 #| label: fig-interference
 #| echo: false
 #| fig-cap: "The intensity on a far screen of two coherent sources, in units of the intensity of one source: the waves added one by one (solid) and the cosine-squared formula (dashed). The dotted line at two is the sum of the two intensities."
-#| fig-alt: "Line plot of intensity against angle from minus point two to plus point two radians. A periodic series of bright humps reaching four and dark points reaching zero, regularly spaced. A dashed horizontal line at the value two lies in the middle between them, and a dashed curve lies on the solid curve."
+#| fig-alt: "Line plot of intensity against angle from minus point two to plus point two radians. A periodic series of bright humps reaching four and dark points reaching zero, regularly spaced. A dotted horizontal line at the value two lies in the middle between them, and a dashed curve lies on the solid curve."
 #| fig-status: simulated
 result.show("fig-interference")
 ```

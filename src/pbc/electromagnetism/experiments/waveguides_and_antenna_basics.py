@@ -137,7 +137,7 @@ def cutoffs(experiment: Experiment) -> tuple[list, list]:
         [
             ("cells across a", "", "d"),
             ("cells across b", "", "d"),
-            ("dx", "mm", ".3f"),
+            ("Δx", "mm", ".3f"),
             ("largest relative error", "", ".2e"),
         ],
         "The largest relative error of the eight cut-off frequencies as the "
