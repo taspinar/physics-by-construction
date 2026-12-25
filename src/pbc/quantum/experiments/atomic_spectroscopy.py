@@ -16,14 +16,14 @@ write the figures and the numbers of the page:
 
 from functools import partial
 
-import matplotlib.pyplot as plt
 import numpy as np
 from matplotlib.figure import Figure
+from matplotlib.ticker import LogLocator, MaxNLocator
 
 from pbc.data import SAMPLES_DIR
 from pbc.data.adapters import sdss_flux_series
 from pbc.data.figure_provenance import REFERENCE, RESIDUAL, FigureProvenance, role
-from pbc.data.plotting import COLOURS
+from pbc.data.plotting import COLOURS, data_panels, legend_below
 from pbc.data.reference.sdss_balmer import (
     BALMER,
     C_KMS,
@@ -43,6 +43,7 @@ from pbc.data.reference.sdss_balmer import (
     sensitivity,
 )
 from pbc.experiment import Experiment, main
+from pbc.figure_language import INK, LINE, MARKER, MUTED, RULE, figure_style, finish
 from pbc.quantum.hydrogen import (
     level,
     radial_levels,
@@ -71,7 +72,7 @@ BALMER_FITS = FigureProvenance(
     status="processed",
     dataset=DATASET,
     combines=("simulated",),
-    processing="The record's pixels around each Balmer line with their errors;"
+    processing="The record's pixels around two of the Balmer lines with their errors;"
     " the Gaussian on a straight continuum fitted to each and the residuals: this"
     " lesson's code, not part of the record.",
 )
@@ -95,12 +96,12 @@ RYDBERG_LAW = FigureProvenance(
 MARKERS = ("o", "s", "^", "D")
 # The labels of fig-calibration: one per ion, placed above its lines.
 CALIBRATION_LABELS = (
-    ("[Ne III]", ("[Ne III] 3870",), 6),
-    ("[O III]", ("[O III] 4960", "[O III] 5008"), 6),
-    ("[O I]", ("[O I] 6302",), 18),
-    ("[N II]", ("[N II] 6550", "[N II] 6585"), 22),
-    ("[S II]", ("[S II] 6718", "[S II] 6733"), 6),
-    ("[Ar III]", ("[Ar III] 7138",), 6),
+    ("[Ne III]", ("[Ne III] 3870",), 10, 10),
+    ("[O III]", ("[O III] 4960", "[O III] 5008"), 0, 12),
+    ("[O I]", ("[O I] 6302",), -16, 28),
+    ("[N II]", ("[N II] 6550", "[N II] 6585"), 0, 52),
+    ("[S II]", ("[S II] 6718", "[S II] 6733"), 18, 20),
+    ("[Ar III]", ("[Ar III] 7138",), 0, -34),
 )
 
 
@@ -385,122 +386,136 @@ def sensitivity_table(experiment: Experiment, spectrum: Spectrum) -> dict:
 # The figures.
 
 
+def _crisp(fig: Figure) -> None:
+    """Draw the lines, the markers, and the error bars of ``fig`` without
+    antialiasing: their blended edges take a tenth of the file."""
+    for ax in fig.axes:
+        for artist in (*ax.lines, *ax.collections):
+            artist.set_antialiased(False)
+
+
+def _greek(name: str) -> str:
+    """The name of a Balmer line as the page writes it: ``H alpha`` has its Greek
+    letter."""
+    return "H$\\" + name.removeprefix("H ") + "$"
+
+
+# The heights of the names over the spectrum, in fractions of the panel, and the
+# side of its line on which each starts, so that no two of them touch.
+SPECTRUM_LABELS = {
+    "H alpha": (0.99, "center"),
+    "H beta": (0.99, "center"),
+    "H gamma": (0.99, "center"),
+    "H delta": (0.925, "center"),
+    "[O III] 5008": (0.925, "left"),
+    "[S II] 6718": (0.86, "center"),
+    "[Ne III] 3870": (0.86, "left"),
+}
+
+
 def draw_spectrum(spectrum: Spectrum, analysis: Analysis) -> Figure:
     """The whole spectrum as released, the masked pixels marked, the fitted
     lines named."""
     series = sdss_flux_series(spectrum)
     masked = spectrum.and_mask != 0
-    fig, ax = plt.subplots(figsize=(6.8, 3.5), constrained_layout=True)
-    (line,) = ax.plot(
-        series.x,
-        series.y,
-        color=COLOURS[0],
-        lw=0.5,
-        label="measured flux density, every pixel",
-    )
-    role(line, series.status)
-    (marks,) = ax.plot(
-        series.x[masked],
-        series.y[masked],
-        ls="none",
-        marker="x",
-        ms=3,
-        color="0.35",
-        label="pixels the pipeline masks (bright sky)",
-    )
-    role(marks, series.status)
-    for k, name in enumerate(BALMER.values()):
-        centre = analysis.lines[name].centre
-        ax.annotate(
-            name,
-            (centre, 0.96 - 0.07 * (k % 2)),
-            xycoords=("data", "axes fraction"),
-            ha="center",
-            va="top",
-            fontsize=7,
-            color=COLOURS[1],
-        )
-    for name in ("[Ne III] 3870", "[O III] 5008", "[S II] 6718"):
-        centre = analysis.lines[name].centre
-        ax.annotate(
-            name,
-            (centre, 0.80),
-            xycoords=("data", "axes fraction"),
-            ha="center",
-            va="top",
-            fontsize=6.5,
-            color="0.25",
-        )
-    ax.set_yscale("log")
-    ax.set_ylim(8, 30000)
-    ax.set_xlabel("observed vacuum wavelength, heliocentric [Angstrom]")
-    ax.set_ylabel("flux density [1e-17 erg/s/cm2/A]", fontsize=8)
-    ax.set_title(
-        "SDSS spectrum 1949-53433-0480 of a starburst galaxy (log scale)",
-        fontsize=10,
-    )
-    ax.legend(fontsize=7, loc="lower center", ncols=2)
-    return fig
-
-
-def draw_balmer_fits(analysis: Analysis) -> Figure:
-    """Each Balmer line's pixels with one sigma, the fitted Gaussian on a
-    straight continuum, and the residuals over the pixel error."""
-    fig = plt.figure(figsize=(6.8, 4.6), constrained_layout=True)
-    grid = fig.add_gridspec(2, 4, height_ratios=(1.5, 1.0))
-    by_name = {name: fit for fit in analysis.fits for name in fit.names}
-    for k, name in enumerate(BALMER.values()):
-        ax = fig.add_subplot(grid[0, k])
-        res = fig.add_subplot(grid[1, k], sharex=ax)
-        fit = by_name[name]
-        line = analysis.lines[name]
-        x = (fit.wavelength - line.centre) / line.centre * C_KMS
-        bars = ax.errorbar(
-            x,
-            fit.flux,
-            yerr=fit.error,
-            ls="none",
-            marker="o",
-            ms=2,
-            elinewidth=0.6,
+    with figure_style():
+        fig, (ax,) = data_panels(4.4, legend=2)
+        (line,) = ax.plot(
+            series.x,
+            series.y,
             color=COLOURS[0],
-            # Only the first panel shows the legend (check_roles: every
-            # labelled entry of a panel is in its legend).
-            label="measured pixels" if k == 0 else None,
+            lw=LINE["grid"],
+            label="measured, every pixel",
         )
-        role(bars, "processed")
-        dense = np.linspace(np.log10(fit.lo), np.log10(fit.hi), 240)
-        (curve,) = ax.plot(
-            (10**dense - line.centre) / line.centre * C_KMS,
-            fit.model(dense),
-            color=COLOURS[1],
-            ls="--",
-            lw=1.0,
-            label="fit: Gaussian on a line" if k == 0 else None,
-        )
-        role(curve, "simulated")
-        ax.set_ylim(top=1.4 * float(np.max(fit.flux)))
-        ax.set_title(name, fontsize=9)
-        ax.tick_params(labelsize=7, labelbottom=False)
-        unit = "[1e-17 cgs/A]"
-        ax.set_ylabel("flux density " + unit if k == 0 else unit, fontsize=7)
-        (points,) = res.plot(
-            x,
-            fit.result.residuals / fit.error,
+        role(line, series.status)
+        (marks,) = ax.plot(
+            series.x[masked],
+            series.y[masked],
             ls="none",
-            marker=MARKERS[k],
-            ms=2.5,
-            color=COLOURS[2],
+            marker="x",
+            ms=MARKER,
+            color=INK,
+            label="masked by the pipeline",
         )
-        role(points, RESIDUAL)
-        res.axhline(0, color="0.4", lw=0.8)
-        res.set_title("residual", fontsize=8)
-        res.set_xlabel("velocity [km/s]", fontsize=7)
-        res.set_ylabel("residual [sigma]" if k == 0 else "[sigma]", fontsize=7)
-        res.tick_params(labelsize=7)
-        if k == 0:
-            ax.legend(fontsize=5.5, loc="upper left")
-    return fig
+        role(marks, series.status)
+        balmer = set(BALMER.values())
+        for name, (height, side) in SPECTRUM_LABELS.items():
+            ax.annotate(
+                _greek(name) if name in balmer else name,
+                (analysis.lines[name].centre, height),
+                xycoords=("data", "axes fraction"),
+                ha=side,
+                va="top",
+                color=COLOURS[1] if name in balmer else INK,
+            )
+        ax.set_yscale("log")
+        ax.set_ylim(8, 30000)
+        ax.yaxis.set_major_locator(LogLocator(100))
+        ax.set_xlabel("observed wavelength in vacuum [Å]")
+        ax.set_ylabel("flux [$10^{-17}$ cgs/Å]")
+        ax.set_title("SDSS spectrum 1949-53433-0480")
+        legend_below(fig, (ax,))
+    _crisp(fig)
+    return finish(fig)
+
+
+def draw_balmer_fits(analysis: Analysis, names: tuple[str, str]) -> Figure:
+    """The pixels of two Balmer lines with one sigma, the fitted Gaussian on a
+    straight continuum, and right below each the residuals over the pixel
+    error."""
+    by_name = {name: fit for fit in analysis.fits for name in fit.names}
+    order = list(BALMER.values())
+    with figure_style():
+        fig, panels = data_panels(2.4, 1.5, 2.4, 1.5, legend=2)
+        for k, name in enumerate(names):
+            ax, res = panels[2 * k : 2 * k + 2]
+            res.sharex(ax)
+            fit = by_name[name]
+            line = analysis.lines[name]
+            x = (fit.wavelength - line.centre) / line.centre * C_KMS
+            bars = ax.errorbar(
+                x,
+                fit.flux,
+                yerr=fit.error,
+                ls="none",
+                marker="o",
+                ms=3.5,
+                elinewidth=LINE["guide"],
+                color=COLOURS[0],
+                label="measured pixels",
+            )
+            role(bars, "processed")
+            dense = np.linspace(np.log10(fit.lo), np.log10(fit.hi), 240)
+            (curve,) = ax.plot(
+                (10**dense - line.centre) / line.centre * C_KMS,
+                fit.model(dense),
+                color=COLOURS[1],
+                ls="--",
+                lw=LINE["model"],
+                label="Gaussian on a line",
+            )
+            role(curve, "simulated")
+            ax.set_title(_greek(name))
+            ax.tick_params(labelbottom=False)
+            ax.set_ylabel("flux [$10^{-17}$ cgs/Å]")
+            ax.yaxis.set_major_locator(MaxNLocator(4))
+            (points,) = res.plot(
+                x,
+                fit.result.residuals / fit.error,
+                ls="none",
+                marker=MARKERS[order.index(name)],
+                ms=3.5,
+                color=COLOURS[2],
+            )
+            role(points, RESIDUAL)
+            res.axhline(0, color=RULE, lw=LINE["axis"])
+            res.set_title("Residual")
+            if k == 1:  # both residual panels have the axis named below the last
+                res.set_xlabel("velocity [km/s]")
+            res.set_ylabel("residual [$\\sigma$]")
+        legend_below(fig, panels)
+    _crisp(fig)
+    return finish(fig)
 
 
 def draw_calibration(analysis: Analysis) -> Figure:
@@ -515,170 +530,158 @@ def draw_calibration(analysis: Analysis) -> Figure:
     zerr = np.array([analysis.lines[n].error / FORBIDDEN[n] for n in names])
     z0 = float(cal.params[0])
     to_kms = C_KMS / (1 + z0)
-    fig, (ax, res) = plt.subplots(
-        2,
-        1,
-        figsize=(6.8, 4.6),
-        sharex=True,
-        constrained_layout=True,
-        gridspec_kw={"height_ratios": (1.5, 1.0)},
-    )
-    bars = ax.errorbar(
-        observed,
-        (z - z0) * to_kms,
-        yerr=zerr * to_kms,
-        ls="none",
-        marker="o",
-        ms=4,
-        color=COLOURS[0],
-        label="forbidden lines, fitted centres, scaled 1 sigma",
-    )
-    role(bars, "processed")
     velocity = (z - z0) * to_kms
-    for text, members, dy in CALIBRATION_LABELS:
-        k = [names.index(m) for m in members]
-        ax.annotate(
-            text,
-            (float(np.mean(observed[k])), float(np.max(velocity[k]))),
-            xytext=(0, dy),
-            textcoords="offset points",
-            ha="center",
-            fontsize=6.5,
+    with figure_style():
+        fig, (ax, res) = data_panels(3.0, 1.7, legend=3)
+        res.sharex(ax)
+        bars = ax.errorbar(
+            observed,
+            velocity,
+            yerr=zerr * to_kms,
+            ls="none",
+            marker="o",
+            color=COLOURS[0],
+            label=r"fitted centres, scaled 1 $\sigma$",
         )
-    ends = np.array([3800.0, 7400.0])
-    (curve,) = ax.plot(
-        ends,
-        (cal.at(ends) - z0) * to_kms,
-        color=COLOURS[1],
-        ls="--",
-        label="calibration z(lambda), a straight line",
-    )
-    role(curve, "simulated")
-    (curve,) = ax.plot(
-        ends,
-        np.full(2, (float(flat.params[0]) - z0) * to_kms),
-        color="0.45",
-        ls=":",
-        label="one z for all lines",
-    )
-    role(curve, "simulated")
-    ax.set_ylabel("velocity about z0 [km/s]", fontsize=8)
-    ax.set_ylim(-22, 22)
-    ax.set_title("The redshift of the forbidden lines", fontsize=10)
-    ax.legend(fontsize=6.5, loc="lower right")
-    bars = res.errorbar(
-        observed,
-        [cal.velocity(n) for n in names],
-        yerr=zerr * to_kms,
-        ls="none",
-        marker="s",
-        ms=4,
-        color=COLOURS[2],
-    )
-    role(bars, RESIDUAL)
-    res.axhline(0, color="0.4", lw=0.8)
-    res.set_xlabel("observed wavelength [Angstrom]")
-    res.set_ylabel("residual [km/s]", fontsize=8)
-    fig.align_ylabels((ax, res))
-    res.set_title("Offsets about the calibration", fontsize=9)
-    return fig
+        role(bars, "processed")
+        for text, members, dx, dy in CALIBRATION_LABELS:
+            k = [names.index(m) for m in members]
+            ax.annotate(
+                text,
+                (float(np.mean(observed[k])), float(np.max(velocity[k]))),
+                xytext=(dx, dy),
+                textcoords="offset points",
+                ha="center",
+            )
+        ends = np.array([3800.0, 7400.0])
+        (curve,) = ax.plot(
+            ends,
+            (cal.at(ends) - z0) * to_kms,
+            color=COLOURS[1],
+            ls="--",
+            lw=LINE["model"],
+            label=r"calibration $z(\lambda)$",
+        )
+        role(curve, "simulated")
+        (curve,) = ax.plot(
+            ends,
+            np.full(2, (float(flat.params[0]) - z0) * to_kms),
+            color=MUTED,
+            ls=":",
+            lw=LINE["model"],
+            label="one $z$ for all lines",
+        )
+        role(curve, "simulated")
+        ax.set_ylabel("velocity about $z_0$ [km/s]")
+        ax.set_ylim(-22, 22)
+        ax.set_title("The redshift of the forbidden lines")
+        ax.tick_params(labelbottom=False)
+        bars = res.errorbar(
+            observed,
+            [cal.velocity(n) for n in names],
+            yerr=zerr * to_kms,
+            ls="none",
+            marker="s",
+            color=COLOURS[2],
+        )
+        role(bars, RESIDUAL)
+        res.axhline(0, color=RULE, lw=LINE["axis"])
+        res.set_xlabel("observed wavelength [Å]")
+        res.set_ylabel("residual [km/s]")
+        res.set_title("Offsets from the calibration")
+        legend_below(fig, (ax,))
+    _crisp(fig)
+    return finish(fig)
 
 
 def draw_rydberg_law(analysis: Analysis) -> Figure:
     """The rest wavenumber of each Balmer line against 1/4 - 1/n^2 with the
-    Rydberg formula, and each line's offset from the formula with R_H."""
+    Rydberg formula and, below, each line's offset from the formula with
+    R_H."""
     ryd = analysis.rydberg
     flat = rydberg(analysis.lines, ryd.levels, slope=False)
     levels = np.array(ryd.levels)
     terms = 0.25 - 1.0 / levels**2
     per = np.array([ryd.per_line[n] for n in levels])
     err = np.array([ryd.per_line_err[n] for n in levels])
-    fig, (ax, res) = plt.subplots(
-        1, 2, figsize=(6.8, 3.2), constrained_layout=True, width_ratios=(1.0, 1.3)
-    )
-    (points,) = ax.plot(
-        terms,
-        per * terms / 1e6,
-        ls="none",
-        marker="o",
-        ms=5,
-        color=COLOURS[0],
-        label="Balmer lines, calibrated",
-    )
-    role(points, "processed")
-    ends = np.array([0.0, 0.25])
-    (curve,) = ax.plot(
-        ends,
-        ends * ryd.r / 1e6,
-        color=COLOURS[1],
-        ls="--",
-        lw=1.0,
-        label="Rydberg formula, fitted R",
-    )
-    role(curve, "simulated")
-    for n, x, y in zip(levels, terms, per * terms / 1e6, strict=True):
-        ax.annotate(
-            "n = " + str(n),
-            (x, y),
-            xytext=(-30, 3) if n == 5 else (4, -9),
-            textcoords="offset points",
-            fontsize=6.5,
+    fitted = {
+        "color": COLOURS[1],
+        "ls": "--",
+        "lw": LINE["model"],
+        "label": "Rydberg formula, fitted $R$",
+    }
+    with figure_style():
+        fig, (ax, res) = data_panels(2.8, 2.8, legend=6)
+        (points,) = ax.plot(
+            terms,
+            per * terms / 1e6,
+            ls="none",
+            marker="o",
+            ms=5,
+            color=COLOURS[0],
+            label="Balmer lines, calibrated",
         )
-    ax.set_xlim(0, 0.28)
-    ax.set_xlabel("1/4 - 1/n^2 [1]")
-    ax.set_ylabel("rest wavenumber [1/um]", fontsize=8)
-    ax.set_title("The Balmer series", fontsize=10)
-    ax.legend(fontsize=6.5, loc="lower right")
+        role(points, "processed")
+        ends = np.array([0.0, 0.25])
+        role(ax.plot(ends, ends * ryd.r / 1e6, **fitted)[0], "simulated")
+        for n, x, y in zip(levels, terms, per * terms / 1e6, strict=True):
+            ax.annotate(
+                f"$n$ = {n}",
+                (x, y),
+                xytext=(-26, 2) if n == 5 else (26, -9),
+                textcoords="offset points",
+                ha="center",
+            )
+        ax.set_xlim(0, 0.28)
+        ax.set_xlabel("$1/4 - 1/n^2$ [dimensionless]")
+        ax.set_ylabel("rest wavenumber [1/µm]")
+        ax.set_title("The Balmer series")
 
-    to_kms = C_KMS
-    bars = res.errorbar(
-        levels,
-        (R_H / per - 1) * to_kms,
-        yerr=err / per * to_kms,
-        ls="none",
-        marker="o",
-        ms=4,
-        color=COLOURS[0],
-        label="calibrated z(lambda)",
-    )
-    role(bars, RESIDUAL)
-    (points,) = res.plot(
-        levels + 0.12,
-        [(R_H / flat.per_line[n] - 1) * to_kms for n in levels],
-        ls="none",
-        marker="s",
-        ms=4,
-        mfc="none",
-        color="0.45",
-        label="one z",
-    )
-    role(points, RESIDUAL)
-    span = np.array([2.7, 6.3])
-    (curve,) = res.plot(
-        span,
-        np.full(2, (R_H / ryd.r - 1) * to_kms),
-        color=COLOURS[1],
-        ls="--",
-        label="fitted R",
-    )
-    role(curve, "simulated")
-    (curve,) = res.plot(
-        span,
-        np.full(2, (R_H / bohr_lab_rydberg(ryd.levels) - 1) * to_kms),
-        color=COLOURS[2],
-        ls="-.",
-        label="laboratory H",
-    )
-    role(curve, "simulated")
-    # The zero of the offsets: the formula with R_H, a reference.
-    role(res.axhline(0, color="0.3", lw=0.8, label="R_H (CODATA)"), REFERENCE)
-    res.set_xticks(levels, [f"n = {n}" for n in levels])
-    res.set_xlabel("upper level of the line [1]")
-    res.set_ylabel("residual from R_H [km/s]", fontsize=8)
-    res.set_title("Offsets from the formula with R_H", fontsize=10)
-    res.set_ylim(-34, 6)
-    res.legend(fontsize=6, loc="lower center", ncols=3)
-    return fig
+        bars = res.errorbar(
+            levels,
+            (R_H / per - 1) * C_KMS,
+            yerr=err / per * C_KMS,
+            ls="none",
+            marker="o",
+            color=COLOURS[0],
+            label=r"offset, calibrated $z(\lambda)$",
+        )
+        role(bars, RESIDUAL)
+        (points,) = res.plot(
+            levels + 0.12,
+            [(R_H / flat.per_line[n] - 1) * C_KMS for n in levels],
+            ls="none",
+            marker="s",
+            mfc="none",
+            color=MUTED,
+            label="offset, one $z$",
+        )
+        role(points, RESIDUAL)
+        span = np.array([2.7, 6.3])
+        offset = np.full(2, (R_H / ryd.r - 1) * C_KMS)
+        role(res.plot(span, offset, **fitted)[0], "simulated")
+        (curve,) = res.plot(
+            span,
+            np.full(2, (R_H / bohr_lab_rydberg(ryd.levels) - 1) * C_KMS),
+            color=COLOURS[2],
+            ls="-.",
+            lw=LINE["model"],
+            label="laboratory hydrogen",
+        )
+        role(curve, "simulated")
+        # The zero of the offsets: the formula with R_H, a reference.
+        zero = res.axhline(
+            0, color=INK, lw=LINE["guide"], label=r"$R_\mathrm{H}$ (CODATA)"
+        )
+        role(zero, REFERENCE)
+        res.set_xticks(levels)
+        res.set_xlabel("upper level $n$ [dimensionless]")
+        res.set_ylabel("residual [km/s]")
+        res.set_title(r"Offsets from $R_\mathrm{H}$")
+        res.set_ylim(-20, 6)
+        legend_below(fig, (ax, res))
+    _crisp(fig)
+    return finish(fig)
 
 
 # The exercises.
@@ -813,7 +816,12 @@ def run() -> Experiment:
     )
     experiment.figure(
         "fig-balmer-fits",
-        partial(draw_balmer_fits, analysis),
+        partial(draw_balmer_fits, analysis, ("H alpha", "H beta")),
+        provenance=BALMER_FITS,
+    )
+    experiment.figure(
+        "fig-balmer-fits-blue",
+        partial(draw_balmer_fits, analysis, ("H gamma", "H delta")),
         provenance=BALMER_FITS,
     )
     experiment.figure(

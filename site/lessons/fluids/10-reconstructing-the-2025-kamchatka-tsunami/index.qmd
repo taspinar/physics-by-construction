@@ -413,7 +413,7 @@ in each cell, and when it first rises by [1 cm]{.given}:
 #| label: fig-tsunami-map
 #| echo: false
 #| fig-cap: "In the model the highest waves run south-east from the rupture, across the nearer station; the arrival contours bend where the water is shallower and the waves slow down. A computed field, not a map of observed heights."
-#| fig-alt: "Map of the north-west Pacific with longitude on the horizontal and latitude on the vertical axis. Land is grey. A banded false-colour field shows the largest computed surface height, brightest in a broad lobe south-east of a narrow band of black uplift contours along the Kamchatka trench and fading with distance. White contour lines of arrival time, labelled in minutes, spread outward from the source in rings. A star marks the epicentre and white triangles the two DART stations, the nearer to the south-east inside the bright lobe and the farther to the east."
+#| fig-alt: "Map of the north-west Pacific with longitude on the horizontal and latitude on the vertical axis. Land is grey. A banded false-colour field shows the largest computed surface height, brightest in a broad lobe south-east of a narrow band of black uplift contours along the Kamchatka trench and fading with distance. White contour lines of arrival time, labelled in minutes and edged in black, spread outward from the source in rings. A star marks the epicentre and white triangles the two DART stations, the nearer to the south-east inside the bright lobe and the farther to the east."
 #| fig-status: simulated
 #| fig-dataset: kamchatka-2025-tsunami-inputs
 #| fig-artifact: modelled-reference
@@ -496,7 +496,7 @@ result.table("comparison")
 #| label: fig-tsunami-comparison
 #| echo: false
 #| fig-cap: "At both stations the model's wave arrives before the recorded one; at the nearer station its crest on the finest grid stands far above the record, and the residuals in the shaded windows exceed the records' noise many times over."
-#| fig-alt: "Four panels in two columns, one column per DART station, time after the origin in minutes on the horizontal axes. Upper panels: the record as a solid line and the model as dashed lines, the window of comparison shaded grey. In the left column a dash-dotted line of the finest grid, ending earlier, rises to a sharp crest well above the record's crest, followed by a deep trough. In the right column the dashed model crest comes a few minutes before the record's crest at a similar height. Lower panels: the residuals, model minus record, with a horizontal zero line; they swing by up to about the size of the crests inside the shaded windows."
+#| fig-alt: "Four panels in one column, two per DART station, time after the origin in minutes on the horizontal axes. The upper panel of each station: the record as a solid line and the model as dashed lines, the window of comparison shaded grey. At the nearer station a dash-dotted line of the finest grid, ending earlier, rises to a sharp crest well above the record's crest, followed by a deep trough. At the farther station the dashed model crest comes a few minutes before the record's crest at a similar height. The panel below each: the residuals, model minus record, with a horizontal zero line; they swing by up to about the size of the crests inside the shaded windows."
 #| fig-status: processed
 #| fig-dataset: kamchatka-2025-tsunami-inputs
 #| fig-artifact: processed-measured

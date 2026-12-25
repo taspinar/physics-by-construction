@@ -109,3 +109,11 @@ review (#785) are added with it. [batch-c1-791.md](batch-c1-791.md) holds the
 calculation or source of every corrected statement and every executed output
 that changed. The rows BR-V-01, BR-V-02, BR-V-05 and BR-V-06 name what it did
 and stay `deferred` until C5.
+
+**Batch C3** (#793): fluid dynamics and quantum physics. Its thirteen rows
+are `implemented`, and the rows X6, X8 and X10 of #785 are added with it.
+[batch-c3-793.md](batch-c3-793.md) holds the calculation or source of every
+corrected statement and added step, every executed output that changed, and
+every limit of a figure that changed. The rows BR-V-01, BR-V-02, BR-V-03,
+BR-V-05 and BR-V-06 name what it did and stay `deferred` until C5 (BR-V-03
+until C4).

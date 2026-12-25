@@ -104,7 +104,7 @@ def draw_levels(grid, energies, vectors, reference) -> Figure:
             oscillator_potential(x),
             color=FIGURE_COLOURS[2],
             linewidth=LINE["model"],
-            label="potential x^2 / 2",
+            label="potential $x^2 / 2$",
         )
         for j, energy in enumerate(energies):
             turning = np.sqrt(2 * energy)
@@ -130,11 +130,13 @@ def draw_levels(grid, energies, vectors, reference) -> Figure:
                 linewidth=LINE["guide"],
                 label="Hermite function" if j == 0 else None,
             )
-            ax.text(4.0, energy + 0.08, f"n = {j}", va="bottom", fontsize=TEXT["note"])
+            ax.text(
+                4.0, energy + 0.08, f"$n$ = {j}", va="bottom", fontsize=TEXT["note"]
+            )
         ax.set_xlim(-5, 5)
         ax.set_ylim(0, 7.2)
-        ax.set_xlabel("position x (units of sqrt(hbar / m omega))")
-        ax.set_ylabel("energy (units of hbar omega)")
+        ax.set_xlabel(r"position $x$ (units of $\sqrt{\hbar / m \omega}$)")
+        ax.set_ylabel(r"energy (units of $\hbar \omega$)")
         # As the approved example: the three series under the plot.
         fig.legend(loc="outside lower center", ncols=1)
     return finish(fig)
@@ -200,8 +202,8 @@ def draw_convergence(spacings, errors) -> Figure:
             )
         ax.xaxis.set_minor_formatter(NullFormatter())
         ax.set_xticks(spacings, [f"{v:g}" for v in spacings])
-        ax.set_xlabel("spacing h\n(units of sqrt(hbar / m omega))")
-        ax.set_ylabel("size of the error\n(units of hbar omega)")
+        ax.set_xlabel("spacing $h$\n" r"(units of $\sqrt{\hbar / m \omega}$)")
+        ax.set_ylabel("size of the error\n" r"(units of $\hbar \omega$)")
         # Six entries: under the plot, in one column.
         fig.legend(loc="outside lower center", ncols=1)
     return finish(fig)

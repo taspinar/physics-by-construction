@@ -105,7 +105,7 @@ def screen_run(experiment: Experiment):
             ("fraction above the axis", "", ".4f"),
             ("mean distance from the axis", "mm", ".3f"),
             ("fraction within half a deflection of the axis", "", ".4f"),
-            ("predicted", "", ".1f"),
+            ("predicted fraction within half a deflection", "", ".1f"),
         ],
         "The same sampled atoms on the screen as quantum spins and as classical "
         "moments: the fraction above the axis, the mean distance from it, and "
@@ -133,14 +133,14 @@ def draw_screen(quantum, classical, spot) -> Figure:
             bins=edges,
             density=True,
             histtype="step",
-            color=FIGURE_COLOURS[0],
+            color=FIGURE_COLOURS[1],
             linewidth=LINE["data"],
             label="quantum spin, two outcomes",
         )
         for sign in (-1, 1):
             ax.axvline(
                 sign * spot * MM,
-                color=FIGURE_COLOURS[1],
+                color=FIGURE_COLOURS[0],
                 linestyle=":",
                 linewidth=LINE["guide"],
                 label="predicted deflection" if sign == 1 else None,
@@ -198,7 +198,7 @@ def draw_angles(fractions, errors) -> Figure:
         ax.plot(
             theta,
             born_angle(np.radians(theta)),
-            color=FIGURE_COLOURS[1],
+            color=FIGURE_COLOURS[0],
             linestyle="--",
             linewidth=LINE["model"],
             label=r"Born rule $\cos^2(\theta / 2)$",
@@ -208,13 +208,13 @@ def draw_angles(fractions, errors) -> Figure:
             fractions,
             yerr=errors,
             fmt="o",
-            color=FIGURE_COLOURS[0],
+            color=FIGURE_COLOURS[1],
             markerfacecolor="none",
             capsize=3,
             label="sampled atoms, one standard error",
         )
         ax.set_xticks(np.arange(0, 181, 45))
-        ax.set_xlabel("angle theta of the analyser\nfrom the spin (degree)")
+        ax.set_xlabel(r"angle $\theta$ of the analyser" "\nfrom the spin (degree)")
         ax.set_ylabel("fraction with the outcome +1")
         # Two entries under the plot: inside, they lay on the curve.
         fig.legend(loc="outside lower center", ncols=1)
@@ -264,12 +264,20 @@ def sequence_run(experiment: Experiment):
     return rows
 
 
-def slow_beam():
-    """Exercise 1: the deflection at half the speed and at the speed, per
-    the deflection at the speed of the example."""
-    base = deflection(ELECTRON_MOMENT, GRADIENT, LENGTH, DRIFT, SPEED)
-    slow = deflection(ELECTRON_MOMENT, GRADIENT, LENGTH, DRIFT, SPEED / 2)
-    return float(slow / base)
+def tilted_magnet():
+    """Exercise 1: atoms with spin up along z go through a magnet at 60
+    degrees and then one along z: the fraction that passes the tilted magnet,
+    the fraction of those that passes the last one, the fraction of all that
+    passes both, and its prediction with its standard error."""
+    rng = np.random.default_rng(SEED + 5)
+    count, tilt = 20_000, np.radians(60)
+    axes = [direction(tilt), direction(0.0)]
+    runs = [filters(spin_state(0.0), axes, rng) for _ in range(count)]
+    middle = sum(run[0] == 1 for run in runs)
+    both = sum(run == [1, 1] for run in runs)
+    predicted = float(born_angle(tilt) ** 2)
+    error = float(standard_error(predicted, count))
+    return middle / count, both / middle, both / count, predicted, error
 
 
 def mean_spin():
@@ -308,7 +316,12 @@ def run() -> Experiment:
 
     sequence_run(experiment)
 
-    experiment.number("slow-ratio", slow_beam(), ".1f")
+    middle, last, both, predicted, error = tilted_magnet()
+    experiment.number("tilted-middle", middle, ".3f")
+    experiment.number("tilted-last", last, ".3f")
+    experiment.number("tilted-both", both, ".3f")
+    experiment.number("tilted-predicted", predicted, ".4f")
+    experiment.number("tilted-error", error, ".4f")
     mean, expected, error = mean_spin()
     experiment.number("mean-spin", mean, ".3f")
     experiment.number("mean-expected", expected, ".3f")

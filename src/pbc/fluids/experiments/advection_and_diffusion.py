@@ -68,6 +68,7 @@ runs = [
 front_cells = [40, 80, 160, 320, 640]
 FRONT_START = 0.25  # m: the front at the start; behind it u = 1, ahead u = 0
 FRONT_TIME = 0.5  # s
+shown_fronts = [40, 160]  # the grids of the figure
 # endregion: front
 
 DIFFUSION_ORDER_TOLERANCE = 0.05
@@ -288,7 +289,7 @@ def draw_advected_pulse() -> Figure:
         ax.plot(
             x,
             pulse,
-            color=FIGURE_COLOURS[2],
+            color=FIGURE_COLOURS[0],
             linewidth=LINE["model"],
             drawstyle="steps-mid",
             label="exact",
@@ -296,7 +297,7 @@ def draw_advected_pulse() -> Figure:
         ax.plot(
             x,
             upwind,
-            color=FIGURE_COLOURS[0],
+            color=FIGURE_COLOURS[1],
             linestyle="--",
             marker="o",
             markersize=3,
@@ -305,16 +306,61 @@ def draw_advected_pulse() -> Figure:
         ax.plot(
             x,
             lax_wendroff,
-            color=FIGURE_COLOURS[1],
+            color=FIGURE_COLOURS[2],
             linestyle=":",
             marker="s",
             markersize=3,
             label="Lax-Wendroff",
         )
         ax.set_xlabel("position (m)")
-        ax.set_ylabel("u (dimensionless)")
+        ax.set_ylabel("$u$ (dimensionless)")
         # Three entries: under the plot, in one column.
         fig.legend(loc="outside lower center", ncols=1)
+    return finish(fig)
+
+
+def draw_front() -> Figure:
+    """The front fed by the inflow on two grids: the upwind points, the sharp
+    front of the exact advection, and the smeared front of the modified
+    equation."""
+    fine = np.linspace(0.0, LENGTH, 1001)
+    with figure_style():
+        fig, axes = plt.subplots(
+            2, 1, figsize=figsize("stacked", legend=3), sharex=True
+        )
+        for ax, n in zip(axes, shown_fronts, strict=True):
+            x, end, smeared = front_profile(n)
+            ax.plot(
+                fine,
+                np.where(fine < FRONT_START + SPEED * FRONT_TIME, 1.0, 0.0),
+                color=FIGURE_COLOURS[0],
+                linewidth=LINE["model"],
+                label="exact, sharp front",
+            )
+            ax.plot(
+                x,
+                end,
+                color=FIGURE_COLOURS[1],
+                linestyle="none",
+                marker="o",
+                markersize=3,
+                label="upwind",
+            )
+            ax.plot(
+                x,
+                smeared,
+                color=FIGURE_COLOURS[2],
+                linestyle="--",
+                linewidth=LINE["model"],
+                label="front of the modified equation",
+            )
+            ax.set_title(f"{n} cells")
+            ax.set_ylabel("$u$ (dimensionless)")
+        axes[-1].set_xlabel("position (m)")
+        # Three entries, the same in both panels: once, under the plot.
+        fig.legend(
+            *axes[0].get_legend_handles_labels(), loc="outside lower center", ncols=1
+        )
     return finish(fig)
 
 
@@ -389,6 +435,7 @@ def run() -> Experiment:
 
     experiment.number("front-order", front_run(experiment), ".2f")
     experiment.figure("fig-advected-pulse", draw_advected_pulse)
+    experiment.figure("fig-front", draw_front)
 
     n, steps, courant, r, numerical, found = grid_for(1e-2)
     experiment.number("fine-cells", n, "d")

@@ -19,9 +19,18 @@ import numpy as np
 from matplotlib.figure import Figure
 from matplotlib.patches import Ellipse
 
-from pbc.authoring import FIGURE_COLOURS
+from pbc.authoring import FIGURE_COLOURS, diagrams
 from pbc.experiment import Experiment, main
-from pbc.figure_language import LINE, figsize, figure_style, finish, reference_slope
+from pbc.figure_language import (
+    INK,
+    LINE,
+    MUTED,
+    WIDTH,
+    figsize,
+    figure_style,
+    finish,
+    reference_slope,
+)
 from pbc.fluids.sph import (
     Particles,
     angular_momentum,
@@ -69,6 +78,51 @@ courants = [0.4, 0.2, 0.1]
 
 sounds = [5.0, 10.0, 20.0, 40.0]  # m/s, exercise 1
 LONG_TIME = 0.75  # s, exercise 2
+
+
+def draw_kernel_neighbours() -> Figure:
+    """One particle among disordered ones, as a sketch: the circle where its
+    kernel ends, the neighbours inside it, and the opposite forces of one
+    pair along the line between them."""
+    side = 7
+    x = square_particles(side, disordered=True) * side  # spacing one
+    h = H_RATIO
+    i = side * side // 2  # the middle particle
+    distance = np.linalg.norm(x - x[i], axis=1)
+    near = distance < 2.0 * h
+    # The pair shown: a neighbour well inside the kernel, below to the right.
+    towards = (x - x[i]) @ [1.0, -1.0] / np.where(distance > 0, distance, 1.0)
+    j = int(np.argmax(np.where((distance > h) & (distance < 1.6 * h), towards, -9.0)))
+    unit = (x[j] - x[i]) / distance[j]
+    radius = np.array([np.cos(2.95), np.sin(2.95)]) * 2.0 * h
+    with figure_style():
+        middle = x[i]
+        fig, ax = diagrams.canvas(
+            WIDTH,
+            4.0,
+            (middle[0] - 3.9, middle[0] + 3.9),
+            (middle[1] - 3.8, middle[1] + 3.8),
+        )
+        diagrams.circle(ax, middle, 2.0 * h, colour=MUTED, linestyle="--")
+        others = near.copy()
+        others[[i, j]] = False
+        ax.plot(*x[~near].T, "o", color=MUTED, markerfacecolor="none", markersize=6)
+        ax.plot(*x[others].T, "o", color=FIGURE_COLOURS[0], markersize=6)
+        # The reach of the kernel, and the line that joins the pair.
+        diagrams.line(ax, [middle, middle + radius], colour=MUTED, width=1)
+        diagrams.line(ax, [x[i], x[j]], colour=INK, linestyle=":")
+        ax.plot(*x[[i, j]].T, "o", color=FIGURE_COLOURS[1], markersize=8)
+        # Both pressures positive: the pair pushes apart, equally on both.
+        for k, sense in ((i, -1.0), (j, 1.0)):
+            diagrams.arrow(ax, x[k], x[k] + 0.85 * sense * unit, colour=1, width=2.4)
+        labels = (
+            (x[i] + (0.32, 0.1), "$i$", FIGURE_COLOURS[1]),
+            (x[j] + (0.32, 0.1), "$j$", FIGURE_COLOURS[1]),
+            (middle + 0.61 * radius + (0.0, 0.36), "$2h$", MUTED),
+        )
+        for place, name, colour in labels:
+            ax.text(*place, name, color=colour, ha="center", va="center", fontsize=13)
+    return fig
 
 
 def kernel_integral(h: float) -> float:
@@ -291,7 +345,7 @@ def draw_elliptical_drop(found: dict) -> Figure:
                 linestyle="none",
                 marker=".",
                 markersize=1.6,
-                color=FIGURE_COLOURS[0],
+                color=FIGURE_COLOURS[1],
                 label="particles",
             )
             ax.add_patch(
@@ -302,16 +356,16 @@ def draw_elliptical_drop(found: dict) -> Figure:
                     fill=False,
                     linestyle="--",
                     linewidth=LINE["model"],
-                    color=FIGURE_COLOURS[1],
+                    color=FIGURE_COLOURS[0],
                     label="exact surface",
                 )
             )
-            ax.set_title(f"t = {t:.2f} s")
+            ax.set_title(f"$t$ = {t:.2f} s")
             ax.set_xlim(-1.8, 1.8)
             ax.set_ylim(-1.2, 1.2)
             ax.set_aspect("equal")
-            ax.set_ylabel("y (m)")
-        axes[-1].set_xlabel("x (m)")
+            ax.set_ylabel("$y$ (m)")
+        axes[-1].set_xlabel("$x$ (m)")
         handles, labels = axes[0].get_legend_handles_labels()
         # Two entries: under the plot, in one row.
         fig.legend(handles, labels, loc="outside lower center", ncols=2, markerscale=4)
@@ -449,6 +503,7 @@ def long_run(experiment: Experiment) -> None:
 def run() -> Experiment:
     """Everything the lesson's page shows."""
     experiment = Experiment()
+    experiment.figure("fig-kernel-neighbours", draw_kernel_neighbours)
 
     experiment.number("kernel-integral", kernel_integral(1.0), ".6f")
     gradients = gradient_run(experiment)

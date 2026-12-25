@@ -21,7 +21,6 @@ figures and the numbers of the page:
 from dataclasses import replace
 from functools import partial
 
-import matplotlib.pyplot as plt
 import numpy as np
 from matplotlib.figure import Figure
 from matplotlib.ticker import NullFormatter
@@ -34,12 +33,13 @@ from pbc.data.adapters import (
 )
 from pbc.data.figure_provenance import REFERENCE, RESIDUAL, FigureProvenance, role
 from pbc.data.fit import FitResult, fit_curve
-from pbc.data.plotting import COLOURS
+from pbc.data.plotting import COLOURS, data_panels, legend_below
 from pbc.data.reference import grazing_flow_hwa, tudelft_boundary_layer
 from pbc.data.reference.grazing_flow_hwa import Station
 from pbc.data.reference.tudelft_boundary_layer import Profile
 from pbc.data.uncertainty import K95
 from pbc.experiment import Experiment, main
+from pbc.figure_language import LINE, MUTED, figure_style, finish
 from pbc.fluids.boundary_layer import (
     Blasius,
     blasius,
@@ -103,7 +103,7 @@ TURBULENCE_INTENSITY = FigureProvenance(
 STYLES = ("-", "--", "-.", ":")
 MARKERS = ("o", "s", "^", "D")
 LAMINAR = "0.2"  # the grey of the models
-HOT_WIRE = COLOURS[4]  # every hot-wire profile; the speeds by their markers
+HOT_WIRE = MUTED  # every hot-wire profile; the speeds by their markers
 
 
 def load_records() -> tuple[dict[str, tuple[Profile, Profile]], dict[str, Station]]:
@@ -505,289 +505,269 @@ def _straight(ax, x_ends, value, **kwargs):
     return line
 
 
+def _crisp(fig: Figure) -> None:
+    """Draw the curves of ``fig`` without antialiasing: many of them lie on
+    each other, and their blended edges take a quarter of the file."""
+    for ax in fig.axes:
+        for line in ax.lines:
+            if line.get_linestyle() != "None":
+                line.set_antialiased(False)
+
+
 def draw_outer_profiles(
     tudelft: dict, hot_wire: dict, lam: Blasius, factors: dict
 ) -> Figure:
-    """Left: U/U_inf against y/delta, measured and laminar; right: H against
+    """Top: U/U_inf against y/delta, measured and laminar; bottom: H against
     Re_theta for both records and the laminar value."""
-    fig, (prof, shape) = plt.subplots(
-        1,
-        2,
-        figsize=(6.0, 3.1),
-        constrained_layout=True,
-        gridspec_kw={"width_ratios": [1.3, 1.0]},
-    )
-    for k, (case, (piv, ptv)) in enumerate(tudelft.items()):
-        y, u = tudelft_boundary_layer.spliced(piv, ptv)
-        status = boundary_layer_profile_series(piv).status
-        # Beside the laminar model a measurement is solid (Issue #531): the
-        # colour tells the cases apart.
+    laminar = {"ls": (0, (5, 2, 1, 2)), "color": LAMINAR, "lw": LINE["model"]}
+    with figure_style():
+        fig, (prof, shape) = data_panels(2.7, 2.6, legend=8)
+        for k, (case, (piv, ptv)) in enumerate(tudelft.items()):
+            y, u = tudelft_boundary_layer.spliced(piv, ptv)
+            status = boundary_layer_profile_series(piv).status
+            # Beside the laminar model a measurement is solid (Issue #531): the
+            # colour tells the cases apart.
+            (line,) = prof.plot(
+                y / tudelft_delta99(piv),
+                u,
+                ls="-",
+                lw=LINE["guide"],
+                color=COLOURS[k],
+                label=f"TU Delft {case}, PTV + PIV",
+            )
+            role(line, status)
+        for k, (case, s) in enumerate(hot_wire.items()):
+            series = hot_wire_profile_series(s)
+            (line,) = prof.plot(
+                series.x * s.delta / hot_wire_delta99(s),
+                series.y,
+                ls="none",
+                marker=MARKERS[k + 1],
+                ms=3.4,
+                mew=0,
+                color=HOT_WIRE,
+                label=f"hot wire, {speed_name(case)}",
+            )
+            role(line, series.status)
         (line,) = prof.plot(
-            y / tudelft_delta99(piv),
-            u,
-            ls="-",
-            lw=1.0,
-            color=COLOURS[k],
-            label=f"TU Delft {case}, PTV + PIV",
+            lam.eta[::20] / lam.eta99,
+            lam.u[::20],
+            label="Blasius laminar layer",
+            **laminar,
         )
-        role(line, status)
-    for k, (case, s) in enumerate(hot_wire.items()):
-        series = hot_wire_profile_series(s)
-        (line,) = prof.plot(
-            series.x * s.delta / hot_wire_delta99(s),
-            series.y,
-            ls="none",
-            marker=MARKERS[k + 1],
-            ms=3.0,
-            mew=0,
-            color=HOT_WIRE,
-            label=f"hot wire, {speed_name(case)}",
-        )
-        role(line, series.status)
-    (line,) = prof.plot(
-        lam.eta[::20] / lam.eta99,
-        lam.u[::20],
-        ls=(0, (5, 2, 1, 2)),
-        lw=1.6,
-        color=LAMINAR,
-        label="Blasius laminar layer",
-    )
-    role(line, "simulated")
-    prof.set_xlim(0, 1.3)
-    prof.set_ylim(0, 1.08)
-    prof.set_xlabel("y / delta_99 [1]")
-    prof.set_ylabel("U / U_inf [1]")
-    prof.set_title("Mean velocity, outer scaling", fontsize=10)
-    prof.legend(fontsize=5.5, loc="lower right", labelspacing=0.2, borderpad=0.3)
+        role(line, "simulated")
+        prof.set_xlim(0, 1.3)
+        prof.set_ylim(0, 1.08)
+        prof.set_xlabel(r"$y / \delta_{99}$ [1]")
+        prof.set_ylabel(r"$U / U_\infty$ [1]")
+        prof.set_title("Mean velocity, outer scaling")
 
-    re_theta = [tudelft_boundary_layer.re_theta(piv) for piv, _ in tudelft.values()]
-    (line,) = shape.plot(
-        re_theta,
-        factors["tudelft"],
-        ls="none",
-        marker="o",
-        ms=5,
-        color=COLOURS[0],
-        label="TU Delft, H of the record",
-    )
-    role(line, "processed")
-    (line,) = shape.plot(
-        re_theta,
-        factors["recomputed"],
-        ls="none",
-        marker="o",
-        ms=7,
-        mfc="none",
-        color=COLOURS[0],
-        label="TU Delft, H recomputed from the profile",
-    )
-    role(line, "processed")
-    (line,) = shape.plot(
-        factors["hot-wire-re-theta"],
-        factors["hot-wire"],
-        ls="none",
-        marker="s",
-        ms=4,
-        mew=0,
-        color=HOT_WIRE,
-        label="hot wire, solid, 15 stations",
-    )
-    role(line, "processed")
-    line = _straight(
-        shape,
-        (2.0e3, 1.5e4),
-        lambda x: np.full_like(x, lam.shape_factor),
-        ls=(0, (5, 2, 1, 2)),
-        lw=1.4,
-        color=LAMINAR,
-        label="Blasius laminar layer",
-    )
-    role(line, "simulated")
-    shape.set_xscale("log")
-    shape.set_xticks([3000, 5000, 10000], labels=["3000", "5000", "10000"])
-    shape.xaxis.set_minor_formatter(NullFormatter())
-    shape.set_ylim(1.0, 2.8)
-    shape.set_xlabel("Re_theta = U_inf theta / nu [1]")
-    shape.set_ylabel("H = delta* / theta [1]")
-    shape.set_title("Shape factor, turbulent and laminar", fontsize=10)
-    shape.legend(fontsize=5.5, loc="center right")
-    return fig
+        re_theta = [tudelft_boundary_layer.re_theta(piv) for piv, _ in tudelft.values()]
+        measured = []
+        for x, h, look, label in (
+            (
+                re_theta,
+                factors["tudelft"],
+                {"marker": "o", "ms": 5, "color": COLOURS[0]},
+                "TU Delft, as recorded",
+            ),
+            (
+                re_theta,
+                factors["recomputed"],
+                {"marker": "o", "ms": 9, "mfc": "none", "color": COLOURS[0]},
+                "TU Delft, recomputed",
+            ),
+            (
+                factors["hot-wire-re-theta"],
+                factors["hot-wire"],
+                {"marker": "s", "ms": 4, "mew": 0, "color": HOT_WIRE},
+                "hot wire, 15 stations",
+            ),
+        ):
+            (line,) = shape.plot(x, h, ls="none", label=label, **look)
+            measured.append(role(line, "processed"))
+        line = _straight(
+            shape,
+            (2.0e3, 1.5e4),
+            lambda x: np.full_like(x, lam.shape_factor),
+            **laminar,
+        )
+        role(line, "simulated")
+        shape.set_xscale("log")
+        shape.set_xticks([3000, 5000, 10000], labels=["3000", "5000", "10000"])
+        shape.xaxis.set_minor_formatter(NullFormatter())
+        shape.set_ylim(1.0, 2.8)
+        shape.set_xlabel(r"$\mathrm{Re}_\theta = U_\infty\,\theta / \nu$ [1]")
+        shape.set_ylabel(r"$H = \delta^* / \theta$ [1]")
+        shape.set_title("Shape factor, turbulent\nand laminar")
+        shape.text(5.5e3, 2.66, "Blasius laminar layer", color=LAMINAR, ha="center")
+        # Its three own series between the laminar line and the data.
+        shape.legend(handles=measured, loc="center", bbox_to_anchor=(0.5, 0.6))
+        legend_below(fig, (prof,))
+    _crisp(fig)
+    return finish(fig)
 
 
 def draw_wall_units(tudelft: dict, hot_wire: dict, fits: dict) -> Figure:
     """U+ against y+ for both records with the sublayer and the reference
     log law; below, the residuals of each profile from its own fit inside
     the nominal window."""
-    fig, (top, res) = plt.subplots(
-        2,
-        1,
-        figsize=(6.0, 5.0),
-        constrained_layout=True,
-        sharex=True,
-        gridspec_kw={"height_ratios": [1.6, 1.0]},
-    )
-    for k, (case, (piv, ptv)) in enumerate(tudelft.items()):
-        status = boundary_layer_profile_series(piv).status
-        # Beside the models a measurement is solid (Issue #531): the colour
-        # tells the cases apart.
+    with figure_style():
+        fig, (top, res) = data_panels(3.2, 2.3, legend=9)
+        res.sharex(top)
+        for k, (case, (piv, ptv)) in enumerate(tudelft.items()):
+            status = boundary_layer_profile_series(piv).status
+            # Beside the models a measurement is solid (Issue #531): the colour
+            # tells the cases apart. The PTV points of a case have its colour
+            # and no entry of their own.
+            (line,) = top.plot(
+                piv.yplus,
+                piv.Uplus,
+                ls="-",
+                lw=LINE["guide"],
+                color=COLOURS[k],
+                label=f"TU Delft {case}, PIV (circles: PTV)",
+                zorder=3,
+            )
+            role(line, status)
+            (line,) = top.plot(
+                ptv.yplus,
+                ptv.Uplus,
+                ls="none",
+                marker="o",
+                ms=3.0,
+                mfc="none",
+                mew=0.7,
+                color=COLOURS[k],
+            )
+            role(line, status)
+            inside = window(piv.yplus, piv.y / piv.delta, LOG_LOWER, LOG_UPPER)
+            x, rest = piv.yplus[inside], fits[case]["fit"].residuals
+            (line,) = res.plot(
+                x, rest, ls=STYLES[k], lw=LINE["model"], color=COLOURS[k]
+            )
+            role(line, RESIDUAL)
+            # Named above the data, with a leader to the end of its window.
+            place = 10 ** (2.15 + 0.45 * k)
+            res.text(place, 0.45, case, color=COLOURS[k], ha="center")
+            res.plot([x[-1], place], [rest[-1], 0.42], color=COLOURS[k], lw=0.6)
+        for k, (case, s) in enumerate(hot_wire.items()):
+            status = hot_wire_profile_series(s).status
+            look = {
+                "ls": "none",
+                "marker": MARKERS[k + 1],
+                "ms": 4.0,
+                "mew": 0,
+                "color": HOT_WIRE,
+            }
+            (line,) = top.plot(
+                s.yplus, s.Uplus, label=f"hot wire, {speed_name(case)}", **look
+            )
+            role(line, status)
+            sel = window(s.yplus, s.y_over_delta, LOG_LOWER, LOG_UPPER)
+            (line,) = res.plot(
+                s.yplus[sel], log_fit(s.yplus[sel], s.Uplus[sel]).residuals, **look
+            )
+            role(line, RESIDUAL)
+        # U+ = y+ is curved on a log axis: drawn through points spaced in ln y+.
+        grid = np.exp(np.linspace(np.log(0.5), np.log(15.0), 24))
         (line,) = top.plot(
-            piv.yplus,
-            piv.Uplus,
-            ls="-",
-            lw=1.0,
-            color=COLOURS[k],
-            label=f"TU Delft {case}, PIV",
-            zorder=3,
+            grid,
+            sublayer(grid),
+            ls=":",
+            lw=LINE["model"],
+            color=LAMINAR,
+            label="viscous sublayer $U^+ = y^+$",
         )
-        role(line, status)
-        (line,) = top.plot(
-            ptv.yplus,
-            ptv.Uplus,
-            ls="none",
-            marker="o",
-            ms=2.2,
-            mfc="none",
-            mew=0.6,
-            color=COLOURS[k],
-            label=f"TU Delft {case}, PTV",
+        role(line, "simulated")
+        # The log law is straight on a log axis: drawn from its two ends.
+        line = _straight(
+            top,
+            (20.0, 6000.0),
+            lambda x: log_law(x, KAPPA_REF, B_REF),
+            ls="--",
+            lw=LINE["model"],
+            color=LAMINAR,
+            label=r"log law, $\kappa$ = 0.41, $B$ = 5.0, not fitted",
         )
-        role(line, status)
-        inside = window(piv.yplus, piv.y / piv.delta, LOG_LOWER, LOG_UPPER)
-        (line,) = res.plot(
-            piv.yplus[inside],
-            fits[case]["fit"].residuals,
-            ls=STYLES[k],
-            lw=1.0,
-            color=COLOURS[k],
-            label=f"TU Delft {case}",
+        role(line, "simulated")
+        top.set_xscale("log")
+        top.set_xlim(0.5, 6000)
+        top.set_ylim(0, 32)
+        top.set_xlabel(r"$y^+ = y\,u_\tau / \nu$ [1]")
+        top.set_ylabel(r"$U^+ = U / u_\tau$ [1]")
+        top.set_title("Mean velocity in wall units")
+        res.axhline(0, color=MUTED, lw=LINE["axis"])
+        res.set_ylim(-0.3, 0.6)
+        res.set_xlabel(r"$y^+ = y\,u_\tau / \nu$ [1]")
+        res.set_ylabel("residual of $U^+$ [1]")
+        res.set_title(
+            "Residuals of each profile from its own\nlog-law fit,"
+            r" 50 < $y^+$, $y$ < 0.15 $\delta$"
         )
-        role(line, RESIDUAL)
-    for k, (case, s) in enumerate(hot_wire.items()):
-        status = hot_wire_profile_series(s).status
-        (line,) = top.plot(
-            s.yplus,
-            s.Uplus,
-            ls="none",
-            marker=MARKERS[k + 1],
-            ms=3.2,
-            mew=0,
-            color=HOT_WIRE,
-            label=f"hot wire, {speed_name(case)}",
-        )
-        role(line, status)
-        sel = window(s.yplus, s.y_over_delta, LOG_LOWER, LOG_UPPER)
-        (line,) = res.plot(
-            s.yplus[sel],
-            log_fit(s.yplus[sel], s.Uplus[sel]).residuals,
-            ls="none",
-            marker=MARKERS[k + 1],
-            ms=3.2,
-            mew=0,
-            color=HOT_WIRE,
-            label=f"hot wire, {speed_name(case)}",
-        )
-        role(line, RESIDUAL)
-    # U+ = y+ is curved on a log axis: drawn through points spaced in ln y+.
-    grid = np.exp(np.linspace(np.log(0.5), np.log(15.0), 24))
-    (line,) = top.plot(
-        grid,
-        sublayer(grid),
-        ls=":",
-        lw=1.2,
-        color=LAMINAR,
-        label="viscous sublayer U+ = y+",
-    )
-    role(line, "simulated")
-    # The log law is straight on a log axis: drawn from its two ends.
-    line = _straight(
-        top,
-        (20.0, 6000.0),
-        lambda x: log_law(x, KAPPA_REF, B_REF),
-        ls="--",
-        lw=1.2,
-        color=LAMINAR,
-        label="log law, kappa 0.41, B 5.0, not fitted",
-    )
-    role(line, "simulated")
-    top.set_xscale("log")
-    top.set_xlim(0.5, 6000)
-    top.set_ylim(0, 40)
-    top.set_ylabel("U+ = U / u_tau [1]")
-    top.set_title("Mean velocity in wall units", fontsize=10)
-    top.legend(fontsize=5.5, loc="upper left", ncols=2)
-    res.axhline(0, color="0.4", lw=0.8)
-    res.set_ylim(-0.6, 0.6)
-    res.set_xlabel("y+ = y u_tau / nu [1]")
-    res.set_ylabel("residual of U+ [1]")
-    res.set_title(
-        "Residuals of each profile from its own log-law fit, 50 < y+, y < 0.15 delta",
-        fontsize=9,
-    )
-    res.legend(fontsize=5.5, loc="lower left", ncols=4)
-    return fig
+        legend_below(fig, (top,))
+    _crisp(fig)
+    return finish(fig)
 
 
 def draw_turbulence_intensity(tudelft: dict, hot_wire: dict) -> Figure:
-    """Left: u'_rms / U_inf against y/delta, PIV and hot wire; right: the
+    """Top: u'_rms / U_inf against y/delta, PIV and hot wire; bottom: the
     Reynolds shear stress of the PIV in wall units."""
-    fig, (ti_ax, uv_ax) = plt.subplots(
-        1, 2, figsize=(6.0, 3.1), constrained_layout=True
-    )
-    for k, (case, (piv, _)) in enumerate(tudelft.items()):
-        y = piv.y / tudelft_delta99(piv)
-        (line,) = ti_ax.plot(
-            y,
-            tudelft_intensity(piv),
-            ls=STYLES[k],
-            lw=1.0,
-            color=COLOURS[k],
-            label=f"TU Delft {case}, PIV",
+    with figure_style():
+        fig, (ti_ax, uv_ax) = data_panels(2.8, 2.5, legend=8)
+        uv_ax.sharex(ti_ax)
+        for k, (case, (piv, _)) in enumerate(tudelft.items()):
+            y = piv.y / tudelft_delta99(piv)
+            for ax, value in (
+                (ti_ax, tudelft_intensity(piv)),
+                (uv_ax, -piv.uv / piv.Utau**2),
+            ):
+                (line,) = ax.plot(
+                    y,
+                    value,
+                    ls=STYLES[k],
+                    lw=LINE["model"],
+                    color=COLOURS[k],
+                    label=f"TU Delft {case}, PIV",
+                )
+                role(line, "processed")
+        for k, (case, s) in enumerate(hot_wire.items()):
+            (line,) = ti_ax.plot(
+                s.y_over_delta * s.delta / hot_wire_delta99(s),
+                s.TI,
+                ls="none",
+                marker=MARKERS[k + 1],
+                ms=4.0,
+                mew=0,
+                color=HOT_WIRE,
+                label=f"hot wire, {speed_name(case)}",
+            )
+            role(line, "processed")
+        ti_ax.set_xscale("log")
+        ti_ax.set_xlim(2e-3, 2.0)
+        ti_ax.set_ylim(0, 24)
+        ti_ax.set_xlabel(r"$y / \delta_{99}$ [1]")
+        ti_ax.set_ylabel(r"$u'_\mathrm{rms} / U_\infty$ [%]")
+        ti_ax.set_title("Streamwise turbulence intensity")
+        # The wall value of the total stress in the records' own u_tau: a fixed
+        # value, drawn for comparison (Issue #531).
+        role(
+            uv_ax.axhline(
+                1.0,
+                color=LAMINAR,
+                ls="--",
+                lw=LINE["guide"],
+                label="total stress at the wall, 1",
+            ),
+            REFERENCE,
         )
-        role(line, "processed")
-        (line,) = uv_ax.plot(
-            y,
-            -piv.uv / piv.Utau**2,
-            ls=STYLES[k],
-            lw=1.0,
-            color=COLOURS[k],
-            label=f"TU Delft {case}, PIV",
-        )
-        role(line, "processed")
-    for k, (case, s) in enumerate(hot_wire.items()):
-        (line,) = ti_ax.plot(
-            s.y_over_delta * s.delta / hot_wire_delta99(s),
-            s.TI,
-            ls="none",
-            marker=MARKERS[k + 1],
-            ms=3.2,
-            mew=0,
-            color=HOT_WIRE,
-            label=f"hot wire, {speed_name(case)}",
-        )
-        role(line, "processed")
-    ti_ax.set_xscale("log")
-    ti_ax.set_xlim(2e-3, 2.0)
-    ti_ax.set_ylim(0, 24)
-    ti_ax.set_xlabel("y / delta_99 [1]")
-    ti_ax.set_ylabel("u'_rms / U_inf [%]")
-    ti_ax.set_title("Streamwise turbulence intensity", fontsize=10)
-    ti_ax.legend(fontsize=5.5, loc="upper right")
-    # The wall value of the total stress in the records' own u_tau: a fixed
-    # value, drawn for comparison (Issue #531).
-    role(
-        uv_ax.axhline(
-            1.0, color=LAMINAR, ls="--", lw=1.0, label="total stress at the wall, 1"
-        ),
-        REFERENCE,
-    )
-    uv_ax.set_xscale("log")
-    uv_ax.set_xlim(2e-3, 2.0)
-    uv_ax.set_ylim(-0.1, 1.4)
-    uv_ax.set_xlabel("y / delta_99 [1]")
-    uv_ax.set_ylabel("-u'v' / u_tau^2 [1]")
-    uv_ax.set_title("Reynolds shear stress, PIV", fontsize=10)
-    uv_ax.legend(fontsize=5.5, loc="lower center")
-    return fig
+        uv_ax.set_ylim(-0.1, 1.4)
+        uv_ax.set_xlabel(r"$y / \delta_{99}$ [1]")
+        uv_ax.set_ylabel(r"$-\overline{u'v'} / u_\tau^2$ [1]")
+        uv_ax.set_title("Reynolds shear stress, PIV")
+        legend_below(fig, (ti_ax, uv_ax))
+    _crisp(fig)
+    return finish(fig)
 
 
 # The exercises.

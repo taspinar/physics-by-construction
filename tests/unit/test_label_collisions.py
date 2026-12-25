@@ -1,5 +1,5 @@
 """No label lies on data, a line, or another label in the figures of Issues
-#774 (F160 book read, BR-V-04), #782 and #791, measured on
+#774 (F160 book read, BR-V-04), #782, #791 and #793, measured on
 the drawing. The tsunami map and the routes of the autonomous lab are measured
 in the tests of their lessons, which have their experiments at hand."""
 
@@ -12,8 +12,14 @@ from matplotlib.figure import Figure
 
 from pbc.electromagnetism.experiments import measurement_quality
 from pbc.experiment import Experiment
-from pbc.figure_audit import label_collisions
-from pbc.figure_language import figure_style, reference_slope
+from pbc.figure_audit import label_collisions, measure
+from pbc.figure_language import MIN_TEXT, figure_style, reference_slope
+from pbc.fluids.experiments import (
+    advection_and_diffusion,
+    navier_stokes_fundamentals,
+    particle_based_fluid_simulation,
+    shallow_water_equations,
+)
 from pbc.mechanics.experiments import (
     agent_experiment,
     from_question_to_research_plan,
@@ -56,6 +62,10 @@ FIGURES: dict[str, Callable[[], Figure]] = {
     "fig-potential": molecular_dynamics.draw_potential,
     "fig-package": thermal_engineering_of_an_ai_accelerator.draw_package,
     "fig-driven-convergence": verifying_scientific_code.draw_driven_convergence,
+    "fig-front": advection_and_diffusion.draw_front,
+    "fig-face-reconstruction": shallow_water_equations.draw_face_reconstruction,
+    "fig-staggered-cell": navier_stokes_fundamentals.draw_staggered_cell,
+    "fig-kernel-neighbours": particle_based_fluid_simulation.draw_kernel_neighbours,
 }
 
 
@@ -99,3 +109,12 @@ def test_the_measurement_finds_a_label_on_a_line_a_marker_and_a_label():
         ]
     finally:
         plt.close(fig)
+
+
+@pytest.mark.parametrize(
+    "label", ["fig-face-reconstruction", "fig-staggered-cell", "fig-kernel-neighbours"]
+)
+def test_the_type_of_a_sketch_is_legible_on_a_phone(label):
+    audit = measure(FIGURES[label])
+    assert audit.smallest_text >= MIN_TEXT
+    assert audit.smallest_phone_px >= 11.0  # CSS px at 375 px

@@ -308,6 +308,12 @@ excerpt(burgers.nonconservative_step)
 excerpt(experiment.nonconservative)
 ```
 
+Before the table: the non-conservative step updates each cell with that
+cell's own speed $u_j$, where a difference of fluxes would use
+$\tfrac12(u_j + u_{j-1})$, the mean of the cell and its neighbour upstream. Ahead
+of the shock $u_j$ is the lower of the two. Will this shock run faster or slower
+than the Rankine-Hugoniot shock?
+
 ```{python}
 #| label: comparison-run
 #| echo: false
@@ -321,7 +327,8 @@ scope="the jump of the example, Burgers' equation, Courant number nine tenths"
 evidence="comparison-run fig-conservative-and-not"}
 The fitted orders are `{python} result["right-order"]` and
 `{python} result["wrong-order"]`. The non-conservative shock settles at
-`{python} result["wrong-speed"]` m/s, and refining the grid only sharpens
+`{python} result["wrong-speed"]` m/s, slower than the exact one, as the lower
+speed of the cell it runs into makes it, and refining the grid only sharpens
 it there. The scheme creates $u$ at the rate
 `{python} result["created"]` $\mathrm{m^2/s^2}$, measured from its budget,
 which is exactly the speed difference times the jump,
@@ -372,12 +379,13 @@ first, and the order of the scheme and the grid the second.
   positivity of a depth, need more, as the next lesson shows for the depth.
 
 ::: {.exercise .self-check}
-A scheme for a conservation law closes its budget to round-off at every
-step. What can you conclude?
+A consistent scheme for a conservation law updates every cell by the
+difference of its two face fluxes, with one flux per face shared by the two
+cells beside it. What does this form alone guarantee?
 
 ::: {.choices}
 ::: {.choice}
-The scheme is stable, because a solution that grows would change the total.
+That the scheme is stable, because a solution that grows would change the total.
 
 ::: {.feedback}
 A solution can grow in some cells and fall in others with the same total;
@@ -386,18 +394,18 @@ the unstable runs of the CFL example closed their budgets.
 :::
 
 ::: {.choice correct="true"}
-The scheme is written as a difference of face fluxes, so any shocks it
-converges to move at the Rankine-Hugoniot speed; stability and accuracy are
-separate questions.
+That its budget closes, and that any shocks it converges to move at the
+Rankine-Hugoniot speed; stability and accuracy are separate questions.
 
 ::: {.feedback}
-Correct: conservation fixes the shock speed of a converging scheme (the
-Lax-Wendroff theorem), and nothing else.
+Correct: the shared fluxes cancel in the sum over the cells, and the
+Lax-Wendroff theorem fixes the shock speed of a scheme of this form that
+converges.
 :::
 :::
 
 ::: {.choice}
-The computed solution is the physical one.
+That the computed solution is the physical one.
 
 ::: {.feedback}
 The scheme conserves the quantities of its model. A wrong model, an unstable
@@ -407,10 +415,12 @@ step, or too coarse a grid all close their budgets.
 :::
 
 ::: {.solution}
-Only that the scheme is conservative: one flux per face, shared by its two
-cells. That is what makes a convergent scheme converge to a solution with the
-right shock speeds. It guarantees neither stability (the CFL example) nor
-accuracy, nor that the model describes the real flow.
+That the scheme is conservative: with one flux per face, shared by its two
+cells, the sum over the cells changes only through the ends, and if the scheme
+converges, its shocks move at the right speeds. The form guarantees neither
+stability (the CFL example) nor accuracy, nor that the model describes the real
+flow. The step from the form to the budget does not run backwards: a budget
+that closes in one run does not show that the scheme has this form.
 :::
 :::
 

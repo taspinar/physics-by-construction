@@ -150,12 +150,12 @@ def draw_shear_layer(found: dict) -> Figure:
                 vmin=-limit,
                 vmax=limit,
             )
-            ax.set_title(f"t = {t:.1f} s")
-            ax.set_ylabel("y (m)")
+            ax.set_title(f"$t$ = {t:.1f} s")
+            ax.set_ylabel("$y$ (m)")
             # The unit box needs no more than its ends and its middle.
             ax.set_xticks([0, 0.5, 1])
             ax.set_yticks([0, 0.5, 1])
-        axes[-1].set_xlabel("x (m)")
+        axes[-1].set_xlabel("$x$ (m)")
         fig.colorbar(image, ax=axes, label="vorticity (1/s), false colour", shrink=0.6)
     return finish(fig)
 
@@ -255,13 +255,13 @@ def draw_karman_street(wake) -> Figure:
         # and four diameters to each side of the axis.
         ax.set_xlim(wake.cylinder.centre[0] - 1.5, keep * grid.dx)
         ax.set_ylim(grid.ly / 2 - 4, grid.ly / 2 + 4)
-        ax.set_xlabel("x (diameters)")
-        ax.set_ylabel("y (diameters)")
+        ax.set_xlabel("$x$ (diameters)")
+        ax.set_ylabel("$y$ (diameters)")
         ax.set_aspect("equal")
         bar = fig.colorbar(
             image, ax=ax, orientation="horizontal", location="bottom", extend="both"
         )
-        bar.set_label("vorticity (U/D), false colour")
+        bar.set_label("vorticity ($U/D$), false colour")
     return finish(fig)
 
 
@@ -291,8 +291,8 @@ def draw_wake_signal(wakes: dict) -> Figure:
             alpha=0.12,
             label="window of the frequency",
         )
-        ax.set_xlabel("time (D/U)")
-        ax.set_ylabel("cross-stream velocity (U)")
+        ax.set_xlabel("time ($D/U$)")
+        ax.set_ylabel("cross-stream velocity ($U$)")
         # The legend would cover the curves: under the plot, in one column.
         fig.legend(loc="outside lower center", ncols=1)
     return finish(fig)

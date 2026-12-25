@@ -160,10 +160,11 @@ $$
 $$
 
 With $x = 1 - \cos\theta$, which runs from $0$ to $2$, and
-$\sin^2\theta = x\,(2 - x)$, the last two give
+$\sin^2\theta = x\,(2 - x)$, they give
 
 $$
 \begin{aligned}
+\text{upwind:}\quad & |G|^2 = 1 - 2x\,(C + 2r - C^2) + x^2\left((C + 2r)^2 - C^2\right), \\
 \text{central:}\quad & |G|^2 = 1 - 2x\,(2r - C^2) + x^2\,(4r^2 - C^2), \\
 \text{Lax-Wendroff:}\quad & |G|^2 = 1 - 4r\,x + x^2\left((C^2 + 2r)^2 - C^2\right).
 \end{aligned}
@@ -173,7 +174,8 @@ Each is $1$ plus $x$ times a function linear in $x$, so $|G| \le 1$ for every
 mode exactly when that function is not positive at both ends, at the long
 waves, $x \to 0$, and at the sawtooth, $\theta = \pi$, $x = 2$. The upwind
 scheme is stable for $C + 2r \le 1$: the worst mode is the sawtooth, with
-$G = 1 - 2(C + 2r)$. Lax-Wendroff is stable for $C^2 + 2r \le 1$, with the
+$G = 1 - 2(C + 2r)$, and the long waves ask only for $C\,(1 - C) + 2r \ge 0$,
+which holds as soon as $C \le 1$. Lax-Wendroff is stable for $C^2 + 2r \le 1$, with the
 sawtooth again the worst mode, $G = 1 - 2(C^2 + 2r)$; without diffusion that is
 $C \le 1$. The central scheme is stable for $C^2 \le 2r \le 1$: the long waves
 grow unless $C^2 \le 2r$, the sawtooth unless $r \le 1/2$. Without diffusion
@@ -382,6 +384,20 @@ excerpt(experiment.front_profile)
 result.table("front-run")
 ```
 
+```{python}
+#| label: fig-front
+#| echo: false
+#| fig-cap: "The front fed by the inflow, on a coarse and on a finer grid: the upwind points follow the smeared front of the modified equation, not the sharp front of the exact solution, and the smeared region narrows as the grid is refined."
+#| fig-alt: "Two line plots of u against position, one above the other, for a coarse grid and a finer one. In each a solid line, the exact front, steps down vertically from one to zero, and the upwind points fall from one to zero along a smooth curve that passes the step at about half its height, on top of a dashed curve, the front of the modified equation. In the lower plot the smooth curve is steeper and leaves the step over a shorter distance."
+#| fig-status: simulated
+result.show("fig-front")
+```
+
+```{python}
+#| echo: false
+source_link(experiment.draw_front, figure=True)
+```
+
 [The upwind front fed by the inflow differs from the sharp front by nearly
 half its height at every resolution, and from the error-function front of the
 modified equation by an amount that falls in proportion to the cell
@@ -394,7 +410,9 @@ front, $\sqrt{\nu_{\text{num}} t}$, falls only as the square root of the cell
 width. What shrinks with the cell width is the region where the profile
 differs much from the sharp front, not the largest difference: at the front
 itself the smeared profile stays near one half, so the column of the sharp
-front rises towards one half as the grid is refined. The inflow boundary
+front rises towards one half as the grid is refined. The figure shows both: the step
+is crossed near half its height on either grid, and only the width of the
+smooth curve changes. The inflow boundary
 keeps the domain fed: the region behind the front stays at the inflow value.
 
 So a scheme does spread the dye on its own: the
