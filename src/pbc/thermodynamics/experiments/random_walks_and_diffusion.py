@@ -71,17 +71,17 @@ def draw_msd(msd) -> Figure:
     """The mean squared displacement against time, with the step rule."""
     with figure_style():
         fig, ax = plt.subplots(figsize=figsize("line"))
-        ax.plot(times, msd, color=FIGURE_COLOURS[0], label="walkers")
+        ax.plot(times, msd, color=FIGURE_COLOURS[1], label="walkers")
         ax.plot(
             times,
             4.0 * predicted_d * times,
-            color=FIGURE_COLOURS[1],
+            color=FIGURE_COLOURS[0],
             linestyle="--",
             linewidth=LINE["model"],
-            label="step rule: 4 D t",
+            label="step rule: $4Dt$",
         )
         ax.set_xlabel("time (s)")
-        ax.set_ylabel(r"$\langle r^2\rangle$ (m$^2$)")
+        ax.set_ylabel(r"$\langle r^2\rangle$ (m²)")
         ax.legend(loc="upper left")
     return finish(fig, grid=True)
 

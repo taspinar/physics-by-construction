@@ -8,6 +8,7 @@ import matplotlib.pyplot as plt
 import numpy as np
 import pytest
 from support.experiments import assert_the_page_and_the_results_agree, run_entry_point
+from support.figure_bounds import assert_figures_within_bound
 from support.figures import assert_cell_declared, dataset_figures
 
 from pbc.authoring.tables import is_numeric_console_block
@@ -158,12 +159,8 @@ def test_no_printed_output_is_a_block_of_numbers(experiment):
 
 
 def test_the_figures_leave_room_in_the_payload_budget_of_the_page(results):
-    # The page transfers about 2.1 MB without its figures (the shared assets
-    # and the text); the budget is 3 MB (docs/architecture.md), so the figures
-    # keep under 0.75 MB.
     directory, _ = results
-    total = sum(p.stat().st_size for p in directory.glob("fig-*.png"))
-    assert total < 750_000, total
+    assert_figures_within_bound("wave_flume_lab", directory)
 
 
 def test_the_lead_of_the_long_wave_prediction_is_computed_not_a_quarter_period(

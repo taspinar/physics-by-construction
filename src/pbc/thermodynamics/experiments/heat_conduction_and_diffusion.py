@@ -337,7 +337,11 @@ def draw_lumped_against_slab(curves: dict) -> Figure:
             strict=True,
         ):
             ax.plot(
-                t, scheme, color=colour, linestyle=line, label=f"slab, Bi = {biot:g}"
+                t,
+                scheme,
+                color=colour,
+                linestyle=line,
+                label=rf"slab, $\mathrm{{Bi}}$ = {biot:g}",
             )
         t, _, lumped = curves[BIOTS[0]]
         ax.plot(
@@ -401,8 +405,8 @@ def draw_convergence(grid, time) -> Figure:
     with figure_style():
         fig, (top, bottom) = plt.subplots(2, 1, figsize=figsize("pair"))
         for ax, (steps, errs), slope, label, unit in (
-            (top, grid, 2, "dx (mm)", 1e3),
-            (bottom, time, 1, "dt (s)", 1.0),
+            (top, grid, 2, r"$\Delta x$ (mm)", 1e3),
+            (bottom, time, 1, r"$\Delta t$ (s)", 1.0),
         ):
             h = np.array(steps) * unit
             e = np.array(errs)
@@ -411,7 +415,7 @@ def draw_convergence(grid, time) -> Figure:
             ax.set_xticks(h, labels=[f"{value:.3g}" for value in h])
             ax.minorticks_off()
             ax.set_xlabel(label)
-        top.set_ylabel("largest error\n(degrees C)")
+        top.set_ylabel("largest error\n(°C)")
         bottom.set_ylabel("largest error\n(dimensionless)")
     return finish(fig, grid=True)
 
@@ -460,10 +464,10 @@ def draw_plate(snapshot, steady) -> Figure:
                     manual=[(extent[1] / 2, top)],
                 )
             ax.set_title(title)
-            ax.set_ylabel("y (cm)")
+            ax.set_ylabel("$y$ (cm)")
             ax.set_xticks([0, 5, 10])
             ax.set_yticks([0, 5, 10])
-        axes[1].set_xlabel("x (cm)")
+        axes[1].set_xlabel("$x$ (cm)")
         fig.colorbar(image, ax=axes, label="temperature (°C), false colour")
     return finish(fig)
 

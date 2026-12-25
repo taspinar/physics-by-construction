@@ -1344,7 +1344,9 @@ several panels:
   data. `check_figure` and `check_roles` read both kinds. Look at the figure
   on the rendered page, not only as drawn: the credit line is painted when
   the PNG is written (`paint_credit`, which holds the legend above it).
-- **The same data.** The series, limits, scales, roles, and provenance stay.
+- **The same data.** The series, limits, scales, roles, and provenance stay;
+  only the height a panel kept free for a legend inside it may go with that
+  legend, and the change's record names the old and the new limit.
   The alt text and the prose change where they name a place ("left",
   "right"). Add the figure to `DATA_FIGURES` of `pbc.figure_audit`, whose
   test holds the width, the text at 375 and 320 px, the contrast, and that no

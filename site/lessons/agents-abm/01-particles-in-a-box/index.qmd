@@ -529,6 +529,52 @@ result.table("same-seed")
 :::
 :::
 
+::: {.exercise}
+**Another start.** Perhaps the Maxwell curve only remembers the start with one
+speed. Start the same discs with two speeds instead: [one disc in ten]{.given}
+moves [six times]{.given} as fast as the others, with the total energy of the
+gas unchanged. Before you run it: is the ratio of the moments then above or
+below two at the start, and where does it go?
+
+::: {.hint}
+The fourth moment weighs the fast discs far more heavily than the second. What
+do a few very fast discs do to the ratio, when equal speeds give one?
+:::
+
+::: {.hint}
+The energy is the same in both starts, and collisions conserve it. What else
+could a relaxed gas still know about how it began?
+:::
+
+::: {.solution}
+```{python}
+#| echo: false
+excerpt(experiment, region="two-speeds")
+```
+
+```{python}
+#| echo: false
+excerpt(experiment.another_start, lines=(5, 8), digest="5050c6efc100")
+```
+
+```{python}
+#| label: another-start
+#| echo: false
+result.table("another-start")
+```
+
+The two gases come from opposite sides. With one speed the ratio starts at about
+one and climbs; with a few fast discs it starts far above two and falls. Both
+end near two: the last value of the new gas differs from it by
+`{python} result["another-difference"]`, within the tolerance
+`{python} result["another-tolerance"]` of the lesson's rule. The collisions
+erase the start, and only the number of discs and their energy are left to fix
+the distribution. Two starts are not all starts, and the ratio is one number of
+the shape, so this is a second example and not a proof that every start ends
+there.
+:::
+:::
+
 ## Run this experiment {#reproduce-this}
 
 ```{python}

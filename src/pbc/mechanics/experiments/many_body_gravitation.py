@@ -326,8 +326,8 @@ def draw_figure_eight(run) -> Figure:
                 linestyle="",
             )
         ax.set_aspect("equal")
-        ax.set_xlabel("x (units of the problem)")
-        ax.set_ylabel("y (units of\nthe problem)")
+        ax.set_xlabel("$x$ (units of the problem)")
+        ax.set_ylabel("$y$ (units of\nthe problem)")
         # Three entries, each a path with its body's marker: under the plot.
         fig.legend(loc="outside lower center", ncols=1)
     return finish(fig)
@@ -369,8 +369,8 @@ def draw_solar_system() -> Figure:
         )
         direct_label(top, 0.0, 0.0, "Sun", FIGURE_COLOURS[0], offset=(6.0, 0.0))
         top.set_aspect("equal")
-        top.set_xlabel("x (AU)")
-        top.set_ylabel("y (AU)")
+        top.set_xlabel("$x$ (AU)")
+        top.set_ylabel("$y$ (AU)")
         bottom.plot(
             1e3 * bodies[:, 0, 0],
             1e3 * bodies[:, 0, 1],
@@ -379,8 +379,8 @@ def draw_solar_system() -> Figure:
         )
         bottom.plot(0.0, 0.0, color=MUTED, marker="+", markersize=10, linestyle="")
         bottom.set_aspect("equal")
-        bottom.set_xlabel("x of the Sun (0.001 AU)")
-        bottom.set_ylabel("y of the Sun (0.001 AU)")
+        bottom.set_xlabel("$x$ of the Sun (0.001 AU)")
+        bottom.set_ylabel("$y$ of the Sun (0.001 AU)")
     return finish(fig)
 
 

@@ -10,6 +10,7 @@ import matplotlib.pyplot as plt
 import numpy as np
 import pytest
 from support.experiments import assert_the_page_and_the_results_agree, run_entry_point
+from support.figure_bounds import assert_figures_within_bound
 from support.figures import assert_cell_declared, dataset_figures
 
 from pbc.authoring.tables import is_numeric_console_block
@@ -267,11 +268,5 @@ def test_no_printed_output_is_a_block_of_numbers(experiment):
 
 
 def test_the_figures_leave_room_in_the_payload_budget_of_the_page(results):
-    # The page budget is 3 MB; the labs keep their figures well under it.
-    # Locally these are about 0.39 MB. The Linux build in CI came out 8 %
-    # (AST8) to 17 % (this lab) larger than the local one, so the bound keeps
-    # a margin of more than 15 % over the local total.
     directory, _ = results
-    total = sum(p.stat().st_size for p in directory.glob("fig-*.png"))
-    assert total < 550_000, total
-    assert total < 0.85 * 550_000, total
+    assert_figures_within_bound("lycopodium_diffraction_lab", directory)

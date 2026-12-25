@@ -174,6 +174,25 @@ independent of the tilt, and slower the faster the spin. Its units are a
 check of the formula: $m g l$ is in $\mathrm{kg\,m^2/s^2}$, $I_3\omega_3$ in
 $\mathrm{kg\,m^2/s}$, and their ratio is in $1/\mathrm{s}$, a rate.
 
+```{python}
+#| label: fig-precession-vectors
+#| echo: false
+#| fig-cap: "Why the top does not fall. The weight pulls down, but its torque about the pivot is horizontal, across the axis. The torque adds to the angular momentum a small horizontal change, at right angles to it, so the angular momentum turns about the vertical and keeps its tilt, and the axis goes round with it."
+#| fig-alt: "Sketch of a tilted top. A solid arrow, the angular momentum L, runs from the pivot at the bottom along the axis through a disc to a point on a dotted horizontal circle around the vertical. A dashed arrow at the centre of the disc points down, the weight. A horizontal arrow at the pivot, the torque, points across the axis. A short arrow, dL equal to torque times dt, starts at the tip of L in nearly the same direction and ends further along the circle, and a dotted arrow from the pivot to its end shows L a moment later, with the same length and the same tilt. A small arrowhead on the circle marks the sense of the precession, anticlockwise seen from above."
+#| fig-status: conceptual
+result.show("fig-precession-vectors")
+```
+
+```{python}
+#| echo: false
+source_link(experiment.draw_precession_vectors, figure=True)
+```
+
+The sketch, with its lengths chosen for sight and not to scale, shows the
+answer to the question of the opening: at rest the same torque would add its
+$d\mathbf L$ to nothing, and the top would tip over; with a large spin it only
+swings the $\mathbf L$ that is already there.
+
 This is a limit. The exact top can precess steadily at a constant tilt only at
 the rates that solve the equation of the tilt with $\ddot\theta =
 \dot\theta = 0$. That equation comes from the Lagrangian of the top in its

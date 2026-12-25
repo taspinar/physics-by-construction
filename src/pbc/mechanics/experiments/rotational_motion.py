@@ -16,9 +16,19 @@ import matplotlib.pyplot as plt
 import numpy as np
 from matplotlib.figure import Figure
 
-from pbc.authoring import FIGURE_COLOURS
+from pbc.authoring import FIGURE_COLOURS, diagrams
 from pbc.experiment import Experiment, main
-from pbc.figure_language import LINE, MUTED, figsize, figure_style, finish
+from pbc.figure_language import (
+    INK,
+    LINE,
+    MUTED,
+    PLATE,
+    RULE,
+    WIDTH,
+    figsize,
+    figure_style,
+    finish,
+)
 from pbc.mechanics.rigid_body import (
     Top,
     axial_momentum,
@@ -53,6 +63,76 @@ top = Top(mass=mass, length=arm, i1=i1, i3=i3, g=g)
 # region: spins
 spins = [100.0, 200.0, 400.0, 800.0]  # omega_3, rad/s
 # endregion: spins
+
+
+def seen(point):
+    """A point (x, y, z), z up, as the sketch of the top draws it: seen from
+    a little above, with y pointing back and to the left."""
+    x, y, z = point
+    turn, rise = np.radians(-25.0), np.radians(28.0)
+    depth = y * np.cos(turn) - x * np.sin(turn)
+    return (
+        x * np.cos(turn) + y * np.sin(turn),
+        z * np.cos(rise) + depth * np.sin(rise),
+    )
+
+
+def draw_precession_vectors() -> Figure:
+    """The weight, the torque, and the angular momentum of a tilted top, and
+    how the torque turns the angular momentum about the vertical, as a sketch."""
+    theta = np.radians(42.0)
+    axis = np.array([np.sin(theta), 0.0, np.cos(theta)])
+    torque = np.cross(axis, [0.0, 0.0, -1.0])  # l e_3 x (-m g z), its direction
+    torque /= np.linalg.norm(torque)
+    tip, centre = 3.2 * axis, 1.75 * axis
+    # A moment later the tip has moved along the ring: the same height and the
+    # same distance from the pivot, so the same tilt and the same length.
+    turn = np.radians(28.0)
+    later = np.array([tip[0] * np.cos(turn), tip[0] * np.sin(turn), tip[2]])
+    circle = np.linspace(0.0, 2.0 * np.pi, 200)
+    ring = [seen((tip[0] * np.cos(a), tip[0] * np.sin(a), tip[2])) for a in circle]
+    # The disc: a circle about the axis, across it.
+    across = np.cross(torque, axis)
+    disc = [
+        seen(centre + 0.62 * (np.cos(a) * torque + np.sin(a) * across)) for a in circle
+    ]
+    with figure_style():
+        fig, ax = diagrams.canvas(WIDTH, 4.0, (-2.8, 3.3), (-0.55, 4.6))
+        diagrams.line(ax, [seen((0, 0, 0)), seen((0, 0, 4.35))], colour=MUTED, width=1)
+        diagrams.line(ax, ring, colour=MUTED, linestyle=":", width=1.2)
+        ax.fill(*np.array(disc).T, color=PLATE, zorder=2.5)
+        ax.fill(*np.array(disc).T, facecolor=RULE, alpha=0.35, zorder=2.6)
+        ax.plot(*np.array(disc).T, color=MUTED, linewidth=1.2, zorder=2.7)
+        arrows = (
+            ((0, 0, 0), tip, 0, "-"),
+            ((0, 0, 0), later, 0, ":"),
+            (tip, later, 1, "-"),
+            ((0, 0, 0), 1.25 * torque, 1, "-"),
+            (centre, centre - np.array([0.0, 0.0, 1.15]), 2, "--"),
+        )
+        for begin, end, colour, style in arrows:
+            diagrams.arrow(
+                ax, seen(begin), seen(end), colour=colour, linestyle=style, width=2
+            )
+        # The sense of the precession, on the far side of the ring.
+        diagrams.arrow(ax, ring[92], ring[98], colour=MUTED, width=1.4)
+        diagrams.circle(ax, seen((0, 0, 0)), 0.07, colour=INK, filled=True)
+        for (x, y), words, colour, ha in (
+            ((1.25, 2.1), "$\\mathbf{L}$", FIGURE_COLOURS[0], "center"),
+            (
+                (1.75, 3.1),
+                "$d\\mathbf{L} = \\mathbfit{\\tau}\\,dt$",
+                FIGURE_COLOURS[1],
+                "left",
+            ),
+            ((-0.75, 0.62), "$\\mathbfit{\\tau}$", FIGURE_COLOURS[1], "left"),
+            ((1.2, 0.35), "$m\\mathbf{g}$", FIGURE_COLOURS[2], "left"),
+            ((-2.45, 2.25), "$\\Omega_p$", MUTED, "center"),
+            ((-0.15, 4.1), "vertical", MUTED, "right"),
+            ((-0.15, -0.25), "pivot", INK, "center"),
+        ):
+            ax.text(x, y, words, color=colour, ha=ha, va="center")
+    return fig
 
 
 def bound(value, limit):
@@ -190,8 +270,8 @@ def draw_axis_path(motion) -> Figure:
             label="pivot",
         )
         ax.set_aspect("equal")
-        ax.set_xlabel("x of the centre of mass (cm)")
-        ax.set_ylabel("y of the centre of mass (cm)")
+        ax.set_xlabel("$x$ of the centre of mass (cm)")
+        ax.set_ylabel("$y$ of the centre of mass (cm)")
         # Three entries: under the plot, in one column.
         fig.legend(loc="outside lower center", ncols=1)
     return finish(fig)
@@ -388,6 +468,7 @@ def tilted_spin(experiment: Experiment):
 def run() -> Experiment:
     """Everything the lesson's page shows."""
     experiment = Experiment()
+    experiment.figure("fig-precession-vectors", draw_precession_vectors)
     order, parallel_gap = inertia_of_a_disc(experiment)
     experiment.number("disc-order", order, ".2f")
     experiment.number("parallel-gap", bound(parallel_gap, 1e-12))

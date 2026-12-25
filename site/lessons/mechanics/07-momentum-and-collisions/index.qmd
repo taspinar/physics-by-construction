@@ -565,7 +565,7 @@ $\omega\Delta t = \pi/N$ for $N$ steps per contact.
 
 ```{python}
 #| echo: false
-excerpt(experiment.steps_per_contact, lines=(1, 35), digest="b5f108936932")
+excerpt(experiment.steps_per_contact, lines=(1, 35), digest="1807612744bb")
 ```
 
 ```{python}
@@ -582,10 +582,17 @@ factor, and with two the first sphere is off by
 not smoothly: the force has a kink where the spheres touch, and where the
 step lands relative to it changes from one row to the
 next.]{.claim type="numerically-verified" scope="head on, velocity Verlet, this stiffness" evidence="result-steps-per-contact"}
-The drift of the total energy is smoother, because during the contact the
-force is a plain spring: [from twenty steps per contact on, the drift lies
+
+```{python}
+#| label: result-steps-per-contact-kept
+#| echo: false
+result.table("steps-per-contact-kept")
+```
+
+The drift of the total energy is smoother than the error, because during the
+contact the force is a plain spring: [from twenty steps per contact on, the drift lies
 within `{python} result["closest-to-band"]` per cent of the
-band]{.claim type="numerically-verified" scope="from twenty steps per contact" evidence="result-steps-per-contact"},
+band]{.claim type="numerically-verified" scope="from twenty steps per contact" evidence="result-steps-per-contact-kept"},
 while the coarser rows are outside that agreement, where the kink matters most. The momentum is constant within the bound in every row, even
 where the outgoing speeds are badly wrong, which the self-check below uses.
 The step that resolves a collision is a fraction of the contact time,

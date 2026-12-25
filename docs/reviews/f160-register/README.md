@@ -102,3 +102,10 @@ number formats (MECH-G7, W1-8.1, QUANTUM-G7, FL4-7.1, FL8-7.2) are
 displayed number that changed. Its rows for figures (FLUIDS-G8, MAT-G5,
 BR-V-02, BR-V-05, BR-V-06) have their central rule in `docs/authoring.md`
 and stay `deferred` until C1 to C5 have redrawn the figures of their lessons.
+
+**Batch C1** (#791): classical mechanics and thermodynamics. Its ten rows are
+`implemented`, and the rows X1, X3, X9 and X12 of the second scientific
+review (#785) are added with it. [batch-c1-791.md](batch-c1-791.md) holds the
+calculation or source of every corrected statement and every executed output
+that changed. The rows BR-V-01, BR-V-02, BR-V-05 and BR-V-06 name what it did
+and stay `deferred` until C5.

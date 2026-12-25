@@ -10,6 +10,7 @@ import matplotlib.pyplot as plt
 import numpy as np
 import pytest
 from support.experiments import assert_the_page_and_the_results_agree, run_entry_point
+from support.figure_bounds import assert_figures_within_bound
 from support.figures import assert_cell_declared, dataset_figures
 
 from pbc.authoring.tables import is_numeric_console_block
@@ -190,6 +191,13 @@ def test_the_camera_model_does_not_explain_the_short_lags(results, analysis):
     # Through the camera formula it predicts a step correlation far above
     # the measured one.
     assert _number(found, "rho-predicted") > 2 * _number(found, "rho-measured")
+    # With the variance of the formula itself the prediction is further off
+    # (Issue #791, X9): (4 D dt + c) / 2 from the printed line.
+    d, c = _number(found, "d"), _number(found, "intercept")
+    assert _number(found, "rho-formula") == pytest.approx(
+        (-c / 4) / ((4 * d * lab.FRAME_TIME + c) / 2), abs=0.02
+    )
+    assert _number(found, "rho-formula") > _number(found, "rho-predicted")
     assert _number(found, "rho-measured") == pytest.approx(
         analysis.step_correlation, abs=0.005
     )
@@ -254,10 +262,5 @@ def test_no_printed_output_is_a_block_of_numbers(experiment):
 
 
 def test_the_figures_leave_room_in_the_payload_budget_of_the_page(results):
-    # The labs keep their figures under 0.65 MB. The Linux build in CI came
-    # out up to 15 % larger than the local one (T7: 669,684 bytes against
-    # 580,399), so the local total is kept at least 15 % below the bound:
-    # about 0.43 MB here.
     directory, _ = results
-    total = sum(p.stat().st_size for p in directory.glob("fig-*.png"))
-    assert total < 650_000 * 0.85, total
+    assert_figures_within_bound("brownian_motion_tracking", directory)

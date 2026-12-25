@@ -1,7 +1,7 @@
 """No label lies on data, a line, or another label in the figures of Issues
-#774 (F160 book read, BR-V-04) and #782, measured on the drawing. The tsunami map and
-the routes of the autonomous lab are measured in the tests of their lessons,
-which have their experiments at hand."""
+#774 (F160 book read, BR-V-04), #782 and #791, measured on
+the drawing. The tsunami map and the routes of the autonomous lab are measured
+in the tests of their lessons, which have their experiments at hand."""
 
 from collections.abc import Callable
 from functools import partial
@@ -20,7 +20,12 @@ from pbc.mechanics.experiments import (
     harmonic_oscillator,
     interactive_discovery_benchmarks,
     numerical_integrators,
+    rotational_motion,
     verifying_scientific_code,
+)
+from pbc.thermodynamics.experiments import (
+    molecular_dynamics,
+    thermal_engineering_of_an_ai_accelerator,
 )
 
 
@@ -47,6 +52,9 @@ FIGURES: dict[str, Callable[[], Figure]] = {
     "fig-bench-setup": measurement_quality.draw_bench_setup,
     "fig-replay-check": agent_experiment.draw_replay_check,
     "fig-drawn-world": drawn_world,
+    "fig-precession-vectors": rotational_motion.draw_precession_vectors,
+    "fig-potential": molecular_dynamics.draw_potential,
+    "fig-package": thermal_engineering_of_an_ai_accelerator.draw_package,
     "fig-driven-convergence": verifying_scientific_code.draw_driven_convergence,
 }
 

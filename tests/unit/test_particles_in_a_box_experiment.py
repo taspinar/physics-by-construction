@@ -21,10 +21,12 @@ from pbc.abm.gas import N_DISCS, measure, speed_ratio, virial_correction
 from pbc.thermodynamics.experiments.particles_in_a_box import (
     PRESSURE_ALLOWANCE,
     SEEDS,
+    SPEED,
     TIME_STEP_SHIFT,
     WALL_SHIFT,
     next_virial_term,
     ratio_allowance,
+    two_speed_gas,
 )
 
 MODULE = "pbc.thermodynamics.experiments.particles_in_a_box"
@@ -207,3 +209,22 @@ def test_the_rule_catches_a_model_wrong_by_more_than_the_tolerance():
     runs = synthetic_runs(PREDICTED - PRESSURE_ALLOWANCE - 0.03, len(SEEDS))
 
     assert np.mean(~agrees(runs, PREDICTED)) > 0.99
+
+
+def test_a_start_with_two_speeds_ends_at_the_same_moments(results):
+    _, found = results
+    rows = found["tables"]["another-start"]["rows"]
+
+    # The same start everywhere but the speeds: one speed has the ratio 1,
+    # below the 2 of the Maxwell distribution, two speeds lie above it.
+    assert float(rows[0][1]) < 2.0 < float(rows[0][2])
+    difference = float(found["numbers"]["another-difference"])
+    assert difference < float(found["numbers"]["another-tolerance"])
+
+
+def test_the_two_speed_gas_has_the_energy_and_the_momentum_of_the_lesson():
+    seed = SEEDS[0]
+    gas = two_speed_gas(seed)
+    speeds = np.linalg.norm(gas.velocities, axis=1)
+    assert np.mean(speeds**2) == pytest.approx(SPEED**2)
+    assert gas.velocities.sum(axis=0) == pytest.approx([0, 0], abs=1e-12)

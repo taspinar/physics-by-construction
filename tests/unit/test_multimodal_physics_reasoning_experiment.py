@@ -74,6 +74,9 @@ def test_the_measured_picture_is_the_model_input_the_runs_were_recorded_with():
     figure = multimodal_lab.draw_strain()
     try:
         assert figure_status(figure) == "calibrated"
+        # The drawing of the runs, not the one the lesson has had since #791.
+        assert tuple(figure.get_size_inches()) == (7.2, 6.2)
+        assert "[1e-19]" in figure.axes[0].get_ylabel()
         credits = [t.get_text() for t in figure.texts if t.get_gid() == CREDIT_GID]
         assert credits == [
             "Data: GWOSC, GW150914 v3, CC BY 4.0. Spectrum: processed from the strain."
@@ -83,5 +86,5 @@ def test_the_measured_picture_is_the_model_input_the_runs_were_recorded_with():
     experiment = lab.run()
     assert experiment.provenance == {}
     assert read_metadata(experiment.png("fig-picture-d")) == {}
-    # The lesson's own figure is the same drawing without the painted text.
+    # The lesson's own figure states them at its caption.
     assert strain.run().provenance["fig-calibrated-strain"].status == "calibrated"

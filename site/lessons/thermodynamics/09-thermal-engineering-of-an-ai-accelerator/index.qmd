@@ -32,7 +32,7 @@ lesson:
 
 ```{python}
 #| echo: false
-from pbc.authoring import excerpt, lesson_header, reproduce_this
+from pbc.authoring import excerpt, lesson_header, reproduce_this, source_link
 from pbc.fem import assembly, transient
 from pbc.thermodynamics import package
 from pbc.thermodynamics.experiments import thermal_engineering_of_an_ai_accelerator as experiment
@@ -74,7 +74,24 @@ not a flow: there is no three-dimensional computational fluid dynamics.
 
 The package is a heat spreader of `{python} result["spreader-area"]` $\mathrm{cm^2}$ with
 two compute dies and four memory stacks on top, dissipating
-`{python} result["power"]` W together. Every number is invented and round:
+`{python} result["power"]` W together.
+
+```{python}
+#| label: fig-package
+#| echo: false
+#| fig-cap: "The package. Above, from the top and to scale: two compute dies side by side on the spreader, each with a memory stack above and below it; the dashed outlines are the copper inserts of one of the designs. Below, a cut through the compute dies, not to scale: the heat of a die crosses a contact layer into the spreader, spreads sideways there, crosses the second contact layer, and leaves through the cold plate with the coolant."
+#| fig-alt: "Two diagrams. The upper one is a plan of a wide rectangle, the heat spreader, with two large rectangles for the compute dies left and right of the centre, a smaller memory rectangle above and below each, and a dashed outline around each compute die. The lower one stacks layers: two dies on top, a contact pad under each, the wide heat spreader, a contact layer, and the cold plate with the coolant. From each die one arrow runs straight down through all layers to the cold plate, and two more fan out to the sides within the spreader."
+#| fig-status: conceptual
+result.show("fig-package")
+```
+
+```{python}
+#| echo: false
+source_link(experiment.draw_package, figure=True)
+```
+
+The diagram shows where the heat enters and which way it goes, not a
+temperature. Every number of the package is invented and round:
 
 ```{python}
 #| label: loads
@@ -95,30 +112,29 @@ at least the clearance apart and from the edges.
 
 ### The model and its assumptions
 
-The spreader is described by the temperature $T(x, y)$ of its middle plane.
-With $t$ the thickness of the spreader, it stores heat per unit area as
-$\rho c t$, conducts it sideways as $k t$, and gives it
-to the coolant through the resistance below its middle plane:
+The spreader has the thickness $b$ and is described by the temperature
+$T(x, y)$ of its middle plane. Per unit area it stores heat as $\rho c b$,
+with $\rho$ its density and $c$ its specific heat, conducts it sideways as
+$k b$, and gives it to the coolant through the resistance below its middle
+plane:
 
 $$
-\rho c t\,\frac{\partial T}{\partial t}
-= \nabla\cdot(k t\,\nabla T) + q'' - \frac{T - T_c}{R_\mathrm{base}},
+\rho c b\,\frac{\partial T}{\partial t}
+= \nabla\cdot(k b\,\nabla T) + q'' - \frac{T - T_c}{R_\mathrm{base}},
 $$
 
 $$
-R_\mathrm{base} = \frac{t}{2k} + R_\mathrm{lid\text{-}plate} + \frac{1}{h},
+R_\mathrm{base} = \frac{b}{2k} + R_\mathrm{lid\text{-}plate} + \frac{1}{h},
 $$
 
-with $q''(x, y)$ the heat flux of the dies. Only in the derivative
-$\partial T/\partial t$ is $t$ the time; everywhere else in the two equations
-it is the thickness. The assumptions of the model:
+with $q''(x, y)$ the heat flux of the dies. The assumptions of the model:
 
 1. **A thin plate.** The temperature varies across the plate's area, and its
    variation through the thickness is summarised by the middle plane.
 2. **Heat crosses the thickness straight down.** A die is hotter than the
    middle plane under it by its flux times the contact and the upper half of
-   the plate: $T_j = T + q''\,(R_\mathrm{die\text{-}lid} + t/(2k))$. The
-   spreading length $\sqrt{k t R_\mathrm{base}}$ of the [3 mm]{.given} aluminium
+   the plate: $T_j = T + q''\,(R_\mathrm{die\text{-}lid} + b/(2k))$. The
+   spreading length $\sqrt{k b R_\mathrm{base}}$ of the [3 mm]{.given} aluminium
    spreader is `{python} result["spreading-length"]` mm, not much more than
    its thickness; the half-thickness alone is
    `{python} result["half-share"]` of its $R_\mathrm{base}$. Whether
@@ -140,10 +156,9 @@ it is the thickness. The assumptions of the model:
 
 The weak form of the plate equation is that of the lesson on finite elements
 with two
-new terms, and both are the mass matrix $M_{ij} = \int c\,\phi_i\phi_j\,dA$,
-whose $c$ is a coefficient per area and not the specific heat, the $c$ inside
-$\rho c t$: with $c = \rho c t$ it stores heat, with
-$c = 1/R_\mathrm{base}$ it hands heat
+new terms, and both are a mass matrix $M_{ij} = \int m\,\phi_i\phi_j\,dA$,
+with a coefficient $m$ per unit area: with $m = \rho c b$ it stores heat, with
+$m = 1/R_\mathrm{base}$ it hands heat
 to the coolant at every point of the plate, as a convective edge does along
 a boundary. The system is
 
@@ -151,7 +166,7 @@ $$
 C\,\frac{d\mathbf{T}}{dt} = \mathbf{F} - (K + S)\,\mathbf{T} + S\,\mathbf{T}_c ,
 $$
 
-with $K$ the conduction (with $k t$ per triangle, so an insert of another
+with $K$ the conduction (with $k b$ per triangle, so an insert of another
 material is a set of triangles), $C$ the capacity, $S$ the exchange with the
 coolant, and $\mathbf{F}$ the load of the dies. The rows of $K$ sum to zero, so
 summing all equations leaves only the balance of the plate: the heat generated
@@ -173,7 +188,7 @@ lesson measures.
 - **An exact solution.** A load shaped as one cosine mode of the insulated
   plate, a uniform $q_0$ plus $q_1\cos(\pi x/W)\cos(\pi y/H)$, keeps its shape: the
   uniform part and the mode each rise to their load over their conductance,
-  $1/R_\mathrm{base}$ and $k t\pi^2(1/W^2 + 1/H^2) + 1/R_\mathrm{base}$.
+  $1/R_\mathrm{base}$ and $k b\pi^2(1/W^2 + 1/H^2) + 1/R_\mathrm{base}$.
 - **The finite-difference baseline.** The five-point grid of the
   heat-conduction lesson on the same nodes, with mirrored ghost nodes at the
   insulated edges and the dies' flux averaged over each node's control volume.

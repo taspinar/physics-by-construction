@@ -27,12 +27,15 @@ from matplotlib.patches import Rectangle
 from matplotlib.tri import Triangulation
 from scipy.linalg import eigh
 
-from pbc.authoring import FIGURE_COLOURS
+from pbc.authoring import FIGURE_COLOURS, diagrams
 from pbc.experiment import Experiment, main
 from pbc.fem.transient import midpoints, theta_march
 from pbc.figure_language import (
     INK,
     LINE,
+    MUTED,
+    PLATE,
+    RULE,
     SEQUENTIAL,
     TEXT,
     figsize,
@@ -262,6 +265,65 @@ def requirements(experiment: Experiment) -> None:
     experiment.number("spreading-length", 1e3 * aluminium.spreading_length(), ".1f")
     half = 0.5 * THICKNESS_LIMIT / ALUMINIUM.k
     experiment.number("half-share", half / aluminium.base_resistance, ".2f")
+
+
+def draw_package() -> Figure:
+    """The package, as a sketch: the plan of the dies on the spreader, at its
+    size in mm, and the layers the heat crosses, not to scale."""
+    layout, width, height = dies(0.5 * WIDTH), 1e3 * WIDTH, 1e3 * HEIGHT
+    compute = [die for die in layout if die.power == COMPUTE_POWER]
+    with figure_style():
+        fig, (plan, cut) = plt.subplots(
+            2, 1, figsize=(WIDTH_FIGURE, 5.7), gridspec_kw={"height_ratios": [50, 42]}
+        )
+
+        def box(ax, x0, y0, x1, y1, face, edge=INK, **look):
+            """A rectangle from (x0, y0) to (x1, y1)."""
+            look = {"linewidth": LINE["model"], **look}
+            ax.add_patch(
+                Rectangle((x0, y0), x1 - x0, y1 - y0, fc=face, ec=edge, **look)
+            )
+
+        diagrams.frame(plan, (-1, width + 1), (-1, height + 1))
+        box(plan, 0, 0, width, height, PLATE)
+        for die in layout:
+            edge = 1e3 * np.array(
+                [die.region.x0, die.region.y0, die.region.x1, die.region.y1]
+            )
+            colour = FIGURE_COLOURS[1] if die in compute else FIGURE_COLOURS[0]
+            box(plan, *edge, PLATE, colour)
+        for region in inserts(0.5 * WIDTH):
+            edge = 1e3 * np.array([region.x0, region.y0, region.x1, region.y1])
+            box(plan, *edge, "none", MUTED, linestyle="--")
+        for x in (0.25 * width, 0.75 * width):
+            plan.text(x, height / 2, "compute\ndie", ha="center", va="center")
+        for y in (0.15 * height, 0.85 * height):
+            plan.text(width / 2, y, "memory stacks", ha="center", va="center")
+
+        diagrams.frame(cut, (-1, width + 1), (-1, 41))
+        box(cut, 0, 0, width, 9, "none", FIGURE_COLOURS[0])
+        box(cut, 0, 9, width, 14.5, RULE, MUTED, alpha=0.45)
+        box(cut, 0, 14.5, width, 26, PLATE)
+        for die in compute:
+            x0, x1 = 1e3 * die.region.x0, 1e3 * die.region.x1
+            box(cut, x0, 26, x1, 31.5, RULE, MUTED, alpha=0.45)
+            box(cut, x0, 31.5, x1, 40, PLATE, FIGURE_COLOURS[1])
+            middle = 0.5 * (x0 + x1)
+            cut.text(middle, 36, "die", ha="center", va="center")
+            for start, end in (
+                ((middle, 33.5), (middle, 6.0)),
+                ((middle - 3, 24.5), (middle - 11, 16.0)),
+                ((middle + 3, 24.5), (middle + 11, 16.0)),
+            ):
+                diagrams.arrow(cut, start, end, colour=1)
+        for y, words in (
+            (28.75, "contact"),
+            (20.5, "spreader"),
+            (11.75, "contact"),
+            (4.0, "cold plate, coolant"),
+        ):
+            cut.text(width / 2, y, words, ha="center", va="center")
+    return fig
 
 
 def rms(error: np.ndarray, areas: np.ndarray) -> float:
@@ -1074,8 +1136,8 @@ def draw_package_temperature() -> Figure:
             for spine in ax.spines.values():
                 spine.set_visible(True)
             ax.set_title(title.replace(", ", ",\n", 1), fontsize=TEXT["note"])
-            ax.set_ylabel("y (mm)")
-        axes[-1].set_xlabel("x (mm)")
+            ax.set_ylabel("$y$ (mm)")
+        axes[-1].set_xlabel("$x$ (mm)")
         fig.colorbar(
             image,
             ax=axes,
@@ -1166,7 +1228,7 @@ def draw_package_transient(curves, gaps) -> Figure:
             color=FIGURE_COLOURS[2],
             linestyle=":",
             linewidth=LINE["guide"],
-            label="tolerance stated, 1e-10",
+            label="tolerance stated, $10^{-10}$",
         )
         bottom.set_xlabel("step number")
         bottom.set_ylabel("relative energy-balance\ngap (dimensionless)")
@@ -1316,7 +1378,7 @@ def draw_package_sensitivity(fem, fd, ins) -> Figure:
             f"copper inserts, {1e3 * THICKNESS_LIMIT:.2f} mm",
         )
         for ax, rows, title in ((top, fem, titles[0]), (bottom, ins, titles[1])):
-            names = [fill(row[0], 16) for row in rows]
+            names = [fill(row[0], 16).replace("ent h", "ent $h$") for row in rows]
             y = np.arange(len(rows))[::-1]
             ax.barh(
                 y,
@@ -1324,7 +1386,7 @@ def draw_package_sensitivity(fem, fd, ins) -> Figure:
                 color=FIGURE_COLOURS[0],
                 hatch="//",
                 edgecolor="white",
-                label="-20 %, elements",
+                label="$-$20 %, elements",
             )
             ax.barh(
                 y,
@@ -1417,6 +1479,7 @@ def coolant_rise(experiment: Experiment) -> None:
 def run() -> Experiment:
     """Everything the lesson's page shows."""
     experiment = Experiment()
+    experiment.figure("fig-package", draw_package)
     requirements(experiment)
     space = cosine_mode(experiment)
     mesh_study(experiment)

@@ -14,6 +14,7 @@ from support.experiments import (
     page_of,
     run_entry_point,
 )
+from support.figure_bounds import assert_figures_within_bound
 from support.figures import assert_cell_declared, assert_declared, dataset_figures
 
 from pbc.astrophysics.experiments import galaxy_rotation_curves as lab
@@ -287,11 +288,8 @@ def test_no_printed_output_is_a_block_of_numbers(experiment):
 
 
 def test_the_figures_leave_room_in_the_payload_budget_of_the_page(results):
-    # The Linux build in CI came out up to 17 % larger than the local one
-    # (W7); locally these are about 0.41 MB.
     directory, _ = results
-    total = sum(p.stat().st_size for p in directory.glob("fig-*.png"))
-    assert total < 525_000, total
+    assert_figures_within_bound("galaxy_rotation_curves", directory)
 
 
 def test_the_core_fit_of_ngc_2841_lies_just_above_its_maximum_disk(results):

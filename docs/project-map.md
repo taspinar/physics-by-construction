@@ -73,7 +73,7 @@ in `docs/workflow.md`.
 | `tests/integration/` | pytest: every check fails on a violating input, among them the dataset check and `fetch-data.sh`; a lesson made from the template passes; boundaries of the CI workflow and the two scripts that hold its jobs together |
 | `tests/lessons/` | pytest: the required checks on the lesson sources |
 | `tests/e2e/` | pytest with a headless browser: the required checks on the built site and its lesson pages |
-| `tests/support/` | Helpers of the tests: the lesson source checks, the runs of a lesson's experiment for its unit test (`experiments.py`), the built-site checks, the analysis of which cells are made from a dataset, the sub-path test server, the `verify.conf` reader, the division of the built-site checks over parts (`shards.py`, with `tests/e2e/shards.json`) |
+| `tests/support/` | Helpers of the tests: the lesson source checks, the runs of a lesson's experiment for its unit test (`experiments.py`), the byte limits of the labs' figures (`figure_bounds.py`), the built-site checks, the analysis of which cells are made from a dataset, the sub-path test server, the `verify.conf` reader, the division of the built-site checks over parts (`shards.py`, with `tests/e2e/shards.json`) |
 | `tests/*.sh` | Shell tests of the workflow scripts, of `doctor.sh`, and of `preflight.sh` |
 | `.github/workflows/ci.yml` | CI: parallel jobs that each run groups of checks with `./scripts/verify.sh --all --only`, the required check `verify` that passes only when all succeeded, and on `main` the deploy of the verified site |
 | `.github/actions/prepare/` | The preparation of a CI runner, shared by the jobs: uv, elan, and on request the Lean packages and the browser. Runs no check |

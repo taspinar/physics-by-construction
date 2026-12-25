@@ -19,7 +19,6 @@ numbers of the page:
 
 from functools import partial
 
-import matplotlib.pyplot as plt
 import numpy as np
 from matplotlib.figure import Figure
 from scipy.stats import chi2 as chi2_distribution
@@ -27,7 +26,7 @@ from scipy.stats import chi2 as chi2_distribution
 from pbc.data import SAMPLES_DIR, tracking
 from pbc.data.adapters import track_series
 from pbc.data.figure_provenance import RESIDUAL, FigureProvenance, role
-from pbc.data.plotting import COLOURS
+from pbc.data.plotting import COLOURS, data_panels, legend_below
 from pbc.data.reference.trackpy_bulk_water import (
     FPS,
     FRAMES,
@@ -45,6 +44,7 @@ from pbc.data.reference.trackpy_bulk_water import (
     sensitivity,
 )
 from pbc.experiment import Experiment, main
+from pbc.figure_language import LINE, MUTED, figure_style, finish
 from pbc.thermodynamics.brownian import (
     camera_msd,
     camera_step_correlation,
@@ -460,84 +460,78 @@ def errors_table(experiment: Experiment, result: Analysis, regions: dict) -> dic
 
 def draw_frame(green: np.ndarray) -> Figure:
     """A corner of frame 000 as recorded: the green channel's grey levels."""
-    fig, ax = plt.subplots(figsize=(4.0, 3.6), constrained_layout=True)
-    image = ax.imshow(
-        green[:CORNER, :CORNER],
-        cmap="gray",
-        extent=(-0.5, CORNER - 0.5, CORNER - 0.5, -0.5),
-        interpolation="nearest",
-    )
-    role(image, "measured")
-    ax.set_xlabel("x [px]")
-    ax.set_ylabel("y [px]")
-    ax.set_title("Frame 000, top-left corner", fontsize=10)
-    bar = fig.colorbar(image, ax=ax, shrink=0.85)
-    bar.set_label("green channel [grey level] (false colour)", fontsize=7)
-    return fig
+    with figure_style():
+        fig, (ax, scale) = data_panels(4.0, 0.12)
+        image = ax.imshow(
+            green[:CORNER, :CORNER],
+            cmap="gray",
+            extent=(-0.5, CORNER - 0.5, CORNER - 0.5, -0.5),
+            interpolation="nearest",
+        )
+        role(image, "measured")
+        ax.set_xlabel("$x$ [px]")
+        ax.set_ylabel("$y$ [px]")
+        ax.set_title("Frame 000, top-left corner")
+        fig.colorbar(image, cax=scale, orientation="horizontal")
+        scale.set_label("<colorbar>")
+        scale.set_xlabel("green channel [grey level]\n(false colour)")
+    return finish(fig)
 
 
 def draw_tracks(tracks: Tracks, motion: np.ndarray) -> Figure:
-    """Left: the same corner with the features of frame 000 and the tracks of
-    40 frames, drift included; right: the drift of the whole sample."""
-    fig, (ax, drift_ax) = plt.subplots(
-        1,
-        2,
-        figsize=(6.8, 3.8),
-        constrained_layout=True,
-        gridspec_kw={"width_ratios": [1.0, 1.2]},
-    )
-    length = np.bincount(tracks.particle)
-    status, first = "processed", True
-    for number in np.unique(tracks.particle[length[tracks.particle] >= MIN_LENGTH]):
-        x, y = track_series(tracks, number, 0), track_series(tracks, number, 1)
-        if x.y.max() < CORNER and y.y.max() < CORNER:
-            status = x.status
-            (track,) = ax.plot(
-                x.y,
-                y.y,
-                color=COLOURS[0],
-                lw=1.0,
-                label="tracks over 40 frames" if first else None,
-            )
-            role(track, status)
-            first = False
-    start = tracks.frame == 0
-    inside = start & np.all(tracks.xy < CORNER, axis=1)
-    (features,) = ax.plot(
-        *tracks.xy[inside].T,
-        "o",
-        mfc="none",
-        mec=COLOURS[1],
-        ms=7,
-        mew=0.8,
-        label="features of frame 000",
-    )
-    role(features, status)
-    ax.set_xlim(-0.5, CORNER - 0.5)
-    # Room below the corner for the legend: nothing is drawn there.
-    ax.set_ylim(CORNER + 40, -0.5)
-    ax.axhline(CORNER - 0.5, color="0.6", lw=0.6)
-    ax.set_yticks(np.arange(0, CORNER + 1, 40))
-    ax.set_aspect("equal")
-    ax.set_xlabel("x [px]")
-    ax.set_ylabel("y [px]")
-    ax.set_title("Located and linked, same corner", fontsize=10)
-    ax.legend(fontsize=6.5, loc="lower right")
-    time = np.arange(motion.shape[0]) * FRAME_TIME
-    for k, (name, style) in enumerate((("x", "-"), ("y", "--"))):
-        (drift,) = drift_ax.plot(
-            time,
-            motion[:, k],
-            ls=style,
-            color=COLOURS[k + 2],
-            label=f"drift in {name}, all linked features",
+    """Above: the same corner with the features of frame 000 and the tracks of
+    40 frames, drift included; below: the drift of the whole sample."""
+    with figure_style():
+        fig, (ax, drift_ax) = data_panels(4.0, 2.2, legend=4)
+        length = np.bincount(tracks.particle)
+        status, first = "processed", True
+        for number in np.unique(tracks.particle[length[tracks.particle] >= MIN_LENGTH]):
+            x, y = track_series(tracks, number, 0), track_series(tracks, number, 1)
+            if x.y.max() < CORNER and y.y.max() < CORNER:
+                status = x.status
+                (track,) = ax.plot(
+                    x.y,
+                    y.y,
+                    color=COLOURS[0],
+                    lw=LINE["guide"],
+                    label="tracks over 40 frames" if first else None,
+                )
+                role(track, status)
+                first = False
+        start = tracks.frame == 0
+        inside = start & np.all(tracks.xy < CORNER, axis=1)
+        (features,) = ax.plot(
+            *tracks.xy[inside].T,
+            "o",
+            mfc="none",
+            mec=COLOURS[1],
+            ms=8,
+            mew=1.0,
+            label="features of frame 000",
         )
-        role(drift, status)
-    drift_ax.set_xlabel("time from frame 000 [s]")
-    drift_ax.set_ylabel("sample displacement [µm]")
-    drift_ax.set_title("Drift, subtracted before the MSD", fontsize=10)
-    drift_ax.legend(fontsize=6.5, loc="upper left")
-    return fig
+        role(features, status)
+        ax.set_xlim(-0.5, CORNER - 0.5)
+        ax.set_ylim(CORNER - 0.5, -0.5)
+        ax.set_yticks(np.arange(0, CORNER + 1, 40))
+        ax.set_aspect("equal")
+        ax.set_xlabel("$x$ [px]")
+        ax.set_ylabel("$y$ [px]")
+        ax.set_title("Located and linked, same corner")
+        time = np.arange(motion.shape[0]) * FRAME_TIME
+        for k, (name, style) in enumerate((("$x$", "-"), ("$y$", "--"))):
+            (drift,) = drift_ax.plot(
+                time,
+                motion[:, k],
+                ls=style,
+                color=COLOURS[k + 2],
+                label=f"drift in {name}, all linked features",
+            )
+            role(drift, status)
+        drift_ax.set_xlabel("time from frame 000 [s]")
+        drift_ax.set_ylabel("sample\ndisplacement [µm]")
+        drift_ax.set_title("Drift, subtracted before the MSD")
+        legend_below(fig, (ax, drift_ax))
+    return finish(fig)
 
 
 def _straight(ax, x_end: float, value, **kwargs):
@@ -551,143 +545,131 @@ def _straight(ax, x_end: float, value, **kwargs):
 
 def draw_msd(result: Analysis, local: tuple, models: dict, origin: float) -> Figure:
     """The MSD with its bootstrap error, the fitted line, T1's line through
-    the origin, and Stokes-Einstein; the residuals below; D from each
-    increase on the right."""
-    fig = plt.figure(figsize=(6.8, 4.6), constrained_layout=True)
-    grid = fig.add_gridspec(2, 2, height_ratios=(1.5, 1.0), width_ratios=(1.4, 1.0))
-    top = fig.add_subplot(grid[0, 0])
-    bottom = fig.add_subplot(grid[1, 0], sharex=top)
-    right = fig.add_subplot(grid[:, 1])
+    the origin, and Stokes-Einstein; the residuals below it; under them, D from
+    each increase. A model has one name and one look in every panel."""
     tau_ms = 1e3 * result.tau
     end = 1e3 * (result.tau[-1] + FRAME_TIME / 2)
-    bars = top.errorbar(
-        tau_ms,
-        result.msd,
-        yerr=result.msd_err,
-        ls="none",
-        marker="o",
-        ms=4,
-        capsize=2,
-        color=COLOURS[0],
-        label=f"MSD, {result.tracks} tracks, 1 sd bootstrap",
-    )
-    role(bars, "processed")
     d, c = result.diffusion, result.intercept
-    line = _straight(
-        top,
-        end,
-        lambda t: 4e-3 * d * t + c,
-        ls="--",
-        color=COLOURS[1],
-        label=f"line 4Dτ + c: D = {d:.3f} µm²/s",
-    )
-    role(line, "simulated")
-    line = _straight(
-        top,
-        end,
-        lambda t: 4e-3 * origin * t,
-        ls="-.",
-        color=COLOURS[3],
-        label=f"line through 0 (random-walks lesson): D = {origin:.3f} µm²/s",
-    )
-    role(line, "simulated")
-    for (celsius, found), style in zip(models.items(), (":", (0, (1, 3))), strict=True):
+    fitted = {
+        "ls": "--",
+        "lw": LINE["model"],
+        "color": COLOURS[1],
+        "label": f"line $4D\\tau + c$: $D$ = {d:.3f} µm²/s",
+    }
+    predicted = [
+        (
+            found["model"],
+            {
+                "ls": style,
+                "lw": LINE["model"],
+                "color": COLOURS[2],
+                "label": f"Stokes-Einstein {celsius:.0f} °C, same $c$",
+            },
+        )
+        for (celsius, found), style in zip(
+            models.items(), (":", (0, (1, 3))), strict=True
+        )
+    ]
+    points = {"ls": "none", "ms": 4, "capsize": 2, "color": COLOURS[0]}
+    with figure_style():
+        fig, (top, rest, each) = data_panels(2.4, 1.25, 2.4, legend=7)
+        rest.sharex(top)
+        bars = top.errorbar(
+            tau_ms,
+            result.msd,
+            yerr=result.msd_err,
+            marker="o",
+            label=f"MSD, {result.tracks} tracks, 1 sd bootstrap",
+            **points,
+        )
+        role(bars, "processed")
+        role(_straight(top, end, lambda t: 4e-3 * d * t + c, **fitted), "simulated")
         line = _straight(
             top,
             end,
-            lambda t, m=found["model"]: 4e-3 * m * t + c,
-            ls=style,
-            color=COLOURS[2],
-            label=f"Stokes-Einstein {celsius:.0f} °C, same c",
+            lambda t: 4e-3 * origin * t,
+            ls="-.",
+            lw=LINE["model"],
+            color=COLOURS[3],
+            label=f"line through 0 (random-walks lesson):\n$D$ = {origin:.3f} µm²/s",
         )
         role(line, "simulated")
-    top.set_ylabel("MSD [µm²]")
-    top.set_title("Drift-corrected MSD", fontsize=10)
-    top.set_ylim(-0.08, 1.3)  # room for the legend above the data
-    top.legend(fontsize=6, loc="upper left")
-    bottom.axhline(0, color="0.4", lw=0.8)
-    role(
-        bottom.errorbar(
-            tau_ms,
-            result.msd - (4 * d * result.tau + c),
-            yerr=result.msd_err,
-            ls="none",
-            marker="o",
-            ms=4,
-            capsize=2,
-            color=COLOURS[0],
-        ),
-        RESIDUAL,
-    )
-    bottom.set_xlim(0, end)
-    bottom.set_xlabel("lag time τ [ms]")
-    bottom.set_ylabel("residual [µm²]")
-    bottom.set_title("Residual: measured minus line", fontsize=10)
-    bars = right.errorbar(
-        tau_ms[1:],
-        local[0],
-        yerr=local[1],
-        ls="none",
-        marker="s",
-        ms=4,
-        capsize=2,
-        color=COLOURS[0],
-        label="from each increase, 1 sd bootstrap",
-    )
-    role(bars, "processed")
-    role(right.axhline(d, ls="--", color=COLOURS[1], label="line 4Dτ + c"), "simulated")
-    for (celsius, found), style in zip(models.items(), (":", (0, (1, 3))), strict=True):
+        for model, look in predicted:
+            line = _straight(top, end, lambda t, m=model: 4e-3 * m * t + c, **look)
+            role(line, "simulated")
+        top.set_ylabel("MSD [µm²]")
+        top.set_title("Drift-corrected MSD")
+        top.set_ylim(-0.08, 0.86)
+        rest.axhline(0, color=MUTED, lw=LINE["axis"])
         role(
-            right.axhline(
-                found["model"],
-                ls=style,
-                color=COLOURS[2],
-                label=f"Stokes-Einstein {celsius:.0f} °C",
+            rest.errorbar(
+                tau_ms,
+                result.msd - (4 * d * result.tau + c),
+                yerr=result.msd_err,
+                marker="o",
+                **points,
             ),
-            "simulated",
+            RESIDUAL,
         )
-    right.set_ylim(0.3, 0.52)
-    right.set_xlabel("lag time τ [ms]")
-    right.set_ylabel("D [µm²/s]")
-    right.set_title("D from each increase", fontsize=10)
-    right.legend(fontsize=6, loc="lower right")
-    return fig
+        rest.set_xlim(0, end)
+        rest.set_xlabel("lag time $\\tau$ [ms]")
+        rest.set_ylabel("residual\n[µm²]")
+        rest.set_title("Residual: measured minus line")
+        bars = each.errorbar(
+            tau_ms[1:],
+            local[0],
+            yerr=local[1],
+            marker="s",
+            label="$D$ from each increase, 1 sd bootstrap",
+            **points,
+        )
+        role(bars, "processed")
+        role(each.axhline(d, **fitted), "simulated")
+        for model, look in predicted:
+            role(each.axhline(model, **look), "simulated")
+        each.set_ylim(0.3, 0.52)
+        each.set_xlabel("lag time $\\tau$ [ms]")
+        each.set_ylabel("$D$ [µm²/s]")
+        each.set_title("$D$ from each increase")
+        legend_below(fig, (top, each))
+    return finish(fig)
 
 
 def draw_steps(result: Analysis) -> Figure:
     """The one-frame steps after the drift against the Gaussian of their
     measured variance, on a log scale."""
-    fig, ax = plt.subplots(figsize=(4.6, 3.2), constrained_layout=True)
     values = result.steps.ravel()
     sigma = float(np.sqrt(np.mean(values**2)))
     reach = 1.1 * SEARCH_RANGE * MICRONS_PER_PIXEL
     edges = np.linspace(-reach, reach, 67)
-    *_, bars = ax.hist(
-        values,
-        bins=edges,
-        density=True,
-        color=COLOURS[0],
-        alpha=0.6,
-        label=f"x and y steps, {values.size:,}",
-    )
-    for bar in bars:
-        role(bar, "processed")
-    grid = np.linspace(-reach, reach, 201)
-    (gaussian,) = ax.plot(
-        grid,
-        np.exp(-0.5 * (grid / sigma) ** 2) / (sigma * np.sqrt(2 * np.pi)),
-        "--",
-        color=COLOURS[1],
-        label=f"Gaussian of the same rms, {sigma:.3f} µm",
-    )
-    role(gaussian, "simulated")
-    ax.set_yscale("log")
-    ax.set_ylim(1e-3, 10)
-    ax.set_xlabel("displacement in one frame [µm]")
-    ax.set_ylabel("probability density [1/µm]")
-    ax.set_title("One-frame steps after the drift (log scale)", fontsize=10)
-    ax.legend(fontsize=6.5, loc="upper left")
-    return fig
+    with figure_style():
+        fig, (ax,) = data_panels(2.9, legend=2)
+        *_, bars = ax.hist(
+            values,
+            bins=edges,
+            density=True,
+            color=COLOURS[0],
+            alpha=0.6,
+            label=f"$x$ and $y$ steps, {values.size:,}",
+        )
+        for bar in bars:
+            role(bar, "processed")
+        grid = np.linspace(-reach, reach, 201)
+        (gaussian,) = ax.plot(
+            grid,
+            np.exp(-0.5 * (grid / sigma) ** 2) / (sigma * np.sqrt(2 * np.pi)),
+            "--",
+            color=COLOURS[1],
+            label=f"Gaussian of the same rms, {sigma:.3f} µm",
+        )
+        role(gaussian, "simulated")
+        ax.set_yscale("log")
+        ax.set_ylim(1e-3, 10)
+        ax.set_xlabel("displacement in one frame [µm]")
+        ax.set_ylabel("probability density [1/µm]")
+        ax.set_title("One-frame steps after the drift\n(log scale)")
+        legend_below(fig, (ax,))
+    return finish(fig)
 
 
 # The exercises.
@@ -797,9 +779,13 @@ def run() -> Experiment:
     # The camera model against the short lags: with the measured intercept,
     # blur and noise fix the covariance of successive steps.
     variance = result.msd[0] / 2  # per coordinate
-    predicted = -result.intercept / 4 / variance
+    covariance = -result.intercept / 4
+    predicted = covariance / variance
+    # The variance the formula itself gives one step, from the fitted line.
+    line_variance = (4 * result.diffusion * FRAME_TIME + result.intercept) / 2
     experiment.number("rho-measured", result.step_correlation, "+.2f")
     experiment.number("rho-predicted", predicted, "+.2f")
+    experiment.number("rho-formula", covariance / line_variance, "+.2f")
     experiment.number("blur-floor", -4 * result.diffusion * FRAME_TIME / 3, ".3f")
     experiment.number("kurtosis", result.excess_kurtosis, ".1f")
     experiment.number("spread", result.track_spread, ".2f")

@@ -106,6 +106,25 @@ its force. A potential that is only truncated would jump there, and every
 crossing would add a small error to the energy that the time step cannot
 remove.
 
+```{python}
+#| label: fig-potential
+#| echo: false
+#| fig-cap: "The full Lennard-Jones potential and the shifted-force one of the simulation. Above: both push the particles apart at short distance and pull them together further out, with a well between; the shift makes the well a little shallower. Below, enlarged: at the cut-off the full potential has not reached zero, and the shifted one arrives there at zero and without a slope."
+#| fig-alt: "Two panels of the potential energy of a pair in units of epsilon against the distance in units of sigma, each with a solid line for the full Lennard-Jones potential, a dashed line for the shifted-force one, and a vertical dotted line at the cut-off. Above, both lines fall steeply to a well just beyond one sigma and rise slowly back towards zero, the dashed one slightly higher. Below, an enlargement: the solid line crosses the cut-off below zero and still rising, while the dashed line flattens out to zero exactly at the cut-off and stays there."
+#| fig-status: simulated
+result.show("fig-potential")
+```
+
+```{python}
+#| echo: false
+source_link(experiment.draw_potential, figure=True)
+```
+
+The curves are drawn from the functions the program computes the forces with.
+The slope of the dashed curve, with its sign turned, is the force between two
+particles: strong repulsion on the left of the minimum, a weak pull on its
+right.
+
 ### Velocity Verlet
 
 The integrator of the mechanics course that keeps the energy best is velocity

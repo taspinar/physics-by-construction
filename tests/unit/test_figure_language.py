@@ -146,7 +146,8 @@ def test_the_rollout_is_the_approved_list_and_opts_in():
     # batch B08 (Issue #741) the three astrophysics and materials figures it
     # redrew,
     # batch B09 (Issue #742) the five reasoning and autonomous-research
-    # figures it redrew.
+    # figures it redrew, batch C1 (Issue #791) the four mechanics figures it
+    # redrew and the pair potential it added.
     import inspect
 
     from pbc.figure_audit import (
@@ -158,11 +159,13 @@ def test_the_rollout_is_the_approved_list_and_opts_in():
         ROLLOUT_F160_B07,
         ROLLOUT_F160_B08,
         ROLLOUT_F160_B09,
+        ROLLOUT_F160_C1,
         ROLLOUT_LIST_B_AND_TYPES,
         SAMPLES,
     )
 
-    assert len(ROLLOUT) == len(set(ROLLOUT)) == 28 + 88 + 10 + 4 + 3 + 1 + 6 + 2 + 3 + 5
+    batches = 10 + 4 + 3 + 1 + 6 + 2 + 3 + 5 + 5
+    assert len(ROLLOUT) == len(set(ROLLOUT)) == 28 + 88 + batches
     assert len(ROLLOUT_LIST_B_AND_TYPES) == 88
     assert len(ROLLOUT_F160_B01) == 10
     assert len(ROLLOUT_F160_B04) == 4
@@ -172,6 +175,7 @@ def test_the_rollout_is_the_approved_list_and_opts_in():
     assert len(ROLLOUT_F160_B07) == 2
     assert len(ROLLOUT_F160_B08) == 3
     assert len(ROLLOUT_F160_B09) == 5
+    assert len(ROLLOUT_F160_C1) == 5
     labels = {label for _, label in ROLLOUT_LIST_B_AND_TYPES}
     assert {"fig-drift", "fig-solar-system", "fig-limit-cycle"} <= labels
     assert "fig-airy-rayleigh" in labels

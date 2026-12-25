@@ -168,13 +168,25 @@ $\gamma$ the peak is at $\omega_0$ to a good approximation, with the height
 $Q F_0/k$.
 
 Power is what the system absorbs: on the average the drag takes
-$\tfrac12 b\,\Omega^2 A^2$, which is proportional to $A^2\Omega^2$. For weak
-damping the power falls to half its peak value at $\Omega \approx \omega_0 \pm
-\gamma$, so the full width at half power is
+$\tfrac12 b\,\Omega^2 A^2$. In terms of the driving frequency,
+
+$$
+A^2\Omega^2 \propto
+\frac{\Omega^2}{(\omega_0^2 - \Omega^2)^2 + 4\gamma^2\Omega^2} .
+$$
+
+Divide above and below by $\Omega^2$: only the first term of the denominator,
+$(\omega_0^2 - \Omega^2)^2/\Omega^2$, still depends on the frequency, and it
+vanishes at $\Omega = \omega_0$. So the power peaks exactly at the natural
+frequency, not at the peak $\Omega_r$ of the amplitude. It is half of its
+peak where the two terms are equal, $|\omega_0^2 - \Omega^2| = 2\gamma\Omega$,
+which has the positive solutions
+$\Omega_\pm = \sqrt{\omega_0^2 + \gamma^2} \pm \gamma$. Their distance, the
+full width at half power, holds for any damping:
 
 ::: {.equation-pair}
 $$
-\Delta\omega \approx 2\gamma = \frac{b}{m},
+\Delta\omega = 2\gamma = \frac{b}{m},
 $$
 
 $$
@@ -182,8 +194,8 @@ Q = \frac{\omega_0}{\Delta\omega}.
 $$
 :::
 
-The quality factor is thus also the sharpness of the resonance: the peak
-frequency divided by its width. A tuner with a large $Q$ separates stations that
+The quality factor is thus also the sharpness of the resonance: the frequency
+$\omega_0$ at which the power peaks, divided by the width of that power peak. A tuner with a large $Q$ separates stations that
 are close in frequency and takes a long time to settle on one.
 
 ### The transient
@@ -379,8 +391,8 @@ the phase.
 ```{python}
 #| label: fig-resonance-curve
 #| echo: false
-#| fig-cap: "The resonance curve of the driven oscillator: the amplitude of the steady state against the driving frequency. The markers are the simulation, the line is the closed form; they agree. The curve rises from the static displacement, peaks a little below the natural frequency, and falls away."
-#| fig-alt: "Plot of amplitude in metres against driving frequency in radians per second. A solid smooth line rises from a low value on the left to a sharp peak near the middle, then falls to small values on the right. Round markers from the simulation lie on the line at every frequency. A vertical dotted line marks the natural frequency, just to the right of the peak."
+#| fig-cap: "The resonance curve of the driven oscillator: above, the amplitude of the steady state against the driving frequency. The markers are the simulation, the line is the closed form; they agree. The curve rises from the static displacement, peaks a little below the natural frequency, and falls away. Below, the phase lag of the motion behind the force: small for a slow drive, a quarter of a turn at the natural frequency, and towards half a turn for a fast one."
+#| fig-alt: "Two panels over the driving frequency in radians per second. Above, the amplitude in metres: a solid smooth line rises from a low value on the left to a sharp peak near the middle, then falls to small values on the right. Below, the phase lag in radians: the line starts near zero, climbs steeply around the peak, and levels off towards half a turn. Round markers from the simulation lie on both lines at every frequency. A vertical dotted line through both panels marks the natural frequency, just to the right of the amplitude peak; below, it meets the curve where a horizontal dotted line marks a quarter of a turn."
 #| fig-status: simulated
 result.show("fig-resonance-curve")
 ```
@@ -392,7 +404,14 @@ source_link(experiment.draw_resonance_curve, figure=True)
 
 The figure is the table in full: the markers are the simulation at all
 frequencies, the line the closed form. The peak is within a few per cent of the
-natural frequency and its height is far above the static displacement.
+natural frequency and its height is far above the static displacement. The
+phase answers the other half of the question: the delay passes a
+quarter of a turn at the natural frequency itself, a little to the right of the
+amplitude peak. Between the two frequencies of half power,
+$|\omega_0^2 - \Omega^2| = 2\gamma\Omega$ makes $\tan\delta = \pm 1$, so within
+the width of the peak the delay turns from an eighth to three eighths of a
+turn. Only well away from the peak is it almost nothing, below, or almost half
+a turn, above.
 
 ### Peak, width, and quality factor
 
@@ -466,10 +485,10 @@ the time it takes to reach it are bought together.
 - The peak height and position are read at the sampling of the frequencies, so
   they are accurate to the spacing of the samples, and the width by linear
   interpolation between them.
-- The width of the power curve is $b/m$ at any damping, but its half-power
-  points lie at $\omega_0 \pm \gamma$, and the peak of the amplitude near
-  $\omega_0$, only for weak damping; for strong damping the amplitude may have
-  no peak.
+- The power peaks at $\omega_0$ with the width $b/m$ at any damping, but its
+  half-power points lie at $\omega_0 \pm \gamma$, and the peak of the amplitude
+  near $\omega_0$, only for weak damping; for strong damping the amplitude may
+  have no peak.
 - The closed form of the transient is for damping below the critical value. The
   steady state, and the simulation, do not depend on that.
 - The settling time is read for two cases and for a bound of one per cent; it is
