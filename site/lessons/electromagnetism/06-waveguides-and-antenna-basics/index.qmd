@@ -439,8 +439,8 @@ excerpt(experiment.two_elements)
 ```{python}
 #| label: fig-dipole-patterns
 #| echo: false
-#| fig-cap: "Left: the patterns built from short current elements lie on the analytic patterns of the half-wave and the short dipole, which radiate most across the wire and nothing along it. Right: two wires fed in phase radiate across the line joining them, fed in antiphase along it."
-#| fig-alt: "Two polar plots. Left: two figure-eight patterns with nulls along the wire, the half-wave one slightly narrower than the short one, each a line with markers of the superposition on it. Right: a figure eight with lobes perpendicular to the line joining the two wires, solid, and another with lobes along that line, dash-dotted."
+#| fig-cap: "Top: the patterns built from short current elements lie on the analytic patterns of the half-wave and the short dipole, which radiate most across the wire and nothing along it. Bottom: two wires fed in phase radiate across the line joining them, fed in antiphase along it."
+#| fig-alt: "Two polar plots, one above the other. Top: two figure-eight patterns with nulls along the wire, the half-wave one slightly narrower than the short one, each a line with markers of the superposition on it. Bottom: a figure eight with lobes perpendicular to the line joining the two wires, solid, and another with lobes along that line, dash-dotted."
 #| fig-status: simulated
 result.show("fig-dipole-patterns")
 ```
@@ -589,6 +589,40 @@ result.table("evanescent")
 Within a few centimetres the field is gone: below the cut-off, a guide is an
 excellent shield, and a hole in a metal box much smaller than half a
 wavelength leaks very little.
+:::
+:::
+
+::: {.exercise}
+**A pair that sends one way.** In the example the two wires stood half a
+wavelength apart, and each pattern was the same on both sides. Now put them a
+quarter of a wavelength apart, with equal currents, and feed the second one a
+quarter of a period after the first. Compute the array factor along the line
+that joins them, in both directions, and across it. Which way does the pair
+send, and which way does it stay silent?
+
+::: {.hint}
+Add two delays for each direction: the one of the feed, and the one of the
+path, which changes its sign when the direction is turned round.
+:::
+
+::: {.solution}
+```{python}
+#| echo: false
+excerpt(experiment.one_way_pair, lines=(1, 11), digest="7e81410ffa4a")
+```
+
+```{python}
+#| echo: false
+result.table("one-way-pair")
+```
+
+From the first element towards the second, the wave of the first has a
+quarter of a wavelength to travel, and arrives just as the second starts: the
+delay of the feed and that of the path cancel, and the two fields add. The
+other way both delays count the same way, half a period together, and the
+fields cancel. Across the line only the delay of the feed is left, a quarter
+of a period. The elements are the same as before; their spacing and their
+phases alone turn a two-sided pattern into a one-sided one.
 :::
 :::
 

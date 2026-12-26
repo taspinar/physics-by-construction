@@ -253,7 +253,7 @@ stencils' check compares it with the least-squares one.
 #| label: fig-wake-keyframes
 #| echo: false
 #| fig-cap: "Half a shedding period of the measured wake: the shear layer of each sign rolls up in turn, and the frame half a period on is close to the first reflected about the axis with the colours swapped. On average the flow recirculates behind the cylinder and closes about two diameters downstream."
-#| fig-alt: "Four panels over the near wake, each with a grey L-shaped region at the left for the cylinder and its shadows. Three panels show vorticity in false colour at three times: a band of one colour above the axis and one of the other colour below it leave the grey region; at the first time the lower band curls up near a probe marker, at the last time the upper band does, and the middle time lies between. The fourth panel shows the mean streamwise velocity with streamlines that pass around a pale region of slow and reversed flow behind the grey region, and a dashed vertical line where that region ends."
+#| fig-alt: "Four panels over the near wake, one under the other, each with a grey L-shaped region at the left for the cylinder and its shadows. The upper three show vorticity in false colour at three times: a band of one colour above the axis and one of the other colour below it leave the grey region; at the first time the lower band curls up near a probe marker, at the last time the upper band does, and the middle time lies between. The lowest panel shows the mean streamwise velocity with streamlines that pass around a pale region of slow and reversed flow behind the grey region, and a dashed vertical line where that region ends."
 #| fig-status: processed
 #| fig-dataset: piv-cylinder-wake
 #| fig-artifact: processed-measured
@@ -266,8 +266,9 @@ source_link(experiment.draw_wake_keyframes, figure=True)
 ```
 
 The three frames lie a quarter period apart, from the first committed frame
-to half a period later; the grey points are the mask and the points whose stencil
-touches it. The fourth panel is the time mean over all the frames of the record, with the
+to half a period later, frames `{python} result["keyframes"]` of the record;
+the grey points are the mask and the points whose stencil touches it. The
+fourth panel is the time mean over all the frames of the record, with the
 streamlines of the mean field; no single frame looks like it.
 
 ```{python}
@@ -345,7 +346,7 @@ The same frame with both stencils:
 #| label: fig-vorticity-stencils
 #| echo: false
 #| fig-cap: "The same measured frame gives a sharper but noisier vorticity with the central stencil and a smoother, weaker one with the least-squares stencil: the stencil is part of what the picture shows."
-#| fig-alt: "Two panels of vorticity in false colour over the near wake, a grey L-shaped region at the left marking the cylinder and its shadows. Two thin bands of opposite sign leave the grey region to the right and curl up a little downstream. In the left panel the bands are thin and speckled; in the right panel the same bands are wider, paler, and smoother, and the grey border is wider."
+#| fig-alt: "Two panels of vorticity in false colour over the near wake, one under the other, a grey L-shaped region at the left marking the cylinder and its shadows. Two thin bands of opposite sign leave the grey region to the right and curl up a little downstream. In the upper panel the bands are thin and speckled; in the lower panel the same bands are wider, paler, and smoother, and the grey border is wider."
 #| fig-status: processed
 #| fig-dataset: piv-cylinder-wake
 #| fig-artifact: processed-measured
@@ -384,7 +385,7 @@ The rest of the lab uses the central stencil.
 #| label: fig-shedding
 #| echo: false
 #| fig-cap: "On the wake axis two diameters behind the cylinder, the cross-stream velocity oscillates at the published shedding frequency and the streamwise velocity at twice it, as a street of alternating vortices predicts."
-#| fig-alt: "Two panels. Left: the cross-stream velocity against time over a few seconds, a noisy grey trace and a smooth blue band-passed curve through it, oscillating regularly about zero. Right: power spectral density on a log scale against frequency, a solid curve with a tall narrow peak at a dotted vertical line, and a dashed curve with a smaller peak at a dash-dotted line at twice that frequency and a rise at the lowest frequencies."
+#| fig-alt: "Two panels, one under the other. Top: the cross-stream velocity against time over a few seconds, a noisy grey trace and a smooth blue band-passed curve through it, oscillating regularly about zero. Bottom: power spectral density on a log scale against frequency, a solid curve with a tall narrow peak at a dotted vertical line, and a dashed curve with a smaller peak at a dash-dotted line at twice that frequency and a rise at the lowest frequencies."
 #| fig-status: processed
 #| fig-dataset: piv-cylinder-wake
 #| fig-artifact: processed-measured
@@ -500,7 +501,7 @@ result.table("hot-wire")
 #| label: fig-strouhal
 #| echo: false
 #| fig-cap: "The hot-wire Strouhal numbers sort by cylinder, not by Reynolds number: the wider the cylinder in the same channel, the higher St, as blockage predicts in kind; the continuity correction overshoots and reverses the order."
-#| fig-alt: "Two panels. Left: Strouhal number against Reynolds number on a log axis; a dash-dotted curve rises at low Reynolds numbers, a dashed curve continues it higher and flattens, one diamond lies below the dashed curve, and ten markers of three shapes lie further right and higher, scattered without a trend. Right: Strouhal number against blockage; filled markers at three blockages rise with a dotted straight line, and open markers at the same blockages lie lower and fall from left to right."
+#| fig-alt: "Two panels, one under the other. Top: Strouhal number against Reynolds number on a log axis; a dash-dotted curve rises at low Reynolds numbers, a dashed curve continues it higher and flattens, one diamond lies below the dashed curve, and ten markers of three shapes lie further right and higher, scattered without a trend. Bottom: Strouhal number against blockage; filled markers at three blockages rise with a dotted straight line, and open markers at the same blockages lie lower and fall from left to right."
 #| fig-status: processed
 #| fig-dataset: ost-hotwire-cylinder-wakes
 #| fig-artifact: processed-measured
@@ -512,7 +513,9 @@ result.show("fig-strouhal")
 source_link(experiment.draw_strouhal, figure=True)
 ```
 
-The error bars are ±`{python} result["hw-error"]` per cent per run, the
+The filled markers are the hot wire's runs, one shape per cylinder; the two
+curves are Roshko's fits, of the stable and of the irregular range. The
+error bars are ±`{python} result["hw-error"]` per cent per run, the
 spread that the dataset's notes report between sixteen-second segments of the
 full records, larger than the scatter of four blocks within the sample (at
 most `{python} result["hw-block-high"]` Hz). The PIV point carries the

@@ -169,7 +169,7 @@ def draw_packet(grid: Line, run, exact) -> Figure:
             )
             peak = np.argmax(np.abs(psi))
             ax.annotate(
-                f"t = {t:g}",
+                f"$t$ = {t:g}",
                 (grid.x[peak], np.abs(psi[peak]) ** 2),
                 textcoords="offset points",
                 # Right of the peak: above it, at this size, the label lay on
@@ -182,9 +182,11 @@ def draw_packet(grid: Line, run, exact) -> Figure:
             )
         ax.set_xlim(-20, 25)
         ax.set_ylim(0, 0.46)
-        ax.set_xlabel("position x (units with hbar = m = 1)")
+        ax.set_xlabel(r"position $x$ (units with $\hbar = m = 1$)")
         ax.set_ylabel(
-            r"probability density $|\psi|^2$" "\n(per unit length,\nhbar = m = 1)"
+            r"probability density $|\psi|^2$"
+            "\n(per unit length,\n"
+            r"$\hbar = m = 1$)"
         )
         ax.legend(loc="upper right")
     return finish(fig)
@@ -236,7 +238,9 @@ def draw_convergence(spacings, errors) -> Figure:
         reference_slope(ax, h[::-1], errors[-1], 2)
         ax.xaxis.set_minor_formatter(NullFormatter())
         ax.set_xticks(h, [f"{v:g}" for v in h])
-        ax.set_xlabel("spacing h, with time step 0.2 h\n(units with hbar = m = 1)")
+        ax.set_xlabel(
+            "spacing $h$, with time step 0.2 $h$\n" r"(units with $\hbar = m = 1$)"
+        )
         ax.set_ylabel(r"largest error of $\psi$")
         ax.legend(loc="upper left")
     return finish(fig)
@@ -316,7 +320,7 @@ def draw_dispersion(grid: Line, rows) -> Figure:
             label="measured modes",
         )
         ax.set_ylim(0, 1.2 * grid_energy(np.pi / grid.h, grid.h))
-        ax.set_xlabel("wavenumber k (units with hbar = m = 1)")
+        ax.set_xlabel(r"wavenumber $k$ (units with $\hbar = m = 1$)")
         ax.set_ylabel(r"angular frequency $\omega$")
         # Four entries: under the plot, in one column.
         fig.legend(loc="outside lower center", ncols=1)

@@ -135,3 +135,19 @@ def test_the_decision_meets_each_requirement_of_the_brief(results):
     assert float(numbers["met-share"]) < 1.0
     # At the band edges the ideal null still meets the depth.
     assert float(numbers["edge-null"]) <= -depth
+
+
+def test_the_tracking_table_shows_an_update_without_a_null(results):
+    # F160 row EM9-7.4: every twelfth update alone never showed one.
+    _, found = results
+    rows = found["tables"]["tracking"]["rows"]
+    skipped = [row for row in rows if row[2] == "no"]
+
+    assert len(skipped) == 1
+    ((_, direction, _, _, level),) = skipped
+    numbers = found["numbers"]
+    assert float(numbers["window-low"]) <= float(direction)
+    assert float(direction) <= float(numbers["window-high"])
+    assert float(level) > -30.0
+    times = [float(row[0]) for row in rows]
+    assert times == sorted(times)

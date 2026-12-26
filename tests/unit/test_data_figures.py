@@ -8,6 +8,7 @@ import inspect
 import matplotlib.pyplot as plt
 import numpy as np
 import pytest
+from matplotlib.collections import PathCollection
 from matplotlib.text import Text
 
 from pbc.authoring.design import CONTROL_CONTRAST
@@ -62,6 +63,74 @@ def test_a_data_figure_is_legible_on_a_phone(drawings, key):
     assert columns == {0}
     assert all(ax.get_subplotspec().get_gridspec().ncols == 1 for ax in figure.axes)
     assert label_collisions(figure) == []
+
+
+# Points inside a panel's range of x and outside its range of y, by figure,
+# panel, and the start of the series' name, with the most there may be. Every
+# other point of a data figure is in view.
+CUT = {
+    # The Gaussian falls through the floor of a logarithmic axis.
+    ("fig-steps", 0, "Gaussian of the same rms"): 100,
+    # Single cadences of 4,819 above 1.002, cut on the published page as well.
+    ("fig-transit-fit", 0, "cadences, normalised"): 4,
+    # The catalogue writes an inward pull of the gas as a negative speed.
+    ("fig-mass-models", 0, "gas (SPARC)"): 6,
+    # The first rows, before the load, a little below zero stress.
+    ("fig-elastic-regime", 0, "measured first tension"): 2,
+    # The panel keeps the start of the lag; fig-stress-strain shows the rest.
+    ("fig-unloading", 1, ""): 249,
+    # The dark rings of one disk fall through the floor of a logarithmic axis.
+    ("fig-halo-model", 0, "one disk of the mean diameter (Airy)"): 14,
+    # The circles of the chart's own grid, of which the panel shows the centre.
+    ("fig-smith-chart", 0, ""): 165,
+    # The enlarged part keeps the starts of the sweeps; the panel above shows all.
+    ("fig-smith-chart", 1, ""): 32,
+    ("fig-smith-chart", 1, "fitted T networks"): 20,
+    # Roshko's fit below Re = 62, away from the measurements; so before C3 too.
+    ("fig-strouhal", 0, "Roshko, stable"): 6,
+}
+
+
+def _cut(figure, label):
+    """The number of points of each series outside its panel's range of y; of
+    the series without a name, the largest number."""
+    found = {}
+    for index, ax in enumerate(figure.axes):
+        series = [
+            (line.get_label(), *line.get_data(orig=False))
+            for line in ax.lines
+            if line.get_transform().contains_branch(ax.transData)
+        ]
+        series += [
+            (dots.get_label(), *np.ma.filled(dots.get_offsets().astype(float)).T)
+            for dots in ax.collections
+            if isinstance(dots, PathCollection)
+        ]
+        left, right = sorted(ax.get_xlim())
+        low, high = sorted(ax.get_ylim())
+        for name, x, y in series:
+            x, y = np.asarray(x, float), np.asarray(y, float)
+            if len(x) <= 2:  # a guide, or a line drawn from its two ends
+                continue
+            out = (x >= left) & (x <= right) & ((y < low) | (y > high))
+            if out.any():
+                name = "" if name.startswith("_") else name
+                key = label, index, name
+                found[key] = max(found.get(key, 0), int(out.sum()))
+    return found
+
+
+@pytest.mark.parametrize("key", DATA_FIGURES, ids=lambda key: key[1])
+def test_the_limits_of_a_data_figure_keep_its_points_in_view(drawings, key):
+    for (label, panel, name), count in _cut(drawings[key](), key[1]).items():
+        most = [
+            allowed
+            for (figure, index, start), allowed in CUT.items()
+            if (figure, index) == (label, panel)
+            and (name.startswith(start) if start else not name)
+        ]
+        assert most, f"{label}, panel {panel}, {name!r}: {count} points cut"
+        assert count <= most[0]
 
 
 @pytest.mark.parametrize("key", DATA_FIGURES, ids=lambda key: key[1])

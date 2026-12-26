@@ -108,17 +108,39 @@ Whether the expansion slows or speeds up today is measured by the
 
 Light emitted when the scale factor was $a$ arrives with its wavelength
 stretched by the same factor as every other length, so the **redshift** is
-$1 + z = 1/a$. Along its way the light crosses the **comoving distance**, the
-distance today between the source and us,
+$1 + z = 1/a$. In the time $\mathrm dt$ the light covers the length
+$c\,\mathrm dt$, which the expansion has stretched to $c\,\mathrm dt/a$ by
+today. With $\mathrm dt = \mathrm da/(aH)$ and $a = 1/(1 + z)$, one step back
+in time, $\mathrm dz$ further in redshift, adds
+
+$$
+\frac{c\,|\mathrm dt|}{a} = \frac{c\,|\mathrm da|}{a^2 H}
+= \frac{c\,\mathrm dz}{H} .
+$$
+
+The sum of these pieces is the **comoving distance**, the distance today
+between the source and us, and $H = H_0 E$ puts $E$ in the denominator:
 
 $$
 D_C = \frac{c}{H_0}\int_0^z \frac{\mathrm dz'}{E(z')} .
 $$
 
 Two observable distances follow from it through the **transverse comoving
-distance** $D_M$, with $D_M = D_C$ in a flat model and
-$\sinh$ or $\sin$ of $\sqrt{|\Omega_k|}\,D_C$ over $\sqrt{|\Omega_k|}$ in
-units of $c/H_0$ in an open or closed one:
+distance** $D_M$, which says how far apart two directions on the sky are at
+the distance of the source, today: two points a small angle $\theta$ apart
+are separated by $D_M\theta$. In units of $c/H_0$ it is
+
+$$
+D_M = \begin{cases}
+\sinh\bigl(\sqrt{\Omega_k}\,D_C\bigr)/\sqrt{\Omega_k}
+& \Omega_k > 0 \text{ (open)},\\
+D_C & \Omega_k = 0 \text{ (flat)},\\
+\sin\bigl(\sqrt{|\Omega_k|}\,D_C\bigr)/\sqrt{|\Omega_k|}
+& \Omega_k < 0 \text{ (closed)}.
+\end{cases}
+$$
+
+The two distances are:
 
 - the **luminosity distance** $D_L = (1 + z)\,D_M$, which gives the flux
   $L/(4\pi D_L^2)$ of a source of luminosity $L$: each photon loses energy to
@@ -278,8 +300,8 @@ result.table("distances")
 ```{python}
 #| label: fig-distances
 #| echo: false
-#| fig-cap: "The luminosity distances by quadrature lie on the analytic curves of the three solvable models; all models follow the Hubble law at low redshift and part from it, and from each other, beyond a redshift of a few tenths."
-#| fig-alt: "Log-log plot of the luminosity distance in Hubble distances against redshift. Three lines, the analytic matter-only, empty, and cosmological-constant relations, start together at low redshift and fan out upwards, the cosmological constant highest and matter only lowest; open markers from the quadrature sit on each line. Diamonds for the toy model lie between the empty and the matter-only lines at high redshift. A dotted line, the Hubble law, runs below all of them."
+#| fig-cap: "The luminosity distances by quadrature lie on the analytic curves of the three solvable models; divided by the Hubble law's distance, all models start near one at low redshift and part from the law, and from each other, beyond a redshift of a few tenths."
+#| fig-alt: "Log-log plot of the luminosity distance divided by that of the Hubble law, against redshift. Three lines, the analytic matter-only, empty, and cosmological-constant relations, start close together a little above one and fan out upwards, the cosmological constant highest and matter only lowest; open markers from the quadrature sit on each line. Diamonds for the toy model lie just above the empty line at first and between the empty and the matter-only lines at high redshift. A dotted horizontal line at one, the Hubble law, runs below all of them."
 #| fig-status: simulated
 result.show("fig-distances")
 ```

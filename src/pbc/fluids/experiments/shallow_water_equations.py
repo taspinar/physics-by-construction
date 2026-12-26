@@ -16,10 +16,20 @@ the figures and numbers of the page:
 import matplotlib.pyplot as plt
 import numpy as np
 from matplotlib.figure import Figure
+from matplotlib.patches import Rectangle
 
-from pbc.authoring import FIGURE_COLOURS
+from pbc.authoring import FIGURE_COLOURS, diagrams
 from pbc.experiment import Experiment, main
-from pbc.figure_language import LINE, figsize, figure_style, finish
+from pbc.figure_language import (
+    INK,
+    LINE,
+    MUTED,
+    RULE,
+    WIDTH,
+    figsize,
+    figure_style,
+    finish,
+)
 from pbc.fluids.finite_volume import (
     conservative_update,
     evolve,
@@ -118,6 +128,22 @@ def lake_run(experiment: Experiment) -> tuple[float, float]:
     return order, spurious[0]
 
 
+def lake_crossings() -> float:
+    """How often a long wave, moving at sqrt(g h) over the lake's own depth,
+    crosses the lake during its run."""
+    _, water, dx = lake(4000)
+    crossing = float(np.sum(dx / np.sqrt(GRAVITY * water[:, 0])))
+    return LAKE_TIME / crossing
+
+
+def lake_steps() -> int:
+    """The steps of the well-balanced lake on the finest grid."""
+    bed, water, dx = lake(lake_cells[-1])
+    fluxes, source = well_balanced(bed, dx, reflective)
+    run = evolve(water, dx, LAKE_TIME, fluxes, max_speed, COURANT, source)
+    return len(run.t) - 1
+
+
 def dam_profile(n: int):
     """The wet dam break run on ``n`` cells: the centres and the state."""
     x = centres(n, LENGTH)
@@ -193,25 +219,24 @@ def draw_dam_break() -> Figure:
         top.plot(
             fine,
             exact.depth(fine, DAM_TIME),
-            color=FIGURE_COLOURS[2],
+            color=FIGURE_COLOURS[0],
             linewidth=LINE["model"],
             label="exact",
         )
         top.plot(
             x,
             q[:, 0],
-            color=FIGURE_COLOURS[0],
+            color=FIGURE_COLOURS[1],
             linestyle="none",
             marker="o",
             markersize=2.5,
             label="HLL, 200 cells",
         )
         top.set_ylabel("depth (m)")
-        top.legend(loc="upper right")
         bottom.plot(
             fine,
             exact.velocity(fine, DAM_TIME),
-            color=FIGURE_COLOURS[2],
+            color=FIGURE_COLOURS[0],
             linewidth=LINE["model"],
             label="exact",
         )
@@ -220,16 +245,65 @@ def draw_dam_break() -> Figure:
             velocity(q),
             color=FIGURE_COLOURS[1],
             linestyle="none",
-            marker="s",
+            marker="o",
             markersize=2.5,
             label="HLL, 200 cells",
         )
         bottom.set_ylabel("velocity (m/s)")
         bottom.set_xlabel("position (m)")
-        # Inside, the lower panel's legend lay over the data at every
-        # corner: under the plot.
+        # The two entries stand for both panels: once, under the plot.
         fig.legend(*bottom.get_legend_handles_labels(), loc="outside lower center")
     return finish(fig)
+
+
+def draw_face_reconstruction() -> Figure:
+    """One face of a lake at rest, as a sketch: the beds of the two cells, the
+    flat surface, each cell's depth, and the two depths rebuilt over the
+    higher bed."""
+    left, right, surface = 0.75, 1.55, 3.1
+    higher = max(left, right)
+    half = 2.5
+
+    def depth(ax, x, bed, name, colour, ha):
+        """A depth from ``bed`` to the surface at ``x``, named beside it."""
+        ax.annotate(
+            "",
+            xy=(x, surface),
+            xytext=(x, bed),
+            arrowprops={
+                "arrowstyle": "<|-|>",
+                "color": colour,
+                "linewidth": LINE["model"],
+                "shrinkA": 0,
+                "shrinkB": 0,
+            },
+        )
+        away = 0.12 if ha == "left" else -0.12
+        ax.text(x + away, 0.5 * (bed + surface), name, color=colour, ha=ha, va="center")
+
+    with figure_style():
+        fig, ax = diagrams.canvas(WIDTH, 3.1, (-half, half), (-0.05, 3.75))
+        for x0, bed, name in ((-half, left, "$b_L$"), (0.0, right, "$b_R$")):
+            ax.add_patch(
+                Rectangle(
+                    (x0, 0), half, bed, facecolor=RULE, edgecolor="none", alpha=0.45
+                )
+            )
+            ax.text(x0 + half / 2, bed / 2, f"bed {name}", ha="center", va="center")
+        diagrams.line(
+            ax, [(-half, left), (0, left), (0, right), (half, right)], colour=INK
+        )
+        diagrams.line(ax, [(-half, surface), (half, surface)], colour=0, width=1.8)
+        # The height the depths of the face are rebuilt over.
+        diagrams.line(ax, [(-half, higher), (0, higher)], colour=MUTED, linestyle="--")
+        diagrams.line(ax, [(0, right), (0, surface)], colour=MUTED, linestyle=":")
+        depth(ax, -1.95, left, "$h_L$", FIGURE_COLOURS[0], "left")
+        depth(ax, 1.95, right, "$h_R$", FIGURE_COLOURS[0], "right")
+        depth(ax, -0.3, higher, "$h_L^*$", FIGURE_COLOURS[1], "right")
+        depth(ax, 0.3, higher, "$h_R^*$", FIGURE_COLOURS[1], "left")
+        ax.text(0, surface + 0.18, "face", color=MUTED, ha="center", va="bottom")
+        ax.text(-half, surface + 0.18, "surface", color=FIGURE_COLOURS[0], va="bottom")
+    return fig
 
 
 def dry_run(experiment: Experiment) -> float:
@@ -337,10 +411,13 @@ def run() -> Experiment:
     """Everything the lesson's page shows."""
     experiment = Experiment()
 
+    experiment.figure("fig-face-reconstruction", draw_face_reconstruction)
     order, worst = lake_run(experiment)
     experiment.number("lake-order", order, ".2f")
     experiment.number("lake-worst", worst, ".3f")
     experiment.number("still-bound", STILL_BOUND, ".0e")
+    experiment.number("lake-crossings", lake_crossings(), ".1f")
+    experiment.number("lake-steps", lake_steps(), "d")
 
     exact = dam_break(UPSTREAM, DOWNSTREAM)
     experiment.number("middle-depth", exact.middle, ".4f")

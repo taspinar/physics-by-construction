@@ -302,28 +302,60 @@ def pipes_for_a():
     return closed_length, open_length, check
 
 
-def plucked_in_the_middle():
-    """Exercise 3: a pulse in the middle of the open pipe; its two strongest
-    peaks and the distance of the nearest from the second resonance."""
-    cells = 160
+def largest_pressure(frequency, duration):
+    """The largest pressure in the closed pipe of the sweep, driven at its
+    closed end at ``frequency`` for ``duration``."""
+    cells = 40
     dx = LENGTH / cells
     dt = 0.5 * dx / SOUND
-    xs = grid(LENGTH, cells)
-    centred = solve(
-        triangle(xs, length=LENGTH, at=LENGTH / 2),
-        np.zeros_like(xs),
+    rest = np.zeros(cells + 1)
+    push = np.zeros(cells + 1)
+    push[-2] = 1e6  # as in the sweep, m / s^2
+    driven = solve(
+        rest,
+        rest,
         c=SOUND,
         dx=dx,
         dt=dt,
-        n_steps=round(0.4 / dt),
-        every=4,
+        n_steps=round(duration / dt),
+        every=5,
+        left="fixed",
+        right="free",
+        forcing=lambda t: push * np.cos(2 * np.pi * frequency * t),
     )
-    found = spectrum_peaks(
-        centred.u[:, round(0.17 * cells)], 4 * dt, count=2, floor=0.05
+    return np.max(np.abs(driven.u))
+
+
+def longer_drive(experiment: Experiment):
+    """Exercise 3: the height and the width at half height of the lowest
+    peak of the sweep for three durations of the drive; record the table."""
+    frequencies = np.arange(80.0, 136.0, 1.0)
+    rows = []
+    for duration in (0.1, 0.2, 0.4):
+        response = np.array([largest_pressure(f, duration) for f in frequencies])
+        top = int(np.argmax(response))
+        half = response[top] / 2
+        below = np.interp(half, response[: top + 1], frequencies[: top + 1])
+        above = np.interp(-half, -response[top:], frequencies[top:])
+        rows.append((duration, response[top], above - below, 4 / (np.pi * duration)))
+    first = rows[0][1]
+    rows = [(d, height / first, width, w) for d, height, width, w in rows]
+    for duration, height, width, expected in rows:
+        assert abs(height / (duration / 0.1) - 1.0) < 0.02
+        assert abs(width / expected - 1.0) < 0.1
+    experiment.table(
+        "longer-drive",
+        rows,
+        [
+            ("duration of the drive", "s", ".1f"),
+            ("height of the peak, in units of the first", "", ".2f"),
+            ("width at half height", "Hz", ".1f"),
+            ("4 / (πT)", "Hz", ".1f"),
+        ],
+        "The lowest peak of the sweep of the closed pipe, for three durations T "
+        "of the drive: its height, its width at half height, and the estimate of "
+        "the width from the oscillator without loss.",
     )
-    second = pipe_frequency(2, length=LENGTH, c=SOUND, closed_end=False)
-    nearest = float(np.min(np.abs(found - second)))
-    return found, second, nearest
 
 
 def run() -> Experiment:
@@ -362,15 +394,7 @@ def run() -> Experiment:
     experiment.number("open-length-cm", open_length * 100, ".1f")
     experiment.number("check", check, ".1f")
 
-    found, second, nearest = plucked_in_the_middle()
-    experiment.number("middle-peaks", ", ".join(f"{p:.1f}" for p in found))
-    experiment.number(
-        "open-first",
-        pipe_frequency(1, length=LENGTH, c=SOUND, closed_end=False),
-        ".1f",
-    )
-    experiment.number("second", second, ".1f")
-    experiment.number("nearest", nearest, ".0f")
+    longer_drive(experiment)
     return experiment
 
 

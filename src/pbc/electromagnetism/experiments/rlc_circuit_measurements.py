@@ -16,7 +16,6 @@ the numbers of the page:
 
 from functools import partial
 
-import matplotlib.pyplot as plt
 import numpy as np
 from matplotlib.figure import Figure
 from scipy.optimize import brentq
@@ -25,11 +24,11 @@ from pbc.data import SAMPLES_DIR
 from pbc.data.adapters import impedance_series
 from pbc.data.figure_provenance import RESIDUAL, FigureProvenance, role
 from pbc.data.fit import FitResult, fit_curve
-from pbc.data.plotting import COLOURS
+from pbc.data.plotting import COLOURS, data_panels, legend_below
 from pbc.data.reference.bayreuth_rlc import Spectrum, load
 from pbc.electromagnetism.circuits import CoilParallelCapacitor, impedance_peak
 from pbc.experiment import Experiment, main
-from pbc.figure_language import LINE, MUTED, direct_label, figsize, figure_style, finish
+from pbc.figure_language import INK, LINE, MUTED, direct_label, figure_style, finish
 
 DATASET = "bayreuth-rlc-impedance"
 # region: nominal
@@ -290,7 +289,7 @@ def band_sensitivity(
         columns=[
             ("samples fitted", "", "s"),
             ("samples", "", "d"),
-            ("1/(2 pi sqrt(LC))", "Hz", ".1f"),
+            ("1/(2π√(LC))", "Hz", ".1f"),
             ("R", "ohm", ".3f"),
             ("L", "mH", ".3f"),
             ("C", "uF", ".4f"),
@@ -311,14 +310,14 @@ def band_sensitivity(
 
 
 def _mark(ax, x: float, style: str, label: str, status: str) -> None:
-    role(ax.axvline(x, color="0.35", lw=0.9, ls=style, label=label), status)
+    role(ax.axvline(x, color=INK, lw=LINE["guide"], ls=style, label=label), status)
 
 
 def draw_impedance_fit(spectrum: Spectrum, result: FitResult) -> Figure:
     """The measured |Z| and phase against the circuit of the printed values
     and the fitted circuit, with the residuals of both: the measurement in
     the first Okabe-Ito colour as dots, the models apart in two more, dotted
-    and dashed; one legend for the three, the residuals named on the plot.
+    and dashed; one legend for the three below, the residuals named on the plot.
 
     The figure declares its provenance (``IMPEDANCE_FIT``, Issue #524): its
     status, the models it combines with the measurement, and its credit are
@@ -333,20 +332,16 @@ def draw_impedance_fit(spectrum: Spectrum, result: FitResult) -> Figure:
             "model, printed values": (NOMINAL, ":", COLOURS[2]),
             "model, fitted values": (circuit_of(result), "--", COLOURS[1]),
         }
-        fig, (top, middle, bottom) = plt.subplots(
-            3,
-            1,
-            figsize=figsize("measured"),
-            sharex=True,
-            gridspec_kw={"height_ratios": [1.6, 1.0, 1.0]},
-        )
+        fig, (top, middle, bottom) = data_panels(2.8, 1.9, 1.9, legend=4)
+        middle.sharex(top)
+        bottom.sharex(top)
         measured = {"color": COLOURS[0], "marker": "o", "ms": 3.2, "ls": "none"}
-        # One legend for the three series, above the plot; each entry kept
-        # narrow. The status is at the caption, not in it.
+        # One legend for the three series, below the figure; the status is at
+        # the caption, not in it.
         (points,) = top.loglog(
             modulus.x,
             modulus.y,
-            label="measured,\nno uncertainty\nper point given",
+            label="measured, no uncertainty\nper point given",
             **measured,
         )
         role(points, modulus.status)
@@ -388,26 +383,19 @@ def draw_impedance_fit(spectrum: Spectrum, result: FitResult) -> Figure:
                 np.abs(r[0]),
                 name.removeprefix("model, "),
                 colour,
-                offset=(2.0, 3.0),
+                offset=(2.0, 9.0 if "printed" in name else 3.0),
                 va="bottom",
             )
         middle.axhline(0, color=MUTED, lw=LINE["axis"])
-        top.set_ylabel("|Z| [ohm]")
+        top.set_ylabel("$|Z|$ [Ω]")
         top.set_title("Magnitude of the impedance,\ncoil parallel to a capacitor")
-        # Room above the peak (F170's limit, kept: F171 changes no limit).
-        top.set_ylim(top=5 * float(np.max(modulus.y)))
-        # At the language's size of type the legend would cover the peak, and
-        # the credit line takes the foot of the figure: the panel's legend
-        # goes above the plot and its title, in one column.
-        top.legend(
-            loc="lower center", bbox_to_anchor=(0.5, 1.28), ncols=1, labelspacing=0.3
-        )
-        middle.set_ylabel("phase of Z [deg]")
+        middle.set_ylabel("phase of $Z$ [°]")
         middle.set_title("Phase: inductive below the resonance,\ncapacitive above")
         bottom.set_yscale("log")
         bottom.set_ylabel("residual [%]")
         bottom.set_xlabel("frequency [Hz]")
-        bottom.set_title("Residual |Z_model / Z_measured - 1|")
+        bottom.set_title("Residual $|Z_{\\mathrm{model}}/Z_{\\mathrm{measured}} - 1|$")
+        legend_below(fig, (top,))
     return finish(fig, grid=True)
 
 
@@ -423,54 +411,46 @@ def draw_resonance_detail(
     assert modulus.x.size == int(window.sum())
     dense = np.linspace(1000, 2400, 500)
     z = tank.impedance(2 * np.pi * dense)
-    fig, (top, bottom) = plt.subplots(
-        2, 1, figsize=(6.4, 5.4), sharex=True, constrained_layout=True
-    )
-    style = {"color": COLOURS[0], "marker": "o", "ms": 4.5, "ls": "none"}
-    (points,) = top.plot(modulus.x, modulus.y, label="measured samples", **style)
-    role(points, modulus.status)
-    (line,) = top.plot(
-        dense,
-        np.abs(z),
-        "--",
-        color=COLOURS[1],
-        lw=1.4,
-        label="model, fitted values",
-    )
-    role(line, "simulated")
-    (points,) = bottom.plot(phase.x, phase.y, label="measured samples", **style)
-    role(points, phase.status)
-    (line,) = bottom.plot(
-        dense,
-        np.degrees(np.angle(z)),
-        "--",
-        color=COLOURS[1],
-        lw=1.4,
-        label="model, fitted values",
-    )
-    role(line, "simulated")
     marks = [
         (measured["peak-frequency"], "-", "highest measured sample", modulus.status),
-        (
-            hz(impedance_peak(tank)),
-            "--",
-            "largest |Z| of the model",
-            "simulated",
-        ),
+        (hz(impedance_peak(tank)), "--", "largest $|Z|$ of the model", "simulated"),
         (hz(tank.phase_zero_frequency), "-.", "phase zero of the model", "simulated"),
     ]
-    for x, line, label, status in marks:
-        _mark(top, x, line, label, status)
-        _mark(bottom, x, line, "_" + label, status)
-    bottom.axhline(0, color="0.5", lw=0.8)
-    top.set_ylabel("|Z| [ohm]")
-    top.set_title("Around the resonance: the sweep against the fitted model")
-    top.legend(fontsize=7.5, loc="upper right")
-    bottom.set_ylabel("phase of Z [deg]")
-    bottom.set_xlabel("frequency [Hz]")
-    bottom.set_title("Phase around the resonance")
-    bottom.legend(fontsize=7.5, loc="upper right")
-    return fig
+    with figure_style():
+        fig, (top, bottom) = data_panels(2.6, 2.4, legend=5)
+        bottom.sharex(top)
+        for ax, series, model in (
+            (top, modulus, np.abs(z)),
+            (bottom, phase, np.degrees(np.angle(z))),
+        ):
+            (points,) = ax.plot(
+                series.x,
+                series.y,
+                color=COLOURS[0],
+                marker="o",
+                ls="none",
+                label="measured samples",
+            )
+            role(points, series.status)
+            (line,) = ax.plot(
+                dense,
+                model,
+                "--",
+                color=COLOURS[1],
+                lw=LINE["model"],
+                label="model, fitted values",
+            )
+            role(line, "simulated")
+            for x, style, label, status in marks:
+                _mark(ax, x, style, label, status)
+        bottom.axhline(0, color=MUTED, lw=LINE["axis"])
+        top.set_ylabel("$|Z|$ [Ω]")
+        top.set_title("Around the resonance: the sweep\nagainst the fitted model")
+        bottom.set_ylabel("phase of $Z$ [°]")
+        bottom.set_xlabel("frequency [Hz]")
+        bottom.set_title("Phase around the resonance")
+        legend_below(fig, (top, bottom))
+    return finish(fig)
 
 
 def tank_exercise() -> None:

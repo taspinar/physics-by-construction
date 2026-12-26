@@ -16,6 +16,7 @@ from functools import partial
 import matplotlib.pyplot as plt
 import numpy as np
 from matplotlib.figure import Figure
+from matplotlib.ticker import FixedLocator, NullFormatter
 from scipy.constants import Julian_year, kilo, parsec
 from scipy.constants import c as C
 from scipy.optimize import minimize_scalar
@@ -66,6 +67,11 @@ HUBBLE_TIME = parsec * 1e6 / kilo / H0 / Julian_year / 1e9  # Gyr
 STYLES = list(
     zip(FIGURE_COLOURS, ("--", ":", "-.", "-"), ("o", "s", "^", "D"), strict=False)
 )
+
+
+def typeset(name: str) -> str:
+    """The name of a model as a figure writes it, with the symbol Λ."""
+    return name.replace("Lambda", "Λ")
 
 
 def bound(value, limit):
@@ -132,7 +138,13 @@ def draw_expansion(histories) -> Figure:
         for (name, _), history, (colour, style, _) in zip(
             MODELS.items(), histories, STYLES, strict=True
         ):
-            ax.plot(history.tau, history.a, color=colour, linestyle=style, label=name)
+            ax.plot(
+                history.tau,
+                history.a,
+                color=colour,
+                linestyle=style,
+                label=typeset(name),
+            )
         ax.axvline(0.0, color=MUTED, linewidth=LINE["guide"])
         ax.text(
             0.03,
@@ -143,8 +155,8 @@ def draw_expansion(histories) -> Figure:
             fontsize=TEXT["note"],
             color=MUTED,
         )
-        ax.set_xlabel("time from today (Hubble times 1/H0)")
-        ax.set_ylabel("scale factor a (1 today)")
+        ax.set_xlabel("time from today (Hubble times $1/H_0$)")
+        ax.set_ylabel("scale factor $a$ (1 today)")
         ax.set_ylim(0.0, 4.5)
         # Four entries: under the plot, in one column.
         fig.legend(loc="outside lower center", ncols=1)
@@ -217,8 +229,8 @@ def distances(experiment: Experiment):
 
 
 def draw_distances(curves) -> Figure:
-    """The luminosity distance against redshift, log-log: the quadrature as
-    markers, the analytic forms as lines."""
+    """The luminosity distance over the Hubble law's, against redshift, on log
+    axes: the quadrature as markers, the analytic forms as lines."""
     z = np.geomspace(redshifts[0], redshifts[-1], 200)
     lines = {
         EDS: (1 + z) * einstein_de_sitter_comoving(z),
@@ -233,30 +245,36 @@ def draw_distances(curves) -> Figure:
             if model in lines:
                 ax.loglog(
                     z,
-                    lines[model],
+                    lines[model] / z,
                     color=colour,
                     linestyle=style,
                     linewidth=LINE["guide"],
-                    label=f"{name}, analytic",
+                    label=f"{typeset(name)}, analytic",
                 )
             ax.loglog(
                 redshifts,
-                curves[model],
+                curves[model] / redshifts,
                 marker,
                 color=colour,
                 markerfacecolor="none",
-                label=f"{name}, quadrature",
+                label=f"{typeset(name)}, quadrature",
             )
-        ax.loglog(
-            z,
-            z,
+        ax.axhline(
+            1.0,
             color=MUTED,
             linestyle=(0, (1, 4)),
             linewidth=LINE["guide"],
-            label="Hubble law, D = cz/H0",
+            label="Hubble law, $D = cz/H_0$",
         )
-        ax.set_xlabel("redshift z")
-        ax.set_ylabel("luminosity distance (c/H0)")
+        for axis, ticks in (
+            (ax.xaxis, (0.1, 0.3, 1, 3, 10)),
+            (ax.yaxis, (1, 2, 3, 5, 10)),
+        ):
+            axis.set_major_locator(FixedLocator(ticks))
+            axis.set_major_formatter("{x:g}")
+            axis.set_minor_formatter(NullFormatter())
+        ax.set_xlabel("redshift $z$")
+        ax.set_ylabel("luminosity distance over\n$cz/H_0$ (dimensionless)")
         # Eight entries: under the plot, in one column.
         fig.legend(loc="outside lower center", ncols=1)
     return finish(fig)
@@ -327,8 +345,8 @@ def draw_angular(peaks) -> Figure:
                 markerfacecolor="none",
                 label=f"largest distance, {name}",
             )
-        ax.set_xlabel("redshift z")
-        ax.set_ylabel("angular diameter\ndistance (c/H0)")
+        ax.set_xlabel("redshift $z$")
+        ax.set_ylabel("angular diameter\ndistance ($c/H_0$)")
         # Four entries: under the plot, in one column.
         fig.legend(loc="outside lower center", ncols=1)
     return finish(fig)

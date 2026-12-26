@@ -141,6 +141,24 @@ states on the two sides of a face are equal, and the source cancels the flux
 difference to the last bit. The scheme is called well balanced. Its mass
 update is still a difference of fluxes, so the water's volume is conserved.
 
+```{python}
+#| label: fig-face-reconstruction
+#| echo: false
+#| fig-cap: "One face of a lake at rest. The two cells have different depths over their own beds; measured again from the higher of the two beds, the depths on the two sides of the face are equal, and nothing drives a flow through it."
+#| fig-alt: "Sketch of two neighbouring cells in section under one flat water surface, the bed of the left cell lower than the bed of the right one. Double arrows from bed to surface mark the depths: the longer h L in the left cell and the shorter h R in the right cell. A dashed line continues the height of the right bed into the left cell. Beside the dotted face between the cells two further double arrows, h L star and h R star, run from that height to the surface and are equally long."
+#| fig-status: conceptual
+result.show("fig-face-reconstruction")
+```
+
+```{python}
+#| echo: false
+source_link(experiment.draw_face_reconstruction, figure=True)
+```
+
+The sketch, with depths chosen for sight, shows why the rebuilt states of a
+lake at rest agree: here the right bed is the higher one, so $h_R^* = h_R$, and
+only the left depth is cut back.
+
 ### The dam break
 
 Still water of depth $h_u$ left of $x = 0$ and $h_d < h_u$ right of it, over a
@@ -157,6 +175,20 @@ problem of the system, has two waves:
   $$
   the velocity $u_m$ behind both waves, and the front speed
   $s = h_m u_m/(h_m - h_d)$.
+
+Why $u + 2c$ keeps its value follows from the two equations. Written with
+$h = c^2/g$ over a flat bed, mass becomes $2c_t + 2u\,c_x + c\,u_x = 0$ and
+momentum $u_t + u\,u_x + 2c\,c_x = 0$, and their sum is
+
+$$
+\left(\frac{\partial}{\partial t} + (u + c)\,\frac{\partial}{\partial x}\right)(u + 2c) = 0 .
+$$
+
+A path that moves at $u + c$ carries $u + 2c$ along unchanged. Every such path
+through the rarefaction starts in the still deep water, where $u = 0$ and
+$c = c_u$, so $u + 2c = 2c_u$ all through it. A point of the fan moves at
+$x/t = u - c$, the speed of the other wave; with $u = 2c_u - 2c$ that is
+$2c_u - 3c$, and solving for $c$ gives the depth above.
 
 Over a dry bed, $h_d = 0$, there is no shock: the rarefaction reaches all the
 way to a front at $x = 2c_u t$, where the depth goes to zero.
@@ -212,8 +244,8 @@ excerpt(shallow_water.dam_break)
 A lake with a flat surface one metre above the datum, over a bed with a
 smooth bump of [half a metre]{.given}, between two walls ten metres apart.
 The water is at rest and must stay so. It is run for
-[five seconds]{.given}, long enough for a wave to cross the lake several
-times, once with hydrostatic reconstruction and once with the pointwise bed
+[five seconds]{.given}, long enough for a wave to cross the lake
+`{python} result["lake-crossings"]` times, once with hydrostatic reconstruction and once with the pointwise bed
 source.
 
 ```{python}
@@ -398,8 +430,9 @@ which drives currents that look like flow, as the lake example measured.
 Round-off accumulates over the many steps of an hour.
 
 ::: {.feedback}
-Round-off stays at its level; the well-balanced run of the lake example kept
-the speeds below its bound over many crossings.
+Round-off stays far below that; in the well-balanced run of the lake example
+the speeds were still below its bound after all of its
+`{python} result["lake-steps"]` steps on the finest grid.
 :::
 :::
 :::

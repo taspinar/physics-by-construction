@@ -51,3 +51,15 @@ def test_the_degeneracy_map_lies_inside_its_axes():
     inside = (line.get_ydata() >= low) & (line.get_ydata() <= high)
     assert np.count_nonzero(inside) > len(inside) // 2
     plt.close(fig)
+
+
+def test_the_background_alone_is_biased_by_half_a_photon(results):
+    # Issue #792 (finding X2 of #785): chi squared weighs each pixel by its own
+    # estimate, which raises the fitted background by half a photon.
+    _, found = results
+    rows = {row[0]: float(row[1]) for row in found["tables"]["pulls-run"]["rows"]}
+
+    assert set(rows) == {"width", "separation", "amplitude", "background"}
+    assert rows.pop("background") == pytest.approx(3.0, abs=0.2)
+    assert all(abs(mean) < 0.13 for mean in rows.values())
+    assert float(found["numbers"]["background-shift"]) == pytest.approx(0.5, abs=0.05)

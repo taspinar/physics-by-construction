@@ -3,11 +3,13 @@ the page claims is what the committed sample gives, the fit, the yield and
 the loop are the dossier's, and the figures follow the conventions of a
 measured-data lab."""
 
+import re
 from pathlib import Path
 
 import matplotlib.pyplot as plt
 import numpy as np
 import pytest
+from matplotlib.text import Text
 from support.experiments import assert_the_page_and_the_results_agree, run_entry_point
 from support.figure_bounds import assert_figures_within_bound
 from support.figures import assert_cell_declared, assert_declared, dataset_figures
@@ -274,8 +276,6 @@ def test_every_figure_is_processed_measurement_and_follows_the_conventions(
         # not status words.
         assert_declared(experiment, label, figure, "processed", residuals)
         for ax in figure.axes:
-            if ax.get_legend() is None:
-                continue
             handles, labels = ax.get_legend_handles_labels()
             for handle, text in zip(handles, labels, strict=True):
                 assert "[" not in text, (label, text)
@@ -299,3 +299,29 @@ def test_no_printed_output_is_a_block_of_numbers(experiment):
 def test_the_figures_leave_room_in_the_payload_budget_of_the_page(results):
     directory, _ = results
     assert_figures_within_bound("stress_strain_measurements", directory)
+
+
+def test_a_chord_that_ends_earlier_is_steeper():
+    # The self-check (Issue #794): at half the stress the chord is steeper than
+    # at zero, and both are less steep than the fitted line.
+    test = lab.load_test()
+    seg = lab.segments(test)
+    rows = slice(seg.hold_end, seg.compression + 1)
+    e, s = test.strain[rows], test.stress[rows]
+
+    def chord(stress):
+        k = int(np.argmax(s < stress))
+        return (s[0] - s[k]) / (e[0] - e[k]) / 1e3
+
+    assert 140 < chord(0) < chord(s[0] / 2) - 10 < 196
+
+
+def test_no_figure_names_a_lesson_by_its_slot(experiment):
+    # BR-V-03 (Issue #794).
+    for label, draw in experiment.figures.items():
+        figure = draw()
+        try:
+            texts = [t.get_text() for t in figure.findobj(Text)]
+            assert not re.search(r"\bMAT\d\b", " ".join(texts)), label
+        finally:
+            plt.close(figure)

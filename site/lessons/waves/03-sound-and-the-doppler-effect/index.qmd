@@ -462,27 +462,46 @@ pipe is a little shorter, by the end correction that the model leaves out.
 :::
 
 ::: {.exercise}
-**A resonance that the profile does not excite.** In the first example, put
-the peak of the profile at the middle of the open pipe. Which of its
-resonances are missing from the spectrum, and why?
+**A longer drive.** In the sweep, the push acts for a tenth of a second. Let it
+act [twice]{.given} and [four times]{.given} as long. Before you run it: what
+happens to the height of the lowest peak, and what to its width? Which of the
+two would you have to know to say how good a resonator the pipe is?
 
 ::: {.hint}
-Look at the shape of the modes of the pipe at its middle.
+At a resonance the amplitude of a mode without loss grows in proportion to the
+time, as the lesson on interference and resonance showed. A little beside it,
+at the distance $\delta$ in angular frequency, it only beats.
+:::
+
+::: {.hint}
+Close to the resonance the envelope of the beat is the sine of half the angle
+$\delta t$, divided by $\delta$. How large does it get within the time $T$ of the
+drive, and for which $\delta$ is that half of its value at the resonance?
 :::
 
 ::: {.solution}
 ```{python}
 #| echo: false
-excerpt(experiment.plucked_in_the_middle)
+excerpt(experiment.largest_pressure)
 ```
 
-The two strongest peaks are at `{python} result["middle-peaks"]` Hz,
-the first and the third multiples of the lowest resonance
-`{python} result["open-first"]` Hz,
-and none lies near the second resonance at `{python} result["second"]` Hz: the
-nearest peak is `{python} result["nearest"]` Hz away.
-The even modes have a node at the middle of the pipe, so a profile that is
-symmetric about it cannot excite them.
+```{python}
+#| label: longer-drive
+#| echo: false
+result.table("longer-drive")
+```
+
+The peak grows in proportion to the time and becomes narrower by the same
+factor. At the resonance the envelope is $T/2$ at the end of the drive. Beside
+it the beat reaches at most $1/\delta$, which it does within the drive once
+$\delta T > \pi$. It is half of $T/2$ at $\delta = 4/T$, on either side, so the
+full width is $8/T$ in angular frequency, or $4/(\pi T)$ in hertz, the last
+column.
+
+Neither number says how good the resonator is. In this pipe without loss both
+belong to the drive: push longer, and the peak has no greatest height and no
+least width. A real pipe loses energy, its amplitude stops growing after some
+time, and from then on its peak keeps the width that the loss gives it.
 :::
 :::
 

@@ -67,7 +67,7 @@ fitted:
 #| label: fig-pattern
 #| echo: false
 #| fig-cap: "One specimen of the standard, scanned in windows around its reflections: every measured peak sits under a line that Bragg's law draws for one lattice parameter, the certified one. The peaks at high angle are split into the doublet of the two copper lines."
-#| fig-alt: "Intensity on a logarithmic axis against the scattering angle from about twenty to one hundred and fifty degrees. Twenty-four separate narrow scan segments, each a sharp peak on a flat background; the peaks become lower towards high angles, and from about ninety degrees on each segment shows two peaks side by side, the second about half as high. Above the data, a row of short vertical tick marks, one above each segment, labelled with three-digit indices at every third mark."
+#| fig-alt: "Intensity on a logarithmic axis against the scattering angle from about twenty to one hundred and fifty degrees. Twenty-four separate narrow scan segments, each a sharp peak on a flat background; the peaks become lower towards high angles, and from about ninety degrees on each segment shows two peaks side by side, the second about half as high. Above the data, a row of short vertical tick marks, one above each segment, labelled with three-digit indices at every fourth mark."
 #| fig-status: processed
 #| fig-dataset: nist-srm660c-lab6
 #| fig-artifact: processed-measured
@@ -398,8 +398,8 @@ The same analysis on every specimen gives
 ```{python}
 #| label: fig-specimens
 #| echo: false
-#| fig-cap: "Left, the extrapolated lattice parameter of every specimen: the measurement and NIST's model analysed the same way agree specimen by specimen, and both lie well below NIST's own refinement and the certified band. Right, the slope of each specimen's line follows the specimen displacement NIST refined for it, steeper than the first-order formula."
-#| fig-alt: "Two panels. Left, the lattice parameter of twenty specimens along the horizontal axis: filled circles and open squares lie close together in a low row; crosses lie in a higher row inside a grey horizontal band near the top. Right, the slope of each specimen's line against its displacement: the circles lie on a straight dashed line rising to the right; a dotted line through the origin rises less steeply below it."
+#| fig-cap: "Top, the extrapolated lattice parameter of every specimen: the measurement and NIST's model analysed the same way agree specimen by specimen, and both lie well below NIST's own refinement and the certified band. Bottom, the slope of each specimen's line follows the specimen displacement NIST refined for it, steeper than the first-order formula."
+#| fig-alt: "Two panels. Top, the lattice parameter on the horizontal axis and the twenty specimens in rows: filled circles and open squares lie close together in a column on the left; crosses lie in a column on the right, inside a grey vertical band. Bottom, the slope of each specimen's line against its displacement: the circles lie on a straight dashed line rising to the right; a dotted line through the origin rises less steeply below it."
 #| fig-status: processed
 #| fig-dataset: nist-srm660c-lab6
 #| fig-artifact: processed-measured
@@ -503,7 +503,7 @@ this difference is not counting noise alone, and its standard error over
 the specimens is the honest measure of it. The spread of the
 extrapolated $a$ over the specimens, `{python} result["a-sd-ppm"]` ppm, is
 larger, and the model spreads as much: it is a property of the specimens,
-not of the counting. The right panel shows where it comes from: the
+not of the counting. The bottom panel shows where it comes from: the
 slope of each specimen's line against the displacement function, set
 against the displacement NIST refined for that specimen.
 

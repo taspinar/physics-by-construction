@@ -2,10 +2,12 @@
 
 from pathlib import Path
 
+import matplotlib.pyplot as plt
 import numpy as np
 import pytest
 from support.experiments import assert_the_page_and_the_results_agree, run_entry_point
 
+from pbc.fluids.experiments import particle_based_fluid_simulation as sph_lesson
 from pbc.fluids.experiments.particle_based_fluid_simulation import (
     WAVENUMBER,
     gradient_cells,
@@ -98,3 +100,22 @@ def test_the_exercises(results):
     start, end = found["tables"]["long-run"]["rows"]
     assert abs(float(end[2])) > 3 * abs(float(start[2]))
     assert float(end[3]) < float(start[3])
+
+
+def test_the_sketch_of_the_kernel_fills_the_particles_within_its_reach():
+    # Row FL6-3.1 (Issue #793): the filled markers are the ones inside the
+    # circle where the kernel ends, the open ones outside it.
+    figure = sph_lesson.draw_kernel_neighbours()
+    try:
+        (ax,) = figure.axes
+        (circle,) = [p for p in ax.patches if hasattr(p, "get_radius")]
+        groups = [m for m in ax.lines if m.get_marker() == "o"]
+        assert len(groups) == 3
+        for group in groups:
+            distance = np.linalg.norm(
+                group.get_xydata() - np.array(circle.center), axis=1
+            )
+            outside = group.get_markerfacecolor() == "none"
+            assert np.all((distance >= circle.get_radius()) == outside)
+    finally:
+        plt.close(figure)

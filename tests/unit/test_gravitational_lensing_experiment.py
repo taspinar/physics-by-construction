@@ -61,3 +61,21 @@ def test_the_solar_limb_deflection(results):
     assert float(found["numbers"]["limb-newtonian"]) == pytest.approx(
         weak / 2, abs=1e-3
     )
+
+
+def test_the_magnification_is_the_ratio_of_the_two_patches():
+    # The page's step (Issue #794): |x/u dx/du| = x² / (u sqrt(u² + 4)), and
+    # the two images together (u² + 2) / (u sqrt(u² + 4)).
+    u = np.linspace(0.1, 3, 40)
+    step = 1e-6
+
+    def images(u):
+        root = np.sqrt(u**2 + 4)
+        return (u + root) / 2, (u - root) / 2
+
+    total = 0.0
+    for near, far, x in zip(images(u - step), images(u + step), images(u), strict=True):
+        ratio = np.abs(x / u * (far - near) / (2 * step))
+        assert ratio == pytest.approx(x**2 / (u * np.sqrt(u**2 + 4)), rel=1e-6)
+        total = total + ratio
+    assert total == pytest.approx((u**2 + 2) / (u * np.sqrt(u**2 + 4)), rel=1e-6)

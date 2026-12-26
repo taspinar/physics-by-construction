@@ -214,8 +214,17 @@ def test_the_exercises(experiment):
     assert 50 < shift < 150  # about a line width
 
 
+def test_the_offsets_lie_inside_their_axis(experiment):
+    figure = experiment.figures["fig-rydberg-law"]()
+    offsets = figure.axes[1]
+    low, high = offsets.get_ylim()
+    drawn = np.concatenate([line.get_ydata() for line in offsets.lines])
+    assert low < np.nanmin(drawn) and np.nanmax(drawn) < high
+    plt.close(figure)
+
+
 def test_the_errors_of_the_balmer_series_are_hidden_by_its_markers(analysis):
-    # The caption of fig-rydberg-law: the errors of the left panel's points
+    # The caption of fig-rydberg-law: the errors of the upper panel's points
     # (the error column of the rydberg table, each below 1e-4 of its
     # wavenumber) are far smaller than the markers, so they are not drawn
     # there (Issue #500).

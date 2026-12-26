@@ -17,6 +17,7 @@ from functools import partial
 import matplotlib.pyplot as plt
 import numpy as np
 from matplotlib.figure import Figure
+from matplotlib.ticker import FixedLocator, NullLocator
 
 from pbc.astrophysics.gravitational_waves import (
     GM_SUN,
@@ -179,15 +180,15 @@ def draw_waveform(t, h_plus, f, measured, mc, end) -> Figure:
         top.plot(
             t,
             h_plus / scale,
-            color=FIGURE_COLOURS[0],
+            color=FIGURE_COLOURS[1],
             linewidth=LINE["guide"],
-            label="h+ from the motion",
+            label="$h_+$ from the motion",
         )
         envelope = strain_amplitude(f, mc, distance) / scale
         top.plot(
             t,
             envelope,
-            color=FIGURE_COLOURS[1],
+            color=FIGURE_COLOURS[0],
             linestyle="--",
             linewidth=LINE["model"],
             label="closed-form amplitude",
@@ -195,24 +196,24 @@ def draw_waveform(t, h_plus, f, measured, mc, end) -> Figure:
         top.plot(
             t,
             -envelope,
-            color=FIGURE_COLOURS[1],
+            color=FIGURE_COLOURS[0],
             linestyle="--",
             linewidth=LINE["model"],
         )
-        top.set_ylabel("strain h+\n(units of 1e-22)")
+        top.set_ylabel("strain $h_+$\n(units of $10^{-22}$)")
         step = len(t) // 30
         bottom.plot(
             t[::step],
             measured[::step],
             "o",
-            color=FIGURE_COLOURS[0],
+            color=FIGURE_COLOURS[1],
             markerfacecolor="none",
             label="from the computed wave",
         )
         bottom.plot(
             t,
             f,
-            color=FIGURE_COLOURS[1],
+            color=FIGURE_COLOURS[0],
             linestyle="--",
             linewidth=LINE["model"],
             label="closed form",
@@ -227,6 +228,57 @@ def draw_waveform(t, h_plus, f, measured, mc, end) -> Figure:
         bottom.set_ylabel("wave frequency (Hz)")
         bottom.set_xlim(0, end)
         # The five entries of both panels: under the plot, in one column.
+        fig.legend(loc="outside lower center", ncols=1)
+    return finish(fig)
+
+
+def draw_corrections(eps, amplitude_gap, lead) -> Figure:
+    """The amplitude gap over eps² and the phase lead over eps along the
+    inspiral, against the slowness, with the two predicted constants."""
+    # Twelve moments, evenly spaced in the logarithm of the slowness.
+    shown = np.searchsorted(eps, np.geomspace(eps[0], eps[-1], 12))
+    with figure_style():
+        fig, ax = plt.subplots(figsize=figsize("line", legend=4))
+        for ratio, predicted, line, marker, predicted_name, name in (
+            (
+                amplitude_gap / eps**2,
+                57 / 32,
+                "--",
+                "o",
+                "predicted, 57/32",
+                r"amplitude gap over $\varepsilon^2$",
+            ),
+            (
+                lead / eps,
+                5 / 4,
+                ":",
+                "s",
+                "predicted, 5/4",
+                r"phase lead over $\varepsilon$ (rad)",
+            ),
+        ):
+            ax.axhline(
+                predicted,
+                color=FIGURE_COLOURS[0],
+                linestyle=line,
+                linewidth=LINE["model"],
+                label=predicted_name,
+            )
+            ax.semilogx(
+                eps[shown],
+                ratio[shown],
+                marker,
+                color=FIGURE_COLOURS[1],
+                markerfacecolor="none",
+                label=f"computed, {name}",
+            )
+        ax.set_ylim(0.0, 2.2)
+        ax.xaxis.set_major_locator(FixedLocator([0.005, 0.01, 0.02, 0.03]))
+        ax.xaxis.set_major_formatter("{x:g}")
+        ax.xaxis.set_minor_locator(NullLocator())
+        ax.set_xlabel(r"slowness $\varepsilon$ (dimensionless)")
+        ax.set_ylabel("gap over the power\nof the slowness")
+        # Four entries: under the plot, in one column.
         fig.legend(loc="outside lower center", ncols=1)
     return finish(fig)
 
@@ -327,7 +379,7 @@ def draw_same_chirp_mass(tracks) -> Figure:
                     frequency[inner],
                     color=FIGURE_COLOURS[k],
                     linestyle=line,
-                    label=f"{m1:.0f} + {m2:.1f} M_sun",
+                    label=rf"{m1:.0f} + {m2:.1f} $M_\odot$",
                 )
                 ax.plot(
                     t[-3],
@@ -416,6 +468,10 @@ def run() -> Experiment:
             check["mc"],
             check["end"],
         ),
+    )
+    experiment.figure(
+        "fig-corrections",
+        partial(draw_corrections, check["eps"], check["amplitude_gap"], check["lead"]),
     )
     experiment.number("chirp-mass", check["mc"], ".2f")
     experiment.number("isco", isco_frequency(sum(masses)), ".1f")

@@ -119,7 +119,7 @@ def draw_deflection(exact, coefficient) -> Figure:
             color=FIGURE_COLOURS[1],
             linestyle="--",
             linewidth=LINE["model"],
-            label="weak field 4m / b",
+            label="weak field $4m/b$",
         )
         top.loglog(
             b,
@@ -128,7 +128,7 @@ def draw_deflection(exact, coefficient) -> Figure:
             linestyle=":",
             label="Newtonian",
         )
-        top.set_xlabel("impact parameter b / m")
+        top.set_xlabel("impact parameter $b/m$")
         top.set_ylabel("deflection (rad)")
         top.legend()
         bottom.semilogx(
@@ -137,16 +137,16 @@ def draw_deflection(exact, coefficient) -> Figure:
             "s",
             color=FIGURE_COLOURS[0],
             markerfacecolor="none",
-            label="(exact - 4m/b)(b/m)^2",
+            label="(exact $-$ $4m/b$)$(b/m)^2$",
         )
         bottom.axhline(
             15 * np.pi / 4,
             color=FIGURE_COLOURS[1],
             linestyle="--",
             linewidth=LINE["model"],
-            label="15 pi / 4",
+            label="$15\\pi/4$",
         )
-        bottom.set_xlabel("impact parameter b / m")
+        bottom.set_xlabel("impact parameter $b/m$")
         bottom.set_ylabel("scaled remainder")
         bottom.legend()
     return finish(fig)
@@ -230,8 +230,8 @@ def draw_images(hit) -> Figure:
         ax.set_xlim(-1.8, 1.8)
         ax.set_ylim(-1.4, 1.4)
         ax.set_aspect("equal")
-        ax.set_xlabel("x (Einstein radii)")
-        ax.set_ylabel("y (Einstein radii)")
+        ax.set_xlabel("$x$ (Einstein radii)")
+        ax.set_ylabel("$y$ (Einstein radii)")
         # Four entries: under the plot, in one column.
         fig.legend(loc="outside lower center", ncols=1)
     return finish(fig)
@@ -293,7 +293,7 @@ def draw_light_curves(t, curves) -> Figure:
                 marker=marker,
                 markevery=(10 * k, 40),
                 markerfacecolor="none",
-                label=f"{mass:g} M_sun at {distance:g} kpc",
+                label=rf"{mass:g} $M_\odot$ at {distance:g} kpc",
             )
         ax.set_xlabel("time from the closest approach (days)")
         ax.set_ylabel("magnification")

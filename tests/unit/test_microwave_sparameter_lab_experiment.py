@@ -384,3 +384,32 @@ def test_no_printed_output_is_a_block_of_numbers(experiment):
 def test_the_figures_leave_room_in_the_payload_budget_of_the_page(results):
     directory, _ = results
     assert_figures_within_bound("microwave_sparameter_lab", directory)
+
+
+def test_every_pad_needs_its_inductance(results):
+    _, found = results
+    rows = found["tables"]["without-inductance"]["rows"]
+
+    assert [row[0] for row in rows] == ["3 dB", "6 dB", "10 dB"]
+    assert rows[0][2] == found["numbers"]["rms-without-l"]
+    for _, full, without in rows:
+        assert float(without) > 5 * float(full)
+
+
+def test_the_smith_chart_enlarges_the_part_in_its_frame(experiment):
+    figure = experiment.figures["fig-smith-chart"]()
+    try:
+        whole, near = figure.axes
+        (frame,) = whole.patches
+        assert frame.get_xy() == (near.get_xlim()[0], near.get_ylim()[0])
+        assert frame.get_width() == pytest.approx(np.ptp(near.get_xlim()))
+        assert frame.get_height() == pytest.approx(np.ptp(near.get_ylim()))
+        # Every measured point of the three coaxial sweeps lies in the frame.
+        for line in near.get_lines():
+            if "coaxial" in line.get_label():
+                assert np.all(line.get_xdata() > near.get_xlim()[0])
+                assert np.all(line.get_xdata() < near.get_xlim()[1])
+                assert np.all(line.get_ydata() > near.get_ylim()[0])
+                assert np.all(line.get_ydata() < near.get_ylim()[1])
+    finally:
+        plt.close(figure)

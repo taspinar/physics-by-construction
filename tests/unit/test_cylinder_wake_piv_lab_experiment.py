@@ -295,6 +295,21 @@ def test_every_figure_follows_the_conventions(experiment, label):
         plt.close(figure)
 
 
+def test_the_shedding_figure_shows_the_whole_trace_and_peaks(experiment):
+    figure = experiment.figures["fig-shedding"]()
+    series, power = figure.axes
+    low, high = series.get_ylim()
+    trace = np.concatenate([line.get_ydata() for line in series.lines])
+    assert low < trace.min() and trace.max() < high
+    top = power.get_ylim()[1]
+    drawn = [
+        line for line in power.lines if str(line.get_label()).startswith("spectrum")
+    ]
+    assert len(drawn) == 2
+    assert all(line.get_ydata().max() < top for line in drawn)
+    plt.close(figure)
+
+
 def test_no_printed_output_is_a_block_of_numbers(experiment):
     for name, text in experiment.outputs.items():
         assert not is_numeric_console_block(text), name

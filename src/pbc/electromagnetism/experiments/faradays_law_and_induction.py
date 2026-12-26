@@ -17,8 +17,9 @@ from functools import partial
 import matplotlib.pyplot as plt
 import numpy as np
 from matplotlib.figure import Figure
+from matplotlib.patches import Polygon
 
-from pbc.authoring import FIGURE_COLOURS
+from pbc.authoring import FIGURE_COLOURS, diagrams
 from pbc.electromagnetism.induction import (
     Rectangle,
     emf,
@@ -28,7 +29,17 @@ from pbc.electromagnetism.induction import (
     rotating_coil,
 )
 from pbc.experiment import Experiment, main
-from pbc.figure_language import LINE, figsize, figure_style, finish
+from pbc.figure_language import (
+    INK,
+    LEGEND_ROW,
+    LINE,
+    MUTED,
+    PLATE,
+    figsize,
+    figure_style,
+    finish,
+)
+from pbc.figure_language import WIDTH as FIGURE_WIDTH
 
 
 def uniform(vector):
@@ -108,6 +119,61 @@ def moving_loop_run(experiment: Experiment) -> Passage:
         "computed times, to five decimals.",
     )
     return Passage(fluxes, motional, from_flux, gap)
+
+
+def draw_swept_strip() -> Figure:
+    """The strip that one piece of a moving loop's edge sweeps, as a sketch:
+    a rectangle at two moments, the field out of the page."""
+    width, height, step = 2.6, 2.4, 1.2  # of the loop, and its shift u dt
+    low, high = 0.8, 1.6  # the ends of the piece on the front side
+    with figure_style():
+        fig, ax = diagrams.canvas(FIGURE_WIDTH, 3.35, (-0.35, 5.25), (-0.9, 3.65))
+        for x in np.arange(0.45, 5.2, 0.9):
+            for y in (0.4, 1.2, 2.0):
+                if y == 1.2 and x > 2.0 and abs(x - 3.15) > 0.1:
+                    continue  # room for the names of the piece and the strip
+                diagrams.circle(ax, (x, y), 0.1, colour=MUTED)
+                diagrams.circle(ax, (x, y), 0.02, colour=MUTED, filled=True)
+        ax.add_patch(
+            Polygon(
+                [
+                    (width, low),
+                    (width + step, low),
+                    (width + step, high),
+                    (width, high),
+                ],
+                facecolor=FIGURE_COLOURS[1],
+                alpha=0.25,
+                edgecolor="none",
+            )
+        )
+        for shift, line, colour in ((0.0, "-", 0), (step, "--", 0)):
+            corners = np.array(
+                [(0, 0), (width, 0), (width, height), (0, height), (0, 0)], dtype=float
+            )
+            diagrams.line(
+                ax, corners + np.array([shift, 0.0]), colour=colour, linestyle=line
+            )
+        diagrams.arrow(ax, (width, low), (width, high), colour=1, width=2.4)
+        for y in (low, high):
+            diagrams.line(ax, [(width, y), (width + step, y)], colour=1, linestyle=":")
+        diagrams.arrow(ax, (width, -0.35), (width + step, -0.35), colour=INK)
+        for (x, y), words, colour, ha in (
+            ((0.0, 2.75), "loop at $t$", FIGURE_COLOURS[0], "left"),
+            (
+                (width + step, 2.75),
+                r"at $t + \mathrm{d}t$",
+                FIGURE_COLOURS[0],
+                "center",
+            ),
+            ((width - 0.12, 1.2), r"$\mathrm{d}\ell$", FIGURE_COLOURS[1], "right"),
+            ((width + step / 2, -0.7), r"$u\,\mathrm{d}t$", INK, "center"),
+            ((width + step + 0.12, 1.2), "strip", FIGURE_COLOURS[1], "left"),
+            ((2.45, 3.3), "$B$ out of the page: circles with a dot", MUTED, "center"),
+        ):
+            plate = {"facecolor": PLATE, "edgecolor": "none", "pad": 0.8}
+            ax.text(x, y, words, color=colour, ha=ha, va="center", bbox=plate)
+    return fig
 
 
 def draw_moving_loop(passage: Passage) -> Figure:
@@ -265,41 +331,42 @@ def draw_tube() -> Figure:
         rate=RATE,
         width=TUBE,
     )[1][..., 2]
-    fig, ax = plt.subplots(figsize=(5.6, 5.6))
-    ax.contourf(
-        fx * 100,
-        fy * 100,
-        shade,
-        levels=np.linspace(0.05, 1.0, 8),
-        cmap="Greys",
-        alpha=0.6,
-    )
-    ax.quiver(
-        gx * 100, gy * 100, arrows[..., 0], arrows[..., 1], color=FIGURE_COLOURS[0]
-    )
-    for (name, loop), style in zip(loops.items(), ["--", "-", ":"], strict=True):
-        corners = np.array(
-            [
-                loop.corner,
-                loop.corner + loop.side_a,
-                loop.corner + loop.side_a + loop.side_b,
-                loop.corner + loop.side_b,
-                loop.corner,
-            ]
+    with figure_style():
+        fig, ax = plt.subplots(figsize=(FIGURE_WIDTH, FIGURE_WIDTH + 3 * LEGEND_ROW))
+        ax.contourf(
+            fx * 100,
+            fy * 100,
+            shade,
+            levels=np.linspace(0.05, 1.0, 8),
+            cmap="Greys",
+            alpha=0.6,
         )
-        ax.plot(
-            corners[:, 0] * 100,
-            corners[:, 1] * 100,
-            linestyle=style,
-            color=FIGURE_COLOURS[1],
-            linewidth=1.4,
-            label=name,
+        ax.quiver(
+            gx * 100, gy * 100, arrows[..., 0], arrows[..., 1], color=FIGURE_COLOURS[0]
         )
-    ax.set_aspect("equal")
-    ax.set_xlabel("x (cm)")
-    ax.set_ylabel("y (cm)")
-    ax.legend(fontsize=8, loc="upper left")
-    return fig
+        for (name, loop), style in zip(loops.items(), ["--", "-", ":"], strict=True):
+            corners = np.array(
+                [
+                    loop.corner,
+                    loop.corner + loop.side_a,
+                    loop.corner + loop.side_a + loop.side_b,
+                    loop.corner + loop.side_b,
+                    loop.corner,
+                ]
+            )
+            ax.plot(
+                corners[:, 0] * 100,
+                corners[:, 1] * 100,
+                linestyle=style,
+                color=FIGURE_COLOURS[1],
+                label=name,
+            )
+        ax.set_aspect("equal")
+        ax.set_xlabel("$x$ (cm)")
+        ax.set_ylabel("$y$ (cm)")
+        # The legend would cover the arrows: under the plot, in one column.
+        fig.legend(loc="outside lower center", ncols=1)
+    return finish(fig)
 
 
 def sliding_bar() -> tuple[float, float, float]:
@@ -388,6 +455,7 @@ def further_out(experiment: Experiment) -> tuple[list[float], list[float]]:
 def run() -> Experiment:
     """Everything the lesson's page shows."""
     experiment = Experiment()
+    experiment.figure("fig-swept-strip", draw_swept_strip)
 
     passage = moving_loop_run(experiment)
     experiment.figure("fig-moving-loop", partial(draw_moving_loop, passage))

@@ -317,7 +317,7 @@ plotted:
 #| echo: false
 excerpt(
     experiment.draw_elastic_regime,
-    lines=[(5, 8), (27, 28), (38, 39), (49, 50), (73, 77), (85, 87), (100, 100)], digest="b588e9751812",
+    lines=[(6, 10), (23, 24), (34, 35), (45, 46), (70, 74), (81, 83), (97, 97)], digest="0dcde88b3f23",
 )
 ```
 
@@ -504,7 +504,7 @@ excerpt(experiment.behind_elastic)
 #| label: fig-unloading
 #| echo: false
 #| fig-cap: "The measured unloading follows the elastic line only at its very start and then falls ever less steeply. It reaches the offset line in strain just after the stress has passed zero: the steel flows backwards long before it is pushed as hard as it was pulled."
-#| fig-alt: "Two panels. Top, stress against strain near the end of the first tension: measured points start at the top right and fall to the left along a curve that bends more and more; a dashed straight line from the same start falls much more steeply and reaches zero stress further right than the points do. A horizontal dash-dot line lies just below zero stress. Bottom, against stress falling from left to right: the strain by which the measurement lies behind the dashed line, starting at zero, rising slowly, and crossing a horizontal dash-dot line just after zero stress, then rising faster."
+#| fig-alt: "Two panels. Top, stress against strain near the end of the first tension: measured points start at the top right and fall to the left along a curve that bends more and more; a dashed straight line from the same start falls much more steeply and reaches zero stress further right than the points do. A horizontal dash-dot line lies just below zero stress. Bottom, against stress falling from left to right: the strain by which the measurement lies behind the dashed line, starting at zero, rising slowly, and crossing a horizontal dotted line just after zero stress, then rising faster."
 #| fig-status: processed
 #| fig-dataset: nist-numisheet-dp980
 result.show("fig-unloading")
@@ -619,22 +619,23 @@ lesson.
   and on the line it is offset from, which the page states for each.
 
 ::: {.exercise .self-check}
-The fit gives Young's modulus with a standard error of about one GPa, and
-fits over other windows or through the origin differ by several GPa. A
-colleague concludes that the steel's modulus is known to about one GPa.
-What is wrong with that?
+The chord of the measured unloading, from the end of the hold down to zero
+stress, has a slope of `{python} result["chord"]` GPa; the line fitted to
+the first loading has `{python} result["e-fit"]` GPa. A colleague says that
+unloading is elastic and reports the smaller number as Young's modulus of
+the stretched steel. Suppose the chord ended at half the stress instead of
+at zero. Would its slope be the same, smaller, or larger, and what does
+that say about the report?
 
 ::: {.solution}
-The standard error says how well the scatter of the points pins down the
-slope of a straight line in one window. The windows give different slopes
-because the curve already bends at the higher stresses, and the
-intercept changes the slope because the measured line does not pass
-through the origin, so the slope depends on choices the scatter knows
-nothing about. Neither number includes the calibration of the force, of
-the extensometer, or of the dimensions, which scales the modulus without
-changing any residual and which the record does not state. The modulus of
-this specimen is known to within the spread of the analysis choices at
-best, and its absolute error is unknown.
+Larger. The measured branch follows the elastic line only at the very start
+and then falls ever less steeply, so a chord that ends earlier lies nearer
+that line. A modulus is one slope, the same wherever the chord ends; this
+number depends on where one stops. The strain recovered down to zero stress
+holds more than the elastic part $S/E$: some plastic flow has already run
+backwards, the Bauschinger effect that the figure of the unloading shows.
+The chord mixes the two: it says how far a strip springs back from this
+stress, not how stiff the lattice is.
 :::
 :::
 

@@ -110,8 +110,36 @@ calculation or source of every corrected statement and every executed output
 that changed. The rows BR-V-01, BR-V-02, BR-V-05 and BR-V-06 name what it did
 and stay `deferred` until C5.
 
+**Batch C2** (#792): waves and optics, and electromagnetism. Its 22 rows are
+`implemented`, and the rows X2, X4, X5, X11, Y5 (its W7 part) and Y6 of #785
+and the finding of #790 (`S783-1`) are added with it.
+[batch-c2-792.md](batch-c2-792.md) holds the same record as C1's. The rows
+BR-V-01, BR-V-02, BR-V-05 and BR-V-06 name what it did and stay `deferred`.
+With it the rows of C0 and C1 that were `implemented` are `closed`, with the
+pull requests that merged them (#788 and #796).
+
+**Batch C3** (#793): fluid dynamics and quantum physics. Its thirteen rows
+are `implemented`, and the rows X6, X8 and X10 of #785 are added with it.
+[batch-c3-793.md](batch-c3-793.md) holds the calculation or source of every
+corrected statement and added step, every executed output that changed, and
+every limit of a figure that changed. The rows BR-V-01, BR-V-02, BR-V-03,
+BR-V-05 and BR-V-06 name what it did and stay `deferred` until C5 (BR-V-03
+until C4). With it the rows of C2 are `closed` with their pull request
+(#798), and the notes of X2 and EM-G10 say more exactly what the claims say.
+
+**Batch C4** (#794): astrophysics, and condensed matter and materials. Its
+nineteen rows are `implemented` and AST1-N1 is `closed`; #785 assigns it no
+row. [batch-c4-794.md](batch-c4-794.md) holds the calculation or source of
+every added step, every executed output that changed, and every limit of a
+figure that changed. BR-V-03 is `implemented` with it, because C3 did the
+fluids labels; the rows BR-V-01, BR-V-02, BR-V-05 and BR-V-06 name what it did
+and stay `deferred` until C5. With it the rows of C3 are `closed` with their
+pull request (#799).
+
 **Batch C5** (#795): the four method paths and Lean. Seventeen of its
 eighteen rows are `implemented`; RESEARCH-P1-G8 stays `deferred` to
 #802, the figure status the owner chose. The rows X7, Y3, Y4 and Y5 of #785 are
 added with it. [batch-c5-795.md](batch-c5-795.md) holds the calculation or
 source of every corrected statement and every executed output that changed.
+As the last batch it makes BR-V-01, BR-V-02, BR-V-05 and BR-V-06
+`implemented`, and the rows of C4 are `closed` with their pull request (#800).

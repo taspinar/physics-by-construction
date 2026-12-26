@@ -18,9 +18,9 @@ page:
 from dataclasses import dataclass
 from functools import partial
 
-import matplotlib.pyplot as plt
 import numpy as np
 from matplotlib.figure import Figure
+from matplotlib.ticker import FixedLocator
 from scipy import stats
 
 from pbc.data import SAMPLES_DIR
@@ -602,56 +602,45 @@ def budget(experiment: Experiment, found: dict) -> None:
     )
 
 
-def _compact(fig: Figure) -> None:
-    """Smaller tick and axis labels: text is most of a figure's bytes, and
-    the page's payload budget leaves room for little of it."""
-    for ax in fig.axes:
-        ax.tick_params(labelsize=8)
-        ax.xaxis.label.set_size(9)
-        ax.yaxis.label.set_size(9)
-        ax.title.set_size(min(ax.title.get_size(), 9.5))
-
-
 def draw_pattern(patterns: dict, measured: dict) -> Figure:
     """The 24 windows of the shown specimen on a log scale, with the
     K-alpha-1 positions Bragg's law gives for the certified a."""
     shown = patterns[SHOWN]
     series = diffraction_pattern_series(shown)
-    fig, ax = plt.subplots(figsize=(6.0, 3.1), constrained_layout=True)
-    for k, ix in enumerate(windows(series.x)):
-        (trace,) = ax.semilogy(
-            series.x[ix],
-            series.y[ix],
-            color=COLOURS[0],
-            lw=0.7,
-            # A dense trace drawn at twice the screen's resolution: without
-            # antialiasing it looks the same and costs a fifth fewer bytes.
-            antialiased=False,
-            label=f"measured, specimen {SHOWN}" if k == 0 else None,
+    with figure_style():
+        fig, (ax,) = data_panels(3.0, legend=2)
+        for k, ix in enumerate(windows(series.x)):
+            (trace,) = ax.semilogy(
+                series.x[ix],
+                series.y[ix],
+                color=COLOURS[0],
+                lw=0.8,
+                # A dense trace drawn at twice the screen's resolution: without
+                # antialiasing it looks the same and costs a fifth fewer bytes.
+                antialiased=False,
+                label=f"measured, specimen {SHOWN}" if k == 0 else None,
+            )
+            role(trace, series.status)
+        predicted = bragg_positions(CERTIFIED_A)
+        top = float(series.y.max()) * 3
+        ticks = ax.vlines(
+            predicted,
+            top,
+            top * 2.2,
+            color=COLOURS[1],
+            lw=LINE["guide"],
+            label="Bragg's law, K$\\alpha_1$, certified $a$",
         )
-        role(trace, series.status)
-    predicted = bragg_positions(CERTIFIED_A)
-    top = float(series.y.max()) * 3
-    ticks = ax.vlines(
-        predicted,
-        top,
-        top * 2.2,
-        color=COLOURS[1],
-        lw=1.0,
-        label="Bragg's law, K$\\alpha_1$, certified a",
-    )
-    role(ticks, "simulated")
-    for peak, x in zip(measured[SHOWN].peaks[::3], predicted[::3], strict=True):
-        ax.annotate(
-            "".join(map(str, peak.hkl)), (x, top * 2.6), ha="center", fontsize=7
-        )
-    ax.set_ylim(float(series.y.min()) * 0.06, top * 6)
-    ax.set_xlabel("2θ [degrees]")
-    ax.set_ylabel("intensity [counts/counting time]")
-    ax.set_title(f"LaB6, specimen {SHOWN}: 24 scan windows, every third hkl named")
-    ax.legend(fontsize=7.5, loc="lower left")
-    _compact(fig)
-    return fig
+        role(ticks, "simulated")
+        # Every fourth: at this size the names of nearer ones would touch.
+        for peak, x in zip(measured[SHOWN].peaks[::4], predicted[::4], strict=True):
+            ax.annotate("".join(map(str, peak.hkl)), (x, top * 2.8), ha="center")
+        ax.set_ylim(float(series.y.min()) * 0.6, top * 8)
+        ax.set_xlabel("2θ [degrees]")
+        ax.set_ylabel("intensity\n[counts/counting time]")
+        ax.set_title("LaB₆, every fourth $hkl$ named")
+        legend_below(fig, [ax])
+    return finish(fig)
 
 
 def draw_peaks(patterns: dict, measured: dict) -> Figure:
@@ -818,97 +807,96 @@ def draw_extrapolation(
 
 
 def draw_specimens(patterns: dict, measured_a, model_a, nist_a, slopes: dict) -> Figure:
-    """Left: the extrapolated a of each specimen, measured and NIST's
-    model, NIST's refined a, and the certified band. Right: the slope
+    """Top: the extrapolated a of each specimen, one row each, measured and
+    NIST's model, NIST's refined a, and the certified band. Bottom: the slope
     against the displacement function per specimen against its displacement."""
     series = diffraction_pattern_series(patterns[SHOWN])
-    fig, (left, right) = plt.subplots(
-        1,
-        2,
-        figsize=(6.0, 3.3),
-        constrained_layout=True,
-        gridspec_kw={"width_ratios": [1.5, 1.0]},
-    )
-    index = np.arange(len(SPECIMENS))
-    band = left.axhspan(
-        CERTIFIED_A - CERTIFIED_U,
-        CERTIFIED_A + CERTIFIED_U,
-        color="0.88",
-        label=f"certified a ± U (k = 2), {CERTIFIED_T} °C",
-    )
-    role(band, REFERENCE)
-    (points,) = left.plot(
-        index,
-        measured_a,
-        "o",
-        ms=4,
-        color=COLOURS[0],
-        label="measured",
-    )
-    role(points, series.status)
-    (points,) = left.plot(
-        index,
-        model_a,
-        "s",
-        ms=4,
-        mfc="none",
-        color=COLOURS[2],
-        label="NIST's model, same method",
-    )
-    role(points, "simulated")
-    (points,) = left.plot(
-        index,
-        nist_a,
-        "x",
-        ms=4,
-        color=COLOURS[3],
-        label="NIST's refined a (CIF), 20.85 °C",
-    )
-    role(points, REFERENCE)
-    left.set_xticks(index, SPECIMENS, rotation=90, fontsize=6.5)
-    left.set_ylim(4.15640, 4.15695)
-    left.ticklabel_format(axis="y", useOffset=False)
-    left.set_xlabel("specimen (bottle, letter) [label]")
-    left.set_ylabel("lattice parameter a [Å]")
-    left.set_title("a per specimen", fontsize=10)
-    # Between the specimens and the certified band, clear of both.
-    left.legend(fontsize=6.5, loc="center right", bbox_to_anchor=(1.0, 0.42))
+    with figure_style():
+        fig, (top, bottom) = data_panels(4.6, 2.4, legend=6)
+        index = np.arange(len(SPECIMENS))
+        band = top.axvspan(
+            CERTIFIED_A - CERTIFIED_U,
+            CERTIFIED_A + CERTIFIED_U,
+            color="0.88",
+            label=f"certified $a$ ± $U$ ($k$ = 2), {CERTIFIED_T} °C",
+        )
+        role(band, REFERENCE)
+        for values, marker, filled, colour, name, meaning in (
+            (measured_a, "o", True, COLOURS[0], "measured", series.status),
+            (
+                model_a,
+                "s",
+                False,
+                COLOURS[2],
+                "NIST's model",
+                "simulated",
+            ),
+            (
+                nist_a,
+                "x",
+                True,
+                COLOURS[3],
+                "NIST's refined $a$, 20.85 °C",
+                REFERENCE,
+            ),
+        ):
+            (points,) = top.plot(
+                values,
+                index,
+                marker,
+                ms=4,
+                mfc=colour if filled else "none",
+                color=colour,
+                label=name,
+            )
+            role(points, meaning)
+        # Every specimen has its tick; the names stand at the first of each
+        # bottle, and twenty of them would take a seventh of the figure's bytes.
+        top.set_yticks(index[::2], SPECIMENS[::2])
+        top.set_yticks(index, minor=True)
+        top.invert_yaxis()
+        top.set_xlim(4.15640, 4.15695)
+        top.xaxis.set_major_locator(FixedLocator([4.1564, 4.1566, 4.1568]))
+        top.ticklabel_format(axis="x", useOffset=False)
+        top.set_xlabel("lattice parameter $a$ [Å]")
+        top.set_ylabel("specimen [bottle and letter]")
+        top.set_title("$a$ per specimen")
 
-    disp = slopes["displacement"]
-    (points,) = right.plot(
-        disp,
-        slopes["slopes"],
-        "o",
-        ms=4,
-        color=COLOURS[0],
-        label="measured",
-    )
-    role(points, series.status)
-    ends = np.array([-0.15, -0.03])
-    (line,) = right.plot(
-        ends,
-        slopes["coefficient"] * ends + slopes["offset"],
-        "--",
-        color=COLOURS[1],
-        lw=1.2,
-        label="fitted line",
-    )
-    role(line, "simulated")
-    (line,) = right.plot(
-        ends,
-        slopes["predicted"] * ends,
-        ":",
-        color=COLOURS[2],
-        lw=1.4,
-        label="first order a s/R",
-    )
-    role(line, "simulated")
-    right.set_xlabel("displacement s refined by NIST [mm]")
-    right.set_ylabel("slope against cos²θ/sin θ [Å]")
-    right.set_title("the slope follows the displacement", fontsize=10)
-    right.legend(fontsize=6.5, loc="upper center", bbox_to_anchor=(0.5, -0.3))
-    _compact(fig)
-    return fig
+        (points,) = bottom.plot(
+            slopes["displacement"],
+            slopes["slopes"],
+            "o",
+            ms=4,
+            color=COLOURS[0],
+            label="measured",
+        )
+        role(points, series.status)
+        ends = np.array([-0.15, -0.03])
+        (line,) = bottom.plot(
+            ends,
+            slopes["coefficient"] * ends + slopes["offset"],
+            "--",
+            color=COLOURS[1],
+            lw=LINE["model"],
+            antialiased=False,
+            label="fitted line",
+        )
+        role(line, "simulated")
+        (line,) = bottom.plot(
+            ends,
+            slopes["predicted"] * ends,
+            ":",
+            color=COLOURS[2],
+            lw=LINE["data"],
+            antialiased=False,
+            label="first order $a\\,s/R$",
+        )
+        role(line, "simulated")
+        bottom.set_xlabel("NIST's displacement $s$ [mm]")
+        bottom.set_ylabel("slope against\ncos²θ/sin θ [Å]")
+        bottom.set_title("slope against displacement")
+        legend_below(fig, (top, bottom))
+    return finish(fig)
 
 
 def bragg_exercise() -> None:

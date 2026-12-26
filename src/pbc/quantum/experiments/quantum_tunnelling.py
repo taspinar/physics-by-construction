@@ -106,13 +106,13 @@ def draw_transmission(t, r) -> Figure:
     exact = transmission(e, HEIGHT, WIDTH)
     with figure_style():
         fig, ax = plt.subplots(figsize=figsize("line", legend=5))
-        ax.plot(e / HEIGHT, exact, color=FIGURE_COLOURS[0], label="T, closed form")
+        ax.plot(e / HEIGHT, exact, color=FIGURE_COLOURS[0], label="$T$, closed form")
         ax.plot(
             e / HEIGHT,
             1 - exact,
             color=FIGURE_COLOURS[1],
             linestyle="--",
-            label="R, closed form",
+            label="$R$, closed form",
         )
         ax.plot(
             np.array(energies) / HEIGHT,
@@ -120,7 +120,7 @@ def draw_transmission(t, r) -> Figure:
             "o",
             color=FIGURE_COLOURS[0],
             markerfacecolor="none",
-            label="T, Runge-Kutta",
+            label="$T$, Runge-Kutta",
         )
         ax.plot(
             np.array(energies) / HEIGHT,
@@ -128,7 +128,7 @@ def draw_transmission(t, r) -> Figure:
             "s",
             color=FIGURE_COLOURS[1],
             markerfacecolor="none",
-            label="R, Runge-Kutta",
+            label="$R$, Runge-Kutta",
         )
         ax.step(
             [0, 1, 3],
@@ -136,9 +136,9 @@ def draw_transmission(t, r) -> Figure:
             where="post",
             color=FIGURE_COLOURS[2],
             linestyle=":",
-            label="T of a classical particle",
+            label="$T$ of a classical particle",
         )
-        ax.set_xlabel("energy over barrier height,\nE / V0 (dimensionless)")
+        ax.set_xlabel("energy over barrier height,\n$E / V_0$ (dimensionless)")
         ax.set_ylabel("probability\n(dimensionless)")
         ax.set_ylim(-0.02, 1.05)
         # Five entries: under the plot, in one column.
@@ -242,8 +242,8 @@ def draw_widths(a, exact, computed, law) -> Figure:
             linestyle="--",
             label="thick-barrier law",
         )
-        ax.set_xlabel("barrier width a (nm)")
-        ax.set_ylabel("transmission T\n(dimensionless)")
+        ax.set_xlabel("barrier width $a$ (nm)")
+        ax.set_ylabel("transmission $T$\n(dimensionless)")
         ax.legend()
     return finish(fig)
 
@@ -318,7 +318,7 @@ def draw_packet(grid, run) -> Figure:
             ax.text(
                 0.98,
                 0.8,
-                f"t = {t:.0f} fs",
+                f"$t$ = {t:.0f} fs",
                 transform=ax.transAxes,
                 ha="right",
                 color=INK,
@@ -333,7 +333,7 @@ def draw_packet(grid, run) -> Figure:
             fontsize=TEXT["note"],
         )
         axes[-1].set_xlim(-45, 45)
-        axes[-1].set_xlabel("position x (nm)")
+        axes[-1].set_xlabel("position $x$ (nm)")
         fig.supylabel("probability density (1/nm)", fontsize=TEXT["label"])
     return finish(fig)
 

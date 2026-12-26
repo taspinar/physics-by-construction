@@ -68,3 +68,15 @@ def test_the_scheme_is_stable_below_its_limit_and_grows_above_it(results):
 def test_the_divergence_of_h_stays_at_round_off(results):
     _, found = results
     assert found["numbers"]["divergence-h"] == "below 1e-12"
+
+
+def test_a_whole_cell_per_step_is_exact_on_a_line(results):
+    _, found = results
+    rows = found["tables"]["exact-step"]["rows"]
+
+    assert [row[1] for row in rows] == ["0.5", "1.0"] * 2
+    for _, courant, deficit in rows:
+        if courant == "1.0":
+            assert deficit == "below 1e-07"
+        else:
+            assert float(deficit) > 5e-3

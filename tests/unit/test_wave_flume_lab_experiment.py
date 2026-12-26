@@ -126,14 +126,12 @@ def test_each_solver_is_labelled_by_its_artifact_type(experiment, label):
     figure = experiment.figures[label]()
     try:
         # Each solver is labelled by its artifact type wherever it appears.
-        for solver in ("i-VoF", "M-sigma", "D-SPH"):
-            for ax in figure.axes:
-                legend = ax.get_legend()
-                if legend is None:
-                    continue
-                for t in legend.get_texts():
-                    if t.get_text().startswith(solver) and "bed" not in t.get_text():
-                        assert "modelled-reference" in t.get_text()
+        # The one legend of a figure stands under it (Issue #792).
+        (legend,) = figure.legends
+        names = [t.get_text() for t in legend.get_texts()]
+        solvers = [n for n in names if n.startswith(("i-VoF", "M-sigma", "D-SPH"))]
+        assert len(solvers) == (3 if label == "fig-phase" else 0)
+        assert all("modelled-reference" in name for name in solvers)
     finally:
         plt.close(figure)
 
@@ -176,3 +174,17 @@ def test_the_lead_of_the_long_wave_prediction_is_computed_not_a_quarter_period(
     )
     assert lead == pytest.approx(expected, rel=0.03)
     assert float(numbers["lead-long-time"]) < float(numbers["period"]) / 8
+
+
+def test_the_waveforms_are_drawn_in_millimetres_with_a_rounded_window(experiment):
+    figure = experiment.figures["fig-waveform"]()
+    try:
+        top, bottom = figure.axes
+        assert "[mm]" in top.get_ylabel()
+        assert "[mm]" in bottom.get_ylabel()
+        heights = np.concatenate([line.get_ydata() for line in top.get_lines()])
+        assert 10 < np.max(np.abs(heights)) < 20
+        names = [t.get_text() for t in figure.legends[0].get_texts()]
+        assert "measured mean, selected 6 to 12 s" in names
+    finally:
+        plt.close(figure)
