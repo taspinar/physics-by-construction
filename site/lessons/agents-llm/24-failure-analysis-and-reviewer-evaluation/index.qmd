@@ -203,7 +203,7 @@ different error counts for the same reviewer.
 ```{python}
 #| label: fig-review-outcomes
 #| echo: false
-#| fig-status: simulated
+#| fig-status: computed
 #| fig-cap: "Every decision of every session on the eight pieces. The physics sessions miss the faults their checks cannot see and disagree with each other on the two fourth-order pieces; the numerics sessions agree and miss only the fault in the energy."
 #| fig-alt: "A grid of markers with the eight pieces along the horizontal axis, each marked faulty or correct, and the four sessions down the vertical axis. Circles mark correct acceptances and squares correct rejections. Large crosses mark missed errors: two or three in each physics row, on faulty pieces, and one in each numerics row, on the same piece. One large triangle in the first physics row marks a false alarm on a correct piece."
 result.show("fig-review-outcomes")

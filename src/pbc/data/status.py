@@ -1,8 +1,10 @@
 """The figure status that follows from the type of an artifact (ADR 007).
 
 A figure carries one of ``measured``, ``calibrated``, ``processed``,
-``simulated``, or ``conceptual``. For a figure made from data the status is not
-a free choice: it comes from the artifact type on the dataset card.
+``simulated``, ``computed``, or ``conceptual``. For a figure made from data the
+status is not a free choice: it comes from the artifact type on the dataset card.
+No artifact type gives ``computed``, the status of a result that the build
+computes from records with neither a measurement nor a simulated system.
 """
 
 STATUS_OF_ARTIFACT = {
@@ -13,7 +15,9 @@ STATUS_OF_ARTIFACT = {
     "synthetic-test": "simulated",
 }
 MEASURED_STATUSES = ("measured", "calibrated", "processed")
-FIGURE_STATUSES = (*MEASURED_STATUSES, "simulated", "conceptual")
+# The statuses that no figure of a dataset carries, nor what it draws beside it.
+NOT_OF_DATA = ("computed", "conceptual")
+FIGURE_STATUSES = (*MEASURED_STATUSES, "simulated", *NOT_OF_DATA)
 
 
 def status_of(artifact_type: str, steps: tuple[str, ...] = ()) -> str:
@@ -58,10 +62,10 @@ def allowed_statuses(card: dict, artifact_type: str | None = None) -> set[str]:
     """Statuses a figure from the dataset of ``card`` may carry.
 
     A raw or calibrated artifact also allows ``processed``, since a figure
-    selects or scales. ``conceptual`` is never allowed for a figure of the data
-    itself, and ``simulated`` only for a modelled or synthetic artifact. With
-    ``artifact_type`` the answer is for a figure of that artifact alone; it is
-    empty when the card has no such artifact.
+    selects or scales. ``computed`` and ``conceptual`` are never allowed for a
+    figure of the data itself, and ``simulated`` only for a modelled or
+    synthetic artifact. With ``artifact_type`` the answer is for a figure of
+    that artifact alone; it is empty when the card has no such artifact.
     """
     kinds = artifact_types(card)
     if artifact_type is not None:
