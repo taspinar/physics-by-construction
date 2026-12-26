@@ -22,13 +22,15 @@ import numpy as np
 from matplotlib.colors import Normalize
 from matplotlib.figure import Figure
 from matplotlib.lines import Line2D
+from matplotlib.ticker import LogLocator, MaxNLocator
 
 from pbc.data import SAMPLES_DIR
 from pbc.data.adapters import hot_wire_series, piv_probe_series
 from pbc.data.figure_provenance import REFERENCE, FigureProvenance, role
-from pbc.data.plotting import COLOURS
+from pbc.data.plotting import COLOURS, data_panels, legend_below
 from pbc.data.reference import cylinder_wake, ost_hotwire
 from pbc.experiment import Experiment, main
+from pbc.figure_language import DIVERGING, INK, LINE, cased, figure_style, finish
 from pbc.fluids import piv
 from pbc.fluids.vortices import ROSHKO_FIT, roshko_strouhal, shedding_frequency
 
@@ -383,217 +385,186 @@ def _extent(wake: cylinder_wake.Wake) -> tuple[float, float, float, float]:
     )
 
 
-def _vorticity_panels(
-    fig: Figure,
-    axes,
-    fields,
-    titles,
-    wake: cylinder_wake.Wake,
-    limit: float,
-    bar_axes=None,
-) -> None:
-    cmap = plt.get_cmap("PuOr").with_extremes(bad="0.85")
-    norm = Normalize(-limit, limit)
-    image = None
-    for ax, field, title in zip(axes, fields, titles, strict=True):
-        image = ax.imshow(
-            np.ma.masked_invalid(field),
-            cmap=cmap,
-            norm=norm,
-            origin="lower",
-            extent=_extent(wake),
-            interpolation="nearest",
-        )
-        role(image, "processed")
-        ax.set_title(title, fontsize=8)
-        ax.set_xlabel("x [mm]", fontsize=7)
-        ax.set_ylabel("y [mm]", fontsize=7)
-        ax.tick_params(labelsize=6)
-    bar = fig.colorbar(image, ax=axes if bar_axes is None else bar_axes, shrink=0.8)
-    bar.set_label("ω [1/s] (false colour)", fontsize=7)
-    bar.ax.tick_params(labelsize=6)
+def _colour_bar(fig: Figure, image, scale, label: str) -> None:
+    """The colour bar of ``image`` in the low panel ``scale`` below it."""
+    fig.colorbar(image, cax=scale, orientation="horizontal", ticks=MaxNLocator(3))
+    scale.set_label("<colorbar>")
+    scale.set_xlabel(label)
 
 
-def _keys(ax, *keys: Line2D) -> list[Line2D]:
-    """The legend keys of a panel, added to it without data (they draw
-    nothing), so that its legend entries are the panel's and carry the role
-    of the record they describe (Issue #531)."""
-    for key in keys:
-        ax.add_line(role(key, "processed"))
-    return list(keys)
-
-
-def draw_wake_keyframes(
-    wake: cylinder_wake.Wake, field: dict, analysis: cylinder_wake.Analysis
-) -> Figure:
-    fig, axes = plt.subplots(2, 2, figsize=(6.2, 4.6), constrained_layout=True)
-    panels = axes.ravel()
-    omega = field["omega"]["central"]
-    titles = [f"ω, frame {k}, t = {k / cylinder_wake.FPS:.2f} s" for k in KEYFRAMES]
-    _vorticity_panels(
-        fig,
-        panels[:3],
-        [omega[k] for k in KEYFRAMES],
-        titles,
-        wake,
-        20.0,
-        bar_axes=panels[:2],
-    )
-    probe = wake.meta["probes"]["2D"]
-    for ax in panels[:3]:
-        ax.plot(
-            [probe["x"] * 1e3],
-            [probe["y"] * 1e3],
-            "o",
-            mfc="none",
-            mec="k",
-            ms=5,
-        )
-    panels[2].legend(
-        handles=_keys(
-            panels[2],
-            Line2D(
-                [], [], ls="none", marker="o", mfc="none", mec="k", label="probe 2 D"
-            ),
-            Line2D([], [], ls="none", marker="s", color="0.85", label="no data"),
-        ),
-        loc="upper center",
-        bbox_to_anchor=(0.5, -0.3),
-        ncols=2,
-        fontsize=6,
-    )
-
-    # The mean over all 8000 frames: u and the streamlines of the mean field.
-    ax = panels[3]
-    cmap = plt.get_cmap("PuOr").with_extremes(bad="0.85")
-    limit = float(np.nanmax(np.abs(wake.mean[0]))) * 1e3
+def _field_panel(ax, field, title: str, wake: cylinder_wake.Wake, limit: float):
+    """A signed field of the record in false colour, centred on zero."""
     image = ax.imshow(
-        np.ma.masked_invalid(wake.mean[0] * 1e3),
-        cmap=cmap,
+        np.ma.masked_invalid(field),
+        cmap=plt.get_cmap(DIVERGING).with_extremes(bad="0.85"),
         norm=Normalize(-limit, limit),
         origin="lower",
         extent=_extent(wake),
         interpolation="nearest",
     )
-    bar = fig.colorbar(image, ax=ax)
-    bar.set_label("mean u [mm/s] (false colour)", fontsize=7)
-    bar.ax.tick_params(labelsize=6)
-    mu, mv = (np.ma.masked_invalid(c) for c in wake.mean)
-    ax.streamplot(
-        wake.x * 1e3,
-        wake.y * 1e3,
-        mu,
-        mv,
-        color="k",
-        linewidth=0.5,
-        density=0.6,
-        arrowsize=0.6,
-    )
+    role(image, "processed")
+    ax.set_title(title)
+    ax.set_xlabel("$x$ [mm]")
+    ax.set_ylabel("$y$ [mm]")
+    ax.yaxis.set_major_locator(MaxNLocator(3))
+    return image
+
+
+def _keys(ax, *keys: Line2D) -> None:
+    """The legend keys of a panel, added to it without data (they draw
+    nothing), so that its legend entries are the panel's and carry the role
+    of the record they describe (Issue #531)."""
+    for key in keys:
+        ax.add_line(role(key, "processed"))
+
+
+def _crisp(fig: Figure) -> None:
+    """Draw the lines of ``fig`` without antialiasing: the blended edges of its
+    noisy curves and streamlines take many bytes of the file."""
+    for ax in fig.axes:
+        for line in ax.lines:
+            if line.get_linestyle() != "None":
+                line.set_antialiased(False)
+
+
+def _share_x(*panels) -> None:
+    """The panels of one plane under each other: one $x$ axis for them all,
+    labelled below the last."""
+    for ax in panels[:-1]:
+        ax.sharex(panels[-1])
+        ax.tick_params(labelbottom=False)
+        ax.set_xlabel("")
+
+
+def draw_wake_keyframes(
+    wake: cylinder_wake.Wake, field: dict, analysis: cylinder_wake.Analysis
+) -> Figure:
+    """The vorticity at three times, a quarter period apart, and below them the
+    mean over all 8000 frames: u and the streamlines of the mean field."""
+    omega = field["omega"]["central"]
+    probe = wake.meta["probes"]["2D"]
+    circle = {"ls": "none", "marker": "o", "mfc": "none", "mec": INK, "ms": 7}
+    dashes = {"ls": "--", "color": COLOURS[1], "lw": LINE["data"]}
+    limit = float(np.nanmax(np.abs(wake.mean[0]))) * 1e3
     end = analysis.recirculation * 1e3
-    ax.plot(
-        [end, end],
-        [wake.y[0] * 1e3, wake.y[-1] * 1e3],
-        "--",
-        color=COLOURS[1],
-        lw=1.0,
-    )
-    ax.set_xlim(_extent(wake)[:2])
-    ax.set_ylim(_extent(wake)[2:])
-    ax.set_xlabel("x [mm]", fontsize=7)
-    ax.set_ylabel("y [mm]", fontsize=7)
-    ax.tick_params(labelsize=6)
-    ax.set_title("mean u, 8000 frames", fontsize=8)
-    ax.legend(
-        handles=_keys(
+    with figure_style():
+        fig, (*panels, bar, ax, mean_bar) = data_panels(
+            2.4, 2.4, 2.4, 0.12, 2.4, 0.12, legend=4
+        )
+        for panel, k in zip(panels, KEYFRAMES, strict=True):
+            title = f"$t$ = {k / cylinder_wake.FPS:.2f} s"
+            image = _field_panel(panel, omega[k], title, wake, 20.0)
+            panel.plot([probe["x"] * 1e3], [probe["y"] * 1e3], **circle)
+        _share_x(*panels)
+        _colour_bar(fig, image, bar, "$\\omega$ [1/s] (false colour)")
+        _keys(
+            panels[0],
+            Line2D([], [], label="probe, 2 $D$ behind", **circle),
+            Line2D([], [], ls="none", marker="s", ms=8, color="0.85", label="no data"),
+        )
+        image = _field_panel(ax, wake.mean[0] * 1e3, "mean of $u$", wake, limit)
+        _colour_bar(fig, image, mean_bar, "mean $u$ [mm/s] (false colour)")
+        streams = ax.streamplot(
+            wake.x * 1e3,
+            wake.y * 1e3,
+            *(np.ma.masked_invalid(c) for c in wake.mean),
+            color=INK,
+            linewidth=0.7,
+            density=0.6,
+            arrowsize=0.8,
+        )
+        streams.lines.set_antialiased(False)
+        streams.lines.set_path_effects(cased(INK, 0.7))
+        for arrow in ax.patches:
+            arrow.set_path_effects(cased(INK, 0.7))
+        ax.plot([end, end], [wake.y[0] * 1e3, wake.y[-1] * 1e3], **dashes)
+        ax.set_xlim(_extent(wake)[:2])
+        ax.set_ylim(_extent(wake)[2:])
+        _keys(
             ax,
-            Line2D([], [], color="k", lw=0.5, label="mean streamlines"),
-            Line2D([], [], color=COLOURS[1], ls="--", label="end of recirculation"),
-        ),
-        loc="upper center",
-        bbox_to_anchor=(0.5, -0.3),
-        ncols=2,
-        fontsize=6,
-    )
-    return fig
+            Line2D([], [], color=INK, lw=0.7, label="mean streamlines"),
+            Line2D([], [], label="end of recirculation", **dashes),
+        )
+        legend_below(fig, (panels[0], ax))
+    _crisp(fig)
+    return finish(fig)
 
 
 def draw_vorticity_stencils(wake: cylinder_wake.Wake, field: dict) -> Figure:
-    fig, axes = plt.subplots(1, 2, figsize=(5.8, 2.6), constrained_layout=True)
-    _vorticity_panels(
-        fig,
-        axes,
-        [field["omega"][s][0] for s in piv.STENCILS],
-        ["frame 0, central stencil", "frame 0, least-squares stencil"],
-        wake,
-        20.0,
-    )
-    return fig
+    """The vorticity of the first frame with each stencil."""
+    names = ("central stencil", "least-squares stencil")
+    with figure_style():
+        fig, (*panels, scale) = data_panels(2.4, 2.4, 0.12)
+        for ax, stencil, name in zip(panels, piv.STENCILS, names, strict=True):
+            image = _field_panel(ax, field["omega"][stencil][0], name, wake, 20.0)
+        _share_x(*panels)
+        _colour_bar(fig, image, scale, "$\\omega$ [1/s] (false colour)")
+    _crisp(fig)
+    return finish(fig)
 
 
 def draw_shedding(wake: cylinder_wake.Wake, crossing: dict) -> Figure:
-    fig, (series, power) = plt.subplots(
-        1, 2, figsize=(6.0, 2.4), constrained_layout=True, width_ratios=(1.1, 1.0)
-    )
+    """The cross-stream velocity at the probe over six seconds and, below,
+    the spectra of both components over the whole record."""
     t = np.arange(wake.probes.shape[0]) / cylinder_wake.FPS
     first = t < 6
-    (line,) = series.plot(
-        t[first],
-        wake.probes[first, 0, 1] * 1e3,
-        "-",
-        color="0.6",
-        lw=0.7,
-        antialiased=False,
-        label="v at 2 D",
-    )
-    role(line, "processed")
-    (line,) = series.plot(
-        t[first],
-        crossing["filtered"][first] * 1e3,
-        "-",
-        color=COLOURS[0],
-        lw=1.1,
-        label=f"v band-passed {BAND[0]}-{BAND[1]} Hz",
-    )
-    role(line, "processed")
-    series.set_xlabel("time [s]", fontsize=8)
-    series.set_ylabel("v [mm/s]", fontsize=8)
-    series.set_ylim(-60, 75)
-    series.set_title("Cross-stream velocity on the axis", fontsize=9)
-    series.legend(fontsize=6, loc="upper center", ncols=2)
-    for k, (name, colour, style) in enumerate(
-        (("u", COLOURS[2], "--"), ("v", COLOURS[0], "-"))
-    ):
-        f, p = cylinder_wake.spectrum(wake.probes[:, 0, k])
-        keep = (f > 0) & (f <= 3)
-        (line,) = power.semilogy(
-            f[keep],
-            p[keep],
-            style,
-            color=colour,
-            lw=0.8,
-            antialiased=False,
-            label=f"{name} at 2 D",
+    with figure_style():
+        fig, (series, power) = data_panels(2.2, 2.8, legend=6)
+        (line,) = series.plot(
+            t[first],
+            wake.probes[first, 0, 1] * 1e3,
+            "-",
+            color="0.55",
+            lw=LINE["guide"],
+            label="$v$ at 2 $D$",
         )
         role(line, "processed")
-    for multiple, style in ((1, ":"), (2, "-.")):
-        frequency = multiple * cylinder_wake.F_PUBLISHED
-        (line,) = power.plot(
-            [frequency, frequency],
-            [1e-9, 1e-2],
-            style,
-            color=COLOURS[1],
-            lw=0.9,
-            label="published f" if multiple == 1 else "twice that",
+        (line,) = series.plot(
+            t[first],
+            crossing["filtered"][first] * 1e3,
+            "-",
+            color=COLOURS[0],
+            lw=LINE["data"],
+            label=f"$v$, {BAND[0]}-{BAND[1]} Hz",
         )
-        role(line, REFERENCE)  # a published value, drawn for comparison
-    power.set_ylim(1e-8, 5e-3)
-    power.set_xlabel("frequency [Hz]", fontsize=8)
-    power.set_ylabel("power density [(m/s)²/Hz]", fontsize=8)
-    power.set_title("Welch spectra, 400 s", fontsize=9)
-    power.legend(fontsize=6, loc="upper right")
-    for ax in (series, power):
-        ax.tick_params(labelsize=7)
-    return fig
+        role(line, "processed")
+        series.set_xlabel("time [s]")
+        series.set_ylabel("$v$ [mm/s]")
+        series.set_ylim(-60, 60)
+        series.set_title("Cross-stream velocity")
+        for k, (name, colour, style) in enumerate(
+            (("u", COLOURS[2], "--"), ("v", COLOURS[0], "-"))
+        ):
+            f, p = cylinder_wake.spectrum(wake.probes[:, 0, k])
+            keep = (f > 0) & (f <= 3)
+            (line,) = power.semilogy(
+                f[keep],
+                p[keep],
+                style,
+                color=colour,
+                lw=LINE["guide"],
+                label=f"spectrum of ${name}$",
+            )
+            role(line, "processed")
+        for multiple, style in ((1, ":"), (2, "-.")):
+            frequency = multiple * cylinder_wake.F_PUBLISHED
+            (line,) = power.plot(
+                [frequency, frequency],
+                [1e-9, 1e-1],
+                style,
+                color=COLOURS[1],
+                lw=LINE["model"],
+                label="published $f$" if multiple == 1 else "twice published $f$",
+            )
+            role(line, REFERENCE)  # a published value, drawn for comparison
+        power.set_ylim(1e-8, 2e-2)
+        power.yaxis.set_major_locator(LogLocator(100))
+        power.set_xlabel("frequency [Hz]")
+        power.set_ylabel("power density [(m/s)²/Hz]")
+        power.set_title("Welch spectra")
+        legend_below(fig, (series, power))
+    _crisp(fig)
+    return finish(fig)
 
 
 def draw_strouhal(
@@ -603,105 +574,98 @@ def draw_strouhal(
     piv_err: float,
     line: dict,
 ) -> Figure:
-    fig, (st_re, st_block) = plt.subplots(
-        1, 2, figsize=(6.2, 3.7), constrained_layout=True
-    )
+    """The Strouhal numbers against the Reynolds number and, below, against
+    the blockage."""
     diameters = np.array([round(r.diameter * 1e3, 1) for r in data.runs])
-    for diameter, (marker, colour) in MARKERS.items():
-        pick = diameters == diameter
-        error = HOT_WIRE_ERROR * result.strouhal[pick]
+    with figure_style():
+        fig, (st_re, st_block) = data_panels(2.6, 2.6, legend=8)
+        for diameter, (marker, colour) in MARKERS.items():
+            pick = diameters == diameter
+            error = HOT_WIRE_ERROR * result.strouhal[pick]
+            for ax, x in (
+                (st_re, result.reynolds[pick]),
+                (st_block, result.blockage[pick]),
+            ):
+                bars = ax.errorbar(
+                    x,
+                    result.strouhal[pick],
+                    yerr=error,
+                    fmt=marker,
+                    color=colour,
+                    ms=5,
+                    capsize=0,
+                    label=f"$D$ = {diameter:g} mm",
+                )
+                role(bars, "processed")
+            st_block.plot(
+                result.blockage[pick],
+                result.strouhal[pick] * (1 - result.blockage[pick]),
+                marker,
+                mfc="none",
+                color=colour,
+                ms=5,
+            )
+        (curve,) = st_block.plot(
+            [], [], "o", mfc="none", color="0.3", label="open: St (1 - $D/W$)"
+        )
+        role(curve, "processed")
         bars = st_re.errorbar(
-            result.reynolds[pick],
-            result.strouhal[pick],
-            yerr=error,
-            fmt=marker,
-            color=colour,
-            ms=4,
+            [cylinder_wake.REYNOLDS],
+            [analysis.strouhal],
+            yerr=[piv_err],
+            fmt="D",
+            color=COLOURS[3],
+            ms=5,
             capsize=0,
-            label=f"hot wire, D = {diameter:g} mm",
+            label="PIV, Re = 413",
         )
         role(bars, "processed")
-        bars = st_block.errorbar(
-            result.blockage[pick],
-            result.strouhal[pick],
-            yerr=error,
-            fmt=marker,
-            color=colour,
-            ms=4,
-            capsize=0,
-            label=f"D = {diameter:g} mm, St",
+        stable = np.geomspace(ROSHKO_FIT[0] + 1, ROSHKO_FIT[1] - 1, 30)
+        # A model beside the measurements is never a solid line (Issue #531).
+        (curve,) = st_re.plot(
+            stable,
+            [roshko_strouhal(r) for r in stable],
+            "-.",
+            color="0.2",
+            lw=LINE["model"],
+            label="Roshko, stable",
         )
-        role(bars, "processed")
-        st_block.plot(
-            result.blockage[pick],
-            result.strouhal[pick] * (1 - result.blockage[pick]),
-            marker,
-            mfc="none",
-            color=colour,
-            ms=4,
+        role(curve, "simulated")
+        irregular = np.geomspace(300, 2000, 30)
+        (curve,) = st_re.plot(
+            irregular,
+            cylinder_wake.roshko(irregular),
+            "--",
+            color="0.2",
+            lw=LINE["model"],
+            label="Roshko, irregular",
         )
-    (curve,) = st_block.plot([], [], "o", mfc="none", color="0.3", label="St (1 - D/W)")
-    role(curve, "processed")
-    bars = st_re.errorbar(
-        [cylinder_wake.REYNOLDS],
-        [analysis.strouhal],
-        yerr=[piv_err],
-        fmt="D",
-        color=COLOURS[3],
-        ms=4,
-        capsize=0,
-        label="PIV, Re = 413",
-    )
-    role(bars, "processed")
-    stable = np.geomspace(ROSHKO_FIT[0] + 1, ROSHKO_FIT[1] - 1, 30)
-    # A model beside the measurements is never a solid line (Issue #531).
-    (curve,) = st_re.plot(
-        stable,
-        [roshko_strouhal(r) for r in stable],
-        "-.",
-        color="0.2",
-        lw=1.0,
-        label="Roshko, stable range (FL3)",
-    )
-    role(curve, "simulated")
-    irregular = np.geomspace(300, 2000, 30)
-    (curve,) = st_re.plot(
-        irregular,
-        cylinder_wake.roshko(irregular),
-        "--",
-        color="0.2",
-        lw=1.0,
-        label="Roshko, irregular range",
-    )
-    role(curve, "simulated")
-    st_re.set_xscale("log")
-    st_re.set_ylim(0.14, 0.26)
-    st_re.set_xlabel("Re = U D / ν [dimensionless]", fontsize=8)  # noqa: RUF001
-    st_re.set_ylabel("St = f D / U [dimensionless]", fontsize=7)
-    st_re.set_title("Strouhal against Reynolds number", fontsize=9)
-    st_re.legend(fontsize=5.5, loc="upper center", bbox_to_anchor=(0.5, -0.25))
-    ends = np.array([0.0, 0.3])
-    (curve,) = st_block.plot(
-        ends,
-        line["intercept"] + line["slope"] * ends,
-        ":",
-        color="0.3",
-        lw=1.0,
-        label="straight line through St",
-    )
-    role(curve, "simulated")
-    st_block.set_xlim(0, 0.3)
-    st_block.set_ylim(0.16, 0.25)
-    st_block.set_xlabel("blockage D / W [dimensionless]", fontsize=8)
-    st_block.set_ylabel("St [dimensionless]", fontsize=7)
-    st_block.set_title("Strouhal against blockage", fontsize=9)
-    st_block.legend(fontsize=5.5, loc="upper center", bbox_to_anchor=(0.5, -0.25))
-    for ax in (st_re, st_block):
-        ax.tick_params(labelsize=7)
-    return fig
-
-
-# The exercises.
+        role(curve, "simulated")
+        st_re.set_xscale("log")
+        st_re.set_ylim(0.14, 0.26)
+        st_re.set_xlabel("Re [dimensionless]")
+        st_re.set_ylabel("St [dimensionless]")
+        st_re.set_title("St against Re")
+        ends = np.array([0.0, 0.3])
+        (curve,) = st_block.plot(
+            ends,
+            line["intercept"] + line["slope"] * ends,
+            ":",
+            color="0.3",
+            lw=LINE["model"],
+            label="straight line",
+        )
+        role(curve, "simulated")
+        st_block.set_xlim(0, 0.3)
+        st_block.set_ylim(0.16, 0.25)
+        st_block.set_xlabel("blockage $D / W$ [dimensionless]")
+        st_block.set_ylabel("St [dimensionless]")
+        st_block.set_title("St against blockage")
+        for ax in (st_re, st_block):
+            ax.yaxis.set_major_locator(MaxNLocator(4))
+        legend_below(fig, (st_re, st_block))
+    _crisp(fig)
+    return finish(fig)
 
 
 def aliasing_exercise(wake: cylinder_wake.Wake, frequency: float) -> None:
@@ -736,6 +700,7 @@ def run() -> Experiment:
 
     found = record_landmarks(wake, data)
     experiment.number("frames", found["frames"])
+    experiment.number("keyframes", "{}, {} and {}".format(*KEYFRAMES))
     experiment.number("nx", found["nx"])
     experiment.number("ny", found["ny"])
     experiment.number("points", found["points"], ",d")

@@ -127,7 +127,30 @@ $$
 \end{aligned}
 $$
 
-the motional term. For a rectangle of height $h$ moving at $v$ along $x$
+the motional term.
+
+```{python}
+#| label: fig-swept-strip
+#| echo: false
+#| fig-cap: "While the loop moves, each piece of its edge sweeps a strip: the flux the loop gains there is the flux through the strip. A sketch, not to scale."
+#| fig-alt: "A sketch of a rectangular loop in a field that points out of the page, drawn as circles with a dot. The loop at the first moment is solid; the same loop a moment later is dashed and lies a little to the right. On the right side of the first loop an upward arrow marks a short piece of the edge. The area between that piece and its later position is shaded and named the strip. An arrow below, from the first position of the side to the later one, is the velocity times the time step."
+#| fig-status: conceptual
+result.show("fig-swept-strip")
+```
+
+```{python}
+#| echo: false
+source_link(experiment.draw_swept_strip, figure=True)
+```
+
+The sketch answers where the flux comes from. The loop is taken round
+counterclockwise and the field points at the reader, so on the right side
+$\mathbf{u}\,\mathrm{d}t\times\mathrm{d}\boldsymbol{\ell}$ points at the
+reader too, and the strip adds flux. On the left side
+$\mathrm{d}\boldsymbol{\ell}$ runs down, the product points away, and the same
+construction counts the flux that the loop leaves behind.
+
+For a rectangle of height $h$ moving at $v$ along $x$
 through a field $B_z(x)$, only the two sides across the motion count, and
 $\mathcal{E} = -v\,h\,(B_z(x_{\text{front}}) - B_z(x_{\text{back}}))$.
 

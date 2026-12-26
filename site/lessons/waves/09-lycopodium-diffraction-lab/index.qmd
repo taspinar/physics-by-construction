@@ -394,14 +394,14 @@ width, as for the ring radii. The code below computes both.
 
 ```{python}
 #| echo: false
-excerpt(experiment.draw_scaling, lines=[(12, 31), (38, 38), (46, 47), (75, 77)], digest="d28d53bd279b")
+excerpt(experiment.draw_scaling, lines=[(7, 8), (12, 30), (37, 37), (44, 45), (71, 73)], digest="8781d15db611")
 ```
 
 ```{python}
 #| label: fig-scaling
 #| echo: false
 #| fig-cap: "On a radius divided by the wavelength the dark rings of the two halos nearly coincide, as diffraction by one population of spores predicts; the measured ratio of their radii lies at or a few per cent above the ratio of the wavelengths for every smoothing width, so the data support the scaling to that level and no further."
-#| fig-alt: "Three panels. Left, brightness against radius divided by wavelength for the two folded and smoothed profiles, solid and dashed, each with a dotted vertical line at its dark ring; the two dotted lines stand close together. Top right, the ratio of the two radii as dots against smoothing width, with a dashed horizontal line for the prediction; the dots lie on or above the line, the two narrowest widths almost on it. Bottom right, the dots minus the prediction, all at or above zero."
+#| fig-alt: "Three stacked panels. At the top, brightness against radius divided by wavelength for the two folded and smoothed profiles, solid and dashed, each with a dotted vertical line at its dark ring; the two dotted lines stand close together. In the middle, the ratio of the two radii as dots against smoothing width, with a dashed horizontal line for the prediction; the dots lie on or above the line, the two narrowest widths almost on it. At the bottom, the dots minus the prediction, all at or above zero."
 #| fig-status: processed
 #| fig-dataset: lycopodium-spore-diffraction
 #| fig-artifact: processed-measured

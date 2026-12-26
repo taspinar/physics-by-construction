@@ -142,7 +142,7 @@ def draw_correlations(delta, quantum, local) -> Figure:
             color=FIGURE_COLOURS[0],
             linestyle="--",
             linewidth=LINE["model"],
-            label="singlet, -cos",
+            label=r"singlet, $-\cos(\alpha - \beta)$",
         )
         ax.plot(
             np.degrees(fine),
@@ -174,7 +174,7 @@ def draw_correlations(delta, quantum, local) -> Figure:
         )
         ax.set_xticks(np.arange(0, 181, 45))
         ax.set_xlabel("angle between the two settings\n(degree)")
-        ax.set_ylabel("correlation E\n(dimensionless)")
+        ax.set_ylabel("correlation $E$\n(dimensionless)")
         # Four entries: under the plot, in one column.
         fig.legend(loc="outside lower center", ncols=1)
     return finish(fig)
@@ -363,8 +363,8 @@ def draw_family(quantum, local) -> Figure:
             )
         ax.set_ylim(0, 3.3)
         ax.set_xticks(np.arange(0, 91, 15))
-        ax.set_xlabel("angle theta between\nneighbouring settings (degree)")
-        ax.set_ylabel("|S| (dimensionless)")
+        ax.set_xlabel(r"angle $\theta$ between" "\nneighbouring settings (degree)")
+        ax.set_ylabel("$|S|$ (dimensionless)")
         # Four entries: under the plot, in one column.
         fig.legend(loc="outside lower center", ncols=1)
     return finish(fig)

@@ -82,7 +82,12 @@ point of a series is cut by these limits, apart from the cases it names: four
 single cadences of 4,819 above 1.002 in `fig-transit-fit` (cut on `main` as
 well), the negative speeds of the gas in `fig-mass-models`, the first rows
 below zero stress in `fig-elastic-regime`, and the later part of the lag in
-`fig-unloading`, whose title says that the panel shows its first 0.6 %.
+`fig-unloading`, whose title says that the panel shows its first 0.6 %. The
+test also reads the data figures of C2 and C3, and names three curves there,
+none of them a measurement: the dark rings of the single disk in
+`fig-halo-model`, the start of Roshko's fit in `fig-strouhal`, and in
+`fig-smith-chart` the grid and, in its enlarged part, the fitted curves, which
+the panel above it shows whole.
 
 **Other changes of form.**
 
@@ -150,6 +155,10 @@ E_f, D, Γ, c_v, nm², cm²/s (MAT4).
 "walker of the thermodynamics course" and "random-walk law" (MAT4); "E of the
 MAT3 lesson" is "E of the elasticity lesson", also in the figure's provenance
 (MAT6).
+
+**Carried over from batch C3** (#793, review 02, S1): the Figure source link
+of Q7's `draw_balmer_fits` also stands under its second figure,
+`fig-balmer-fits-blue`. No value, claim or figure of Q7 changes.
 
 ## Tests
 

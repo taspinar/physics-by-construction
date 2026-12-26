@@ -55,3 +55,12 @@ def test_the_superposed_wires_have_the_dipole_patterns(results):
 def test_two_elements_are_the_element_pattern_times_the_array_factor(results):
     _, found = results
     assert found["numbers"]["multiplication-gap"] == "below 1e-12"
+
+
+def test_a_quarter_wave_pair_fed_a_quarter_period_apart_sends_one_way(results):
+    _, found = results
+    along, across, back = found["tables"]["one-way-pair"]["rows"]
+
+    assert along[1] == "1.000"
+    assert float(across[1]) == pytest.approx(0.5**0.5, abs=1e-3)
+    assert back[1] == "below 1e-12"

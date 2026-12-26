@@ -19,7 +19,7 @@ from matplotlib.figure import Figure
 
 from pbc.authoring import FIGURE_COLOURS
 from pbc.experiment import Experiment, main
-from pbc.figure_language import LINE, figsize, figure_style, finish
+from pbc.figure_language import INK, LINE, TEXT, figsize, figure_style, finish
 from pbc.waves.diffraction import aperture, far_field, field_at, slits
 from pbc.waves.inverse import (
     detector,
@@ -126,53 +126,69 @@ def draw_fit(s, counts, result) -> Figure:
             color=FIGURE_COLOURS[0],
         )
         bottom.axhline(0.0, color=FIGURE_COLOURS[2], linewidth=LINE["guide"])
-        bottom.set_ylabel("residual (sigma)")
-        bottom.set_xlabel("sin(theta), times 1000")
+        bottom.set_ylabel("residual ($\\sigma$)")
+        bottom.set_xlabel("$\\sin\\theta$, times 1000")
     return finish(fig)
+
+
+def used() -> dict[str, float]:
+    """The values the data are made from. The amplitude is the intensity at
+    the centre of the pattern, between the two brightest pixels."""
+    y, _ = detector(PIXELS, PITCH, DISTANCE)
+    source = slits(2, WIDTH, SEPARATION, 400)
+    across = np.append(y, 0.0)
+    intensity = np.abs(field_at(across, DISTANCE, *source, WAVELENGTH)) ** 2
+    return {
+        "width": WIDTH,
+        "separation": SEPARATION,
+        "amplitude": PEAK * intensity[-1] / intensity[:-1].max(),
+        "background": BACKGROUND,
+    }
 
 
 def pulls_run(experiment: Experiment):
     """Many independent data sets, each fitted: the mean and the spread of
-    the pulls (estimate - used) / error; record the table and return the
-    pulls."""
+    the pulls (estimate - used) / error of the four parameters; record the
+    table and return the pulls and the mean shift of the background."""
     _, s = detector(PIXELS, PITCH, DISTANCE)
     rng = np.random.default_rng(SEED + 1)
-    expected = expected_counts()
-    pulls, chi2 = [], []
+    expected, truth = expected_counts(), used()
+    pulls, chi2, backgrounds = [], [], []
     for _ in range(REPEATS):
         result = fit(s, data(rng, expected), WAVELENGTH)
         pulls.append(
-            [
-                (result.value("width") - WIDTH) / result.error("width"),
-                (result.value("separation") - SEPARATION) / result.error("separation"),
-            ]
+            [(result.value(p) - truth[p]) / result.error(p) for p in truth],
         )
         chi2.append(result.chi2 / result.dof)
+        backgrounds.append(result.value("background"))
     pulls = np.array(pulls)
     rows = []
-    for i, name in enumerate(("width", "separation")):
-        mean, spread = float(np.mean(pulls[:, i])), float(np.std(pulls[:, i], ddof=1))
+    for name, column in zip(truth, pulls.T, strict=True):
+        mean, spread = float(np.mean(column)), float(np.std(column, ddof=1))
         # the standard error of a mean of unit normals, and of their spread
-        assert abs(mean) < 4.0 / np.sqrt(REPEATS)
-        assert abs(spread - 1.0) < 4.0 / np.sqrt(2 * (REPEATS - 1))
-        rows.append(
-            (name, mean, 1 / np.sqrt(REPEATS), spread, 1 / np.sqrt(2 * (REPEATS - 1)))
-        )
+        mean_error = 1 / np.sqrt(REPEATS)
+        spread_error = 1 / np.sqrt(2 * (REPEATS - 1))
+        assert abs(spread - 1.0) < 4.0 * spread_error
+        # The background alone is biased: chi^2 raises it by half a photon.
+        assert (abs(mean) < 4.0 * mean_error) == (name != "background")
+        rows.append((name, mean, mean_error, spread, spread_error))
+    shift = float(np.mean(backgrounds)) - BACKGROUND
+    assert abs(shift - 0.5) < 0.05
     experiment.table(
         "pulls-run",
         rows,
         [
-            ("slit parameter", "", ""),
+            ("parameter", "", ""),
             ("mean pull", "", ".3f"),
             ("its standard error", "", ".3f"),
             ("spread of the pulls", "", ".3f"),
             ("its standard error", "", ".3f"),
         ],
-        "The pulls (estimate - used) / standard error of the width and the "
-        "separation over independent synthetic data sets: for honest errors "
+        "The pulls (estimate - used) / standard error of the four fitted "
+        "parameters over independent synthetic data sets: for honest errors "
         "and no bias their mean is zero and their spread one.",
     )
-    return pulls, float(np.mean(chi2))
+    return pulls, float(np.mean(chi2)), shift
 
 
 def model_bias():
@@ -188,25 +204,21 @@ def model_bias():
 
 
 def draw_pulls(pulls) -> Figure:
-    """Histograms of the pulls with the unit normal."""
-    x = np.linspace(-4, 4, 401)
+    """Histograms of the pulls of the four parameters with the unit normal."""
+    x = np.linspace(-4, 7, 551)
     normal = np.exp(-(x**2) / 2) / np.sqrt(2 * np.pi)
+    names = ("width", "separation", "amplitude", "background")
     with figure_style():
-        # Two panels stacked, never side by side (the figure language).
+        # Four panels stacked, never side by side (the figure language).
         fig, axes = plt.subplots(
-            2, 1, figsize=figsize("pair", legend=1), sharex=True, sharey=True
+            4, 1, figsize=(figsize("pair")[0], 6.4), sharex=True, sharey=True
         )
         for ax, i, name, colour, hatch in zip(
-            axes,
-            (0, 1),
-            ("width", "separation"),
-            FIGURE_COLOURS[:2],
-            ("", "//"),
-            strict=True,
+            axes, range(4), names, FIGURE_COLOURS, ("", "//", "", "//"), strict=False
         ):
             ax.hist(
                 pulls[:, i],
-                bins=np.linspace(-4, 4, 17),
+                bins=np.linspace(-4, 7, 23),
                 density=True,
                 color=colour,
                 alpha=0.35,
@@ -222,8 +234,10 @@ def draw_pulls(pulls) -> Figure:
                 label="unit normal" if i == 0 else None,
             )
             ax.set_title(f"pulls of the {name}", loc="left")
-            ax.set_ylabel("probability density\n(per unit pull)")
-        axes[1].set_xlabel("pull: (estimate - used) /\nstandard error, dimensionless")
+        fig.supylabel(
+            "probability density (per unit pull)", fontsize=TEXT["label"], color=INK
+        )
+        axes[-1].set_xlabel("pull: (estimate - used) /\nstandard error, dimensionless")
         fig.legend(loc="outside lower center", ncols=1)
     return finish(fig)
 
@@ -260,7 +274,7 @@ def degeneracy_run(experiment: Experiment, s, counts, result):
             ("width", "µm", ".3f"),
             ("separation", "µm", ".3f"),
             ("separation / wavelength", "", ".3f"),
-            ("chi^2", "", ".2f"),
+            ("χ²", "", ".2f"),
         ],
         "The same synthetic data fitted with three assumed wavelengths: the width "
         "and the separation scale with the wavelength, and the fit is equally good.",
@@ -305,7 +319,7 @@ def draw_degeneracy(s, counts, result) -> Figure:
         )
         ax.set_ylim(seps[0] * 1e6, seps[-1] * 1e6)
         ax.set_xlabel("assumed wavelength (nm)")
-        ax.set_ylabel("separation d (µm)")
+        ax.set_ylabel("separation $d$ (µm)")
         fig.legend(loc="outside lower center", ncols=1)
     return finish(fig)
 
@@ -377,10 +391,12 @@ def run() -> Experiment:
     )
     experiment.number("width-relative", result.error("width") / WIDTH * 100, ".2f")
 
-    pulls, mean_chi2 = pulls_run(experiment)
+    pulls, mean_chi2, shift = pulls_run(experiment)
     experiment.figure("fig-pulls", partial(draw_pulls, pulls))
     experiment.number("repeats", REPEATS, "d")
     experiment.number("mean-chi2", mean_chi2, ".3f")
+    experiment.number("background-shift", shift, ".2f")
+    experiment.number("background-pull", np.mean(pulls[:, 3]), ".1f")
     bias_width, bias_separation = model_bias()
     experiment.number("bias-width", bias_width, ".2f")
     experiment.number("bias-separation", bias_separation, ".3f")

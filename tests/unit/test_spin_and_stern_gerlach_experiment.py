@@ -44,3 +44,20 @@ def test_a_measurement_along_x_erases_the_z_result(results):
     rows = {(row[0], row[1]): row for row in found["tables"]["sequence"]["rows"]}
     assert float(rows["z, z, z", "3"][3]) == 1.0
     assert float(rows["z, x, z", "3"][3]) == pytest.approx(0.5, abs=0.03)
+
+
+def test_the_screen_table_names_what_its_last_column_predicts(results):
+    _, found = results
+    columns = found["tables"]["screen"]["columns"]
+    assert columns[-1] == "predicted fraction within half a deflection"
+
+
+def test_a_tilted_magnet_lets_atoms_fail_a_result_they_had(results):
+    # Exercise 1 (Issue #793): cos^2(30 degrees) = 3/4 at each of the two.
+    _, found = results
+    numbers = {k: float(v) for k, v in found["numbers"].items() if "tilted" in k}
+    error = numbers["tilted-error"]
+    assert numbers["tilted-predicted"] == 0.5625
+    assert abs(numbers["tilted-both"] - 0.5625) < 4 * error
+    assert abs(numbers["tilted-middle"] - 0.75) < 4 * error
+    assert abs(numbers["tilted-last"] - 0.75) < 5 * error

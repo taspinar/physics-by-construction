@@ -129,6 +129,24 @@ $i$ is minus the force of $i$ on $j$, and both lie on the line between them.
 The first fact conserves the total momentum; the second, the total angular
 momentum, because a pair of opposite forces on one line exerts no torque.
 
+```{python}
+#| label: fig-kernel-neighbours
+#| echo: false
+#| fig-cap: "What a particle feels: only the neighbours inside the circle where its kernel ends, and from each of them a force along the line between the two, equal and opposite to the force it gives back."
+#| fig-alt: "Sketch of particles scattered irregularly. A dashed circle of radius two h surrounds the particle i at its centre. The particles inside the circle are filled, those outside it are open. A dotted line joins i to a neighbour j inside the circle, and an arrow at each of the two points away from the other along that line; the two arrows are equally long."
+#| fig-status: conceptual
+result.show("fig-kernel-neighbours")
+```
+
+```{python}
+#| echo: false
+source_link(experiment.draw_kernel_neighbours, figure=True)
+```
+
+The sketch shows one pair, for positive pressures, which push the two particles
+apart; the length of the arrows is chosen for sight. The particle $i$ has such a
+pair with every filled particle, and its acceleration is their sum.
+
 ### Energy
 
 Each particle stores an internal energy per unit mass $e(\rho)$ with

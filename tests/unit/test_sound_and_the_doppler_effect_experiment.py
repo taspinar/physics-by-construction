@@ -35,3 +35,15 @@ def test_a_moving_source_and_a_moving_listener_differ(results):
     assert float(found["numbers"]["source-fastest"]) > float(
         found["numbers"]["observer-fastest"]
     )
+
+
+def test_a_drive_twice_as_long_gives_a_peak_twice_as_high_and_half_as_wide(results):
+    _, found = results
+    rows = found["tables"]["longer-drive"]["rows"]
+    times, heights, widths, expected = (
+        [float(value) for value in column] for column in zip(*rows, strict=True)
+    )
+
+    assert times == [0.1, 0.2, 0.4]
+    assert heights == pytest.approx([1.0, 2.0, 4.0], rel=0.02)
+    assert widths == pytest.approx(expected, rel=0.1)

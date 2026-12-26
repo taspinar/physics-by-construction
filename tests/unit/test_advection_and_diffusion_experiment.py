@@ -4,6 +4,7 @@ diffusion a grid adds" (fluids 01)."""
 import itertools
 from pathlib import Path
 
+import matplotlib.pyplot as plt
 import numpy as np
 import pytest
 from support.experiments import assert_the_page_and_the_results_agree, run_entry_point
@@ -108,3 +109,30 @@ def test_the_exercises(results):
     upwind, lax_wendroff = found["tables"]["outflow-run"]["rows"]
     assert upwind[1] == "exactly zero"
     assert float(lax_wendroff[1]) > 1e-3
+
+
+def test_the_growth_factor_of_upwind_is_the_line_of_the_page():
+    # Row FL1-4.1 (Issue #793): |G|^2 = 1 - 2 x (C + 2r - C^2)
+    # + x^2 ((C + 2r)^2 - C^2), x = 1 - cos(k dx), against the scheme's own G.
+    angle = np.linspace(0.0, np.pi, 181)
+    x = 1.0 - np.cos(angle)
+    for c, r in ((0.8, 0.0), (0.5, 0.2), (0.9, 0.05), (0.8, 0.2)):
+        g = 1 - c * (1 - np.exp(-1j * angle)) - 2 * r * x
+        line = 1 - 2 * x * (c + 2 * r - c**2) + x**2 * ((c + 2 * r) ** 2 - c**2)
+        np.testing.assert_allclose(np.abs(g) ** 2, line, atol=1e-12)
+
+
+def test_the_front_figure_shows_the_front_sharper_on_the_finer_grid():
+    figure = advection_and_diffusion.draw_front()
+    try:
+        widths = []
+        for ax, n in zip(
+            figure.axes, advection_and_diffusion.shown_fronts, strict=True
+        ):
+            (points,) = [k for k in ax.lines if k.get_label() == "upwind"]
+            x, u = points.get_data()
+            assert len(x) == n
+            widths.append(np.ptp(x[(u > 0.1) & (u < 0.9)]))
+        assert widths[1] < 0.7 * widths[0]
+    finally:
+        plt.close(figure)

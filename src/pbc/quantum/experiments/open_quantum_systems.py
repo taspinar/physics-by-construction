@@ -155,7 +155,7 @@ def draw_ramsey(times, fringe, t2) -> Figure:
             (1 + np.exp(-fine / t2)) / 2,
             color=FIGURE_COLOURS[1],
             linestyle=":",
-            label="envelope (1 + exp(-t / T2)) / 2",
+            label=r"envelope $(1 + e^{-t / T_2}) / 2$",
         )
         ax.plot(
             times,
@@ -174,8 +174,8 @@ def draw_ramsey(times, fringe, t2) -> Figure:
             label="closed form",
         )
         ax.set_ylim(-0.02, 1.3)
-        ax.set_xlabel("time t (units of 1 / Delta)")
-        ax.set_ylabel("probability of +1\nalong x")
+        ax.set_xlabel(r"time $t$ (units of $1 / \Delta$)")
+        ax.set_ylabel("probability of +1\nalong $x$")
         # Four entries: under the plot, in one column.
         fig.legend(loc="outside lower center", ncols=1)
     return finish(fig)
@@ -267,11 +267,11 @@ def draw_lengths(lengths) -> Figure:
         ax.text(
             long_end,
             1.15,
-            "surface of the Bloch ball:\nbeyond it rho is not positive",
+            "surface of the Bloch ball:\n" r"beyond it $\rho$ is not positive",
             fontsize=TEXT["note"],
             ha="right",
         )
-        ax.set_xlabel("time t (units of 1 / Delta)")
+        ax.set_xlabel(r"time $t$ (units of $1 / \Delta$)")
         ax.set_ylabel("length of the Bloch\nvector (log scale)")
         # Three entries over the curves: under the plot, in one column.
         fig.legend(loc="outside lower center", ncols=1)
@@ -356,8 +356,8 @@ def draw_convergence(errors) -> Figure:
         ax.set_xlim(h[-1] * 0.8, h[0] * 2.2)
         # The step labels are long for the width: turned, so they do not meet.
         ax.tick_params(axis="x", labelrotation=30)
-        ax.set_xlabel("step dt (units of 1 / Delta)")
-        ax.set_ylabel("largest error of rho\nat t = 10")
+        ax.set_xlabel(r"step $\Delta t$ (units of $1 / \Delta$)")
+        ax.set_ylabel(r"largest error of $\rho$" "\nat $t$ = 10")
         # The legend would cover the curves: under the plot, in one column.
         fig.legend(loc="outside lower center", ncols=1)
     return finish(fig, grid=True)

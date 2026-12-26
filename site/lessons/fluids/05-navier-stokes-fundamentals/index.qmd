@@ -186,7 +186,27 @@ $$
 $$
 
 and the pressure gradient on a face is the difference of the two cells it
-separates. Their composition is the five-point Laplacian of the cell centres.
+separates.
+
+```{python}
+#| label: fig-staggered-cell
+#| echo: false
+#| fig-cap: "One cell of the staggered grid: the pressure at the centre, each velocity component on the faces it flows through, so that the divergence of the cell is a difference across it, with no averaging."
+#| fig-alt: "Sketch of one square grid cell with dotted grid lines through its sides. A dot at the centre is the pressure p i j. Horizontal arrows on the middle of the left and right sides are the velocities u i j and u i plus one j; vertical arrows on the middle of the bottom and top sides are v i j and v i j plus one. A small square marks the lower left corner."
+#| fig-status: conceptual
+result.show("fig-staggered-cell")
+```
+
+```{python}
+#| echo: false
+source_link(experiment.draw_staggered_cell, figure=True)
+```
+
+The sketch shows where each value lives; the arrows give the positive
+directions, not a flow. The corner is where the code below puts the cross flux
+$uv$ of the advection.
+
+The divergence of that gradient is the five-point Laplacian of the cell centres.
 On a periodic grid each Fourier mode $e^{\mathrm{i}(kx + ly)}$ is an
 eigenvector of that Laplacian, with the eigenvalue
 
@@ -218,6 +238,12 @@ $$
 \nu\,\Delta t\left(\frac{1}{\Delta x^2} + \frac{1}{\Delta y^2}\right) \le \frac14 .
 $$
 :::
+
+The quarter is a choice, not the limit. For diffusion alone a single forward
+step is stable up to $1/2$ here, the $r \le 1/2$ of the advection lesson with
+the two directions added, and the three stages up to a little more. Half of
+the limit of the forward step leaves room for the advection that acts in the
+same step.
 
 ### Energy
 
@@ -483,7 +509,7 @@ the energy at the start:
 
 ```{python}
 #| echo: false
-excerpt(experiment.draw_energy_budget, lines=[(5, 6), (27, 29)], digest="304849899548")
+excerpt(experiment.draw_energy_budget, lines=[(5, 6), (31, 33)], digest="304849899548")
 ```
 
 ```{python}

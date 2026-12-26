@@ -27,7 +27,6 @@ from functools import cache
 
 import matplotlib.pyplot as plt
 import numpy as np
-from matplotlib import patheffects
 from matplotlib.colors import BoundaryNorm
 from matplotlib.figure import Figure
 from matplotlib.lines import Line2D
@@ -40,14 +39,25 @@ from pbc.data.adapters import dart_residual_series
 from pbc.data.figure_provenance import RESIDUAL, FigureProvenance, role
 from pbc.data.plotting import (
     COLOURS,
+    data_panels,
+    legend_below,
     plot_series,
     residual,
-    sequential_image,
 )
 from pbc.data.reference import kamchatka_tsunami
 from pbc.data.reference.kamchatka_tsunami import Inputs, NceiRecord
 from pbc.data.series import Series
 from pbc.experiment import Experiment, main
+from pbc.figure_language import (
+    INK,
+    LINE,
+    PLATE,
+    RULE,
+    SEQUENTIAL,
+    cased,
+    figure_style,
+    finish,
+)
 from pbc.fluids import tsunami
 from pbc.fluids.shallow_water import GRAVITY
 from pbc.fluids.tsunami import Gauge, Grid, Run
@@ -105,7 +115,8 @@ MARKERS = ("o", "s", "^", "D")
 # N, of the station names in points from their markers.
 ARRIVAL_LABELS = ((160.0, 47.6), (162.0, 45.5), (168.0, 47.5), (171.0, 48.0),
                   (172.0, 45.0), (174.8, 45.0))  # fmt: skip
-STATION_LABELS = {"21416": (0, 6), "21415": (-16, -2)}
+# With its angle: the farther name stands between two contours, along them.
+STATION_LABELS = {"21416": (0, 6, 0), "21415": (15, -24, 72)}
 
 
 @cache
@@ -383,6 +394,8 @@ SCHEMES = {
     "minmod": "minmod",
     "monotonized central": "monotonized central",
 }
+# Their names in the legend of the figure, in the same order.
+FIGURE_SCHEMES = ("first order", "minmod", "monotonized central")
 
 
 def linear_wave(experiment: Experiment, errors: dict[str, list[float]]) -> None:
@@ -977,97 +990,111 @@ def rotation(experiment: Experiment, sens: dict) -> None:
 
 
 def draw_map() -> Figure:
+    """The largest height of the base run in false colour, its arrival times,
+    the uplift that starts it, and the two stations."""
     d = domain(BASE)
     run = kamchatka_run(BASE)
     land = d.grid.bed - d.uplift >= 0
-    extent = (d.grid.lon[0], d.grid.lon[-1], d.grid.lat[0], d.grid.lat[-1])
-    fig, ax = plt.subplots(figsize=(5.0, 4.2), layout="constrained")
-    peak = np.where(land, np.nan, np.clip(run.peak, 0.0, 1.0))
-    image = sequential_image(
-        ax,
-        peak,
-        label="largest height",
-        unit="m",
-        extent=extent,
-        aspect=1.0 / np.cos(np.radians(50.5)),
-        interpolation="nearest",
-        norm=BoundaryNorm(np.linspace(0.0, 1.0, 9), 256),
-    )
-    minutes = np.where(np.isfinite(run.arrival) & ~land, run.arrival / 60.0, np.nan)
     lon, lat = d.grid.lon, d.grid.lat
-    arrival = ax.contour(
-        lon,
-        lat,
-        minutes,
-        levels=np.arange(15.0, 120.0, 15.0),
-        colors="w",
-        linewidths=0.6,
-    )
-    # One label per contour, in the open ocean: placed by Matplotlib, they lie on
-    # each other in the Sea of Okhotsk and on the uplift contours.
-    casing = [patheffects.withStroke(linewidth=1.4, foreground="k")]
-    for label in ax.clabel(
-        arrival, fmt="%d min", fontsize=6, manual=ARRIVAL_LABELS, zorder=5
-    ):
-        label.set_path_effects(casing)
-    uplift = ax.contour(
-        lon, lat, d.uplift, levels=[1.0, 3.0, 5.0], colors="k", linewidths=0.7
-    )
-    subsidence = ax.contour(
-        lon,
-        lat,
-        d.uplift,
-        levels=[-2.0, -1.0],
-        colors="k",
-        linewidths=0.7,
-        linestyles="--",
-    )
-    # The contours have no legend entry: each carries the role of the model
-    # it draws, which check_roles requires (review 02 M1).
-    for contours in (arrival, uplift, subsidence):
-        role(contours, "simulated")
-    epicentre = kamchatka_tsunami.EPICENTRE
-    ax.plot(epicentre[1], epicentre[0], "*", ms=9, mfc="w", mec="k")
-    for name in STATIONS:
-        site = inputs().stations[name]
-        ax.plot(site.lon, site.lat, "^", ms=6, mfc="w", mec="k")
-        ax.annotate(
-            name,
-            (site.lon, site.lat),
-            STATION_LABELS[name],
-            textcoords="offset points",
-            fontsize=7,
-            color="w",
-            ha="center",
-            path_effects=casing,
+    white, thin = PLATE, LINE["axis"]
+    marks = {"ls": "", "mfc": white, "mec": INK}
+    with figure_style():
+        fig, (ax, scale) = data_panels(4.4, 0.12, legend=5)
+        image = ax.imshow(
+            np.ma.masked_invalid(np.where(land, np.nan, np.clip(run.peak, 0.0, 1.0))),
+            cmap=plt.get_cmap(SEQUENTIAL).with_extremes(bad="0.85"),
+            norm=BoundaryNorm(np.linspace(0.0, 1.0, 9), 256),
+            origin="lower",
+            extent=(lon[0], lon[-1], lat[0], lat[-1]),
+            aspect=1.0 / np.cos(np.radians(50.5)),
+            interpolation="nearest",
         )
-    role(image, "simulated")
-    handles = [
-        Line2D([], [], color="w", lw=0.6, label="arrival, every 15 min"),
-        Line2D([], [], color="k", lw=0.7, label="USGS uplift 1, 3, 5 m"),
-        Line2D([], [], color="k", lw=0.7, ls="--", label="subsidence 1, 2 m"),
-        Line2D([], [], ls="", marker="*", mfc="w", mec="k", ms=8, label="epicentre"),
-        Line2D([], [], ls="", marker="^", mfc="w", mec="k", label="DART station"),
-    ]
-    # The legend keys are added to the panel without data (they draw
-    # nothing), so that its legend entries are the panel's, with the role of
-    # the modelled map they describe (Issue #531).
-    for handle in handles:
-        ax.add_line(role(handle, "simulated"))
-    # Anchored below the axis label "longitude", which it must not cover; the
-    # constrained layout keeps room for it above the credit.
-    ax.legend(
-        handles=handles,
-        fontsize=6.5,
-        loc="upper center",
-        bbox_to_anchor=(0.5, -0.24),
-        ncols=3,
-        facecolor="0.85",
-    )
-    ax.set_xlabel("longitude [degrees E]")
-    ax.set_ylabel("latitude [degrees N]")
-    ax.set_title("Model, 8' grid: height and arrival")
-    return fig
+        fig.colorbar(
+            image, cax=scale, orientation="horizontal", ticks=np.linspace(0, 1, 5)
+        )
+        scale.set_label("<colorbar>")
+        scale.set_xlabel("largest height [m] (false colour)")
+        minutes = np.where(np.isfinite(run.arrival) & ~land, run.arrival / 60.0, np.nan)
+        levels = np.arange(15.0, 120.0, 15.0)
+        arrival = ax.contour(
+            lon,
+            lat,
+            minutes,
+            levels=levels,
+            colors=white,
+            linewidths=thin,
+        )
+        # One label per contour, in the open ocean: placed by Matplotlib, they lie
+        # on each other in the Sea of Okhotsk and on the uplift contours. The title
+        # of the panel says that they are minutes.
+        for label in ax.clabel(
+            arrival, fmt="%d", manual=ARRIVAL_LABELS, inline_spacing=9, zorder=5
+        ):
+            label.set_path_effects(cased(white, thin))
+        uplift = ax.contour(
+            lon,
+            lat,
+            d.uplift,
+            levels=[1.0, 3.0, 5.0],
+            colors=INK,
+            linewidths=thin,
+        )
+        subsidence = ax.contour(
+            lon,
+            lat,
+            d.uplift,
+            levels=[-2.0, -1.0],
+            colors=INK,
+            linewidths=thin,
+            linestyles="--",
+        )
+        # Many short curves in little space: their blended edges cost bytes.
+        uplift.set_antialiased(False)
+        subsidence.set_antialiased(False)
+        # The contours have no legend entry: each carries the role of the model
+        # it draws, which check_roles requires (review 02 M1).
+        for contours, colour in ((arrival, white), (uplift, INK), (subsidence, INK)):
+            contours.set_path_effects(cased(colour, thin))
+            role(contours, "simulated")
+        epicentre = kamchatka_tsunami.EPICENTRE
+        ax.plot(epicentre[1], epicentre[0], marker="*", ms=11, **marks)
+        for name in STATIONS:
+            site = inputs().stations[name]
+            ax.plot(site.lon, site.lat, marker="^", ms=7, **marks)
+            ax.annotate(
+                name,
+                (site.lon, site.lat),
+                STATION_LABELS[name][:2],
+                textcoords="offset points",
+                color=white,
+                ha="center",
+                rotation=STATION_LABELS[name][2],
+                path_effects=cased(white, thin),
+            )
+        role(image, "simulated")
+        # The legend keys are added to the panel without data (they draw
+        # nothing), so that its legend entries are the panel's, with the role of
+        # the modelled map they describe (Issue #531).
+        for handle in (
+            Line2D(
+                [],
+                [],
+                color=white,
+                lw=thin,
+                path_effects=cased(white, thin),
+                label="arrival, every 15 min",
+            ),
+            Line2D([], [], color=INK, lw=thin, label="USGS uplift 1, 3, 5 m"),
+            Line2D([], [], color=INK, lw=thin, ls="--", label="subsidence 1, 2 m"),
+            Line2D([], [], marker="*", ms=11, label="epicentre", **marks),
+            Line2D([], [], marker="^", ms=7, label="DART station", **marks),
+        ):
+            ax.add_line(role(handle, "simulated"))
+        ax.set_xlabel("longitude [degrees E]")
+        ax.set_ylabel("latitude [degrees N]")
+        ax.set_title("Model, 8' grid: arrival in minutes")
+        legend_below(fig, (ax,))
+    return finish(fig)
 
 
 def comparison_models(station: str) -> dict[str, Series]:
@@ -1082,61 +1109,59 @@ def comparison_models(station: str) -> dict[str, Series]:
 
 def draw_comparison() -> Figure:
     """Each record solid with the models dashed and apart, the residuals
-    model minus record below on the same time axis, the compared window
-    shaded: the panels of ``measured_vs_model``, for the two stations side
-    by side."""
-    fig, axes = plt.subplots(
-        2,
-        2,
-        figsize=(7.0, 3.8),
-        sharex="col",
-        height_ratios=(3, 2),
-        layout="constrained",
-    )
+    model minus record right below on the same time axis, the compared window
+    shaded: the panels of ``measured_vs_model``, one station under the
+    other."""
     styles = {"16'": ":", "8'": "--", "4'": "-."}  # the grids, also by line
-    for k, station in enumerate(STATIONS):
-        top, bottom = axes[0, k], axes[1, k]
-        record = measured(station)
-        if record.status == "simulated":
-            raise ValueError("the record is a simulation")
-        plot_series(top, record, "record", colour=COLOURS[0], lw=1.4, declared=True)
-        bottom.axhline(0, color="0.5", lw=0.8)
-        for (name, model), colour in zip(
-            comparison_models(station).items(), COLOURS[1:], strict=False
-        ):
-            if model.status != "simulated":
-                raise ValueError(f"model {name!r} is {model.status}, not simulated")
-            style = styles[name.split(", ")[1]]
-            keep = (model.x >= SHOWN[station][0]) & (model.x <= SHOWN[station][1])
-            (line,) = top.plot(
-                model.x[keep],
-                model.y[keep],
-                color=colour,
-                lw=1.1,
-                ls=style,
-                label=name,
+    with figure_style():
+        fig, panels = data_panels(2.2, 1.4, 2.2, 1.4, legend=4)
+        for k, station in enumerate(STATIONS):
+            top, bottom = panels[2 * k : 2 * k + 2]
+            bottom.sharex(top)
+            record = measured(station)
+            if record.status == "simulated":
+                raise ValueError("the record is a simulation")
+            plot_series(
+                top,
+                record,
+                "record",
+                colour=COLOURS[0],
+                lw=LINE["data"],
+                declared=True,
+                antialiased=False,
             )
-            role(line, model.status)
-            (line,) = bottom.plot(
-                record.x,
-                residual(record, model),
-                color=colour,
-                lw=0.9,
-                ls=style,
-                label=name,
-            )
-            role(line, RESIDUAL)
-        for ax in (top, bottom):
-            ax.axvspan(*WINDOWS[station], color="0.5", alpha=0.12, lw=0)
-            ax.set_xlim(*SHOWN[station])
-        top.set_title(f"DART {station}: record and model")
-        top.set_ylabel("sea level - tide [m]", fontsize=8)
-        top.legend(fontsize=6, loc="upper right" if k == 0 else "lower left")
-        bottom.set_title("Residual: model minus record")
-        bottom.set_xlabel("time after the origin [min]")
-        bottom.set_ylabel("residual [m]", fontsize=8)
-        bottom.legend(fontsize=6, loc="lower right" if k == 0 else "upper left")
-    return fig
+            bottom.axhline(0, color=RULE, lw=LINE["axis"])
+            for (name, model), colour in zip(
+                comparison_models(station).items(), COLOURS[1:], strict=False
+            ):
+                if model.status != "simulated":
+                    raise ValueError(f"model {name!r} is {model.status}, not simulated")
+                grid = name.split(", ")[1]
+                look = {"color": colour, "ls": styles[grid], "antialiased": False}
+                keep = (model.x >= SHOWN[station][0]) & (model.x <= SHOWN[station][1])
+                (line,) = top.plot(
+                    model.x[keep], model.y[keep], lw=LINE["model"], label=name, **look
+                )
+                role(line, model.status)
+                (line,) = bottom.plot(
+                    record.x,
+                    residual(record, model),
+                    lw=LINE["guide"],
+                    label=f"_residual, {grid}",
+                    **look,
+                )
+                role(line, RESIDUAL)
+            for ax in (top, bottom):
+                ax.axvspan(*WINDOWS[station], color="0.5", alpha=0.12, lw=0)
+                ax.set_xlim(*SHOWN[station])
+            top.set_title(f"DART {station}: record and model")
+            top.set_ylabel("sea level - tide [m]")
+            top.tick_params(labelbottom=False)
+            bottom.set_title("Residual: model minus record")
+            bottom.set_xlabel("time after the origin [min]")
+            bottom.set_ylabel("residual [m]")
+        legend_below(fig, panels)
+    return finish(fig)
 
 
 def fine_check() -> dict[str, tuple[float, float, float]]:
@@ -1152,6 +1177,7 @@ def run() -> Experiment:
     still_water(experiment)
     plane_errors = plane_wave_errors(PLANE_CELLS, SCHEMES, COURANT)
     linear_wave(experiment, plane_errors)
+    legend_errors = dict(zip(FIGURE_SCHEMES, plane_errors.values(), strict=True))
     radial_speed(experiment)
     cfl_study(experiment)
     inputs_table(experiment)
@@ -1163,7 +1189,7 @@ def run() -> Experiment:
     rotation(experiment, sens)
     experiment.figure(
         "fig-tsunami-benchmarks",
-        lambda: draw_plane_wave_convergence(plane_errors, PLANE_CELLS),
+        lambda: draw_plane_wave_convergence(legend_errors, PLANE_CELLS),
     )
     experiment.figure("fig-tsunami-map", draw_map, provenance=TSUNAMI_MAP)
     experiment.figure(

@@ -10,6 +10,7 @@ from support.experiments import assert_the_page_and_the_results_agree, run_entry
 
 from pbc.experiment import encode
 from pbc.fluids.experiments import shallow_water_equations
+from pbc.fluids.shallow_water import GRAVITY, dam_break
 
 MODULE = "pbc.fluids.experiments.shallow_water_equations"
 PAGE = "fluids/04-shallow-water-equations"
@@ -90,3 +91,27 @@ def test_the_exercises(results):
     volume, momentum = found["tables"]["tank-run"]["rows"]
     assert volume[2] == "0.0000" and volume[3] == momentum[3] == "below 1e-13"
     assert float(momentum[2]) != 0.0
+
+
+def test_the_lake_runs_for_one_and_a_half_crossings_and_many_steps():
+    # Correction X6 (Issue #793): the crossing time from the integral of
+    # dx / sqrt(g h) over the lake, on another grid than the page's.
+    assert shallow_water_equations.lake_crossings() == pytest.approx(1.47, abs=0.01)
+    assert 500 < shallow_water_equations.lake_steps() < 1000
+
+
+def test_the_two_waves_carry_u_plus_and_minus_2c():
+    # Row FL5-4.1 (Issue #793): u + 2c is constant through the left fan of
+    # the exact dam break, where u - 2c is not.
+    exact = dam_break(
+        shallow_water_equations.UPSTREAM, shallow_water_equations.DOWNSTREAM
+    )
+    c = np.sqrt(GRAVITY * shallow_water_equations.UPSTREAM)
+    t = shallow_water_equations.DAM_TIME
+    x = np.linspace(-0.999 * c * t, 0.0, 40)
+    speed = np.sqrt(GRAVITY * exact.depth(x, t))
+    u = exact.velocity(x, t)
+    in_fan = np.concatenate([[True], np.diff(u) > 1e-9])
+    assert in_fan.sum() > 5
+    np.testing.assert_allclose((u + 2 * speed)[in_fan], 2 * c, rtol=1e-9)
+    assert np.ptp((u - 2 * speed)[in_fan]) > 0.1 * c

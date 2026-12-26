@@ -24,6 +24,7 @@ from pbc.electromagnetism.fields import (
     sphere_flux,
 )
 from pbc.experiment import Experiment, main
+from pbc.figure_language import LINE, PLATE, WIDTH, figure_style, finish
 from pbc.verification.estimates import fitted_order
 
 # region: gradient
@@ -133,37 +134,40 @@ def draw_dipole_field() -> Figure:
     plane[..., 0] += 1e-6
     field_plane = coulomb_field(plane, signs, pair)
     potential_plane = coulomb_potential(plane, signs, pair)
-    fig, ax = plt.subplots(figsize=(5.6, 5.6))
-    ax.streamplot(
-        grid_x * 100,
-        grid_z * 100,
-        field_plane[..., 0],
-        field_plane[..., 2],
-        color=FIGURE_COLOURS[0],
-        density=1.2,
-        linewidth=0.8,
-        arrowsize=0.8,
-    )
     levels = np.sort(
         np.concatenate([-np.geomspace(50, 3000, 7), np.geomspace(50, 3000, 7)])
     )
-    ax.contour(
-        grid_x * 100,
-        grid_z * 100,
-        potential_plane,
-        levels=levels,
-        colors=FIGURE_COLOURS[2],
-        linewidths=0.6,
-        linestyles="-",
-    )
-    ax.plot([0.0], [D / 2 * 100], "o", color=FIGURE_COLOURS[1], markersize=8)
-    ax.plot([0.0], [-D / 2 * 100], "s", color=FIGURE_COLOURS[0], markersize=8)
-    ax.text(0.15, D / 2 * 100 + 0.15, "+q")
-    ax.text(0.15, -D / 2 * 100 - 0.35, "\N{MINUS SIGN}q")
-    ax.set_aspect("equal")
-    ax.set_xlabel("x (cm)")
-    ax.set_ylabel("z (cm)")
-    return fig
+    with figure_style():
+        fig, ax = plt.subplots(figsize=(WIDTH, WIDTH))
+        ax.streamplot(
+            grid_x * 100,
+            grid_z * 100,
+            field_plane[..., 0],
+            field_plane[..., 2],
+            color=FIGURE_COLOURS[0],
+            density=1.2,
+            linewidth=LINE["guide"],
+            arrowsize=0.8,
+        )
+        ax.contour(
+            grid_x * 100,
+            grid_z * 100,
+            potential_plane,
+            levels=levels,
+            colors=FIGURE_COLOURS[2],
+            linewidths=LINE["axis"],
+            linestyles="-",
+        )
+        ax.plot([0.0], [D / 2 * 100], "o", color=FIGURE_COLOURS[1], markersize=8)
+        ax.plot([0.0], [-D / 2 * 100], "s", color=FIGURE_COLOURS[0], markersize=8)
+        # A plate behind the names, so that no line runs through them.
+        plate = {"facecolor": PLATE, "edgecolor": "none", "pad": 1.0}
+        for z, name in ((D / 2 * 100, "$+q$"), (-D / 2 * 100, "$-q$")):
+            ax.text(0.3, z, name, va="center", bbox=plate, zorder=5)
+        ax.set_aspect("equal")
+        ax.set_xlabel("$x$ (cm)")
+        ax.set_ylabel("$z$ (cm)")
+    return finish(fig)
 
 
 def gauss_run(experiment: Experiment) -> None:

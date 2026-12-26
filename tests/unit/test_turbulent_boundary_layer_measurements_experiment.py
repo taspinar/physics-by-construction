@@ -340,7 +340,7 @@ def test_every_figure_is_processed_measurement_and_follows_the_conventions(
             # The status of an entry is its role, not a word of it.
             for handle, text in zip(*ax.get_legend_handles_labels(), strict=True):
                 measured = ", PIV" in text or ", PTV" in text or "hot wire, " in text
-                if measured and ax.get_ylabel() != "residual of U+ [1]":
+                if measured:
                     assert role_of(handle) == "processed", (label, text)
                 if "Blasius" in text or "log law" in text or "sublayer" in text:
                     assert role_of(handle) == "simulated", (label, text)

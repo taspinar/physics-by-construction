@@ -226,7 +226,7 @@ def draw_steepening() -> Figure:
             if t > now:
                 u = evolve(u, dx, t - now, godunov(periodic), max_speed, COURANT).q
                 now = t
-            label = "t = 0 s" if t == 0 else f"t = {t:.2f} s"
+            label = "$t$ = 0 s" if t == 0 else f"$t$ = {t:.2f} s"
             if t == t_break:
                 label += ", breaking"
             ax.plot(
@@ -247,10 +247,10 @@ def draw_steepening() -> Figure:
             marker="x",
             color=FIGURE_COLOURS[2],
             markersize=5,
-            label="characteristics, t = 0.15 s",
+            label="characteristics, $t$ = 0.15 s",
         )
         ax.set_xlabel("position (m)")
-        ax.set_ylabel("u (m/s)")
+        ax.set_ylabel("$u$ (m/s)")
         # Five entries: under the plot, in one column.
         fig.legend(loc="outside lower center", ncols=1)
     return finish(fig)

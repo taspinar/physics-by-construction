@@ -16,13 +16,12 @@ of the page:
 
 from functools import partial
 
-import matplotlib.pyplot as plt
 import numpy as np
 from matplotlib.figure import Figure
 
 from pbc.data import SAMPLES_DIR
 from pbc.data.figure_provenance import REFERENCE, FigureProvenance, role
-from pbc.data.plotting import COLOURS
+from pbc.data.plotting import COLOURS, data_panels, legend_below
 from pbc.data.reference.munich_bell import (
     ANGLES,
     EVENTS_PER_STATE,
@@ -44,6 +43,8 @@ from pbc.data.reference.munich_bell import (
     significance,
 )
 from pbc.experiment import Experiment, main
+from pbc.figure_language import INK, MUTED, RULE, figure_style, finish
+from pbc.figure_language import LINE as WEIGHT
 from pbc.quantum.bell_test import (
     IDEAL,
     events_for_sigmas,
@@ -153,55 +154,53 @@ def split_and_exclusions(run: Run, pauses_at):
     return split, inside
 
 
+def _name(state: str) -> str:
+    """The heralded state as the page writes it: ``Psi-`` is $\\Psi^-$."""
+    return f"$\\Psi^{state[-1]}$"
+
+
 def draw_run(run: Run, days, published, stop_day) -> Figure:
     """The events of each state accumulated over the run."""
     pairs = run.pairs
-    fig, ax = plt.subplots(figsize=(7.2, 4.0), constrained_layout=True)
-    for k, state in enumerate(STATES):
-        sel = pairs.state == state
-        (line,) = ax.step(
-            days[sel],
-            np.arange(1, sel.sum() + 1),
-            where="post",
-            color=COLOURS[k],
-            ls=LINE[state],
-            lw=1.3,
-            label=f"{state}: valid events, accumulated",
+    with figure_style():
+        fig, (ax,) = data_panels(3.2, legend=5)
+        for k, state in enumerate(STATES):
+            sel = pairs.state == state
+            (line,) = ax.step(
+                days[sel],
+                np.arange(1, sel.sum() + 1),
+                where="post",
+                color=COLOURS[k],
+                ls=LINE[state],
+                lw=WEIGHT["model"],
+                antialiased=False,
+                label=f"{_name(state)}: valid events",
+            )
+            role(line, "processed")
+        start = pairs.time_ms[0]
+        excluded_days = (run.lab_1.time_ms[run.lab_1.excluded] - start) / 86400e3
+        (marks,) = ax.plot(
+            excluded_days,
+            np.full(excluded_days.size, -120.0),
+            marker="|",
+            ms=9,
+            ls="none",
+            color=COLOURS[2],
+            label="excluded attempt of lab 1",
         )
-        role(line, "processed")
-    start = pairs.time_ms[0]
-    excluded_days = (run.lab_1.time_ms[run.lab_1.excluded] - start) / 86400e3
-    (marks,) = ax.plot(
-        excluded_days,
-        np.full(excluded_days.size, -120.0),
-        marker="|",
-        ms=9,
-        ls="none",
-        color=COLOURS[2],
-        label="attempt of lab 1 excluded (maintenance)",
-    )
-    role(marks, "processed")
-    role(
-        ax.axhline(
-            EVENTS_PER_STATE,
-            color="0.4",
-            lw=0.8,
-            ls="-.",
-            label="stopping rule: 5000 per state",
-        ),
-        REFERENCE,  # the rule and its moment, drawn for comparison (Issue #531)
-    )
-    role(
-        ax.axvline(
-            stop_day, color="0.4", lw=0.8, ls=":", label="the moment the rule is met"
-        ),
-        REFERENCE,
-    )
-    ax.set_xlabel("time since the first event [day]")
-    ax.set_ylabel("events of the state [count]")
-    ax.set_title("Processed: the valid events of the run, by heralded state")
-    ax.legend(fontsize=8, loc="upper left")
-    return fig
+        role(marks, "processed")
+        # The rule and its moment, drawn for comparison (Issue #531).
+        rule = {"color": MUTED, "lw": WEIGHT["guide"]}
+        role(
+            ax.axhline(EVENTS_PER_STATE, ls="-.", label="stopping rule", **rule),
+            REFERENCE,
+        )
+        role(ax.axvline(stop_day, ls=":", label="the rule is met", **rule), REFERENCE)
+        ax.set_xlabel("time since the first event [day]")
+        ax.set_ylabel("events of the state [count]")
+        ax.set_title("Valid events, by heralded state")
+        legend_below(fig, (ax,))
+    return finish(fig)
 
 
 def counts_and_correlators(experiment: Experiment, run: Run, published):
@@ -325,115 +324,100 @@ def chsh_values(experiment: Experiment, run: Run, published):
 def draw_correlators(terms, fits) -> Figure:
     """The eight correlators with their errors, the ideal values, and the
     fitted two-parameter model apart."""
-    fig, ax = plt.subplots(figsize=(7.2, 4.2), constrained_layout=True)
     positions = np.arange(4)
-    for k, state in enumerate(STATES):
-        shift = (k - 0.5) * 0.22
-        bars = ax.errorbar(
-            positions + shift,
-            [terms[state][s].value for s in SETTINGS],
-            yerr=[terms[state][s].stderr for s in SETTINGS],
-            color=COLOURS[k],
-            marker=MARKER[state],
-            ls="none",
-            capsize=3,
-            label=f"{state}: measured correlator, one standard error",
-        )
-        role(bars, "processed")
-        fit = fits[state]
-        v, eps = fit.value("visibility"), fit.value("offset")
-        (points,) = ax.plot(
-            positions + shift,
-            [predicted_correlator(state, *s, v, eps) for s in SETTINGS],
-            color=COLOURS[k],
-            marker=MARKER[state],
-            markerfacecolor="none",
-            markersize=11,
-            ls="none",
-            label=f"{state}: fitted model (visibility and offset)",
-        )
-        role(points, "simulated")
-    for v in (IDEAL, -IDEAL):
-        role(
-            ax.axhline(
+    with figure_style():
+        fig, (ax,) = data_panels(3.4, legend=5)
+        for k, state in enumerate(STATES):
+            shift = (k - 0.5) * 0.3
+            bars = ax.errorbar(
+                positions + shift,
+                [terms[state][s].value for s in SETTINGS],
+                yerr=[terms[state][s].stderr for s in SETTINGS],
+                color=COLOURS[k],
+                marker=MARKER[state],
+                ls="none",
+                capsize=3,
+                label=f"{_name(state)}: measured",
+            )
+            role(bars, "processed")
+            fit = fits[state]
+            v, eps = fit.value("visibility"), fit.value("offset")
+            (points,) = ax.plot(
+                positions + shift,
+                [predicted_correlator(state, *s, v, eps) for s in SETTINGS],
+                color=COLOURS[k],
+                marker=MARKER[state],
+                markerfacecolor="none",
+                markersize=11,
+                ls="none",
+                label=f"{_name(state)}: fitted model",
+            )
+            role(points, "simulated")
+        for v in (IDEAL, -IDEAL):
+            line = ax.axhline(
                 v,
-                color="0.5",
-                lw=0.9,
+                color=MUTED,
+                lw=WEIGHT["guide"],
                 ls=":",
-                label="ideal state: +-1/sqrt(2)" if v > 0 else None,
-            ),
-            "simulated",
-        )
-    ax.axhline(0, color="0.7", lw=0.6)
-    ax.set_xticks(positions, [f"({a}, {b:+d})" for a, b in ANGLES.values()])
-    ax.set_ylim(-1, 1)
-    ax.set_xlabel("settings (alpha, beta) of lab 1 and lab 2 [degree]")
-    ax.set_ylabel("correlator E [dimensionless]")
-    ax.set_title(
-        "Processed: correlators of the stopping rule, with the fitted model apart"
-    )
-    ax.legend(fontsize=7.5, loc="center", ncol=2)
-    return fig
+                label=r"ideal state: $\pm 1/\sqrt{2}$" if v > 0 else None,
+            )
+            role(line, "simulated")
+        ax.axhline(0, color=RULE, lw=WEIGHT["axis"])
+        ax.set_xticks(positions, [f"({a}, {b:+d})" for a, b in ANGLES.values()])
+        ax.set_ylim(-1, 1)
+        ax.set_xlabel(r"settings ($\alpha$, $\beta$) of the labs [degree]")
+        ax.set_ylabel("correlator $E$ [dimensionless]")
+        ax.set_title("Correlators at the stopping rule")
+        legend_below(fig, (ax,))
+    return finish(fig)
 
 
 def draw_running_s(run: Run, found) -> Figure:
     """S of each state after each event, with its band and the bounds."""
     pairs = run.pairs
-    fig, ax = plt.subplots(figsize=(7.2, 4.4), constrained_layout=True)
-    for k, state in enumerate(STATES):
-        s, err = running_chsh(pairs, state)
-        n = np.arange(40, 40 + s.size)
-        (line,) = ax.plot(
-            n,
-            s,
-            color=COLOURS[k],
-            ls=LINE[state],
-            lw=1.2,
-            label=f"{state}: S after n events",
-        )
-        role(line, "processed")
-        band = ax.fill_between(
-            n,
-            s - err,
-            s + err,
-            color=COLOURS[k],
-            alpha=0.2,
-            lw=0,
-            label=f"{state}: one standard error",
-        )
-        role(band, "processed")
-    # The bounds and the stopping rule are drawn for comparison, not models of
-    # S: references (Issue #531).
-    role(
-        ax.axhline(LHV_BOUND, color="0.2", lw=1.0, label="local bound S = 2"),
-        REFERENCE,
-    )
-    role(
-        ax.axhline(
-            TSIRELSON, color="0.5", lw=0.9, ls=":", label="Tsirelson's bound 2 sqrt(2)"
-        ),
-        REFERENCE,
-    )
-    role(
-        ax.axvline(
-            EVENTS_PER_STATE,
-            color="0.4",
-            lw=0.8,
-            ls="-.",
-            label="stopping rule: 5000 events per state",
-        ),
-        REFERENCE,
-    )
-    ax.set_ylim(1.0, 3.3)
-    ax.set_xlabel("events of the state, in time order [count]")
-    ax.set_ylabel("S after n events [dimensionless]")
-    pooled, pooled_err = found["pooled"]
-    ax.set_title(
-        f"Processed: running S; both states at the stop S = {pooled:.3f}"
-        f" +- {pooled_err:.3f}"
-    )
-    ax.legend(fontsize=8, loc="lower right", ncol=2)
-    return fig
+    with figure_style():
+        fig, (ax,) = data_panels(3.4, legend=7)
+        for k, state in enumerate(STATES):
+            s, err = running_chsh(pairs, state)
+            n = np.arange(40, 40 + s.size)
+            (line,) = ax.plot(
+                n,
+                s,
+                color=COLOURS[k],
+                ls=LINE[state],
+                lw=WEIGHT["model"],
+                antialiased=False,
+                label=f"{_name(state)}: $S$ after $n$ events",
+            )
+            role(line, "processed")
+            band = ax.fill_between(
+                n,
+                s - err,
+                s + err,
+                color=COLOURS[k],
+                alpha=0.2,
+                lw=0,
+                label=f"{_name(state)}: one standard error",
+            )
+            role(band, "processed")
+        # The bounds and the stopping rule are drawn for comparison, not models
+        # of S: references (Issue #531).
+        guide = {"color": MUTED, "lw": WEIGHT["guide"]}
+        for line in (
+            ax.axhline(LHV_BOUND, color=INK, lw=WEIGHT["guide"], label="local bound 2"),
+            ax.axhline(
+                TSIRELSON, ls=":", label=r"Tsirelson's bound $2\sqrt{2}$", **guide
+            ),
+            ax.axvline(EVENTS_PER_STATE, ls="-.", label="stopping rule", **guide),
+        ):
+            role(line, REFERENCE)
+        ax.set_ylim(1.0, 3.3)
+        ax.set_xlabel("events $n$ of the state [count]")
+        ax.set_ylabel("$S$ after $n$ events [dimensionless]")
+        pooled, pooled_err = found["pooled"]
+        ax.set_title(f"At the stop: $S$ = {pooled:.3f} ± {pooled_err:.3f}")
+        legend_below(fig, (ax,))
+    return finish(fig)
 
 
 def warns(fit) -> str:

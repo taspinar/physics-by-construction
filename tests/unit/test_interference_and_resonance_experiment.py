@@ -38,3 +38,17 @@ def test_the_short_waves_of_the_grid_fall_behind(results):
 
     assert ratios == sorted(ratios, reverse=True)
     assert ratios[0] == pytest.approx(1.0, abs=1e-3)
+
+
+def test_the_fewest_cells_keep_the_frequency_within_one_per_cent(results):
+    _, found = results
+    numbers = found["numbers"]
+    rows = found["tables"]["cells-needed"]["rows"]
+
+    for _, _, formula, counted in rows:
+        assert 0 < float(formula) < 1.0
+        assert float(counted) == pytest.approx(float(formula), abs=0.02)
+    # The Taylor estimate, rounded up, is the number of whole cells.
+    for name, limit in (("half", "half"), ("smallest", "limit")):
+        estimate = float(numbers[f"needed-estimate-{limit}"])
+        assert int(numbers[f"needed-{name}"]) == int(estimate) + 1

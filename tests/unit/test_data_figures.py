@@ -79,11 +79,21 @@ CUT = {
     ("fig-elastic-regime", 0, "measured first tension"): 2,
     # The panel keeps the start of the lag; fig-stress-strain shows the rest.
     ("fig-unloading", 1, ""): 249,
+    # The dark rings of one disk fall through the floor of a logarithmic axis.
+    ("fig-halo-model", 0, "one disk of the mean diameter (Airy)"): 14,
+    # The circles of the chart's own grid, of which the panel shows the centre.
+    ("fig-smith-chart", 0, ""): 165,
+    # The enlarged part keeps the starts of the sweeps; the panel above shows all.
+    ("fig-smith-chart", 1, ""): 32,
+    ("fig-smith-chart", 1, "fitted T networks"): 20,
+    # Roshko's fit below Re = 62, away from the measurements; so before C3 too.
+    ("fig-strouhal", 0, "Roshko, stable"): 6,
 }
 
 
 def _cut(figure, label):
-    """The number of points of each series outside its panel's range of y."""
+    """The number of points of each series outside its panel's range of y; of
+    the series without a name, the largest number."""
     found = {}
     for index, ax in enumerate(figure.axes):
         series = [
@@ -105,7 +115,8 @@ def _cut(figure, label):
             out = (x >= left) & (x <= right) & ((y < low) | (y > high))
             if out.any():
                 name = "" if name.startswith("_") else name
-                found[label, index, name] = int(out.sum())
+                key = label, index, name
+                found[key] = max(found.get(key, 0), int(out.sum()))
     return found
 
 
