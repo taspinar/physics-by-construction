@@ -92,7 +92,7 @@ below (all except `verify`, `deploy` and `base`) run
 `./scripts/verify.sh --all --only <group>` after `.github/actions/prepare`.
 
 - `code`, `workflow`, the three `integration-*` jobs: one group each, 45 min;
-  `code` 60 min since 2026-12-07 (Issue #695).
+  `code` 90 min since 2026-12-26 (Issue #804).
 - `build`: Lean build, site build, determinism build, reproduction; fetches
   the base on a pull request, uploads the site, collects the base on `main`;
   150 min (see "Budgets").
@@ -114,8 +114,9 @@ and that every job that runs checks does so only through the entry point.
 - Typical pull request: 20 min warm, 25 cold, 15 a non-blocking target (ADR
   015 decisions 1 and 2, ADR 003 decision 5; `docs/release-readiness.md`);
   unit tests 2 min, Lean and site builds 3 min each. No check enforces them.
-- Job timeout 45 min; `code` 60 min since the owner's decision of
-  2026-12-07 (Issue #695: the unit suite outgrew 45 minutes); `build`
+- Job timeout 45 min; `code` 90 min since the owner's decision of
+  2026-12-26 (Issue #804: on slow runners the unit suite reached the 60
+  minutes of Issue #695); `build`
   150 min, approved for up to 127 lessons, the complete planned
   curriculum, as a planning boundary (the owner's decision of 2026-11-15,
   Issue #543; ADR 012 decision 9; ADR 014 status notes;
@@ -388,7 +389,7 @@ Listed, not resolved:
 1. Job timeouts: the decision texts of ADR 003, 012, 014, and 015 and the
    earlier notes in ADR 014's status name those of their day;
    `.github/workflows/ci.yml` and its test hold the ones in "Budgets" above
-   (ADR 014's amendment note of 2026-11-15; Issue #695). The status
+   (ADR 014's amendment note of 2026-11-15; Issue #804). The status
    paragraphs of the ADRs refer to this document.
 2. Lesson page budget: ADR 014's note of 2026-11-04, ADR 003 decision 5, and
    ADR 014 decision 3 name 30 seconds; `scripts/lesson-budgets.conf` warns
