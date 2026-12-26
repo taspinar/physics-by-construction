@@ -276,7 +276,15 @@ $Z(\omega) = R + \mathrm{j}\,(\omega L - 1/(\omega C))$.
 
 The step response depends on the element values only through two
 combinations, the decay rate $\alpha = R/(2L)$ and the natural frequency
-$\omega_0 = 1/\sqrt{LC}$:
+$\omega_0 = 1/\sqrt{LC}$. After a step of $1\,\mathrm{V}$, with the circuit
+at rest before it and $\alpha < \omega_0$, the capacitor voltage is
+$$
+\frac{v_C(t)}{1\,\mathrm{V}} = 1 - e^{-\alpha t}\left(\cos\omega_\mathrm{d} t
++ \frac{\alpha}{\omega_\mathrm{d}}\sin\omega_\mathrm{d} t\right),
+\qquad \omega_\mathrm{d} = \sqrt{\omega_0^2 - \alpha^2},
+$$
+an oscillation at the damped frequency $\omega_\mathrm{d}$ that dies out at
+the rate $\alpha$. The code calls the damped frequency `wd`:
 
 ```{python}
 #| echo: false

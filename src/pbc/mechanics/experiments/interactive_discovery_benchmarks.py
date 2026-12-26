@@ -49,6 +49,7 @@ from pbc.discovery.benchmark import (
     environment,
     fit_readings,
     replay_cell,
+    shown_name,
     task_of,
     tools_of,
     verdict,
@@ -118,7 +119,7 @@ def fairness(experiment: Experiment) -> None:
             len({entry(r).info.seed for r in runs}) == 1,
             len({task for _, task in prompts}) == 1,
         )
-        rows.append((name, *("same" if s else "differs" for s in same)))
+        rows.append((shown_name(name), *("same" if s else "differs" for s in same)))
     experiment.table(
         "ev2-fairness",
         rows,
@@ -151,7 +152,7 @@ def score_table(experiment: Experiment, runs) -> None:
         "ev2-scores",
         [
             (
-                e,
+                shown_name(e),
                 c,
                 s.probes,
                 s.refused,
@@ -185,7 +186,7 @@ def reading_fits(experiment: Experiment, runs):
         "ev2-readings",
         [
             (
-                e,
+                shown_name(e),
                 c,
                 f.probes,
                 f.held_out_error,
@@ -243,7 +244,7 @@ def beside_the_baselines(experiment: Experiment) -> None:
             e = baseline_entry(PROTOCOLS[protocol], result)
             rows.append(
                 (
-                    name,
+                    shown_name(name),
                     result.name,
                     result.probes,
                     result.held_out_error,
@@ -280,17 +281,17 @@ def comparisons(experiment: Experiment, runs) -> None:
     )
     pairs = [
         (
-            "full against none, on the oscillator",
+            "full against none, on the spring",
             agent("oscillator", "full"),
             agent("oscillator", "none"),
         ),
         (
-            "partial on the oscillator against grid + least squares on it",
+            "partial on the spring against grid + least squares on it",
             agent("oscillator", "partial"),
             grid,
         ),
         (
-            "full on the projectile against full on the oscillator",
+            "full on the projectile against full on the spring",
             agent("projectile", "full"),
             agent("oscillator", "full"),
         ),
@@ -348,7 +349,7 @@ def draw_benchmark_errors(runs, fits) -> Figure:
             color=MUTED,
         )
         ax.set_yscale("log")
-        ax.set_xticks(np.arange(len(names)), names)
+        ax.set_xticks(np.arange(len(names)), [shown_name(n) for n in names])
         ax.set_xlabel("environment")
         ax.set_ylabel("held-out error\n(relative, log scale)")
         ax.set_ylim(FLOOR / 2, 1.0)

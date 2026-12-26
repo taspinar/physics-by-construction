@@ -95,3 +95,17 @@ def test_the_exercise_labels():
         "sa5-without-air",
     }
     assert {computed for _, computed, _ in lab.exercise_labels()} == {SUPPORTS}
+
+
+def test_the_review_log_holds_the_reviewed_labels_and_the_proposal_stands_apart(
+    results,
+):
+    _, found = results
+    rows = found["tables"]["review-log"]["rows"]
+    assert len(rows) == len({(claim, passage) for claim, passage, _ in rows}) == 9
+    assert {label for *_, label in rows} <= {SUPPORTS, CONTRADICTS, INSUFFICIENT}
+    # The one entry that no person has reviewed has no quotation and no label.
+    numbers = found["numbers"]
+    assert numbers["waiting-quotation"] == "not held"
+    assert numbers["waiting-status"] == "awaiting human review"
+    assert numbers["waiting-source"] not in {passage for _, passage, _ in rows}

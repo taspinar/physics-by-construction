@@ -244,8 +244,9 @@ type="numerically-verified" scope="the four readings of the model session"
 evidence="d1-probe-fit"} The fit does not land exactly on the round numbers.
 Its strength agrees with the agent's round value at the four figures the
 table shows; the difference is in the exponent, which lies a little above
-the agent's whole power, by about its standard error, and that is enough to give the fit a held-out error, the
-table's last row, that is small but not zero. The agent's claim scored better than its data alone could guarantee, because
+the agent's whole power, by about its standard error. That is enough to give
+the fit a held-out error of `{python} result["fit-error"]`, small but not
+zero. The agent's claim scored better than its data alone could guarantee, because
 its rounding happened to agree with the world. A claim that matches by
 rounding and a claim that matches by measurement look the same in one score;
 the lesson on a modified law asks what happens when the familiar round number

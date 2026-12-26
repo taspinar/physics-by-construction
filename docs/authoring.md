@@ -1428,7 +1428,9 @@ never holds an image file.
 drawn by an executed cell with the helpers of `pbc.authoring.diagrams`:
 `canvas` (or `frame`, for a figure of several panels) makes a frameless
 axes in data units, and `arrow`, `state_box`, `circle`, `line`, and `text`
-draw on it with the figure colours. The cell has `#| fig-status: conceptual`,
+draw on it with the figure colours. A flow of more than four boxes uses
+`column(height)`, one column at the figure language's width, with its labels
+at `size=MIN_TEXT`, so that a phone shows them at 11 px. The cell has `#| fig-status: conceptual`,
 alt text that conveys the insight, and a caption that states it. The diagram
 is a sketch: the sentence after it says so and says what question it
 answers. Nothing is stored as an image file.

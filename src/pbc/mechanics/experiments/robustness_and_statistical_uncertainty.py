@@ -153,10 +153,7 @@ def rate_table(experiment: Experiment, found) -> None:
         ],
         "The share of runs that recovered the law, with its exact"
         " (Clopper-Pearson) interval. The agent's trials are recorded; each"
-        " baseline runs over twenty noise seeds. On the failing instrument the"
-        " baselines are not run through it: a baseline that retries every"
-        " failed call reads what it reads on the published spring, so its"
-        " rows equal the published ones by construction.",
+        " baseline runs over twenty noise seeds.",
     )
     k, n = found["repeated"]["agent"]
     low, _ = success_interval(k, n)

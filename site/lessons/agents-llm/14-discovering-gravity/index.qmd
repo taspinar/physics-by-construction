@@ -269,19 +269,10 @@ is a property of this world, not a measure of the agent: a world with a
 coefficient of more digits would have given the claim an error near that of
 the fit.
 
-```{python}
-#| echo: false
-source_link(experiment.beside_the_baselines, text="Source of the comparison table")
-```
-
-```{python}
-#| label: d4-comparison
-#| echo: false
-result.table("d4-comparison")
-```
-
-The agent used fewer probes than the baselines. With one run, this says
-nothing about which way of probing is better in general.
+The agent used fewer probes than the baselines, which spent the whole
+budget, as their table shows, and whose transfer errors are small but not
+zero. With one run, this says nothing about which way of probing is better in
+general.
 
 ### Laws the laboratory cannot tell apart
 

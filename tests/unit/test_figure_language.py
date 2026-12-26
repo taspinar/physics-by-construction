@@ -164,11 +164,12 @@ def test_the_rollout_is_the_approved_list_and_opts_in():
         ROLLOUT_F160_C2,
         ROLLOUT_F160_C3,
         ROLLOUT_F160_C4,
+        ROLLOUT_F160_C5,
         ROLLOUT_LIST_B_AND_TYPES,
         SAMPLES,
     )
 
-    batches = 10 + 4 + 3 + 1 + 6 + 2 + 3 + 5 + 5 + 7 + 1 + 1
+    batches = 10 + 4 + 3 + 1 + 6 + 2 + 3 + 5 + 5 + 7 + 1 + 1 + 21
     assert len(ROLLOUT) == len(set(ROLLOUT)) == 28 + 88 + batches
     assert len(ROLLOUT_LIST_B_AND_TYPES) == 88
     assert len(ROLLOUT_F160_B01) == 10
@@ -183,6 +184,7 @@ def test_the_rollout_is_the_approved_list_and_opts_in():
     assert len(ROLLOUT_F160_C2) == 7
     assert len(ROLLOUT_F160_C3) == 1
     assert len(ROLLOUT_F160_C4) == 1
+    assert len(ROLLOUT_F160_C5) == 21
     labels = {label for _, label in ROLLOUT_LIST_B_AND_TYPES}
     assert {"fig-drift", "fig-solar-system", "fig-limit-cycle"} <= labels
     assert "fig-airy-rayleigh" in labels

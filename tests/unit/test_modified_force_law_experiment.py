@@ -30,9 +30,9 @@ def test_the_familiar_law_is_rejected_and_least_squares_recovers_the_modified_on
     baselines = _rows(found, "d3-baselines")
 
     assert _rows(found, "d3-familiar")["verdict"] == ["rejected"]
-    assert baselines["grid + least squares"][3] == "yes"
-    assert baselines["random + least squares"][3] == "yes"
-    assert baselines["grid + inverse-square law"][3] == "no"
+    assert baselines["grid + least squares"][4] == "yes"
+    assert baselines["random + least squares"][4] == "yes"
+    assert baselines["grid + inverse-square law"][4] == "no"
     assert _rows(found, "d3-agent-familiar")[
         "the agent's readings, inverse-square law"
     ][0] == ("rejected")

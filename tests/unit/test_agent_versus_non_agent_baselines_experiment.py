@@ -58,7 +58,7 @@ def test_the_tally_is_reported_as_it_is(results):
 def test_random_selection_with_few_probes_fails_on_some_seeds_of_the_spring(results):
     _, found = results
     seeds = {row[0]: row[2:] for row in found["tables"]["ev3-seeds"]["rows"]}
-    recovered, total = map(int, seeds["oscillator"])
+    recovered, total = map(int, seeds["spring"])
     assert 0 < recovered < total
 
 

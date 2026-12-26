@@ -127,7 +127,7 @@ since the record was made, before anything is recomputed.
 #| echo: false
 #| fig-cap: "Where a sentence of the report leads. A number leads to a field of a record, and the record to the bundle that computes it again; a citation leads to a quoted passage and to the label the rule gives it for the claim; a marked sentence leads nowhere and says so. A number or a citation that leads nowhere is refused."
 #| fig-status: conceptual
-#| fig-alt: "A diagram. A box named sentence of the report at the left. An arrow labelled number goes up and right to a box named field of a record, then to a box named bundle, computed again and compared. An arrow labelled citation goes right to a box named quoted passage, then to a box named label for the claim. A dotted arrow goes down to a grey box named marked, proposed, not evaluated. Beside it, in another colour, the words a number or citation that resolves to nothing, refused."
+#| fig-alt: "A diagram. A box named sentence of the report at the top. An arrow labelled number goes down on the left to a box named field of a record, then to a box named bundle, computed again and compared. An arrow labelled citation goes down on the right to a box named quoted passage, then to a box named label for the claim. A dotted arrow goes down between the two branches to a grey box named marked, proposed, not evaluated. Under it, in another colour, the words a number or citation that resolves to nothing, refused."
 result.show("fig-report-trace")
 ```
 
@@ -213,12 +213,6 @@ code that ran it.
 
 ### Every number and every citation
 
-```{python}
-#| label: report-resolutions
-#| echo: false
-result.table("resolutions")
-```
-
 [Every one of the `{python} result["numbers"]` numbers of the report
 resolves to a field of a record at the decimals it is written with, every
 one of its `{python} result["citations"]` citations resolves to a quoted
@@ -232,6 +226,17 @@ literature sentence cites a passage as insufficient, and that is checked
 as carefully as a support: it says that the projectile lesson gives the
 direction and not the bound, which is exactly what the slow-throw plan
 contributes.
+
+<details>
+<summary>Every number and citation, and where it resolves</summary>
+
+```{python}
+#| label: report-resolutions
+#| echo: false
+result.table("resolutions")
+```
+
+</details>
 
 ### Three planted errors
 

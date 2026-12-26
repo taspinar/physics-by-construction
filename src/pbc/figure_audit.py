@@ -499,6 +499,66 @@ ROLLOUT_F160_C4 = (
     ("pbc.astrophysics.experiments.gravitational_wave_chirp", "fig-corrections"),
 )
 ROLLOUT += ROLLOUT_F160_C4
+# F160, batch C5 (Issue #795): the figures of the four method paths and of the
+# Lean lessons redrawn in the figure language, or with their labels typeset,
+# with the same values.
+ROLLOUT_F160_C5 = tuple(
+    (f"pbc.{module}", label)
+    for module, label in (
+        (
+            "electromagnetism.experiments.autonomous_physics_lab",
+            "fig-amplitude-response",
+        ),
+        (
+            "electromagnetism.experiments.autonomous_physics_lab",
+            "fig-pilot-discrepancy",
+        ),
+        ("electromagnetism.experiments.autonomous_physics_lab", "fig-routes"),
+        (
+            "electromagnetism.experiments.measurement_campaigns",
+            "fig-adaptive-against-sweep",
+        ),
+        ("electromagnetism.experiments.measurement_campaigns", "fig-campaign-steps"),
+        ("mechanics.experiments.agent_experiment", "fig-two-routes"),
+        ("mechanics.experiments.agent_proposed_proof", "fig-energy-change"),
+        (
+            "mechanics.experiments.agent_versus_non_agent_baselines",
+            "fig-agent-versus-baselines",
+        ),
+        (
+            "mechanics.experiments.agent_versus_non_agent_baselines",
+            "fig-knowledge-control",
+        ),
+        ("mechanics.experiments.automated_analysis_pipelines", "fig-branch-shifts"),
+        (
+            "mechanics.experiments.checkable_reports_and_research_memory",
+            "fig-report-checks",
+        ),
+        ("mechanics.experiments.chirp_law_proved", "fig-countdown"),
+        ("mechanics.experiments.defining_scientific_quality", "fig-probe-information"),
+        (
+            "mechanics.experiments.discovering_differential_equations",
+            "fig-missing-state",
+        ),
+        (
+            "mechanics.experiments.discrepancies_and_follow_up_experiments",
+            "fig-ablation-brackets",
+        ),
+        ("mechanics.experiments.from_question_to_research_plan", "fig-plan-results"),
+        (
+            "mechanics.experiments.independent_scoring_and_sealed_evaluation",
+            "fig-evaluator-scores",
+        ),
+        (
+            "mechanics.experiments.interactive_discovery_benchmarks",
+            "fig-benchmark-errors",
+        ),
+        ("mechanics.experiments.lean_exercises_on_your_machine", "fig-two-sides"),
+        ("mechanics.experiments.literature_and_evidence_maps", "fig-retrieval-ranks"),
+        ("mechanics.experiments.scientific_agent_testbench", "fig-testbench-per-task"),
+    )
+)
+ROLLOUT += ROLLOUT_F160_C5
 
 # The figures of measured data drawn for the phone (Issue #783, F160 rows
 # FLUIDS-G8 and MAT-G5): panels in one column, one legend under them
@@ -600,6 +660,12 @@ DATA_FIGURES = tuple(
         ("materials.experiments.stress_strain_measurements", "fig-unloading"),
         ("materials.experiments.xray_diffraction_lab", "fig-pattern"),
         ("materials.experiments.xray_diffraction_lab", "fig-specimens"),
+        # Batch C5 (Issue #795).
+        ("mechanics.experiments.automated_analysis_pipelines", "fig-flume-record"),
+        (
+            "electromagnetism.experiments.scientific_research_workspace",
+            "fig-firas-spectrum",
+        ),
     )
 )
 
@@ -884,7 +950,9 @@ def rollout_figures(
     out = []
     for module, label in figures:
         if module not in runs:
-            runs[module] = importlib.import_module(module).run()
+            # A run that sets a style of its own leaves the next one alone.
+            with matplotlib.rc_context():
+                runs[module] = importlib.import_module(module).run()
         out.append((module, label, runs[module].figures[label]))
     return out
 

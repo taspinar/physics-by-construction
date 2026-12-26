@@ -478,6 +478,43 @@ contain it. The found equation is a law of the training range.
 :::
 :::
 
+::: {.exercise}
+**When is one mass enough?** Weaken the spring between the two masses in
+steps, down to no spring at all, and repeat the state test and the search on
+$(x_1, v_1)$ alone. At which couplings does the test accept the state? Is it
+right to accept it there?
+
+::: {.hint}
+Without the spring between them the masses do not act on each other. What
+does the acceleration of the first one depend on then? And what does the test
+do with a small dependence that remains?
+:::
+
+::: {.solution}
+```{python}
+#| echo: false
+excerpt(coupled, region="weaker")
+```
+
+```{python}
+#| label: weaker-coupling
+#| echo: false
+result.table("weaker-coupling")
+```
+
+With no coupling the position and the velocity of the first mass determine
+its acceleration: they are a state, the test accepts them, and the search
+returns the single spring with its true coefficient. The weakest coupling
+that is not zero is accepted too, and there it is not right. The second mass
+still pulls on the first, but by less than the change that the test allows
+between neighbouring samples, and the search returns one spring with a
+slightly wrong coefficient. The test can reject a choice of state; passing
+says only that this record, at this tolerance, shows nothing that is missing.
+Even the lone spring leaves a difference that is not zero, because
+two samples within the radius are near each other and not equal.
+:::
+:::
+
 ## Run this experiment {#reproduce-this}
 
 ```{python}

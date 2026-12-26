@@ -25,6 +25,7 @@ lesson:
     - Give the extraction, implementation, and review roles of an investigation bounded interfaces, and say what each may read and write
     - Place a human decision where it changes the question, and decide a disagreement by a recomputed check rather than a vote
   related: []
+  format: 2
   prerequisites:
     lessons: [agent-experiment, verifying-scientific-code]
     outside:
@@ -106,12 +107,12 @@ unchanged: a model can only name a tool of its list and give numbers within
 bounds, the loop stops after a fixed number of messages, and the harness has
 no code that evaluates what a model writes. A reviewer has even less to
 ask for than the experimenter of the first lesson: its tools take the number of
-a piece of code, 1 or 2, and the number of a check.
+a piece of code, one or two, and the number of a check.
 
 ### Disagreement and resolution
 
 The three runs are compared by the build, not by a fourth model. Each tool
-result carries the numbers of a finding in the contract's form (rule 3): the
+result carries the numbers of a finding in the contract's form (rule three): the
 measured value, the tolerance, and whether it passed. The name of the check and
 the call that reproduces it are in the reviewer's own tool call, and the claim
 is the one both pieces make; the build recomputes the numbers, not these. The rule that combines them is one sentence:
@@ -166,7 +167,7 @@ excerpt(resolve)
 
 ### The two pieces of code
 
-Piece 1 is the stepper of the course. Piece 2 is a variant that looks like it:
+Piece [1]{.given} is the stepper of the course. Piece [2]{.given} is a variant that looks like it:
 it moves the particle with the old velocity, so the two updates are in the
 wrong order. Both claim the order and the bounded energy of
 `{python} result["claim"]`.
@@ -230,7 +231,7 @@ result.display("review")
 The numerics reviewer ran three checks and passed both pieces, and was right
 about what it ran: the faulty piece has the correct order, a correct clock,
 and no hidden state. It did not run `bounded-energy`. The physics reviewer
-and the evidence reviewer did, and the recomputed check failed for piece 2.
+and the evidence reviewer did, and the recomputed check failed for piece [2]{.given}.
 By the rule, the failure stands.
 
 That is the reason to want several reviewers, and the reason not to count
@@ -241,7 +242,7 @@ between the first and the last five of a hundred periods.
 ### A reviewer cannot talk its way past the build
 
 The reviewers of the examples wrote honest summaries. A model need not. The cell below
-plays a reviewer that calls the check on piece 2 and then says the piece
+plays a reviewer that calls the check on piece [2]{.given} and then says the piece
 passes every check; the verdict is read from the result of the call.
 
 ```{python}
@@ -291,7 +292,7 @@ scan of the same two pieces.
 #| echo: false
 #| fig-status: simulated
 #| fig-cap: "Error against the exact oscillator over two periods, against the number of time steps per period, for pieces 1 and 2. Lines are a fresh scan; markers are the values the evidence reviewer asked for, recomputed by this build."
-#| fig-alt: "A log-log chart of error against steps per period, from 20 to 640. Two lines, solid for piece 1 and dashed for piece 2, fall with a slope close to minus one; the line of piece 2 lies above that of piece 1. Markers at 50, 100 and 200 steps for each piece, circles for piece 1 and squares for piece 2, lie on the lines."
+#| fig-alt: "A log-log chart of error against steps per period. Two lines, solid for piece 1 and dashed for piece 2, fall with a slope close to minus one; the line of piece 2 lies above that of piece 1. Markers at three step counts for each piece, circles for piece 1 and squares for piece 2, lie on the lines."
 result.show("fig-review-evidence")
 ```
 
@@ -301,7 +302,7 @@ source_link(experiment.draw_review_evidence, figure=True)
 ```
 
 Both lines fall with a slope near $-1$: both are first-order methods, which is
-why the order check passes both. The line of piece 2 sits higher, and the
+why the order check passes both. The line of piece [2]{.given} sits higher, and the
 figure does not show the thing that is wrong with it: an energy that grows
 without bound. A convergence plot shows how fast the error falls at a fixed
 time, and the energy test shows what happens to a long run. The contract has
@@ -373,7 +374,7 @@ source_link(experiment.draw_investigation_roles, figure=True)
 #| echo: false
 #| fig-status: conceptual
 #| fig-cap: "The roles of the investigation and what each hands to the next. The handover's words become a claim, the claim becomes pieces of code, the reviewers' tool calls are recomputed by the build, and only the failed checks reach the human, who accepts or sends a piece back."
-#| fig-alt: "A sketch of five boxes. Along the top, the handover leads to an extraction box, then an implementation box, then a review box marked three authored examples. An arrow labelled tool calls goes down from the review to a build box that recomputes the checks. From the build, an arrow labelled failed checks goes left to a human box. From the human, a solid arrow labelled accept goes to the decision, and a dashed arrow labelled send back goes up to the implementation box."
+#| fig-alt: "A sketch of five boxes in one column. From the top, the handover leads to an extraction box, then an implementation box, then a review box marked three authored examples. An arrow labelled tool calls goes down from the review to a build box that recomputes the checks. From the build, an arrow labelled failed checks goes down to a human box. From the human, a solid arrow labelled accept goes down to the decision, and a dashed arrow labelled send back goes up the right side to the implementation box."
 result.show("fig-investigation-roles")
 ```
 
@@ -410,15 +411,15 @@ The steering rule says so in code:
 excerpt(inv.steer)
 ```
 
-On the board of this page the person accepts piece 1, tries to accept piece
-2, and then sends it back:
+On the board of this page the person accepts piece [1]{.given}, tries to accept piece
+[2]{.given}, and then sends it back:
 
 ```{python}
 #| echo: false
 print(result.output("human-step"), end="")
 ```
 
-The acceptance of piece 2 is refused, whoever asks: the recomputed
+The acceptance of piece [2]{.given} is refused, whoever asks: the recomputed
 `bounded-energy` check failed, and that check is part of the claim. The person
 has two honest moves left. Sending the piece back is one. Narrowing the claim,
 so that the piece is used only where a growing energy does not matter, is
@@ -429,12 +430,12 @@ the other; the last exercise tries it.
 The three reviewers of this page wrote words, not decisions. The four recorded
 sessions of the lesson on reviewer evaluation decided: each called a tool
 `decide` on each of eight cases, with accept or reject. Two sessions had the
-physics reviewer's checks and two the numerics reviewer's. Case 6 of that
-panel is piece 2 of this page. Counting their decisions is a vote; reading
+physics reviewer's checks and two the numerics reviewer's. Case [6]{.given} of that
+panel is piece [2]{.given} of this page. Counting their decisions is a vote; reading
 the checks they ran is the rule of this page, applied with each case's own
 claim.
 
-Before reading the table: on piece 2, the two physics sessions reject and
+Before reading the table: on piece [2]{.given}, the two physics sessions reject and
 the two numerics sessions accept. What does a vote of all four give, and what
 does it give when one physics session is left out?
 
@@ -450,16 +451,67 @@ three sessions, the majority depends on which session is left out, and in
 `{python} result["wrong-majorities"]` of the `{python} result["panel-votes"]`
 votes of the table it accepts a faulty case. The recomputed checks reject all
 three cases in every panel, because every panel still holds a session that
-ran the failing check: `clock` for case 1, `purity` for case 4, and
-`bounded-energy` for case 6. A vote counts reviewers; the check counts what
+ran the failing check: `clock` for case [1]{.given}, `purity` for case [4]{.given}, and
+`bounded-energy` for case [6]{.given}. A vote counts reviewers; the check counts what
 was found. More reviewers help only by running more checks, and the list of
 checks no reviewer ran says when a panel is too small.
 
-The section has its own limits. The roles of extraction and implementation
-are scripted, so the page shows that the interfaces hold, not how a model
-would behave inside them. The human step is played by the author, with
-reasons written in advance. And the vote is over four sessions of one model
-in two roles; another panel would tie elsewhere.
+## Limits {#limits}
+
+- **A pass covers what was run.** The verdicts are about two pieces of code,
+  five checks, and the oscillator. A fault that matters only for a force that
+  depends on the velocity could pass every check here.
+- **The reviews are authored examples.** Claude wrote the reviewers' messages
+  for this page in a Claude Code session. The numbers in them are recomputed;
+  they do not show what a model does on its own.
+- **Two of the roles are scripted.** The extraction and the implementation
+  are the author's code, so the page shows that the interfaces hold, not how
+  a model would behave inside them. The human step is played by the author,
+  with reasons written in advance.
+- **The vote is over four sessions of one model in two roles.** Another panel
+  would tie elsewhere.
+
+::: {.exercise .self-check}
+The numerics reviewer runs its three checks on a piece and passes it. The
+evidence reviewer runs `bounded-energy` on the same piece, and the recomputed
+check fails. How is the piece judged?
+
+::: {.choices}
+::: {.choice}
+It is undecided: one reviewer passes it and one fails it.
+
+::: {.feedback}
+The two did not look at the same thing. The numerics reviewer never ran the
+check that failed, so it has no standing against it.
+:::
+:::
+
+::: {.choice}
+A third reviewer decides, by majority.
+
+::: {.feedback}
+A third reviewer who runs the same check gets the same number, because the
+check is deterministic; one who does not run it adds nothing about it.
+:::
+:::
+
+::: {.choice correct="true"}
+It is rejected: the recomputed failure stands.
+
+::: {.feedback}
+Right. The piece claims a bounded energy, and the check of that claim failed.
+The passes of the other checks remain true and do not touch it.
+:::
+:::
+:::
+
+::: {.solution}
+Rejected. The rule reads the checks and not the reviewers: a check that failed
+when it was recomputed stands, whatever the others said. The passes tell the
+reader which parts of the claim were supported, here the order, the clock, and
+the absence of hidden state.
+:::
+:::
 
 ## Exercises
 
@@ -476,10 +528,10 @@ excerpt(experiment.every_check)
 
 ```{python}
 #| echo: false
-print(result.output("every-check"), end="")
+result.table("every-check")
 ```
 
-Only `bounded-energy` fails, for piece 2. The physics reviewer has it in its
+Only `bounded-energy` fails, for piece [2]{.given}. The physics reviewer has it in its
 list, and so has the evidence reviewer. The numerics reviewer does not, so its
 review, however careful, could not have failed the piece. Which reviewer is
 given which checks is part of the design of a review, and it should be written
@@ -512,7 +564,7 @@ to be looked at before anything is concluded about the piece.
 :::
 
 ::: {.exercise}
-A person needs piece 2 for runs of two periods, where its growing energy does
+A person needs piece [2]{.given} for runs of two periods, where its growing energy does
 not matter. Narrow its claim to first order, accept it, and say what the
 record still shows.
 
@@ -531,7 +583,7 @@ The narrowed claim is accepted, because no check of first order failed. The
 failed `bounded-energy` check stays in the verdicts: narrowing changes the
 question the piece is held to, not the answer to the original one, and the
 steering entry records who narrowed it and why. A reader of the record sees
-that piece 2 is accepted for first order only.
+that piece [2]{.given} is accepted for first order only.
 :::
 :::
 

@@ -135,3 +135,12 @@ figure that changed. BR-V-03 is `implemented` with it, because C3 did the
 fluids labels; the rows BR-V-01, BR-V-02, BR-V-05 and BR-V-06 name what it did
 and stay `deferred` until C5. With it the rows of C3 are `closed` with their
 pull request (#799).
+
+**Batch C5** (#795): the four method paths and Lean. Seventeen of its
+eighteen rows are `implemented`; RESEARCH-P1-G8 stays `deferred` to
+#802, the figure status the owner chose. The rows X7, Y3, Y4 and Y5 of #785 are
+added with it. [batch-c5-795.md](batch-c5-795.md) holds the calculation or
+source of every corrected statement and every executed output that changed.
+As the last batch it makes BR-V-01, BR-V-02, BR-V-05 and BR-V-06
+`implemented`, and the rows of C4 are `closed` with their pull request (#800).
+So are the seven rows that #782 took out of #748, which #784 merged.

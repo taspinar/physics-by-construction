@@ -17,20 +17,40 @@ from functools import partial
 from pathlib import Path
 
 import matplotlib.pyplot as plt
+import numpy as np
 from matplotlib.figure import Figure
 
 from pbc.authoring import FIGURE_COLOURS
 from pbc.data import flume_analysis, flume_stages
 from pbc.data.figure_provenance import REFERENCE, FigureProvenance, role
 from pbc.data.pipeline import EXPECTED_DIR, check_report, differences
+from pbc.data.plotting import COLOURS, data_panels, legend_below
 from pbc.data.uncertainty import propagate
 from pbc.evidence import ContractError, claim_status
 from pbc.evidence.resumable import Research
 from pbc.experiment import Experiment, main
-from pbc.figure_language import LINE, MARKER, figsize, figure_style, finish
+from pbc.figure_language import (
+    LINE,
+    MARKER,
+    MUTED,
+    figsize,
+    figure_style,
+    finish,
+    line_colours,
+)
 from pbc.mechanics import analysis
 from pbc.mechanics.analysis import SPEED, SPEED_SIGMA
 from pbc.mechanics.projectile import projectile_range
+
+# The provenance of the record itself, before any window or RMS.
+FLUME_RECORD = FigureProvenance(
+    status="processed",
+    dataset="aalborg-submerged-bar",
+    artifact="processed-measured",
+    processing="The record's surface elevation at gauge 5 of wave condition 1, five"
+    " aligned repetitions, drawn unmodified; the analysis window and the ends of"
+    " the sweep are this lesson's choice, not part of the record.",
+)
 
 # The provenance the window sweep of the flume record declares (Issue #531):
 # its status and credit at the caption and in its PNG, from the card.
@@ -170,6 +190,49 @@ def flume_report(experiment: Experiment):
     return measured, models, mean_rms, resolution
 
 
+def draw_flume_record(measured) -> Figure:
+    """The surface elevation of the five repetitions: the whole record with
+    the analysis window and the ends of the sweep, and two seconds of it."""
+    time = measured.time
+    near = (7.0, 9.0)  # s, a little more than one wave inside the window
+    styles = zip(
+        flume_analysis.REPETITIONS,
+        (*line_colours(COLOURS), MUTED),
+        ("-", "--", "-.", ":", (0, (5, 1, 1, 1, 1, 1))),
+        strict=False,
+    )
+    with figure_style():
+        fig, (whole, part) = data_panels(2.2, 2.2, legend=6)
+        window = whole.axvspan(
+            *flume_analysis.WINDOW, color=MUTED, alpha=0.15, linewidth=0,
+            label="analysis window",
+        )  # fmt: skip
+        role(window, REFERENCE)
+        for end in flume_analysis.WINDOW_ENDS:
+            role(
+                whole.axvline(end, color=MUTED, linestyle=":", linewidth=LINE["guide"]),
+                REFERENCE,
+            )
+        for name, colour, style in styles:
+            elevation = 1e3 * measured.column(flume_analysis.GAUGE, name)
+            for ax, shown in ((whole, slice(None)), (part, None)):
+                if shown is None:
+                    shown = (time >= near[0]) & (time <= near[1])
+                (line,) = ax.plot(
+                    time[shown], elevation[shown], color=colour, linestyle=style,
+                    linewidth=LINE["guide"], label=name.replace("rep", "repetition"),
+                )  # fmt: skip
+                role(line, "processed")
+        whole.set_title("Five repetitions, the whole record")
+        part.set_title("The same, two seconds of the window")
+        whole.set_xlabel("time [s]")
+        part.set_xlabel("time [s]")
+        for ax in (whole, part):
+            ax.set_ylabel("elevation [mm]")
+        legend_below(fig, (whole, part))
+    return finish(fig)
+
+
 def window_sweep(measured):
     """The mean RMS elevation of the repetitions and its standard error for
     each end of the window, in mm."""
@@ -292,8 +355,40 @@ def halved_speed_uncertainty(best):
     )
 
 
+# region: large-uncertainties
+# The speed uncertainties of the exercise, in m/s, from the lesson's own to a
+# third of the speed.
+LARGE_SIGMAS = (SPEED_SIGMA, 2.0, 4.0, 6.0, 8.0, 10.0)
+
+
+def tangent_against_launches(best) -> list[tuple[float, float, float, float]]:
+    """Exercise 2: for each speed uncertainty, the spread that the tangent
+    predicts for the drawn launches, the spread of their ranges, and by how
+    much the second differs, in per cent. The launches of one seed are scaled
+    to each uncertainty, so that the luck of the draw stays the same, and the
+    tangent is taken times the spread of the drawn speeds, so that it drops
+    out of the difference. The range is simulated at a hundred speeds across
+    all the draws and read between them."""
+    drawn = np.random.default_rng(analysis.SEED).normal(size=analysis.SAMPLES)
+    slope = analysis.range_with_uncertainty(best)["sigma"] / SPEED_SIGMA
+    widest = SPEED + LARGE_SIGMAS[-1] * drawn
+    thrown = np.linspace(widest.min(), widest.max(), 100)
+    landed = [analysis.throw_range(float(v), best) for v in thrown]
+    rows = []
+    for sigma in LARGE_SIGMAS:
+        speeds = SPEED + sigma * drawn
+        ranges = np.interp(speeds, thrown, landed)
+        tangent = slope * float(np.std(speeds, ddof=1))
+        spread = float(np.std(ranges, ddof=1))
+        rows.append((sigma, tangent, spread, 100 * (spread / tangent - 1)))
+    return rows
+
+
+# endregion: large-uncertainties
+
+
 def euler_against_the_reference(best):
-    """Exercise 2: the range at the best angle with explicit Euler and with
+    """Exercise 3: the range at the best angle with explicit Euler and with
     the fourth-order stepper of the pipeline."""
     euler = projectile_range(SPEED, best, analysis.MASS, analysis.DRAG, analysis.DT)
     reference = analysis.throw_range(SPEED, best)
@@ -438,53 +533,55 @@ def claims_table(experiment: Experiment, research: Research) -> None:
 def draw_branch_shifts(shifts: dict[str, float], ends: dict[str, float]) -> Figure:
     """The shift of each alternative branch against the end of its window,
     with the band of the negative claim and the end of the record."""
-    shift_fig, shift_ax = plt.subplots(figsize=(6.4, 3.6))
-    band = shift_ax.axhspan(
-        -flume_stages.WITHIN,
-        flume_stages.WITHIN,
-        color=FIGURE_COLOURS[1],
-        alpha=0.3,
-        label="within two standard errors of main",
-    )
-    role(band, REFERENCE)
-    (main_point,) = shift_ax.plot(
-        [ends["main"]],
-        [0.0],
-        color=FIGURE_COLOURS[0],
-        marker="o",
-        linestyle="none",
-        label="main branch",
-    )
-    role(main_point, "processed")
-    names = sorted(shifts, key=ends.get)
-    (alternatives,) = shift_ax.plot(
-        [ends[n] for n in names],
-        [shifts[n] for n in names],
-        color=FIGURE_COLOURS[0],
-        marker="s",
-        markerfacecolor="none",
-        linestyle="none",
-        label="alternative branches",
-    )
-    role(alternatives, "processed")
-    record_end = shift_ax.axvline(
-        30.0, color=FIGURE_COLOURS[2], linestyle=":", label="end of the record"
-    )
-    role(record_end, REFERENCE)
-    shift_ax.annotate(
-        "end-40 failed:\nno estimate",
-        xy=(30.0, max(shifts.values()) / 4),
-        xytext=(31.0, max(shifts.values()) / 4),
-    )
-    shift_ax.set_xlabel("end of the window (s)")
-    shift_ax.set_ylabel("shift of the RMS elevation (standard errors)")
-    shift_ax.set_xlim(8.0, 42.0)
-    shift_ax.legend(loc="upper right")
-    return shift_fig
+    with figure_style():
+        shift_fig, shift_ax = plt.subplots(figsize=figsize("line", legend=4))
+        band = shift_ax.axhspan(
+            -flume_stages.WITHIN,
+            flume_stages.WITHIN,
+            color=FIGURE_COLOURS[1],
+            alpha=0.3,
+            linewidth=0,
+            label="within two standard errors of main",
+        )
+        role(band, REFERENCE)
+        (main_point,) = shift_ax.plot(
+            [ends["main"]],
+            [0.0],
+            color=FIGURE_COLOURS[0],
+            marker="o",
+            linestyle="none",
+            label="main branch",
+        )
+        role(main_point, "processed")
+        names = sorted(shifts, key=ends.get)
+        (alternatives,) = shift_ax.plot(
+            [ends[n] for n in names],
+            [shifts[n] for n in names],
+            color=FIGURE_COLOURS[0],
+            marker="s",
+            markerfacecolor="none",
+            linestyle="none",
+            label="alternative branches",
+        )
+        role(alternatives, "processed")
+        record_end = shift_ax.axvline(
+            30.0,
+            color=FIGURE_COLOURS[2],
+            linestyle=":",
+            linewidth=LINE["guide"],
+            label="end of the record",
+        )
+        role(record_end, REFERENCE)
+        shift_ax.text(31.0, max(shifts.values()) / 2, "end-40\nfailed:\nno estimate")
+        shift_ax.set_xlabel("end of the window (s)")
+        shift_ax.set_ylabel("shift of the RMS elevation\n(standard errors)")
+        shift_ax.set_xlim(8.0, 45.0)
+        shift_fig.legend(loc="outside lower center", ncols=1)
+    return finish(shift_fig)
 
 
 def edited_alternative(root: Path) -> None:
-    """Exercise 3: resume end-12 after one value of its window state is
+    """Exercise 4: resume end-12 after one value of its window state is
     edited."""
     research = flume_stages.investigation(root)
     research.run("main", stop_after="load")
@@ -526,6 +623,11 @@ def run() -> Experiment:
     )
 
     measured, models, mean_rms, resolution = flume_report(experiment)
+    experiment.figure(
+        "fig-flume-record",
+        partial(draw_flume_record, measured),
+        provenance=FLUME_RECORD,
+    )
     experiment.number("mean-rms", 1e3 * mean_rms.mean, ".2f")
     experiment.number("mean-rms-sigma", 1e3 * mean_rms.sigma, ".2f")
     experiment.number(
@@ -581,6 +683,23 @@ def run() -> Experiment:
 
     with experiment.capture("halved-speed-uncertainty"):
         halved_speed_uncertainty(best)
+    large = tangent_against_launches(best)
+    experiment.table(
+        "large-uncertainties",
+        large,
+        columns=[
+            ("speed uncertainty", "m/s", ".1f"),
+            ("tangent", "m", ".1f"),
+            ("spread of the ranges", "m", ".1f"),
+            ("difference", "%", ".1f"),
+        ],
+        caption="The spread the tangent predicts for the same launches, scaled to"
+        " each speed uncertainty, and the spread of their simulated ranges.",
+    )
+    scatter = 100 / (2 * (analysis.SAMPLES - 1)) ** 0.5
+    parted = next(row for row in large if abs(row[3]) > scatter)
+    experiment.number("parting-sigma", parted[0], ".0f")
+    experiment.number("parting-share", 100 * parted[0] / SPEED, ".0f")
     with experiment.capture("euler-against-the-reference"):
         euler_against_the_reference(best)
     return experiment

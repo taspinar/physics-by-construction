@@ -88,10 +88,10 @@ def draw_discrepancy() -> Figure:
             loc="lower center", bbox_to_anchor=(0.5, 1.28), ncols=1, labelspacing=0.3
         )
         middle.set_ylabel("phase [deg]")
-        middle.set_title("Phase: -90 deg is crossed lower")
+        middle.set_title("Phase: $-90$ deg is crossed lower")
         bottom.set_ylabel("residual [V/V]")
         bottom.set_xlabel("frequency [Hz]")
-        bottom.set_title("Residual of the gain, model - measured")
+        bottom.set_title("Gain residual, model $-$ measured")
     return finish(fig, grid=True)
 
 

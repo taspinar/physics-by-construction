@@ -240,7 +240,7 @@ def draw_agent_evidence(transcript) -> Figure:
             scan,
             color=FIGURE_COLOURS[0],
             linewidth=LINE["model"],
-            label="scan, dt = 0.002 s",
+            label=r"scan, $\Delta t$ = 0.002 s",
         )
         ax.plot(
             list(asked),
@@ -438,7 +438,7 @@ def bounded_routes(experiment: Experiment, transcript) -> tuple:
                 abs(script.angle - best),
             ),
         ],
-        [("", "", ""), ("agent", "", ".4g"), ("script", "", ".4g")],
+        [("quantity", "", ""), ("agent", "", ".4g"), ("script", "", ".4g")],
         "The two routes through the same protocol, budget, and failure, and"
         " the best angle of an independent scan at the smallest allowed step.",
     )
@@ -453,7 +453,9 @@ def draw_two_routes(agent_runs, script_runs) -> Figure:
     """The angle of each run of the two routes in order, the failed run
     marked, against the budget."""
     with figure_style():
-        fig, axes = plt.subplots(2, 1, figsize=figsize("stacked"), sharex=True)
+        fig, axes = plt.subplots(
+            2, 1, figsize=figsize("stacked", legend=3), sharex=True
+        )
         for ax, runs, name in (
             (axes[0], agent_runs, "agent"),
             (axes[1], script_runs, "script"),
@@ -479,11 +481,11 @@ def draw_two_routes(agent_runs, script_runs) -> Figure:
         axes[1].set_xlim(0.5, bounded_lab.BUDGET + 1.0)
         axes[1].set_xlabel("run number (dashed: end of the budget)")
         axes[1].xaxis.set_major_locator(MaxNLocator(integer=True))
-        axes[1].plot([], [], "o", color=FIGURE_COLOURS[0], label="dt = 0.01 s")
+        axes[1].plot([], [], "o", color=FIGURE_COLOURS[0], label=r"$\Delta t$ = 0.01 s")
         axes[1].plot([], [], "o", markerfacecolor="none", color=FIGURE_COLOURS[1],
-                     label="dt = 0.005 s")  # fmt: skip
+                     label=r"$\Delta t$ = 0.005 s")  # fmt: skip
         axes[1].plot([], [], "x", color=FIGURE_COLOURS[3], label="failed")
-        axes[1].legend(loc="upper right")
+        fig.legend(loc="outside lower center", ncols=1)
     return finish(fig)
 
 

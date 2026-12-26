@@ -46,12 +46,13 @@ from pbc.discovery.benchmark import (
     plain_allowlist,
     random_fit,
     replay_cell,
+    shown_name,
     task_of,
     verdict,
 )
 from pbc.discovery.protocol import CONDITIONS
 from pbc.experiment import Experiment, main
-from pbc.figure_language import figsize, figure_style, finish
+from pbc.figure_language import LINE, MARKER, MUTED, figsize, figure_style, finish
 
 # The live runs of the lesson: a model, its key, and the extra openai.
 LIVE = "pbc.discovery.benchmark plain-projectile plain-oscillator plain-central-force"
@@ -103,7 +104,7 @@ def plain_task(experiment: Experiment) -> None:
         plain_system, plain_task_ = task_of(PLAIN_RUNS[name].run)
         rows.append(
             (
-                name,
+                shown_name(name),
                 "same" if agent_task == plain_task_ else "differs",
                 "same" if agent_system == plain_system else "differs",
             )
@@ -143,7 +144,7 @@ def entries(experiment: Experiment) -> dict[str, dict[str, Entry]]:
         "ev3-entries",
         [
             (
-                name,
+                shown_name(name),
                 method,
                 e.allowed,
                 e.probes,
@@ -205,52 +206,58 @@ def draw_methods(found) -> Figure:
     names = list(found)
     markers = ("o", "x", "s", "D", "^", "v")
     colours = (0, 1, 4, 3, 5, 2)
-    fig, ax = plt.subplots(figsize=(6.4, 4.6))
-    width = 0.13
-    for k, method in enumerate(METHODS):
-        x = np.arange(len(names)) + (k - (len(METHODS) - 1) / 2) * width
-        y = [found[n][method].held_out_error for n in names]
-        y = [NO_CLAIM if not np.isfinite(v) else max(v, FLOOR) for v in y]
-        ax.scatter(
-            x,
-            y,
-            marker=markers[k],
-            s=40,
-            color=FIGURE_COLOURS[colours[k]],
-            label=method,
-            zorder=3,
-        )
-    ax.axhline(TOLERANCE, color=FIGURE_COLOURS[2], linestyle="--", label="tolerance")
-    ax.axhline(FLOOR, color=FIGURE_COLOURS[2], linestyle=":", linewidth=0.8)
-    ax.text(
-        0.99,
-        FLOOR * 1.4,
-        "error 0: the claim equals the hidden value",
-        transform=ax.get_yaxis_transform(),
-        ha="right",
-        va="bottom",
-        fontsize=7,
-        color=FIGURE_COLOURS[2],
-    )
-    for i, n in enumerate(names):
+    width = 0.14
+    with figure_style():
+        fig, ax = plt.subplots(figsize=figsize("line", legend=7))
         for k, method in enumerate(METHODS):
-            if not np.isfinite(found[n][method].held_out_error):
-                x = i + (k - (len(METHODS) - 1) / 2) * width
-                ax.annotate(
-                    "no claim",
-                    (x, NO_CLAIM),
-                    xytext=(0, -12),
-                    textcoords="offset points",
-                    ha="center",
-                    fontsize=7,
-                )
-    ax.set_yscale("log")
-    ax.set_ylim(FLOOR / 2, 10.0)
-    ax.set_xticks(np.arange(len(names)), names)
-    ax.set_xlabel("environment")
-    ax.set_ylabel("held-out error (relative, log scale)")
-    ax.legend(fontsize=7, ncol=3, loc="upper center", bbox_to_anchor=(0.5, -0.2))
-    return fig
+            x = np.arange(len(names)) + (k - (len(METHODS) - 1) / 2) * width
+            y = [found[n][method].held_out_error for n in names]
+            y = [NO_CLAIM if not np.isfinite(v) else max(v, FLOOR) for v in y]
+            ax.plot(
+                x,
+                y,
+                linestyle="none",
+                marker=markers[k],
+                markersize=MARKER + 2,
+                color=FIGURE_COLOURS[colours[k]],
+                label=method,
+                zorder=3,
+            )
+        ax.axhline(
+            TOLERANCE,
+            color=MUTED,
+            linestyle="--",
+            linewidth=LINE["guide"],
+            label="tolerance",
+        )
+        ax.axhline(FLOOR, color=MUTED, linestyle=":", linewidth=LINE["guide"])
+        ax.text(
+            0.5,
+            FLOOR * 1.6,
+            "error 0: claim equals\nhidden value",
+            transform=ax.get_yaxis_transform(),
+            ha="center",
+            va="bottom",
+            color=MUTED,
+        )
+        for i, n in enumerate(names):
+            for k, method in enumerate(METHODS):
+                if not np.isfinite(found[n][method].held_out_error):
+                    x = i + (k - (len(METHODS) - 1) / 2) * width
+                    ax.annotate(
+                        "no claim",
+                        (x, NO_CLAIM),
+                        xytext=(8, 0),
+                        textcoords="offset points",
+                        va="center",
+                    )
+        ax.set_yscale("log")
+        ax.set_ylim(FLOOR / 2, 20.0)
+        ax.set_xticks(np.arange(len(names)), [shown_name(n) for n in names])
+        ax.set_xlabel("environment")
+        ax.set_ylabel("held-out error\n(relative, log scale)")
+        fig.legend(loc="outside lower center", ncols=1)
+    return finish(fig)
 
 
 def seeds(experiment: Experiment, found) -> None:
@@ -264,7 +271,7 @@ def seeds(experiment: Experiment, found) -> None:
         recovered = sum(
             baseline_entry(replace(p, budget=probes), r).recovered for r in results
         )
-        rows.append((name, probes, recovered, len(SEEDS)))
+        rows.append((shown_name(name), probes, recovered, len(SEEDS)))
     experiment.table(
         "ev3-seeds",
         rows,
@@ -329,7 +336,7 @@ def knowledge_pairs(experiment: Experiment):
         ]
         # endregion: pairs
         rows += [
-            (name, what, a.held_out_error, b.held_out_error, verdict(a, b))
+            (shown_name(name), what, a.held_out_error, b.held_out_error, verdict(a, b))
             for what, a, b in pairs
         ]
         found[name] = (agent, told)
@@ -360,7 +367,7 @@ def knowledge_seeds(experiment: Experiment) -> dict[str, list[float]]:
         errors[name] = [r.held_out_error for r in results]
         rows.append(
             (
-                name,
+                shown_name(name),
                 sum(baseline_entry(p, r).recovered for r in results),
                 len(SEEDS),
                 min(errors[name]),
@@ -446,8 +453,7 @@ def draw_knowledge_control(found, errors) -> Figure:
             ha="right",
             va="bottom",
         )
-        shown = {"oscillator": "spring\n(oscillator)"}
-        ax.set_xticks(range(len(names)), [shown.get(n, n) for n in names])
+        ax.set_xticks(range(len(names)), [shown_name(n) for n in names])
         ax.set_ylabel("held-out error\n(relative, log scale)")
         fig.legend(loc="outside lower center", ncols=1)
     return finish(fig)

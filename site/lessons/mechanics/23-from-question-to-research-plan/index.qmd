@@ -300,9 +300,9 @@ happened to use; the plan would have given no verdict.
 ```{python}
 #| label: fig-plan-results
 #| echo: false
-#| fig-cap: "The runs of both plans. The route's runs close in on the maximum, the grid baseline spends the same number of runs evenly, and the withheld test, run once after the route at a finer time step, peaks inside the route's bracket (the band) in both plans. The bracket lies below the bound in the replication and above it at the slow throw."
+#| fig-cap: "The runs of both plans. The route's runs close in on the maximum, the grid baseline spends the same number of runs evenly, and the withheld test, run once after the route at a finer time step, peaks inside the route's bracket (the band) in both plans. The bracket lies below the bound in the replication and above it at the slow throw. For each plan the second panel repeats the runs around the maximum on a finer scale."
 #| fig-status: simulated
-#| fig-alt: "Two stacked plots of range in metres against launch angle in degrees, the upper for the replication and the lower for the original question. In each, open squares of the grid baseline and filled circles of the route trace a curve that rises to a flat maximum and falls; the route's circles crowd near the maximum. Small triangles of the withheld test form a short dense arc at the top. A narrow shaded band marks the route's bracket and a dotted vertical line the predicted bound: in the upper plot the band is left of the line, in the lower plot right of it."
+#| fig-alt: "Four stacked plots of range in metres against launch angle in degrees, two for the replication and below them two for the original question. The first of each pair shows every run: open squares of the grid baseline and filled circles of the route trace a curve that rises to a flat maximum and falls, and the route's circles crowd near the maximum. The second enlarges the maximum: the triangles of the withheld test form a short dense arc just below the circles and squares, with its top inside a shaded band, the route's bracket. A dotted vertical line marks the predicted bound: for the replication the band is left of the line, for the original question right of it."
 result.show("fig-plan-results")
 ```
 

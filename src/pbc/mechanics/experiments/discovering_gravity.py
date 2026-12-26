@@ -25,7 +25,7 @@ from pbc.agents.display import AllowlistDisplay, RunDisplay
 from pbc.agents.loop import MAX_CALLS_PER_MESSAGE
 from pbc.authoring import FIGURE_COLOURS
 from pbc.authoring.repository import REPOSITORY_ROOT
-from pbc.discovery import comparison, environment_allowlist
+from pbc.discovery import environment_allowlist
 from pbc.discovery.baselines import consistent
 from pbc.discovery.gravity_lab import (
     BUDGET,
@@ -62,6 +62,7 @@ def the_baselines(experiment: Experiment):
         [
             (
                 b.name,
+                b.probes,
                 *(
                     (b.claim or {}).get(p) if b.claim and "G" in b.claim else None
                     for p in PARAMETERS[1:]
@@ -74,6 +75,7 @@ def the_baselines(experiment: Experiment):
         ],
         [
             ("method", "", ""),
+            ("probes", "", "d"),
             ("source power", "", ".4f"),
             ("test power", "", ".4f"),
             ("exponent", "", ".4f"),
@@ -155,32 +157,6 @@ def the_agents_readings(experiment: Experiment, transcript, score):
     return data
 
 
-def beside_the_baselines(experiment: Experiment, score, results) -> None:
-    """The agent and the baselines scored on the orbits; record the table."""
-    rows = comparison((score,), results, TOLERANCE)
-    experiment.table(
-        "d4-comparison",
-        [
-            (
-                r["who"],
-                r["probes"],
-                r["held_out_error"],
-                "yes" if r["recovered"] else "no",
-                r["note"],
-            )
-            for r in rows
-        ],
-        [
-            ("method", "", ""),
-            ("probes", "", "d"),
-            ("transfer error", "relative", ".2g"),
-            ("recovered", "", ""),
-            ("note", "", ""),
-        ],
-        "The agent and the baselines, with the same budget, scored on the orbits.",
-    )
-
-
 def the_scan(experiment: Experiment, data) -> dict:
     """Laws the agent's readings cannot tell apart: each parameter held a
     number of standard errors from the fit, the others refitted; record the
@@ -239,7 +215,7 @@ def draw_transfer(scans) -> Figure:
                 linestyle=line,
                 marker=marker,
                 color=colour,
-                label=p.replace("_", " "),
+                label="$G$" if p == "G" else p.replace("_", " "),
             )
         ax.axhline(
             TOLERANCE, color=FIGURE_COLOURS[2], linestyle="--", label="tolerance"
@@ -289,7 +265,7 @@ def run() -> Experiment:
     experiment.display(
         "allowlist", AllowlistDisplay(environment_allowlist(environment()))
     )
-    results = the_baselines(experiment)
+    the_baselines(experiment)
 
     # region: replay
     recording, transcript, score = replay_run(LESSON)
@@ -300,7 +276,6 @@ def run() -> Experiment:
     experiment.number("probes", score.probes)
     score_table(experiment, score)
     data = the_agents_readings(experiment, transcript, score)
-    beside_the_baselines(experiment, score, results)
     scans = the_scan(experiment, data)
     experiment.figure("fig-transfer", partial(draw_transfer, scans))
     far_shifts(experiment, data)

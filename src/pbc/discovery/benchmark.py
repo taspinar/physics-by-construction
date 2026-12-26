@@ -78,6 +78,15 @@ ENVIRONMENTS = {
     "oscillator": "prior-knowledge",
     "central-force": "black-box",
 }
+# The name a page shows of an environment whose identifier is another word than
+# the lesson's: the identifier stays that of the recorded runs.
+SHOWN_NAMES = {"oscillator": "spring"}
+
+
+def shown_name(environment: str) -> str:
+    """The name of ``environment`` in a table or a figure of the lessons."""
+    return SHOWN_NAMES.get(environment, environment)
+
 
 # Who produced the recordings of F81, and when (the plan of Issue #295).
 MODEL = "claude-sonnet-5-5 in a Claude Code session"
@@ -349,7 +358,8 @@ def comparable(a: Entry, b: Entry) -> tuple[str, ...]:
     p, q = a.protocol, b.protocol
     reasons = []
     if p.environment != q.environment:
-        reasons.append(f"environments differ ({p.environment}, {q.environment})")
+        names = (shown_name(p.environment), shown_name(q.environment))
+        reasons.append(f"environments differ ({', '.join(names)})")
     else:
         if dict(p.world) != dict(q.world):
             reasons.append("the hidden worlds differ")

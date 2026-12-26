@@ -549,7 +549,7 @@ def rlc_sensitivity(experiment: Experiment, fit) -> None:
     experiment.table(
         "rlc-correlation",
         [(n, *fit.correlation[k]) for k, n in enumerate(fit.names)],
-        columns=[("", "", "s"), *((n, "", "+.2f") for n in fit.names)],
+        columns=[("estimate", "", "s"), *((n, "", "+.2f") for n in fit.names)],
         caption="Correlations of the estimates of R, L, and C from one impedance"
         " sweep around the resonance, to two decimals.",
     )

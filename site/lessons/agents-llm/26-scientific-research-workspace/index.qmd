@@ -49,16 +49,13 @@ result = experiment.run()
 lesson_header()
 ```
 
-The lessons of this path built an investigation in parts: a question chosen
-among others and archived with the reasons, a plan frozen before it ran, the
-literature mapped to claims, a pipeline that resumes only from a valid
-state, reviewers whose findings are decided by a recomputed check, a
-follow-up experiment that discriminates between explanations, and a report
-whose numbers resolve to records. This capstone puts them into one program
-you can run on your own machine, and asks the question the parts leave open:
-**how do you know that a research report's conclusions follow from its
-evidence, also when a published result does not reproduce or an experiment
-decides nothing?**
+A research report lies in front of you, and you decide whether to accept its
+conclusions. **How do you know that they follow from its evidence, also when
+a published result does not reproduce or an experiment decides nothing?** The
+lessons of this path treated the steps between a question and a report one at
+a time, from the frozen plan and the mapped literature to the follow-up
+experiment and the numbers that resolve to records, and this capstone puts
+them into one program you can run on your own machine.
 
 The program is the *Scientific Research Workspace*, the package
 `pbc.products.research_workspace` with its learner material in
@@ -393,11 +390,11 @@ the control `{python} result["control-verdict"]`.
 ```{python}
 #| label: fig-firas-spectrum
 #| echo: false
-#| fig-cap: "The FIRAS monopole and the blackbody at the fitted temperature, and below the residuals: the paper's, with their one-sigma bars, and those the workspace's refit leaves. The two sets coincide because the file's residuals are those of the paper's own fit; a Compton distortion at the regenerated bound would hide inside the bars."
+#| fig-cap: "The FIRAS monopole and the blackbody at the fitted temperature, and below the residuals: the paper's, with their one-sigma bars, and those the workspace's refit leaves; the last panel repeats them without the two highest wavenumbers, whose long bars set the scale above it. The two sets coincide because the file's residuals are those of the paper's own fit; a Compton distortion at the regenerated bound would hide inside the bars."
 #| fig-status: processed
 #| fig-dataset: cobe-firas-monopole
 #| fig-artifact: calibrated-observation
-#| fig-alt: "Two stacked panels against wavenumber. Top: the monopole intensity as dots rising to a peak and falling, with a dashed blackbody curve through every dot. Bottom: the residuals near zero at low wavenumbers, as dots with vertical bars and open squares on top of every dot; the bars and the scatter grow at the highest wavenumbers, where the last points fall far below zero with long bars. A dotted curve of a distortion stays close to zero across the panel."
+#| fig-alt: "Three stacked panels against wavenumber. Top: the monopole intensity as dots rising to a peak and falling, with a dashed blackbody curve through every dot. Middle: the residuals near zero at low wavenumbers, as diamonds with vertical bars and open squares around every diamond; the bars and the scatter grow at the highest wavenumbers, where the last points fall far below zero with long bars. A dotted curve of a distortion stays close to zero across the panel. Bottom: the same residuals without the last two wavenumbers, on a finer scale, where they scatter about zero, most of the bars cross or come near the zero line, and the dotted curve is a shallow wave smaller than the scatter."
 result.show("fig-firas-spectrum")
 ```
 

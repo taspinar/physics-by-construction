@@ -35,8 +35,8 @@ def test_the_grid_is_scored_as_it_is_and_every_run_had_the_information(results):
     scores = {(e, c): row[-2] for e, c, *row in _table(found, "ev2-scores")}
     assert len(scores) == 9
     assert {k for k, v in scores.items() if v != "recovered"} == {
-        ("oscillator", "partial"),
-        ("oscillator", "none"),
+        ("spring", "partial"),
+        ("spring", "none"),
     }
     assert found["numbers"]["recovered"] == "7"
     assert {row[-1] for row in _table(found, "ev2-readings")} == {"yes"}

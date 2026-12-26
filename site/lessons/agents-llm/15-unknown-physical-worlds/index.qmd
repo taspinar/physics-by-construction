@@ -233,18 +233,10 @@ The `{python} result["agent-readings"]` numbers of its four configurations,
 fitted by least squares, give a law that is consistent with the noise
 (`{python} result["agent-fit-consistent"]`) and predicts the motion with an
 error of `{python} result["agent-fit-error"]`. The agent's rounded claim
-agrees with that fit to within a unit of its last figure. Beside the baselines:
-
-```{python}
-#| echo: false
-source_link(experiment.beside_the_baselines, text="Source of the comparison table")
-```
-
-```{python}
-#| label: d5-comparison
-#| echo: false
-result.table("d5-comparison")
-```
+agrees with that fit to within a unit of its last figure. Its own prediction
+error is `{python} result["agent-error"]`, a little above that of the
+least-squares baseline in the table above and hundreds of times below those of
+the two baselines that failed.
 
 The agent spent a third of the budget that the baselines spent. One run says
 nothing about whether its design is better in general; the exercise on the
@@ -273,7 +265,7 @@ of position. [A wrong law fails the test within the first two seconds, while
 the claims of the right family stay more than ten times below the tolerance
 over the whole four seconds.]{.claim type="numerically-verified" scope="the
 simulated world, the held-out starts, four seconds" evidence="fig-predictive-test
-d5-comparison"} Over a longer time, or near a close encounter, even small
+d5-score d5-baselines"} Over a longer time, or near a close encounter, even small
 errors would grow faster: three bodies can be chaotic, as the three-body
 lesson shows, and a predictive test of a chaotic system has a horizon.
 

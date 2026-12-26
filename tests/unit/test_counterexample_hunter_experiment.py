@@ -21,10 +21,29 @@ def test_the_command_writes_what_the_page_shows(results):
 
 def test_only_the_valid_experiment_runs(results):
     _, found = results
-    lines = found["outputs"]["bounds"].splitlines()
+    first, *others = found["tables"]["bounds"]["rows"]
 
-    assert lines[0].startswith("a valid experiment: 0.")
-    assert len(lines) == 7
+    assert first[0] == "a valid experiment"
+    assert first[1].startswith("energy drift 0.")
+    assert len(others) == 6
+    assert all(answer.startswith("refused: ") for _, answer in others)
+
+
+def test_the_boundary_of_the_first_claim_lies_between_neighbouring_steps(results):
+    _, found = results
+    (below, below_drift, no), (above, above_drift, yes) = found["tables"][
+        "smallest-counterexample"
+    ]["rows"]
+
+    assert int(above) == int(below) + 1
+    assert (no, yes) == ("no", "yes")
+    assert float(below_drift) > 0.05 >= float(above_drift)
+
+
+def test_the_stricter_claim_is_refuted_between_the_two_limits(results):
+    _, found = results
+
+    assert 3.5 < float(found["numbers"]["coarsest-drift"]) <= 4
 
 
 def test_the_judge_decides_from_the_results_not_the_words(results):

@@ -6,7 +6,7 @@ from pathlib import Path
 import matplotlib.pyplot as plt
 import pytest
 from support.experiments import assert_the_page_and_the_results_agree, run_entry_point
-from support.figures import dataset_figures
+from support.figures import assert_cell_declared, dataset_figures
 
 from pbc.data import figure_provenance as portable
 from pbc.data.plotting import figure_status
@@ -47,9 +47,35 @@ def test_halving_the_speed_uncertainty_halves_the_range_uncertainty(results):
     assert found["outputs"]["halved-speed-uncertainty"].strip().endswith("ratio 0.50")
 
 
+def test_the_tangent_overestimates_the_spread_of_large_uncertainties(results):
+    _, found = results
+    rows = found["tables"]["large-uncertainties"]["rows"]
+    sigmas = [float(row[0]) for row in rows]
+    differences = [float(row[3]) for row in rows]
+    share = float(found["numbers"]["spread-uncertainty"])
+
+    # The first row is the check of the page, 200 launches; the tangent is
+    # scaled from it, and leaves the spread only at the largest uncertainty.
+    assert sigmas[0] == float(found["numbers"]["speed-sigma"])
+    assert differences == sorted(differences, reverse=True)
+    # The page: a tenth of a per cent in the first row, negative below it.
+    assert abs(differences[0]) <= 0.1
+    assert all(difference < 0 for difference in differences[1:])
+    assert [s for s, d in zip(sigmas, differences, strict=True) if abs(d) > share] == [
+        float(found["numbers"]["parting-sigma"])
+    ]
+    assert float(found["numbers"]["parting-share"]) == pytest.approx(
+        100 * sigmas[-1] / float(found["numbers"]["speed"]), abs=0.5
+    )
+
+
 @pytest.fixture(scope="module")
 def experiment():
     return importlib.import_module(MODULE).run()
+
+
+def test_the_record_of_the_flume_follows_the_conventions(experiment):
+    assert_cell_declared(experiment, PAGE, "fig-flume-record")
 
 
 def test_every_dataset_figure_declares_its_provenance(experiment):

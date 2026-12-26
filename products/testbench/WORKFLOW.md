@@ -108,5 +108,8 @@ are in `ROUTES.md`.
 
 `record` and `freeze` record a model through a provider's API with a key,
 metered under a spend ceiling (`README.md`, "The live evaluation"). They
+need an evaluation file of your own, with its own trace prefix and metering
+file (`README.md`, "A recording of your own"): on the published one they
+refuse to run. They
 are for the owner or a learner's own account, never for the build, a
 check, or CI; a recording of your own stays on your machine.

@@ -4,7 +4,11 @@ AE5): the trials, rates, and claims as the page states them."""
 from pathlib import Path
 
 import pytest
-from support.experiments import assert_the_page_and_the_results_agree, run_entry_point
+from support.experiments import (
+    assert_the_page_and_the_results_agree,
+    page_of,
+    run_entry_point,
+)
 
 MODULE = "pbc.mechanics.experiments.robustness_and_statistical_uncertainty"
 PAGE = "agents-llm/23-robustness-and-statistical-uncertainty"
@@ -74,11 +78,17 @@ def test_the_noisier_counts_name_each_baseline(results):
 
 
 def test_the_failing_baseline_rows_equal_the_published_ones(results):
-    # Review 01, MIN1: equal by construction, as the page and caption say.
+    # Review 01, MIN1: equal by construction, as the page says once, after the
+    # claim about the rates (Issue #795, row AE5-2.1).
     _, found = results
     rows = found["tables"]["ae5-rates"]["rows"]
     by = {(r[0], r[1]): r[2:] for r in rows if not r[1].startswith("agent")}
     for (variant, who), cells in by.items():
         if variant == "failing":
             assert cells == by[("repeated", who)]
-    assert "by construction" in found["tables"]["ae5-rates"]["caption"]
+    assert (
+        " ".join(page_of(PAGE).split()).count(
+            "rows are the published baseline's by construction"
+        )
+        == 1
+    )

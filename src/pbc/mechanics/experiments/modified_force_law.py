@@ -26,7 +26,7 @@ from pbc.agents.display import AllowlistDisplay, RunDisplay
 from pbc.agents.loop import MAX_CALLS_PER_MESSAGE
 from pbc.authoring import FIGURE_COLOURS
 from pbc.authoring.repository import REPOSITORY_ROOT
-from pbc.discovery import CentralForceEnvironment, comparison, environment_allowlist
+from pbc.discovery import CentralForceEnvironment, environment_allowlist
 from pbc.discovery.baselines import grid_probe
 from pbc.discovery.force_lab import (
     BUDGET,
@@ -106,6 +106,7 @@ def the_baselines(experiment: Experiment, familiar):
         [
             (
                 b.name,
+                b.probes,
                 b.claim.get("exponent") if b.claim else None,
                 b.held_out_error,
                 "yes" if b.success else "no",
@@ -116,6 +117,7 @@ def the_baselines(experiment: Experiment, familiar):
         ],
         [
             ("method", "", ""),
+            ("probes", "", "d"),
             ("claimed exponent", "", ".4g"),
             ("held-out error", "relative", ".3g"),
             ("fit consistent", "", ""),
@@ -188,33 +190,6 @@ def the_agents_readings(experiment: Experiment, transcript, score):
         "The familiar law fitted to the agent's own readings.",
     )
     return own_data, own_fit
-
-
-def beside_the_baselines(experiment: Experiment, score, results) -> None:
-    """The agent and the baselines on the modified world; record the
-    table."""
-    rows = comparison((score,), results, TOLERANCE)
-    experiment.table(
-        "d3-comparison",
-        [
-            (
-                r["who"],
-                r["probes"],
-                r["held_out_error"],
-                "yes" if r["recovered"] else "no",
-                r["note"],
-            )
-            for r in rows
-        ],
-        [
-            ("method", "", ""),
-            ("probes", "", "d"),
-            ("held-out error", "", ".3g"),
-            ("recovered", "", ""),
-            ("note", "", ""),
-        ],
-        "The agent and the baselines on the modified world, with the same budget.",
-    )
 
 
 def signature(data):
@@ -341,8 +316,8 @@ def run() -> Experiment:
     score_table(experiment, score)
     experiment.number("outcome", score.outcome)
     experiment.number("probes", score.probes)
+    experiment.number("agent-error", score.held_out_error, ".3g")
     own_data, own_fit = the_agents_readings(experiment, transcript, score)
-    beside_the_baselines(experiment, score, results)
     experiment.figure(
         "fig-unlearning", partial(draw_unlearning, results, familiar, own_data)
     )

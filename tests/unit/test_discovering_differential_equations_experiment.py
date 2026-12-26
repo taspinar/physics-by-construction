@@ -118,3 +118,16 @@ def test_only_the_complete_state_predicts_a_held_out_start(results):
     assert float(numbers["two-mass-held-out"]) * 100 < float(
         numbers["one-mass-held-out"]
     )
+
+
+def test_one_mass_is_enough_only_at_a_weak_coupling(results):
+    _, found = results
+    rows = found["tables"]["weaker-coupling"]["rows"]
+
+    couplings = [float(row[0]) for row in rows]
+    assert couplings == sorted(couplings, reverse=True) and couplings[-1] == 0
+    differences = [float(row[1]) for row in rows]
+    assert differences == sorted(differences, reverse=True)
+    assert [row[2] for row in rows] == ["fails", "fails", "passes", "passes"]
+    # Without the coupling the search returns the first mass's own spring.
+    assert rows[-1][3] == "a = -4 x1"

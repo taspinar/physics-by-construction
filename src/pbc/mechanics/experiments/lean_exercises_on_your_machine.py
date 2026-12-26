@@ -45,7 +45,7 @@ def draw_two_sides() -> Figure:
     speed = v0 + a * times
     with figure_style():
         fig, ax = plt.subplots(figsize=figsize("line", legend=2))
-        ax.plot(times, distance, color=FIGURE_COLOURS[0], label="x - x0")
+        ax.plot(times, distance, color=FIGURE_COLOURS[0], label="$x - x_0$")
         # The other side every fifth time, as open circles in ink on the line.
         ax.plot(
             times[::5],
@@ -53,7 +53,7 @@ def draw_two_sides() -> Figure:
             "o",
             color=INK,
             markerfacecolor="none",
-            label="(v^2 - v0^2) / (2 a)",
+            label="$(v^2 - v_0^2) / (2a)$",
         )
         ax.set_xlabel("time (s)")
         ax.set_ylabel("distance (m)")

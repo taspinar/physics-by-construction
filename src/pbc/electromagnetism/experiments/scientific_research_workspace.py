@@ -34,7 +34,7 @@ from matplotlib.figure import Figure
 
 from pbc.data import REPO_ROOT, SAMPLES_DIR
 from pbc.data.figure_provenance import REFERENCE, FigureProvenance, role
-from pbc.data.plotting import COLOURS
+from pbc.data.plotting import COLOURS, data_panels, legend_below
 from pbc.data.reference import ad3_rlc_coil_followup, cobe_firas
 from pbc.experiment import Experiment, main
 from pbc.figure_language import LINE, MUTED, figsize, figure_style, finish
@@ -59,6 +59,10 @@ READING_NAMES = {
     coil.RS_BB: "the 100 ohm resistor in the breadboard",
     coil.ZERO_AFTER: "the shorted leads, after",
 }
+
+# The highest wavenumbers the enlarged residual panel leaves out: their one-sigma
+# bars are the longest and set the scale of the full panel.
+FAR = 2
 
 # The branch every nested branch is compared with: it is not decided.
 BASELINE = {"b0": "the baseline of b1"}
@@ -223,7 +227,8 @@ def draw_spectrum(summary: dict) -> Figure:
     """The monopole against the blackbody at the fitted temperature, and the
     residuals: Table 4's with their 1-sigma bars, the one the workspace's
     refit (b1) leaves, and a Compton distortion at the regenerated 95 % bound
-    on y (b2), for scale."""
+    on y (b2), for scale. The last panel leaves out the FAR highest
+    wavenumbers, whose long bars set the scale of the panel above it."""
     spectrum = cobe_firas.read_spectrum(SAMPLES_DIR / cobe_firas.DATASET)
     b1 = summary["fits"]["b1"][0]
     b2 = summary["fits"]["b2"][0]
@@ -234,11 +239,9 @@ def draw_spectrum(summary: dict) -> Figure:
     left = spectrum.residual - model
     distortion = b2.bound(firas.COMPTON) * templates[firas.COMPTON]
     fine = np.linspace(nu.min(), nu.max(), 300)
+    most = slice(None, -FAR)
     with figure_style():
-        fig, (top, bottom) = plt.subplots(
-            2, 1, figsize=figsize("pair", legend=3), sharex=True,
-            gridspec_kw={"height_ratios": [1.0, 1.2]},
-        )  # fmt: skip
+        fig, (top, every, near) = data_panels(2.0, 1.7, 2.4, legend=5)
         points = {"color": COLOURS[0], "marker": "o", "ms": 3.0, "ls": "none"}
         bars = top.errorbar(
             nu, spectrum.monopole, yerr=spectrum.sigma / cobe_firas.KJY_PER_MJY,
@@ -247,33 +250,37 @@ def draw_spectrum(summary: dict) -> Figure:
         role(bars, "processed")
         (line,) = top.plot(
             fine, cobe_firas.planck(fine, b1.temperature), ls="--",
-            color=COLOURS[1], lw=LINE["model"], label="blackbody, fitted T",
+            color=COLOURS[1], lw=LINE["model"],
+            label="blackbody at the fitted $T_0$",
         )  # fmt: skip
         role(line, "simulated")
         top.set_ylabel("intensity [MJy/sr]")
         top.set_title("Monopole and blackbody")
-        bars = bottom.errorbar(
-            nu, spectrum.residual, yerr=spectrum.sigma,
-            label="Table 4 residual, one sigma", **points,
-        )  # fmt: skip
-        role(bars, "processed")
-        (line,) = bottom.plot(
-            nu, left, ls="none", marker="s", mfc="none", ms=5.0, color=COLOURS[2],
-            label="residual after the refit",
-        )  # fmt: skip
-        role(line, "processed")
-        (line,) = bottom.plot(
-            nu, distortion, ls=":", color=COLOURS[3], lw=LINE["model"],
-            label="y at its 95 % bound",
-        )  # fmt: skip
-        role(line, "simulated")
-        bottom.axhline(0.0, color=MUTED, lw=LINE["axis"])
-        bottom.set_ylabel("residual [kJy/sr]")
-        bottom.set_xlabel("wavenumber [1/cm]")
-        bottom.set_title("Residuals, by construction alike")
-        top.legend(loc="upper right")
-        bottom.legend(loc="upper center", bbox_to_anchor=(0.5, -0.3), ncols=1)
-    return finish(fig, grid=True)
+        for ax, shown in ((every, slice(None)), (near, most)):
+            ax.sharex(top)
+            bars = ax.errorbar(
+                nu[shown], spectrum.residual[shown], yerr=spectrum.sigma[shown],
+                label="Table 4 residual, one sigma",
+                **{**points, "marker": "D"},
+            )  # fmt: skip
+            role(bars, "processed")
+            (line,) = ax.plot(
+                nu[shown], left[shown], ls="none", marker="s", mfc="none", ms=6.0,
+                color=COLOURS[2], label="residual after the refit",
+            )  # fmt: skip
+            role(line, "processed")
+            (line,) = ax.plot(
+                nu[shown], distortion[shown], ls=":", color=MUTED, lw=LINE["model"],
+                label="$y$ at its 95 % bound",
+            )  # fmt: skip
+            role(line, "simulated")
+            ax.axhline(0.0, color=MUTED, lw=LINE["axis"])
+            ax.set_ylabel("residual [kJy/sr]")
+        every.set_title("Residuals, by construction alike")
+        near.set_title("The same, without the last two")
+        near.set_xlabel("wavenumber [cm$^{-1}$]")
+        legend_below(fig, (top, every, near))
+    return finish(fig)
 
 
 def draw_channels(summary: dict) -> Figure:

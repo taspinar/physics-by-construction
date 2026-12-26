@@ -36,6 +36,16 @@ def canvas(
     return fig, ax
 
 
+def column(height: float) -> tuple[Figure, Axes]:
+    """The canvas of a flow of more than four boxes, for a phone: as wide as
+    the figure language's one ``WIDTH`` and ``height`` inches high, in inches.
+    Put the boxes below each other and give the labels ``size=MIN_TEXT``; the
+    wide ``canvas`` would show them at half that size there."""
+    from pbc.figure_language import WIDTH
+
+    return canvas(WIDTH, height, (0.0, WIDTH), (0.0, height))
+
+
 def frame(ax: Axes, xlim: tuple[float, float], ylim: tuple[float, float]) -> None:
     """Make ``ax`` frameless, in data units, scaled equally in x and y; for
     a figure of several panels made with ``plt.subplots``."""
@@ -79,15 +89,16 @@ def text(
     ha: str = "center",
     va: str = "center",
     colour: int | str | None = None,
+    size: float = FONT_SIZE,
 ) -> None:
-    """A label at ``position``."""
+    """A label at ``position``, of ``size`` points."""
     ax.text(
         position[0],
         position[1],
         string,
         ha=ha,
         va=va,
-        fontsize=FONT_SIZE,
+        fontsize=size,
         color=INK if colour is None else _colour(colour),
     )
 
@@ -100,8 +111,9 @@ def state_box(
     width: float = 2.0,
     height: float = 0.8,
     colour: int | str = 0,
+    size: float = FONT_SIZE,
 ) -> None:
-    """A rounded box with a label, for a state or a step."""
+    """A rounded box with a label of ``size`` points, for a state or a step."""
     x, y = centre
     box = FancyBboxPatch(
         (x - width / 2, y - height / 2),
@@ -113,7 +125,7 @@ def state_box(
         linewidth=1.4,
     )
     ax.add_patch(box)
-    text(ax, centre, string)
+    text(ax, centre, string, size=size)
 
 
 def circle(

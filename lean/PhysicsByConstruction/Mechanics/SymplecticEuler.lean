@@ -67,8 +67,8 @@ theorem symplectic_modified_energy_after_steps
 -- ANCHOR: modified_energy_nonneg
 /-- **The modified energy is not negative when the step is small.** For
 `k Δt² < 4 m` the quadratic form `m v² - k Δt x v + k x²` has no negative
-value, so the conserved quantity bounds the motion: `x` and `v` cannot grow
-without limit. -/
+value. The statement alone sets no bound on `x` and `v`: for that the form
+must also be zero only at `x = v = 0`. -/
 theorem modified_energy_nonneg
     (m k dt x v : ℝ) (hm : 0 < m) (hk : 0 < k) (hdt : k * dt ^ 2 < 4 * m) :
     0 ≤ modifiedEnergy m k dt x v := by

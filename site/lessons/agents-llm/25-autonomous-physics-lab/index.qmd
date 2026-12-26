@@ -50,16 +50,14 @@ result = experiment.run()
 lesson_header()
 ```
 
-The lessons of this path built the parts one by one: an experiment written
-down before it runs, code that is verified before it is trusted, one small
-interface for a simulator and an instrument, a quality gate for what an
-instrument records, a bounded agent, campaigns that refine and resume, and
-reports whose numbers can be traced. This capstone puts them together into
-one program you can install and run on your own machine, and asks the
-question the parts cannot answer alone: **what has to be in place before a
-program, yours or an agent's, may run experiments on a real circuit, and how
-would anyone know that the numbers it reports are right when no closed form
-is there to check them?**
+A program is ready to run experiments on a real circuit, and you decide
+whether it may. **What has to be in place before a program, yours or an
+agent's, may run them, and how would anyone know that the numbers it reports
+are right when no closed form is there to check them?** The parts of an
+answer come from the lessons of this path, among them the written
+specification, the verified code, the guarded instrument, the bounded agent
+and the campaign that resumes, and this capstone puts them together into one
+program you can install and run on your own machine.
 
 The program is the *Autonomous Physics Lab*, the package
 `pbc.products.physics_lab` with its learner material in
