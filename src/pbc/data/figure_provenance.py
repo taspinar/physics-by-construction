@@ -62,6 +62,7 @@ from pbc.data.card import load_card
 from pbc.data.status import (
     FIGURE_STATUSES,
     MEASURED_STATUSES,
+    NOT_OF_DATA,
     allowed_statuses,
     needs_artifact,
 )
@@ -169,7 +170,7 @@ class FigureProvenance:
                 " (artifact=) or is a model of it (model_of=True)"
             )
         for other in self.combines:
-            if other not in FIGURE_STATUSES or other in (self.status, "conceptual"):
+            if other not in FIGURE_STATUSES or other in (self.status, *NOT_OF_DATA):
                 raise ValueError(f"cannot combine {other!r} with {self.status!r}")
         if len(set(self.combines)) != len(self.combines):
             raise ValueError("a combined status is named twice")

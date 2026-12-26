@@ -21,6 +21,7 @@ from pbc.data.gwosc import read_strain
 from pbc.data.series import Series
 from pbc.data.status import (
     FIGURE_STATUSES,
+    STATUS_OF_ARTIFACT,
     allowed_statuses,
     needs_artifact,
     status_of,
@@ -55,6 +56,15 @@ def test_the_status_follows_from_the_artifact_type():
     )
     with pytest.raises(ValueError):
         status_of("beautiful")
+
+
+def test_no_artifact_of_a_dataset_gives_computed():
+    """`computed` is for results from records with no measurement and no
+    simulated system (Issue #802), so no card can allow it."""
+    for kind in STATUS_OF_ARTIFACT:
+        for steps in ((), ("selected",)):
+            assert status_of(kind, steps) != "computed"
+        assert "computed" not in allowed_statuses({"artifacts": [{"type": kind}]})
 
 
 def test_a_step_makes_a_measurement_processed_but_never_a_model_measured():

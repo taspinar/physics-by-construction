@@ -1441,7 +1441,7 @@ answers. Nothing is stored as an image file.
 |---|---|
 | What you'll learn, assumptions | `.learn-box`, `.assumptions` div with a bold first line and a list |
 | Claim label | `[text]{.claim type="observational" evidence="..."}` (span) or a `.claim` div with the same attributes; the four types of `pbc.authoring.CLAIM_TYPES` (the lesson source check reads `type`, not `data-type`) |
-| Figure status | `[simulated]{.figure-status data-status="simulated"}` at the start of the caption; the five statuses of `FIGURE_STATUSES` |
+| Figure status | `[simulated]{.figure-status data-status="simulated"}` at the start of the caption; the six statuses of `FIGURE_STATUSES` |
 | Result table | The markup of `pbc.authoring.table`: `div.table-scroll` with `tabindex="0"`, `role="region"`, and an `aria-label`, around a `table.result-table` with a `caption`; numeric cells carry `.num` |
 | Annotated excerpt | `.annotated-excerpt` div: the listing, then an ordered list of notes |
 | Go deeper | `.go-deeper` div |
@@ -1709,9 +1709,28 @@ The type follows the evidence behind the claim, not the strand of the lesson
 ### Figure status
 
 Every figure cell has `#| fig-status:` with one of `measured`, `calibrated`,
-`processed`, `simulated`, or `conceptual`. The build puts the status, as a
+`processed`, `simulated`, `computed`, or `conceptual`. The build puts the status, as a
 coloured word, at the start of the caption. The alt text describes the shape of the figure; leave
 computed values to the table and the prose.
+
+`computed` is the status of a result that the build computes from records,
+with neither a measurement nor a simulated system behind the plotted values:
+the outcome of a check on a written draft, the score of a passage in a
+search, a recorded decision against the known answer. Its neighbours:
+
+| Status | What gives the plotted values |
+|---|---|
+| `simulated` | A model of a physical system, integrated or in closed form, with or without noise. An error against such a system is `simulated` too, also when the claim it scores was recorded from an agent, and so is the log of runs on it. |
+| `processed` | A measurement, after the lesson selected, smoothed, or combined it (see "The figure status" of the measured-data labs). It names its dataset. |
+| `computed` | Records alone: texts, labels, ratings, decisions, answers. |
+
+To decide, ask what would move a point. If another physical system in the
+simulation would, the figure is `simulated`; if another measurement would,
+it is `processed`; if only another record would, it is `computed`. A figure
+that holds both kinds of point keeps `simulated`. No artifact type of a
+dataset card gives `computed`: a figure of a dataset keeps the status of its
+card. The decisions on the figures of the method paths are in
+`docs/reviews/f160-register/figure-status-802.md`.
 
 ### Lesson preview
 
@@ -2661,7 +2680,8 @@ Lesson cells read only committed samples.
 
 **The figure status.** Every figure from data carries one of `measured`,
 `calibrated`, `processed`, `simulated`, or `conceptual`, from the type of its
-source artifact, next to the figure. A measurement is never merged with a
+source artifact, next to the figure; `computed` is never the status of a
+figure from data. A measurement is never merged with a
 modelled reference, a fitted curve, or a reconstructed signal: draw them apart
 and label them. Say on the page what was filtered, interpolated, or selected,
 and carry the card's attribution text, and its acknowledgement text where the

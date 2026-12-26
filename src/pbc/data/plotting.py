@@ -340,7 +340,7 @@ def check_figure(
     (``pbc.data.figure_provenance``, Issue #524): it carries one status, at
     the caption and in its PNG's metadata, so a painted status label or a
     painted credit paragraph is a violation, and the declared status must
-    be one of the five.
+    be one of ``FIGURE_STATUSES``.
     """
     out: list[str] = []
     status = figure_status(fig)

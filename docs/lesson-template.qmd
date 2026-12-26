@@ -177,8 +177,8 @@ of results is built with `table()`, not printed; see the guide.
 
 A cell that draws a figure has a `fig-` label, a caption that says what the
 figure shows and what to conclude, alternative text that describes its shape,
-and a status: `measured`, `calibrated`, `processed`, `simulated`, or
-`conceptual`. The function that draws this figure only draws, so its code is
+and a status: `measured`, `calibrated`, `processed`, `simulated`, `computed`,
+or `conceptual`. The function that draws this figure only draws, so its code is
 not listed: the Figure source link under the figure opens it. Read a drawing
 function before you link it. If it computes something the conclusion rests on
 (a residual, an offset, a fit), show those lines as an exact selection.

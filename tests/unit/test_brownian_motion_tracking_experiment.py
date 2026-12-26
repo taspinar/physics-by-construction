@@ -19,12 +19,13 @@ from pbc.data.adapters import track_series
 from pbc.data.figure_provenance import role_of
 from pbc.data.plotting import check_figure
 from pbc.data.reference import trackpy_bulk_water
+from pbc.data.status import FIGURE_STATUSES
 from pbc.experiment import encode
 from pbc.thermodynamics.experiments import brownian_motion_tracking as lab
 
 MODULE = "pbc.thermodynamics.experiments.brownian_motion_tracking"
 PAGE = "thermodynamics/11-brownian-motion-tracking"
-STATUS_WORD = re.compile(r"\[(measured|calibrated|processed|simulated|conceptual)\]")
+STATUS_WORD = re.compile(rf"\[({'|'.join(FIGURE_STATUSES)})\]")
 
 
 @pytest.fixture(scope="module")

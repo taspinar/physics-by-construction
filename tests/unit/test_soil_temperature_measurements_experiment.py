@@ -18,12 +18,13 @@ from pbc.data.adapters import soil_temperature_series
 from pbc.data.figure_provenance import RESIDUAL, role_of
 from pbc.data.plotting import check_figure
 from pbc.data.reference import dwd_soil
+from pbc.data.status import FIGURE_STATUSES
 from pbc.experiment import encode
 from pbc.thermodynamics.experiments import soil_temperature_measurements as lab
 
 MODULE = "pbc.thermodynamics.experiments.soil_temperature_measurements"
 PAGE = "thermodynamics/10-soil-temperature-measurements"
-STATUS_WORD = re.compile(r"\[(measured|calibrated|processed|simulated|conceptual)\]")
+STATUS_WORD = re.compile(rf"\[({'|'.join(FIGURE_STATUSES)})\]")
 
 
 @pytest.fixture(scope="module")

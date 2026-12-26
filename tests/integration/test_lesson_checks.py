@@ -2472,6 +2472,17 @@ def test_choices_outside_a_self_check_are_reported(make_format_2: Repository):
     )
 
 
+def test_a_figure_computed_from_records_has_a_status_of_its_own(
+    make_format_2: Repository,
+):
+    repository = make_format_2(
+        {"#| fig-status: simulated\n": "#| fig-status: computed\n"}
+    )
+
+    found = rules(format_2_checks(repository))
+    assert not found & {"figure-status", "figure-dataset"}
+
+
 def test_a_lesson_of_format_1_needs_none_of_format_2(make_repository: Repository):
     repository = make_repository()
 
@@ -2524,6 +2535,22 @@ def test_an_unknown_format_is_reported(make_repository: Repository):
             },
             "figure-dataset",
             "cannot be 'simulated'",
+        ),
+        (
+            {
+                "#| fig-status: simulated\n": "#| fig-status: computed\n"
+                "#| fig-dataset: gw150914-strain\n"
+            },
+            "figure-dataset",
+            "cannot be 'computed'",
+        ),
+        (
+            {
+                "#| fig-status: simulated\n": "#| fig-status: computed\n"
+                "#| fig-model-of: gw150914-strain\n"
+            },
+            "figure-dataset",
+            "is 'simulated', not 'computed'",
         ),
         (
             {

@@ -33,7 +33,14 @@ CLAIM_TYPES = (
     "formal-theorem",
 )
 
-FIGURE_STATUSES = ("measured", "calibrated", "processed", "simulated", "conceptual")
+FIGURE_STATUSES = (
+    "measured",
+    "calibrated",
+    "processed",
+    "simulated",
+    "computed",
+    "conceptual",
+)
 
 
 @dataclass(frozen=True)
@@ -56,6 +63,7 @@ STATUS_LABELS = {
     "calibrated": Label("#6a4a00", "#fbf1d3"),
     "processed": Label("#3b4252", "#eaecf0"),
     "simulated": Label("#00429d", "#e6edf8"),
+    "computed": Label("#00574b", "#d9f2ec"),
     "conceptual": Label("#5a2a5a", "#f3e8f3"),
 }
 

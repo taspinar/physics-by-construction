@@ -41,6 +41,8 @@
   --pbc-status-processed-bg: #eaecf0;
   --pbc-status-simulated-fg: #00429d;
   --pbc-status-simulated-bg: #e6edf8;
+  --pbc-status-computed-fg: #00574b;
+  --pbc-status-computed-bg: #d9f2ec;
   --pbc-status-conceptual-fg: #5a2a5a;
   --pbc-status-conceptual-bg: #f3e8f3;
   --pbc-figure-1: #00429d;
@@ -1579,6 +1581,11 @@ main figcaption {
 .figure-status[data-status="simulated"] {
   background: var(--pbc-status-simulated-bg);
   color: var(--pbc-status-simulated-fg);
+}
+
+.figure-status[data-status="computed"] {
+  background: var(--pbc-status-computed-bg);
+  color: var(--pbc-status-computed-fg);
 }
 
 .figure-status[data-status="conceptual"] {

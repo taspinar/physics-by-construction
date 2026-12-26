@@ -303,7 +303,7 @@ result.table("retrieved")
 #| label: fig-retrieval-ranks
 #| echo: false
 #| fig-cap: "The score of every passage against each claim, in rank order, marked by its annotated label; the dashed line is the cut-off of the search. The replication's two supporting passages rank within it. For the scaling guess, most of the contradicting passages rank below it, under a passage about a ball thrown straight up. For the slow throw no passage decides the claim at any rank."
-#| fig-status: simulated
+#| fig-status: computed
 #| fig-alt: "Three stacked plots of score against the rank of the passage, one for each claim, with a dashed vertical line after the third rank. In the top plot a filled circle has the highest score by far and a second filled circle sits at the third rank; the rest are open circles falling towards zero. In the middle plot every marker is an open circle. In the bottom plot the first rank is an open circle, a cross sits at the second rank, and the other crosses lie to the right of the dashed line, mixed with open circles."
 result.show("fig-retrieval-ranks")
 ```

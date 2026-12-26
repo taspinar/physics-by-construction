@@ -144,3 +144,9 @@ source of every corrected statement and every executed output that changed.
 As the last batch it makes BR-V-01, BR-V-02, BR-V-05 and BR-V-06
 `implemented`, and the rows of C4 are `closed` with their pull request (#800).
 So are the seven rows that #782 took out of #748, which #784 merged.
+
+**After the last batch** (#802). RESEARCH-P1-G8 is `implemented`: the figure
+status `computed` exists, and [figure-status-802.md](figure-status-802.md)
+holds the decision on every figure of the method paths that was `simulated`.
+The rows of C5 are `closed` with their pull request (#801). No row is
+`deferred` any more.

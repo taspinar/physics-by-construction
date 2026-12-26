@@ -1808,7 +1808,14 @@ CLAIM_TYPES = (
     "numerically-verified",
     "formal-theorem",
 )
-FIGURE_STATUSES = ("measured", "calibrated", "processed", "simulated", "conceptual")
+FIGURE_STATUSES = (
+    "measured",
+    "calibrated",
+    "processed",
+    "simulated",
+    "computed",
+    "conceptual",
+)
 REFERENCE_ROLES = ("intuition", "derivation", "figure", "api", "paper", "advanced")
 REFERENCES = f"{SITE}/references.yaml"
 # Every field of a register entry; `reserved` is optional (see below).
