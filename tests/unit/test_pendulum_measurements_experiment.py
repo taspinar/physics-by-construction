@@ -17,12 +17,13 @@ from pbc.data.adapters import pendulum_angle_series
 from pbc.data.figure_provenance import RESIDUAL, role_of
 from pbc.data.plotting import check_figure
 from pbc.data.reference import xu_pendulum
+from pbc.data.status import FIGURE_STATUSES
 from pbc.experiment import encode
 from pbc.mechanics.experiments import pendulum_measurements as lab
 
 MODULE = "pbc.mechanics.experiments.pendulum_measurements"
 PAGE = "mechanics/20-pendulum-measurements"
-STATUS_WORD = re.compile(r"\[(measured|calibrated|processed|simulated|conceptual)\]")
+STATUS_WORD = re.compile(rf"\[({'|'.join(FIGURE_STATUSES)})\]")
 
 
 @pytest.fixture(scope="module")
