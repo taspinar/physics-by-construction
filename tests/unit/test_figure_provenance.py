@@ -416,8 +416,10 @@ def test_a_declaration_the_card_does_not_allow_is_refused():
     [
         {"status": "simulated"},
         {"status": "conceptual"},
+        {"status": "computed"},
         {"combines": ("processed",)},
         {"combines": ("conceptual",)},
+        {"combines": ("computed",)},
         {"combines": ("simulated", "simulated")},
         {"processing": "  "},
     ],

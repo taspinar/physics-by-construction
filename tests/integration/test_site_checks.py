@@ -124,7 +124,7 @@ def test_a_calibrated_product_is_not_called_raw_measured(make_site: Site):
     assert rules(site_checks.check_figure_datasets(site)) == {"figure-dataset"}
 
 
-@pytest.mark.parametrize("status", ["simulated", "conceptual"])
+@pytest.mark.parametrize("status", ["simulated", "computed", "conceptual"])
 def test_a_figure_of_a_measured_sample_labelled_simulated_is_reported(
     make_site: Site, status: str
 ):
@@ -198,6 +198,7 @@ def test_a_figure_of_a_model_of_a_dataset_is_simulated(make_site: Site):
     "label",
     [
         model_label("processed", "npl-onwafer-sparameters"),
+        model_label("computed", "npl-onwafer-sparameters"),
         model_label("simulated", "no-such-dataset"),
         model_label(
             "simulated",

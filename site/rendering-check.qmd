@@ -248,6 +248,7 @@ Each figure status has its own label:
 [calibrated]{.figure-status data-status="calibrated"}
 [processed]{.figure-status data-status="processed"}
 [simulated]{.figure-status data-status="simulated"}
+[computed]{.figure-status data-status="computed"}
 [conceptual]{.figure-status data-status="conceptual"}
 
 ```{=html}

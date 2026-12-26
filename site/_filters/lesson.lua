@@ -229,6 +229,7 @@ local FIGURE_STATUSES = {
   calibrated = true,
   processed = true,
   simulated = true,
+  computed = true,
   conceptual = true,
 }
 
