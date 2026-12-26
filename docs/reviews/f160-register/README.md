@@ -143,3 +143,4 @@ added with it. [batch-c5-795.md](batch-c5-795.md) holds the calculation or
 source of every corrected statement and every executed output that changed.
 As the last batch it makes BR-V-01, BR-V-02, BR-V-05 and BR-V-06
 `implemented`, and the rows of C4 are `closed` with their pull request (#800).
+So are the seven rows that #782 took out of #748, which #784 merged.

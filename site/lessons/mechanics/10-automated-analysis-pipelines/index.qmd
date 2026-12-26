@@ -682,13 +682,15 @@ result.table("large-uncertainties")
 
 Of these uncertainties only the largest, `{python} result["parting-sigma"]`
 m/s, passes the scatter: `{python} result["parting-share"]` per cent of the
-launch speed. The difference is negative and grows with the uncertainty. With
-this drag the range climbs with the speed most steeply close to the lesson's
-own speed, and less steeply for slower and faster throws; the tangent takes
-the steepest slope for every draw, so it predicts too wide a spread. Because
-all rows use the same draws, the luck of the draw is nearly the same in each,
-and a difference below the scatter is still a trend one can see. A single
-Monte Carlo run with its own draws could not tell it from chance.
+launch speed. In the first row, the lesson's own uncertainty, the two agree to
+a tenth of a per cent. In every row below it the difference is negative, and
+it grows with the uncertainty. With this drag the range climbs with the speed
+most steeply close to the lesson's own speed, and less steeply for slower and
+faster throws; the tangent takes the steepest slope for every draw, so it
+predicts too wide a spread. Because all rows use the same draws, the luck of
+the draw is nearly the same in each, and a difference below the scatter is
+still a trend one can see. A single Monte Carlo run with its own draws could
+not tell it from chance.
 :::
 :::
 

@@ -58,6 +58,9 @@ def test_the_tangent_overestimates_the_spread_of_large_uncertainties(results):
     # scaled from it, and leaves the spread only at the largest uncertainty.
     assert sigmas[0] == float(found["numbers"]["speed-sigma"])
     assert differences == sorted(differences, reverse=True)
+    # The page: a tenth of a per cent in the first row, negative below it.
+    assert abs(differences[0]) <= 0.1
+    assert all(difference < 0 for difference in differences[1:])
     assert [s for s, d in zip(sigmas, differences, strict=True) if abs(d) > share] == [
         float(found["numbers"]["parting-sigma"])
     ]
