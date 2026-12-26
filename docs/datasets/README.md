@@ -114,6 +114,11 @@ touch the same line.
    markers) of this file and of `tools/datasets/README.md` from the cards,
    in alphabetical order of the id. Commit the result.
 
+A dataset that was meant for a designated lab and failed its gate (`defer` or
+`reject`) names the slot of that lab as `decision.slot`. While no lesson fills
+the slot, the completion audit (`pbc.authoring.completion`, F112) then counts
+it as gated, with the dossier as its evidence, and not as outstanding.
+
 The dataset check (`uv run python -m pbc.data.check`) fails a `go` card that
 names no module, a module that does not import or has no `make_figure`, a
 conversion script that does not exist, and a README whose generated regions

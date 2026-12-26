@@ -150,3 +150,6 @@ status `computed` exists, and [figure-status-802.md](figure-status-802.md)
 holds the decision on every figure of the method paths that was `simulated`.
 The rows of C5 are `closed` with their pull request (#801). No row is
 `deferred` any more.
+
+**With F112** (#151). RESEARCH-P1-G8 is `closed` with its pull request (#803),
+which is merged. Every row of the register is `closed`.

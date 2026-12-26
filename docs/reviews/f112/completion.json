@@ -1,0 +1,1413 @@
+{
+  "audited_commit": "b62e25b81adc2b03f522090728f672749dcb1959",
+  "sources": "those of that commit",
+  "declaration": "The reference curriculum is complete and fully published: every core slot has a published lesson.",
+  "indicators": {
+    "reconciliation": {
+      "numerator": 116,
+      "denominator": 116,
+      "classes": {
+        "filled": 116,
+        "gated": 0,
+        "removed": 0,
+        "outstanding": 0
+      },
+      "reconciled": true
+    },
+    "published_coverage": {
+      "numerator": 116,
+      "denominator": 116
+    },
+    "labs": {
+      "designated": 16,
+      "published": 16,
+      "deferred": 0,
+      "rejected": 0,
+      "outstanding": 0
+    },
+    "fully_published": true
+  },
+  "slots": [
+    {
+      "label": "M1",
+      "title": "Kinematics as a program",
+      "kind": "lesson",
+      "home": "mechanics",
+      "slot_class": "filled",
+      "lesson": "kinematics",
+      "page": "lessons/mechanics/01-kinematics-as-a-program/index.qmd"
+    },
+    {
+      "label": "M2",
+      "title": "Newton's laws",
+      "kind": "lesson",
+      "home": "mechanics",
+      "slot_class": "filled",
+      "lesson": "newtons-laws",
+      "page": "lessons/mechanics/02-newtons-laws/index.qmd"
+    },
+    {
+      "label": "M3",
+      "title": "Projectile motion with drag",
+      "kind": "lesson",
+      "home": "mechanics",
+      "slot_class": "filled",
+      "lesson": "projectile-with-drag",
+      "page": "lessons/mechanics/03-projectile-motion-with-drag/index.qmd"
+    },
+    {
+      "label": "M4",
+      "title": "Harmonic oscillator",
+      "kind": "lesson",
+      "home": "mechanics",
+      "slot_class": "filled",
+      "lesson": "harmonic-oscillator",
+      "page": "lessons/mechanics/04-harmonic-oscillator/index.qmd"
+    },
+    {
+      "label": "M5",
+      "title": "Numerical integrators",
+      "kind": "lesson",
+      "home": "mechanics",
+      "slot_class": "filled",
+      "lesson": "numerical-integrators",
+      "page": "lessons/mechanics/05-numerical-integrators/index.qmd"
+    },
+    {
+      "label": "M6",
+      "title": "Energy conservation",
+      "kind": "lesson",
+      "home": "mechanics",
+      "slot_class": "filled",
+      "lesson": "energy-conservation",
+      "page": "lessons/mechanics/06-energy-conservation/index.qmd"
+    },
+    {
+      "label": "M7",
+      "title": "Momentum and collisions",
+      "kind": "lesson",
+      "home": "mechanics",
+      "slot_class": "filled",
+      "lesson": "momentum-and-collisions",
+      "page": "lessons/mechanics/07-momentum-and-collisions/index.qmd"
+    },
+    {
+      "label": "M8",
+      "title": "Kepler orbits",
+      "kind": "lesson",
+      "home": "mechanics",
+      "slot_class": "filled",
+      "lesson": "kepler-orbit",
+      "page": "lessons/mechanics/08-kepler-orbit/index.qmd"
+    },
+    {
+      "label": "M9",
+      "title": "Double pendulum and chaos",
+      "kind": "lesson",
+      "home": "mechanics",
+      "slot_class": "filled",
+      "lesson": "double-pendulum-chaos",
+      "page": "lessons/mechanics/13-double-pendulum-chaos/index.qmd"
+    },
+    {
+      "label": "M10",
+      "title": "Lagrangian mechanics",
+      "kind": "lesson",
+      "home": "mechanics",
+      "slot_class": "filled",
+      "lesson": "lagrangian-mechanics",
+      "page": "lessons/mechanics/14-lagrangian-mechanics/index.qmd"
+    },
+    {
+      "label": "M11",
+      "title": "Hamiltonian mechanics",
+      "kind": "lesson",
+      "home": "mechanics",
+      "slot_class": "filled",
+      "lesson": "hamiltonian-mechanics",
+      "page": "lessons/mechanics/15-hamiltonian-mechanics/index.qmd"
+    },
+    {
+      "label": "M12",
+      "title": "Resonance and driven oscillators",
+      "kind": "lesson",
+      "home": "mechanics",
+      "slot_class": "filled",
+      "lesson": "resonance",
+      "page": "lessons/mechanics/16-resonance/index.qmd"
+    },
+    {
+      "label": "M13",
+      "title": "Many-body gravitation",
+      "kind": "lesson",
+      "home": "mechanics",
+      "slot_class": "filled",
+      "lesson": "many-body-gravitation",
+      "page": "lessons/mechanics/17-many-body-gravitation/index.qmd"
+    },
+    {
+      "label": "M14",
+      "title": "Nonlinear dynamics and bifurcations",
+      "kind": "lesson",
+      "home": "mechanics",
+      "slot_class": "filled",
+      "lesson": "nonlinear-dynamics-and-bifurcations",
+      "page": "lessons/mechanics/18-nonlinear-dynamics-and-bifurcations/index.qmd"
+    },
+    {
+      "label": "M17",
+      "title": "Rotational motion, torque, and angular momentum",
+      "kind": "lesson",
+      "home": "mechanics",
+      "slot_class": "filled",
+      "lesson": "rotational-motion",
+      "page": "lessons/mechanics/19-rotational-motion/index.qmd"
+    },
+    {
+      "label": "M15",
+      "title": "Experimental: real pendulum or accelerometer data",
+      "kind": "measured-data lab",
+      "home": "mechanics",
+      "slot_class": "filled",
+      "lesson": "pendulum-measurements",
+      "page": "lessons/mechanics/20-pendulum-measurements/index.qmd"
+    },
+    {
+      "label": "M16",
+      "title": "Experimental: GW150914 gravitational-wave strain",
+      "kind": "measured-data lab",
+      "home": "mechanics",
+      "slot_class": "filled",
+      "lesson": "gravitational-wave-strain",
+      "page": "lessons/mechanics/11-gravitational-wave-strain/index.qmd"
+    },
+    {
+      "label": "T0",
+      "title": "Gas from simple agents",
+      "kind": "lesson",
+      "home": "thermodynamics",
+      "slot_class": "filled",
+      "lesson": "particles-in-a-box",
+      "page": "lessons/agents-abm/01-particles-in-a-box/index.qmd"
+    },
+    {
+      "label": "T1",
+      "title": "Random walks and diffusion",
+      "kind": "lesson",
+      "home": "thermodynamics",
+      "slot_class": "filled",
+      "lesson": "random-walks-and-diffusion",
+      "page": "lessons/thermodynamics/01-random-walks-and-diffusion/index.qmd"
+    },
+    {
+      "label": "T2",
+      "title": "Kinetic theory of gases",
+      "kind": "lesson",
+      "home": "thermodynamics",
+      "slot_class": "filled",
+      "lesson": "kinetic-theory-of-gases",
+      "page": "lessons/thermodynamics/02-kinetic-theory-of-gases/index.qmd"
+    },
+    {
+      "label": "T3",
+      "title": "Entropy and thermodynamic equilibrium",
+      "kind": "lesson",
+      "home": "thermodynamics",
+      "slot_class": "filled",
+      "lesson": "entropy-from-ensembles",
+      "page": "lessons/thermodynamics/03-entropy-from-ensembles/index.qmd"
+    },
+    {
+      "label": "T4",
+      "title": "Ising model and phase transitions",
+      "kind": "lesson",
+      "home": "thermodynamics",
+      "slot_class": "filled",
+      "lesson": "ising-model-and-phase-transitions",
+      "page": "lessons/thermodynamics/04-ising-model-and-phase-transitions/index.qmd"
+    },
+    {
+      "label": "T5",
+      "title": "Molecular dynamics",
+      "kind": "lesson",
+      "home": "thermodynamics",
+      "slot_class": "filled",
+      "lesson": "molecular-dynamics",
+      "page": "lessons/thermodynamics/05-molecular-dynamics/index.qmd"
+    },
+    {
+      "label": "T9",
+      "title": "Heat engines and thermodynamic cycles",
+      "kind": "lesson",
+      "home": "thermodynamics",
+      "slot_class": "filled",
+      "lesson": "heat-engines-and-thermodynamic-cycles",
+      "page": "lessons/thermodynamics/06-heat-engines-and-thermodynamic-cycles/index.qmd"
+    },
+    {
+      "label": "T6",
+      "title": "Heat conduction and diffusion",
+      "kind": "lesson",
+      "home": "thermodynamics",
+      "slot_class": "filled",
+      "lesson": "heat-conduction-and-diffusion",
+      "page": "lessons/thermodynamics/07-heat-conduction-and-diffusion/index.qmd"
+    },
+    {
+      "label": "T10",
+      "title": "From finite differences to finite elements and meshes",
+      "kind": "lesson",
+      "home": "thermodynamics",
+      "slot_class": "filled",
+      "lesson": "from-finite-differences-to-finite-elements",
+      "page": "lessons/thermodynamics/08-from-finite-differences-to-finite-elements/index.qmd"
+    },
+    {
+      "label": "T7",
+      "title": "Experimental: heat transfer measurements",
+      "kind": "measured-data lab",
+      "home": "thermodynamics",
+      "slot_class": "filled",
+      "lesson": "soil-temperature-measurements",
+      "page": "lessons/thermodynamics/10-soil-temperature-measurements/index.qmd"
+    },
+    {
+      "label": "T8",
+      "title": "Experimental: Brownian motion tracking",
+      "kind": "measured-data lab",
+      "home": "thermodynamics",
+      "slot_class": "filled",
+      "lesson": "brownian-motion-tracking",
+      "page": "lessons/thermodynamics/11-brownian-motion-tracking/index.qmd"
+    },
+    {
+      "label": "T11",
+      "title": "Applied capstone: thermal engineering of an AI accelerator",
+      "kind": "applied capstone",
+      "home": "thermodynamics",
+      "slot_class": "filled",
+      "lesson": "thermal-engineering-of-an-ai-accelerator",
+      "page": "lessons/thermodynamics/09-thermal-engineering-of-an-ai-accelerator/index.qmd"
+    },
+    {
+      "label": "W1",
+      "title": "The wave equation",
+      "kind": "lesson",
+      "home": "waves",
+      "slot_class": "filled",
+      "lesson": "wave-equation",
+      "page": "lessons/waves/01-the-wave-equation/index.qmd"
+    },
+    {
+      "label": "W2",
+      "title": "Interference and resonance",
+      "kind": "lesson",
+      "home": "waves",
+      "slot_class": "filled",
+      "lesson": "interference-and-resonance",
+      "page": "lessons/waves/02-interference-and-resonance/index.qmd"
+    },
+    {
+      "label": "W9",
+      "title": "Sound waves, resonance, and the Doppler effect",
+      "kind": "lesson",
+      "home": "waves",
+      "slot_class": "filled",
+      "lesson": "sound-and-the-doppler-effect",
+      "page": "lessons/waves/03-sound-and-the-doppler-effect/index.qmd"
+    },
+    {
+      "label": "W3",
+      "title": "Refraction and Snell's law",
+      "kind": "lesson",
+      "home": "waves",
+      "slot_class": "filled",
+      "lesson": "refraction-and-snells-law",
+      "page": "lessons/waves/04-refraction-and-snells-law/index.qmd"
+    },
+    {
+      "label": "W4",
+      "title": "Polarisation and Malus's law",
+      "kind": "lesson",
+      "home": "waves",
+      "slot_class": "filled",
+      "lesson": "polarisation-and-maluss-law",
+      "page": "lessons/waves/05-polarisation-and-maluss-law/index.qmd"
+    },
+    {
+      "label": "W5",
+      "title": "Diffraction and imaging",
+      "kind": "lesson",
+      "home": "waves",
+      "slot_class": "filled",
+      "lesson": "diffraction-and-imaging",
+      "page": "lessons/waves/06-diffraction-and-imaging/index.qmd"
+    },
+    {
+      "label": "W6",
+      "title": "Inverse optics",
+      "kind": "lesson",
+      "home": "waves",
+      "slot_class": "filled",
+      "lesson": "inverse-optics",
+      "page": "lessons/waves/07-inverse-optics/index.qmd"
+    },
+    {
+      "label": "W8",
+      "title": "Experimental: wave flume measurements",
+      "kind": "measured-data lab",
+      "home": "waves",
+      "slot_class": "filled",
+      "lesson": "wave-flume-lab",
+      "page": "lessons/waves/08-wave-flume-lab/index.qmd"
+    },
+    {
+      "label": "W7",
+      "title": "Experimental: real optical diffraction images",
+      "kind": "measured-data lab",
+      "home": "waves",
+      "slot_class": "filled",
+      "lesson": "lycopodium-diffraction-lab",
+      "page": "lessons/waves/09-lycopodium-diffraction-lab/index.qmd"
+    },
+    {
+      "label": "EM1",
+      "title": "Coulomb's law and electric fields",
+      "kind": "lesson",
+      "home": "electromagnetism",
+      "slot_class": "filled",
+      "lesson": "electric-fields-and-potential",
+      "page": "lessons/electromagnetism/01-electric-fields-and-potential/index.qmd"
+    },
+    {
+      "label": "EM2",
+      "title": "Lorentz force and charged particles",
+      "kind": "lesson",
+      "home": "electromagnetism",
+      "slot_class": "filled",
+      "lesson": "charged-particles-in-fields",
+      "page": "lessons/electromagnetism/02-charged-particles-in-fields/index.qmd"
+    },
+    {
+      "label": "EM3",
+      "title": "Faraday's law and induction",
+      "kind": "lesson",
+      "home": "electromagnetism",
+      "slot_class": "filled",
+      "lesson": "faradays-law-and-induction",
+      "page": "lessons/electromagnetism/03-faradays-law-and-induction/index.qmd"
+    },
+    {
+      "label": "EM4",
+      "title": "Maxwell's equations and FDTD",
+      "kind": "lesson",
+      "home": "electromagnetism",
+      "slot_class": "filled",
+      "lesson": "maxwells-equations-and-fdtd",
+      "page": "lessons/electromagnetism/04-maxwells-equations-and-fdtd/index.qmd"
+    },
+    {
+      "label": "EM5",
+      "title": "RLC circuits and resonance",
+      "kind": "lesson",
+      "home": "electromagnetism",
+      "slot_class": "filled",
+      "lesson": "rlc-circuits-and-resonance",
+      "page": "lessons/electromagnetism/05-rlc-circuits-and-resonance/index.qmd"
+    },
+    {
+      "label": "EM6",
+      "title": "Waveguides and electromagnetic resonances",
+      "kind": "lesson",
+      "home": "electromagnetism",
+      "slot_class": "filled",
+      "lesson": "waveguides-and-antenna-basics",
+      "page": "lessons/electromagnetism/06-waveguides-and-antenna-basics/index.qmd"
+    },
+    {
+      "label": "EM8",
+      "title": "Experimental: real RLC circuit measurements",
+      "kind": "measured-data lab",
+      "home": "electromagnetism",
+      "slot_class": "filled",
+      "lesson": "rlc-circuit-measurements",
+      "page": "lessons/electromagnetism/08-rlc-circuit-measurements/index.qmd"
+    },
+    {
+      "label": "EM7",
+      "title": "Experimental: microwave S-parameters",
+      "kind": "measured-data lab",
+      "home": "electromagnetism",
+      "slot_class": "filled",
+      "lesson": "microwave-sparameter-lab",
+      "page": "lessons/electromagnetism/09-microwave-sparameter-lab/index.qmd"
+    },
+    {
+      "label": "EM9",
+      "title": "Applied capstone: adaptive phased-array beam steering",
+      "kind": "applied capstone",
+      "home": "electromagnetism",
+      "slot_class": "filled",
+      "lesson": "adaptive-phased-array-beam-steering",
+      "page": "lessons/electromagnetism/07-adaptive-phased-array-beam-steering/index.qmd"
+    },
+    {
+      "label": "FL1",
+      "title": "Advection and diffusion",
+      "kind": "lesson",
+      "home": "fluids",
+      "slot_class": "filled",
+      "lesson": "advection-and-diffusion",
+      "page": "lessons/fluids/01-advection-and-diffusion/index.qmd"
+    },
+    {
+      "label": "FL4",
+      "title": "Shock waves and Burgers' equation",
+      "kind": "lesson",
+      "home": "fluids",
+      "slot_class": "filled",
+      "lesson": "shock-waves-and-burgers-equation",
+      "page": "lessons/fluids/02-shock-waves-and-burgers-equation/index.qmd"
+    },
+    {
+      "label": "FL9",
+      "title": "Finite-volume methods and conservation laws",
+      "kind": "lesson",
+      "home": "fluids",
+      "slot_class": "filled",
+      "lesson": "finite-volume-methods-and-conservation-laws",
+      "page": "lessons/fluids/03-finite-volume-methods-and-conservation-laws/index.qmd"
+    },
+    {
+      "label": "FL5",
+      "title": "Shallow-water equations",
+      "kind": "lesson",
+      "home": "fluids",
+      "slot_class": "filled",
+      "lesson": "shallow-water-equations",
+      "page": "lessons/fluids/04-shallow-water-equations/index.qmd"
+    },
+    {
+      "label": "FL2",
+      "title": "Navier-Stokes fundamentals",
+      "kind": "lesson",
+      "home": "fluids",
+      "slot_class": "filled",
+      "lesson": "navier-stokes-fundamentals",
+      "page": "lessons/fluids/05-navier-stokes-fundamentals/index.qmd"
+    },
+    {
+      "label": "FL3",
+      "title": "Vortex formation and flow around obstacles",
+      "kind": "lesson",
+      "home": "fluids",
+      "slot_class": "filled",
+      "lesson": "vortex-formation-and-flow-around-obstacles",
+      "page": "lessons/fluids/06-vortex-formation-and-flow-around-obstacles/index.qmd"
+    },
+    {
+      "label": "FL6",
+      "title": "Particle-based fluid simulation",
+      "kind": "lesson",
+      "home": "fluids",
+      "slot_class": "filled",
+      "lesson": "particle-based-fluid-simulation",
+      "page": "lessons/fluids/07-particle-based-fluid-simulation/index.qmd"
+    },
+    {
+      "label": "FL8",
+      "title": "Experimental: real turbulence or flow measurements",
+      "kind": "measured-data lab",
+      "home": "fluids",
+      "slot_class": "filled",
+      "lesson": "turbulent-boundary-layer-measurements",
+      "page": "lessons/fluids/08-turbulent-boundary-layer-measurements/index.qmd"
+    },
+    {
+      "label": "FL7",
+      "title": "Experimental: particle image velocimetry",
+      "kind": "measured-data lab",
+      "home": "fluids",
+      "slot_class": "filled",
+      "lesson": "cylinder-wake-piv-lab",
+      "page": "lessons/fluids/09-cylinder-wake-piv-lab/index.qmd"
+    },
+    {
+      "label": "FL10",
+      "title": "Applied capstone: reconstructing the 2025 Kamchatka tsunami",
+      "kind": "applied capstone",
+      "home": "fluids",
+      "slot_class": "filled",
+      "lesson": "reconstructing-the-2025-kamchatka-tsunami",
+      "page": "lessons/fluids/10-reconstructing-the-2025-kamchatka-tsunami/index.qmd"
+    },
+    {
+      "label": "Q1",
+      "title": "Schrödinger equation",
+      "kind": "lesson",
+      "home": "quantum",
+      "slot_class": "filled",
+      "lesson": "schrodinger-equation",
+      "page": "lessons/quantum/01-the-schrodinger-equation/index.qmd"
+    },
+    {
+      "label": "Q2",
+      "title": "Quantum tunnelling",
+      "kind": "lesson",
+      "home": "quantum",
+      "slot_class": "filled",
+      "lesson": "quantum-tunnelling",
+      "page": "lessons/quantum/02-quantum-tunnelling/index.qmd"
+    },
+    {
+      "label": "Q3",
+      "title": "Quantum harmonic oscillator",
+      "kind": "lesson",
+      "home": "quantum",
+      "slot_class": "filled",
+      "lesson": "quantum-harmonic-oscillator",
+      "page": "lessons/quantum/03-the-quantum-harmonic-oscillator/index.qmd"
+    },
+    {
+      "label": "Q4",
+      "title": "Spin and Stern-Gerlach measurements",
+      "kind": "lesson",
+      "home": "quantum",
+      "slot_class": "filled",
+      "lesson": "spin-and-stern-gerlach",
+      "page": "lessons/quantum/04-spin-and-stern-gerlach/index.qmd"
+    },
+    {
+      "label": "Q5",
+      "title": "Quantum entanglement, Bell and CHSH",
+      "kind": "lesson",
+      "home": "quantum",
+      "slot_class": "filled",
+      "lesson": "quantum-entanglement",
+      "page": "lessons/quantum/05-quantum-entanglement/index.qmd"
+    },
+    {
+      "label": "Q6",
+      "title": "Open quantum systems and decoherence",
+      "kind": "lesson",
+      "home": "quantum",
+      "slot_class": "filled",
+      "lesson": "open-quantum-systems",
+      "page": "lessons/quantum/06-open-quantum-systems/index.qmd"
+    },
+    {
+      "label": "Q8",
+      "title": "Experimental: quantum measurement statistics",
+      "kind": "measured-data lab",
+      "home": "quantum",
+      "slot_class": "filled",
+      "lesson": "quantum-measurement-statistics",
+      "page": "lessons/quantum/07-quantum-measurement-statistics/index.qmd"
+    },
+    {
+      "label": "Q7",
+      "title": "Experimental: atomic spectroscopy",
+      "kind": "measured-data lab",
+      "home": "quantum",
+      "slot_class": "filled",
+      "lesson": "atomic-spectroscopy",
+      "page": "lessons/quantum/08-atomic-spectroscopy/index.qmd"
+    },
+    {
+      "label": "AST1",
+      "title": "Three-body problem",
+      "kind": "lesson",
+      "home": "astrophysics",
+      "slot_class": "filled",
+      "lesson": "three-body-problem",
+      "page": "lessons/astrophysics/01-the-three-body-problem/index.qmd"
+    },
+    {
+      "label": "AST2",
+      "title": "Modified gravity",
+      "kind": "lesson",
+      "home": "astrophysics",
+      "slot_class": "filled",
+      "lesson": "modified-gravity",
+      "page": "lessons/astrophysics/02-modified-gravity/index.qmd"
+    },
+    {
+      "label": "AST3",
+      "title": "Gravitational lensing",
+      "kind": "lesson",
+      "home": "astrophysics",
+      "slot_class": "filled",
+      "lesson": "gravitational-lensing",
+      "page": "lessons/astrophysics/03-gravitational-lensing/index.qmd"
+    },
+    {
+      "label": "AST10",
+      "title": "Special relativity and spacetime",
+      "kind": "lesson",
+      "home": "astrophysics",
+      "slot_class": "filled",
+      "lesson": "special-relativity",
+      "page": "lessons/astrophysics/04-special-relativity/index.qmd"
+    },
+    {
+      "label": "AST4",
+      "title": "Relativistic orbits",
+      "kind": "lesson",
+      "home": "astrophysics",
+      "slot_class": "filled",
+      "lesson": "relativistic-orbits",
+      "page": "lessons/astrophysics/05-relativistic-orbits/index.qmd"
+    },
+    {
+      "label": "AST5",
+      "title": "Cosmic expansion and redshift",
+      "kind": "lesson",
+      "home": "astrophysics",
+      "slot_class": "filled",
+      "lesson": "cosmic-expansion",
+      "page": "lessons/astrophysics/06-cosmic-expansion/index.qmd"
+    },
+    {
+      "label": "AST6",
+      "title": "Gravitational-wave chirp simulation",
+      "kind": "lesson",
+      "home": "astrophysics",
+      "slot_class": "filled",
+      "lesson": "gravitational-wave-chirp",
+      "page": "lessons/astrophysics/07-gravitational-wave-chirp/index.qmd"
+    },
+    {
+      "label": "AST7",
+      "title": "Exoplanet transit simulation",
+      "kind": "lesson",
+      "home": "astrophysics",
+      "slot_class": "filled",
+      "lesson": "exoplanet-transit",
+      "page": "lessons/astrophysics/08-exoplanet-transit/index.qmd"
+    },
+    {
+      "label": "AST8",
+      "title": "Experimental: real exoplanet light curves",
+      "kind": "measured-data lab",
+      "home": "astrophysics",
+      "slot_class": "filled",
+      "lesson": "exoplanet-light-curves",
+      "page": "lessons/astrophysics/09-exoplanet-light-curves/index.qmd"
+    },
+    {
+      "label": "AST9",
+      "title": "Experimental: galaxy rotation curves",
+      "kind": "measured-data lab",
+      "home": "astrophysics",
+      "slot_class": "filled",
+      "lesson": "galaxy-rotation-curves",
+      "page": "lessons/astrophysics/10-galaxy-rotation-curves/index.qmd"
+    },
+    {
+      "label": "MAT1",
+      "title": "Crystal lattices and phonons",
+      "kind": "lesson",
+      "home": "materials",
+      "slot_class": "filled",
+      "lesson": "crystal-lattices-and-phonons",
+      "page": "lessons/materials/01-crystal-lattices-and-phonons/index.qmd"
+    },
+    {
+      "label": "MAT2",
+      "title": "Electronic band structure",
+      "kind": "lesson",
+      "home": "materials",
+      "slot_class": "filled",
+      "lesson": "electronic-band-structure",
+      "page": "lessons/materials/02-electronic-band-structure/index.qmd"
+    },
+    {
+      "label": "MAT3",
+      "title": "Elasticity and deformation",
+      "kind": "lesson",
+      "home": "materials",
+      "slot_class": "filled",
+      "lesson": "elasticity-and-deformation",
+      "page": "lessons/materials/03-elasticity-and-deformation/index.qmd"
+    },
+    {
+      "label": "MAT4",
+      "title": "Defects and material properties",
+      "kind": "lesson",
+      "home": "materials",
+      "slot_class": "filled",
+      "lesson": "defects-and-material-properties",
+      "page": "lessons/materials/04-defects-and-material-properties/index.qmd"
+    },
+    {
+      "label": "MAT5",
+      "title": "Experimental: X-ray diffraction data",
+      "kind": "measured-data lab",
+      "home": "materials",
+      "slot_class": "filled",
+      "lesson": "xray-diffraction-lab",
+      "page": "lessons/materials/06-xray-diffraction-lab/index.qmd"
+    },
+    {
+      "label": "MAT6",
+      "title": "Experimental: stress-strain measurements",
+      "kind": "measured-data lab",
+      "home": "materials",
+      "slot_class": "filled",
+      "lesson": "stress-strain-measurements",
+      "page": "lessons/materials/05-stress-strain-measurements/index.qmd"
+    },
+    {
+      "label": "SA1",
+      "title": "From research question to experiment specification",
+      "kind": "lesson",
+      "home": "reasoning",
+      "slot_class": "filled",
+      "lesson": "experiment-specification",
+      "page": "lessons/mechanics/21-experiment-specification/index.qmd"
+    },
+    {
+      "label": "SA2",
+      "title": "Building and verifying scientific simulation tools",
+      "kind": "lesson",
+      "home": "reasoning",
+      "slot_class": "filled",
+      "lesson": "verifying-scientific-code",
+      "page": "lessons/mechanics/09-verifying-scientific-code/index.qmd"
+    },
+    {
+      "label": "SA3",
+      "title": "Connecting simulators and instruments",
+      "kind": "lesson",
+      "home": "reasoning",
+      "slot_class": "filled",
+      "lesson": "simulators-and-instruments",
+      "page": "lessons/electromagnetism/10-simulators-and-instruments/index.qmd"
+    },
+    {
+      "label": "SA4",
+      "title": "Measurement quality and multimodal observations",
+      "kind": "lesson",
+      "home": "reasoning",
+      "slot_class": "filled",
+      "lesson": "measurement-quality",
+      "page": "lessons/electromagnetism/11-measurement-quality/index.qmd"
+    },
+    {
+      "label": "SA5",
+      "title": "Building a bounded experiment agent",
+      "kind": "lesson",
+      "home": "reasoning",
+      "slot_class": "filled",
+      "lesson": "agent-experiment",
+      "page": "lessons/agents-llm/01-an-agent-runs-an-experiment/index.qmd"
+    },
+    {
+      "label": "SA6",
+      "title": "Running adaptive and resumable measurement campaigns",
+      "kind": "lesson",
+      "home": "reasoning",
+      "slot_class": "filled",
+      "lesson": "measurement-campaigns",
+      "page": "lessons/electromagnetism/12-measurement-campaigns/index.qmd"
+    },
+    {
+      "label": "SA7",
+      "title": "Counterexamples, physical constraints, and falsification",
+      "kind": "lesson",
+      "home": "reasoning",
+      "slot_class": "filled",
+      "lesson": "counterexample-hunter",
+      "page": "lessons/agents-llm/02-a-counterexample-hunter/index.qmd"
+    },
+    {
+      "label": "SA8",
+      "title": "Traceable explanations and experiment reports",
+      "kind": "lesson",
+      "home": "reasoning",
+      "slot_class": "filled",
+      "lesson": "interpretable-physics-explanations",
+      "page": "lessons/agents-llm/17-interpretable-physics-explanations/index.qmd"
+    },
+    {
+      "label": "SA9",
+      "title": "Capstone: Autonomous Physics Lab",
+      "kind": "product capstone",
+      "home": "reasoning",
+      "slot_class": "filled",
+      "lesson": "autonomous-physics-lab",
+      "page": "lessons/agents-llm/25-autonomous-physics-lab/index.qmd"
+    },
+    {
+      "label": "MD1",
+      "title": "Unknown systems, priors, and competing models",
+      "kind": "lesson",
+      "home": "law-discovery",
+      "slot_class": "filled",
+      "lesson": "prior-knowledge-in-discovery",
+      "page": "lessons/agents-llm/06-prior-knowledge-in-discovery/index.qmd"
+    },
+    {
+      "label": "MD2",
+      "title": "Parameter discovery and system identification",
+      "kind": "lesson",
+      "home": "law-discovery",
+      "slot_class": "filled",
+      "lesson": "inverse-physics",
+      "page": "lessons/mechanics/12-inverse-physics-parameter-discovery/index.qmd"
+    },
+    {
+      "label": "MD3",
+      "title": "Discovering functional forms with symbolic regression",
+      "kind": "lesson",
+      "home": "law-discovery",
+      "slot_class": "filled",
+      "lesson": "symbolic-regression",
+      "page": "lessons/agents-llm/08-symbolic-regression/index.qmd"
+    },
+    {
+      "label": "MD4",
+      "title": "Discovering differential equations",
+      "kind": "lesson",
+      "home": "law-discovery",
+      "slot_class": "filled",
+      "lesson": "discovering-differential-equations",
+      "page": "lessons/agents-llm/09-discovering-differential-equations/index.qmd"
+    },
+    {
+      "label": "MD5",
+      "title": "Noise, uncertainty, and identifiability",
+      "kind": "lesson",
+      "home": "law-discovery",
+      "slot_class": "filled",
+      "lesson": "discovery-under-noise",
+      "page": "lessons/agents-llm/18-discovery-under-noise/index.qmd"
+    },
+    {
+      "label": "MD6",
+      "title": "Hidden variables and failures of known laws",
+      "kind": "lesson",
+      "home": "law-discovery",
+      "slot_class": "filled",
+      "lesson": "hidden-variables",
+      "page": "lessons/agents-llm/19-hidden-variables/index.qmd"
+    },
+    {
+      "label": "MD7",
+      "title": "Discovering conservation laws and invariants",
+      "kind": "lesson",
+      "home": "law-discovery",
+      "slot_class": "filled",
+      "lesson": "discovering-conservation-laws",
+      "page": "lessons/agents-llm/11-discovering-conservation-laws/index.qmd"
+    },
+    {
+      "label": "MD8",
+      "title": "Active experimental design",
+      "kind": "lesson",
+      "home": "law-discovery",
+      "slot_class": "filled",
+      "lesson": "experimental-design-agent",
+      "page": "lessons/agents-llm/04-an-experimental-design-agent/index.qmd"
+    },
+    {
+      "label": "MD9",
+      "title": "Generalisation across signals, regimes, and systems",
+      "kind": "lesson",
+      "home": "law-discovery",
+      "slot_class": "filled",
+      "lesson": "generalisation-to-unseen-systems",
+      "page": "lessons/agents-llm/20-generalisation-to-unseen-systems/index.qmd"
+    },
+    {
+      "label": "MD10",
+      "title": "Capstone: System Discovery Lab",
+      "kind": "product capstone",
+      "home": "law-discovery",
+      "slot_class": "filled",
+      "lesson": "system-discovery-lab",
+      "page": "lessons/agents-llm/27-system-discovery-lab/index.qmd"
+    },
+    {
+      "label": "RR1",
+      "title": "Generating and selecting research ideas",
+      "kind": "lesson",
+      "home": "autonomous-research",
+      "slot_class": "filled",
+      "lesson": "generating-and-selecting-research-ideas",
+      "page": "lessons/mechanics/22-generating-and-selecting-research-ideas/index.qmd"
+    },
+    {
+      "label": "RR2",
+      "title": "From a question or publication to a research plan",
+      "kind": "lesson",
+      "home": "autonomous-research",
+      "slot_class": "filled",
+      "lesson": "from-question-to-research-plan",
+      "page": "lessons/mechanics/23-from-question-to-research-plan/index.qmd"
+    },
+    {
+      "label": "RR3",
+      "title": "Literature, novelty assessment, and evidence maps",
+      "kind": "lesson",
+      "home": "autonomous-research",
+      "slot_class": "filled",
+      "lesson": "literature-and-evidence-maps",
+      "page": "lessons/mechanics/24-literature-and-evidence-maps/index.qmd"
+    },
+    {
+      "label": "RR4",
+      "title": "Reproducible and resumable research pipelines",
+      "kind": "lesson",
+      "home": "autonomous-research",
+      "slot_class": "filled",
+      "lesson": "automated-analysis-pipelines",
+      "page": "lessons/mechanics/10-automated-analysis-pipelines/index.qmd"
+    },
+    {
+      "label": "RR5",
+      "title": "Multi-agent investigation and scientific review",
+      "kind": "lesson",
+      "home": "autonomous-research",
+      "slot_class": "filled",
+      "lesson": "scientific-review",
+      "page": "lessons/agents-llm/03-three-reviewers/index.qmd"
+    },
+    {
+      "label": "RR6",
+      "title": "Discrepancies, ablations, and follow-up experiments",
+      "kind": "lesson",
+      "home": "autonomous-research",
+      "slot_class": "filled",
+      "lesson": "discrepancies-and-follow-up-experiments",
+      "page": "lessons/mechanics/25-discrepancies-and-follow-up-experiments/index.qmd"
+    },
+    {
+      "label": "RR7",
+      "title": "Independently checkable reports and research memory",
+      "kind": "lesson",
+      "home": "autonomous-research",
+      "slot_class": "filled",
+      "lesson": "checkable-reports-and-research-memory",
+      "page": "lessons/mechanics/26-checkable-reports-and-research-memory/index.qmd"
+    },
+    {
+      "label": "RR8",
+      "title": "Capstone: Scientific Research Workspace",
+      "kind": "product capstone",
+      "home": "autonomous-research",
+      "slot_class": "filled",
+      "lesson": "scientific-research-workspace",
+      "page": "lessons/agents-llm/26-scientific-research-workspace/index.qmd"
+    },
+    {
+      "label": "AE1",
+      "title": "Defining scientific quality",
+      "kind": "lesson",
+      "home": "benchmarking",
+      "slot_class": "filled",
+      "lesson": "defining-scientific-quality",
+      "page": "lessons/agents-llm/21-defining-scientific-quality/index.qmd"
+    },
+    {
+      "label": "AE2",
+      "title": "Building tasks and hidden test worlds",
+      "kind": "lesson",
+      "home": "benchmarking",
+      "slot_class": "filled",
+      "lesson": "interactive-discovery-benchmarks",
+      "page": "lessons/agents-llm/12-interactive-discovery-benchmarks/index.qmd"
+    },
+    {
+      "label": "AE3",
+      "title": "Fair baselines and comparison protocols",
+      "kind": "lesson",
+      "home": "benchmarking",
+      "slot_class": "filled",
+      "lesson": "agent-versus-non-agent-baselines",
+      "page": "lessons/agents-llm/13-agent-versus-non-agent-baselines/index.qmd"
+    },
+    {
+      "label": "AE4",
+      "title": "Independent scoring, sealed evaluation, and provenance",
+      "kind": "lesson",
+      "home": "benchmarking",
+      "slot_class": "filled",
+      "lesson": "independent-scoring-and-sealed-evaluation",
+      "page": "lessons/agents-llm/22-independent-scoring-and-sealed-evaluation/index.qmd"
+    },
+    {
+      "label": "AE5",
+      "title": "Robustness and statistical uncertainty",
+      "kind": "lesson",
+      "home": "benchmarking",
+      "slot_class": "filled",
+      "lesson": "robustness-and-statistical-uncertainty",
+      "page": "lessons/agents-llm/23-robustness-and-statistical-uncertainty/index.qmd"
+    },
+    {
+      "label": "AE6",
+      "title": "Failure analysis, reviewer evaluation, and regressions",
+      "kind": "lesson",
+      "home": "benchmarking",
+      "slot_class": "filled",
+      "lesson": "failure-analysis-and-reviewer-evaluation",
+      "page": "lessons/agents-llm/24-failure-analysis-and-reviewer-evaluation/index.qmd"
+    },
+    {
+      "label": "AE7",
+      "title": "Capstone: Scientific Agent Testbench",
+      "kind": "product capstone",
+      "home": "benchmarking",
+      "slot_class": "filled",
+      "lesson": "scientific-agent-testbench",
+      "page": "lessons/agents-llm/28-scientific-agent-testbench/index.qmd"
+    },
+    {
+      "label": "L1",
+      "title": "Proving what the simulation showed",
+      "kind": "lesson",
+      "home": "lean",
+      "slot_class": "filled",
+      "lesson": "proving-what-the-simulation-showed",
+      "page": "lessons/lean/01-proving-what-the-simulation-showed/index.qmd"
+    }
+  ],
+  "labs": [
+    {
+      "slot": "M15",
+      "outcome": "published",
+      "lesson": "pendulum-measurements",
+      "datasets": [
+        {
+          "id": "xu-damped-pendulum",
+          "card": "data/registry/xu-damped-pendulum.yaml",
+          "decision": "go",
+          "dossier": "docs/datasets/xu-damped-pendulum.md",
+          "licence": "equivalent-permission",
+          "source": "https://github.com/EnzeXu/Damped_Pendulum_Dataset/tree/cbf82673641ecd65e902ad5c38a048387649a2a0",
+          "claims": 6
+        }
+      ]
+    },
+    {
+      "slot": "M16",
+      "outcome": "published",
+      "lesson": "gravitational-wave-strain",
+      "datasets": [
+        {
+          "id": "gw150914-strain",
+          "card": "data/registry/gw150914-strain.yaml",
+          "decision": "go",
+          "dossier": "docs/datasets/gw150914-strain.md",
+          "licence": "CC-BY-4.0",
+          "source": "https://gwosc.org/events/GW150914/",
+          "claims": 3
+        }
+      ]
+    },
+    {
+      "slot": "T7",
+      "outcome": "published",
+      "lesson": "soil-temperature-measurements",
+      "datasets": [
+        {
+          "id": "dwd-potsdam-soil-temperature",
+          "card": "data/registry/dwd-potsdam-soil-temperature.yaml",
+          "decision": "go",
+          "dossier": "docs/datasets/dwd-potsdam-soil-temperature.md",
+          "licence": "CC-BY-4.0",
+          "source": "https://opendata.dwd.de/climate_environment/CDC/observations_germany/climate/hourly/soil_temperature/historical/stundenwerte_EB_03987_19510101_20251231_hist.zip",
+          "claims": 8
+        }
+      ]
+    },
+    {
+      "slot": "T8",
+      "outcome": "published",
+      "lesson": "brownian-motion-tracking",
+      "datasets": [
+        {
+          "id": "trackpy-bulk-water",
+          "card": "data/registry/trackpy-bulk-water.yaml",
+          "decision": "go",
+          "dossier": "docs/datasets/trackpy-bulk-water.md",
+          "licence": "equivalent-permission",
+          "source": "https://github.com/soft-matter/trackpy-examples/tree/09fb3074a173585d48b5001b5b4b7e6479999598/sample_data/bulk_water",
+          "claims": 8
+        }
+      ]
+    },
+    {
+      "slot": "W8",
+      "outcome": "published",
+      "lesson": "wave-flume-lab",
+      "datasets": [
+        {
+          "id": "aalborg-submerged-bar",
+          "card": "data/registry/aalborg-submerged-bar.yaml",
+          "decision": "go",
+          "dossier": "docs/datasets/aalborg-submerged-bar.md",
+          "licence": "CC-BY-4.0",
+          "source": "https://zenodo.org/records/15049542",
+          "claims": 4
+        }
+      ]
+    },
+    {
+      "slot": "W7",
+      "outcome": "published",
+      "lesson": "lycopodium-diffraction-lab",
+      "datasets": [
+        {
+          "id": "lycopodium-spore-diffraction",
+          "card": "data/registry/lycopodium-spore-diffraction.yaml",
+          "decision": "go",
+          "dossier": "docs/datasets/lycopodium-spore-diffraction.md",
+          "licence": "CC-BY-4.0",
+          "source": "https://zenodo.org/records/15846643",
+          "claims": 5
+        }
+      ]
+    },
+    {
+      "slot": "EM8",
+      "outcome": "published",
+      "lesson": "rlc-circuit-measurements",
+      "datasets": [
+        {
+          "id": "bayreuth-rlc-impedance",
+          "card": "data/registry/bayreuth-rlc-impedance.yaml",
+          "decision": "go",
+          "dossier": "docs/datasets/bayreuth-rlc-impedance.md",
+          "licence": "CC-BY-4.0",
+          "source": "https://zenodo.org/records/10794584",
+          "claims": 4
+        }
+      ]
+    },
+    {
+      "slot": "EM7",
+      "outcome": "published",
+      "lesson": "microwave-sparameter-lab",
+      "datasets": [
+        {
+          "id": "npl-onwafer-sparameters",
+          "card": "data/registry/npl-onwafer-sparameters.yaml",
+          "decision": "go",
+          "dossier": "docs/datasets/npl-onwafer-sparameters.md",
+          "licence": "CC-BY-4.0",
+          "source": "https://zenodo.org/records/22658069",
+          "claims": 8
+        }
+      ]
+    },
+    {
+      "slot": "FL8",
+      "outcome": "published",
+      "lesson": "turbulent-boundary-layer-measurements",
+      "datasets": [
+        {
+          "id": "tudelft-turbulent-boundary-layer",
+          "card": "data/registry/tudelft-turbulent-boundary-layer.yaml",
+          "decision": "go",
+          "dossier": "docs/datasets/tudelft-turbulent-boundary-layer.md",
+          "licence": "CC-BY-4.0",
+          "source": "https://data.4tu.nl/datasets/d0af5e8b-6bde-4c02-a165-c752b5ab435a/1",
+          "claims": 9
+        },
+        {
+          "id": "grazing-flow-hwa-benchmark",
+          "card": "data/registry/grazing-flow-hwa-benchmark.yaml",
+          "decision": "go",
+          "dossier": "docs/datasets/grazing-flow-hwa-benchmark.md",
+          "licence": "CC-BY-4.0",
+          "source": "https://zenodo.org/records/15044105",
+          "claims": 5
+        }
+      ]
+    },
+    {
+      "slot": "FL7",
+      "outcome": "published",
+      "lesson": "cylinder-wake-piv-lab",
+      "datasets": [
+        {
+          "id": "piv-cylinder-wake",
+          "card": "data/registry/piv-cylinder-wake.yaml",
+          "decision": "go",
+          "dossier": "docs/datasets/piv-cylinder-wake.md",
+          "licence": "CC-BY-4.0",
+          "source": "https://zenodo.org/records/20765567",
+          "claims": 8
+        },
+        {
+          "id": "ost-hotwire-cylinder-wakes",
+          "card": "data/registry/ost-hotwire-cylinder-wakes.yaml",
+          "decision": "go",
+          "dossier": "docs/datasets/ost-hotwire-cylinder-wakes.md",
+          "licence": "CC-BY-4.0",
+          "source": "https://data.mendeley.com/datasets/xy8ggx9hn6/1",
+          "claims": 3
+        }
+      ]
+    },
+    {
+      "slot": "Q8",
+      "outcome": "published",
+      "lesson": "quantum-measurement-statistics",
+      "datasets": [
+        {
+          "id": "munich-bell-event-ready",
+          "card": "data/registry/munich-bell-event-ready.yaml",
+          "decision": "go",
+          "dossier": "docs/datasets/munich-bell-event-ready.md",
+          "licence": "CC-BY-4.0",
+          "source": "https://zenodo.org/records/22936124",
+          "claims": 22
+        }
+      ]
+    },
+    {
+      "slot": "Q7",
+      "outcome": "published",
+      "lesson": "atomic-spectroscopy",
+      "datasets": [
+        {
+          "id": "sdss-balmer-spectrum",
+          "card": "data/registry/sdss-balmer-spectrum.yaml",
+          "decision": "go",
+          "dossier": "docs/datasets/sdss-balmer-spectrum.md",
+          "licence": "equivalent-permission",
+          "source": "https://data.sdss.org/sas/dr17/sdss/spectro/redux/26/spectra/lite/1949/spec-1949-53433-0480.fits",
+          "claims": 10
+        }
+      ]
+    },
+    {
+      "slot": "AST8",
+      "outcome": "published",
+      "lesson": "exoplanet-light-curves",
+      "datasets": [
+        {
+          "id": "tess-exoplanet-light-curves",
+          "card": "data/registry/tess-exoplanet-light-curves.yaml",
+          "decision": "go",
+          "dossier": "docs/datasets/tess-exoplanet-light-curves.md",
+          "licence": "equivalent-permission",
+          "source": "https://mast.stsci.edu/api/v0.1/Download/file?uri=mast:TESS/product/tess2020238165205-s0029-0000000100100827-0193-s_lc.fits",
+          "claims": 8
+        }
+      ]
+    },
+    {
+      "slot": "AST9",
+      "outcome": "published",
+      "lesson": "galaxy-rotation-curves",
+      "datasets": [
+        {
+          "id": "sparc-rotation-curves",
+          "card": "data/registry/sparc-rotation-curves.yaml",
+          "decision": "go",
+          "dossier": "docs/datasets/sparc-rotation-curves.md",
+          "licence": "equivalent-permission",
+          "source": "https://astroweb.case.edu/SPARC/",
+          "claims": 11
+        }
+      ]
+    },
+    {
+      "slot": "MAT5",
+      "outcome": "published",
+      "lesson": "xray-diffraction-lab",
+      "datasets": [
+        {
+          "id": "nist-srm660c-lab6",
+          "card": "data/registry/nist-srm660c-lab6.yaml",
+          "decision": "go",
+          "dossier": "docs/datasets/nist-srm660c-lab6.md",
+          "licence": "equivalent-permission",
+          "source": "https://data.nist.gov/od/id/mds2-2315",
+          "claims": 12
+        }
+      ]
+    },
+    {
+      "slot": "MAT6",
+      "outcome": "published",
+      "lesson": "stress-strain-measurements",
+      "datasets": [
+        {
+          "id": "nist-numisheet-dp980",
+          "card": "data/registry/nist-numisheet-dp980.yaml",
+          "decision": "go",
+          "dossier": "docs/datasets/nist-numisheet-dp980.md",
+          "licence": "equivalent-permission",
+          "source": "https://data.nist.gov/od/id/mds2-2202",
+          "claims": 8
+        }
+      ]
+    }
+  ],
+  "extension_slots": [
+    {
+      "label": "AI6",
+      "path": "reasoning",
+      "state": "published",
+      "lesson": "multimodal-physics-reasoning"
+    },
+    {
+      "label": "AI8",
+      "path": "reasoning",
+      "state": "open, optional",
+      "lesson": null
+    },
+    {
+      "label": "D14",
+      "path": "law-discovery",
+      "state": "published",
+      "lesson": "equations-from-noisy-trajectories"
+    },
+    {
+      "label": "D1",
+      "path": "law-discovery",
+      "state": "published",
+      "lesson": "black-box-force-law"
+    },
+    {
+      "label": "D3",
+      "path": "law-discovery",
+      "state": "published",
+      "lesson": "modified-force-law"
+    },
+    {
+      "label": "D4",
+      "path": "law-discovery",
+      "state": "published",
+      "lesson": "discovering-gravity"
+    },
+    {
+      "label": "D5",
+      "path": "law-discovery",
+      "state": "published",
+      "lesson": "unknown-physical-worlds"
+    },
+    {
+      "label": "R5",
+      "path": "autonomous-research",
+      "state": "open, optional",
+      "lesson": null
+    }
+  ],
+  "lessons": {
+    "directories": 127,
+    "without_a_slot": [
+      "collision-momentum-proved",
+      "symplectic-euler-conserved-energy",
+      "lean-exercises-on-your-machine",
+      "chirp-law-proved",
+      "agent-proposed-proof"
+    ],
+    "with_open_findings": []
+  }
+}

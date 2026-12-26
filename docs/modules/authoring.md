@@ -14,6 +14,7 @@ One line per module, from the first sentence of its docstring, written by
 <!-- generated: modules -->
 - `pbc.authoring`: Helpers lesson pages use to display material by reference.
 - `pbc.authoring.atlas`: The course atlas: its manifest, what the build derives from it, and the navigation page of inline expanding courses (ADR 018 decision 3, ADR 021 decision 3 as amended on 2026-11-11; F125, F133, Issue #483).
+- `pbc.authoring.completion`: The completion audit: the class of every core slot, and what may be declared.
 - `pbc.authoring.context`: Context-dependent presentation of a page (ADR 014 decision 9).
 - `pbc.authoring.datalab`: The data card of a measured-data lab, rendered on the page (ADR 007).
 - `pbc.authoring.design`: The colours of the site, defined once.
