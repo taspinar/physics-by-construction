@@ -12,15 +12,25 @@ write the figures and numbers of the page:
 """
 
 from functools import partial
+from itertools import pairwise
 
 import matplotlib.pyplot as plt
 import numpy as np
 from matplotlib.figure import Figure
 from matplotlib.ticker import MaxNLocator
 
-from pbc.authoring import FIGURE_COLOURS
+from pbc.authoring import FIGURE_COLOURS, diagrams
 from pbc.experiment import Experiment, main
-from pbc.figure_language import LINE, figsize, figure_style, finish
+from pbc.figure_language import (
+    INK,
+    LINE,
+    MUTED,
+    RULE,
+    WIDTH,
+    figsize,
+    figure_style,
+    finish,
+)
 from pbc.materials.phonons import (
     closed_form_frequencies,
     diatomic_dispersion,
@@ -63,6 +73,55 @@ EVERY = 200  # record every 200 steps
 def bound(value, limit):
     """A value at the level of round-off is shown as below ``limit``."""
     return f"{value:.1e}" if value > limit else f"below {limit:.0e}"
+
+
+def spring(start: float, end: float, *, turns: int = 5, height: float = 0.05):
+    """The corners of a zigzag that joins two atoms on the line y = 0."""
+    lead = 0.12 * (end - start)
+    x = np.linspace(start + lead, end - lead, 2 * turns + 1)
+    y = height * np.array([0, *([1, -1] * turns)[: 2 * turns - 1], 0])
+    return [(start, 0.0), *zip(x, y, strict=True), (end, 0.0)]
+
+
+def draw_cells() -> Figure:
+    """Three cells of the diatomic chain, as a sketch: the two atoms of each
+    cell with their displacements, and the two springs that pull on the first
+    atom of the middle one."""
+    cells = {-1: "n-1", 0: "n", 1: "n+1"}  # the middle cell starts at x = 0
+    with figure_style():
+        fig, ax = diagrams.canvas(WIDTH, 1.75, (-1.45, 1.95), (-0.62, 0.75))
+        for edge in (-1.25, -0.25, 0.75, 1.75):  # half way between two atoms
+            diagrams.line(ax, [(edge, -0.55), (edge, 0.35)], colour=RULE, linestyle=":")
+        atoms = np.arange(-1.0, 2.0, 0.5)  # the places of all atoms, in units of a
+        for left, right in pairwise(atoms):
+            pulls = 0.0 in (left, right)
+            diagrams.line(
+                ax,
+                spring(left, right),
+                colour=INK if pulls else MUTED,
+                width=2.0 if pulls else 1.0,
+            )
+        for (at, _), edge in (((atoms[0], 0), -1.42), ((atoms[-1], 0), 1.92)):
+            diagrams.line(ax, [(at, 0.0), (edge, 0.0)], colour=MUTED, linestyle=":")
+        for cell, name in cells.items():
+            ax.text(cell + 0.25, 0.26, f"cell ${name}$", ha="center", va="center")
+            for at, letter, size, colour in (
+                (cell, "u", 9, 0),
+                (cell + 0.5, "v", 14, 1),
+            ):
+                shade = FIGURE_COLOURS[colour]
+                ax.plot(at, 0.0, "o", color=shade, markersize=size)
+                diagrams.arrow(ax, (at, -0.2), (at + 0.2, -0.2), colour=colour)
+                label = f"${letter}_{{{name}}}$"
+                ax.text(at, -0.4, label, color=shade, ha="center", va="center")
+        ax.annotate(
+            "",
+            xy=(1.0, 0.45),
+            xytext=(0.0, 0.45),
+            arrowprops={"arrowstyle": "<->", "color": INK, "shrinkA": 0, "shrinkB": 0},
+        )
+        ax.text(0.5, 0.6, "$a$", ha="center", va="center")
+    return fig
 
 
 def dispersion(experiment: Experiment):
@@ -209,12 +268,12 @@ def draw_dispersion(data) -> Figure:
         lower.plot(
             k2, w2, "s", color=FIGURE_COLOURS[1], markerfacecolor="none", label="ring"
         )
-        lower.set_title("diatomic chain, m2 = 2 m1")
+        lower.set_title("diatomic chain, $m_2 = 2m_1$")
         for ax in (upper, lower):
             ax.set_xlim(0, np.pi)
-            ax.set_xticks([0, np.pi / 2, np.pi], ["0", "pi/2a", "pi/a"])
-            ax.set_xlabel("wavenumber k (units of 1/a)")
-            ax.set_ylabel("frequency omega\n(units of sqrt(K/m1))")
+            ax.set_xticks([0, np.pi / 2, np.pi], ["0", r"$\pi/2a$", r"$\pi/a$"])
+            ax.set_xlabel("wavenumber $k$ (units of $1/a$)")
+            ax.set_ylabel("frequency $\\omega$\n(units of $\\sqrt{K/m_1}$)")
         upper.legend(loc="lower right")
         # Four entries: the lower panel's legend under the plot.
         fig.legend(*lower.get_legend_handles_labels(), loc="outside lower center")
@@ -275,13 +334,13 @@ def draw_packet(run) -> Figure:
                 color=FIGURE_COLOURS[0],
                 linestyle=style,
                 linewidth=LINE["guide"],
-                label=f"t = {run.t[index]:.0f}",
+                label=f"$t$ = {run.t[index]:.0f}",
             )
         top.set_xlim(100, 600)
         # From 100 to 600 Matplotlib's five intervals would place six ticks.
         top.xaxis.set_major_locator(MaxNLocator(4, steps=[1, 2, 2.5, 5, 10]))
-        top.set_xlabel("atom n (position in units of a)")
-        top.set_ylabel("displacement u\n(arbitrary units)")
+        top.set_xlabel("atom $n$ (position in units of $a$)")
+        top.set_ylabel("displacement $u$\n(arbitrary units)")
         bottom.plot(
             run.t,
             START + vp * run.t,
@@ -304,8 +363,8 @@ def draw_packet(run) -> Figure:
             markerfacecolor="none",
             label="centre of the packet",
         )
-        bottom.set_xlabel("time t (units of sqrt(m/K))")
-        bottom.set_ylabel("centre (units of a)")
+        bottom.set_xlabel(r"time $t$ (units of $\sqrt{m/K}$)")
+        bottom.set_ylabel("centre (units of $a$)")
         # The six entries of both panels: under the plot, in one column.
         fig.legend(loc="outside lower center", ncols=1)
     return finish(fig)
@@ -337,6 +396,7 @@ def flat_optical_branch():
 def run() -> Experiment:
     """Everything the lesson's page shows."""
     experiment = Experiment()
+    experiment.figure("fig-cells", draw_cells)
 
     differences = dispersion(experiment)
     assert max(differences) < 1e-12

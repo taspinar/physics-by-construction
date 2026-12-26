@@ -114,18 +114,20 @@ def draw_free_energy() -> Figure:
             2, 1, figsize=figsize("stacked", legend=5), sharex=True
         )
         top.plot(
-            n, energy, color=FIGURE_COLOURS[1], linestyle="--", label="energy n E_f"
+            n, energy, color=FIGURE_COLOURS[1], linestyle="--", label="energy $nE_f$"
         )
         top.plot(
             n,
             g - energy,
             color=FIGURE_COLOURS[2],
             linestyle=":",
-            label="entropy term -T S",
+            label="entropy term $-TS$",
         )
-        top.plot(n, g, color=FIGURE_COLOURS[0], linestyle="-", label="free energy G")
+        top.plot(n, g, color=FIGURE_COLOURS[0], linestyle="-", label="free energy $G$")
         top.set_ylabel("change of energy (eV)")
-        bottom.plot(n, g, color=FIGURE_COLOURS[0], linestyle="-", label="free energy G")
+        bottom.plot(
+            n, g, color=FIGURE_COLOURS[0], linestyle="-", label="free energy $G$"
+        )
         bottom.plot(
             exact,
             g[exact],
@@ -136,10 +138,10 @@ def draw_free_energy() -> Figure:
             label="exact minimum",
         )
         bottom.axvline(
-            closed, color=FIGURE_COLOURS[3], linestyle="-.", label="closed form N c_v"
+            closed, color=FIGURE_COLOURS[3], linestyle="-.", label="closed form $Nc_v$"
         )
-        bottom.set_xlabel("number of vacancies n")
-        bottom.set_ylabel("G, enlarged (eV)")
+        bottom.set_xlabel("number of vacancies $n$")
+        bottom.set_ylabel("$G$, enlarged (eV)")
         for ax in (top, bottom):
             ax.axhline(0, color=FIGURE_COLOURS[2], linewidth=LINE["grid"])
         # Inside, the legends covered the lines: the entries of both panels
@@ -183,11 +185,13 @@ def against_t1(experiment: Experiment):
     rows = []
     for name, paths, t in (
         ("vacancy on the square lattice, exponential waiting times", lattice, times),
-        ("T1's walk, random directions, fixed time tau", t1, t1_times),
+        ("walker of the thermodynamics course, fixed time tau", t1, t1_times),
     ):
         d, error = walk_coefficient(paths, t)
         rows.append((name, d, error, (d - predicted) / error))
-    rows.append(("T1's prediction a^2 / (2 d tau)", predicted, None, None))
+    rows.append(
+        ("prediction of the random-walk law, a^2 / (2 d tau)", predicted, None, None)
+    )
     experiment.table(
         "walk",
         [
@@ -207,8 +211,8 @@ def against_t1(experiment: Experiment):
         ],
         "The diffusion coefficient of 8000 walkers with steps of 0.25 nm at "
         "1000 K (migration barrier 0.7 eV, attempt frequency 10^13 /s), each "
-        "fitted by T1's estimator <r^2> = 4 D t over about 200 steps, against "
-        "T1's prediction; the standard error from 20 groups of walkers.",
+        "fitted by the estimator <r^2> = 4 D t over about 200 steps, against "
+        "the random-walk law; the standard error from 20 groups of walkers.",
     )
     return (times, lattice), (t1_times, t1), predicted, rows
 
@@ -223,16 +227,16 @@ def draw_msd(lattice, t1, predicted) -> Figure:
         ax.plot(
             1e9 * t_w,
             1e18 * 4 * predicted * t_w,
-            color=FIGURE_COLOURS[2],
+            color=FIGURE_COLOURS[0],
             linestyle="--",
             linewidth=LINE["model"],
-            label="T1's prediction 4 D t, D = a^2 / (4 tau)",
+            label="random-walk law $4Dt$, $D = a^2/(4\\tau)$",
         )
         ax.plot(
             1e9 * t_l,
             1e18 * mean_squared_displacement(p_l),
             "o",
-            color=FIGURE_COLOURS[0],
+            color=FIGURE_COLOURS[1],
             markerfacecolor="none",
             label="vacancy on the lattice",
         )
@@ -240,12 +244,12 @@ def draw_msd(lattice, t1, predicted) -> Figure:
             1e9 * t_w[::4],
             1e18 * mean_squared_displacement(p_w)[::4],
             "s",
-            color=FIGURE_COLOURS[1],
+            color=FIGURE_COLOURS[2],
             markerfacecolor="none",
-            label="T1's walk",
+            label="walker of the thermodynamics course",
         )
-        ax.set_xlabel("time t (ns)")
-        ax.set_ylabel("mean squared\ndisplacement (nm^2)")
+        ax.set_xlabel("time $t$ (ns)")
+        ax.set_ylabel("mean squared\ndisplacement (nm²)")
         # Three long names over the data: under the plot, in one column.
         fig.legend(loc="outside lower center", ncols=1)
     return finish(fig)
@@ -289,7 +293,7 @@ def arrhenius(experiment: Experiment):
         ],
         "The vacancy's diffusion coefficient on the square lattice at four "
         "temperatures, each from 8000 walkers over about 200 hops, against "
-        "T1's prediction a^2 / (2 d tau) = Gamma a^2.",
+        "the random-walk law's a^2 / (2 d tau) = Gamma a^2.",
     )
     return np.array(ds), np.array(errors), energy, energy_error
 
@@ -373,7 +377,7 @@ def draw_arrhenius(ds, errors, f) -> Figure:
             color=FIGURE_COLOURS[0],
             linestyle="-",
             linewidth=LINE["model"],
-            label="vacancy, Gamma a^2\n(slope -E_m / k)",
+            label="vacancy, $\\Gamma a^2$\n(slope $-E_m/k_B$)",
         )
         ax.errorbar(
             x,
@@ -390,7 +394,7 @@ def draw_arrhenius(ds, errors, f) -> Figure:
             color=FIGURE_COLOURS[1],
             linestyle="--",
             linewidth=LINE["model"],
-            label="atoms, f c_v Gamma a^2\n(slope -(E_f + E_m) / k)",
+            label="atoms, $f c_v\\Gamma a^2$\n(slope $-(E_f + E_m)/k_B$)",
         )
         ax.plot(
             x,
@@ -398,10 +402,10 @@ def draw_arrhenius(ds, errors, f) -> Figure:
             "s",
             color=FIGURE_COLOURS[1],
             markerfacecolor="none",
-            label="atoms, measured f and D_v\ntimes c_v",
+            label="atoms, measured $f$ and $D_v$\ntimes $c_v$",
         )
-        ax.set_xlabel("1000 / T (1/K)")
-        ax.set_ylabel("diffusion coefficient D\n(cm^2/s, log scale)")
+        ax.set_xlabel("$1000/T$ (1/K)")
+        ax.set_ylabel("diffusion coefficient $D$\n(cm²/s, log scale)")
         # Four long names, each on two lines: under the plot, in one column.
         fig.legend(loc="outside lower center", ncols=1)
     return finish(fig)

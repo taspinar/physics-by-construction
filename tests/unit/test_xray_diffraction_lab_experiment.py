@@ -301,8 +301,6 @@ def test_every_figure_is_processed_measurement_and_follows_the_conventions(
         # status words.
         assert_declared(experiment, label, figure, "processed", label == "fig-peaks")
         for ax in figure.axes:
-            if ax.get_legend() is None:
-                continue
             handles, labels = ax.get_legend_handles_labels()
             for handle, text in zip(handles, labels, strict=True):
                 assert "[" not in text, (label, text)

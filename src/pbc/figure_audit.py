@@ -493,6 +493,12 @@ ROLLOUT += ROLLOUT_F160_C2
 # axes: tests/unit/test_label_collisions.py holds them.
 ROLLOUT_F160_C3 = (("pbc.fluids.experiments.advection_and_diffusion", "fig-front"),)
 ROLLOUT += ROLLOUT_F160_C3
+# The model figure that batch C4 added (Issue #794). Its sketch has no axes:
+# tests/unit/test_label_collisions.py holds it.
+ROLLOUT_F160_C4 = (
+    ("pbc.astrophysics.experiments.gravitational_wave_chirp", "fig-corrections"),
+)
+ROLLOUT += ROLLOUT_F160_C4
 
 # The figures of measured data drawn for the phone (Issue #783, F160 rows
 # FLUIDS-G8 and MAT-G5): panels in one column, one legend under them
@@ -581,6 +587,19 @@ DATA_FIGURES = tuple(
             )
             for label in labels
         ),
+        # Batch C4 (Issue #794).
+        ("astrophysics.experiments.exoplanet_light_curves", "fig-light-curve"),
+        ("astrophysics.experiments.exoplanet_light_curves", "fig-detrending"),
+        ("astrophysics.experiments.exoplanet_light_curves", "fig-transit-fit"),
+        ("astrophysics.experiments.exoplanet_light_curves", "fig-mid-times"),
+        ("astrophysics.experiments.galaxy_rotation_curves", "fig-curves"),
+        ("astrophysics.experiments.galaxy_rotation_curves", "fig-mass-models"),
+        ("astrophysics.experiments.galaxy_rotation_curves", "fig-degeneracy"),
+        ("materials.experiments.stress_strain_measurements", "fig-stress-strain"),
+        ("materials.experiments.stress_strain_measurements", "fig-elastic-regime"),
+        ("materials.experiments.stress_strain_measurements", "fig-unloading"),
+        ("materials.experiments.xray_diffraction_lab", "fig-pattern"),
+        ("materials.experiments.xray_diffraction_lab", "fig-specimens"),
     )
 )
 

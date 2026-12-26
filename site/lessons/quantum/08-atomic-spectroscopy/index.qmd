@@ -347,6 +347,11 @@ source_link(experiment.draw_balmer_fits, figure=True)
 result.show("fig-balmer-fits-blue")
 ```
 
+```{python}
+#| echo: false
+source_link(experiment.draw_balmer_fits, figure=True)
+```
+
 In both figures the points are the measured pixels with one standard deviation from the
 inverse variance; the dashed curves are the fitted model; the residuals are
 divided by the pixel error. Every fitted line of the spectrum:

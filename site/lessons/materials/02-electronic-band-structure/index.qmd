@@ -190,12 +190,21 @@ potential energy $-Fx_n$ at site $n$, $x_n = na$. For a free electron the
 force would raise its speed without limit. In a band it does not. Write $T$
 for the translation by one site, $T|n\rangle = |n+1\rangle$. On an infinite
 chain the hopping commutes with $T$, while the potential gives
-$[-Fx, T] = -FaT$. In the Heisenberg picture an operator changes in time at
-the rate $\mathrm i/\hbar$ times its commutator with the Hamiltonian, so
+$[-Fx, T] = -FaT$. From the Schrödinger equation, the expectation value of
+any operator changes at the rate $\mathrm i/\hbar$ times the expectation
+value of its commutator with the Hamiltonian:
+
+$$
+\frac{\mathrm d\langle T\rangle}{\mathrm dt}
+= \frac{\mathrm i}{\hbar}\,\langle[H, T]\rangle
+= -\frac{\mathrm iFa}{\hbar}\,\langle T\rangle .
+$$
+
+The value turns in the complex plane at a constant rate and keeps its size:
 
 ::: {.equation-pair}
 $$
-T(t) = \mathrm e^{-\mathrm i\omega_B t}\,T(0),
+\langle T\rangle(t) = \mathrm e^{-\mathrm i\omega_B t}\,\langle T\rangle_0,
 $$
 
 $$
@@ -203,14 +212,20 @@ $$
 $$
 :::
 
-Two letters are easy to confuse here: the $t$ in $T(t)$ is the time, while
-the $t$ of the Hamiltonian, as in $-t\,(\langle T\rangle + \langle T\rangle^*)$
+Two letters are easy to confuse here: the $t$ in $\langle T\rangle(t)$ is the
+time, while the $t$ of the Hamiltonian, as in $-t\,(\langle T\rangle + \langle T\rangle^*)$
 below, is the hopping. In the code the hopping is called `hopping`, and the
 constant `T` of the setup is its value, not the translation.
 
 The band energy is $-t\,(\langle T\rangle + \langle T\rangle^*)$, and the
-total energy, band energy minus $F\langle x\rangle$, is conserved. Together
-they give the centre of any state exactly:
+total energy, band energy minus $F\langle x\rangle$, is conserved:
+
+$$
+-2t\operatorname{Re}\langle T\rangle(t) - F\langle x\rangle(t)
+= -2t\operatorname{Re}\langle T\rangle_0 - F\langle x\rangle(0) .
+$$
+
+Solved for $\langle x\rangle(t)$, this gives the centre of any state exactly:
 
 $$
 \langle x\rangle(t) = \langle x\rangle(0) + \frac{2t}{F}
@@ -419,7 +434,8 @@ result.table("bloch")
 ```
 
 In the figure, the dotted parabola is a free particle of the effective mass
-$m^*$ under the same force, starting at rest.
+$m^*$ under the same force, starting at rest: at the time $t$ it has moved by
+$x = Ft^2/(2m^*)$.
 
 ```{python}
 #| label: fig-bloch

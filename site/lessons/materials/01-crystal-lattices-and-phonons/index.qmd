@@ -138,7 +138,26 @@ reaches its largest value, $2\sqrt{K/m}$.
 
 Now let each cell of length $a$ hold two atoms, of masses $m_1$ and $m_2$, a
 half cell apart, with the same springs throughout. Write $u_n$ and $v_n$ for
-the displacements of the two atoms of cell $n$:
+the displacements of the two atoms of cell $n$. The indices are the only
+trap: the atom $u_n$ has $v_n$ of its own cell on one side and $v_{n-1}$ of
+the cell before on the other.
+
+```{python}
+#| label: fig-cells
+#| echo: false
+#| fig-cap: "The first atom of a cell is pulled by the second atom of its own cell and by that of the cell before it, so its equation of motion couples two cells."
+#| fig-alt: "Sketch of a row of six atoms, small and large in turn, joined by springs and divided by dotted lines into three cells, named n minus one, n, and n plus one. Each cell holds a small atom, marked u, on the left and a large atom, marked v, on the right, each with the index of its cell and an arrow to the right for its displacement. The two springs on either side of the small atom of the middle cell are drawn heavier: one leads to the large atom of the same cell, the other to that of the cell on the left. A double arrow marks the length a from one small atom to the next."
+#| fig-status: conceptual
+result.show("fig-cells")
+```
+
+```{python}
+#| echo: false
+source_link(experiment.draw_cells, figure=True)
+```
+
+This is a sketch: the springs drawn heavier are the ones in the first of the two
+equations of motion,
 
 ::: {.equation-pair}
 $$
@@ -181,8 +200,17 @@ $$
 
 Each wavenumber now has two frequencies, and the dispersion has two
 **branches**. The lower one, the **acoustic branch**, starts at zero: at
-long wavelengths the two atoms of a cell move together, and the small-$k$
-expansion gives the sound speed $v_s = a\sqrt{K/(2(m_1 + m_2))}$. The upper
+long wavelengths the two atoms of a cell move together. There
+$\sin^2(ka/2) \approx (ka)^2/4$ is small, and
+$\sqrt{S^2 - x} \approx S - x/(2S)$ gives
+
+$$
+\omega_-^2 \approx K\,\frac{(ka)^2}{2\,m_1 m_2\,S}
+= \frac{K a^2}{2(m_1 + m_2)}\,k^2 ,
+$$
+
+because $m_1 m_2 S = m_1 + m_2$: the sound speed is
+$v_s = a\sqrt{K/(2(m_1 + m_2))}$. The upper
 one, the **optical branch**, starts at $\omega = \sqrt{2KS}$: the two atoms
 of a cell move against each other. [In an ionic crystal the two atoms carry
 opposite charges, so this motion couples to light, which gives the branch

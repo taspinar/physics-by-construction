@@ -2,6 +2,7 @@
 
 from pathlib import Path
 
+import numpy as np
 import pytest
 from support.experiments import assert_the_page_and_the_results_agree, run_entry_point
 
@@ -77,3 +78,14 @@ def test_the_exercises_agree_with_their_closed_forms(results):
     assert numbers["series-gap"].startswith("below")
     assert numbers["series-stress-spread"].startswith("below")
     assert numbers["no-contraction"].startswith("below")
+
+
+def test_the_work_on_the_response_to_a_unit_force_is_the_displacement():
+    # Issue #794: u(x_i) = int q g_i dx + F g_i(L), with g_i = min(x, x_i) / EA.
+    length, load, end, stiffness = 100.0, 7.7, 1000.0, 2e7
+    x = np.linspace(0, length, 20001)
+    for node in (25.0, 50.0, 100.0):
+        response = np.minimum(x, node) / stiffness
+        work = np.trapezoid(load * response, x) + end * response[-1]
+        exact = (end * node + load * (length * node - node**2 / 2)) / stiffness
+        assert work == pytest.approx(exact, rel=1e-6)

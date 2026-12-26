@@ -242,9 +242,6 @@ def test_every_figure_has_its_status_and_follows_the_conventions(experiment, lab
         # status words.
         assert_declared(experiment, label, figure, expected, residuals)
         for ax in figure.axes:
-            legend = ax.get_legend()
-            if legend is None:
-                continue
             handles, labels = ax.get_legend_handles_labels()
             for handle, text in zip(handles, labels, strict=True):
                 assert "[" not in text, (label, text)

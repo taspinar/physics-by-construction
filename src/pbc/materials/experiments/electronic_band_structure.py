@@ -117,11 +117,15 @@ def draw_bands(data) -> Figure:
     with figure_style():
         fig, ax = plt.subplots(figsize=figsize("line", legend=6))
         ax.axhspan(
-            -DELTA, DELTA, color=FIGURE_COLOURS[2], alpha=0.15, label="gap, 2 Delta"
+            -DELTA, DELTA, color=FIGURE_COLOURS[2], alpha=0.15, label="gap, $2\\Delta$"
         )
         folded_lower, folded_upper = two_site_bands(q, 0.0, T)
         ax.plot(
-            q, folded_lower, color=FIGURE_COLOURS[2], linestyle=":", label="Delta = 0"
+            q,
+            folded_lower,
+            color=FIGURE_COLOURS[2],
+            linestyle=":",
+            label="$\\Delta = 0$",
         )
         ax.plot(q, folded_upper, color=FIGURE_COLOURS[2], linestyle=":")
         ax.plot(
@@ -157,9 +161,9 @@ def draw_bands(data) -> Figure:
             label="ring, empty",
         )
         ax.set_xlim(-np.pi, np.pi)
-        ax.set_xticks([-np.pi, 0, np.pi], ["-pi/a", "0", "pi/a"])
-        ax.set_xlabel("wavenumber k (units of 1/a,\na the cell length)")
-        ax.set_ylabel("energy E (units of t)")
+        ax.set_xticks([-np.pi, 0, np.pi], [r"$-\pi/a$", "0", r"$\pi/a$"])
+        ax.set_xlabel("wavenumber $k$ (units of $1/a$,\n$a$ the cell length)")
+        ax.set_ylabel("energy $E$ (units of $t$)")
         # Six entries: under the plot, in one column.
         fig.legend(loc="outside lower center", ncols=1)
     return finish(fig)
@@ -217,7 +221,7 @@ def draw_counting() -> Figure:
             color=FIGURE_COLOURS[0],
             linestyle="--",
             linewidth=LINE["model"],
-            label="closed form N arccos(-E/2t) / pi",
+            label=r"closed form $N\,\arccos(-E/2t)/\pi$",
         )
         ax.step(
             e,
@@ -225,10 +229,10 @@ def draw_counting() -> Figure:
             where="post",
             color=FIGURE_COLOURS[1],
             linestyle="-",
-            label="levels of the ring below E",
+            label="levels of the ring below $E$",
         )
-        ax.set_xlabel("energy E (units of t)")
-        ax.set_ylabel("number of levels below E\n(dimensionless)")
+        ax.set_xlabel("energy $E$ (units of $t$)")
+        ax.set_ylabel("number of levels below $E$\n(dimensionless)")
         # The legend would cover the curves: under the plot, in one column.
         fig.legend(loc="outside lower center", ncols=1)
     return finish(fig)
@@ -344,7 +348,7 @@ def draw_bloch(data) -> Figure:
             color=FIGURE_COLOURS[2],
             linestyle=":",
             linewidth=LINE["model"],
-            label="free particle of mass m*",
+            label="free particle of mass $m^*$",
         )
         ax.plot(
             run.t[::8],
@@ -355,8 +359,8 @@ def draw_bloch(data) -> Figure:
             label="exact propagation",
         )
         ax.set_ylim(-5, 4.6 * T / force)
-        ax.set_xlabel("time t (units of hbar/t)")
-        ax.set_ylabel("displacement of the centre\n(units of a)")
+        ax.set_xlabel(r"time (units of $\hbar/t$)")
+        ax.set_ylabel("displacement of the centre\n(units of $a$)")
         # The legend would cover the curves: under the plot, in one column.
         fig.legend(loc="outside lower center", ncols=1)
     return finish(fig)

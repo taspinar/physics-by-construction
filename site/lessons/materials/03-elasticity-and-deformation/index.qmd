@@ -148,10 +148,20 @@ continuum above. The strain $(u_{i+1} - u_i)/h$, and so the stress, is
 constant on each element.
 
 For this equation, linear elements give the exact displacement at the
-nodes. The response of the bar to a point force at a node is straight on
-either side of the node, so it is one of the element solutions; and the
-finite-element value at a node is the work of the true loads on that
-response, the same as the true displacement there. [This nodal exactness
+nodes. Two facts explain it. The first is **reciprocity**: let $g_i(x)$ be
+the displacement of the bar when a unit force at the node $x_i$ is its only
+load; then the true loads displace that node by the work they do along
+$g_i$,
+
+$$
+u(x_i) = \int_0^L q\,g_i(x)\,\mathrm dx + F\,g_i(L) .
+$$
+
+The second is that $g_i$ is piecewise straight: it rises in proportion to
+$x$ up to the node and is constant beyond it. Linear elements contain such a
+function exactly, so their balance of forces, which holds for every function
+they contain, gives the same integral for the finite-element value at the
+node. [This nodal exactness
 is special to one-dimensional problems of this form; in two dimensions the
 nodal values are only approximate in general.]{.not-verified} The element stress, a constant, equals the true
 linear stress at the element's midpoint and misses it by $qh/(2A)$ at its
@@ -475,43 +485,48 @@ straight line beside the measured curve of a real metal.
   fitted to a material.
 
 ::: {.exercise .self-check}
-A rod hangs from the ceiling, loaded only by its own weight. Where is the
-stress in it largest?
+One steel plate is held on rollers along its left edge, an equal one is
+clamped there. Both carry the same pull on the right edge. Why is only the
+clamped plate disturbed near its support?
 
 ::: {.choices}
 ::: {.choice}
-At the free lower end, because that is where it moves the most.
+Because the clamp has to hold a larger force than the rollers.
 
 ::: {.feedback}
-The lower end moves the most, but its section holds up nothing below it:
-the stress there is zero.
+Both supports balance the same pull along the plate, so both carry the same
+total force.
 :::
 :::
 
 ::: {.choice correct="true"}
-At the support, because the section there holds up the whole rod.
+Because the clamp also holds the edge at its full height, while the pull
+makes the rest of the plate narrower.
 
 ::: {.feedback}
-Correct: the force through a section is the weight below it,
-$q(L - x)$, largest at $x = 0$.
+Correct: the rollers fix only the motion along the pull and let the edge
+contract. The clamp stops that contraction, which takes extra stress at the
+wall.
 :::
 :::
 
 ::: {.choice}
-The same everywhere, because the rod has one cross-section.
+Because the triangles are too large near the clamp to follow the solution.
 
 ::: {.feedback}
-The area is the same, but the force through each section is not: each
-holds up a different length of rod.
+The recovery curves of the three meshes nearly coincide, so the disturbance
+belongs to the plate and not to the mesh.
 :::
 :::
 :::
 
 ::: {.solution}
-The stress is $\sigma(x) = q(L - x)/A$: the weight of the rod below the
-section divided by its area. It is largest, $qL/A$, at the support and
-zero at the free end, while the displacement does the opposite, zero at the
-support and largest at the free end.
+The two supports differ in one condition only: along the edge the rollers fix
+$u_x$, and the clamp fixes $u_x$ and $u_y$. The uniform tension needs
+$u_y = -\nu\sigma_0 y/E$ there, which the rollers allow and the clamp
+forbids. The wall must therefore pull the edge sideways, with forces that add
+up to nothing, and by Saint-Venant's principle their effect fades within
+about one height of the wall.
 :::
 :::
 

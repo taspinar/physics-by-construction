@@ -146,8 +146,27 @@ $$
 
 the fraction by which the orbit shrinks while it turns through one radian.
 For the inspiral, $a \propto (t_c - t)^{1/4}$ and $\omega \propto
-a^{-3/2}$, so the bracket is $1 + \varepsilon^2 + \tfrac54\mathrm i\,
-\varepsilon$.
+a^{-3/2}$, that is $a^2 \propto (t_c - t)^{1/2}$ and $\omega \propto
+(t_c - t)^{-3/8}$, and $\varepsilon\,\omega = 1/\bigl(4(t_c - t)\bigr)$.
+Differentiating these powers gives the three dropped ratios in terms of
+$\varepsilon$:
+
+::: {.equation-pair}
+$$
+\frac{\ddot{(a^2)}}{4\omega^2a^2} = -\varepsilon^2,
+$$
+
+$$
+\frac{\dot{(a^2)}}{\omega a^2} = -2\varepsilon,
+$$
+
+$$
+\frac{\dot\omega}{2\omega^2} = \tfrac34\,\varepsilon ,
+$$
+:::
+
+so the bracket is $1 + \varepsilon^2 + \bigl(2 - \tfrac34\bigr)\mathrm i\,
+\varepsilon = 1 + \varepsilon^2 + \tfrac54\mathrm i\,\varepsilon$.
 
 The sign of the phase needs a convention, and it is this one. The phase of
 the wave is $\Phi = \arg\bigl(-(h_+ + \mathrm i\,h_\times)\bigr)$; by the
@@ -282,13 +301,32 @@ result.show("fig-waveform")
 source_link(experiment.draw_waveform, figure=True)
 ```
 
+On this scale the wave and the closed form cannot be told apart, so the
+gaps get a figure of their own, each divided by the power of $\varepsilon$
+that the bracket predicts. If the prediction holds, what is left does not
+change along the inspiral.
+
+```{python}
+#| label: fig-corrections
+#| echo: false
+#| fig-cap: "Divided by the predicted power of the slowness, the amplitude gap and the phase lead stay on the two predicted constants from the start of the record to the innermost stable orbit."
+#| fig-alt: "Plot of two ratios against the slowness on a logarithmic axis. Circles, the amplitude gap over the square of the slowness, lie along a dashed horizontal line, the larger predicted constant; squares, the phase lead over the slowness, lie along a dotted horizontal line below it, the smaller predicted constant. Neither row of markers bends away from its line."
+#| fig-status: simulated
+result.show("fig-corrections")
+```
+
+```{python}
+#| echo: false
+source_link(experiment.draw_corrections, figure=True)
+```
+
 [The waveform computed from the motion of the two bodies by the quadrupole
 formula agrees with the closed forms of `pbc.mechanics.chirp`; the gaps that
 remain are the predicted first corrections for an orbit that shrinks during
 a turn, $\tfrac{57}{32}\varepsilon^2$ in amplitude and
 $\tfrac54\varepsilon$ in phase.]{.claim type="numerically-verified"
 scope="two bodies of 30 solar masses, circular orbit, quadrupole order, from 20 Hz to the innermost stable orbit"
-evidence="chirp-run chirp-check fig-waveform"}
+evidence="chirp-run chirp-check fig-waveform fig-corrections"}
 The amplitude gap divided by $\varepsilon^2$ stays within
 `{python} result["coefficient-spread"]` of
 $\tfrac{57}{32} =$ `{python} result["coefficient"]` all the way. The

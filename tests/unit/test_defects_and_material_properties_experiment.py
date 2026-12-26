@@ -1,5 +1,6 @@
 """The experiment of "Defects and material properties" (materials 04)."""
 
+import re
 from pathlib import Path
 
 import numpy as np
@@ -81,3 +82,9 @@ def test_the_hot_crystal_exercise_inverts_the_closed_form(results):
         t = float(found["numbers"][name])
         x = np.exp(-1.0 / (8.617333262e-5 * t))
         assert x / (1 + x) == pytest.approx(c, rel=0.01)
+
+
+def test_no_output_names_a_lesson_by_its_slot(results):
+    # BR-V-03 (Issue #794): prose names, not "T1" or "MAT3".
+    _, found = results
+    assert not re.search(r"\b(T\d|MAT\d)\b", str(found["tables"]))

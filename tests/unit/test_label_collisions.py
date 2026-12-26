@@ -1,5 +1,5 @@
 """No label lies on data, a line, or another label in the figures of Issues
-#774 (F160 book read, BR-V-04), #782, #791, #792 and #793, measured on
+#774 (F160 book read, BR-V-04), #782 and #791 to #794, measured on
 the drawing. The tsunami map and the routes of the autonomous lab are measured
 in the tests of their lessons, which have their experiments at hand."""
 
@@ -10,6 +10,7 @@ import matplotlib.pyplot as plt
 import pytest
 from matplotlib.figure import Figure
 
+from pbc.astrophysics.experiments import cosmic_expansion, gravitational_wave_chirp
 from pbc.electromagnetism.experiments import (
     faradays_law_and_induction,
     maxwells_equations_and_fdtd,
@@ -25,6 +26,7 @@ from pbc.fluids.experiments import (
     particle_based_fluid_simulation,
     shallow_water_equations,
 )
+from pbc.materials.experiments import crystal_lattices_and_phonons
 from pbc.mechanics.experiments import (
     agent_experiment,
     from_question_to_research_plan,
@@ -56,6 +58,14 @@ def drawn_world() -> Figure:
     return interactive_discovery_benchmarks.draw_drawn_world(*world)
 
 
+def distances() -> Figure:
+    return cosmic_expansion.draw_distances(cosmic_expansion.distances(Experiment()))
+
+
+def corrections() -> Figure:
+    return gravitational_wave_chirp.run().figures["fig-corrections"]()
+
+
 FIGURES: dict[str, Callable[[], Figure]] = {
     "fig-oscillator-energy-ellipse": harmonic_oscillator.draw_oscillator_energy_ellipse,
     "fig-integrators-convergence": convergence,
@@ -77,6 +87,9 @@ FIGURES: dict[str, Callable[[], Figure]] = {
     "fig-face-reconstruction": shallow_water_equations.draw_face_reconstruction,
     "fig-staggered-cell": navier_stokes_fundamentals.draw_staggered_cell,
     "fig-kernel-neighbours": particle_based_fluid_simulation.draw_kernel_neighbours,
+    "fig-distances": distances,
+    "fig-corrections": corrections,
+    "fig-cells": crystal_lattices_and_phonons.draw_cells,
 }
 
 
@@ -123,7 +136,13 @@ def test_the_measurement_finds_a_label_on_a_line_a_marker_and_a_label():
 
 
 @pytest.mark.parametrize(
-    "label", ["fig-face-reconstruction", "fig-staggered-cell", "fig-kernel-neighbours"]
+    "label",
+    [
+        "fig-face-reconstruction",
+        "fig-staggered-cell",
+        "fig-kernel-neighbours",
+        "fig-cells",
+    ],
 )
 def test_the_type_of_a_sketch_is_legible_on_a_phone(label):
     audit = measure(FIGURES[label])

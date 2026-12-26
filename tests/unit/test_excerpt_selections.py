@@ -172,7 +172,7 @@ RESTORED = [
             "keep = (shifted > 0) & (shifted < 1000)",
             "upto = s < 700",
             "(s - hooke_stress(e, MODEL_MODULUS))[upto]",
-            "return fig",
+            "return finish(fig)",
         ],
     ),
     (

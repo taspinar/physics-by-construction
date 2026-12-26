@@ -18,9 +18,9 @@ the figures and the numbers of the page:
 from dataclasses import replace
 from functools import partial
 
-import matplotlib.pyplot as plt
 import numpy as np
 from matplotlib.figure import Figure
+from matplotlib.ticker import MaxNLocator
 
 from pbc.astrophysics.rotation_curves import (
     G_KPC,
@@ -33,7 +33,7 @@ from pbc.astrophysics.rotation_curves import (
 from pbc.data import SAMPLES_DIR
 from pbc.data.adapters import rotation_curve_series
 from pbc.data.figure_provenance import REFERENCE, RESIDUAL, FigureProvenance, role
-from pbc.data.plotting import COLOURS
+from pbc.data.plotting import COLOURS, SHORT_TICKS, data_panels, legend_below
 from pbc.data.reference.sparc_rotmod import (
     GALAXIES,
     HALOS,
@@ -48,6 +48,7 @@ from pbc.data.reference.sparc_rotmod import (
     stellar_profile,
 )
 from pbc.experiment import Experiment, main
+from pbc.figure_language import INK, LINE, MUTED, figure_style, finish
 
 DATASET = "sparc-rotation-curves"
 # region: choices
@@ -73,10 +74,10 @@ CURVES = FigureProvenance(
     dataset=DATASET,
     artifact=ARTIFACT,
     combines=("simulated",),
-    processing="The Rotmod files' Vobs and errV of five galaxies, unmodified; Vgas"
-    " and Vdisk and Vbul at Y = 1 are the SPARC team's models in the files. The"
-    " selection of the five and the stars' speed at Y = 1: this lesson's code, not"
-    " part of the record.",
+    processing="The Rotmod files' Vobs and errV of five galaxies, unmodified;"
+    " Vgas and Vdisk and Vbul at a mass-to-light ratio of one are the SPARC team's"
+    " models in the files. The selection of the five and the stars' speed at that"
+    " ratio: this lesson's code, not part of the record.",
 )
 MASS_MODELS = FigureProvenance(
     status="processed",
@@ -93,10 +94,11 @@ DEGENERACY = FigureProvenance(
     artifact=ARTIFACT,
     combines=("simulated",),
     processing="The Rotmod file's Vobs and errV of NGC 2403 with the SPARC team's"
-    " speeds of the gas and stars; two core fits at a fixed Y, their residuals, the"
-    " reduced chi-square of the best halo at each fixed Y, and the maximum disk:"
-    " this lesson's code, not part of the record.",
+    " speeds of the gas and stars; two core fits at a fixed mass-to-light ratio, their"
+    " residuals, the reduced chi-square of the best halo at each fixed ratio, and the"
+    " maximum disk: this lesson's code, not part of the record.",
 )
+
 STYLES = {
     "none": {"color": "0.35", "ls": "-.", "marker": "D"},
     "nfw": {"color": COLOURS[0], "ls": "--", "marker": "s"},
@@ -112,6 +114,7 @@ FIT_LABEL = {
     "iso": "fit: isothermal, core",
 }
 SHORT = {"none": "baryons only", "nfw": "NFW halo", "iso": "isothermal halo"}
+PROFILE_LABEL = {"nfw": "NFW", "iso": "core"}
 
 
 def load_sample() -> dict[str, Galaxy]:
@@ -408,87 +411,76 @@ def robustness_table(experiment: Experiment, sample: dict) -> dict:
 # The figures.
 
 
-def _curve(ax, galaxy: Galaxy, label: bool) -> None:
+def _lighten(fig: Figure) -> None:
+    """Fewer bytes for ``fig``: at most four steps on an axis, and lines
+    without antialiasing. At twice the screen's resolution the lines look the
+    same, and their blended edges take a sixth of the lab's bytes; the
+    markers keep theirs."""
+    for ax in fig.axes:
+        ax.xaxis.set_major_locator(MaxNLocator(4))
+        if ax.get_yscale() == "linear":
+            ax.yaxis.set_major_locator(MaxNLocator(SHORT_TICKS))
+        for line in ax.lines:
+            if line.get_linestyle() != "None":
+                line.set_antialiased(False)
+
+
+def _curve(ax, galaxy: Galaxy) -> None:
+    """The measured points of ``galaxy`` with their errors."""
     measured = ax.errorbar(
         galaxy.radius,
         galaxy.v_obs,
         yerr=galaxy.v_err,
-        color="black",
+        color=INK,
         marker="o",
-        ms=2.2,
+        ms=3,
         ls="none",
-        elinewidth=0.6,
-        label="Vobs, measured" if label else None,
+        elinewidth=0.8,
+        label="measured ± errV",
     )
     role(measured, "processed")
+    ax.set_xlim(0, galaxy.radius.max() * 1.04)
+    ax.set_ylabel("speed [km/s]")
 
 
 def draw_curves(sample: dict[str, Galaxy]) -> Figure:
     """The five rotation curves with errV, and the team's speeds of the gas
-    and of the stars at Y = 1."""
-    fig, axes = plt.subplots(2, 3, figsize=(6.4, 3.5), constrained_layout=True)
-    for k, name in enumerate(GALAXIES):
-        ax = axes.flat[k]
-        g = sample[name]
-        measured = ax.errorbar(
-            g.radius,
-            g.v_obs,
-            yerr=g.v_err,
-            color="black",
-            marker="o",
-            ms=2.2,
-            ls="none",
-            elinewidth=0.6,
-        )
-        role(measured, "processed")
-        (gas,) = ax.plot(g.radius, g.v_gas, color=COLOURS[2], ls=":", lw=1.2)
-        role(gas, "simulated")
-        (stars,) = ax.plot(
-            g.radius, np.sqrt(g.stars_squared(1.0)), color=COLOURS[3], ls="-.", lw=1.0
-        )
-        role(stars, "simulated")
-        ax.axhline(0, color="0.6", lw=0.5)
-        ax.set_xlim(0, g.radius.max() * 1.04)
-        ax.set_title(f"{pretty(name)}, D = {g.distance:g} Mpc", fontsize=8)
-        ax.set_xlabel("radius [kpc]", fontsize=7)
-        ax.set_ylabel("circular speed [km/s]", fontsize=7)
-        ax.tick_params(labelsize=6.5)
-    # One legend for the five panels, in the empty sixth cell. Its entries
-    # are drawn there without data, in the panels' styles, each with the
-    # role of what it stands for (errorbar keeps them in this order).
-    key = axes.flat[-1]
-    key.axis("off")
-    entry = key.errorbar(
-        [],
-        [],
-        yerr=[],
-        color="black",
-        marker="o",
-        ms=2.2,
-        ls="none",
-        elinewidth=0.6,
-        label="Vobs +/- errV, measured",
-    )
-    role(entry, "processed")
-    entry = key.errorbar(
-        [], [], color=COLOURS[2], ls=":", lw=1.2, label="gas, Vgas (SPARC model)"
-    )
-    role(entry, "simulated")
-    entry = key.errorbar(
-        [],
-        [],
-        color=COLOURS[3],
-        ls="-.",
-        lw=1.0,
-        label="stars, Vdisk and Vbul at Y = 1\n(SPARC model)",
-    )
-    role(entry, "simulated")
-    key.legend(fontsize=6.5, loc="center", title="every panel", title_fontsize=7)
-    return fig
+    and of the stars at a mass-to-light ratio of one. One figure of five
+    small panels and not two: a second legend and credit would not fit the
+    lab's limit of bytes."""
+    with figure_style():
+        fig, panels = data_panels(*[1.75] * len(GALAXIES), legend=3)
+        for ax, name in zip(panels, GALAXIES, strict=True):
+            g = sample[name]
+            _curve(ax, g)
+            (gas,) = ax.plot(
+                g.radius,
+                g.v_gas,
+                color=COLOURS[2],
+                ls=":",
+                lw=LINE["data"],
+                label="gas (SPARC)",
+            )
+            role(gas, "simulated")
+            (stars,) = ax.plot(
+                g.radius,
+                np.sqrt(g.stars_squared(1.0)),
+                color=COLOURS[3],
+                ls="-.",
+                lw=LINE["model"],
+                label="stars, $\\Upsilon$ = 1 (SPARC)",
+            )
+            role(stars, "simulated")
+            ax.axhline(0, color=MUTED, lw=LINE["grid"])
+            ax.set_title(pretty(name))
+            ax.set_xlabel("radius [kpc]")
+        _lighten(fig)
+        legend_below(fig, panels)
+    return finish(fig)
 
 
-def _models_panel(ax, res, galaxy: Galaxy, fits: dict, label: bool) -> None:
-    _curve(ax, galaxy, label)
+def _models_panel(ax, res, galaxy: Galaxy, fits: dict) -> None:
+    _curve(ax, galaxy)
     r = galaxy.radius
     iso = fits["iso"]
     (gas,) = ax.plot(
@@ -496,8 +488,8 @@ def _models_panel(ax, res, galaxy: Galaxy, fits: dict, label: bool) -> None:
         galaxy.v_gas,
         color=COLOURS[2],
         ls=":",
-        lw=1.2,
-        label="gas (SPARC model)" if label else None,
+        lw=LINE["model"],
+        label="gas (SPARC)",
     )
     role(gas, "simulated")
     (stars,) = ax.plot(
@@ -505,8 +497,8 @@ def _models_panel(ax, res, galaxy: Galaxy, fits: dict, label: bool) -> None:
         np.sqrt(galaxy.stars_squared(iso.stellar)),
         color=COLOURS[3],
         ls=":",
-        lw=1.4,
-        label="stars, core fit's Y" if label else None,
+        lw=LINE["data"],
+        label="stars, core fit's $\\Upsilon$",
     )
     role(stars, "simulated")
     for halo in HALOS:
@@ -517,58 +509,51 @@ def _models_panel(ax, res, galaxy: Galaxy, fits: dict, label: bool) -> None:
             m.total(galaxy),
             color=style["color"],
             ls=FIT_LS.get(halo, style["ls"]),
-            lw=1.3,
-            label=f"{FIT_LABEL[halo]} ({MARK[halo]})" if label else None,
+            lw=LINE["model"],
+            label=f"{FIT_LABEL[halo]} ({MARK[halo]})",
         )
         role(fit, "simulated")
         (rest,) = res.plot(
             r,
             galaxy.v_obs - m.total(galaxy),
             ls="none",
-            ms=2.5,
+            ms=3.5,
             marker=style["marker"],
             color=style["color"],
         )
         role(rest, RESIDUAL)
     res.errorbar(
-        r, np.zeros_like(r), yerr=galaxy.v_err, color="black", ls="none", elinewidth=0.6
+        r, np.zeros_like(r), yerr=galaxy.v_err, color=INK, ls="none", elinewidth=0.8
     )
-    res.axhline(0, color="0.5", lw=0.6)
+    res.axhline(0, color=MUTED, lw=LINE["axis"])
     top = max(
         float(galaxy.v_obs.max()),
         max(float(fits[h].total(galaxy).max()) for h in HALOS),
     )
-    ax.set_ylim(0, 2.0 * top if label else 1.15 * top)
-    ax.set_xlim(0, r.max() * 1.04)
-    ax.set_ylabel("circular speed [km/s]", fontsize=7)
-    res.set_ylabel("residual [km/s]", fontsize=7)
-    res.set_xlabel("radius [kpc]", fontsize=7)
-    for a in (ax, res):
-        a.tick_params(labelsize=6.5)
+    ax.set_ylim(0, 1.15 * top)
+    res.sharex(ax)
+    res.set_ylabel("residual [km/s]")
+    res.set_xlabel("radius [kpc]")
     ax.tick_params(labelbottom=False)
 
 
 def draw_mass_models(sample: dict[str, Galaxy], fits: dict) -> Figure:
     """NGC 3198 and DDO 154 with the three fitted mass models and their
     residuals."""
-    fig = plt.figure(figsize=(6.4, 3.8), constrained_layout=True)
-    grid = fig.add_gridspec(2, 2, height_ratios=(2.2, 1.0))
     titles = {
-        "NGC3198": "NGC 3198: the stars and gas fall, the curve stays flat",
-        "DDO154": "DDO 154: the gas dominates the baryons",
+        "NGC3198": "NGC 3198",
+        "DDO154": "DDO 154",
     }
-    for col, name in enumerate(("NGC3198", "DDO154")):
-        ax = fig.add_subplot(grid[0, col])
-        res = fig.add_subplot(grid[1, col], sharex=ax)
-        _models_panel(ax, res, sample[name], fits[name], col == 0)
-        ax.set_title(titles[name], fontsize=8)
-        res.set_title(
-            "measured minus each fit (markers as in the key), bars +/- errV",
-            fontsize=6.5,
-        )
-        if col == 0:
-            ax.legend(fontsize=5.5, loc="upper center", ncols=2, columnspacing=0.8)
-    return fig
+    with figure_style():
+        fig, panels = data_panels(2.1, 1.4, 2.1, 1.4, legend=6)
+        pairs = (panels[:2], panels[2:])
+        for (ax, res), name in zip(pairs, ("NGC3198", "DDO154"), strict=True):
+            _models_panel(ax, res, sample[name], fits[name])
+            ax.set_title(titles[name])
+            res.set_title("measured minus fits")
+        _lighten(fig)
+        legend_below(fig, panels)
+    return finish(fig)
 
 
 def draw_degeneracy(
@@ -580,105 +565,99 @@ def draw_degeneracy(
     y_max: float,
 ) -> Figure:
     """NGC 2403 with a halo-dominated and a near-maximum disk, both with the
-    core, and the reduced chi-square of the best halo at each fixed Y."""
-    fig = plt.figure(figsize=(6.4, 3.5), constrained_layout=True)
-    grid = fig.add_gridspec(2, 3, height_ratios=(2.0, 1.0))
+    core, the residuals of both, and the reduced chi-square of the best halo
+    at each fixed mass-to-light ratio, with the record's errors and with a
+    floor, each curve's minimum, and the maximum disk."""
     r = galaxy.radius
-    for col, (model, title) in enumerate(
-        ((low, "halo-dominated disk"), (high, "near-maximum disk"))
-    ):
-        ax = fig.add_subplot(grid[0, col])
-        res = fig.add_subplot(grid[1, col], sharex=ax)
-        _curve(ax, galaxy, col == 0)
-        (stars,) = ax.plot(
-            r,
-            np.sqrt(galaxy.stars_squared(model.stellar)),
-            color=COLOURS[3],
-            ls=":",
-            lw=1.4,
-            label="stars" if col == 0 else None,
-        )
-        role(stars, "simulated")
-        (halo,) = ax.plot(
-            r,
-            np.sqrt(model.halo_squared(r)),
-            color=COLOURS[1],
-            ls=(0, (5, 2, 1, 2)),
-            lw=1.0,
-            label="halo (core)" if col == 0 else None,
-        )
-        role(halo, "simulated")
-        (total,) = ax.plot(
-            r,
-            model.total(galaxy),
-            color=COLOURS[0],
-            ls="--",
-            lw=1.3,
-            label="fit, total" if col == 0 else None,
-        )
-        role(total, "simulated")
-        (rest,) = res.plot(
-            r,
-            galaxy.v_obs - model.total(galaxy),
-            ls="none",
-            marker="^",
-            ms=2.2,
-            color=COLOURS[0],
-        )
-        role(rest, RESIDUAL)
-        res.axhline(0, color="0.5", lw=0.6)
-        ax.set_ylim(0, 1.8 * float(galaxy.v_obs.max()))
-        ax.set_xlim(0, r.max() * 1.04)
-        ax.set_title(f"{title}, Y = {model.stellar:.2f}", fontsize=8)
-        ax.set_ylabel("circular speed [km/s]", fontsize=7)
-        res.set_title(f"residual, chi2/dof {model.reduced_chi2:.1f}", fontsize=7.5)
-        res.set_ylabel("residual [km/s]", fontsize=7)
-        res.set_xlabel("radius [kpc]", fontsize=7)
+    with figure_style():
+        fig, panels = data_panels(2.0, 2.0, 1.6, 2.8, legend=9)
+        (first, second, res, chi) = panels
+        for ax, model, title, marker, mfc in (
+            (first, low, "halo-dominated", "^", COLOURS[0]),
+            (second, high, "near-maximum", "o", "none"),
+        ):
+            _curve(ax, galaxy)
+            for speed, name, colour, style, width in (
+                (
+                    np.sqrt(galaxy.stars_squared(model.stellar)),
+                    "stars",
+                    COLOURS[3],
+                    ":",
+                    LINE["data"],
+                ),
+                (
+                    np.sqrt(model.halo_squared(r)),
+                    "halo (core)",
+                    COLOURS[1],
+                    (0, (5, 2, 1, 2)),
+                    LINE["model"],
+                ),
+                (model.total(galaxy), "fit, total", COLOURS[0], "--", LINE["model"]),
+            ):
+                (line,) = ax.plot(
+                    r, speed, color=colour, ls=style, lw=width, label=name
+                )
+                role(line, "simulated")
+            (rest,) = res.plot(
+                r,
+                galaxy.v_obs - model.total(galaxy),
+                ls="none",
+                marker=marker,
+                ms=3,
+                mfc=mfc,
+                color=COLOURS[0],
+            )
+            role(rest, RESIDUAL)
+            ax.set_ylim(0, 1.15 * float(galaxy.v_obs.max()))
+            ax.set_title(f"{title}, $\\Upsilon$ = {model.stellar:.2f}")
+            ax.sharex(first)
+            ax.tick_params(labelbottom=False)
+        res.sharex(first)
+        res.axhline(0, color=MUTED, lw=LINE["axis"])
+        res.set_title("first fit ▲, second fit ○")
+        res.set_ylabel("residual [km/s]")
+        res.set_xlabel("radius [kpc]")
         res.set_ylim(-12, 12)
-        for a in (ax, res):
-            a.tick_params(labelsize=6.5)
-        ax.tick_params(labelbottom=False)
-        if col == 0:
-            ax.legend(fontsize=5.3, loc="upper left", ncols=2, columnspacing=0.8)
-    ax = fig.add_subplot(grid[:, 2])
-    for (halo, floor), chi2 in profiles.items():
-        style = STYLES[halo]
-        faint = floor > 0
-        which = "errV" if not faint else f"{100 * floor:.0f} % floor"
-        # The chi-square profile is processed from the measurement; the
-        # panel draws no model beside it (Issue #531).
-        (profile,) = ax.plot(
-            PROFILE_VALUES,
-            chi2,
-            color=style["color"],
-            ls=style["ls"],
-            lw=0.9 if faint else 1.4,
-            alpha=0.6 if faint else 1.0,
-            label=f"{SHORT[halo]}, {which}",
+        for (halo, floor), chi2 in profiles.items():
+            style = STYLES[halo]
+            thin = floor > 0
+            which = f"{100 * floor:.0f} % floor" if thin else "errV"
+            # The chi-square profile is processed from the measurement; the
+            # panel draws no model beside it (Issue #531). A thin line and an
+            # open marker mean the floor.
+            (profile,) = chi.plot(
+                PROFILE_VALUES,
+                chi2,
+                color=style["color"],
+                ls=style["ls"],
+                lw=LINE["guide"] if thin else 2.2,
+                label=f"{PROFILE_LABEL[halo]}, {which}",
+            )
+            role(profile, "processed")
+            m = best[(halo, floor)]
+            chi.plot(
+                m.stellar,
+                m.reduced_chi2,
+                ls="none",
+                marker=style["marker"],
+                ms=6,
+                mfc="white" if thin else style["color"],
+                color=style["color"],
+            )
+        # The maximum disk, a limit drawn for comparison: a reference
+        # (Issue #531).
+        limit = chi.axvline(
+            y_max, color=MUTED, ls=":", lw=LINE["model"], label="maximum disk"
         )
-        role(profile, "processed")
-        m = best[(halo, floor)]
-        ax.plot(
-            m.stellar,
-            m.reduced_chi2,
-            ls="none",
-            marker=style["marker"],
-            ms=4,
-            color=style["color"],
-            alpha=0.6 if faint else 1.0,
-        )
-    # The maximum disk, a limit drawn for comparison: a reference (Issue #531).
-    role(
-        ax.axvline(y_max, color="0.3", ls=":", lw=1.0, label="maximum disk"), REFERENCE
-    )
-    ax.set_yscale("log")
-    ax.set_ylim(0.2, 3000)
-    ax.set_xlabel("Y held fixed [M_sun/L_sun]", fontsize=7)
-    ax.set_ylabel("reduced chi-square of the best halo [1]", fontsize=7)
-    ax.set_title("NGC 2403: chi2/dof against Y", fontsize=8)
-    ax.tick_params(labelsize=6.5)
-    ax.legend(fontsize=5.3, loc="upper left")
-    return fig
+        role(limit, REFERENCE)
+        chi.set_yscale("log")
+        chi.set_ylim(0.3, 150)
+        chi.set_xlabel("$\\Upsilon$ held fixed [$M_\\odot/L_\\odot$]")
+        chi.set_ylabel("reduced χ² [1]")
+        chi.set_title("the best halo at each $\\Upsilon$")
+        _lighten(fig)
+        legend_below(fig, panels)
+    return finish(fig)
 
 
 # The exercises.
