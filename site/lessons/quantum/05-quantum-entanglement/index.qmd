@@ -461,7 +461,7 @@ The values are `{python} result["werner-6"]`, `{python} result["werner-7"]`,
 $2\sqrt2\,V$. The bound is broken only for $V > 1/\sqrt2$, about
 `{python} result["threshold"]`. Noise, and the loss of coherence that the
 open systems lesson describes, turn an entangled pair into one that a local
-model can imitate.
+model can imitate at these four settings.
 :::
 :::
 

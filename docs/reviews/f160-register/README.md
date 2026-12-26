@@ -117,3 +117,12 @@ and the finding of #790 (`S783-1`) are added with it.
 BR-V-01, BR-V-02, BR-V-05 and BR-V-06 name what it did and stay `deferred`.
 With it the rows of C0 and C1 that were `implemented` are `closed`, with the
 pull requests that merged them (#788 and #796).
+
+**Batch C3** (#793): fluid dynamics and quantum physics. Its thirteen rows
+are `implemented`, and the rows X6, X8 and X10 of #785 are added with it.
+[batch-c3-793.md](batch-c3-793.md) holds the calculation or source of every
+corrected statement and added step, every executed output that changed, and
+every limit of a figure that changed. The rows BR-V-01, BR-V-02, BR-V-03,
+BR-V-05 and BR-V-06 name what it did and stay `deferred` until C5 (BR-V-03
+until C4). With it the rows of C2 are `closed` with their pull request
+(#798), and the notes of X2 and EM-G10 say more exactly what the claims say.

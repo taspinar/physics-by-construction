@@ -262,12 +262,12 @@ def draw_conservative_and_not() -> Figure:
     with figure_style():
         fig, ax = plt.subplots(figsize=figsize("line", legend=3))
         ax.plot(
-            x, exact, color=FIGURE_COLOURS[2], linewidth=LINE["model"], label="exact"
+            x, exact, color=FIGURE_COLOURS[0], linewidth=LINE["model"], label="exact"
         )
         ax.plot(
             x,
             good,
-            color=FIGURE_COLOURS[0],
+            color=FIGURE_COLOURS[1],
             linestyle="--",
             marker="o",
             markersize=3,
@@ -277,7 +277,7 @@ def draw_conservative_and_not() -> Figure:
         ax.plot(
             x,
             bad,
-            color=FIGURE_COLOURS[1],
+            color=FIGURE_COLOURS[2],
             linestyle=":",
             marker="s",
             markersize=3,
@@ -285,7 +285,7 @@ def draw_conservative_and_not() -> Figure:
             label="non-conservative (upwind)",
         )
         ax.set_xlabel("position (m)")
-        ax.set_ylabel("u (m/s)")
+        ax.set_ylabel("$u$ (m/s)")
         # Three entries: under the plot, in one column.
         fig.legend(loc="outside lower center", ncols=1)
     return finish(fig)

@@ -20,12 +20,14 @@ import matplotlib.pyplot as plt
 import numpy as np
 from matplotlib.figure import Figure
 
-from pbc.authoring import FIGURE_COLOURS
+from pbc.authoring import FIGURE_COLOURS, diagrams
 from pbc.experiment import Experiment, main
 from pbc.figure_language import (
     DIVERGING,
     INK,
     LINE,
+    MUTED,
+    RULE,
     WIDTH,
     figsize,
     figure_style,
@@ -67,6 +69,48 @@ energy_steps = [0.08, 0.04, 0.02]  # s, fixed steps without viscosity
 BUDGET_NU = 0.02  # m^2/s
 BUDGET_STEP = 0.01  # s
 # endregion: energy
+
+
+def draw_staggered_cell() -> Figure:
+    """One cell of the staggered grid, as a sketch: the points of ``Grid`` at
+    which the pressure, the two velocity components, and the cross flux of the
+    advection live."""
+    grid = Grid(3, 3, lx=3.0, ly=3.0)  # cells of side one; the middle one is drawn
+
+    def at(where: str, right: int = 0, up: int = 0) -> np.ndarray:
+        x, y = grid.points(where)
+        return np.array([x[1 + up, 1 + right], y[1 + up, 1 + right]])
+
+    corner, centre = at("corner"), at("p")
+    with figure_style():
+        fig, ax = diagrams.canvas(WIDTH, 3.7, (0.3, 2.75), (0.4, 2.55))
+        for k in (0, 1):  # the grid lines through the four faces
+            diagrams.line(
+                ax, [(1 + k, 0.55), (1 + k, 2.45)], colour=RULE, linestyle=":"
+            )
+            diagrams.line(ax, [(0.4, 1 + k), (2.6, 1 + k)], colour=RULE, linestyle=":")
+        cell = [corner + d for d in ((0, 0), (1, 0), (1, 1), (0, 1), (0, 0))]
+        diagrams.line(ax, cell, colour=MUTED, width=1.6)
+        ax.plot(*centre, "o", color=INK, markersize=8)
+        ax.text(centre[0], centre[1] - 0.12, "$p_{i,j}$", ha="center", va="top")
+        reach = 0.17  # half the length of an arrow
+        for place, along, colour, name, away, ha in (
+            (at("u"), (reach, 0), 0, "$u_{i,j}$", (-0.08, 0.1), "right"),
+            (at("u", right=1), (reach, 0), 0, "$u_{i+1,j}$", (0.08, 0.1), "left"),
+            (at("v"), (0, reach), 1, "$v_{i,j}$", (0.1, -0.13), "left"),
+            (at("v", up=1), (0, reach), 1, "$v_{i,j+1}$", (0.1, 0.13), "left"),
+        ):
+            along = np.array(along)
+            diagrams.arrow(ax, place - along, place + along, colour=colour, width=2)
+            ax.text(
+                *(place + away), name, color=FIGURE_COLOURS[colour], ha=ha, va="center"
+            )
+        ax.plot(*corner, "s", color=FIGURE_COLOURS[2], markersize=7)
+        ax.text(
+            corner[0] - 0.08, corner[1] - 0.12, "corner", color=FIGURE_COLOURS[2],
+            ha="right", va="top",
+        )  # fmt: skip
+    return fig
 
 
 def projection_example(grid: Grid) -> dict:
@@ -159,9 +203,9 @@ def draw_projection(found: dict, grid: Grid) -> Figure:
                 width=0.006,
             )
             ax.set_title(title)
-            ax.set_ylabel("y (m)")
+            ax.set_ylabel("$y$ (m)")
             ax.set_aspect("equal")
-        axes[1].set_xlabel("x (m)")
+        axes[1].set_xlabel("$x$ (m)")
         fig.colorbar(image, ax=axes, label="divergence (1/s), false colour")
     return finish(fig)
 
@@ -354,7 +398,11 @@ def draw_energy_budget(found: dict) -> Figure:
     balance = found["energy"][0] - found["dissipated"]
     with figure_style():
         fig, (top, bottom) = plt.subplots(
-            2, 1, figsize=figsize("stacked"), sharex=True, height_ratios=(2, 1)
+            2,
+            1,
+            figsize=figsize("stacked", legend=2),
+            sharex=True,
+            height_ratios=(2, 1),
         )
         top.plot(
             t,
@@ -371,7 +419,7 @@ def draw_energy_budget(found: dict) -> Figure:
             label="start minus the dissipated energy",
         )
         top.set_ylabel("energy (m⁴/s²)")
-        top.legend(loc="upper right")
+        fig.legend(loc="outside lower center", ncols=1)
         bottom.plot(
             t,
             (found["energy"] - balance) / found["energy"][0],
@@ -447,6 +495,7 @@ def run() -> Experiment:
     experiment = Experiment()
 
     grid = Grid(PROJECTION_CELLS, PROJECTION_CELLS)
+    experiment.figure("fig-staggered-cell", draw_staggered_cell)
     found = projection_run(experiment)
     experiment.number("removed-energy", found["energy-removed"], ".4f")
     experiment.number("round-off", ROUND_OFF, ".0e")

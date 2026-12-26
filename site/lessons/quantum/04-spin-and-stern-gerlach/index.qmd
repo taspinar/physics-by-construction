@@ -241,9 +241,9 @@ beam goes either way.]{.claim type="numerically-verified"
 scope="the modelled magnet of the example, one speed, twenty thousand sampled atoms"
 evidence="screen-run screen fig-screen"}
 The predicted deflection is `{python} result["spot"]` mm. The last column of
-the table, "predicted", is the fraction within half a deflection of the axis
-that the formula of the explanation predicts: none of the quantum atoms, half
-of the classical ones. The quantum atoms'
+the table is what the formula of the explanation predicts for the column
+before it: none of the quantum atoms, half of the classical ones. The
+quantum atoms'
 mean distance from the axis equals it to the width of the beam, and none of
 them lands closer to the axis than half of it; the classical atoms' mean
 distance is half the deflection, and half of them land in the middle half
@@ -414,24 +414,39 @@ systems lesson describes.
 ## Exercises
 
 ::: {.exercise}
-**A slower beam.** By what factor does the deflection grow if the atoms move
-at half the speed, everything else unchanged?
+**A tilted magnet between two along $z$.** Atoms that left a magnet along
+$z$ with the outcome $+1$ go through a magnet tilted by [60]{.given} degrees
+from $z$ and then through a second one along $z$; after each, the atoms with
+the outcome $-1$ are blocked. Without the tilted magnet every atom passes
+the last one. First predict what fraction passes both with it in place, then
+sample it with [20 000]{.given} atoms.
 
 ::: {.hint}
-The time spent in the magnet and in the drift both scale inversely with the
-speed.
+What state does an atom have when it leaves the tilted magnet? The last
+magnet measures that state, not the one the atom had before.
 :::
 
 ::: {.solution}
 ```{python}
 #| echo: false
-excerpt(experiment.slow_beam)
+excerpt(experiment.tilted_magnet)
 ```
 
-The deflection grows by the factor `{python} result["slow-ratio"]`: it goes
-as $1/v^2$, because both the sideways speed gained and the time to reach
-the screen scale as $1/v$. This is also why a spread of speeds smears the
-spots: slow atoms land further out.
+The spin is up along $z$, so a fraction $\cos^2(\theta/2)$ passes the tilted
+magnet. It leaves them spin up along the tilted direction, at the angle
+$\theta$ from $z$, so the last magnet passes the fraction
+$\cos^2(\theta/2)$ of them again: together $\cos^4(\theta/2)$, which is
+`{python} result["tilted-predicted"]`. The sample gives
+`{python} result["tilted-middle"]` at the tilted magnet,
+`{python} result["tilted-last"]` of those at the last one, and
+`{python} result["tilted-both"]` in all, with a standard error of
+`{python} result["tilted-error"]`.
+
+The tilted magnet does more than block atoms. If it only sorted out those
+with some hidden property, every atom that passed it would still pass the
+last magnet, as it would have without it. Instead some of them fail: the
+measurement left each atom spin up along its own direction, and the first
+result along $z$ no longer holds.
 :::
 :::
 

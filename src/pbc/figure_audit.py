@@ -489,6 +489,10 @@ ROLLOUT_F160_C2 = tuple(
     )
 )
 ROLLOUT += ROLLOUT_F160_C2
+# The model figure that batch C3 added (Issue #793). Its three sketches have no
+# axes: tests/unit/test_label_collisions.py holds them.
+ROLLOUT_F160_C3 = (("pbc.fluids.experiments.advection_and_diffusion", "fig-front"),)
+ROLLOUT += ROLLOUT_F160_C3
 
 # The figures of measured data drawn for the phone (Issue #783, F160 rows
 # FLUIDS-G8 and MAT-G5): panels in one column, one legend under them
@@ -528,6 +532,54 @@ DATA_FIGURES = tuple(
         (
             "electromagnetism.experiments.rlc_circuit_measurements",
             "fig-resonance-detail",
+        ),
+        # Batch C3 (Issue #793).
+        *(
+            (f"fluids.experiments.{module}", label)
+            for module, labels in (
+                (
+                    "turbulent_boundary_layer_measurements",
+                    (
+                        "fig-outer-profiles",
+                        "fig-wall-units",
+                        "fig-turbulence-intensity",
+                    ),
+                ),
+                (
+                    "cylinder_wake_piv_lab",
+                    (
+                        "fig-wake-keyframes",
+                        "fig-vorticity-stencils",
+                        "fig-shedding",
+                        "fig-strouhal",
+                    ),
+                ),
+                (
+                    "reconstructing_the_2025_kamchatka_tsunami",
+                    ("fig-tsunami-map", "fig-tsunami-comparison"),
+                ),
+            )
+            for label in labels
+        ),
+        *(
+            (f"quantum.experiments.{module}", label)
+            for module, labels in (
+                (
+                    "quantum_measurement_statistics",
+                    ("fig-run", "fig-running-s", "fig-correlators"),
+                ),
+                (
+                    "atomic_spectroscopy",
+                    (
+                        "fig-spectrum",
+                        "fig-balmer-fits",
+                        "fig-balmer-fits-blue",
+                        "fig-calibration",
+                        "fig-rydberg-law",
+                    ),
+                ),
+            )
+            for label in labels
         ),
     )
 )

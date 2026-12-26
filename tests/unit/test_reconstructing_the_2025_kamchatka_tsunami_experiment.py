@@ -298,12 +298,9 @@ def test_the_figures_follow_the_conventions(experiment):
             for h, t in zip(*ax.get_legend_handles_labels(), strict=True)
         ]
         texts = [t for t, _ in entries]
-        assert texts == [
-            t.get_text()
-            for ax in comparison.axes
-            if ax.get_legend() is not None
-            for t in ax.get_legend().get_texts()
-        ]
+        # One legend under the four panels, each name once (Issue #793).
+        (legend,) = comparison.legends
+        assert [t.get_text() for t in legend.get_texts()] == list(dict.fromkeys(texts))
         # Issue #531: the statuses are the entries' roles, not words.
         assert any(
             t.startswith("record") and role_of(h) == "processed" for t, h in entries
@@ -313,7 +310,10 @@ def test_the_figures_follow_the_conventions(experiment):
             residual = "residual" in ax.get_ylabel().lower()
             for h, t in zip(*ax.get_legend_handles_labels(), strict=True):
                 if t.startswith("model"):
-                    assert role_of(h) == (RESIDUAL if residual else "simulated"), t
+                    assert not residual and role_of(h) == "simulated", t
+            if residual:  # named by the panel's title, in its model's look
+                drawn = [x for x in ax.get_lines() if role_of(x) is not None]
+                assert drawn and all(role_of(x) == RESIDUAL for x in drawn)
         assert experiment.provenance["fig-tsunami-map"].status == "simulated"
         assert check_figure(figure_map, declared="simulated") == []
     finally:
