@@ -350,6 +350,64 @@ check "$repo" --planning
 [[ "$status" -eq 0 ]] || { cat "$repo.out" >&2; fail "an amended planning change was reported as drift"; }
 grep -Fq "The planning approval is current for them" "$repo.out" || fail "the current approval was not reported"
 
+# An amendment, then an ADR change on the same branch (Issue #723). The branch
+# still holds the commit of the amendment, but the squash merge makes one
+# commit of both, in which the recorded fingerprint matches nothing. So the
+# branch is refused before the merge, until the amendment is made again.
+approval_status() {
+  bash -c 'source "$1/scripts/lib/fingerprint.sh"; source "$1/scripts/lib/planning.sh"
+    scratch="$(mktemp -d)"; status=0
+    planning_approval_status "$1" "$scratch" || status=$?
+    rm -rf "$scratch"; exit "$status"' _ "$1"
+}
+amend() {
+  (cd "$1" && printf 'y\n' | PATH="/usr/bin:/bin:$(dirname "$(command -v jq)")" ./scripts/finish-planning.sh --amend "Record the decision.") >"$1.amend" 2>&1 || {
+    cat "$1.amend" >&2
+    fail "the amendment in the guardrails test failed"
+  }
+}
+# squash_to <repo> <branch>: the feature as one commit on a branch of main.
+squash_to() {
+  git -C "$1" switch -q -c "$2" main
+  git -C "$1" merge -q --squash feature/5-thing >/dev/null
+  git -C "$1" commit -qm "Thing (#5)"
+}
+repo="$(setup_planned planning-amended-then-adr)"
+printf '\n*Note of the owner'"'"'s decision of 2026-11-13 (https://github.com/o/r/issues/5#issuecomment-1).* Kept.\n' >>"$repo/docs/roadmap.md"
+amend "$repo"
+git -C "$repo" add -A
+git -C "$repo" commit -qm "Record the decision"
+check "$repo" --planning
+[[ "$status" -eq 0 ]] || { cat "$repo.out" >&2; fail "a committed amendment was reported as drift"; }
+printf '\nA review fix.\n' >>"$repo/docs/decisions/001-quarto.md"
+git -C "$repo" commit -qam "Fix a review finding in the ADR"
+squash_to "$repo" squashed-stale
+if approval_status "$repo" >/dev/null; then fail "the squash of an outdated amendment has a current approval; the case is not reproduced"; fi
+git -C "$repo" switch -q feature/5-thing
+check "$repo" --planning
+[[ "$status" -eq 1 ]] || { cat "$repo.out" >&2; fail "an ADR change after the amendment on the same branch was not refused ($status)"; }
+grep -Fq "git checkout main -- docs/PLANNING_APPROVAL.md" "$repo.out" || fail "the way to refresh the amendment was not named"
+# The named way repairs it, and the squash is then current.
+git -C "$repo" checkout -q main -- docs/PLANNING_APPROVAL.md
+amend "$repo"
+git -C "$repo" commit -qam "Refresh the amendment"
+check "$repo" --planning
+[[ "$status" -eq 0 ]] || { cat "$repo.out" >&2; fail "a refreshed amendment was reported as drift"; }
+squash_to "$repo" squashed-current
+approval_status "$repo" || fail "the squash of a refreshed amendment has no current approval"
+# On top of a merged approval an ADR change is ordinary feature work, and a
+# roadmap change still makes the approval stale.
+git -C "$repo" branch -q -f main squashed-current
+git -C "$repo" switch -q -c feature/6-later
+printf '\nBuilt.\n' >>"$repo/docs/decisions/001-quarto.md"
+git -C "$repo" commit -qam "Update the ADR"
+check "$repo" --planning
+[[ "$status" -eq 0 ]] || { cat "$repo.out" >&2; fail "an ADR change after a merged approval was refused"; }
+approval_status "$repo" || fail "an ADR change after a merged approval made it stale"
+printf '\n## F02 — Another thing\n' >>"$repo/docs/roadmap.md"
+check "$repo" --planning
+[[ "$status" -eq 1 ]] || fail "a roadmap change after a merged approval was not reported"
+
 # A project without an approved planning has nothing to drift from.
 repo="$(setup_repo planning-none)"
 printf '# Roadmap\n' >"$repo/docs/roadmap.md"
