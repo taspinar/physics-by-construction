@@ -91,8 +91,10 @@ the design**.
 The score uses no reading. It says what a design could achieve when the noise
 does not get in the way, and nothing the agent writes can change it. A score
 below the threshold of [25]{.given} means that in at least one of the two cases
-readings without noise would not tell the models apart: with noise, a clear
-outcome would be an accident.
+readings without noise would not tell the models apart, so the design cannot be
+relied on whichever model is true. In the other case it may still separate
+them. The score is not a probability, and a low one does not rule out a clear
+outcome.
 
 After the readings, the judge fits both models to the recomputed values with
 the fitting helper of the inverse-physics lesson, which returns the chi-square,
@@ -478,9 +480,10 @@ far below the threshold. What should be done?
 Take the readings: only the data can say whether they separate the models.
 
 ::: {.feedback}
-The score already gives what the readings could achieve without any noise. If
-the models stay together at those points, a clear outcome would be an accident
-of the noise.
+The score already says that, for at least one of the two models as the true one,
+even readings without noise would not separate them. The readings might still
+give a clear outcome, but the design does not ensure it whichever model is
+true, and it can be improved before the budget is spent.
 :::
 :::
 
@@ -507,7 +510,8 @@ changes the word for the outcome, not what the readings can tell apart.
 ::: {.solution}
 Change the design. The score fits each model to the noise-free predictions of
 the other at the planned points and measures what is left over. A small score
-says that the two laws give nearly the same speeds there. If the rig cannot
+says that at least one of the two laws can be fitted to give nearly the speeds
+of the other there. If the rig cannot
 reach a better place, as with the slow rig, the honest outcome of the budget is
 an inconclusive one.
 :::
