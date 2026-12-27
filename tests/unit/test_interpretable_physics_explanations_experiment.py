@@ -112,12 +112,13 @@ def test_a_changed_recording_withdraws_what_rests_on_it(results):
     assert rows["harder-scene"][2] == "proposed, not evaluated"
 
 
-def test_the_widest_interval_is_named_relative_to_its_prediction(results):
-    # Question 3 has the widest interval in m/s; question 2 the widest
-    # relative to its prediction, which is what the code ranks and the
-    # statement must say (finding SA8-7.2).
+def test_the_interval_statement_quotes_the_recording_and_ranks_nothing(results):
+    # The statement is marked observed, so it holds what the recording says
+    # and no comparison the build made: that the interval of question 2 is
+    # the widest relative to its prediction is computed.
     _, found = results
     rows = {row[0]: row[1] for row in found["tables"]["report-statements"]["rows"]}
-    assert rows["interval"].startswith(
-        "The model's widest interval relative to its prediction is on question 2:"
+    assert rows["interval"] == (
+        "The model's interval on question 2 is 1.8 to 2.2 s, around its"
+        " prediction of 2 s."
     )

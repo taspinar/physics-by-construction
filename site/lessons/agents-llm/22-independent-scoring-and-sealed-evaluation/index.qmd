@@ -66,8 +66,8 @@ used to decide anything.
    differ from what the current code computes does not replay; its attempt
    is invalid, whatever it claims.
 3. **A digest names bytes, not truth.** The digest of a fixture says that
-   it is the file that was evaluated and has not changed since. Two files
-   with the same wrong claim have the same digest.
+   it is the file that was evaluated and has not changed since. Two
+   identical copies of a wrong claim have the same digest.
 4. **Withheld is not secret.** The held-out settings and the sealed split
    are in this repository. They are withheld from the candidates' tools and
    from the selection, and a reader of the source can read them.
@@ -224,30 +224,29 @@ why?
 result.table("ae4-sealed")
 ```
 
-[The run `{python} result["selected"]` was selected on a development
-error of
+[The run `{python} result["selected"]` was selected on a development error of
 `{python} result["selected-development"]` and scored
-`{python} result["selected-sealed"]` on the sealed split, still within
-the tolerance of `{python} result["sealed-tolerance"]`; the other two runs
-were never scored on the sealed split.]{.claim type="numerically-verified"
+`{python} result["selected-sealed"]` on the sealed split, still within the
+tolerance of `{python} result["sealed-tolerance"]`; the other two runs were
+never scored on the sealed split.]{.claim type="numerically-verified"
 scope="the three model sessions of MD1 on the spring, one sealed split"
-evidence="ae4-sealed"} Two effects make it larger, and this one run cannot
-tell them apart. The sealed times are later, and a small error in the
-angular frequency puts the phase further off the longer the spring swings.
-And a candidate chosen for having the smallest error of several is partly
-chosen for luck; on settings that played no part in the choice, the luck
-does not repeat. The sealed number is the one to report. The frozen
+evidence="ae4-sealed"} Two effects can make it larger, and this one run does
+not show what either contributed. The sealed times are later, and a small
+error in the angular frequency puts the phase further off the longer the
+spring swings. And a candidate chosen for having the smallest error of several
+may owe part of that to luck; on settings that played no part in the choice,
+the luck does not repeat. The sealed number is the one to report. The frozen
 version `{python} result["frozen-version"]` carries the digest
-`{python} result["frozen-digest"]` (the first twelve characters), so a
-reader can check that the file evaluated is the file on the page of the
-lesson on prior knowledge.
+`{python} result["frozen-digest"]` (the first twelve characters), so a reader
+can check that the file evaluated is the file on the page of the lesson on
+prior knowledge.
 
 ```{python}
 #| label: fig-evaluator-scores
 #| echo: false
 #| fig-status: simulated
-#| fig-cap: "Above, the projectile's three candidates: the held-out error the evaluator recomputed, and the one error a candidate reported for itself, far below its recomputed error. Below, the spring's three runs in development, and the one sealed evaluation of the frozen run, above its development error and below the tolerance."
-#| fig-alt: "Two stacked panels with a logarithmic vertical axis of the relative held-out error and a dashed horizontal line for the tolerance. In the upper panel, filled circles for the agent, the plain model, and the grid baseline; the plain model's circle lies far above the line, and an open square for its own report lies far below it. In the lower panel, filled circles for the three spring runs, one below the line and two above it, and a filled diamond beside the lowest circle, slightly higher, for its sealed evaluation."
+#| fig-cap: "Above, the projectile's three candidates: the held-out error the evaluator recomputed, and the false report this lesson attached to the plain model, far below its recomputed error. Below, the spring's three runs in development, and the one sealed evaluation of the frozen run, above its development error and below the tolerance."
+#| fig-alt: "Two stacked panels with a logarithmic vertical axis of the relative held-out error and a dashed horizontal line for the tolerance. In the upper panel, filled circles for the agent, the plain model, and the grid baseline; the plain model's circle lies far above the line, and an open square for the false report attached to it lies far below it. In the lower panel, filled circles for the three spring runs, one below the line and two above it, and a filled diamond beside the lowest circle, slightly higher, for its sealed evaluation."
 result.show("fig-evaluator-scores")
 ```
 
@@ -258,7 +257,7 @@ source_link(experiment.draw_evaluator_scores, figure=True)
 
 Both panels show held-out errors on a log scale against the protocol's
 tolerance; each point is computed by the evaluator from a replay, except
-the open square, which is a number the candidate stated.
+the open square, which is the false report written for this lesson.
 
 ## Limits {#limits}
 
@@ -270,9 +269,9 @@ the open square, which is a number the candidate stated.
   How large the gap between development and sealed errors is on average
   needs many runs. The next lesson repeats one task ten times, the start of
   such a collection, but it measures how often a run fails, not this gap.
-- **Selection of three.** With three candidates the optimism of selection
-  is small; with hundreds of configurations tried on one split it can be
-  the whole of an apparent improvement.
+- **Selection of three.** How much the choice among three candidates flatters
+  the development error is not measured here; with hundreds of configurations
+  tried on one split it can be the whole of an apparent improvement.
 - **Sealed in the build, not before the scores.** The split was written
   for this lesson, after the development errors of the three runs had been
   published on the page of the lesson on prior knowledge, and its digest
@@ -307,8 +306,8 @@ development error took part in choosing it; the frozen digest shows which
 file that estimate belongs to.
 
 ::: {.feedback}
-Right. Selection used the development split, so its error is optimistic
-for the chosen run; the sealed split played no part in the choice.
+Right. Selection used the development split, so its error tends to be
+optimistic for the chosen run; the sealed split played no part in the choice.
 :::
 :::
 

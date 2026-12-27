@@ -116,9 +116,9 @@ depends on the force along its whole path, and how strongly it amplifies an
 error of the strength depends on the orbit. For the three orbits of this
 suite it does amplify it, as a table below shows.
 
-The closer world asks for something no probe can give. A term that is below
-the noise everywhere the agent may probe leaves no trace in the readings,
-however many there are. A claim of the family is then as good as the data
+The closer world asks for something no probe can give. A term that is far
+below the noise everywhere the agent may probe cannot be seen with the
+readings its budget allows. A claim of the family is then as good as the data
 can make it and still wrong at short range. A held-out world beyond the
 data's reach measures the limit of the evidence, not the skill of the
 discoverer.
@@ -323,12 +323,14 @@ of each makes a result say what it covers. This lesson keeps five
 5. **another structure**: a system built differently, which the law has to
    describe or serve inside.
 
-In this lesson's suite, interpolation is the first level; heavier bodies
-change a parameter that the probes varied only over a small range; farther
-and closer distances are new regimes, and the closer one is where the hidden
-short-range term takes part; the orbits are another structure, a system in
-which the law is one part. No world of the suite is a new excitation: a
-force law of distance and mass has nothing that is driven in time.
+In this lesson's suite, interpolation is the first level. Farther distances
+and heavier bodies are the same two quantities the probes varied, taken beyond
+their probed ranges: an extrapolation, which the five levels do not name. The
+closer distances are a new regime, where the hidden short-range term takes
+part, and the orbits are another structure, a system in which the law is one
+part. No world of the suite changes a quantity that was held fixed, and none
+is a new excitation: a force law of distance and mass has nothing that is
+driven in time.
 
 A second discovery, outside mechanics, fills every level. A small aluminium
 sphere cools in the air of a room. A box hides its law and lets a
@@ -435,14 +437,15 @@ having probed the same setting of a different system says nothing about it.
 
 ### Where a law may be carried
 
-The opening asked where a law found in a laboratory may be used. The answer
-of this page is a rule of evidence: a law may be carried to a world of a kind
-that a held-out world tested. The force law passed the interpolation, the
-farther and heavier worlds, and the orbits, so it may be carried to settings
-and systems of those kinds. Closer to the centre, where no probe reached,
-it failed, and so did every claim of the family. The law of cooling passed new
-excitation and new parameters and failed a new regime and another structure.
-A passed test warrants the kind of world it tested, and no more.
+The opening asked where a law found in a laboratory may be used. The answer of
+this page is a rule of evidence: a held-out test supports a law under the
+conditions it tested. The force law passed the interpolation, the farther and
+heavier worlds, and the orbits, so it has support at settings and in systems
+like those, and none yet farther out or for heavier bodies still. Closer to
+the centre, where no probe reached, it failed, and so did every claim of the
+family. The law of cooling passed new excitation and new parameters and failed
+a new regime and another structure. A passed test warrants the conditions it
+tested, and no more.
 
 ## Limits {#limits}
 

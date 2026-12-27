@@ -249,7 +249,7 @@ measured live.
 #| label: fig-trial-spread
 #| echo: false
 #| fig-status: simulated
-#| fig-cap: "The held-out error of every trial and of the two baselines over twenty noise seeds, by variant. The agent's trials take only a few values, set by the claims they rounded to; five times the noise spreads the baselines across the tolerance."
+#| fig-cap: "The held-out error of every trial and of the two baselines over twenty noise seeds, by variant. The agent's trials take only a few values, set by the few distinct claims they submitted; five times the noise spreads the baselines across the tolerance."
 #| fig-alt: "A strip plot with a logarithmic vertical axis of the relative held-out error, a dashed horizontal line for the tolerance, and three groups: published readings, five times the noise, and failing instrument. In each group, dashes and crosses for twenty runs of each baseline and open circles for the agent's trials. In the middle group the baselines' points spread above and below the line; in the other two they lie below it. The open circles sit at a few repeated heights."
 result.show("fig-trial-spread")
 ```
@@ -300,7 +300,7 @@ Noisier readings lower the agent's rate of recovery.
 ::: {.feedback}
 The intervals of four and three trials overlap widely; the difference
 could be chance. The claims table also shows the failures share one
-rounded claim.
+claim.
 :::
 :::
 
@@ -350,14 +350,14 @@ model session, which is why rates of agents are expensive to establish.
 :::
 
 ::: {.exercise}
-Change the scoring so that rounding cannot decide the outcome: what would
+Change the scoring so that rounding matters less to the outcome: what would
 you score instead of the held-out error of the submitted claim, and what
 would you lose?
 
 ::: {.solution}
-Score the claim's error in $\omega$ relative to its own uncertainty (ask
-the agent for an uncertainty, or fit it from the run's readings), or ask
-for more digits. Either separates finding the law from reporting it, but
+Score the claim's error in $\omega$ relative to its own uncertainty (ask the
+agent for an uncertainty, or fit it from the run's readings), or ask for more
+digits. Either makes the outcome depend less on how the claim was rounded, but
 the held-out error measures what a user of the claim experiences; a claim
 correct to its stated uncertainty can still predict badly far away.
 :::
