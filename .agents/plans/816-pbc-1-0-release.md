@@ -24,7 +24,7 @@ Skills: none (no lesson's teaching is changed)
 | 1 | "PBC 1.0 (F180)" in `docs/release-readiness.md`: the criteria and products with their evidence | agent | drafted |
 | 2 | The checklist `docs/reviews/f112/screen-reader-checklist.md`, for both features | agent | drafted |
 | 3 | The release note `docs/releases/1.0.md` | agent | drafted, with `TO FILL` |
-| 4 | The DOI policy | owner | open |
+| 4 | The DOI policy | owner | decided 2026-12-28 ([comment](https://github.com/taspinar/physics-by-construction/issues/816#issuecomment-8123720849)): one Zenodo record per numbered release, made by hand, its DOI reserved first |
 | 5 | `CITATION.cff` and what follows from it (below) | agent, after 4 | not started |
 | 6 | #806 and the planning notes (below) | owner approves with `finish-planning.sh --amend` | text drafted |
 | 7 | The scripted accessibility audit (below) | agent | proposed, not run |
@@ -114,9 +114,9 @@ routes, and the first is recommended.
 **Route A, notes (recommended).** The old sentence stays, and the note after it
 replaces the number. This meets #806 if the owner accepts a superseded sentence
 as the "historical record" of its last criterion. The note must cite a comment.
-The decision of 2026-12-26 stands in the text of #804, not in a comment, so the
-owner first confirms it in a comment, for example on #806. `<URL>` is that
-comment and `<date>` its date.
+The decision of 2026-12-26 stands in the text of #804; its confirmation is
+[a comment there](https://github.com/taspinar/physics-by-construction/issues/804#issuecomment-8123667876) of 2026-12-28, posted on the owner's behalf with their
+agreement. `<URL>` is that comment and `<date>` is 2026-12-26.
 
 | File | Insert, with a blank line before and after | Text |
 |---|---|---|
