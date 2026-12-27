@@ -59,8 +59,8 @@ def random_collisions(experiment: Experiment):
 
 
 def momentum_residuals(rng):
-    """The relative change of the momentum in two thousand collisions over
-    six decades of the mass ratio, drawn from ``rng``."""
+    """The relative change of the momentum in two thousand collisions,
+    each mass drawn over six decades, from ``rng``."""
     ratio, change = [], []
     for _ in range(2000):
         mass_1, mass_2 = 10 ** rng.uniform(-3, 3, size=2)

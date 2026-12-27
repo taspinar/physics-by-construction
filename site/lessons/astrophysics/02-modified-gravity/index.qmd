@@ -101,8 +101,9 @@ $$
 
 The weight $\cos\nu$ compares the perturbation near periapsis
 ($\nu = 0$) with the perturbation near apoapsis ($\nu = \pi$). An extra pull
-that is stronger close in turns the periapsis forward, in the sense of the
-motion; a constant change of $GM$ gives $R \propto 1/r^2$, for which the
+that falls off faster than the inverse square turns the periapsis forward, in
+the sense of the motion, and one that falls off more slowly turns it
+backward. A constant change of $GM$ gives $R \propto 1/r^2$, for which the
 integral vanishes: it changes the period, not the shape.
 
 ### The power law
@@ -334,7 +335,8 @@ strongest, and at the longest range of the table it is
 `{python} result["yukawa-fall"]` times smaller than at the peak. For the
 inference this is the central point: an orbit is a probe of the force at the
 distances it visits, and a modification that acts only far inside or far
-outside them leaves the orbit almost unchanged, whatever its strength.
+outside them leaves the shape and the direction of the orbit almost
+unchanged unless it is very strong.
 
 ## Limits {#limits}
 

@@ -364,8 +364,8 @@ measured delay. The model is passed through the same whitening as the data, so
 the comparison is made in the whitened domain, with the chi-square of the
 residuals over the noise of one sample. The window of the primary analysis
 runs from two tenths of a second before the event time to the event time,
-which ends before the model's frequency has reached the value where the
-Newtonian orbit has stopped being credible.
+which is before the merger, though the separation of the fitted orbit is by
+then only a few horizon radii, where the Newtonian orbit is no longer exact.
 
 ```{python}
 #| echo: false
@@ -620,8 +620,9 @@ the leading-order chirp not give it?
 At leading order the frequency and its rate depend on the masses only through
 the chirp mass, so every pair of masses with the same chirp mass gives the same
 chirp. Separating them needs a quantity that depends on the mass ratio: the
-next-order correction to the rise of the frequency, or the amplitude of the
-strain at a known distance, or the ringdown after the merger.
+next-order correction to the rise of the frequency, or the ringdown after the
+merger. The amplitude at a known distance would not do: at leading order it too
+depends on the masses only through the chirp mass.
 :::
 :::
 

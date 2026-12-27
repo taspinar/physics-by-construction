@@ -99,8 +99,9 @@ it has order one.
 **Symplectic Euler** asks what happens if the position uses the velocity
 we have just computed. The velocity is updated first, and the *new* velocity
 moves the particle. This is the
-velocity-first ordering; updating the position first, with the old velocity,
-is explicit Euler.
+velocity-first ordering. Its counterpart updates the position first and
+evaluates the force at the new position; explicit Euler takes both the
+velocity and the force from the old state.
 
 ::: {.equation-pair}
 $$
@@ -420,8 +421,9 @@ goes wrong when it does not hold.
    Above its limit a method amplifies the state at every step, and its order
    says nothing.
 3. **A smooth force.** The orders are those for a force with enough
-   derivatives. A force with a kink or a jump, such as a bounce, lowers the
-   order of every method to first order unless the step lands on the event.
+   derivatives. A force with a jump, such as a bounce, lowers the order of
+   every method to first order unless the step lands on the event; a kink
+   lowers Runge-Kutta to about second order.
 4. **A force that does not depend on the velocity**, for the energy results.
    The order results hold with a velocity-dependent force as well, as the
    second exercise checks, but "symplectic" is a property of a method on a
@@ -1026,9 +1028,10 @@ velocity Verlet is
 times as accurate as symplectic Euler although it takes half the steps, and
 Runge-Kutta is
 `{python} result["verlet-over-rk4"]`
-times as accurate as velocity Verlet with half of those. The one case in
-which a lower order wins at equal cost is a run long enough for
-Runge-Kutta's energy drain to matter, which is the long-run example.
+times as accurate as velocity Verlet with half of those. A lower order can win
+at equal cost when the budget is so small that the steps are coarse, or, for
+the energy, when the run is long enough for Runge-Kutta's energy drain to
+matter, as the long-run example shows.
 :::
 :::
 

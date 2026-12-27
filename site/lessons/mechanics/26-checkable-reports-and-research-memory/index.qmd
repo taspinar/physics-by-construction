@@ -276,8 +276,10 @@ scope="the planted report of this page" evidence="planted-errors"} The
 wrong role could be found by a reader who opens the passage and reads it
 against the claim, which is what the rule does every time. The number
 without a record looks no different from the others and can only be found
-by asking each number for its source. The transposed digit can only be
-found with the record: `43.57` is a perfectly plausible bracket.
+by asking each number for its source. The transposed digit is
+plausible by itself, `43.57`; a careful reader may notice that the method
+sentence calls `43.75` the same bracket, but only the record says which of the
+two is right.
 
 ### When the evidence status changes
 

@@ -338,9 +338,8 @@ AGENT     Reported the decisions the specification left open: unit length
 
 REVIEW    The file: the scratch project differs from the repository's in
           this one file. Only the forms Lean rule 3 of the profile allows:
-          imports, a namespace, doc comments, one noncomputable def, and
-          theorems proved with existing tactics that take no code; no
-          attribute, no set_option, no run_tac, no #eval, no axiom, no
+          imports, a namespace, doc comments, and theorems proved with
+          existing tactics that take no code; no attribute, no set_option, no run_tac, no #eval, no axiom, no
           sorry. One import the specification did not name: a Mathlib
           file, no
           build file changed; accepted, and the next specification lists

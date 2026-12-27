@@ -223,7 +223,7 @@ def decision(
         )
     return (
         DEFERRED,
-        "passes every check; ranked below the selected idea"
+        "feasible, falsifiable, and within budget; ranked below the selected idea"
         f" ({assessment.contribution})",
         REVISIT[key],
     )

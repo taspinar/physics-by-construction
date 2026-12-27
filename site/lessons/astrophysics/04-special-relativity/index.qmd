@@ -380,7 +380,7 @@ result.table("limit")
 ```{python}
 #| label: fig-limit
 #| echo: false
-#| fig-cap: "Every relativistic correction to Newton's mechanics falls as the square of the speed: the three gaps run parallel to the slope-two reference over three decades of speed."
+#| fig-cap: "Every relativistic correction to Newton's mechanics falls as the square of the speed: the three gaps run parallel to the slope-two reference over two and a half decades of speed."
 #| fig-alt: "Log-log plot of the relative gap from Newton's result against the speed beta. Three series, the kinetic energy with circles, velocity addition with squares, and Lorentz against Galileo with triangles, are straight parallel lines rising from the lower left to the upper right, close together; a dotted reference line of slope two runs parallel to them below."
 #| fig-status: simulated
 result.show("fig-limit")

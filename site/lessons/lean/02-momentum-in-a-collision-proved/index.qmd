@@ -180,7 +180,7 @@ The change is many orders of magnitude below the momentum itself, as the
 momentum lesson found for its collisions. The theorem explains why the table
 has this shape for every draw, not only these six.
 
-The same check over many more collisions, with the mass ratio over six
+The same check over many more collisions, with each mass drawn over six
 orders of magnitude, shows what the table suggests.
 
 ```{python}
@@ -264,7 +264,7 @@ No. The theorem only uses the shape of the rule: the two changes are multiples
 of the same vector with opposite signs and masses that cancel. A direction
 of length two makes the rule reverse the relative velocity along it by more
 than the factor that conserves the kinetic energy, so the collision creates
-or destroys energy, while the momentum stays. Conservation of momentum
+energy, while the momentum stays. Conservation of momentum
 alone does not make a collision elastic.
 :::
 :::

@@ -961,8 +961,9 @@ are the first, the second, and the fifth: whether the file imports the
 reference solution, which assumptions were made silently, and what the
 tests do not call. If a test fails, the name of the check and its evidence
 say where to look, as in the table of the faulty simulations: a failure of
-`units` alone names the unit, a failure of `convergence-order` alone with
-every limit passing points at the stages of the step. If the budget ends
+`units` points at a term with a wrong unit; a failure of `convergence-order`
+with every limit passing points at the driving force, at the stages of the
+step when the fitted order is one and at the frequency when it is near zero. If the budget ends
 first, the session has ended without a result, which is an outcome and not
 a reason to raise the budget until the tests pass.
 :::

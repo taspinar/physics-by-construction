@@ -1,7 +1,7 @@
 """The experiment of the lesson "Lean exercises on your machine".
 
-The numbers behind the three Lean exercises: the two forms of the distance
-and of the time under constant acceleration, and the momentum before and
+The numbers behind the three Lean exercises: the two forms of the
+displacement and of the time under constant acceleration, and the momentum before and
 after an impulse. The exercises and their checked solutions are built by
 ``./scripts/check-lean.sh``. Run it as a program to write the figure and
 numbers of the page:
@@ -56,7 +56,7 @@ def draw_two_sides() -> Figure:
             label="$(v^2 - v_0^2) / (2a)$",
         )
         ax.set_xlabel("time (s)")
-        ax.set_ylabel("distance (m)")
+        ax.set_ylabel("displacement (m)")
         fig.legend(loc="outside lower center", ncols=1)
     return finish(fig)
 

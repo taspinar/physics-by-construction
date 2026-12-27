@@ -58,7 +58,7 @@ on every change.
    hypotheses `hx` and `hv`. Nothing is assumed about a program.
 2. **A non-zero acceleration where the statement divides by it.** The
    hypothesis `ha : a ≠ 0` is part of the statement: with $a = 0$ the speed
-   does not change and the distance cannot be recovered from it.
+   does not change and the displacement cannot be recovered from it.
 3. **Non-zero masses in the impulse exercise.** `hm₁` and `hm₂` let the
    impulse $J$ be turned into a change of velocity, $J / m$.
 4. **Real numbers, not floating-point numbers.** As in the other Lean lessons.
@@ -100,10 +100,10 @@ $ lake env lean Exercises/ConstantAcceleration.lean
 The three statements you will prove, before any number is put into them:
 
 1. `displacement_from_speeds`: with a non-zero constant acceleration, the
-   distance covered is the change of the squared speed divided by twice the
+   displacement is the change of the squared speed divided by twice the
    acceleration.
 2. `time_from_speeds`: with a non-zero constant acceleration, the time taken
-   is the change of speed divided by the acceleration.
+   is the change of velocity divided by the acceleration.
 3. `impulse_momentum`: two particles on a line that exchange an impulse, the
    first losing what the second gains, have the same total momentum before and
    after.
@@ -152,8 +152,8 @@ print(result.output("both-sides"), end="")
 #| label: fig-two-sides
 #| echo: false
 #| fig-status: simulated
-#| fig-cap: "Both sides of the first statement against time for the thrown particle: the distance covered (solid line) and the change of the squared speed divided by 2a (open circles) give the same curve."
-#| fig-alt: "Plot of distance in metres against time in seconds from 0 to 3. A solid curve of the distance covered rises, bends over near 2 seconds and falls. Open circles of the change of the squared speed divided by 2a sit on the curve at regular times, every circle on it."
+#| fig-cap: "Both sides of the first statement against time for the thrown particle: the displacement (solid line) and the change of the squared speed divided by 2a (open circles) give the same curve."
+#| fig-alt: "Plot of displacement in metres against time in seconds from 0 to 3. A solid curve of the displacement rises, bends over near 2 seconds and falls. Open circles of the change of the squared speed divided by 2a sit on the curve at regular times, every circle on it."
 result.show("fig-two-sides")
 ```
 
@@ -162,8 +162,8 @@ result.show("fig-two-sides")
 source_link(experiment.draw_two_sides, figure=True)
 ```
 
-The two sides agree to round-off. The printed distances differ in their last
-digit only because the exact distance lies halfway between two numbers of four
+The two sides agree to round-off. The printed displacements differ in their
+last digit only because the exact displacement lies halfway between two numbers of four
 decimals, and the round-off of the two computations puts one just below it and
 the other just above. That is an instance of each statement, not a proof of
 it: the proof is what you write in Lean.
@@ -171,8 +171,9 @@ it: the proof is what you write in Lean.
 ## Limits {#limits}
 
 - **The site cannot check your proof.** There is no Lean in the page. The
-  compiler on your machine is the judge; a proof that compiles there, with
-  the toolchain pinned in `lean/lean-toolchain`, is complete.
+  compiler on your machine is the judge; a proof that compiles there without
+  `sorry` or another unproved placeholder, with the toolchain pinned in
+  `lean/lean-toolchain`, is complete.
 - **Not graded and not recorded.** Nothing you do is sent anywhere or
   stored by the site.
 - **The solutions are public.** They are in the repository. The hints are a
@@ -187,7 +188,7 @@ something the proof can derive?
 
 ::: {.solution}
 Because the statement is false without it. With $a = 0$ the speed never
-changes, so $v^2 - v_0^2 = 0$ for every distance, and in Lean division by
+changes, so $v^2 - v_0^2 = 0$ for every displacement, and in Lean division by
 zero is zero, so the right-hand side is zero while $x - x_0 = v_0 t$ is not, unless
 the initial velocity or the time is zero.
 A hypothesis is the place where the theorem says what it needs.
@@ -197,8 +198,8 @@ A hypothesis is the place where the theorem says what it needs.
 ## Exercises
 
 ::: {.exercise}
-**The distance from the speeds.** Prove that, with constant acceleration, the
-distance covered is the change of the squared speed divided by $2a$.
+**The displacement from the speeds.** Prove that, with constant acceleration,
+the displacement is the change of the squared speed divided by $2a$.
 
 ```{python}
 #| echo: false
@@ -257,8 +258,8 @@ identity.
 :::
 
 ::: {.exercise}
-**The time from the speeds.** Prove that the time taken is the change of speed
-divided by the acceleration.
+**The time from the velocities.** Prove that the time taken is the change of
+velocity divided by the acceleration.
 
 ```{python}
 #| echo: false

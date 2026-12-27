@@ -696,8 +696,8 @@ spheres in a model of a few particles, not about collisions in general.
   geometry and one mass ratio, over a few decades; it is not derived.
 - The conservation of the total momentum is shown for the four fixed-step
   methods of the course and a pairwise force given once. A force that is not a
-  pairwise force of the interface, or a method that evaluates the force with
-  different arguments inside one step, is not covered by the argument.
+  pairwise force of the interface, or a method that evaluates the two
+  forces of a pair at different positions, is not covered by the argument.
 - Nothing here rotates: spheres are points with a radius, so friction and
   spin are absent.
 - Round-off is checked against a bound, not characterised.

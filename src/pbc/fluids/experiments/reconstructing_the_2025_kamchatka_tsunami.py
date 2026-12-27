@@ -765,9 +765,10 @@ def sensitivity(experiment: Experiment) -> dict:
         ],
         "Against the base run on the same grid (16', and 8' for the smaller "
         "domain, compared up to its end): the uplift all at once instead of in "
-        "the order of the rupture, the Earth's rotation left out, a domain twice "
-        "as large in each direction, the USGS uplift cut off at the edge of its "
-        "grid instead of tapered, and the smaller domain of the 4' run.",
+        "the order of the rupture, the Earth's rotation left out, a domain 1.7 "
+        "times as large north-south and 1.5 times east-west, the USGS uplift cut "
+        "off at the edge of its grid instead of tapered, and the smaller domain "
+        "of the 4' run.",
     )
     for station in STATIONS:
         experiment.number(
