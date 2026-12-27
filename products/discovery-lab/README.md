@@ -273,7 +273,8 @@ line, `{"header": ...}`.
   verdict, the effect with its bootstrap interval, the share with its
   exact interval, the counts per seed and per run.
 - `secondary.json`: F.8 in its order under SS and MS5, and every T of both
-  calibrations side by side.
+  calibrations side by side. The committed manifest's entry for this part
+  has an empty summary; a new run writes one (Issue #672).
 - `recording-*`, `<group>-*`, `environments.json`, `divergence-*.json`,
   `divergences.json`: F.9 (ii) and (iii), per processor environment; the
   sessions with every fit, `recording-environment.jsonl.gz` and
