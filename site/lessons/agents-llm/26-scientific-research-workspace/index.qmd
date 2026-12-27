@@ -641,8 +641,10 @@ The brief, requirement by requirement, each with the check that clears it:
    which refuses a type without a supporting check.
 4. *Negative results kept*: the failed branch, the rejected questions, the
    early conditioning sweep, the readings on the wrong range, and two
-   inconclusive outcomes. Checked by `verify`, for which a deleted or
-   altered entry of the archive or the log breaks the chain.
+   inconclusive outcomes. Checked by `verify`: an entry of the archive or
+   the log that is altered, or deleted from before the last one, breaks the
+   chain. It does not find a last entry removed, or a chain whose later digests
+   were all computed again.
 5. *Every claim traceable*: checked by `verify`, which reports no problem
    in a chain or a digest; both reports count their claims by status;
    the original track's report holds `{python} result["coil-claims"]`

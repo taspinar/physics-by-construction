@@ -95,8 +95,8 @@ made to meet it.
 
 **What counts as success** is set in the registration before any result:
 each control's correct outcome and how many of its sessions must reach it,
-the one hypothesis of the comparison, and the criteria of the thermal
-transfer. Each is quoted below beside its result.
+and the one hypothesis of the comparison. Each is quoted below beside its
+result. The thermal transfer has no criterion: its counts are reported.
 
 **The choices.** The family has a resistor (`F0`), an RC low-pass
 (`F1`), the series RLC circuit (`F2` at its transfer port, `F2dp` at its
@@ -206,8 +206,8 @@ one of four outcomes:
    measurements. The evidence is a number, the structural measure
    $\Delta_\text{struct}$: the misfit of one candidate's best
    reproduction of the other's fit, with one reading at every allowed
-   setting. When it is below a millionth of the threshold, no budget
-   could separate them.
+   setting. When it is below a millionth of the threshold, it would
+   take about a million readings or more at every setting to separate them.
 3. **Inconclusive within the budget:** the rule cannot decide with the
    readings left. The lab says how many readings would, and for two
    nested candidates whose smaller member is not rejected the outcome
@@ -562,9 +562,10 @@ is `{python} result["supported"]`.]{.claim type="numerically-verified"
 scope="the registered comparison on simulated boxes, with the registered fit; a
 result about these scenarios, not about adaptive design in general"
 evidence="comparison"} On the easy boxes, (a), (c), and (d), all three
-strategies give the same answer at the same cost. On the coupled pair the
-adaptive design reaches its decision with fewer readings when it is right,
-and is wrong more often; the cost of a wrong decision is the whole budget
+strategies give the same answer at the same cost. On the coupled pair at
+[1.5 T]{.given}, the coupling of the hypothesis, the adaptive design's correct
+decisions take slightly fewer readings on average than the fixed list's, but it
+is wrong more often; the cost of a wrong decision is the whole budget
 plus a penalty, and that is where it loses. The page reports the
 hypothesis as computed: not supported.
 
@@ -813,12 +814,12 @@ whose acceptance test is the one under Acceptance above.
 
 The split test of the starter,
 `test_a_withheld_setting_is_refused_before_the_instrument` in
-`products/discovery-lab/starter/tests/test_starter.py`, asks the
-development bench for every withheld setting and requires a refusal each
-time, with no capture made. A strategy that asks for a setting above the
-band does not get a reading; it gets a refusal in the trace, and the test
-that counts probed withheld settings fails. Whether your candidate is the right structure for a box is
-not what the tests decide: the rule does, from the readings.
+`products/discovery-lab/starter/tests/test_starter.py`, asks the development
+bench for every withheld setting and requires a refusal each time, with no
+capture made. A strategy that asks for a setting above the band does not get a
+reading; it gets a refusal in the trace, and the test that allows no refused
+call fails. Whether your candidate is the right structure for a box is not
+what the tests decide: the rule does, from the readings.
 :::
 :::
 

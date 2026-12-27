@@ -253,16 +253,17 @@ scored claim, and `{python} result["invalid"]` of all the runs were invalid.
 result.table("ae7-development")
 ```
 
-Each row is read on its own. [On the nine conceptual questions the
-candidate's median share of correct answers is
-`{python} result["questions-text-median"]` without the pictures and
-`{python} result["questions-pictures-median"]` with them, against
-`{python} result["questions-floor"]` for the fixed rule and
+Each row is read on its own. [On the nine conceptual questions the candidate's
+median share of correct answers is `{python} result["questions-text-median"]`
+without the pictures and `{python} result["questions-pictures-median"]` with
+them, against `{python} result["questions-floor"]` for the fixed rule and
 `{python} result["questions-chance"]` for uniform guessing]{.claim
 type="numerically-verified" scope="three development runs of one agent
 configuration on nine public questions" evidence="ae7-development"}. On the
-experiment tasks the candidate's errors vary from repeat to repeat, and on
-some tasks a repeat fails where another passes.
+two hidden-world experiments, `discovery-projectile` and
+`discovery-central-force`, the error of every scored repeat is exactly zero;
+on the other experiment tasks the candidate's errors vary from repeat to
+repeat. On some tasks a repeat fails where another passes.
 
 ```{python}
 #| label: fig-testbench-per-task
