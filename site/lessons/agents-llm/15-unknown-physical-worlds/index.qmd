@@ -97,20 +97,19 @@ $$
 \qquad \hat{\mathbf{r}}_{ij} = \frac{\mathbf{x}_j - \mathbf{x}_i}{r_{ij}}.
 $$
 
-Six numbers come back per configuration, and four are unknown, but the
-six hold only three pair forces $k_{ij}\,r_{ij}^{-p}$, since each pair
-pulls its two bodies equally and oppositely. One configuration therefore
-gives three independent numbers for four unknowns and cannot separate the
-couplings from the exponent: a change of the exponent, with the couplings
-rescaled to keep the three pair forces, leaves its six numbers as they are.
-Configurations with different distances can, and in
-practice the noise and the coupling of the unknowns call for several. A
-configuration chosen with care makes the arithmetic simple. Put the first body at a corner, the second
-along one axis and the third along the other: the pull of the second on the
-first is then purely along the first axis and that of the third purely along
-the second, so each
-component of $\mathbf{a}_1$ measures one coupling at one distance. Two such
-configurations with different distances give the exponent from a ratio,
+Six numbers come back per configuration, and four are unknown, but the six
+hold only three pair forces $k_{ij}\,r_{ij}^{-p}$, since each pair pulls its
+two bodies equally and oppositely. One configuration therefore gives at most
+three independent numbers for four unknowns and cannot separate the couplings
+from the exponent: a change of the exponent, with the couplings rescaled to
+keep the three pair forces, leaves its six numbers as they are. Configurations
+with different distances can, and in practice the noise and the coupling of
+the unknowns call for several. A configuration chosen with care makes the
+arithmetic simple. Put the first body at a corner, the second along one axis
+and the third along the other: the pull of the second on the first is then
+purely along the first axis and that of the third purely along the second, so
+each component of $\mathbf{a}_1$ measures one coupling at one distance. Two
+such configurations with different distances give the exponent from a ratio,
 $p = \ln(a/a')/\ln(r'/r)$.
 
 **Static readings, dynamic test.** A law found from bodies at rest is tested
@@ -266,7 +265,7 @@ the claims of the right family stay more than ten times below the tolerance
 over the whole four seconds.]{.claim type="numerically-verified" scope="the
 simulated world, the held-out starts, four seconds" evidence="fig-predictive-test
 d5-score d5-baselines"} Over a longer time, or near a close encounter, even small
-errors would grow faster: three bodies can be chaotic, as the three-body
+errors could grow faster: three bodies can be chaotic, as the three-body
 lesson shows, and a predictive test of a chaotic system has a horizon.
 
 ### What the unknown world showed
@@ -291,7 +290,7 @@ over is the method, not the law.
   bodies at once, cannot be claimed here.
 - **A short, gentle horizon.** The held-out starts keep the bodies apart for
   four seconds. The test does not reach close encounters or long times, where
-  small errors in the law would grow much faster.
+  small errors in the law could grow much faster.
 - **Simulated, not observed.** Nothing here observes a physical system. Real
   astronomical N-body problems are observed, not probed: no one places stars
   at rest. The lesson isolates the inference from the observation.

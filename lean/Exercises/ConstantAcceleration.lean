@@ -20,7 +20,7 @@ hypotheses. The checked solutions are in
 namespace PhysicsByConstruction.Exercises
 
 -- ANCHOR: displacement_from_speeds
-/-- With a non-zero constant acceleration `a`, the distance covered is the
+/-- With a non-zero constant acceleration `a`, the displacement is the
 change of the squared speed divided by `2 a`. -/
 theorem displacement_from_speeds
     (x₀ v₀ a t x v : ℝ) (ha : a ≠ 0)
@@ -32,7 +32,7 @@ theorem displacement_from_speeds
 
 -- ANCHOR: time_from_speeds
 /-- With a non-zero constant acceleration `a`, the time taken is the change
-of speed divided by `a`. -/
+of velocity divided by `a`. -/
 theorem time_from_speeds
     (v₀ a t v : ℝ) (ha : a ≠ 0)
     (hv : v = v₀ + a * t) :

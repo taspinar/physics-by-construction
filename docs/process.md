@@ -311,7 +311,9 @@ counts as not complete whatever the record says.
   requirements, a change request, or the roadmap without a current planning
   approval is refused by `scripts/finish-feature.sh` and fails the check
   `planning-drift` (`scripts/check-guardrails.sh --planning`, group `code`)
-  locally and in CI.
+  locally and in CI. So is a branch that changes the approval and afterwards
+  the architecture or an ADR: the squash merge would make the approval stale
+  (Issue #723).
 
 ## The owner's approval and the merge
 

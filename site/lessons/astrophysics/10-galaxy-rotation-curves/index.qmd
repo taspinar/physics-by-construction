@@ -613,9 +613,9 @@ The reduced chi-square of these fits assumes that the points scatter
 independently, and the residuals show that they do not: neighbouring
 residuals are strongly correlated, so a difference of a half in the
 reduced chi-square is no probability statement. The errors also leave out
-the inclination, the distance, and non-circular motion; a floor of a few
-per cent changes both values a great deal and can reverse or remove the
-difference, as it does for the dwarf. And one galaxy decides nothing about
+the inclination, the distance, and non-circular motion; a floor of ten
+per cent changes both values a great deal and can leave both below one, as
+it does for the dwarf. And one galaxy decides nothing about
 another: the barred spiral prefers the cusp once its bar is left out, the
 dwarf prefers the core. A claim about the halo's shape needs the misfit to
 be large compared with every error the record leaves out, in the pattern a

@@ -63,11 +63,13 @@ agent's result has something to be compared with.
 ## Assumptions
 
 1. **The black box is a simulation with a known family of laws.** The force is
-   $F = k\,m\,r^{-p}$, strength $k$ times mass $m$ times distance $r$ to the power $-p$, for some hidden strength and
-   exponent: the central force of the Discovery evaluation protocol
-   (`CentralForceEnvironment` of `pbc.discovery`). A claim is made in that family.
-   If the true law were outside it, no claim could be right, and the
-   least-squares baseline would say so through its chi-square.
+   $F = k\,m\,r^{-p}$, strength $k$ times mass $m$ times distance $r$ to the
+   power $-p$, for some hidden strength and exponent: the central force of the
+   Discovery evaluation protocol (`CentralForceEnvironment` of
+   `pbc.discovery`). A claim is made in that family. If the true law were
+   outside it, no claim could be right, and the least-squares baseline would
+   show it in its chi-square only if the law differed from the family by more
+   than the noise at the probed settings.
 2. **Each reading has Gaussian noise of known size.** The noise is a function
    of the seed and the controls, so the same probe gives the same reading and
    the replay is exact. A new probe gives an independent reading only when a
@@ -100,7 +102,7 @@ Two kinds of probe separate the controls.
   alone.
 - **Hold the mass, change the distance.** Take the logarithm:
   $\ln F = \ln(k m) - p \ln r$. Between two distances $r_1 < r_2$ the exponent
-  is the slope
+  is the slope with its sign reversed,
   $$
   p = \frac{\ln F(r_1) - \ln F(r_2)}{\ln r_2 - \ln r_1}.
   $$
@@ -277,7 +279,7 @@ and one model session.
 #| label: fig-force-probes
 #| echo: false
 #| fig-status: simulated
-#| fig-cap: "Force per unit mass against distance on logarithmic axes: the agent's four readings lie on the straight line of the law fitted to them, and the grid baseline's readings lie on the same line; its slope is the exponent."
+#| fig-cap: "Force per unit mass against distance on logarithmic axes: the agent's four readings lie on the straight line of the law fitted to them, and the grid baseline's readings lie on the same line; its slope is minus the exponent."
 #| fig-alt: "A log-log chart of force per unit mass against distance from one to four metres. Grey dots of the grid baseline and four larger dots of the agent fall on one straight descending line. The line is drawn from the fit to the agent's readings and extended past four metres as a dashed line toward the region that is scored."
 result.show("fig-force-probes")
 ```
@@ -296,7 +298,7 @@ reading exists there.
 ### What the probes found
 
 The opening asked how a law of force is found. Here it took four controlled
-probes: three distances at one mass gave the slope of the logarithm, the
+probes: three distances at one mass gave the slope of the logarithm, minus the
 exponent, and one reading with a heavier body at the middle distance showed
 that the force grows in proportion to the mass. The held-out score then put
 the claim within the tolerance at the three held-out settings, all beyond the

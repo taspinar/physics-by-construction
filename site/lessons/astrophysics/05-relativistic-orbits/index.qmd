@@ -365,7 +365,7 @@ result.table("circular")
 #| label: fig-potential
 #| echo: false
 #| fig-cap: "The relativistic effective potential has a well, a stable circular orbit, only for a large enough angular momentum; the wells never lie inside six times GM/c^2."
-#| fig-alt: "Line plot of the effective potential against the radius in units of m. Four curves for increasing angular momentum. The lowest two rise steadily from the left with no dip; the second of them has a flat step near the dotted vertical line of the innermost stable orbit. The upper two rise to a peak close in and then dip into a well, marked by an open circle, before rising slowly outwards; the higher the angular momentum, the farther out the well."
+#| fig-alt: "Line plot of the effective potential against the radius in units of m. Four curves for increasing angular momentum. The lowest two rise steadily from the left with no dip; the second of them has a flat step near the dotted vertical line of the innermost stable orbit. The upper two have a peak close in, that of the highest curve above the top of the plot, and then dip into a well, marked by an open circle, before rising slowly outwards; the higher the angular momentum, the farther out the well."
 #| fig-status: simulated
 result.show("fig-potential")
 ```
@@ -472,8 +472,8 @@ excerpt(experiment.mercury)
 The turn is `{python} result["mercury-orbit"]` rad per orbit, or
 `{python} result["mercury-century"]` arcseconds per century. Mercury's field
 strength $m/p$ is only `{python} result["mercury-field"]`, so the second-order
-term is smaller than the first by about that factor: the first order is all
-that a planetary orbit needs.
+term is about $4.5\,m/p$ of the first: the first order is all that a
+planetary orbit needs.
 :::
 :::
 

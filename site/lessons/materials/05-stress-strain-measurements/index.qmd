@@ -172,8 +172,8 @@ $$
 
 is the work per volume the material absorbed over the cycle. For a purely
 elastic material the path goes and returns along one line and $W = 0$. For
-a path that runs clockwise in the plane of $e$ and $S$, with its returning
-branch above the outgoing one, $W$ is positive and equal to the enclosed
+a path that runs clockwise in the plane of $e$ and $S$, with the
+branch of rising strain above the branch of falling strain, $W$ is positive and equal to the enclosed
 area; it is energy that the steel dissipated as heat or stored in its
 structure. A stress in MPa times a strain is $\mathrm{MJ/m^3}$.
 
@@ -666,8 +666,8 @@ recovery includes reverse plastic flow, not only elastic spring-back.
 ::: {.exercise}
 **A force difference as a stress.** The two load cells of the test
 typically differ by up to 300 N. The strip is 1.424 mm thick and 17.93 mm
-wide. What stress is half that difference, and how large is it against a
-stress of 300 MPa in the middle of the fit window?
+wide. What stress is half that difference, and how large is it against a stress of
+300 MPa, inside the fit window?
 
 ::: {.hint}
 The engineering stress is a force over the original cross-section.

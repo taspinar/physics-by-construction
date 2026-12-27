@@ -209,8 +209,8 @@ source_link(experiment.draw_campaign_steps, figure=True)
 
 The figure shows the measurements of the table and the resonance of the
 closed form as a reference; it computes nothing new. What it makes visible
-is where the effort goes: after the sweep, every measurement lands within
-a few per cent of $f_0$, and soon within a few parts in a thousand.
+is where the effort goes: after the sweep the measurements close in on
+$f_0$, from about twenty per cent away to within a few parts in a thousand.
 
 The evaluator recomputes the estimates from the campaign's last checkpoint,
 as the ledger recorded it, and compares them with the closed form:
@@ -411,7 +411,9 @@ parameters. When the question is which model, that is the other lesson.
   acquisition, which the cleanup path handles. A crash that kills the
   program before the ledger records the segment leaves a checkpoint the
   ledger does not know, and a resume from it is refused: the measurements
-  since the last recorded segment are then lost, by design.
+  since the last recorded segment are then lost, by design. A resumed segment
+  writes to the same file, so a crash in it loses the recorded checkpoint
+  too, unless a copy was kept.
 - **A digest is identity, not truth.** The digest shows that the checkpoint
   is the one recorded. It does not show that the measurements in it were
   right.

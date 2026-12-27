@@ -125,8 +125,9 @@ order in $\Delta t$ for a smooth profile.
 What equation does the upwind scheme actually solve? Expand each value in a
 Taylor series about $(x_j, t_n)$, $u_{j-1} = u - \Delta x\,u_x + \tfrac12 \Delta x^2 u_{xx} - \dots$
 and $u^{n+1} = u + \Delta t\,u_t + \tfrac12 \Delta t^2 u_{tt} + \dots$, and put them into the
-scheme. Using $u_{tt} = a^2 u_{xx}$ from the equation itself, the scheme
-agrees to second order with
+scheme. Using $u_{tt} = a^2 u_{xx}$ from the equation without diffusion,
+the scheme agrees to second order, for $\nu = 0$, with the equation below; a
+physical diffusion adds its $\nu$ to the same coefficient:
 
 $$
 \frac{\partial u}{\partial t} + a\,\frac{\partial u}{\partial x}
@@ -137,9 +138,11 @@ The upwind scheme diffuses with the extra coefficient
 $\nu_{\text{num}} = a\,\Delta x\,(1 - C)/2$, whether the physics has any
 diffusion or not. It is proportional to the cell width, so it falls as the
 grid is refined, and it vanishes at $C = 1$, where each step moves the profile
-by exactly one cell. The next term of the expansion is of order
-$\Delta x^2$, so a measured diffusion should differ from $\nu_{\text{num}}$ by
-a relative amount that falls as $\Delta x^2$. That is the first prediction the
+by exactly one cell. The next term of the expansion, of order
+$\Delta x^2$, is a third derivative, which shifts a sine but does not damp it.
+The next term that damps is of order $\Delta x^3$, and $\nu_{\text{num}}$ is
+itself of order $\Delta x$, so a measured diffusion should differ from
+$\nu_{\text{num}}$ by a relative amount that falls as $\Delta x^2$. That is the first prediction the
 lesson tests.
 
 ### Stability
@@ -279,7 +282,7 @@ result.table("physical-run")
 $\nu + a\,\Delta x\,(1 - C)/2$: the two add.]{.claim type="numerically-verified"
 scope="upwind scheme with explicit central diffusion, one hundred cells, Courant number one half"
 evidence="physical-run"}
-At the smallest diffusion coefficient the grid adds
+At the smallest diffusion coefficient above zero the grid adds
 `{python} result["ratio-smallest"]` times more diffusion than the physics. A
 run on this grid of a flow with that diffusion coefficient computes
 the diffusion of the

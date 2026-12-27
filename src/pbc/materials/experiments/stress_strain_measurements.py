@@ -692,7 +692,7 @@ def load_cell_exercise(test: Test) -> None:
     scale = stress_from_load_cells(test)
     print(f"cross-section: {THICKNESS_MM * WIDTH_MM:.2f} mm^2")
     print(f"half the force difference over it: {scale:.1f} MPa")
-    print(f"as a fraction of the stress in the middle of the window: {scale / 300:.1%}")
+    print(f"as a fraction of a stress of 300 MPa: {scale / 300:.1%}")
 
 
 def run() -> Experiment:

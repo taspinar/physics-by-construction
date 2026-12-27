@@ -52,7 +52,8 @@ by a space telescope.
 
 The Transiting Exoplanet Survey Satellite, TESS, recorded the brightness of
 the star [WASP-18]{.given} every [two minutes]{.given} for almost four weeks
-in its sector [29]{.given}, in late [2020]{.given}. A giant planet circles
+in its sector [29]{.given}, in August and
+September [2020]{.given}. A giant planet circles
 the star in less than a day, and each time it passes in front, the star
 dims by about one per cent for about two hours. Does the transit model of
 the lesson, a dark disk crossing a limb-darkened star on a circular orbit,
@@ -507,7 +508,8 @@ not. The fit gives the radius ratio to `{python} result["p-err"]` and the
 depth to `{python} result["depth-err"]` ppm. Three things say that these
 standard errors are not the whole uncertainty: the reduced chi-square is
 above one, the mid-times scatter more than their errors, and the
-normalisation moves the radius ratio by about one standard error. The
+window of the normalisation alone moves the radius ratio by about one
+standard error. The
 model and the catalogue disagree on the star's density, and this lab does
 not decide which is wrong. No number on this page bounds an error of the
 pipeline's corrections.
@@ -523,9 +525,10 @@ pipeline's corrections.
   the mid-times both show it. The standard errors of the tables come from
   the pipeline's errors; the scaled column allows for the excess of the
   residuals, not for correlated noise, which the lab does not model.
-- **The normalisation is a choice.** The window and the baseline change the
-  result by about one standard error; the sensitivity table shows it and is
-  not an uncertainty interval. The star's variation over the orbit is
+- **The normalisation is a choice.** The window changes $p$ by about one
+  standard error; a straight baseline changes $p$ by about three and the depth
+  by almost seven. The sensitivity table shows it and is not an uncertainty
+  interval. The star's variation over the orbit is
   followed only by the parabola of each window.
 - **A simple model.** A dark disk on a circular orbit, a quadratic limb,
   and no light from the planet. The data are consistent with it at the

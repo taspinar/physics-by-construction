@@ -444,10 +444,13 @@ result.table("injection")
 ```
 
 The injected chirp is recovered: the estimates lie within
-`{python} result["inj-worst"]` solar masses of the truth. But the stated
-intervals, with half-widths of `{python} result["inj-half"]` solar masses on average, hold the truth in
-only `{python} result["inj-covered"]` of `{python} result["injections"]` stretches, while the
-root-mean-square error of the estimates is `{python} result["inj-rms"]` solar masses. The interval
+`{python} result["inj-worst"]` solar masses of the truth. The stated
+[68 %]{.given} intervals hold it in `{python} result["inj-covered"]` of
+`{python} result["injections"]` stretches, as many as one expects of such
+intervals, but in the remaining stretch the estimate misses it by several
+times the half-width. The root-mean-square error of the estimates is
+`{python} result["inj-rms"]` solar masses against half-widths of
+`{python} result["inj-half"]` on average. The interval
 of the profile assumes independent noise, which the real noise is not, and here it
 is too small. The scatter of the injections points more directly at the uncertainty
 due to the noise, but four stretches are a demonstration and not an estimate: they
@@ -479,9 +482,9 @@ estimate is `{python} result["gw-excess"]` solar masses above the published dete
 value of `{python} result["gw-published"]`.]{.claim type="experimentally-supported"
 scope="Newtonian-order chirp, window of 0.2 s before the event time, four off-source stretches, three bands, noise estimated from the file"
 evidence="injection band-spread primary-fit gw150914-strain"}
-The uncertainty to quote for the measured value is therefore not the interval
-of the profile. It is at least the scatter that the injections show, and the
-spread over the analysis is larger still; neither contains the error of the
+The uncertainty to quote for the measured value is therefore larger than the
+interval of the profile: on the injections the scatter was more than twice the
+stated half-width, and the spread over the analysis is larger still; neither contains the error of the
 model, which the earlier lesson lists among the possible reasons for the distance
 to the published value and which this lesson does not measure.
 

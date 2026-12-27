@@ -463,7 +463,7 @@ Each variant against the base run on the same grid:
 result.table("sensitivity")
 ```
 
-[A domain twice as large changes the surface at the stations by at most
+[A domain about two and a half times as large in area changes the surface at the stations by at most
 `{python} result["boundary-gap-21416"]` mm at `21416` and
 `{python} result["boundary-gap-21415"]` mm at `21415` in their windows, the
 smaller domain of the finest run by at most `{python} result["near-gap"]` mm,
@@ -672,7 +672,7 @@ result.table("dispersion")
 
 Waves of twenty minutes' period lose at most
 `{python} result["dispersion-long"]` min. At `21416` the recorded crest is
-followed by its trough eight minutes later, a period of nearly twenty
+followed by its trough eight minutes later, a period of about sixteen
 minutes; at `21415` the crest is longer still, eighteen minutes from crest to
 trough. So the recorded crests lose about that much or less, less than the
 model's other uncertainties. Waves of a few minutes' period, which a narrow source starts

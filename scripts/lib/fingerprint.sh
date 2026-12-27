@@ -61,11 +61,15 @@ fingerprint_worktree() {
   done
 
   # Start from the real index so tracked files that match an ignore rule stay
-  # covered. The path may be relative to the repository root.
+  # covered. The path may be relative to the repository root. The copy keeps
+  # the modification time (-p): Git reads the content of a file whose time is
+  # not before that of the index, and with a later time on the copy it would
+  # miss a same-size edit made in the second in which the index was written
+  # (Issue #813).
   rm -f "$index"
   real_index="$(cd "$root" && git rev-parse --git-path index)"
   if (cd "$root" && [[ -f "$real_index" ]]); then
-    (cd "$root" && cp "$real_index" "$index") || return 1
+    (cd "$root" && cp -p "$real_index" "$index") || return 1
   fi
 
   GIT_INDEX_FILE="$index" git -C "$root" rm -r -q --cached --ignore-unmatch -- "${FINGERPRINT_EXCLUDES[@]}" >/dev/null &&

@@ -582,6 +582,24 @@ grep -Fq "This feature amends the approved planning" "$repo.out" || fail "the am
 git -C "$repo" show --name-only --format= HEAD | grep -Fx "docs/PLANNING_APPROVAL.md" >/dev/null ||
   fail "the amended approval was not committed with the feature"
 
+# An ADR changed after the amendment was committed on the branch: the squash
+# merge would make the approval stale, so the feature is refused (Issue #723).
+repo="$(setup_amendable amended-then-adr)"
+mkdir -p "$repo/docs/decisions"
+printf '\n%s\n' "$owner_note" >>"$repo/docs/roadmap.md"
+(cd "$repo" && printf 'y\n' | PATH="$tmp/bin:/usr/bin:/bin" ./scripts/finish-planning.sh --amend "Record the owner's decision.") >"$repo.amend.out" 2>&1 || {
+  cat "$repo.amend.out" >&2
+  fail "the amendment before an ADR change failed"
+}
+git -C "$repo" add docs
+git -C "$repo" commit -qm "Record the owner's decision"
+printf '# ADR 001: Marker\n' >"$repo/docs/decisions/001-marker.md"
+record_reviewed_tree "$repo" "$repo/$review"
+amended_head="$(git -C "$repo" rev-parse HEAD)"
+if run_finish "$repo" 12 "Add the marker"; then fail "a feature with an ADR change after its amendment was committed"; fi
+[[ "$(git -C "$repo" rev-parse HEAD)" == "$amended_head" ]] || fail "a commit was created although the amendment is outdated"
+grep -Fq "a squash merge" "$repo.out" || { cat "$repo.out" >&2; fail "the outdated amendment was not given as the reason"; }
+
 # Without a base to compare with, a planned project is not committed blind.
 repo="$(setup_planned no-base)"
 git -C "$repo" branch -q -m main trunk

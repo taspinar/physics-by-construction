@@ -426,9 +426,9 @@ two frame rates.
 ```{python}
 #| label: fig-needle-frames
 #| echo: false
-#| fig-cap: "The first four frames of each generated clip of the same needle: at the higher frame rate (top) the needle swings from one side to the other within the four frames; at the lower one (bottom) it seems to move a little from frame to frame."
+#| fig-cap: "The first four frames of each generated clip of the same needle: at the higher frame rate (top) the needle swings from one side to the other within the four frames; at the lower one (bottom) the four frames look like part of one slow swing."
 #| fig-status: simulated
-#| fig-alt: "Two rows of four small greyscale frames, each with its time above it. Each frame shows a dark needle on a pivot in front of an arc of ticks. In the top row the needle leans right, then less, then upright, then left. In the bottom row the needle leans right, then almost upright, then slightly left, then slightly left again."
+#| fig-alt: "Two rows of four small greyscale frames, each with its time above it. Each frame shows a dark needle on a pivot in front of an arc of ticks. In the top row the needle leans right, then less, then upright, then left. In the bottom row the needle leans right, then almost upright, then left, then a little less left."
 result.show("fig-needle-frames")
 ```
 
@@ -534,9 +534,8 @@ The slow clip's reading was uncertain from the start, and the status says
 what would have settled it. Nothing in its `{python} result["slow-frames"]`
 frames could.
 
-Return to the opening question. Each defect of the chain left a trace that the
-quality report could flag, and each had a remedy that reads the circuit
-through it: a reference for the gain, the samples inside the rails, the
+Return to the opening question. Each defect of the chain had a remedy that
+reads the circuit through it: a reference for the gain, the samples inside the rails, the
 samples that were not lost, a longer record for the noise, a sample rate
 above twice the frequency. In each case the circuit's amplitude was in the
 record, and the measurement's defects were too; separating them took

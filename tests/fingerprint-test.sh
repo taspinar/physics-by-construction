@@ -52,6 +52,26 @@ files() {
 base="$(whole)"
 [[ "$(whole)" == "$base" ]] || fail "the fingerprint of unchanged content is not stable"
 
+# A same-size edit in the same second as the last write of the index counts,
+# however much later the fingerprint is taken (Issue #813). Git recognises
+# such an entry only by comparing its time with that of the index. The fixed
+# times make the case certain: the file, before and after its edit, and the
+# index all have the same old time. The change time of the file cannot be set,
+# so Git is told not to use it, as when both writes fall in one second.
+racy="$tmp/racy"
+mkdir -p "$racy"
+git -C "$racy" init -q -b main
+git -C "$racy" config core.trustctime false
+printf 'one two\n' >"$racy/moved.txt"
+touch -t 202601010000.00 "$racy/moved.txt"
+git -C "$racy" add moved.txt
+touch -t 202601010000.00 "$racy/.git/index"
+racy_base="$(fingerprint_worktree "$racy" "$tmp")"
+printf 'two one\n' >"$racy/moved.txt"
+touch -t 202601010000.00 "$racy/moved.txt"
+[[ "$(fingerprint_worktree "$racy" "$tmp")" != "$racy_base" ]] ||
+  fail "a same-size edit in the same second as the index did not change the fingerprint"
+
 # Review and triage artifacts and ignored files do not count.
 printf '{}\n' >"$repo/.agents/reviews/x-review-01.json"
 printf '{}\n' >"$repo/.agents/triage/x-review-01-triage.json"

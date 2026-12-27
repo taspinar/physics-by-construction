@@ -173,7 +173,8 @@ if feature_base_lines="$(feature_base "$root" "${feature_base_branch:-main}")"; 
       # else would make the approval stale without anyone noticing.
       planning_scratch="$(mktemp -d "${TMPDIR:-/tmp}/finish-feature-planning.XXXXXX")"
       planning_status=0
-      planning_reason="$(planning_approval_status "$root" "$planning_scratch")" || planning_status=$?
+      planning_reason="$(planning_branch_approval_status "$root" "$planning_scratch" "$feature_merge_base" \
+        "$(printf '%s\n' "$feature_base_lines" | sed -n 1p)")" || planning_status=$?
       rm -rf "$planning_scratch"
       if [[ "$planning_status" -ne 0 ]] || ! git -C "$root" cat-file -e "$feature_merge_base:$PLANNING_APPROVAL_FILE" 2>/dev/null; then
         echo "Error: this feature changes planning documents that only a planning cycle may change:" >&2

@@ -67,7 +67,7 @@ every reading, and scores the law, and it calls no model.
    $F = G\,M^{a}\,m^{b}\,r^{-p}$, with source mass $M$, test mass $m$, and
    distance $r$; $G$, $a$, $b$, and $p$ are hidden (`GravityEnvironment` of
    `pbc.discovery.gravity`). The page prints claims and their scores, never the
-   hidden values (though a score of exactly zero, as below, reveals them), and
+   hidden values (though the page says below that the claim equals them), and
    never the masses, distances, or speeds of the orbits.
 2. **The transfer is a different experiment.** Each orbit starts at an apsis
    with the velocity perpendicular to the radius, and the heavy body is held
@@ -240,7 +240,7 @@ matters least. It recognised that a repeated probe returns the same reading,
 so that repeating one does not average the noise. It then submitted whole
 powers and a coefficient of three significant figures.
 
-An error of exactly zero means that the claim is the hidden law to the last
+The error is exactly zero because the claim is the hidden law to the last
 digit: the hidden coefficient has three significant figures, and the agent
 rounded onto it. Is that what its readings support? Fit the family to exactly
 the agent's readings:
@@ -265,9 +265,8 @@ for `{python} result["agent-dof"]` degrees of freedom (consistent:
 transfer with an error of `{python} result["agent-fit-transfer"]`. The rounded
 claim is supported by the readings, and the readings alone would have
 recovered the law too. That the rounding landed exactly on the hidden values
-is a property of this world, not a measure of the agent: a world with a
-coefficient of more digits would have given the claim an error near that of
-the fit.
+is a property of this world, not a measure of the agent: in a world with a
+coefficient of more digits, the same rounding would have left an error.
 
 The agent used fewer probes than the baselines, which spent the whole
 budget, as their table shows, and whose transfer errors are small but not

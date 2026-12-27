@@ -222,7 +222,7 @@ at work.
 #| label: fig-modified-energy
 #| echo: false
 #| fig-cap: "The energy of the spring swings above and below its start under symplectic Euler, while the modified energy stays on the line."
-#| fig-alt: "Plot of energy in joules against time in seconds over three periods. One curve, the energy of the spring, oscillates up and down with the period of the motion. A second curve, the modified energy, is a flat horizontal line."
+#| fig-alt: "Plot of energy in joules against time in seconds over three periods. One curve, the energy of the spring, oscillates up and down twice in each period of the motion. A second curve, the modified energy, is a flat horizontal line."
 #| fig-status: simulated
 result.show("fig-modified-energy")
 ```

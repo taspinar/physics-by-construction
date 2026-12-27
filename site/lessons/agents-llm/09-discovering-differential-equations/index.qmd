@@ -93,8 +93,8 @@ $$v_k \approx \frac{x_{k+1} - x_{k-1}}{2\Delta t}, \qquad$$
 $$a_k \approx \frac{x_{k+1} - 2x_k + x_{k-1}}{\Delta t^2}$$
 :::
 
-follow from the Taylor expansion of $x(t \pm \Delta t)$: the odd terms cancel
-in the first, the even ones in the second, and what is left is an error
+follow from the Taylor expansion of $x(t \pm \Delta t)$: the even terms cancel
+in the first, the odd ones in the second, and what is left is an error
 proportional to $\Delta t^2$. For a motion of angular frequency $\omega$, the
 relative error of the acceleration is about $(\omega\Delta t)^2/12$, here far
 below the tolerance.
@@ -425,8 +425,8 @@ values of the library are the place to look.
   cannot be measured would need to be inferred, which this lesson does not
   attempt.
 - **Recovered is not explained.** The regression returns coefficients, not
-  their meaning. That the $x$ coefficient is a stiffness over a mass and the
-  $v$ coefficient a damping rate is the reader's physics, not the method's
+  their meaning. That the $x$ coefficient is minus a stiffness over a mass and
+  the $v$ coefficient minus a damping rate is the reader's physics, not the method's
   output.
 
 ::: {.exercise .self-check}

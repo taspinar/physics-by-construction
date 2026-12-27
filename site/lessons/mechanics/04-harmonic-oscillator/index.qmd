@@ -413,10 +413,10 @@ the prediction is `{python} result["predicted-energy"]`.
 
 [Every ratio of successive energies equals the derived factor to
 round-off.]{.claim type="numerically-verified"
-scope="explicit Euler on the harmonic oscillator, any step"
+scope="explicit Euler on the harmonic oscillator, 64 steps per period, three periods"
 evidence="euler-energy-ratios"} This is a stronger statement than
-a small error. The program does exactly what the algebra says, including when
-the step is large, and the energy of the simulated oscillator can be written
+a small error. The algebra holds for every step, also a large one, and the
+program follows it here to round-off; so the energy of the simulated oscillator can be written
 down for any step without running it. On a logarithmic axis the energy is a
 straight line whose slope is proportional to the step. The figure's function
 runs the oscillator again at three steps and divides the energy of every state

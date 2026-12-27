@@ -275,6 +275,10 @@ head_before="$(git -C "$root" rev-parse HEAD)"
 # files; the diff below is built from the same snapshot.
 tree_before="$(fingerprint_worktree "$root" "$tmp_work")" ||
   fail "could not compute the fingerprint of the working tree."
+# A plain copy is enough here, unlike in fingerprint_worktree (Issue #813):
+# this index is only compared with commits and read for its blobs, never with
+# the times of the working files, and the approval requests added below are
+# not in it yet, so Git reads them in full.
 cp "$tmp_work/fingerprint.index" "$tmp_work/index.before"
 # The approval requests are no part of the fingerprint, but the reviewer reads
 # them in the diff: without them, the requests of the base would show as

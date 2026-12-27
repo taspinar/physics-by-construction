@@ -326,8 +326,8 @@ control also reaches does not show reading.
 
 ::: {.choice correct="true"}
 On these questions the count cannot separate reading from knowing; the
-distances from the truth show that the run with the pictures read the
-numbers more closely.
+distances from the truth show that the run with the pictures came
+closer on every number.
 
 ::: {.feedback}
 Right. The control run is what makes the count interpretable, and the
@@ -349,7 +349,7 @@ the question set.
 ::: {.solution}
 A score means something only beside its control. Here the control matched
 the count, so the count says nothing about reading; the distances from the
-truth are where the pictures show.
+truth are where the two runs differ.
 :::
 :::
 
@@ -375,9 +375,9 @@ result.table("ai6-stricter")
 
 The runs part where the tolerance falls below the error of a good guess: the
 run without the pictures misses first. A tolerance picked after seeing the
-answers can make either run win; it measures the choice of the tolerance, not
-the model. Fix it from the precision a careful reader could reach on the
-picture, before any run.
+answers decides whether the runs tie or the run with the pictures wins; the
+result then measures the choice of the tolerance, not the model. Fix it from
+the precision a careful reader could reach on the picture, before any run.
 :::
 :::
 
