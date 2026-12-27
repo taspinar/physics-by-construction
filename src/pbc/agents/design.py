@@ -9,8 +9,8 @@ every measurement the agent ran, runs it again from its arguments, and:
 - **scores the design** from its arguments alone: if one model were true, with
   its nominal parameters, how much worse would the best fit of the other model
   be on noise-free data at these points, in units of the measurement noise
-  (``design_score``)? A design with a small score cannot separate the models
-  whatever the noise does, and the agent's prose cannot change that;
+  (``design_score``)? A design with a small score separates the models only by
+  an accident of the noise, and the agent's prose cannot change that;
 - **fits both models** to the recomputed measurements with
   ``pbc.data.fit.fit_curve`` and compares their chi-square.
 
