@@ -378,7 +378,7 @@ def equivalent_explanations(experiment: Experiment) -> dict:
         names=names,
     )
     # The misfit of B on the noise-free readings is the chi-square it adds
-    # to the noise: B is rejected once it exceeds the margin of the limit.
+    # to the noise: B is expected to fail once it exceeds the margin.
     noise_free = law_and_offset(DISTANCES, masses, *TRUTH.values())
     misfit = fit_curve(
         at_masses(shallower_law, masses),
@@ -447,7 +447,7 @@ def more_of_the_same(experiment: Experiment, noise: float) -> int:
             ("readings at one mass", "", "d"),
             ("misfit of B (chi-square)", "", ".1f"),
             ("margin of the limit", "", ".1f"),
-            ("B rejected", "", "s"),
+            ("misfit above the margin", "", "s"),
         ],
         caption=f"Explanation B on noise-free readings of the synthetic gauge"
         f" over 2 to 4 m, at the noise {noise:g} N: the chi-square its misfit"

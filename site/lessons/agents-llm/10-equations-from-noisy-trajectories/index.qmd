@@ -229,7 +229,7 @@ regression mistakes it for structure.
 
 ```{python}
 #| echo: false
-excerpt(experiment.windows, lines=(4, 9), digest="f7deefb89187")
+excerpt(experiment.windows, lines=(4, 13), digest="5fb79b2ec674")
 ```
 
 ```{python}
@@ -328,9 +328,9 @@ smaller step.
 
 ::: {.solution}
 It grows by a factor of four: the noise of a central second difference is
-$\sqrt 6\,\sigma/\Delta t^2$. Faster sampling helps only a method that
-averages over a fixed duration, like the filter with a window of the same
-length in seconds.
+$\sqrt 6\,\sigma/\Delta t^2$. Where the noise dominates, faster sampling
+helps only a method that averages over a fixed duration, like the filter with
+a window of the same length in seconds.
 :::
 :::
 

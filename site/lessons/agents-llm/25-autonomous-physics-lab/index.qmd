@@ -652,9 +652,9 @@ frequency, so that no model with constant parts fits the whole band. The page
 shows the discrepancy as the record holds it and offers no resolution of it.
 What explains the coil's loss is an open question, not one for this lab: a
 registered follow-up, in *the Scientific Research Workspace*, the capstone of
-the research path, did not settle it. The worked example before this one is the
-reason the lab can still be trusted on such a circuit: its independent check
-does not rest on the labels.
+the research path, did not settle it. The worked example before this one shows
+why the lab still has a check to make on such a circuit: the agreement of two
+protocols does not rest on the labels.
 
 Do the two protocols agree on this real coil? The owner's bench sessions
 measured the same circuit again with both protocols, in

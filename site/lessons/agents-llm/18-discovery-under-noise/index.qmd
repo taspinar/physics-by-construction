@@ -105,12 +105,12 @@ best estimator when only $\varepsilon_i$ is present: its errors shrink as
 $\sigma/\sqrt{n}$, and its chi-square, the sum of the squared residuals in
 units of $\sigma$, is about the number of degrees of freedom.
 
-**An offset.** A fit without $b$ must absorb it into $s$ and $p$. Because
-the law falls with distance, a constant shift looks to the fit like a
-slower fall, and the exponent comes out too small. The remedy is a
-**calibration**: a reading where the law is known to vanish, here at zero
-mass, measures $b$ directly, and a fit with $b$ as a parameter uses every
-reading to determine it.
+**An offset.** A fit without $b$ must absorb it into $s$ and $p$. Because the
+law falls with distance, a gauge that reads high everywhere looks to the fit
+like a slower fall, and the exponent comes out too small; one that reads low
+makes it too large. The remedy is a **calibration**: a reading where the law
+is known to vanish, here at zero mass, measures $b$ directly, and a fit with
+$b$ as a parameter uses every reading to determine it.
 
 **Faulty readings.** A single reading off by $f$ adds $(f/\sigma)^2$ to the
 chi-square. A fault of a newton with a noise of three hundredths adds about
@@ -450,18 +450,18 @@ result.table("separated")
 chi-square rises by `{python} result["null-chi2-rise"]` and B is rejected,
 while A stays consistent and measures the offset as
 `{python} result["null-offset"]` ± `{python} result["null-offset-error"]`
-N.]{.claim type="numerically-verified"
-scope="the synthetic gauge of this section, the same seeded readings and two readings at zero mass"
-evidence="separated"} A reading where the explanations disagree is worth
-more than many where they agree: the null reading is the calibration of
-the first section, now seen as the measurement that separates two
-explanations. More readings of the same kind would separate them too, but
-slowly. B's misfit on noise-free readings adds a chi-square of
-`{python} result["misfit"]` to the noise, against a margin of
-`{python} result["margin"]` that the rule allows, so these distances would
-reject B only at a noise below `{python} result["separating-noise"]` N,
-the same reasoning as the noise floor of the symbolic-regression lesson.
-The exercise below asks how many readings that would take.
+N.]{.claim type="numerically-verified" scope="the synthetic gauge of this
+section, the same seeded readings and two readings at zero mass"
+evidence="separated"} A reading where the explanations disagree is worth more
+than many where they agree: the null reading is the calibration of the first
+section, now seen as the measurement that separates two explanations. More
+readings of the same kind would separate them too, but slowly. B's misfit on
+noise-free readings adds a chi-square of `{python} result["misfit"]` to the
+noise, against a margin of `{python} result["margin"]` that the rule allows,
+so at these distances the chi-square to expect of B passes the limit only when
+the noise is below `{python} result["separating-noise"]` N, the same reasoning
+as the noise floor of the symbolic-regression lesson. The exercise below asks
+how many readings that would take.
 
 ### Run the agent yourself
 
@@ -555,8 +555,9 @@ $f \gg \sigma$.
 ::: {.solution}
 Least squares of a constant is the mean, so one reading off by $f$ moves it
 by $f/n$: with $n = 24$ and $f$ a newton, by four hundredths of a newton,
-more than the noise of one reading. The soft $L_1$ loss has the derivative
-$z/\sqrt{1+z^2}$ in the scaled residual $z$, which tends to $\pm 1$ for a
+more than the noise of one reading. Half the derivative of the loss, the pull of a
+reading on the fit, is the scaled residual $z$ itself for least squares and
+$z/\sqrt{1+z^2}$ for the soft $L_1$ loss, which tends to $\pm 1$ for a
 large residual: a faulty reading pulls the fit with the force of a reading
 one standard deviation off, not with its full residual. The fit moves by
 about $\sigma/n$, a thousandth of a newton here, and the rejection step then
@@ -602,12 +603,13 @@ excerpt(experiment.more_of_the_same)
 result.table("more-of-the-same")
 ```
 
-It takes `{python} result["enough-readings"]` readings before B's misfit
-exceeds the margin, against `{python} result["null-readings"]` at zero
-mass. The misfit grows with the number of readings $n$ and the margin as
-$\sqrt{n}$, so their ratio improves only as $\sqrt{n}$: readings where the
-explanations agree carry little information about which is true, however
-many there are. A reading where they disagree carries it at once.
+Of the numbers of readings tried, `{python} result["enough-readings"]` is the
+first at which B's misfit exceeds the margin, against
+`{python} result["null-readings"]` readings at zero mass. The misfit grows
+with the number of readings $n$ and the margin as $\sqrt{n}$, so their ratio
+improves only as $\sqrt{n}$: readings where the explanations agree carry
+little information about which is true, however many there are. A reading
+where they disagree carries it at once.
 :::
 :::
 

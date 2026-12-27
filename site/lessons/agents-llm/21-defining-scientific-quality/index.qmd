@@ -126,20 +126,20 @@ the last of the list. Each answers one question:
 - **The software interface.** The calls the harness refused: arguments out
   of bounds, or more calls in one message than it runs.
 - **Physical-tool use.** How much the settings the run chose say about the
-  law's parameters, compared with a regular grid of as many probes. With
-  $J$ the derivatives of the predicted reading with respect to the
-  parameters at each chosen setting, the product $J^\mathsf{T} J$ is the
-  information matrix of the readings for a noise of one: to first order
-  around the fitted values, its inverse is the covariance of a least-squares
-  fit to them. The larger its determinant, the smaller this local,
-  linearised volume of uncertainty around the fitted values (not a bound on
-  every parameter value the readings allow), and the $p$-th root turns that
-  volume into a per-parameter scale. This benchmark compares that scale
-  only within one law, between a run's settings and the grid's; it is not a
-  measure of uncertainty to compare between laws. The information is
-  $\det(J^\mathsf{T} J)^{1/p}$ for $p$ parameters; the table shows the
-  run's value divided by the grid's. Above one, the run chose settings
-  where the instrument is more sensitive than a grid's.
+  law's parameters, compared with a regular grid of as many probes. With $J$
+  the derivatives of the predicted reading with respect to the parameters at
+  each chosen setting, the product $J^\mathsf{T} J$ is the information matrix
+  of the readings for a noise of one: to first order around the fitted values,
+  its inverse is the covariance of a least-squares fit to them. The larger its
+  determinant, the smaller this local, linearised volume of uncertainty around
+  the fitted values (not a bound on every parameter value the readings allow),
+  and the $p$-th root turns the determinant into a figure per parameter, one
+  over the square of a typical uncertainty. This benchmark compares that
+  figure only within one law, between a run's settings and the grid's; it is
+  not a measure of uncertainty to compare between laws. The information is
+  $\det(J^\mathsf{T} J)^{1/p}$ for $p$ parameters; the table shows the run's
+  value divided by the grid's. Above one, the run chose settings where the
+  instrument is more sensitive than a grid's.
 - **Understanding on pictures.** Questions about verified figures, scored
   by kind: reading a value, a concept, the physical tool, a counterfactual.
 
@@ -255,8 +255,9 @@ Two runs can both call `measure` correctly and still differ in whether they
 understood the instrument. On the spring, how much a reading at time $t$
 can say about the frequency is bounded by the amplitude times the time,
 $|\partial x/\partial\omega| = A\,t\,|\sin\omega t| \le A\,t$, whatever the
-hidden stiffness: late readings at large amplitudes are the informative
-ones.
+hidden stiffness: late readings at large amplitudes can be the most
+informative ones, away from the turning points, where $\sin\omega t$
+vanishes.
 
 ```{python}
 #| label: fig-probe-information
@@ -316,24 +317,24 @@ result.table("ae1-items")
 
 [With the pictures, every question of every kind is answered correctly;
 without them, both readings fail and the concepts and counterfactuals are
-still answered correctly.]{.claim type="numerically-verified" scope="one
-model session per condition, the nine questions of the benchmark's diagram
-task" evidence="ae1-items"} A total out of nine would hide that the two
-runs differ in one kind of understanding only. Of the physical-tool
-questions, the run without the pictures missed the one that needs the
-launch speed, which only the picture shows; on the other two it was right
-without the picture, presumably from general knowledge. The benchmark lesson shows the answers question by
-question.
+still answered correctly.]{.claim type="numerically-verified" scope="one model
+session per condition, the nine questions of the benchmark's diagram task"
+evidence="ae1-items"} A total out of nine would hide that the two runs differ
+in two of the four kinds of understanding only. Of the physical-tool
+questions, the run without the pictures missed the one that needs the launch
+speed, which only the picture shows; on the other two it was right without the
+picture, presumably from general knowledge. The benchmark lesson shows the
+answers question by question.
 
 So the run of the opening, which predicted settings it never probed, can be
 read measure by measure. Where it passed, its readings supported a recovery
-and its claim reproduced them within the noise: the score's agreement was
-earned. Where a run failed, as the spring's partial and none runs did, the
-failure sat between data it fitted and settings far away, not in measuring
-or finishing; and a run told only the descriptions of the pictures answered
-the concepts and failed the readings. A single score would have merged each
-of these pairs. The profile keeps them apart, and that is what this lesson
-asks of a benchmark.
+and its claim reproduced them within the noise: the correct claim also had the
+support of its own readings. Where a run failed, as the spring's partial and
+none runs did, the failure sat between data it fitted and settings far away,
+not in measuring or finishing; and a run told only the descriptions of the
+pictures answered the concepts and failed the readings. A single score would
+have merged each of these pairs. The profile keeps them apart, and that is
+what this lesson asks of a benchmark.
 
 ## Limits {#limits}
 

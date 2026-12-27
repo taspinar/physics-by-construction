@@ -312,7 +312,7 @@ def draw_evaluator_scores(scored: Ledger, chosen: Ledger) -> Figure:
                     s=44,
                     facecolors="none",
                     edgecolors=FIGURE_COLOURS[1],
-                    label="reported by the candidate, unverified",
+                    label="false report attached by this lesson",
                     zorder=3,
                 )
         short = {

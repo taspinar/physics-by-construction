@@ -380,9 +380,9 @@ def report(found) -> tuple[Statement, ...]:
         ),
         Statement(
             "interval",
-            "The model's widest interval relative to its prediction is on question"
-            f" {widest.asked.number}: {widest.low:g} to {widest.high:g}"
-            f" {widest.unit} around {widest.value:g} {widest.unit}.",
+            f"The model's interval on question {widest.asked.number} is"
+            f" {widest.low:g} to {widest.high:g} {widest.unit}, around its"
+            f" prediction of {widest.value:g} {widest.unit}.",
             OBSERVED,
             record="recording",
             plots=("ai7-explanations", "fig-explanation-intervals"),
