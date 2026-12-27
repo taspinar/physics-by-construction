@@ -896,7 +896,52 @@ fit changes: the published table of exercise 1 contradicts the text below it.
 The kinds, the cause, and the proposed corrections are in
 [`docs/reviews/f112/README.md`](reviews/f112/README.md#reproduction-on-another-machine).
 
+## PBC 1.0 (F180)
+
+The record of requirements decision 45 (b), for Issue #816. Read on 2026-12-27
+from GitHub, Zenodo, and the repository. **PBC 1.0 is not released: a row that
+says `pending` names what is missing.** The plan is
+`.agents/plans/816-pbc-1-0-release.md`.
+
+| # | Criterion | State | Evidence, and what is missing |
+|---|---|---|---|
+| 1 | F112 has run and declares the curriculum complete | pending | 116 of 116 core slots have a published lesson ("Curriculum completion audit (F112)" above; pull request #807, open). Missing: the screen-reader pass, the owner's judgement of the explained differences between machines, and the approval of the exact commit. The defect in MD1 is corrected on `main` (#809, pull request #811). |
+| 2 | F160 is closed: every lesson assessed, every accepted finding corrected, a fitting introduction in every lesson | pending | Issue #725, closed on 2026-12-24 with [the evidence of each part](https://github.com/taspinar/physics-by-construction/issues/725#issuecomment-8021490168). The rows deferred there are closed with #784, #788, #796, #798 to #801, and #803, and all 1295 rows of the register are `closed`. The owner [accepted the thirteen groups](https://github.com/taspinar/physics-by-construction/issues/725#issuecomment-7970193401) on 2026-12-23. Missing: the merge of pull request #815, which corrects 114 findings, 23 of them major, of an extra read of 72 lessons made after that acceptance. |
+| 3 | F127 part 2 has the owner's visual acceptance, the mobile presentation included | met | Desktop and tablet: pull request #718, [accepted on 2026-12-12](https://github.com/taspinar/physics-by-construction/issues/675#issuecomment-7640451182). Mobile: pull request #777, [accepted on 2026-12-24](https://github.com/taspinar/physics-by-construction/issues/720#issuecomment-8015203623). |
+| 4 | The documentation shows one current state | pending | Issue #676, closed on 2026-12-24 (pull requests #685, #716, #724, #726, #731, and #780). Missing: #806, since the planning documents still give 60 minutes for the CI job `code`, and the notes that bring the table "PBC 1.0" of `docs/roadmap.md`, dated 2026-12-12, up to date. |
+| 5 | CI on `main` is green without a rerun | pending | Missing: the run of the release commit, which can only be recorded after the merge, in the GitHub release and on #816. For comparison: run 52049187284 on 69ba42eb passed at its first attempt on 2026-12-27. The last failed run is 51847212131 of 2026-12-25, in the check `risk-level`, with the message that #813 explains; its repair is in pull request #815, open. |
+| 6 | The measured datasets are published with a DOI | pending | Four of the project's five datasets have a published Zenodo record, each opened on 2026-12-27: [24578221](https://doi.org/10.5281/zenodo.24578221) (#614), [24622131](https://doi.org/10.5281/zenodo.24622131) (#619), [25084716](https://doi.org/10.5281/zenodo.25084716) (#633), and [25084912](https://doi.org/10.5281/zenodo.25084912) (#644, #699). These include everything the roadmap names for this criterion. Missing: the owner's word on the fifth, `ad3-rlc-pilot` (#508), which is complete in the repository and has no DOI. |
+| 7 | The accessibility audit is completed | pending | The automated checks pass on every run. Missing: the [screen-reader pass](reviews/f112/screen-reader-checklist.md) by a person, and the scripted part that the plan proposes. |
+| 8 | A tag, a release note, and a DOI policy exist | pending | The note is a [draft](releases/1.0.md). Missing: the owner's DOI policy (question 7), and the tag and the GitHub release, which the owner makes. Neither exists for any version. |
+
+| Product | State | Evidence |
+|---|---|---|
+| Autonomous Physics Lab (F145) | usable | #614, closed as complete on 2026-11-29; pull requests #616, #622, and #636 |
+| Scientific Research Workspace (F155) | usable | #619, closed as complete on 2026-11-29; the last part is pull request #641 |
+| System Discovery Lab (F148) | usable | #642, closed as complete on 2026-12-09; the last part is pull request #697. Open and not blocking: #647 and #672 |
+| Scientific Agent Testbench (F151) | usable | #667, closed as complete on 2026-12-10; the last part is pull request #704 |
+
+"Usable" rests on the completion of each Issue, which includes a run in a fresh
+clone or of the starter at its pin, and on the check `starters`, which tests
+the four starters against the current tree and at their pins on every full run.
+Nobody repeated the products' workflows by hand for this record.
+
+### What the MVP audit left open
+
+| Item of the sections above | State |
+|---|---|
+| Screen-reader rows | pending: covered by the one checklist, which replaces them |
+| Reproduce and Contribute published | done: both pages answered with status 200 on 2026-12-27 |
+| No skip link; a weak focus ring in the navigation | done: both exist now, and `check_keyboard_navigation` tests them on every page. No Issue is needed. |
+| Style differences between the lessons | No Issue was found. F160 has since assessed every lesson for its language; the eight differences listed above were not checked again one by one. |
+| CI time over the budget | done: #130 split the job |
+| Cold start: does an agent's run count as a reviewer's? | pending: the owner's answer. #29 was closed on 2026-10-09 without one. The try on a bare Ubuntu system was never completed. |
+| The tag `mvp-v1.0.0` and its release | never made. The 1.0 tag takes its place if the owner agrees. |
+
 ## Release (human)
+
+*Not carried out for the MVP; see "PBC 1.0 (F180)" above. The text is kept as
+it was written.*
 
 After the items above: tag the merge commit (`git tag -a mvp-v1.0.0`) and
 publish a GitHub release whose note lists the eleven lessons, the four

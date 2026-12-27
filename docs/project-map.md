@@ -141,7 +141,8 @@ the website describes the current template.
 | `docs/example.md` | A complete run with a sample project | Template |
 | `docs/evaluation.md` | Review criteria, finding severities, and the testing principle | Template |
 | `docs/deployment.md`, `docs/operations.md` | Deployment and operations of the project | You |
-| `docs/release-readiness.md` | The record of the MVP release checks that CI cannot make | You |
+| `docs/release-readiness.md` | The record of the release checks that CI cannot make: the MVP, the curriculum audit, and PBC 1.0 | You |
+| `docs/releases/` | The release notes, one file per version | You |
 | `docs/coding-agent-workflow.md` | The coding-agent workflow (F141, ADR 010): the specification format of a coding task, the sandbox profile, the budget, the review rubric, what the site verifies, the example task of SA2, and the boundary test of I24; reused by F22 and by the products' guided route; its section 11 holds the profile for Lean, the review rubric for a formal statement, and the security review of F22 | The implementer of F141; you |
 | `docs/products.md` | The current state of the Part B products: the decisions in force from their records (questions 17 to 19 and 21, F140's go, F139's narrower go), the instrument contract, the first protocol of the Autonomous Physics Lab, the starters and their pins, and one section per product; the records themselves are in `docs/products-history/` | You |
 | `docs/verification-audit.md` | The audit of what verification executes and compares, the check identity, `integration`, and local build obligations, with the proposal for the full-run timeout | You |
