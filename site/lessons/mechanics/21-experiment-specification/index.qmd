@@ -138,8 +138,9 @@ source_link(experiment.draw_specification_parts, figure=True)
 ```
 
 Who reads which part of the specification, the question the list raises?
-The arrows say: the route never sees the hypothesis. It cannot steer towards the expected answer, because the expected answer is not
-among the things it is given.
+The arrows say: the choice of the runs never uses the hypothesis. The route
+cannot steer towards the expected answer, because it reads the prediction only
+after the last run, for the verdict.
 
 ### A number without a unit is another experiment
 
