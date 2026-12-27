@@ -1,10 +1,13 @@
 # Screen-reader checklist (F112 and F180)
 
 One pass by a person, for both features (the owner's decision of 2026-12-23).
+It also replaces the screen-reader rows that the MVP audit left open, so no
+page has to be heard twice.
 **Status: not done.** Nothing below is recorded until that person has done it.
 
 ## Before you start
 
+- Wait until the last pull request that changes pages before 1.0 is on the site.
 - Use the published site, <https://taspinar.github.io/physics-by-construction/>,
   and write down the commit that a lesson names under "Setup and commands".
 - VoiceOver with Safari on macOS: Command-F5 turns it on. VO is
@@ -18,7 +21,7 @@ One pass by a person, for both features (the owner's decision of 2026-12-23).
 |---|---|---|---|---|
 | | | | | |
 
-## What to do on every page
+## What to do on every page type
 
 | | Do | It is right when |
 |---|---|---|
@@ -30,7 +33,9 @@ One pass by a person, for both features (the owner's decision of 2026-12-23).
 
 ## The page types
 
-Do A to E, then the task. Write "ok" or the number of a finding.
+Do A to E, then the task. Write "ok" or the number of a finding. The page of the
+Lean lessons is built like that of a method path, and the rendering check is a
+sample page; neither is on the list.
 
 | Page | Task | Result |
 |---|---|---|
@@ -38,6 +43,7 @@ Do A to E, then the task. Write "ok" or the number of a finding.
 | Learning path, `path/` | Open one course, find its third lesson with its level, and go there; find what Previous and Next mean | |
 | A course, `courses/mechanics/` | Say what the course teaches and open its first lesson | |
 | A method path, `courses/reasoning/` | Find which lessons are optional | |
+| Search, in the header of any page | Search for "pendulum", hear the results, and open one | |
 | Glossary, `glossary.html` | Find "standard error" or another term, and the lesson that introduces it | |
 | Evidence, `evidence.html` | Find one claim of a lesson, its type, and its evidence | |
 | How we verify the science, `verify.html` | Name the four kinds of claim, and what is not proven | |
@@ -46,7 +52,11 @@ Do A to E, then the task. Write "ok" or the number of a finding.
 | Contribute, `contribute.html` | Find how to report an error | |
 | About, `about.html` | Find the licences | |
 
-## What to do in every lesson
+## What to do in a lesson
+
+The parts around the text are made by the same template in every lesson. So do
+**everything, A to N, in the first lesson**. In each other lesson do **A, E, and
+G to J**, and what its row asks. E is the whole lesson, read aloud.
 
 | | Do | It is right when |
 |---|---|---|
@@ -80,6 +90,16 @@ names what this lesson has and most others do not.
 | `lessons/mechanics/24-literature-and-evidence-maps/` | Reproducible research | The figure of the ranks, and its table | |
 | `lessons/agents-llm/13-agent-versus-non-agent-baselines/` | Agent evaluation | Comparison tables with many columns | |
 | `lessons/lean/01-proving-what-the-simulation-showed/` | Lean (proposed by the supervisor) | Lean code: are the symbols read, and can you follow a statement? | |
+
+## One question left from the MVP audit
+
+For the owner, no listening needed. The MVP asked for a reviewer who follows the
+Reproduce page from a clean clone. An agent did so on macOS; the try on a bare
+Ubuntu system was never completed. Is the agent's run enough?
+
+| Answer | Date |
+|---|---|
+| | |
 
 ## Findings
 
