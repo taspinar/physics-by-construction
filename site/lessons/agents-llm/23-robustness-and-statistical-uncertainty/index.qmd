@@ -249,7 +249,7 @@ measured live.
 #| label: fig-trial-spread
 #| echo: false
 #| fig-status: simulated
-#| fig-cap: "The held-out error of every trial and of the two baselines over twenty noise seeds, by variant. The agent's trials take only a few values, set by the few distinct claims they submitted; five times the noise spreads the baselines across the tolerance."
+#| fig-cap: "The held-out error of every trial and of the two baselines over twenty noise seeds, by variant. The agent's trials take only a few values, set by the distinct claims they submitted; five times the noise spreads the baselines across the tolerance."
 #| fig-alt: "A strip plot with a logarithmic vertical axis of the relative held-out error, a dashed horizontal line for the tolerance, and three groups: published readings, five times the noise, and failing instrument. In each group, dashes and crosses for twenty runs of each baseline and open circles for the agent's trials. In the middle group the baselines' points spread above and below the line; in the other two they lie below it. The open circles sit at a few repeated heights."
 result.show("fig-trial-spread")
 ```
