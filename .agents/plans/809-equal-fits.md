@@ -3,8 +3,11 @@
 Source: Issue #809 (findings 3 and 4 of the curriculum completion audit F112).
 Read at `main` b62e25b8. Written by the implementing session; no planner ran.
 
-**Level 2**: three lessons, one experiment module, one test file. No claim,
-tolerance, recorded result, or existing check changes.
+**Level 3**, by a trigger (review 01, M1 and M2): the published conclusion of
+MD1's exercise 1 changes from "the grid fails" to undecided, and T2 qualifies
+its assumption on reproducibility. By its paths the change is Level 2: three
+lessons, one experiment module, one test file. No labelled claim, tolerance,
+recorded result, or existing check changes.
 
 Skills: pbc-physics-teaching
 
