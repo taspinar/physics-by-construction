@@ -28,6 +28,7 @@ from pbc.authoring import pages as page_selection
 from pbc.authoring import previews
 from pbc.authoring import selection as selecting
 from pbc.authoring.design import CONTROL_CONTRAST, contrast_ratio
+from pbc.authoring.excerpt import docstring_units
 from pbc.authoring.path import LearningPath
 from pbc.authoring.progress import EXPORT_FILE, STORAGE_KEY
 from pbc.data import REGISTRY_DIR, figure_provenance
@@ -1769,8 +1770,6 @@ _SOURCE_LINKS = """
 }))
 """
 
-_UNIT = re.compile(r"``(\w+)``\s*\(([^()]*)\)")
-
 
 def _lean_region(repository: Path, name: str) -> str | None:
     """Return the text between ``-- ANCHOR: <anchor>`` and
@@ -1955,8 +1954,9 @@ def _signature_problems(signature: dict, source: str, parts: list) -> list[str]:
     """A generated header is one line that names the parameters of the
     function in its source, with the defaults the source writes and the
     units its docstring gives, and stands for the function's header as
-    written, which no part shows (ADR 023 decision 4). Read here from the
-    file, not from ``pbc``."""
+    written, which no part shows (ADR 023 decision 4). The function is read
+    here from the file; what counts as a unit in its docstring is decided by
+    the generator's own reader, so the two cannot differ (Issue #750)."""
     text = signature["text"].strip("\n")
     found = _HEADER.fullmatch(text)
     if found is None:
@@ -1973,7 +1973,7 @@ def _signature_problems(signature: dict, source: str, parts: list) -> list[str]:
         )
     # The units of the docstring, unless the interface table above the
     # excerpt gives them.
-    units = dict(_UNIT.findall(ast.get_docstring(function) or ""))
+    units = docstring_units(ast.get_docstring(function) or "")
     if signature.get("interface"):
         units = {}
     named = [name for _, name, _ in _parameters(function)] + ["return"]

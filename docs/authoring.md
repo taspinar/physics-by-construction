@@ -786,7 +786,8 @@ excerpt(
   a unit symbol (`(N, 3)`, `(T, N)`: items that are each a count or a
   dimension name), and a later parenthesis never
   overrides the first; `pbc.authoring.excerpt.is_unit` decides it, and the
-  generated header reads the units the same way.
+  generated header and the site check of that header read the units the same
+  way.
 - The text of the notes follows the rule of the lesson: say why each shown
   step implements the physics, then the update order, the state variables,
   the units, and how the step fails. Hide helpers that are not the point with
