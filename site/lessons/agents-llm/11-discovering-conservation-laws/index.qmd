@@ -126,7 +126,8 @@ A candidate that is constant on the data it came from may be any of these.
 
 - **An invariant** of the motion, which the build accepts.
 - **An integration artefact.** A symplectic method conserves a *modified*
-  energy exactly, which differs from the true energy by terms in the step
+  energy, exactly for a harmonic oscillator and very nearly for other motions
+  at a small step, which differs from the true energy by terms in the step
   $\Delta t$ (the lesson on Hamiltonian mechanics). On data from such a
   method the modified energy is the better invariant. Change the step, or
   integrate with another method, and it stops being conserved, while the
@@ -152,13 +153,14 @@ excerpt(invariants.judge)
 
 ### Symmetry and conservation
 
-Emmy Noether's theorem ties each continuous symmetry of a system's
-dynamics to a conserved quantity: invariance under shifts in time to the
-energy, under rotations to the angular momentum. Here the direction is
-reversed and nothing assumes the equations. A symmetry is tested on
-trajectories: start the system, start it again from the start turned by an
-angle, and compare the second trajectory with the first one turned. If the
-two agree, the dynamics commutes with the rotation, and an angular momentum
+For a system whose motion follows from an action, as motion under conservative
+forces does, Emmy Noether's theorem ties each continuous symmetry of the
+action to a conserved quantity: invariance under shifts in time to the energy,
+under rotations to the angular momentum. Here the direction is reversed and
+nothing assumes the equations. A symmetry is tested on trajectories: start the
+system, start it again from the start turned by an angle, and compare the
+second trajectory with the first one turned. If the two agree, the dynamics
+commutes with the rotation, and under conservative forces an angular momentum
 should be among the invariants found; if they do not, it should not. The test
 uses two trajectories and no model of the force.
 
@@ -451,8 +453,8 @@ Godunov's flux" evidence="burgers"} The start is a sine wave added to a
 constant field of one. Each value of the field travels at its own speed, the
 field itself, so the faster crest catches up with the slower trough ahead of
 it; the first crossing, where the shock forms, comes after one over the
-steepest descending slope of the start, which for this sine is one over two pi
-times its amplitude: `{python} result["burgers-breaking"]` s.
+size of the steepest descending slope of the start, which for this sine of
+amplitude $A$ is $1/(2\pi A)$: `{python} result["burgers-breaking"]` s.
 
 ```{python}
 #| label: fig-burgers-totals
@@ -587,10 +589,10 @@ two, what is the order of the box's integrator?
 In the table of the agent's verdicts above, the ratio falls by a factor of
 about four when the step is halved: `{python} result["energy-factor"]`. The
 error falls as the square of the step, the order of velocity Verlet,
-which is the box's integrator. A candidate that were wrong would keep its
-ratio as the step falls, as the test oscillator's artefacts keep theirs at
-the reference. A ratio that falls at the order of the method is the error of
-the method on a true invariant.
+which is the box's integrator. The factor alone does not make the candidate
+an invariant: a wrong one could follow it for a while, until its ratio
+stopped falling. The round-off at the reference supplies the rest, where the
+test oscillator's artefacts keep their ratios.
 :::
 :::
 

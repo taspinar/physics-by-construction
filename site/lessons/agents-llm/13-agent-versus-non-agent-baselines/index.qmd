@@ -86,8 +86,8 @@ agent is one the protocol allows.
 
 ## What each comparison measures {#explanation}
 
-Each method differs from the agent in a known way, and the comparison measures
-exactly that difference:
+Each method differs from the agent in known ways, and the comparison measures
+those differences together:
 
 - **Plain model**: it has no probes, so the comparison measures what the
   experiments add to what the model knows.
@@ -97,6 +97,10 @@ exactly that difference:
   measures the same against a regular design.
 - **Grid with sparse identification**: the form of the law is searched for,
   not given, so it measures what the model's knowledge of forms adds.
+
+The two baselines with least squares are also told the form of the law, and
+this agent was not. Their comparisons therefore mix the choice of the settings
+with that knowledge, which the section on prior knowledge below controls.
 
 A comparison is **meaningful** when nothing else differs: the same system, the
 same hidden world, the same held-out settings and tolerance, and the same
@@ -336,13 +340,14 @@ The figure shows the same numbers as the two tables. Read it within one
 system and between markers told the same thing; an error on the floor is a
 claim that equals the hidden value after rounding.
 
-So is the agent with its tools better than simpler methods? These runs do
-not say, in either direction. The evidence is one seed per baseline and one
-model session of the agent for each system and condition. The plain model,
-which could not measure, missed every hidden value, so the experiments found
-them. The baselines with the same allowance recovered every law, and so did
-the agent told the form. Told only the names or nothing, the agent failed on
-the spring: two observed outcomes, not an estimate of what being told the
+So is the agent with its tools better than simpler methods? These runs do not
+say, in either direction. The evidence is one model session of the agent for
+each system and condition, one seed of each baseline on the grid, and twenty
+seeds of least squares at random settings. The plain model, which could not
+measure, missed every hidden value, so the experiments found them. The
+least-squares baselines with the same allowance recovered every law, and so
+did the agent told the form. Told only the names or nothing, the agent failed
+on the spring: two observed outcomes, not an estimate of what being told the
 form is worth. A comparison would need a law whose form is not known in
 advance, or informative settings that a grid or random draws miss, and many
 agent runs per cell.
@@ -398,16 +403,17 @@ Random selection is a better discovery method than the agent.
 
 ::: {.feedback}
 One agent run per system cannot rank the two, and the systems are easy for a
-fit that is told the form of the law. The comparison is fair; the sample is
-too small for a ranking.
+fit that is told the form of the law. The agent was told only the names of
+the parameters, so more runs alone would not make this a comparison of how
+the two choose experiments.
 :::
 :::
 
 ::: {.choice correct="true"}
-On these systems, with the same budget allowed, the baselines recovered every
-law and the agent missed one; the plain model, which could not measure,
-missed all three, so the measurements, not the model's prior, found the
-hidden values.
+On these systems, with the same budget allowed, the least-squares baselines
+recovered every law and the agent missed one; the plain model, which could not
+measure, missed all three, so the measurements, not the model's prior, found
+the hidden values.
 
 ::: {.feedback}
 Right. Each part is a statement about these runs under one judge, and the
