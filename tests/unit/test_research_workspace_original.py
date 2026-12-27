@@ -725,11 +725,11 @@ def test_a_project_evaluated_by_other_code_marks_its_outcomes_exploratory(
 def test_the_docstring_units_are_in_the_name_unit_form():
     """Review 01 MIN2 (#564): a unit stated in a docstring of the track's
     modules belongs to a named quantity, ``name`` (unit), the form part 3's
-    excerpts read (tests/support/site_checks.py ``_UNIT``)."""
+    excerpts read (``pbc.authoring.excerpt._UNIT``)."""
     import ast
     import re
 
-    from support.site_checks import _UNIT
+    from pbc.authoring.excerpt import _UNIT
 
     unit = re.compile(
         r"\(((Hz|kHz|ohm|degrees|V|H|F|SI units)\b[^()]*)\)", re.MULTILINE
