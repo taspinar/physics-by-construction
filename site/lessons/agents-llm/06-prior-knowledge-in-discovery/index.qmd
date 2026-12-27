@@ -111,8 +111,9 @@ and comparing $x/A$ at the same time.
 
 **Where to probe.** A reading at time $t$ constrains the phase $\omega t$. An
 error $\delta\omega$ in the frequency shifts the phase by $t\,\delta\omega$,
-which grows with time. So a reading at a late time constrains $\omega$ more
-than an early one with the same noise, as long as the time is known: from
+which grows with time. So a reading at a late time can constrain $\omega$
+more than an early one with the same noise. It does not at a turning point,
+where $x$ hardly changes with the phase, and its branch must be known: from
 $x/A = \cos(\omega t)$ one gets $\omega t$ only up to the branches of the
 arccosine, and the early readings tell which branch a late one is on. A large
 amplitude makes the relative noise small. The probes allowed run up to a few
