@@ -167,8 +167,8 @@ shorter or longer, and no number of the page depends on it.
 
 ## Findings
 
-A finding that needs a correction gets an Issue of its own. None has been
-created yet; finding 3 needs one.
+A finding that needs a correction gets an Issue of its own. Findings 3 and
+4 have [#809](https://github.com/taspinar/physics-by-construction/issues/809).
 
 1. **The DOI of the GW150914 data ends in a certificate error** (M16).
    `doi.org/10.7935/82H3-HH23` sends the reader to `www.gw-openscience.org`,
@@ -184,8 +184,8 @@ created yet; finding 3 needs one.
    differ by 2 pi / 1.5 s give the same cosine at all three, so two fits have the
    same chi-square, and rounding decides which one `least_squares`
    (`src/pbc/discovery/baselines.py`) keeps. The physics of the text, an alias
-   that the chi-square cannot tell from the truth, is right. Proposed: let the
+   that the chi-square cannot tell from the truth, is right. Issue #809 lets the
    solution show both frequencies with their equal chi-square, so that text and
    table agree on every machine.
-4. **T2 and T5 do not say that another machine draws another sample.** Proposed:
-   one sentence in each, as T0 has, in the same Issue as finding 3.
+4. **T2 and T5 do not say that another machine draws another sample.** Issue
+   #809 adds one sentence to each, as T0 has.
