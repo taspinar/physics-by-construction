@@ -1,8 +1,8 @@
 # Plan 814: the technical leftovers before 1.0
 
-Issue #814, with #813, #723, and the updates of the pull requests #769 and #770. Level 3: `scripts/lib/`, `scripts/*-feature.sh`, `scripts/check-guardrails.sh`, and `.github/workflows` are protected; the triggers are "verification guarantees" and "dependency selection".
+Issue #814, with #813, #723, and the updates of the pull requests #769 and #770. Level 3: `scripts/lib/`, `scripts/*-feature.sh`, `scripts/check-guardrails.sh`, and `.github/workflows` are protected; the triggers are "verification guarantees", "dependency selection", and, for part 4, "changed published scientific claim".
 
-The three parts touch no file in common, so each can be a commit of its own or be taken out by its paths.
+The first three parts touch no file in common, so each can be a commit of its own or be taken out by its paths.
 
 ## Part 1: the fingerprint (#813)
 
@@ -33,8 +33,22 @@ Files: `.github/workflows/ci.yml`, `pyproject.toml`, `uv.lock`.
 - `actions/upload-pages-artifact` 5.0.1, pinned by its commit, compared with the tag of the action's repository.
 - pyyaml 6.0.5, openai 3.74.1, anthropic 2.23.0, ruff 0.17.8, playwright 1.66.1, axe-playwright-python 0.1.10, and the lock file of #770. One more package moves: truststore from 0.10.4 to 0.10.5, because anthropic 2.23.0 requires at least 0.10.5.
 
+## Part 4: corrections from an extra read of 72 lessons
+
+The first reviews of the F160 batches B08 to B11 and of #760 were thin, so their 72 lessons were read again on 2026-12-27, each with its whole page, its module, and the diffs of the merged corrections: 25 by Codex (gpt-6-astra), 47 by Claude Opus. 114 findings (23 major, 91 minor) are in `docs/reviews/f160-register/extra-read-2026-12-27-a.md` and `-b.md`, each with its disposition. Each was checked against the source before the correction, by computation where a number decides.
+
+Files: the pages and experiment modules of those lessons, the docstrings of three Lean files, `src/pbc/agents/design.py` (docstring), and one unit test.
+
+- No experiment, seed, tolerance, or recorded result changes.
+- Four typed claims change: the wording in fluids 07, fluids 10, and Lean 01, and the scope in mechanics 04 (from "any step" to the one step the evidence covers).
+- Two computed numbers change: `yukawa-fall` in astrophysics 02 (513 to 580, divided by the peak the sentence names) and the window durations in agent lesson 10 (samples minus one).
+- Three figures change, in labels only: `fig-arrhenius` (materials 04), `fig-two-sides` (Lean 04), `fig-evaluator-scores` (agent lesson 22).
+- One test of agent lesson 17 asserted a statement that broke the lesson's own rule for observed statements. The statement (from finding SA8-7.2) and its test change together.
+
 ## Checks
 
-The workflow self-tests, ten runs of `tests/risk-level-test.sh`, the tests of the CI workflow, Ruff, the agent clients with the new SDKs, and the browser check. No tier of `./scripts/verify.sh` in the session (the Issue); the supervisor runs the full one.
+The workflow self-tests, ten runs of `tests/risk-level-test.sh`, the tests of the CI workflow, Ruff, the agent clients with the new SDKs, and the browser check. For part 4: the unit tests of the lessons, the source checks of the lessons, and the build of the changed Lean modules. No tier of `./scripts/verify.sh` in the session (the Issue); the supervisor runs the full one.
 
-Skills: none (no visual deliverable; no lesson's teaching changes)
+Part 4 corrects explanations of lessons and labels of three existing figures; it makes no new figure.
+
+Skills: pbc-physics-teaching@7f34987
