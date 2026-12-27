@@ -479,7 +479,7 @@ if [[ "$(printf '%s\n' "$approval_lines" | sed -n 1p)" == "owner" ]]; then
   merge_approval="- required from the project owner, for exactly this commit"
   echo "This feature needs the owner's approval before it is merged:"
   printf '%s\n' "$approval_lines" | sed '1d; s/^/  - /'
-  echo "The pull request can be opened; no script or agent may merge it."
+  echo "The pull request can be opened; only the owner initiates and authorises its merge, possibly through ./scripts/merge-feature.sh $issue."
   echo
 else
   merge_approval="- not required"
@@ -488,7 +488,7 @@ merge_approval+=$'\n'"$(printf '%s\n' "$approval_lines" | sed '1d; s/^/- /')"
 if [[ "$(printf '%s\n' "$approval_lines" | sed -n 1p)" == "owner" ]]; then
   # How the owner gives it (ADR 020 decision 3). No file, flag, comment,
   # record, or statement of an agent counts.
-  merge_approval+=$'\n'"- given only as the owner's identity's approving review of exactly the head of the pull request, which GitHub enforces at the merge (or, until that identity exists, the owner's own word naming the head); ./scripts/merge-feature.sh $issue merges only on GitHub's decision"
+  merge_approval+=$'\n'"- given only as the owner's identity's approving review of exactly the head of the pull request, which GitHub enforces at the merge (or, until that identity exists, the owner's own merge of that head on GitHub); ./scripts/merge-feature.sh $issue merges only on GitHub's decision"
 fi
 if [[ -n "$latest" ]]; then
   merge_approval+=$'\n'"- decided for the reviewed content $(jq -r '.reviewed_tree' "$latest")"

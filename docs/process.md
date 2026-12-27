@@ -402,7 +402,9 @@ Listed, not resolved:
    2026-12-23 replaces that: only the owner initiates and authorises a merge
    (decision B2, Issue #676; requirements decision 45 (d)), and
    `scripts/merge-feature.sh` never merges such a pull request without the
-   identity's approval.
+   identity's approval. The messages of `scripts/merge-feature.sh`,
+   `scripts/finish-feature.sh`, and `scripts/run-feature.sh` state the
+   addendum's rule (Issue #779).
 5. ADR 020 decision 4 triages minor and suggestion findings mechanically per
    finding; `scripts/triage-review.sh` does so only when all findings are
    minor or suggestion.

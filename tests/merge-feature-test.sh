@@ -274,7 +274,8 @@ pr "$repo" CLEAN APPROVED "[$(review owner-login APPROVED "$head")]"
 run_merge "$repo" 12
 expect_refused "$repo" "a protected path before the identity exists" \
   "it changes code-owned paths: scripts/lib/completion.sh" "the owner's identity does not exist yet" \
-  "naming the head $head; no script takes that word as approval"
+  "the owner merges https://github.com/example/project/pull/7 on GitHub, at the head $head; only the owner initiates and authorises a merge"
+if grep -Fq "the agent may merge" "$repo.out"; then fail "the refusal still lets the agent merge by a word in the conversation"; fi
 
 # Another code owner is not the owner's identity: a team member's approval of
 # exactly the head, with GitHub's decision approved, merges nothing.

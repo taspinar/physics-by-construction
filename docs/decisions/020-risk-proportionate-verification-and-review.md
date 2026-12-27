@@ -18,9 +18,9 @@
 
 **Addendum to decision 1 (Issue #676, 2026-12-06):** Accepted on 2026-12-07, merge commit 2028d7e of pull request #685.
 
-**Addendum to decision 1 (Issue #676, 2026-12-23):** Proposed with Issue #676; accepted by the merge of its pull request with the owner's approval of the exact commit.
+**Addendum to decision 1 (Issue #676, 2026-12-23):** Accepted on 2026-12-24, merge commit 721c16d0 of pull request #780.
 
-**Addendum to decisions 2 and 3 (Issue #676, 2026-12-23):** Proposed with Issue #676; accepted by the merge of its pull request with the owner's approval of the exact commit.
+**Addendum to decisions 2 and 3 (Issue #676, 2026-12-23):** Accepted on 2026-12-24, merge commit 721c16d0 of pull request #780.
 
 **Current rules: see [`docs/process.md`](../process.md) (Issue #404,
 2026-11-07); this ADR is the history of the decision.** The text below is
@@ -47,14 +47,16 @@ the merge of its pull request, keeps the descriptive module documentation
 of `docs/modules/` at Level 1 and keeps every decision, boundary,
 interface, and invariant out of it.
 The two addenda of 2026-12-23 (Issue #676, D3b), proposed with that Issue
-and accepted only by the merge of their pull request, add three history
-folders to the protected list (decision 1) and state who merges and what
-*done* means (decisions 2 and 3).
+and accepted on 2026-12-24 by the merge of pull request #780 (merge commit
+721c16d0), add three history folders to the protected list (decision 1) and
+state who merges and what *done* means (decisions 2 and 3).
 Superseded in part: the re-assessment points of decisions 6 and 8 by the notes of 2026-10-21, 2026-10-24, and
 2026-11-04 in ADR 014's status; decision 8's pause of ADR 017 and F113
 stands. The owner's actions of decision 3 (the second identity, the
-code-owners file, the ruleset) are accepted but not yet implemented, so the present practice it
-names continues; `docs/process.md` says where the scripts and this record
+code-owners file, the ruleset) are accepted but not yet implemented. The
+present practice that decision 3 names for that time is replaced by the
+addendum of 2026-12-23 to decisions 2 and 3: only the owner initiates and
+authorises a merge. `docs/process.md` says where the scripts and this record
 differ.
 
 Proposed with the planning of the change cycle

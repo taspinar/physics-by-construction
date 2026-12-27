@@ -8,7 +8,7 @@
 
 **Addendum to decision 8 (Issue #708, 2026-12-09):** Accepted on 2026-12-11, merge commit dae59ca of pull request #713.
 
-**Addendum to decision 2 (Issue #676, 2026-12-23):** Proposed with Issue #676; accepted by the merge of its pull request with the owner's approval of the exact commit.
+**Addendum to decision 2 (Issue #676, 2026-12-23):** Accepted on 2026-12-24, merge commit 721c16d0 of pull request #780.
 
 Proposed with the planning of the change cycle `final-curriculum`;
 accepted when that planning is approved. Supersedes decision 4 of

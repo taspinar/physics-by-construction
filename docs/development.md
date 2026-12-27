@@ -1940,9 +1940,9 @@ including features started before it (ADR 020, Status: the one stated
 exception to the rule that a feature in progress finishes under the
 contracts it started with). Such a feature is reported as protected when it
 touches a path the list added, such as `docs/architecture.md`,
-`scripts/build-site.sh`, or `.agents/skills/`; it is published without an
-agent merge and needs your approval of its diff, and nothing else changes
-for it. No feature is grandfathered by reading the list at its merge base.
+`scripts/build-site.sh`, or `.agents/skills/`; it is published and
+needs your approval of its diff, and nothing else changes for it. No feature
+is grandfathered by reading the list at its merge base.
 
 The rules are always read from the base branch as it is now, never from the
 feature itself, so a feature cannot relax the rules it is checked by; a

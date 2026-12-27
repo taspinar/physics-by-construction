@@ -615,7 +615,7 @@ for level in major breaking; do
     fail "a $level impact did not need the owner's approval"
   approval_of "$repo" | grep -F "classified the impact on the architecture as $level: Because of the marker." >/dev/null ||
     fail "the reason of the reviewer was not recorded for a $level impact"
-  grep -Fq "no script or agent may merge it" "$repo.out" || fail "the needed approval was not announced"
+  grep -Fq "only the owner initiates and authorises its merge, possibly through ./scripts/merge-feature.sh 12." "$repo.out" || fail "the needed approval was not announced"
 done
 
 # The rules on the diff outweigh a reviewer who calls the change minor.
