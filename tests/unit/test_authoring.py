@@ -18,6 +18,7 @@ from pbc.authoring.excerpt import (
     _check_signature,
     _location,
     docstring_lines,
+    docstring_units,
     generated_signature,
     header_lines,
     is_unit,
@@ -614,6 +615,45 @@ def test_generated_signature_keeps_the_units_of_the_interface_table():
     assert units["dt"] == "s"
     # With the table above it, the units are there and the header is short.
     assert beside.signature == "def euler_step(state, acceleration, dt):\n"
+
+
+_UNITS_SOURCE = '''def advance(u0, v0, dt):
+    """Advance ``u0`` (m) and ``v0`` (arrays on the grid) by ``dt`` (s), a
+    step ``dt`` (the same in every call); ``return`` (m)."""
+    return u0 + dt * v0
+'''
+
+
+@pytest.mark.parametrize(
+    ("units", "problems"),
+    [
+        ("  # u0 (m), dt (s), return (m)", []),
+        # A real unit that is missing or wrong is still reported.
+        ("  # u0 (m), return (m)", ["the generated units are not the docstring's"]),
+        (
+            "  # u0 (m), dt (ms), return (m)",
+            ["the generated units are not the docstring's"],
+        ),
+        ("", ["the generated units are not the docstring's"]),
+        # A description shown as a unit is reported.
+        (
+            "  # u0 (m), v0 (arrays on the grid), dt (s), return (m)",
+            ["the generated units are not the docstring's"],
+        ),
+    ],
+    ids=["the-units", "a-unit-left-out", "another-unit", "no-units", "no-unit-shown"],
+)
+def test_the_site_check_reads_the_units_as_the_generator_does(units, problems):
+    # Issue #750: the check took "arrays on the grid" for the unit of ``v0``,
+    # and the last parenthesis after ``dt`` for its unit.
+    from support.site_checks import _signature_problems
+
+    header = f"def advance(u0, v0, dt):{units}\n"
+    shown = {"text": header, "replaces": "1-1"}
+
+    assert _signature_problems(shown, _UNITS_SOURCE, []) == problems
+    generated = generated_signature(_UNITS_SOURCE, docstring_units(_UNITS_SOURCE))
+    assert (generated == header) == (problems == [])
 
 
 def test_generated_signature_keeps_every_kind_of_parameter_and_default():

@@ -708,15 +708,20 @@ def is_unit(text: str) -> bool:
     return _UNIT_LIKE.match(text) is not None and _SHAPE.fullmatch(text) is None
 
 
-def _units(obj: object) -> dict[str, str]:
-    """The unit of each name of ``obj``'s docstring: the text of its first
+def docstring_units(docstring: str) -> dict[str, str]:
+    """The unit of each name of ``docstring``: the text of its first
     ``name`` (unit) whose parenthesis is a unit. A parenthesis that is not
-    one is no unit, and a later one never overrides the first."""
+    one is no unit, and a later one never overrides the first. The site
+    check of a generated header reads the units with it too (Issue #750)."""
     units: dict[str, str] = {}
-    for name, text in _UNIT.findall(inspect.getdoc(obj) or ""):
+    for name, text in _UNIT.findall(docstring):
         if name not in units and is_unit(text):
             units[name] = text
     return units
+
+
+def _units(obj: object) -> dict[str, str]:
+    return docstring_units(inspect.getdoc(obj) or "")
 
 
 def _interface(obj: object, name: str) -> tuple[Parameter, ...]:
