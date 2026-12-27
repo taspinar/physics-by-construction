@@ -1168,6 +1168,8 @@ def outside_counts(
 
 C3_SECONDARY = "C3 k=0.00639297"
 B_HYPOTHESIS = "(b) 1.5 T"
+# F.8's methods and seed sets, as secondary.json names them.
+SECONDARY_SETS = ("SS confirmatory", "MS5 confirmatory", "MS5 exploratory")
 
 
 def compute_secondary(ctx: Context) -> dict[str, Any]:
@@ -1264,7 +1266,34 @@ def compute_secondary(ctx: Context) -> dict[str, Any]:
         m: v["D_truth"] / t_f4 for m, v in _part1_couplings(ctx).items()
     }
     write_json(ctx.work / "secondary.json", report)
-    return _checked({}, reasons)
+    return _checked(secondary_summary(report), reasons)
+
+
+def secondary_summary(report: Mapping[str, Any]) -> dict[str, Any]:
+    """The manifest's summary of ``secondary.json`` (Issue #672), per method
+    and seed set that was computed: C3 at k = 0.0064 with its counts and its
+    verdict, the p value and the verdict of the comparison's hypothesis, and
+    how many of the other controls and U1 passed, failed, or have no
+    criterion to pass (``passed`` null: C3 between its bands)."""
+    summary: dict[str, Any] = {}
+    for name in SECONDARY_SETS:
+        found = report[name]
+        if "not_computed" in found:
+            continue
+        c3, hypothesis = found["C3 at k = 0.0064"], found["hypothesis"]
+        verdicts = [c["passed"] for c in found["controls"]]
+        summary[name] = {
+            "C3 at k = 0.0064": None
+            if c3 is None
+            else {k: c3.get(k) for k in ("counts", "passed")},
+            "hypothesis": {k: hypothesis.get(k) for k in ("p", "supported")},
+            "controls": {
+                "passed": verdicts.count(True),
+                "failed": verdicts.count(False),
+                "no_criterion": verdicts.count(None),
+            },
+        }
+    return summary
 
 
 # -- F.9 (ii): the processor environments ----------------------------------------------
