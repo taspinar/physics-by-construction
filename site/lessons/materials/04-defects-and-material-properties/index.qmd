@@ -106,8 +106,8 @@ c_v = \frac{n}{N} = \frac{\mathrm e^{-E_f/k_BT}}{1 + \mathrm e^{-E_f/k_BT}}
 $$
 :::
 
-A perfect crystal is not the state of lowest free energy at any temperature
-above zero: the first vacancies lower $G$ because they add more entropy
+A perfect crystal of $N$ sites is not the state of lowest free energy once
+$N\mathrm e^{-E_f/k_BT}$ exceeds one: the first vacancies lower $G$ because they add more entropy
 than energy. Without Stirling's approximation, the step from $n$ to $n + 1$
 vacancies changes $G$ by exactly
 
@@ -405,8 +405,8 @@ standard error and smaller than the markers. The atoms' points combine the
 measured $f$ and $D_v$ with the closed-form $c_v$, which no simulation here
 measures.
 
-A crystal holds vacancies at any
-temperature above zero because the first ones add more configurational
+A crystal holds vacancies at every temperature at which
+$N\mathrm e^{-E_f/k_BT}$ is far above one, because the first ones add more configurational
 entropy than they cost in energy: the minimum of the free energy puts their
 fraction near $\mathrm e^{-E_f/k_BT}$. And an atom of the crystal moves only
 by trading places with a vacancy beside it, so it diffuses far more slowly

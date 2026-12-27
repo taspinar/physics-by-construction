@@ -377,7 +377,7 @@ def draw_arrhenius(ds, errors, f) -> Figure:
             color=FIGURE_COLOURS[0],
             linestyle="-",
             linewidth=LINE["model"],
-            label="vacancy, $\\Gamma a^2$\n(slope $-E_m/k_B$)",
+            label="vacancy, $\\Gamma a^2$\n($\\ln D$ against $1/T$: slope $-E_m/k_B$)",
         )
         ax.errorbar(
             x,
@@ -394,7 +394,8 @@ def draw_arrhenius(ds, errors, f) -> Figure:
             color=FIGURE_COLOURS[1],
             linestyle="--",
             linewidth=LINE["model"],
-            label="atoms, $f c_v\\Gamma a^2$\n(slope $-(E_f + E_m)/k_B$)",
+            label="atoms, $f c_v\\Gamma a^2$\n"
+            "($\\ln D$ against $1/T$: slope $-(E_f + E_m)/k_B$)",
         )
         ax.plot(
             x,

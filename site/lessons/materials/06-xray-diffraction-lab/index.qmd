@@ -361,8 +361,10 @@ If the instrument were perfect, every row of the table would give the same
 $a$. They do not: the lowest reflection gives
 `{python} result["a-first"]` Å, the highest `{python} result["a-last"]` Å,
 `{python} result["a-drift-ppm"]` ppm apart, far more than the standard
-errors of the positions allow. The drift with the angle is the signature of
-errors that vanish at $\theta = 90°$, and the extrapolation removes them:
+errors of the positions allow. The first reflections carry the largest misfit of the symmetric
+profile; from $(200)$ on, $a$ rises steadily with the angle. That drift is the
+signature of errors that vanish at $\theta = 90°$, and the extrapolation
+removes it:
 
 ```{python}
 #| label: fig-extrapolation
