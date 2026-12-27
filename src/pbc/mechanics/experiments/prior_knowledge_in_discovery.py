@@ -31,7 +31,17 @@ from pbc.agents.display import AllowlistDisplay, RunDisplay
 from pbc.agents.loop import MAX_CALLS_PER_MESSAGE
 from pbc.authoring import FIGURE_COLOURS, diagrams
 from pbc.authoring.repository import REPOSITORY_ROOT
-from pbc.discovery import comparison, environment_allowlist, run_baselines, towing_tank
+from pbc.data.fit import FitResult, fit_curve
+from pbc.discovery import (
+    Environment,
+    comparison,
+    environment_allowlist,
+    grid_probe,
+    random_probe,
+    run_baselines,
+    towing_tank,
+)
+from pbc.discovery.baselines import Dataset
 from pbc.discovery.force_lab import (
     BUDGET,
     MAX_STEPS,
@@ -60,6 +70,7 @@ from pbc.discovery.towing_tank import (
 )
 from pbc.experiment import Experiment, main
 from pbc.figure_language import figsize, figure_style, finish
+from pbc.number_format import formatted
 
 # The live runs of the lesson: a model, its key, and the extra openai.
 LIVE = "pbc.discovery.force_lab prior-full prior-partial prior-none"
@@ -242,32 +253,93 @@ def draw_condition_errors(scores, own) -> Figure:
     return finish(fig)
 
 
+def equal_fits(world: Environment, data: Dataset) -> list[FitResult]:
+    """Every fit of the spring's motion to ``data`` that shares the lowest
+    chi-square, by increasing frequency: the baseline's search from each of
+    its starts, keeping all the best fits instead of one."""
+    amplitude = np.array([s["amplitude"] for s in data.settings])
+    time = np.array([s["time"] for s in data.settings])
+    (omega,) = world.claim
+    fits = [
+        fit_curve(
+            lambda t, w: amplitude * np.cos(w * t),
+            time,
+            data.values,
+            start,
+            sigma=data.sigma,
+            names=("omega",),
+            bounds=([omega.low], [omega.high]),
+        )
+        for start in world.starts
+    ]
+    lowest = min(f.chi2 for f in fits)
+    # Equal within rounding; two starts may lead to the same frequency.
+    best = [f for f in fits if np.isclose(f.chi2, lowest, rtol=1e-6, atol=0.0)]
+    distinct = {round(f.value("omega"), 4): f for f in best}
+    return [distinct[w] for w in sorted(distinct)]
+
+
 def the_agents_budget(experiment: Experiment, probes_used: int) -> None:
     """Exercise 1: the baselines on the same spring with the agents' number
-    of probes; record the table."""
+    of probes; record the table, and the fits the grid's readings cannot
+    choose between."""
     small = replace(PROTOCOLS[PROTOCOL], budget=probes_used)
     results = run_baselines(small.make(SEED), SEED)
-    experiment.table(
-        "small-budget",
-        [
-            (
-                r.name,
-                r.probes,
-                r.held_out_error,
+    world = small.make(SEED)
+    grid = grid_probe(world)
+    fits = {
+        "grid + least squares": equal_fits(world, grid),
+        "random + least squares": equal_fits(world, random_probe(world, SEED)),
+    }
+
+    # Rounding decides which of several equal fits a baseline keeps, so the
+    # outcome of such a baseline is not a result and is not printed as one.
+    rows = []
+    for r in results:
+        tied = len(fits.get(r.name, ()))
+        if tied > 1:
+            row = ("undecided", "undecided", f"{tied} frequencies fit equally well")
+        else:
+            row = (
+                formatted(r.held_out_error, ".3g"),
                 "yes" if r.success and r.held_out_error <= TOLERANCE else "no",
                 r.reason or "fit consistent with the noise",
             )
-            for r in results
-        ],
+        rows.append((r.name, r.probes, *row))
+    experiment.table(
+        "small-budget",
+        rows,
         [
             ("method", "", ""),
             ("probes", "", "d"),
-            ("held-out error", "", ".3g"),
+            ("held-out error", "", "s"),
             ("recovered", "", ""),
             ("note", "", ""),
         ],
         "The baselines on the same spring with the agents' number of probes.",
     )
+
+    equal = fits["grid + least squares"]
+    errors = [world.held_out_error({"omega": f.value("omega")}) for f in equal]
+    experiment.table(
+        "equal-fits",
+        [
+            (f.value("omega"), f.chi2, f.dof, e, "yes" if e <= TOLERANCE else "no")
+            for f, e in zip(equal, errors, strict=True)
+        ],
+        [
+            ("fitted omega", "rad/s", ".4g"),
+            ("chi-square", "", ".4g"),
+            ("degrees of freedom", "", "d"),
+            ("held-out error", "", ".3g"),
+            ("within the tolerance", "", ""),
+        ],
+        "The fits to the grid's readings that share the lowest chi-square, from"
+        " the starts of the baseline.",
+    )
+    step = float(np.diff(np.unique([s["time"] for s in grid.settings])).max())
+    experiment.number("grid-step", step, "g")
+    experiment.number("alias-step", 2 * np.pi / step, ".3g")
 
 
 def phase_shift(experiment: Experiment, scores, fits) -> None:
