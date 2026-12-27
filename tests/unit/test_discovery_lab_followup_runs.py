@@ -719,6 +719,29 @@ def every_part_on_a_small_case(tmp_path, monkeypatch):
         assert "passed" in found["C3 at k = 0.0064"], name
         assert found["hypothesis"] is not None, name
         assert [c["key"] for c in found["controls"]] == ["C2a"], name
+    # Issue #672: the manifest's summary holds the values of secondary.json
+    recorded_ = {p["part"]: p for p in manifest_of(results)["parts"]}["secondary"]
+    assert set(recorded_["summary"]) == {
+        "SS confirmatory",
+        "MS5 confirmatory",
+        "MS5 exploratory",
+    }
+    for name, shown in recorded_["summary"].items():
+        found = secondary[name]
+        c3_found, c2a = found["C3 at k = 0.0064"], found["controls"][0]
+        assert shown["C3 at k = 0.0064"] == {
+            "counts": c3_found["counts"],
+            "passed": c3_found["passed"],
+        }, name
+        assert shown["hypothesis"] == {
+            "p": found["hypothesis"]["p"],
+            "supported": found["hypothesis"]["supported"],
+        }, name
+        assert shown["controls"] == {
+            "passed": int(c2a["passed"] is True),
+            "failed": int(c2a["passed"] is False),
+            "no_criterion": int(c2a["passed"] is None),
+        }, name
     assert set(secondary["multiples_of_ms5_T_at_part_1s_couplings"]) == {
         "0.5",
         "1.5",
@@ -1182,6 +1205,43 @@ def test_primary_and_secondary_refuse_a_failed_or_incomplete_source(
     assert secondary["SS confirmatory"]["not_computed"]
     assert secondary["MS5 confirmatory"]["not_computed"]
     assert "not_computed" not in secondary["MS5 exploratory"]
+    assert list(parts["secondary"]["summary"]) == ["MS5 exploratory"]
+
+
+def test_the_summary_of_the_registered_secondary_results():
+    """What a manifest would say of the committed ``secondary.json`` (Issue
+    #672): C3 at k = 0.0064 fails and the hypothesis is not supported in all
+    three sets. The file is read, nothing is computed or written."""
+    path = REGISTERED.parent / "followup-647/secondary.json"
+    summary = followup_runs.secondary_summary(json.loads(path.read_text()))
+    shown = {
+        name: (
+            s["C3 at k = 0.0064"]["counts"]["decided F4"],
+            s["C3 at k = 0.0064"]["passed"],
+            round(s["hypothesis"]["p"], 3),
+            s["hypothesis"]["supported"],
+            s["controls"],
+        )
+        for name, s in summary.items()
+    }
+    ms5 = {"passed": 20, "failed": 3, "no_criterion": 1}
+    assert shown == {
+        "SS confirmatory": (
+            31,
+            False,
+            0.999,
+            False,
+            {"passed": 23, "failed": 0, "no_criterion": 1},
+        ),
+        "MS5 confirmatory": (31, False, 0.066, False, ms5),
+        "MS5 exploratory": (
+            26,
+            False,
+            0.155,
+            False,
+            {"passed": 21, "failed": 2, "no_criterion": 1},
+        ),
+    }
 
 
 def test_the_primary_reads_exactly_the_21_f4_truth_runs():
