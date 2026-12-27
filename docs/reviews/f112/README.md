@@ -89,7 +89,8 @@ courses, the four method paths, and the Lean lessons are each one unbroken
 stretch in the order of the curriculum. All 150 pages that the history of
 `main` ever added under `site/` are pages of that site, and on 2026-12-27 each
 of the 150 addresses answered with status 200 on the published site. The walk
-of the audited commit's own site is **pending**: CI had not built it.
+of the audited commit's own site gives the same result: 127 lessons, unbroken
+sequences, 150 of 150 addresses present ([navigation.json](navigation.json)).
 
 ## The labs
 
@@ -105,8 +106,27 @@ answered, with one exception, finding 1.
 `tools/audit/reproduce_lessons.py` clones the audited commit from GitHub,
 sets up its own environments and Lean packages, and compares each lesson with
 the site CI built for that commit on Linux. Its docstring defines the four
-classes. They are never added together. **The run over all 127 lessons and the
-fourteen in detail are pending.**
+classes. They are never added together. The run of 2026-12-27 compared all 127
+lessons of b62e25b8 on macOS (arm64) with the site of CI run 52000805604
+(Linux, x86-64). The record is [reproduction.json](reproduction.json).
+
+| Class | All 127 | The fourteen in detail |
+|---|---|---|
+| Identical, byte for byte | 0 | 0 |
+| Every number equal at the precision shown, other bytes | 112 | 12 |
+| A difference beyond that | 15 | 2 (AST1, MAT2) |
+| Failed | 0 | 0 |
+
+**So the criterion "the sampled reproductions byte-identical at displayed
+precision" holds for twelve of the fourteen, not for all.** The fifteen, by kind
+(Mac first, the published site second):
+
+| Kind | Lessons | What differs |
+|---|---|---|
+| Compression only | SA4 | The frames of the clip viewer are other PNG files with the same pixels. The tool compares the files, so it counts them as a difference. |
+| Rounding, or a quantity of the size of round-off | MD7, MAT2, AE6, M10, M16, W3, MD10, and the Lean lesson `collision-momentum-proved` | Residuals near 1e-16; the last digit shown (MAT2 0.999 and 1.000, W3 40.3991 and 40.3990); the sixteenth digit of a number printed in full (AE6); the error of a second difference at a step that is too small (M10); the fifth decimal of a widget's curve (M16); two chi-squares of a refit (MD10: 274,936 and 274,944; 1,978 and 1,971). No statement of a page depends on them. |
+| A chaotic motion | M9, AST1, T0, T2, T5 | Rounding grows until the run is another sample of the same system: the exponent of M9 after 50 s is 1.36 and 1.16, the moment ratio of T0 1.987 and 1.976. The prose beside these numbers was read on the published pages: every check passes on both machines and every statement holds. M9, AST1, and T0 tell the reader that rounding changes the run; T2 and T5 do not say that another machine prints other numbers. |
+| **Another outcome** | **MD1** | Finding 3: the published table contradicts the text below it. |
 
 The fourteen, with the reason for each, are `DETAILED` in that file: M5, T8,
 W5, EM8, FL3, Q1, AST1, and MAT2 for the courses; SA5, MD4, RR4, and AE5 for
@@ -148,7 +168,7 @@ shorter or longer, and no number of the page depends on it.
 ## Findings
 
 A finding that needs a correction gets an Issue of its own. None has been
-created yet; the supervisor decides on them.
+created yet; finding 3 needs one.
 
 1. **The DOI of the GW150914 data ends in a certificate error** (M16).
    `doi.org/10.7935/82H3-HH23` sends the reader to `www.gw-openscience.org`,
@@ -156,3 +176,16 @@ created yet; the supervisor decides on them.
    The source address on the card, `gwosc.org/events/GW150914/`, works.
    Proposed: nothing on the page; look again before the release.
 2. **AI8 and R5 have no lesson**, by decisions 42 and 45. No Issue is needed.
+3. **MD1, exercise 1: the published table contradicts its text.** The solution
+   says that with eight probes "the grid fails". The table on the published site
+   says that the grid recovers the law (held-out error 0.00419, "yes"); on macOS
+   it fails (0.773, "no"), as the text says. The cause: the grid of eight probes
+   measures at the times 0, 1.5, and 3 s only. Two angular frequencies that
+   differ by 2 pi / 1.5 s give the same cosine at all three, so two fits have the
+   same chi-square, and rounding decides which one `least_squares`
+   (`src/pbc/discovery/baselines.py`) keeps. The physics of the text, an alias
+   that the chi-square cannot tell from the truth, is right. Proposed: let the
+   solution show both frequencies with their equal chi-square, so that text and
+   table agree on every machine.
+4. **T2 and T5 do not say that another machine draws another sample.** Proposed:
+   one sentence in each, as T0 has, in the same Issue as finding 3.

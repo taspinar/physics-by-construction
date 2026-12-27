@@ -853,7 +853,7 @@ sources. The evidence is in
 
 **Status: the slots are classified; the audit is not finished.** The table
 declares that every slot has a lesson. It says nothing about the parts that
-are still pending below.
+are still pending below, or about the open finding on MD1.
 
 <!-- generated: curriculum-completion -->
 **The reference curriculum is complete and fully published: every core slot has a published lesson.**
@@ -882,18 +882,19 @@ Audited commit: `b62e25b81adc2b03f522090728f672749dcb1959`; the sources are thos
 | The seven enhancements | Six are in a lesson. That of R5 is not; it is optional and outside 1.0. |
 | The sixteen labs | Each shows a data card with a go, a licence, and a dossier, and has a claim that rests on it. The sources answered on 2026-12-27, except the DOI of the GW150914 data, which ends at the provider in a certificate error. |
 | Levels of AST7, AST9, D1, FL7, MAT6 (#785, Y7) | Keep level 2, with a reason for each. EM7 is level 3 since #792. |
-| Navigation and addresses | On the site of 86d70c40: Next and Previous pass through all 127 lessons in the order of the curriculum, and all 150 pages ever added are there. **Pending** on the site of the audited commit. |
-| Reproduction of the 127 lessons on another machine | **Pending.** Tried on three lessons of 86d70c40, see below. |
-| Fourteen lessons in detail | **Pending.** Tried on one of them. |
-| The complete CI run of the audited commit | **Pending**: run 52000805604 had not started its jobs. |
+| Navigation and addresses | On the site of the audited commit: Next and Previous pass through all 127 lessons in the order of the curriculum, and all 150 pages ever added are there ([record](reviews/f112/navigation.json)). |
+| Reproduction of the 127 lessons on another machine | Run on 2026-12-27, macOS (arm64) against CI's Linux (x86-64): 112 with every number equal at the precision shown, 15 with a difference, 0 failed, 0 identical byte for byte. **One of the fifteen is a defect of the page (MD1); its correction is open.** See below. |
+| Fourteen lessons in detail | 12 with every number equal, 2 with a difference (AST1: a chaotic motion; MAT2: the last digit shown). **Pending**: the owner's judgement whether explained differences satisfy the criterion. |
+| The complete CI run of the audited commit | Run 52000805604, completed with success on 2026-12-26 (UTC). |
 | Screen reader | **Pending**: a person carries out the [checklist](reviews/f112/screen-reader-checklist.md), once for F112 and F180. |
 
-The trial reproduced M15, FL7, and L1 on macOS (arm64) and compared them with
-the site CI built on Linux (x86-64). No lesson was identical byte for byte. In
-all three every number was equal at the precision the page shows. The
-differences were the file name of the stylesheet, the compression of the
-figures, and at most 394 pixels in a figure. These are three lessons and not
-the audit's result.
+Of the fifteen lessons with a difference, one differs only in the compression
+of its pictures, eight by rounding, and five because the motion is chaotic, so
+that rounding makes another run of the same system; the statements of these
+fourteen pages hold on both machines. In the fifteenth, MD1, the outcome of a
+fit changes: the published table of exercise 1 contradicts the text below it.
+The kinds, the cause, and the proposed corrections are in
+[`docs/reviews/f112/README.md`](reviews/f112/README.md#reproduction-on-another-machine).
 
 ## Release (human)
 

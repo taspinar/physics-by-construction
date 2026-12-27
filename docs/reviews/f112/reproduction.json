@@ -1,0 +1,4794 @@
+{
+ "commit": "b62e25b81adc2b03f522090728f672749dcb1959",
+ "ci_run": "52000805604",
+ "every_lesson": {
+  "lessons": 127,
+  "classes": {
+   "identical": 0,
+   "equal-at-precision": 112,
+   "differs": 15,
+   "failed": 0
+  },
+  "html": {
+   "other": 13,
+   "stylesheet-name": 114
+  },
+  "files_with_other_bytes": 349,
+  "pictures_with_other_pixels": 77,
+  "largest_step_of_a_pixel": 255
+ },
+ "without_a_record": [],
+ "in_detail": {
+  "lessons": 14,
+  "classes": {
+   "identical": 0,
+   "equal-at-precision": 12,
+   "differs": 2,
+   "failed": 0
+  },
+  "html": {},
+  "files_with_other_bytes": 47,
+  "pictures_with_other_pixels": 12,
+  "largest_step_of_a_pixel": 255
+ },
+ "records": [
+  {
+   "lesson": "particles-in-a-box",
+   "slot": "T0",
+   "machine": "Darwin 24.6.0 arm64",
+   "class": "differs",
+   "html": "other",
+   "files_with_other_bytes": [
+    {
+     "file": "index_files/figure-html/fig-relaxation-output-1.png",
+     "pixels": 514524,
+     "pixels_that_differ": 7313,
+     "largest_step": 255
+    },
+    {
+     "file": "index_files/figure-html/fig-speeds-output-1.png",
+     "pixels": 514524,
+     "pixels_that_differ": 7546,
+     "largest_step": 255
+    }
+   ],
+   "widgets": {},
+   "problems": [
+    "the text differs: 1.98 | 1.99",
+    "the text differs: 1.987 | 1.976",
+    "the text differs: 0.019 | 0.016",
+    "the text differs: -0.013 | -0.024",
+    "the text differs: 0.093 | 0.080",
+    "the text differs: 1.056 | 1.053",
+    "the text differs: 0.003 | 0.002",
+    "the text differs: -0.007 | -0.010",
+    "the text differs: 0.027 | 0.022",
+    "the text differs: 1.056 | 1.053",
+    "the text differs: 0.003 | 0.002",
+    "the text differs: +0.056 | +0.053",
+    "the text differs: 0.027 | 0.022",
+    "the text differs: 1.987 | 1.976",
+    "the text differs: 0.019 | 0.016",
+    "the text differs: 0.093 | 0.080",
+    "the text differs: 1.056 | 1.053",
+    "the text differs: 0.007 | 0.010",
+    "the text differs: 0.027. | 0.022.",
+    "the text differs: 0.056, | 0.053,",
+    "the number ratio-mean = '1.987' is not on the page",
+    "the number ratio-error = '0.019' is not on the page",
+    "the number ratio-tolerance = '0.093' is not on the page",
+    "the number pressure-mean = '1.056' is not on the page",
+    "the number pressure-tolerance = '0.027' is not on the page",
+    "the number ideal-difference = '0.056' is not on the page",
+    "the number ideal-tolerance = '0.027' is not on the page",
+    "the number another-difference = '0.01' is not on the page",
+    "the number another-tolerance = '0.24' is not on the page",
+    "the number pressure-difference = '0.007' is not at its place on the page ('a difference of … within the tolerance')",
+    "the cells of the table relaxation-history differ from the page's",
+    "the cells of the table kinetic-theory-check differ from the page's",
+    "the cells of the table denser-gas differ from the page's",
+    "the cells of the table another-start differ from the page's"
+   ],
+   "seconds": {
+    "render": 58.8,
+    "experiment": 38.9
+   }
+  },
+  {
+   "lesson": "agent-experiment",
+   "slot": "SA5",
+   "machine": "Darwin 24.6.0 arm64",
+   "class": "equal-at-precision",
+   "html": "stylesheet-name",
+   "files_with_other_bytes": [
+    {
+     "file": "index_files/figure-html/fig-agent-evidence-output-1.png",
+     "pixels": 584098,
+     "pixels_that_differ": 0,
+     "largest_step": 0
+    },
+    {
+     "file": "index_files/figure-html/fig-bounded-protocol-output-1.png",
+     "pixels": 328656,
+     "pixels_that_differ": 0,
+     "largest_step": 0
+    },
+    {
+     "file": "index_files/figure-html/fig-replay-check-output-1.png",
+     "pixels": 633072,
+     "pixels_that_differ": 192,
+     "largest_step": 1
+    },
+    {
+     "file": "index_files/figure-html/fig-tool-flow-output-1.png",
+     "pixels": 598455,
+     "pixels_that_differ": 0,
+     "largest_step": 0
+    },
+    {
+     "file": "index_files/figure-html/fig-two-routes-output-1.png",
+     "pixels": 952193,
+     "pixels_that_differ": 0,
+     "largest_step": 0
+    }
+   ],
+   "widgets": {},
+   "problems": [],
+   "seconds": {
+    "render": 19.3,
+    "experiment": 3.9
+   }
+  },
+  {
+   "lesson": "counterexample-hunter",
+   "slot": "SA7",
+   "machine": "Darwin 24.6.0 arm64",
+   "class": "equal-at-precision",
+   "html": "stylesheet-name",
+   "files_with_other_bytes": [
+    {
+     "file": "index_files/figure-html/fig-constraint-witnesses-output-1.png",
+     "pixels": 961609,
+     "pixels_that_differ": 0,
+     "largest_step": 0
+    },
+    {
+     "file": "index_files/figure-html/fig-hunt-output-1.png",
+     "pixels": 514524,
+     "pixels_that_differ": 0,
+     "largest_step": 0
+    }
+   ],
+   "widgets": {},
+   "problems": [],
+   "seconds": {
+    "render": 19.3,
+    "experiment": 4.3
+   }
+  },
+  {
+   "lesson": "scientific-review",
+   "slot": "RR5",
+   "machine": "Darwin 24.6.0 arm64",
+   "class": "equal-at-precision",
+   "html": "stylesheet-name",
+   "files_with_other_bytes": [
+    {
+     "file": "index_files/figure-html/fig-investigation-roles-output-1.png",
+     "pixels": 1080824,
+     "pixels_that_differ": 0,
+     "largest_step": 0
+    },
+    {
+     "file": "index_files/figure-html/fig-review-evidence-output-1.png",
+     "pixels": 584098,
+     "pixels_that_differ": 0,
+     "largest_step": 0
+    }
+   ],
+   "widgets": {},
+   "problems": [],
+   "seconds": {
+    "render": 18.2,
+    "experiment": 3.5
+   }
+  },
+  {
+   "lesson": "experimental-design-agent",
+   "slot": "MD8",
+   "machine": "Darwin 24.6.0 arm64",
+   "class": "equal-at-precision",
+   "html": "stylesheet-name",
+   "files_with_other_bytes": [
+    {
+     "file": "index_files/figure-html/fig-design-output-1.png",
+     "pixels": 621312,
+     "pixels_that_differ": 0,
+     "largest_step": 0
+    },
+    {
+     "file": "index_files/figure-html/fig-strategies-output-1.png",
+     "pixels": 514524,
+     "pixels_that_differ": 0,
+     "largest_step": 0
+    }
+   ],
+   "widgets": {},
+   "problems": [],
+   "seconds": {
+    "render": 18.4,
+    "experiment": 3.5
+   }
+  },
+  {
+   "lesson": "black-box-force-law",
+   "slot": "D1",
+   "machine": "Darwin 24.6.0 arm64",
+   "class": "equal-at-precision",
+   "html": "stylesheet-name",
+   "files_with_other_bytes": [
+    {
+     "file": "index_files/figure-html/fig-force-probes-output-1.png",
+     "pixels": 658526,
+     "pixels_that_differ": 328,
+     "largest_step": 2
+    }
+   ],
+   "widgets": {},
+   "problems": [],
+   "seconds": {
+    "render": 16.1,
+    "experiment": 2.1
+   }
+  },
+  {
+   "lesson": "prior-knowledge-in-discovery",
+   "slot": "MD1",
+   "machine": "Darwin 24.6.0 arm64",
+   "class": "differs",
+   "html": "other",
+   "files_with_other_bytes": [
+    {
+     "file": "index_files/figure-html/fig-condition-errors-output-1.png",
+     "pixels": 621312,
+     "pixels_that_differ": 0,
+     "largest_step": 0
+    },
+    {
+     "file": "index_files/figure-html/fig-tank-boundary-output-1.png",
+     "pixels": 533426,
+     "pixels_that_differ": 0,
+     "largest_step": 0
+    },
+    {
+     "file": "index_files/figure-html/fig-tank-conditions-output-1.png",
+     "pixels": 621312,
+     "pixels_that_differ": 0,
+     "largest_step": 0
+    }
+   ],
+   "widgets": {},
+   "problems": [
+    "the text differs: 0.773 | 0.00419",
+    "the text differs: no | yes",
+    "the cells of the table small-budget differ from the page's"
+   ],
+   "seconds": {
+    "render": 17.7,
+    "experiment": 2.3
+   }
+  },
+  {
+   "lesson": "modified-force-law",
+   "slot": "D3",
+   "machine": "Darwin 24.6.0 arm64",
+   "class": "equal-at-precision",
+   "html": "stylesheet-name",
+   "files_with_other_bytes": [
+    {
+     "file": "index_files/figure-html/fig-unlearning-output-1.png",
+     "pixels": 658526,
+     "pixels_that_differ": 0,
+     "largest_step": 0
+    }
+   ],
+   "widgets": {},
+   "problems": [],
+   "seconds": {
+    "render": 16.3,
+    "experiment": 1.9
+   }
+  },
+  {
+   "lesson": "symbolic-regression",
+   "slot": "MD3",
+   "machine": "Darwin 24.6.0 arm64",
+   "class": "equal-at-precision",
+   "html": "stylesheet-name",
+   "files_with_other_bytes": [
+    {
+     "file": "index_files/figure-html/fig-grammars-output-1.png",
+     "pixels": 819456,
+     "pixels_that_differ": 0,
+     "largest_step": 0
+    },
+    {
+     "file": "index_files/figure-html/fig-noise-sweep-output-1.png",
+     "pixels": 621312,
+     "pixels_that_differ": 0,
+     "largest_step": 0
+    },
+    {
+     "file": "index_files/figure-html/fig-pareto-output-1.png",
+     "pixels": 621312,
+     "pixels_that_differ": 0,
+     "largest_step": 0
+    }
+   ],
+   "widgets": {},
+   "problems": [],
+   "seconds": {
+    "render": 24.8,
+    "experiment": 9.0
+   }
+  },
+  {
+   "lesson": "discovering-differential-equations",
+   "slot": "MD4",
+   "machine": "Darwin 24.6.0 arm64",
+   "class": "equal-at-precision",
+   "html": "stylesheet-name",
+   "files_with_other_bytes": [
+    {
+     "file": "index_files/figure-html/fig-held-out-output-1.png",
+     "pixels": 845405,
+     "pixels_that_differ": 0,
+     "largest_step": 0
+    },
+    {
+     "file": "index_files/figure-html/fig-missing-state-output-1.png",
+     "pixels": 621312,
+     "pixels_that_differ": 0,
+     "largest_step": 0
+    },
+    {
+     "file": "index_files/figure-html/fig-singular-values-output-1.png",
+     "pixels": 584098,
+     "pixels_that_differ": 0,
+     "largest_step": 0
+    }
+   ],
+   "widgets": {},
+   "problems": [],
+   "seconds": {
+    "render": 20.2,
+    "experiment": 4.9
+   }
+  },
+  {
+   "lesson": "equations-from-noisy-trajectories",
+   "slot": "D14",
+   "machine": "Darwin 24.6.0 arm64",
+   "class": "equal-at-precision",
+   "html": "stylesheet-name",
+   "files_with_other_bytes": [
+    {
+     "file": "index_files/figure-html/fig-step-errors-output-1.png",
+     "pixels": 695740,
+     "pixels_that_differ": 6,
+     "largest_step": 1
+    },
+    {
+     "file": "index_files/figure-html/fig-sweep-output-1.png",
+     "pixels": 952193,
+     "pixels_that_differ": 0,
+     "largest_step": 0
+    }
+   ],
+   "widgets": {},
+   "problems": [],
+   "seconds": {
+    "render": 19.4,
+    "experiment": 4.9
+   }
+  },
+  {
+   "lesson": "discovering-conservation-laws",
+   "slot": "MD7",
+   "machine": "Darwin 24.6.0 arm64",
+   "class": "differs",
+   "html": "other",
+   "files_with_other_bytes": [
+    {
+     "file": "index_files/figure-html/fig-burgers-totals-output-1.png",
+     "pixels": 695740,
+     "pixels_that_differ": 0,
+     "largest_step": 0
+    },
+    {
+     "file": "index_files/figure-html/fig-verdicts-output-1.png",
+     "pixels": 658526,
+     "pixels_that_differ": 510,
+     "largest_step": 255
+    }
+   ],
+   "widgets": {},
+   "problems": [
+    "the text differs: 7.1181e-16, | 7.19404e-16,",
+    "the text differs: 8.47239e-16, | 8.44202e-16,",
+    "the text differs: 9.94522e-16 | 9.94074e-16",
+    "the display run shows what the page lacks: ['7.1181e-16', '8.47239e-16', '9.94522e-16']"
+   ],
+   "seconds": {
+    "render": 19.5,
+    "experiment": 4.2
+   }
+  },
+  {
+   "lesson": "interactive-discovery-benchmarks",
+   "slot": "AE2",
+   "machine": "Darwin 24.6.0 arm64",
+   "class": "equal-at-precision",
+   "html": "stylesheet-name",
+   "files_with_other_bytes": [
+    {
+     "file": "index_files/figure-html/fig-benchmark-errors-output-1.png",
+     "pixels": 733860,
+     "pixels_that_differ": 0,
+     "largest_step": 0
+    },
+    {
+     "file": "index_files/figure-html/fig-drawn-world-output-1.png",
+     "pixels": 621312,
+     "pixels_that_differ": 1,
+     "largest_step": 1
+    },
+    {
+     "file": "index_files/figure-html/fig-task-launcher-output-1.png",
+     "pixels": 514524,
+     "pixels_that_differ": 0,
+     "largest_step": 0
+    },
+    {
+     "file": "index_files/figure-html/fig-task-spring-output-1.png",
+     "pixels": 514524,
+     "pixels_that_differ": 0,
+     "largest_step": 0
+    }
+   ],
+   "widgets": {},
+   "problems": [],
+   "seconds": {
+    "render": 19.8,
+    "experiment": 3.5
+   }
+  },
+  {
+   "lesson": "agent-versus-non-agent-baselines",
+   "slot": "AE3",
+   "machine": "Darwin 24.6.0 arm64",
+   "class": "equal-at-precision",
+   "html": "stylesheet-name",
+   "files_with_other_bytes": [
+    {
+     "file": "index_files/figure-html/fig-agent-versus-baselines-output-1.png",
+     "pixels": 770168,
+     "pixels_that_differ": 0,
+     "largest_step": 0
+    },
+    {
+     "file": "index_files/figure-html/fig-knowledge-control-output-1.png",
+     "pixels": 695740,
+     "pixels_that_differ": 0,
+     "largest_step": 0
+    }
+   ],
+   "widgets": {},
+   "problems": [],
+   "seconds": {
+    "render": 18.3,
+    "experiment": 3.0
+   }
+  },
+  {
+   "lesson": "discovering-gravity",
+   "slot": "D4",
+   "machine": "Darwin 24.6.0 arm64",
+   "class": "equal-at-precision",
+   "html": "stylesheet-name",
+   "files_with_other_bytes": [
+    {
+     "file": "index_files/figure-html/fig-transfer-output-1.png",
+     "pixels": 695740,
+     "pixels_that_differ": 0,
+     "largest_step": 0
+    }
+   ],
+   "widgets": {},
+   "problems": [],
+   "seconds": {
+    "render": 19.5,
+    "experiment": 4.5
+   }
+  },
+  {
+   "lesson": "unknown-physical-worlds",
+   "slot": "D5",
+   "machine": "Darwin 24.6.0 arm64",
+   "class": "equal-at-precision",
+   "html": "stylesheet-name",
+   "files_with_other_bytes": [
+    {
+     "file": "index_files/figure-html/fig-predictive-test-output-1.png",
+     "pixels": 695740,
+     "pixels_that_differ": 0,
+     "largest_step": 0
+    }
+   ],
+   "widgets": {},
+   "problems": [],
+   "seconds": {
+    "render": 17.4,
+    "experiment": 2.5
+   }
+  },
+  {
+   "lesson": "multimodal-physics-reasoning",
+   "slot": "AI6",
+   "machine": "Darwin 24.6.0 arm64",
+   "class": "equal-at-precision",
+   "html": "stylesheet-name",
+   "files_with_other_bytes": [
+    {
+     "file": "index_files/figure-html/fig-multimodal-readings-output-1.png",
+     "pixels": 760350,
+     "pixels_that_differ": 0,
+     "largest_step": 0
+    },
+    {
+     "file": "index_files/figure-html/fig-picture-a-output-1.png",
+     "pixels": 619346,
+     "pixels_that_differ": 0,
+     "largest_step": 0
+    },
+    {
+     "file": "index_files/figure-html/fig-picture-b-output-1.png",
+     "pixels": 723978,
+     "pixels_that_differ": 0,
+     "largest_step": 0
+    },
+    {
+     "file": "index_files/figure-html/fig-picture-c-output-1.png",
+     "pixels": 643964,
+     "pixels_that_differ": 9,
+     "largest_step": 16
+    },
+    {
+     "file": "index_files/figure-html/fig-picture-d-output-1.png",
+     "pixels": 1708480,
+     "pixels_that_differ": 0,
+     "largest_step": 0
+    }
+   ],
+   "widgets": {},
+   "problems": [],
+   "seconds": {
+    "render": 19.0,
+    "experiment": 3.9
+   }
+  },
+  {
+   "lesson": "interpretable-physics-explanations",
+   "slot": "SA8",
+   "machine": "Darwin 24.6.0 arm64",
+   "class": "equal-at-precision",
+   "html": "stylesheet-name",
+   "files_with_other_bytes": [
+    {
+     "file": "index_files/figure-html/fig-explanation-intervals-output-1.png",
+     "pixels": 723760,
+     "pixels_that_differ": 0,
+     "largest_step": 0
+    },
+    {
+     "file": "index_files/figure-html/fig-explanation-picture-output-1.png",
+     "pixels": 723978,
+     "pixels_that_differ": 0,
+     "largest_step": 0
+    }
+   ],
+   "widgets": {},
+   "problems": [],
+   "seconds": {
+    "render": 17.1,
+    "experiment": 2.0
+   }
+  },
+  {
+   "lesson": "discovery-under-noise",
+   "slot": "MD5",
+   "machine": "Darwin 24.6.0 arm64",
+   "class": "equal-at-precision",
+   "html": "stylesheet-name",
+   "files_with_other_bytes": [
+    {
+     "file": "index_files/figure-html/fig-degradation-output-1.png",
+     "pixels": 770168,
+     "pixels_that_differ": 9,
+     "largest_step": 1
+    },
+    {
+     "file": "index_files/figure-html/fig-equivalent-explanations-output-1.png",
+     "pixels": 952193,
+     "pixels_that_differ": 0,
+     "largest_step": 0
+    }
+   ],
+   "widgets": {},
+   "problems": [],
+   "seconds": {
+    "render": 20.3,
+    "experiment": 4.1
+   }
+  },
+  {
+   "lesson": "hidden-variables",
+   "slot": "MD6",
+   "machine": "Darwin 24.6.0 arm64",
+   "class": "equal-at-precision",
+   "html": "stylesheet-name",
+   "files_with_other_bytes": [
+    {
+     "file": "index_files/figure-html/fig-disambiguation-output-1.png",
+     "pixels": 732954,
+     "pixels_that_differ": 0,
+     "largest_step": 0
+    },
+    {
+     "file": "index_files/figure-html/fig-extensions-output-1.png",
+     "pixels": 658526,
+     "pixels_that_differ": 0,
+     "largest_step": 0
+    }
+   ],
+   "widgets": {},
+   "problems": [],
+   "seconds": {
+    "render": 18.5,
+    "experiment": 2.4
+   }
+  },
+  {
+   "lesson": "generalisation-to-unseen-systems",
+   "slot": "MD9",
+   "machine": "Darwin 24.6.0 arm64",
+   "class": "equal-at-precision",
+   "html": "stylesheet-name",
+   "files_with_other_bytes": [
+    {
+     "file": "index_files/figure-html/fig-generalisation-output-1.png",
+     "pixels": 768768,
+     "pixels_that_differ": 0,
+     "largest_step": 0
+    },
+    {
+     "file": "index_files/figure-html/fig-thermal-transfer-output-1.png",
+     "pixels": 640832,
+     "pixels_that_differ": 0,
+     "largest_step": 0
+    }
+   ],
+   "widgets": {},
+   "problems": [],
+   "seconds": {
+    "render": 23.6,
+    "experiment": 7.5
+   }
+  },
+  {
+   "lesson": "defining-scientific-quality",
+   "slot": "AE1",
+   "machine": "Darwin 24.6.0 arm64",
+   "class": "equal-at-precision",
+   "html": "stylesheet-name",
+   "files_with_other_bytes": [
+    {
+     "file": "index_files/figure-html/fig-probe-information-output-1.png",
+     "pixels": 658526,
+     "pixels_that_differ": 0,
+     "largest_step": 0
+    },
+    {
+     "file": "index_files/figure-html/fig-task-launcher-output-1.png",
+     "pixels": 514524,
+     "pixels_that_differ": 0,
+     "largest_step": 0
+    }
+   ],
+   "widgets": {},
+   "problems": [],
+   "seconds": {
+    "render": 17.7,
+    "experiment": 2.6
+   }
+  },
+  {
+   "lesson": "independent-scoring-and-sealed-evaluation",
+   "slot": "AE4",
+   "machine": "Darwin 24.6.0 arm64",
+   "class": "equal-at-precision",
+   "html": "stylesheet-name",
+   "files_with_other_bytes": [
+    {
+     "file": "index_files/figure-html/fig-evaluator-scores-output-1.png",
+     "pixels": 952193,
+     "pixels_that_differ": 0,
+     "largest_step": 0
+    }
+   ],
+   "widgets": {},
+   "problems": [],
+   "seconds": {
+    "render": 17.2,
+    "experiment": 2.2
+   }
+  },
+  {
+   "lesson": "robustness-and-statistical-uncertainty",
+   "slot": "AE5",
+   "machine": "Darwin 24.6.0 arm64",
+   "class": "equal-at-precision",
+   "html": "stylesheet-name",
+   "files_with_other_bytes": [
+    {
+     "file": "index_files/figure-html/fig-success-intervals-output-1.png",
+     "pixels": 627784,
+     "pixels_that_differ": 0,
+     "largest_step": 0
+    },
+    {
+     "file": "index_files/figure-html/fig-trial-spread-output-1.png",
+     "pixels": 658526,
+     "pixels_that_differ": 0,
+     "largest_step": 0
+    }
+   ],
+   "widgets": {},
+   "problems": [],
+   "seconds": {
+    "render": 21.0,
+    "experiment": 5.8
+   }
+  },
+  {
+   "lesson": "failure-analysis-and-reviewer-evaluation",
+   "slot": "AE6",
+   "machine": "Darwin 24.6.0 arm64",
+   "class": "differs",
+   "html": "other",
+   "files_with_other_bytes": [
+    {
+     "file": "index_files/figure-html/fig-review-outcomes-output-1.png",
+     "pixels": 658526,
+     "pixels_that_differ": 0,
+     "largest_step": 0
+    }
+   ],
+   "widgets": {},
+   "problems": [
+    "the text differs: 1.1339372830807528 | 1.1339372830807526",
+    "the number code-regression = 'step 2, tool check_convergence_order: measured was 1.035580786531417 when recorded and is 1.1339372830807528 now' is not on the page"
+   ],
+   "seconds": {
+    "render": 19.3,
+    "experiment": 3.7
+   }
+  },
+  {
+   "lesson": "autonomous-physics-lab",
+   "slot": "SA9",
+   "machine": "Darwin 24.6.0 arm64",
+   "class": "equal-at-precision",
+   "html": "stylesheet-name",
+   "files_with_other_bytes": [
+    {
+     "file": "index_files/figure-html/fig-amplitude-response-output-1.png",
+     "pixels": 919024,
+     "pixels_that_differ": 0,
+     "largest_step": 0
+    },
+    {
+     "file": "index_files/figure-html/fig-frequency-response-output-1.png",
+     "pixels": 919024,
+     "pixels_that_differ": 0,
+     "largest_step": 0
+    },
+    {
+     "file": "index_files/figure-html/fig-pilot-discrepancy-output-1.png",
+     "pixels": 1079206,
+     "pixels_that_differ": 0,
+     "largest_step": 0
+    },
+    {
+     "file": "index_files/figure-html/fig-ringdown-output-1.png",
+     "pixels": 919024,
+     "pixels_that_differ": 0,
+     "largest_step": 0
+    },
+    {
+     "file": "index_files/figure-html/fig-routes-output-1.png",
+     "pixels": 631020,
+     "pixels_that_differ": 0,
+     "largest_step": 0
+    }
+   ],
+   "widgets": {},
+   "problems": [],
+   "seconds": {
+    "render": 30.0,
+    "experiment": 13.3
+   }
+  },
+  {
+   "lesson": "scientific-research-workspace",
+   "slot": "RR8",
+   "machine": "Darwin 24.6.0 arm64",
+   "class": "equal-at-precision",
+   "html": "stylesheet-name",
+   "files_with_other_bytes": [
+    {
+     "file": "index_files/figure-html/fig-channels-output-1.png",
+     "pixels": 962710,
+     "pixels_that_differ": 0,
+     "largest_step": 0
+    },
+    {
+     "file": "index_files/figure-html/fig-firas-spectrum-output-1.png",
+     "pixels": 1194084,
+     "pixels_that_differ": 0,
+     "largest_step": 0
+    }
+   ],
+   "widgets": {},
+   "problems": [],
+   "seconds": {
+    "render": 26.2,
+    "experiment": 9.6
+   }
+  },
+  {
+   "lesson": "system-discovery-lab",
+   "slot": "MD10",
+   "machine": "Darwin 24.6.0 arm64",
+   "class": "differs",
+   "html": "other",
+   "files_with_other_bytes": [
+    {
+     "file": "index_files/figure-html/fig-discriminability-output-1.png",
+     "pixels": 1067950,
+     "pixels_that_differ": 0,
+     "largest_step": 0
+    },
+    {
+     "file": "index_files/figure-html/fig-equivalent-networks-output-1.png",
+     "pixels": 1109948,
+     "pixels_that_differ": 846,
+     "largest_step": 255
+    }
+   ],
+   "widgets": {},
+   "problems": [
+    "the text differs: 274,936 | 274,944",
+    "the text differs: 1,978 | 1,971",
+    "the number r2-d2 = '1,978' is not on the page",
+    "the cells of the table recorded-fits differ from the page's"
+   ],
+   "seconds": {
+    "render": 23.4,
+    "experiment": 7.0
+   }
+  },
+  {
+   "lesson": "scientific-agent-testbench",
+   "slot": "AE7",
+   "machine": "Darwin 24.6.0 arm64",
+   "class": "equal-at-precision",
+   "html": "stylesheet-name",
+   "files_with_other_bytes": [
+    {
+     "file": "index_files/figure-html/fig-testbench-per-task-output-1.png",
+     "pixels": 1404424,
+     "pixels_that_differ": 0,
+     "largest_step": 0
+    }
+   ],
+   "widgets": {},
+   "problems": [],
+   "seconds": {
+    "render": 32.8,
+    "experiment": 14.4
+   }
+  },
+  {
+   "lesson": "three-body-problem",
+   "slot": "AST1",
+   "machine": "Darwin 24.6.0 arm64",
+   "class": "differs",
+   "html": "other",
+   "files_with_other_bytes": [
+    {
+     "file": "index_files/figure-html/fig-divergence-output-1.png",
+     "pixels": 621312,
+     "pixels_that_differ": 17680,
+     "largest_step": 255
+    },
+    {
+     "file": "index_files/figure-html/fig-pythagorean-output-1.png",
+     "pixels": 1141413,
+     "pixels_that_differ": 8717,
+     "largest_step": 255
+    },
+    {
+     "file": "index_files/figure-html/fig-stability-output-1.png",
+     "pixels": 845405,
+     "pixels_that_differ": 326,
+     "largest_step": 3
+    }
+   ],
+   "widgets": {},
+   "problems": [
+    "the text differs: 1.5e-09 | 1.0e-09",
+    "the text differs: 5.5 | 5.2",
+    "the text differs: -18.3 | -18.0",
+    "the text differs: 2.0e-10 | 2.8e-09",
+    "the text differs: 5.3 | 4.9",
+    "the text differs: -18.1 | -17.8",
+    "the text differs: 2.4e-10 | 1.4e-09",
+    "the text differs: -5.7 | -5.5",
+    "the text differs: -7.1 | -7.4",
+    "the text differs: 59.4 | 56.9",
+    "the text differs: 20 | 19",
+    "the number moved-final = '20' is not at its place on the page ('the reference by … units at the')",
+    "the cells of the table pythagorean differ from the page's",
+    "the cells of the table divergence differ from the page's"
+   ],
+   "seconds": {
+    "render": 24.8,
+    "experiment": 8.1
+   }
+  },
+  {
+   "lesson": "modified-gravity",
+   "slot": "AST2",
+   "machine": "Darwin 24.6.0 arm64",
+   "class": "equal-at-precision",
+   "html": "stylesheet-name",
+   "files_with_other_bytes": [
+    {
+     "file": "index_files/figure-html/fig-power-law-output-1.png",
+     "pixels": 520187,
+     "pixels_that_differ": 207,
+     "largest_step": 1
+    },
+    {
+     "file": "index_files/figure-html/fig-rosette-output-1.png",
+     "pixels": 729718,
+     "pixels_that_differ": 0,
+     "largest_step": 0
+    },
+    {
+     "file": "index_files/figure-html/fig-yukawa-output-1.png",
+     "pixels": 509670,
+     "pixels_that_differ": 0,
+     "largest_step": 0
+    }
+   ],
+   "widgets": {},
+   "problems": [],
+   "seconds": {
+    "render": 20.5,
+    "experiment": 3.8
+   }
+  },
+  {
+   "lesson": "gravitational-lensing",
+   "slot": "AST3",
+   "machine": "Darwin 24.6.0 arm64",
+   "class": "equal-at-precision",
+   "html": "stylesheet-name",
+   "files_with_other_bytes": [
+    {
+     "file": "index_files/figure-html/fig-deflection-output-1.png",
+     "pixels": 845405,
+     "pixels_that_differ": 225,
+     "largest_step": 2
+    },
+    {
+     "file": "index_files/figure-html/fig-images-output-1.png",
+     "pixels": 703021,
+     "pixels_that_differ": 0,
+     "largest_step": 0
+    },
+    {
+     "file": "index_files/figure-html/fig-light-curves-output-1.png",
+     "pixels": 509670,
+     "pixels_that_differ": 0,
+     "largest_step": 0
+    }
+   ],
+   "widgets": {},
+   "problems": [],
+   "seconds": {
+    "render": 19.8,
+    "experiment": 2.9
+   }
+  },
+  {
+   "lesson": "special-relativity",
+   "slot": "AST10",
+   "machine": "Darwin 24.6.0 arm64",
+   "class": "equal-at-precision",
+   "html": "stylesheet-name",
+   "files_with_other_bytes": [
+    {
+     "file": "index_files/figure-html/fig-collision-output-1.png",
+     "pixels": 509670,
+     "pixels_that_differ": 0,
+     "largest_step": 0
+    },
+    {
+     "file": "index_files/figure-html/fig-limit-output-1.png",
+     "pixels": 658526,
+     "pixels_that_differ": 106,
+     "largest_step": 1
+    },
+    {
+     "file": "index_files/figure-html/fig-spacetime-output-1.png",
+     "pixels": 855113,
+     "pixels_that_differ": 0,
+     "largest_step": 0
+    }
+   ],
+   "widgets": {},
+   "problems": [],
+   "seconds": {
+    "render": 18.8,
+    "experiment": 1.6
+   }
+  },
+  {
+   "lesson": "relativistic-orbits",
+   "slot": "AST4",
+   "machine": "Darwin 24.6.0 arm64",
+   "class": "equal-at-precision",
+   "html": "stylesheet-name",
+   "files_with_other_bytes": [
+    {
+     "file": "index_files/figure-html/fig-orbit-output-1.png",
+     "pixels": 778258,
+     "pixels_that_differ": 0,
+     "largest_step": 0
+    },
+    {
+     "file": "index_files/figure-html/fig-potential-output-1.png",
+     "pixels": 695740,
+     "pixels_that_differ": 0,
+     "largest_step": 0
+    },
+    {
+     "file": "index_files/figure-html/fig-precession-output-1.png",
+     "pixels": 1063835,
+     "pixels_that_differ": 233,
+     "largest_step": 2
+    }
+   ],
+   "widgets": {},
+   "problems": [],
+   "seconds": {
+    "render": 20.0,
+    "experiment": 2.9
+   }
+  },
+  {
+   "lesson": "cosmic-expansion",
+   "slot": "AST5",
+   "machine": "Darwin 24.6.0 arm64",
+   "class": "equal-at-precision",
+   "html": "stylesheet-name",
+   "files_with_other_bytes": [
+    {
+     "file": "index_files/figure-html/fig-angular-output-1.png",
+     "pixels": 658526,
+     "pixels_that_differ": 0,
+     "largest_step": 0
+    },
+    {
+     "file": "index_files/figure-html/fig-distances-output-1.png",
+     "pixels": 807382,
+     "pixels_that_differ": 0,
+     "largest_step": 0
+    },
+    {
+     "file": "index_files/figure-html/fig-expansion-output-1.png",
+     "pixels": 658526,
+     "pixels_that_differ": 1,
+     "largest_step": 1
+    }
+   ],
+   "widgets": {},
+   "problems": [],
+   "seconds": {
+    "render": 19.9,
+    "experiment": 2.7
+   }
+  },
+  {
+   "lesson": "gravitational-wave-chirp",
+   "slot": "AST6",
+   "machine": "Darwin 24.6.0 arm64",
+   "class": "equal-at-precision",
+   "html": "stylesheet-name",
+   "files_with_other_bytes": [
+    {
+     "file": "index_files/figure-html/fig-corrections-output-1.png",
+     "pixels": 658526,
+     "pixels_that_differ": 0,
+     "largest_step": 0
+    },
+    {
+     "file": "index_files/figure-html/fig-same-chirp-mass-output-1.png",
+     "pixels": 845405,
+     "pixels_that_differ": 2263,
+     "largest_step": 7
+    },
+    {
+     "file": "index_files/figure-html/fig-waveform-output-1.png",
+     "pixels": 1026621,
+     "pixels_that_differ": 0,
+     "largest_step": 0
+    }
+   ],
+   "widgets": {},
+   "problems": [],
+   "seconds": {
+    "render": 19.9,
+    "experiment": 2.4
+   }
+  },
+  {
+   "lesson": "exoplanet-transit",
+   "slot": "AST7",
+   "machine": "Darwin 24.6.0 arm64",
+   "class": "equal-at-precision",
+   "html": "stylesheet-name",
+   "files_with_other_bytes": [
+    {
+     "file": "index_files/figure-html/fig-impacts-output-1.png",
+     "pixels": 695740,
+     "pixels_that_differ": 0,
+     "largest_step": 0
+    },
+    {
+     "file": "index_files/figure-html/fig-limb-output-1.png",
+     "pixels": 514524,
+     "pixels_that_differ": 0,
+     "largest_step": 0
+    },
+    {
+     "file": "index_files/figure-html/fig-transit-output-1.png",
+     "pixels": 621312,
+     "pixels_that_differ": 0,
+     "largest_step": 0
+    }
+   ],
+   "widgets": {},
+   "problems": [],
+   "seconds": {
+    "render": 21.2,
+    "experiment": 4.1
+   }
+  },
+  {
+   "lesson": "exoplanet-light-curves",
+   "slot": "AST8",
+   "machine": "Darwin 24.6.0 arm64",
+   "class": "equal-at-precision",
+   "html": "stylesheet-name",
+   "files_with_other_bytes": [
+    {
+     "file": "index_files/figure-html/fig-detrending-output-1.png",
+     "pixels": 1399570,
+     "pixels_that_differ": 0,
+     "largest_step": 0
+    },
+    {
+     "file": "index_files/figure-html/fig-light-curve-output-1.png",
+     "pixels": 834888,
+     "pixels_that_differ": 0,
+     "largest_step": 0
+    },
+    {
+     "file": "index_files/figure-html/fig-mid-times-output-1.png",
+     "pixels": 564682,
+     "pixels_that_differ": 0,
+     "largest_step": 0
+    },
+    {
+     "file": "index_files/figure-html/fig-transit-fit-output-1.png",
+     "pixels": 918215,
+     "pixels_that_differ": 17,
+     "largest_step": 1
+    }
+   ],
+   "widgets": {},
+   "problems": [],
+   "seconds": {
+    "render": 28.0,
+    "experiment": 10.5
+   }
+  },
+  {
+   "lesson": "galaxy-rotation-curves",
+   "slot": "AST9",
+   "machine": "Darwin 24.6.0 arm64",
+   "class": "equal-at-precision",
+   "html": "stylesheet-name",
+   "files_with_other_bytes": [
+    {
+     "file": "index_files/figure-html/fig-curves-output-1.png",
+     "pixels": 1531437,
+     "pixels_that_differ": 0,
+     "largest_step": 0
+    },
+    {
+     "file": "index_files/figure-html/fig-degeneracy-output-1.png",
+     "pixels": 1700518,
+     "pixels_that_differ": 0,
+     "largest_step": 0
+    },
+    {
+     "file": "index_files/figure-html/fig-mass-models-output-1.png",
+     "pixels": 1371255,
+     "pixels_that_differ": 0,
+     "largest_step": 0
+    }
+   ],
+   "widgets": {},
+   "problems": [],
+   "seconds": {
+    "render": 25.0,
+    "experiment": 7.3
+   }
+  },
+  {
+   "lesson": "electric-fields-and-potential",
+   "slot": "EM1",
+   "machine": "Darwin 24.6.0 arm64",
+   "class": "equal-at-precision",
+   "html": "stylesheet-name",
+   "files_with_other_bytes": [
+    {
+     "file": "index_files/figure-html/fig-dipole-field-output-1.png",
+     "pixels": 643964,
+     "pixels_that_differ": 9,
+     "largest_step": 16
+    }
+   ],
+   "widgets": {},
+   "problems": [],
+   "seconds": {
+    "render": 18.9,
+    "experiment": 1.9
+   }
+  },
+  {
+   "lesson": "charged-particles-in-fields",
+   "slot": "EM2",
+   "machine": "Darwin 24.6.0 arm64",
+   "class": "equal-at-precision",
+   "html": "stylesheet-name",
+   "files_with_other_bytes": [
+    {
+     "file": "index_files/figure-html/fig-drift-output-1.png",
+     "pixels": 210340,
+     "pixels_that_differ": 0,
+     "largest_step": 0
+    },
+    {
+     "file": "index_files/figure-html/fig-gyration-output-1.png",
+     "pixels": 719865,
+     "pixels_that_differ": 0,
+     "largest_step": 0
+    }
+   ],
+   "widgets": {},
+   "problems": [],
+   "seconds": {
+    "render": 18.7,
+    "experiment": 1.8
+   }
+  },
+  {
+   "lesson": "faradays-law-and-induction",
+   "slot": "EM3",
+   "machine": "Darwin 24.6.0 arm64",
+   "class": "equal-at-precision",
+   "html": "stylesheet-name",
+   "files_with_other_bytes": [
+    {
+     "file": "index_files/figure-html/fig-moving-loop-output-1.png",
+     "pixels": 840551,
+     "pixels_that_differ": 0,
+     "largest_step": 0
+    },
+    {
+     "file": "index_files/figure-html/fig-swept-strip-output-1.png",
+     "pixels": 537176,
+     "pixels_that_differ": 0,
+     "largest_step": 0
+    },
+    {
+     "file": "index_files/figure-html/fig-tube-output-1.png",
+     "pixels": 753988,
+     "pixels_that_differ": 0,
+     "largest_step": 0
+    }
+   ],
+   "widgets": {},
+   "problems": [],
+   "seconds": {
+    "render": 19.2,
+    "experiment": 1.9
+   }
+  },
+  {
+   "lesson": "maxwells-equations-and-fdtd",
+   "slot": "EM4",
+   "machine": "Darwin 24.6.0 arm64",
+   "class": "equal-at-precision",
+   "html": "stylesheet-name",
+   "files_with_other_bytes": [
+    {
+     "file": "index_files/figure-html/fig-fdtd-dispersion-output-1.png",
+     "pixels": 514524,
+     "pixels_that_differ": 0,
+     "largest_step": 0
+    },
+    {
+     "file": "index_files/figure-html/fig-fdtd-plane-output-1.png",
+     "pixels": 1038609,
+     "pixels_that_differ": 6,
+     "largest_step": 1
+    },
+    {
+     "file": "index_files/figure-html/fig-fdtd-stability-output-1.png",
+     "pixels": 845405,
+     "pixels_that_differ": 0,
+     "largest_step": 0
+    },
+    {
+     "file": "index_files/figure-html/fig-pulse-at-interface-output-1.png",
+     "pixels": 509670,
+     "pixels_that_differ": 0,
+     "largest_step": 0
+    },
+    {
+     "file": "index_files/figure-html/fig-yee-grid-output-1.png",
+     "pixels": 616548,
+     "pixels_that_differ": 169,
+     "largest_step": 1
+    }
+   ],
+   "widgets": {},
+   "problems": [],
+   "seconds": {
+    "render": 20.3,
+    "experiment": 2.0
+   }
+  },
+  {
+   "lesson": "rlc-circuits-and-resonance",
+   "slot": "EM5",
+   "machine": "Darwin 24.6.0 arm64",
+   "class": "equal-at-precision",
+   "html": "stylesheet-name",
+   "files_with_other_bytes": [
+    {
+     "file": "index_files/figure-html/fig-rlc-resonance-output-1.png",
+     "pixels": 845405,
+     "pixels_that_differ": 0,
+     "largest_step": 0
+    },
+    {
+     "file": "index_files/figure-html/fig-series-circuit-output-1.png",
+     "pixels": 416635,
+     "pixels_that_differ": 71,
+     "largest_step": 2
+    },
+    {
+     "file": "index_files/figure-html/fig-step-response-output-1.png",
+     "pixels": 658526,
+     "pixels_that_differ": 0,
+     "largest_step": 0
+    }
+   ],
+   "widgets": {},
+   "problems": [],
+   "seconds": {
+    "render": 25.7,
+    "experiment": 8.3
+   }
+  },
+  {
+   "lesson": "waveguides-and-antenna-basics",
+   "slot": "EM6",
+   "machine": "Darwin 24.6.0 arm64",
+   "class": "equal-at-precision",
+   "html": "stylesheet-name",
+   "files_with_other_bytes": [
+    {
+     "file": "index_files/figure-html/fig-cutoff-convergence-output-1.png",
+     "pixels": 514524,
+     "pixels_that_differ": 0,
+     "largest_step": 0
+    },
+    {
+     "file": "index_files/figure-html/fig-dipole-patterns-output-1.png",
+     "pixels": 1472204,
+     "pixels_that_differ": 0,
+     "largest_step": 0
+    },
+    {
+     "file": "index_files/figure-html/fig-guide-dispersion-output-1.png",
+     "pixels": 695740,
+     "pixels_that_differ": 0,
+     "largest_step": 0
+    },
+    {
+     "file": "index_files/figure-html/fig-guide-field-output-1.png",
+     "pixels": 734572,
+     "pixels_that_differ": 0,
+     "largest_step": 0
+    }
+   ],
+   "widgets": {},
+   "problems": [],
+   "seconds": {
+    "render": 24.3,
+    "experiment": 5.7
+   }
+  },
+  {
+   "lesson": "adaptive-phased-array-beam-steering",
+   "slot": "EM9",
+   "machine": "Darwin 24.6.0 arm64",
+   "class": "equal-at-precision",
+   "html": "stylesheet-name",
+   "files_with_other_bytes": [
+    {
+     "file": "index_files/figure-html/fig-grating-lobes-output-1.png",
+     "pixels": 882619,
+     "pixels_that_differ": 0,
+     "largest_step": 0
+    },
+    {
+     "file": "index_files/figure-html/fig-quantisation-output-1.png",
+     "pixels": 514524,
+     "pixels_that_differ": 0,
+     "largest_step": 0
+    },
+    {
+     "file": "index_files/figure-html/fig-steered-pattern-output-1.png",
+     "pixels": 658526,
+     "pixels_that_differ": 0,
+     "largest_step": 0
+    },
+    {
+     "file": "index_files/figure-html/fig-taper-and-null-output-1.png",
+     "pixels": 658526,
+     "pixels_that_differ": 0,
+     "largest_step": 0
+    },
+    {
+     "file": "index_files/figure-html/fig-tracking-history-output-1.png",
+     "pixels": 989407,
+     "pixels_that_differ": 0,
+     "largest_step": 0
+    },
+    {
+     "file": "index_files/figure-html/fig-tracking-sequence-output-1.png",
+     "pixels": 994261,
+     "pixels_that_differ": 0,
+     "largest_step": 0
+    }
+   ],
+   "widgets": {},
+   "problems": [],
+   "seconds": {
+    "render": 24.5,
+    "experiment": 4.4
+   }
+  },
+  {
+   "lesson": "rlc-circuit-measurements",
+   "slot": "EM8",
+   "machine": "Darwin 24.6.0 arm64",
+   "class": "equal-at-precision",
+   "html": "stylesheet-name",
+   "files_with_other_bytes": [
+    {
+     "file": "index_files/figure-html/fig-impedance-fit-output-1.png",
+     "pixels": 1234534,
+     "pixels_that_differ": 0,
+     "largest_step": 0
+    },
+    {
+     "file": "index_files/figure-html/fig-resonance-detail-output-1.png",
+     "pixels": 1023385,
+     "pixels_that_differ": 0,
+     "largest_step": 0
+    }
+   ],
+   "widgets": {},
+   "problems": [],
+   "seconds": {
+    "render": 20.5,
+    "experiment": 2.6
+   }
+  },
+  {
+   "lesson": "microwave-sparameter-lab",
+   "slot": "EM7",
+   "machine": "Darwin 24.6.0 arm64",
+   "class": "equal-at-precision",
+   "html": "stylesheet-name",
+   "files_with_other_bytes": [
+    {
+     "file": "index_files/figure-html/fig-smith-chart-output-1.png",
+     "pixels": 1288737,
+     "pixels_that_differ": 0,
+     "largest_step": 0
+    },
+    {
+     "file": "index_files/figure-html/fig-transmission-output-1.png",
+     "pixels": 1296827,
+     "pixels_that_differ": 0,
+     "largest_step": 0
+    },
+    {
+     "file": "index_files/figure-html/fig-wideband-output-1.png",
+     "pixels": 1203792,
+     "pixels_that_differ": 0,
+     "largest_step": 0
+    }
+   ],
+   "widgets": {},
+   "problems": [],
+   "seconds": {
+    "render": 21.9,
+    "experiment": 2.7
+   }
+  },
+  {
+   "lesson": "simulators-and-instruments",
+   "slot": "SA3",
+   "machine": "Darwin 24.6.0 arm64",
+   "class": "equal-at-precision",
+   "html": "stylesheet-name",
+   "files_with_other_bytes": [
+    {
+     "file": "index_files/figure-html/fig-instrument-layers-output-1.png",
+     "pixels": 651408,
+     "pixels_that_differ": 30,
+     "largest_step": 1
+    },
+    {
+     "file": "index_files/figure-html/fig-response-through-the-contract-output-1.png",
+     "pixels": 952193,
+     "pixels_that_differ": 0,
+     "largest_step": 0
+    }
+   ],
+   "widgets": {},
+   "problems": [],
+   "seconds": {
+    "render": 22.1,
+    "experiment": 4.0
+   }
+  },
+  {
+   "lesson": "measurement-quality",
+   "slot": "SA4",
+   "machine": "Darwin 24.6.0 arm64",
+   "class": "differs",
+   "html": "stylesheet-name",
+   "files_with_other_bytes": [
+    {
+     "file": "index_files/figure-html/fig-bench-setup-output-1.png",
+     "pixels": 584250,
+     "pixels_that_differ": 0,
+     "largest_step": 0
+    },
+    {
+     "file": "index_files/figure-html/fig-imperfect-capture-output-1.png",
+     "pixels": 555783,
+     "pixels_that_differ": 0,
+     "largest_step": 0
+    },
+    {
+     "file": "index_files/figure-html/fig-needle-frames-output-1.png",
+     "pixels": 357578,
+     "pixels_that_differ": 0,
+     "largest_step": 0
+    },
+    {
+     "file": "index_files/figure-html/fig-needle-tracks-output-1.png",
+     "pixels": 594615,
+     "pixels_that_differ": 0,
+     "largest_step": 0
+    },
+    {
+     "file": "index_files/figure-html/fig-noise-and-length-output-1.png",
+     "pixels": 554974,
+     "pixels_that_differ": 0,
+     "largest_step": 0
+    },
+    {
+     "file": "index_files/figure-html/needle-clips.json"
+    }
+   ],
+   "widgets": {
+    "needle-clips": Infinity
+   },
+   "problems": [
+    "the data of the widget needle-clips is not the page's within 1e-09"
+   ],
+   "seconds": {
+    "render": 34.7,
+    "experiment": 15.8
+   }
+  },
+  {
+   "lesson": "measurement-campaigns",
+   "slot": "SA6",
+   "machine": "Darwin 24.6.0 arm64",
+   "class": "equal-at-precision",
+   "html": "stylesheet-name",
+   "files_with_other_bytes": [
+    {
+     "file": "index_files/figure-html/fig-adaptive-against-sweep-output-1.png",
+     "pixels": 584098,
+     "pixels_that_differ": 0,
+     "largest_step": 0
+    },
+    {
+     "file": "index_files/figure-html/fig-campaign-steps-output-1.png",
+     "pixels": 658526,
+     "pixels_that_differ": 0,
+     "largest_step": 0
+    },
+    {
+     "file": "index_files/figure-html/fig-checkpoint-and-resume-output-1.png",
+     "pixels": 546120,
+     "pixels_that_differ": 57,
+     "largest_step": 1
+    }
+   ],
+   "widgets": {},
+   "problems": [],
+   "seconds": {
+    "render": 27.7,
+    "experiment": 9.6
+   }
+  },
+  {
+   "lesson": "advection-and-diffusion",
+   "slot": "FL1",
+   "machine": "Darwin 24.6.0 arm64",
+   "class": "equal-at-precision",
+   "html": "stylesheet-name",
+   "files_with_other_bytes": [
+    {
+     "file": "index_files/figure-html/fig-advected-pulse-output-1.png",
+     "pixels": 621312,
+     "pixels_that_differ": 0,
+     "largest_step": 0
+    },
+    {
+     "file": "index_files/figure-html/fig-front-output-1.png",
+     "pixels": 952193,
+     "pixels_that_differ": 0,
+     "largest_step": 0
+    }
+   ],
+   "widgets": {},
+   "problems": [],
+   "seconds": {
+    "render": 20.2,
+    "experiment": 1.8
+   }
+  },
+  {
+   "lesson": "shock-waves-and-burgers-equation",
+   "slot": "FL4",
+   "machine": "Darwin 24.6.0 arm64",
+   "class": "equal-at-precision",
+   "html": "stylesheet-name",
+   "files_with_other_bytes": [
+    {
+     "file": "index_files/figure-html/fig-burgers-steepening-output-1.png",
+     "pixels": 695740,
+     "pixels_that_differ": 0,
+     "largest_step": 0
+    }
+   ],
+   "widgets": {},
+   "problems": [],
+   "seconds": {
+    "render": 20.0,
+    "experiment": 2.1
+   }
+  },
+  {
+   "lesson": "finite-volume-methods-and-conservation-laws",
+   "slot": "FL9",
+   "machine": "Darwin 24.6.0 arm64",
+   "class": "equal-at-precision",
+   "html": "stylesheet-name",
+   "files_with_other_bytes": [
+    {
+     "file": "index_files/figure-html/fig-conservative-and-not-output-1.png",
+     "pixels": 621312,
+     "pixels_that_differ": 0,
+     "largest_step": 0
+    }
+   ],
+   "widgets": {},
+   "problems": [],
+   "seconds": {
+    "render": 20.7,
+    "experiment": 2.5
+   }
+  },
+  {
+   "lesson": "shallow-water-equations",
+   "slot": "FL5",
+   "machine": "Darwin 24.6.0 arm64",
+   "class": "equal-at-precision",
+   "html": "stylesheet-name",
+   "files_with_other_bytes": [
+    {
+     "file": "index_files/figure-html/fig-dam-break-output-1.png",
+     "pixels": 914979,
+     "pixels_that_differ": 0,
+     "largest_step": 0
+    },
+    {
+     "file": "index_files/figure-html/fig-face-reconstruction-output-1.png",
+     "pixels": 493600,
+     "pixels_that_differ": 0,
+     "largest_step": 0
+    }
+   ],
+   "widgets": {},
+   "problems": [],
+   "seconds": {
+    "render": 21.3,
+    "experiment": 2.7
+   }
+  },
+  {
+   "lesson": "navier-stokes-fundamentals",
+   "slot": "FL2",
+   "machine": "Darwin 24.6.0 arm64",
+   "class": "equal-at-precision",
+   "html": "stylesheet-name",
+   "files_with_other_bytes": [
+    {
+     "file": "index_files/figure-html/fig-energy-budget-output-1.png",
+     "pixels": 914979,
+     "pixels_that_differ": 0,
+     "largest_step": 0
+    },
+    {
+     "file": "index_files/figure-html/fig-ns-convergence-output-1.png",
+     "pixels": 658526,
+     "pixels_that_differ": 2,
+     "largest_step": 1
+    },
+    {
+     "file": "index_files/figure-html/fig-projection-output-1.png",
+     "pixels": 1053135,
+     "pixels_that_differ": 62297,
+     "largest_step": 1
+    },
+    {
+     "file": "index_files/figure-html/fig-staggered-cell-output-1.png",
+     "pixels": 578435,
+     "pixels_that_differ": 0,
+     "largest_step": 0
+    }
+   ],
+   "widgets": {},
+   "problems": [],
+   "seconds": {
+    "render": 22.1,
+    "experiment": 3.1
+   }
+  },
+  {
+   "lesson": "vortex-formation-and-flow-around-obstacles",
+   "slot": "FL3",
+   "machine": "Darwin 24.6.0 arm64",
+   "class": "equal-at-precision",
+   "html": "stylesheet-name",
+   "files_with_other_bytes": [
+    {
+     "file": "index_files/figure-html/fig-karman-street-output-1.png",
+     "pixels": 494852,
+     "pixels_that_differ": 0,
+     "largest_step": 0
+    },
+    {
+     "file": "index_files/figure-html/fig-shear-layer-output-1.png",
+     "pixels": 1306365,
+     "pixels_that_differ": 39,
+     "largest_step": 1
+    },
+    {
+     "file": "index_files/figure-html/fig-wake-signal-output-1.png",
+     "pixels": 529895,
+     "pixels_that_differ": 0,
+     "largest_step": 0
+    }
+   ],
+   "widgets": {},
+   "problems": [],
+   "seconds": {
+    "render": 30.1,
+    "experiment": 11.1
+   }
+  },
+  {
+   "lesson": "particle-based-fluid-simulation",
+   "slot": "FL6",
+   "machine": "Darwin 24.6.0 arm64",
+   "class": "equal-at-precision",
+   "html": "stylesheet-name",
+   "files_with_other_bytes": [
+    {
+     "file": "index_files/figure-html/fig-elliptical-drop-output-1.png",
+     "pixels": 1243380,
+     "pixels_that_differ": 0,
+     "largest_step": 0
+    },
+    {
+     "file": "index_files/figure-html/fig-kernel-neighbours-output-1.png",
+     "pixels": 638301,
+     "pixels_that_differ": 28,
+     "largest_step": 1
+    },
+    {
+     "file": "index_files/figure-html/fig-particle-gradient-output-1.png",
+     "pixels": 658526,
+     "pixels_that_differ": 0,
+     "largest_step": 0
+    }
+   ],
+   "widgets": {},
+   "problems": [],
+   "seconds": {
+    "render": 25.0,
+    "experiment": 6.2
+   }
+  },
+  {
+   "lesson": "turbulent-boundary-layer-measurements",
+   "slot": "FL8",
+   "machine": "Darwin 24.6.0 arm64",
+   "class": "equal-at-precision",
+   "html": "stylesheet-name",
+   "files_with_other_bytes": [
+    {
+     "file": "index_files/figure-html/fig-outer-profiles-output-1.png",
+     "pixels": 1199747,
+     "pixels_that_differ": 0,
+     "largest_step": 0
+    },
+    {
+     "file": "index_files/figure-html/fig-turbulence-intensity-output-1.png",
+     "pixels": 1199747,
+     "pixels_that_differ": 0,
+     "largest_step": 0
+    },
+    {
+     "file": "index_files/figure-html/fig-wall-units-output-1.png",
+     "pixels": 1268512,
+     "pixels_that_differ": 0,
+     "largest_step": 0
+    }
+   ],
+   "widgets": {},
+   "problems": [],
+   "seconds": {
+    "render": 23.6,
+    "experiment": 3.7
+   }
+  },
+  {
+   "lesson": "cylinder-wake-piv-lab",
+   "slot": "FL7",
+   "machine": "Darwin 24.6.0 arm64",
+   "class": "equal-at-precision",
+   "html": "stylesheet-name",
+   "files_with_other_bytes": [
+    {
+     "file": "index_files/figure-html/fig-shedding-output-1.png",
+     "pixels": 1060599,
+     "pixels_that_differ": 0,
+     "largest_step": 0
+    },
+    {
+     "file": "index_files/figure-html/fig-strouhal-output-1.png",
+     "pixels": 1184376,
+     "pixels_that_differ": 0,
+     "largest_step": 0
+    },
+    {
+     "file": "index_files/figure-html/fig-vorticity-stencils-output-1.png",
+     "pixels": 824371,
+     "pixels_that_differ": 0,
+     "largest_step": 0
+    },
+    {
+     "file": "index_files/figure-html/fig-wake-keyframes-output-1.png",
+     "pixels": 1737732,
+     "pixels_that_differ": 6,
+     "largest_step": 77
+    }
+   ],
+   "widgets": {},
+   "problems": [],
+   "seconds": {
+    "render": 23.8,
+    "experiment": 3.9
+   }
+  },
+  {
+   "lesson": "reconstructing-the-2025-kamchatka-tsunami",
+   "slot": "FL10",
+   "machine": "Darwin 24.6.0 arm64",
+   "class": "equal-at-precision",
+   "html": "stylesheet-name",
+   "files_with_other_bytes": [
+    {
+     "file": "index_files/figure-html/fig-tsunami-benchmarks-output-1.png",
+     "pixels": 695740,
+     "pixels_that_differ": 0,
+     "largest_step": 0
+    },
+    {
+     "file": "index_files/figure-html/fig-tsunami-comparison-output-1.png",
+     "pixels": 1327569,
+     "pixels_that_differ": 0,
+     "largest_step": 0
+    },
+    {
+     "file": "index_files/figure-html/fig-tsunami-map-output-1.png",
+     "pixels": 927114,
+     "pixels_that_differ": 18,
+     "largest_step": 1
+    }
+   ],
+   "widgets": {},
+   "problems": [],
+   "seconds": {
+    "render": 39.6,
+    "experiment": 19.9
+   }
+  },
+  {
+   "lesson": "proving-what-the-simulation-showed",
+   "slot": "L1",
+   "machine": "Darwin 24.6.0 arm64",
+   "class": "equal-at-precision",
+   "html": "stylesheet-name",
+   "files_with_other_bytes": [
+    {
+     "file": "index_files/figure-html/fig-proved-energy-growth-output-1.png",
+     "pixels": 658526,
+     "pixels_that_differ": 394,
+     "largest_step": 2
+    },
+    {
+     "file": "index_files/figure-html/fig-theorem-pipeline-output-1.png",
+     "pixels": 437658,
+     "pixels_that_differ": 0,
+     "largest_step": 0
+    }
+   ],
+   "widgets": {},
+   "problems": [],
+   "seconds": {
+    "render": 22.2,
+    "experiment": 1.5,
+    "lean": 8.4
+   }
+  },
+  {
+   "lesson": "collision-momentum-proved",
+   "slot": "",
+   "machine": "Darwin 24.6.0 arm64",
+   "class": "differs",
+   "html": "other",
+   "files_with_other_bytes": [
+    {
+     "file": "index_files/figure-html/fig-momentum-residual-output-1.png",
+     "pixels": 738276,
+     "pixels_that_differ": 89100,
+     "largest_step": 255
+    }
+   ],
+   "widgets": {},
+   "problems": [
+    "the text differs: 1.1e-16 | 1.8e-15",
+    "the text differs: 0.0e+00 | 8.9e-16",
+    "the cells of the table random-collisions differ from the page's"
+   ],
+   "seconds": {
+    "render": 21.2,
+    "experiment": 1.5,
+    "lean": 8.0
+   }
+  },
+  {
+   "lesson": "symplectic-euler-conserved-energy",
+   "slot": "",
+   "machine": "Darwin 24.6.0 arm64",
+   "class": "equal-at-precision",
+   "html": "stylesheet-name",
+   "files_with_other_bytes": [
+    {
+     "file": "index_files/figure-html/fig-modified-energy-output-1.png",
+     "pixels": 584098,
+     "pixels_that_differ": 0,
+     "largest_step": 0
+    }
+   ],
+   "widgets": {},
+   "problems": [],
+   "seconds": {
+    "render": 21.2,
+    "experiment": 1.2,
+    "lean": 8.1
+   }
+  },
+  {
+   "lesson": "lean-exercises-on-your-machine",
+   "slot": "",
+   "machine": "Darwin 24.6.0 arm64",
+   "class": "equal-at-precision",
+   "html": "stylesheet-name",
+   "files_with_other_bytes": [
+    {
+     "file": "index_files/figure-html/fig-two-sides-output-1.png",
+     "pixels": 584098,
+     "pixels_that_differ": 0,
+     "largest_step": 0
+    }
+   ],
+   "widgets": {},
+   "problems": [],
+   "seconds": {
+    "render": 21.1,
+    "experiment": 1.4,
+    "lean": 8.2
+   }
+  },
+  {
+   "lesson": "chirp-law-proved",
+   "slot": "",
+   "machine": "Darwin 24.6.0 arm64",
+   "class": "equal-at-precision",
+   "html": "stylesheet-name",
+   "files_with_other_bytes": [
+    {
+     "file": "index_files/figure-html/fig-countdown-output-1.png",
+     "pixels": 914979,
+     "pixels_that_differ": 0,
+     "largest_step": 0
+    }
+   ],
+   "widgets": {},
+   "problems": [],
+   "seconds": {
+    "render": 22.0,
+    "experiment": 2.1,
+    "lean": 8.3
+   }
+  },
+  {
+   "lesson": "agent-proposed-proof",
+   "slot": "",
+   "machine": "Darwin 24.6.0 arm64",
+   "class": "equal-at-precision",
+   "html": "stylesheet-name",
+   "files_with_other_bytes": [
+    {
+     "file": "index_files/figure-html/fig-energy-change-output-1.png",
+     "pixels": 621312,
+     "pixels_that_differ": 0,
+     "largest_step": 0
+    }
+   ],
+   "widgets": {},
+   "problems": [],
+   "seconds": {
+    "render": 22.6,
+    "experiment": 2.1,
+    "lean": 7.9
+   }
+  },
+  {
+   "lesson": "crystal-lattices-and-phonons",
+   "slot": "MAT1",
+   "machine": "Darwin 24.6.0 arm64",
+   "class": "equal-at-precision",
+   "html": "stylesheet-name",
+   "files_with_other_bytes": [
+    {
+     "file": "index_files/figure-html/fig-cells-output-1.png",
+     "pixels": 282341,
+     "pixels_that_differ": 0,
+     "largest_step": 0
+    },
+    {
+     "file": "index_files/figure-html/fig-dispersion-output-1.png",
+     "pixels": 989407,
+     "pixels_that_differ": 0,
+     "largest_step": 0
+    },
+    {
+     "file": "index_files/figure-html/fig-packet-output-1.png",
+     "pixels": 1063835,
+     "pixels_that_differ": 0,
+     "largest_step": 0
+    }
+   ],
+   "widgets": {},
+   "problems": [],
+   "seconds": {
+    "render": 24.3,
+    "experiment": 3.5
+   }
+  },
+  {
+   "lesson": "electronic-band-structure",
+   "slot": "MAT2",
+   "machine": "Darwin 24.6.0 arm64",
+   "class": "differs",
+   "html": "other",
+   "files_with_other_bytes": [
+    {
+     "file": "index_files/figure-html/fig-bands-output-1.png",
+     "pixels": 732954,
+     "pixels_that_differ": 0,
+     "largest_step": 0
+    },
+    {
+     "file": "index_files/figure-html/fig-bloch-output-1.png",
+     "pixels": 546075,
+     "pixels_that_differ": 0,
+     "largest_step": 0
+    },
+    {
+     "file": "index_files/figure-html/fig-counting-output-1.png",
+     "pixels": 514524,
+     "pixels_that_differ": 0,
+     "largest_step": 0
+    }
+   ],
+   "widgets": {},
+   "problems": [
+    "the text differs: 0.999 | 1.000",
+    "the cells of the table one-band differ from the page's"
+   ],
+   "seconds": {
+    "render": 22.9,
+    "experiment": 1.7
+   }
+  },
+  {
+   "lesson": "elasticity-and-deformation",
+   "slot": "MAT3",
+   "machine": "Darwin 24.6.0 arm64",
+   "class": "equal-at-precision",
+   "html": "stylesheet-name",
+   "files_with_other_bytes": [
+    {
+     "file": "index_files/figure-html/fig-bar-output-1.png",
+     "pixels": 845405,
+     "pixels_that_differ": 0,
+     "largest_step": 0
+    },
+    {
+     "file": "index_files/figure-html/fig-plate-output-1.png",
+     "pixels": 1063835,
+     "pixels_that_differ": 0,
+     "largest_step": 0
+    }
+   ],
+   "widgets": {},
+   "problems": [],
+   "seconds": {
+    "render": 23.5,
+    "experiment": 2.3
+   }
+  },
+  {
+   "lesson": "defects-and-material-properties",
+   "slot": "MAT4",
+   "machine": "Darwin 24.6.0 arm64",
+   "class": "equal-at-precision",
+   "html": "stylesheet-name",
+   "files_with_other_bytes": [
+    {
+     "file": "index_files/figure-html/fig-arrhenius-output-1.png",
+     "pixels": 807382,
+     "pixels_that_differ": 275,
+     "largest_step": 1
+    },
+    {
+     "file": "index_files/figure-html/fig-free-energy-output-1.png",
+     "pixels": 1026621,
+     "pixels_that_differ": 0,
+     "largest_step": 0
+    },
+    {
+     "file": "index_files/figure-html/fig-msd-output-1.png",
+     "pixels": 509670,
+     "pixels_that_differ": 0,
+     "largest_step": 0
+    }
+   ],
+   "widgets": {},
+   "problems": [],
+   "seconds": {
+    "render": 27.8,
+    "experiment": 6.7
+   }
+  },
+  {
+   "lesson": "stress-strain-measurements",
+   "slot": "MAT6",
+   "machine": "Darwin 24.6.0 arm64",
+   "class": "equal-at-precision",
+   "html": "stylesheet-name",
+   "files_with_other_bytes": [
+    {
+     "file": "index_files/figure-html/fig-elastic-regime-output-1.png",
+     "pixels": 1129364,
+     "pixels_that_differ": 226,
+     "largest_step": 1
+    },
+    {
+     "file": "index_files/figure-html/fig-stress-strain-output-1.png",
+     "pixels": 880192,
+     "pixels_that_differ": 0,
+     "largest_step": 0
+    },
+    {
+     "file": "index_files/figure-html/fig-unloading-output-1.png",
+     "pixels": 1060599,
+     "pixels_that_differ": 0,
+     "largest_step": 0
+    }
+   ],
+   "widgets": {},
+   "problems": [],
+   "seconds": {
+    "render": 24.0,
+    "experiment": 2.6
+   }
+  },
+  {
+   "lesson": "xray-diffraction-lab",
+   "slot": "MAT5",
+   "machine": "Darwin 24.6.0 arm64",
+   "class": "equal-at-precision",
+   "html": "stylesheet-name",
+   "files_with_other_bytes": [
+    {
+     "file": "index_files/figure-html/fig-extrapolation-output-1.png",
+     "pixels": 781494,
+     "pixels_that_differ": 0,
+     "largest_step": 0
+    },
+    {
+     "file": "index_files/figure-html/fig-pattern-output-1.png",
+     "pixels": 601087,
+     "pixels_that_differ": 0,
+     "largest_step": 0
+    },
+    {
+     "file": "index_files/figure-html/fig-peaks-output-1.png",
+     "pixels": 1244242,
+     "pixels_that_differ": 0,
+     "largest_step": 0
+    },
+    {
+     "file": "index_files/figure-html/fig-specimens-output-1.png",
+     "pixels": 1371255,
+     "pixels_that_differ": 0,
+     "largest_step": 0
+    }
+   ],
+   "widgets": {},
+   "problems": [],
+   "seconds": {
+    "render": 29.9,
+    "experiment": 8.3
+   }
+  },
+  {
+   "lesson": "kinematics",
+   "slot": "M1",
+   "machine": "Darwin 24.6.0 arm64",
+   "class": "equal-at-precision",
+   "html": "stylesheet-name",
+   "files_with_other_bytes": [
+    {
+     "file": "index_files/figure-html/fig-ball-thrown-up-output-1.png",
+     "pixels": 705012,
+     "pixels_that_differ": 0,
+     "largest_step": 0
+    },
+    {
+     "file": "index_files/figure-html/fig-error-against-time-step-output-1.png",
+     "pixels": 730380,
+     "pixels_that_differ": 277,
+     "largest_step": 1
+    },
+    {
+     "file": "index_files/figure-html/fig-state-and-update-output-1.png",
+     "pixels": 358380,
+     "pixels_that_differ": 0,
+     "largest_step": 0
+    }
+   ],
+   "widgets": {},
+   "problems": [],
+   "seconds": {
+    "render": 22.7,
+    "experiment": 1.7
+   }
+  },
+  {
+   "lesson": "newtons-laws",
+   "slot": "M2",
+   "machine": "Darwin 24.6.0 arm64",
+   "class": "equal-at-precision",
+   "html": "stylesheet-name",
+   "files_with_other_bytes": [
+    {
+     "file": "index_files/figure-html/fig-fall-with-linear-drag-output-1.png",
+     "pixels": 723978,
+     "pixels_that_differ": 0,
+     "largest_step": 0
+    },
+    {
+     "file": "index_files/figure-html/fig-forces-on-a-falling-particle-output-1.png",
+     "pixels": 619346,
+     "pixels_that_differ": 0,
+     "largest_step": 0
+    },
+    {
+     "file": "index_files/figure-html/fig-throw-with-linear-drag-output-1.png",
+     "pixels": 714541,
+     "pixels_that_differ": 0,
+     "largest_step": 0
+    }
+   ],
+   "widgets": {},
+   "problems": [],
+   "seconds": {
+    "render": 22.8,
+    "experiment": 1.6
+   }
+  },
+  {
+   "lesson": "projectile-with-drag",
+   "slot": "M3",
+   "machine": "Darwin 24.6.0 arm64",
+   "class": "equal-at-precision",
+   "html": "stylesheet-name",
+   "files_with_other_bytes": [
+    {
+     "file": "index_files/figure-html/fig-convergence-of-the-range-output-1.png",
+     "pixels": 730380,
+     "pixels_that_differ": 3,
+     "largest_step": 1
+    },
+    {
+     "file": "index_files/figure-html/fig-drag-against-speed-output-1.png",
+     "pixels": 564300,
+     "pixels_that_differ": 325,
+     "largest_step": 2
+    },
+    {
+     "file": "index_files/figure-html/fig-range-against-angle-output-1.png",
+     "pixels": 706974,
+     "pixels_that_differ": 0,
+     "largest_step": 0
+    },
+    {
+     "file": "index_files/figure-html/fig-throw-with-and-without-drag-output-1.png",
+     "pixels": 706974,
+     "pixels_that_differ": 0,
+     "largest_step": 0
+    }
+   ],
+   "widgets": {},
+   "problems": [],
+   "seconds": {
+    "render": 25.2,
+    "experiment": 3.7
+   }
+  },
+  {
+   "lesson": "harmonic-oscillator",
+   "slot": "M4",
+   "machine": "Darwin 24.6.0 arm64",
+   "class": "equal-at-precision",
+   "html": "stylesheet-name",
+   "files_with_other_bytes": [
+    {
+     "file": "index_files/figure-html/fig-oscillator-energy-ellipse-output-1.png",
+     "pixels": 563305,
+     "pixels_that_differ": 0,
+     "largest_step": 0
+    },
+    {
+     "file": "index_files/figure-html/fig-oscillator-energy-growth-output-1.png",
+     "pixels": 715476,
+     "pixels_that_differ": 593,
+     "largest_step": 2
+    },
+    {
+     "file": "index_files/figure-html/fig-oscillator-phase-space-output-1.png",
+     "pixels": 747069,
+     "pixels_that_differ": 0,
+     "largest_step": 0
+    },
+    {
+     "file": "index_files/figure-html/fig-oscillator-position-output-1.png",
+     "pixels": 710898,
+     "pixels_that_differ": 0,
+     "largest_step": 0
+    }
+   ],
+   "widgets": {},
+   "problems": [],
+   "seconds": {
+    "render": 25.3,
+    "experiment": 4.0
+   }
+  },
+  {
+   "lesson": "numerical-integrators",
+   "slot": "M5",
+   "machine": "Darwin 24.6.0 arm64",
+   "class": "equal-at-precision",
+   "html": "stylesheet-name",
+   "files_with_other_bytes": [
+    {
+     "file": "index_files/figure-html/fig-integrator-explorer-output-1.png",
+     "pixels": 1185336,
+     "pixels_that_differ": 3,
+     "largest_step": 1
+    },
+    {
+     "file": "index_files/figure-html/fig-integrators-convergence-output-1.png",
+     "pixels": 839160,
+     "pixels_that_differ": 1,
+     "largest_step": 1
+    },
+    {
+     "file": "index_files/figure-html/fig-integrators-energy-output-1.png",
+     "pixels": 1278502,
+     "pixels_that_differ": 0,
+     "largest_step": 0
+    },
+    {
+     "file": "index_files/figure-html/fig-integrators-phase-space-output-1.png",
+     "pixels": 1420639,
+     "pixels_that_differ": 0,
+     "largest_step": 0
+    },
+    {
+     "file": "index_files/figure-html/fig-update-orderings-output-1.png",
+     "pixels": 581284,
+     "pixels_that_differ": 98,
+     "largest_step": 1
+    }
+   ],
+   "widgets": {},
+   "problems": [],
+   "seconds": {
+    "render": 26.8,
+    "experiment": 4.1
+   }
+  },
+  {
+   "lesson": "energy-conservation",
+   "slot": "M6",
+   "machine": "Darwin 24.6.0 arm64",
+   "class": "equal-at-precision",
+   "html": "stylesheet-name",
+   "files_with_other_bytes": [
+    {
+     "file": "index_files/figure-html/fig-energy-bands-output-1.png",
+     "pixels": 516780,
+     "pixels_that_differ": 0,
+     "largest_step": 0
+    },
+    {
+     "file": "index_files/figure-html/fig-pendulum-energy-output-1.png",
+     "pixels": 1273232,
+     "pixels_that_differ": 0,
+     "largest_step": 0
+    },
+    {
+     "file": "index_files/figure-html/fig-pendulum-over-the-top-output-1.png",
+     "pixels": 952193,
+     "pixels_that_differ": 0,
+     "largest_step": 0
+    },
+    {
+     "file": "index_files/figure-html/fig-pendulum-swings-output-1.png",
+     "pixels": 739020,
+     "pixels_that_differ": 0,
+     "largest_step": 0
+    }
+   ],
+   "widgets": {},
+   "problems": [],
+   "seconds": {
+    "render": 27.1,
+    "experiment": 4.5
+   }
+  },
+  {
+   "lesson": "momentum-and-collisions",
+   "slot": "M7",
+   "machine": "Darwin 24.6.0 arm64",
+   "class": "equal-at-precision",
+   "html": "stylesheet-name",
+   "files_with_other_bytes": [
+    {
+     "file": "index_files/figure-html/fig-collision-geometry-output-1.png",
+     "pixels": 1042800,
+     "pixels_that_differ": 15,
+     "largest_step": 1
+    },
+    {
+     "file": "index_files/figure-html/fig-glancing-collision-output-1.png",
+     "pixels": 635065,
+     "pixels_that_differ": 0,
+     "largest_step": 0
+    },
+    {
+     "file": "index_files/figure-html/fig-head-on-collision-output-1.png",
+     "pixels": 845405,
+     "pixels_that_differ": 0,
+     "largest_step": 0
+    },
+    {
+     "file": "index_files/figure-html/fig-pair-on-a-spring-output-1.png",
+     "pixels": 489445,
+     "pixels_that_differ": 0,
+     "largest_step": 0
+    }
+   ],
+   "widgets": {},
+   "problems": [],
+   "seconds": {
+    "render": 25.6,
+    "experiment": 2.6
+   }
+  },
+  {
+   "lesson": "kepler-orbit",
+   "slot": "M8",
+   "machine": "Darwin 24.6.0 arm64",
+   "class": "equal-at-precision",
+   "html": "stylesheet-name",
+   "files_with_other_bytes": [
+    {
+     "file": "index_files/figure-html/fig-orbit-conserved-vectors-output-1.png",
+     "pixels": 766506,
+     "pixels_that_differ": 62,
+     "largest_step": 1
+    },
+    {
+     "file": "index_files/figure-html/fig-orbit-four-methods-output-1.png",
+     "pixels": 641537,
+     "pixels_that_differ": 0,
+     "largest_step": 0
+    },
+    {
+     "file": "index_files/figure-html/fig-orbit-thousand-output-1.png",
+     "pixels": 845405,
+     "pixels_that_differ": 0,
+     "largest_step": 0
+    },
+    {
+     "file": "index_files/figure-html/fig-two-bodies-output-1.png",
+     "pixels": 406118,
+     "pixels_that_differ": 0,
+     "largest_step": 0
+    }
+   ],
+   "widgets": {},
+   "problems": [],
+   "seconds": {
+    "render": 30.5,
+    "experiment": 7.2
+   }
+  },
+  {
+   "lesson": "verifying-scientific-code",
+   "slot": "SA2",
+   "machine": "Darwin 24.6.0 arm64",
+   "class": "equal-at-precision",
+   "html": "stylesheet-name",
+   "files_with_other_bytes": [
+    {
+     "file": "index_files/figure-html/fig-driven-convergence-output-1.png",
+     "pixels": 514524,
+     "pixels_that_differ": 0,
+     "largest_step": 0
+    },
+    {
+     "file": "index_files/figure-html/fig-driven-limits-output-1.png",
+     "pixels": 845405,
+     "pixels_that_differ": 0,
+     "largest_step": 0
+    },
+    {
+     "file": "index_files/figure-html/fig-verification-convergence-output-1.png",
+     "pixels": 658526,
+     "pixels_that_differ": 0,
+     "largest_step": 0
+    }
+   ],
+   "widgets": {},
+   "problems": [],
+   "seconds": {
+    "render": 28.3,
+    "experiment": 4.8
+   }
+  },
+  {
+   "lesson": "automated-analysis-pipelines",
+   "slot": "RR4",
+   "machine": "Darwin 24.6.0 arm64",
+   "class": "equal-at-precision",
+   "html": "stylesheet-name",
+   "files_with_other_bytes": [
+    {
+     "file": "index_files/figure-html/fig-branch-shifts-output-1.png",
+     "pixels": 706257,
+     "pixels_that_differ": 0,
+     "largest_step": 0
+    },
+    {
+     "file": "index_files/figure-html/fig-flume-record-output-1.png",
+     "pixels": 967564,
+     "pixels_that_differ": 0,
+     "largest_step": 0
+    },
+    {
+     "file": "index_files/figure-html/fig-range-sweep-output-1.png",
+     "pixels": 621312,
+     "pixels_that_differ": 0,
+     "largest_step": 0
+    },
+    {
+     "file": "index_files/figure-html/fig-window-sweep-output-1.png",
+     "pixels": 557401,
+     "pixels_that_differ": 0,
+     "largest_step": 0
+    }
+   ],
+   "widgets": {},
+   "problems": [],
+   "seconds": {
+    "render": 30.2,
+    "experiment": 7.1
+   }
+  },
+  {
+   "lesson": "gravitational-wave-strain",
+   "slot": "M16",
+   "machine": "Darwin 24.6.0 arm64",
+   "class": "differs",
+   "html": "stylesheet-name",
+   "files_with_other_bytes": [
+    {
+     "file": "index_files/figure-html/chirp-masses.json"
+    },
+    {
+     "file": "index_files/figure-html/fig-calibrated-strain-output-1.png",
+     "pixels": 911743,
+     "pixels_that_differ": 0,
+     "largest_step": 0
+    },
+    {
+     "file": "index_files/figure-html/fig-measured-vs-model-output-1.png",
+     "pixels": 930350,
+     "pixels_that_differ": 0,
+     "largest_step": 0
+    },
+    {
+     "file": "index_files/figure-html/fig-profile-output-1.png",
+     "pixels": 607559,
+     "pixels_that_differ": 0,
+     "largest_step": 0
+    },
+    {
+     "file": "index_files/figure-html/fig-spectrogram-output-1.png",
+     "pixels": 576008,
+     "pixels_that_differ": 0,
+     "largest_step": 0
+    }
+   ],
+   "widgets": {
+    "chirp-masses": 0.009708737864077695
+   },
+   "problems": [
+    "the data of the widget chirp-masses is not the page's within 1e-09"
+   ],
+   "seconds": {
+    "render": 33.2,
+    "experiment": 9.7
+   }
+  },
+  {
+   "lesson": "inverse-physics",
+   "slot": "MD2",
+   "machine": "Darwin 24.6.0 arm64",
+   "class": "equal-at-precision",
+   "html": "stylesheet-name",
+   "files_with_other_bytes": [
+    {
+     "file": "index_files/figure-html/fig-profiles-output-1.png",
+     "pixels": 845405,
+     "pixels_that_differ": 0,
+     "largest_step": 0
+    },
+    {
+     "file": "index_files/figure-html/fig-residuals-output-1.png",
+     "pixels": 509670,
+     "pixels_that_differ": 0,
+     "largest_step": 0
+    },
+    {
+     "file": "index_files/figure-html/fig-rlc-impedance-output-1.png",
+     "pixels": 989407,
+     "pixels_that_differ": 0,
+     "largest_step": 0
+    }
+   ],
+   "widgets": {},
+   "problems": [],
+   "seconds": {
+    "render": 34.8,
+    "experiment": 11.7
+   }
+  },
+  {
+   "lesson": "double-pendulum-chaos",
+   "slot": "M9",
+   "machine": "Darwin 24.6.0 arm64",
+   "class": "differs",
+   "html": "other",
+   "files_with_other_bytes": [
+    {
+     "file": "index_files/figure-html/fig-separation-output-1.png",
+     "pixels": 514524,
+     "pixels_that_differ": 10860,
+     "largest_step": 255
+    }
+   ],
+   "widgets": {},
+   "problems": [
+    "the text differs: 3.6e-04 | 5.8e-04",
+    "the text differs: 2 | 3",
+    "the text differs: 40.3, | 40.0,",
+    "the text differs: 1.358 | 1.156",
+    "the text differs: 1.370 | 1.275",
+    "the text differs: 1.36 | 1.16",
+    "the text differs: 1.37 | 1.27",
+    "the text differs: 6%. | 10%.",
+    "the text differs: 0.73 | 0.78",
+    "the text differs: 1.362 | 1.275",
+    "the text differs: 1.330 | 1.284",
+    "the text differs: 2%, | 1%,",
+    "the text differs: 6.8 | 7.2",
+    "the text differs: 1.05. | 0.98.",
+    "the text differs: 3.4 | 3.6",
+    "the text differs: 0.735 | 0.720",
+    "the text differs: 1.358 | 1.156",
+    "the text differs: 1.763 | 1.891",
+    "the text differs: 1.614 | 1.448",
+    "the text differs: (4% | (6%",
+    "the number drift-ratio = '2\\xa0×\\xa010⁵' is not on the page",
+    "the number chaotic-gap = '40.3' is not on the page",
+    "the number chaotic-50 = '1.36' is not on the page",
+    "the number chaotic-100 = '1.37' is not on the page",
+    "the number e-folding = '0.73' is not on the page",
+    "the number fine-agreement = '2%' is not on the page",
+    "the number measured-over-horizon = '1.05' is not on the page",
+    "the number hundred-times = '3.4' is not on the page",
+    "the number steady = '4%' is not on the page",
+    "the number chaotic-spread = '6%' is not at its place on the page ('a spread of … Past about thirty')",
+    "the cells of the table energy-drift differ from the page's",
+    "the cells of the table lyapunov-table differ from the page's",
+    "the cells of the table step-halved differ from the page's",
+    "the cells of the table prediction-horizon differ from the page's",
+    "the cells of the table energy-scan differ from the page's"
+   ],
+   "seconds": {
+    "render": 27.9,
+    "experiment": 5.5
+   }
+  },
+  {
+   "lesson": "lagrangian-mechanics",
+   "slot": "M10",
+   "machine": "Darwin 24.6.0 arm64",
+   "class": "differs",
+   "html": "other",
+   "files_with_other_bytes": [
+    {
+     "file": "index_files/figure-html/fig-planet-orbit-output-1.png",
+     "pixels": 680369,
+     "pixels_that_differ": 0,
+     "largest_step": 0
+    }
+   ],
+   "widgets": {},
+   "problems": [
+    "the text differs: 2.4e-08 | 2.3e-08",
+    "the text differs: 3.5e-06 | 1.1e-06",
+    "the text differs: 1.8e-04 | 1.4e-04",
+    "the cells of the table planet differ from the page's",
+    "the cells of the table difference-steps differ from the page's"
+   ],
+   "seconds": {
+    "render": 26.5,
+    "experiment": 3.3
+   }
+  },
+  {
+   "lesson": "hamiltonian-mechanics",
+   "slot": "M11",
+   "machine": "Darwin 24.6.0 arm64",
+   "class": "equal-at-precision",
+   "html": "stylesheet-name",
+   "files_with_other_bytes": [
+    {
+     "file": "index_files/figure-html/fig-modified-energy-pendulum-output-1.png",
+     "pixels": 584098,
+     "pixels_that_differ": 0,
+     "largest_step": 0
+    },
+    {
+     "file": "index_files/figure-html/fig-phase-blob-output-1.png",
+     "pixels": 847495,
+     "pixels_that_differ": 0,
+     "largest_step": 0
+    }
+   ],
+   "widgets": {},
+   "problems": [],
+   "seconds": {
+    "render": 25.5,
+    "experiment": 2.4
+   }
+  },
+  {
+   "lesson": "resonance",
+   "slot": "M12",
+   "machine": "Darwin 24.6.0 arm64",
+   "class": "equal-at-precision",
+   "html": "stylesheet-name",
+   "files_with_other_bytes": [
+    {
+     "file": "index_files/figure-html/fig-resonance-curve-output-1.png",
+     "pixels": 952193,
+     "pixels_that_differ": 0,
+     "largest_step": 0
+    },
+    {
+     "file": "index_files/figure-html/fig-transient-output-1.png",
+     "pixels": 584098,
+     "pixels_that_differ": 0,
+     "largest_step": 0
+    }
+   ],
+   "widgets": {},
+   "problems": [],
+   "seconds": {
+    "render": 27.7,
+    "experiment": 4.8
+   }
+  },
+  {
+   "lesson": "many-body-gravitation",
+   "slot": "M13",
+   "machine": "Darwin 24.6.0 arm64",
+   "class": "equal-at-precision",
+   "html": "stylesheet-name",
+   "files_with_other_bytes": [
+    {
+     "file": "index_files/figure-html/fig-energy-drift-output-1.png",
+     "pixels": 658526,
+     "pixels_that_differ": 0,
+     "largest_step": 0
+    },
+    {
+     "file": "index_files/figure-html/fig-figure-eight-output-1.png",
+     "pixels": 377803,
+     "pixels_that_differ": 0,
+     "largest_step": 0
+    },
+    {
+     "file": "index_files/figure-html/fig-solar-system-output-1.png",
+     "pixels": 1059440,
+     "pixels_that_differ": 0,
+     "largest_step": 0
+    }
+   ],
+   "widgets": {},
+   "problems": [],
+   "seconds": {
+    "render": 29.2,
+    "experiment": 5.2
+   }
+  },
+  {
+   "lesson": "nonlinear-dynamics-and-bifurcations",
+   "slot": "M14",
+   "machine": "Darwin 24.6.0 arm64",
+   "class": "equal-at-precision",
+   "html": "stylesheet-name",
+   "files_with_other_bytes": [
+    {
+     "file": "index_files/figure-html/fig-critical-slowing-output-1.png",
+     "pixels": 695740,
+     "pixels_that_differ": 0,
+     "largest_step": 0
+    },
+    {
+     "file": "index_files/figure-html/fig-hoop-bifurcation-output-1.png",
+     "pixels": 695740,
+     "pixels_that_differ": 0,
+     "largest_step": 0
+    },
+    {
+     "file": "index_files/figure-html/fig-limit-cycle-output-1.png",
+     "pixels": 445759,
+     "pixels_that_differ": 109,
+     "largest_step": 2
+    }
+   ],
+   "widgets": {},
+   "problems": [],
+   "seconds": {
+    "render": 28.3,
+    "experiment": 3.5
+   }
+  },
+  {
+   "lesson": "rotational-motion",
+   "slot": "M17",
+   "machine": "Darwin 24.6.0 arm64",
+   "class": "equal-at-precision",
+   "html": "stylesheet-name",
+   "files_with_other_bytes": [
+    {
+     "file": "index_files/figure-html/fig-axis-path-output-1.png",
+     "pixels": 753988,
+     "pixels_that_differ": 0,
+     "largest_step": 0
+    },
+    {
+     "file": "index_files/figure-html/fig-precession-rate-output-1.png",
+     "pixels": 514524,
+     "pixels_that_differ": 0,
+     "largest_step": 0
+    },
+    {
+     "file": "index_files/figure-html/fig-precession-vectors-output-1.png",
+     "pixels": 557401,
+     "pixels_that_differ": 126,
+     "largest_step": 1
+    }
+   ],
+   "widgets": {},
+   "problems": [],
+   "seconds": {
+    "render": 33.6,
+    "experiment": 8.5
+   }
+  },
+  {
+   "lesson": "pendulum-measurements",
+   "slot": "M15",
+   "machine": "Darwin 24.6.0 arm64",
+   "class": "equal-at-precision",
+   "html": "stylesheet-name",
+   "files_with_other_bytes": [
+    {
+     "file": "index_files/figure-html/fig-damping-output-1.png",
+     "pixels": 1433548,
+     "pixels_that_differ": 0,
+     "largest_step": 0
+    },
+    {
+     "file": "index_files/figure-html/fig-length-output-1.png",
+     "pixels": 818708,
+     "pixels_that_differ": 7,
+     "largest_step": 1
+    },
+    {
+     "file": "index_files/figure-html/fig-period-amplitude-output-1.png",
+     "pixels": 1073543,
+     "pixels_that_differ": 0,
+     "largest_step": 0
+    },
+    {
+     "file": "index_files/figure-html/fig-record-output-1.png",
+     "pixels": 576008,
+     "pixels_that_differ": 74,
+     "largest_step": 1
+    }
+   ],
+   "widgets": {},
+   "problems": [],
+   "seconds": {
+    "render": 28.9,
+    "experiment": 3.8
+   }
+  },
+  {
+   "lesson": "experiment-specification",
+   "slot": "SA1",
+   "machine": "Darwin 24.6.0 arm64",
+   "class": "equal-at-precision",
+   "html": "stylesheet-name",
+   "files_with_other_bytes": [
+    {
+     "file": "index_files/figure-html/fig-specification-parts-output-1.png",
+     "pixels": 604176,
+     "pixels_that_differ": 78,
+     "largest_step": 1
+    },
+    {
+     "file": "index_files/figure-html/fig-specified-search-output-1.png",
+     "pixels": 514524,
+     "pixels_that_differ": 0,
+     "largest_step": 0
+    }
+   ],
+   "widgets": {},
+   "problems": [],
+   "seconds": {
+    "render": 33.3,
+    "experiment": 8.3
+   }
+  },
+  {
+   "lesson": "generating-and-selecting-research-ideas",
+   "slot": "RR1",
+   "machine": "Darwin 24.6.0 arm64",
+   "class": "equal-at-precision",
+   "html": "stylesheet-name",
+   "files_with_other_bytes": [
+    {
+     "file": "index_files/figure-html/fig-idea-assessment-output-1.png",
+     "pixels": 742560,
+     "pixels_that_differ": 0,
+     "largest_step": 0
+    },
+    {
+     "file": "index_files/figure-html/fig-idea-checks-output-1.png",
+     "pixels": 648456,
+     "pixels_that_differ": 0,
+     "largest_step": 0
+    }
+   ],
+   "widgets": {},
+   "problems": [],
+   "seconds": {
+    "render": 26.2,
+    "experiment": 1.8
+   }
+  },
+  {
+   "lesson": "from-question-to-research-plan",
+   "slot": "RR2",
+   "machine": "Darwin 24.6.0 arm64",
+   "class": "equal-at-precision",
+   "html": "stylesheet-name",
+   "files_with_other_bytes": [
+    {
+     "file": "index_files/figure-html/fig-plan-results-output-1.png",
+     "pixels": 1304917,
+     "pixels_that_differ": 0,
+     "largest_step": 0
+    },
+    {
+     "file": "index_files/figure-html/fig-plan-stages-output-1.png",
+     "pixels": 676992,
+     "pixels_that_differ": 6,
+     "largest_step": 1
+    }
+   ],
+   "widgets": {},
+   "problems": [],
+   "seconds": {
+    "render": 29.6,
+    "experiment": 4.6
+   }
+  },
+  {
+   "lesson": "literature-and-evidence-maps",
+   "slot": "RR3",
+   "machine": "Darwin 24.6.0 arm64",
+   "class": "equal-at-precision",
+   "html": "stylesheet-name",
+   "files_with_other_bytes": [
+    {
+     "file": "index_files/figure-html/fig-evidence-chain-output-1.png",
+     "pixels": 676992,
+     "pixels_that_differ": 111,
+     "largest_step": 1
+    },
+    {
+     "file": "index_files/figure-html/fig-retrieval-ranks-output-1.png",
+     "pixels": 1143117,
+     "pixels_that_differ": 0,
+     "largest_step": 0
+    }
+   ],
+   "widgets": {},
+   "problems": [],
+   "seconds": {
+    "render": 25.9,
+    "experiment": 1.4
+   }
+  },
+  {
+   "lesson": "discrepancies-and-follow-up-experiments",
+   "slot": "RR6",
+   "machine": "Darwin 24.6.0 arm64",
+   "class": "equal-at-precision",
+   "html": "stylesheet-name",
+   "files_with_other_bytes": [
+    {
+     "file": "index_files/figure-html/fig-ablation-brackets-output-1.png",
+     "pixels": 952193,
+     "pixels_that_differ": 0,
+     "largest_step": 0
+    },
+    {
+     "file": "index_files/figure-html/fig-follow-up-chain-output-1.png",
+     "pixels": 1050082,
+     "pixels_that_differ": 0,
+     "largest_step": 0
+    }
+   ],
+   "widgets": {},
+   "problems": [],
+   "seconds": {
+    "render": 28.8,
+    "experiment": 3.9
+   }
+  },
+  {
+   "lesson": "checkable-reports-and-research-memory",
+   "slot": "RR7",
+   "machine": "Darwin 24.6.0 arm64",
+   "class": "equal-at-precision",
+   "html": "stylesheet-name",
+   "files_with_other_bytes": [
+    {
+     "file": "index_files/figure-html/fig-report-checks-output-1.png",
+     "pixels": 989407,
+     "pixels_that_differ": 0,
+     "largest_step": 0
+    },
+    {
+     "file": "index_files/figure-html/fig-report-trace-output-1.png",
+     "pixels": 745898,
+     "pixels_that_differ": 112,
+     "largest_step": 2
+    }
+   ],
+   "widgets": {},
+   "problems": [],
+   "seconds": {
+    "render": 33.5,
+    "experiment": 9.1
+   }
+  },
+  {
+   "lesson": "schrodinger-equation",
+   "slot": "Q1",
+   "machine": "Darwin 24.6.0 arm64",
+   "class": "equal-at-precision",
+   "html": "stylesheet-name",
+   "files_with_other_bytes": [
+    {
+     "file": "index_files/figure-html/fig-convergence-output-1.png",
+     "pixels": 514524,
+     "pixels_that_differ": 3,
+     "largest_step": 1
+    },
+    {
+     "file": "index_files/figure-html/fig-dispersion-output-1.png",
+     "pixels": 658526,
+     "pixels_that_differ": 0,
+     "largest_step": 0
+    },
+    {
+     "file": "index_files/figure-html/fig-packet-output-1.png",
+     "pixels": 514524,
+     "pixels_that_differ": 0,
+     "largest_step": 0
+    }
+   ],
+   "widgets": {},
+   "problems": [],
+   "seconds": {
+    "render": 28.1,
+    "experiment": 2.8
+   }
+  },
+  {
+   "lesson": "quantum-tunnelling",
+   "slot": "Q2",
+   "machine": "Darwin 24.6.0 arm64",
+   "class": "equal-at-precision",
+   "html": "stylesheet-name",
+   "files_with_other_bytes": [
+    {
+     "file": "index_files/figure-html/fig-packet-output-1.png",
+     "pixels": 1036329,
+     "pixels_that_differ": 23,
+     "largest_step": 1
+    },
+    {
+     "file": "index_files/figure-html/fig-transmission-output-1.png",
+     "pixels": 695740,
+     "pixels_that_differ": 0,
+     "largest_step": 0
+    },
+    {
+     "file": "index_files/figure-html/fig-widths-output-1.png",
+     "pixels": 514524,
+     "pixels_that_differ": 0,
+     "largest_step": 0
+    }
+   ],
+   "widgets": {},
+   "problems": [],
+   "seconds": {
+    "render": 29.4,
+    "experiment": 4.0
+   }
+  },
+  {
+   "lesson": "quantum-harmonic-oscillator",
+   "slot": "Q3",
+   "machine": "Darwin 24.6.0 arm64",
+   "class": "equal-at-precision",
+   "html": "stylesheet-name",
+   "files_with_other_bytes": [
+    {
+     "file": "index_files/figure-html/fig-convergence-output-1.png",
+     "pixels": 732954,
+     "pixels_that_differ": 365,
+     "largest_step": 2
+    },
+    {
+     "file": "index_files/figure-html/fig-levels-output-1.png",
+     "pixels": 620544,
+     "pixels_that_differ": 0,
+     "largest_step": 0
+    }
+   ],
+   "widgets": {},
+   "problems": [],
+   "seconds": {
+    "render": 27.1,
+    "experiment": 2.0
+   }
+  },
+  {
+   "lesson": "spin-and-stern-gerlach",
+   "slot": "Q4",
+   "machine": "Darwin 24.6.0 arm64",
+   "class": "equal-at-precision",
+   "html": "stylesheet-name",
+   "files_with_other_bytes": [
+    {
+     "file": "index_files/figure-html/fig-angles-output-1.png",
+     "pixels": 599469,
+     "pixels_that_differ": 0,
+     "largest_step": 0
+    },
+    {
+     "file": "index_files/figure-html/fig-screen-output-1.png",
+     "pixels": 621312,
+     "pixels_that_differ": 0,
+     "largest_step": 0
+    }
+   ],
+   "widgets": {},
+   "problems": [],
+   "seconds": {
+    "render": 28.7,
+    "experiment": 3.4
+   }
+  },
+  {
+   "lesson": "quantum-entanglement",
+   "slot": "Q5",
+   "machine": "Darwin 24.6.0 arm64",
+   "class": "equal-at-precision",
+   "html": "stylesheet-name",
+   "files_with_other_bytes": [
+    {
+     "file": "index_files/figure-html/fig-chsh-output-1.png",
+     "pixels": 658526,
+     "pixels_that_differ": 0,
+     "largest_step": 0
+    },
+    {
+     "file": "index_files/figure-html/fig-correlations-output-1.png",
+     "pixels": 658526,
+     "pixels_that_differ": 0,
+     "largest_step": 0
+    }
+   ],
+   "widgets": {},
+   "problems": [],
+   "seconds": {
+    "render": 27.9,
+    "experiment": 2.3
+   }
+  },
+  {
+   "lesson": "open-quantum-systems",
+   "slot": "Q6",
+   "machine": "Darwin 24.6.0 arm64",
+   "class": "equal-at-precision",
+   "html": "stylesheet-name",
+   "files_with_other_bytes": [
+    {
+     "file": "index_files/figure-html/fig-bloch-length-output-1.png",
+     "pixels": 621312,
+     "pixels_that_differ": 0,
+     "largest_step": 0
+    },
+    {
+     "file": "index_files/figure-html/fig-convergence-output-1.png",
+     "pixels": 510930,
+     "pixels_that_differ": 0,
+     "largest_step": 0
+    },
+    {
+     "file": "index_files/figure-html/fig-ramsey-output-1.png",
+     "pixels": 658526,
+     "pixels_that_differ": 0,
+     "largest_step": 0
+    }
+   ],
+   "widgets": {},
+   "problems": [],
+   "seconds": {
+    "render": 27.6,
+    "experiment": 2.0
+   }
+  },
+  {
+   "lesson": "quantum-measurement-statistics",
+   "slot": "Q8",
+   "machine": "Darwin 24.6.0 arm64",
+   "class": "equal-at-precision",
+   "html": "stylesheet-name",
+   "files_with_other_bytes": [
+    {
+     "file": "index_files/figure-html/fig-correlators-output-1.png",
+     "pixels": 775022,
+     "pixels_that_differ": 0,
+     "largest_step": 0
+    },
+    {
+     "file": "index_files/figure-html/fig-run-output-1.png",
+     "pixels": 744280,
+     "pixels_that_differ": 0,
+     "largest_step": 0
+    },
+    {
+     "file": "index_files/figure-html/fig-running-s-output-1.png",
+     "pixels": 849450,
+     "pixels_that_differ": 0,
+     "largest_step": 0
+    }
+   ],
+   "widgets": {},
+   "problems": [],
+   "seconds": {
+    "render": 29.1,
+    "experiment": 2.6
+   }
+  },
+  {
+   "lesson": "atomic-spectroscopy",
+   "slot": "Q7",
+   "machine": "Darwin 24.6.0 arm64",
+   "class": "equal-at-precision",
+   "html": "stylesheet-name",
+   "files_with_other_bytes": [
+    {
+     "file": "index_files/figure-html/fig-balmer-fits-blue-output-1.png",
+     "pixels": 1346176,
+     "pixels_that_differ": 0,
+     "largest_step": 0
+    },
+    {
+     "file": "index_files/figure-html/fig-balmer-fits-output-1.png",
+     "pixels": 1346176,
+     "pixels_that_differ": 0,
+     "largest_step": 0
+    },
+    {
+     "file": "index_files/figure-html/fig-calibration-output-1.png",
+     "pixels": 902035,
+     "pixels_that_differ": 0,
+     "largest_step": 0
+    },
+    {
+     "file": "index_files/figure-html/fig-rydberg-law-output-1.png",
+     "pixels": 1153634,
+     "pixels_that_differ": 0,
+     "largest_step": 0
+    },
+    {
+     "file": "index_files/figure-html/fig-spectrum-output-1.png",
+     "pixels": 818708,
+     "pixels_that_differ": 0,
+     "largest_step": 0
+    }
+   ],
+   "widgets": {},
+   "problems": [],
+   "seconds": {
+    "render": 30.5,
+    "experiment": 3.5
+   }
+  },
+  {
+   "lesson": "random-walks-and-diffusion",
+   "slot": "T1",
+   "machine": "Darwin 24.6.0 arm64",
+   "class": "equal-at-precision",
+   "html": "stylesheet-name",
+   "files_with_other_bytes": [
+    {
+     "file": "index_files/figure-html/fig-msd-output-1.png",
+     "pixels": 514524,
+     "pixels_that_differ": 0,
+     "largest_step": 0
+    }
+   ],
+   "widgets": {},
+   "problems": [],
+   "seconds": {
+    "render": 26.7,
+    "experiment": 1.5
+   }
+  },
+  {
+   "lesson": "kinetic-theory-of-gases",
+   "slot": "T2",
+   "machine": "Darwin 24.6.0 arm64",
+   "class": "differs",
+   "html": "other",
+   "files_with_other_bytes": [
+    {
+     "file": "index_files/figure-html/fig-speed-distribution-output-1.png",
+     "pixels": 514524,
+     "pixels_that_differ": 10866,
+     "largest_step": 255
+    }
+   ],
+   "widgets": {},
+   "problems": [
+    "the text differs: 0.004 | 0.002",
+    "the text differs: 0.5 | 0.9",
+    "the text differs: 0.255 | 0.253",
+    "the text differs: 0.004 | 0.003",
+    "the text differs: 1.4 | 1.3",
+    "the text differs: 0.499 | 0.498",
+    "the text differs: 0.006 | 0.002",
+    "the text differs: 0.1 | 1.0",
+    "the text differs: 0.749 | 0.745",
+    "the text differs: 0.002 | 0.003",
+    "the text differs: 0.4 | 1.7",
+    "the text differs: 0.900 | 0.901",
+    "the text differs: 0.002 | 0.001",
+    "the text differs: 0.2 | 0.8",
+    "the text differs: 1.4 | 1.7",
+    "the text differs: 0.110 | 0.112",
+    "the text differs: 2.4 | 8.2",
+    "the text differs: 0.535 | 0.529",
+    "the text differs: 6.9 | 12.0",
+    "the text differs: 0.781 | 0.779",
+    "the number largest-distance = '1.4' is not on the page",
+    "the number ratio-mean = '0.9985' is not on the page",
+    "the number ratio-distance = '0.7' is not on the page",
+    "the number wrong-failures = '4' is not at its place on the page ('curve fails at … of the five')",
+    "the number wrong-largest = '14' is not at its place on the page ('by up to … standard errors so')",
+    "the cells of the table quantile-check differ from the page's",
+    "the cells of the table wrong-temperature differ from the page's",
+    "the cells of the table mean-speed-check differ from the page's",
+    "the cells of the table hot-gas differ from the page's"
+   ],
+   "seconds": {
+    "render": 31.4,
+    "experiment": 6.5
+   }
+  },
+  {
+   "lesson": "entropy-from-ensembles",
+   "slot": "T3",
+   "machine": "Darwin 24.6.0 arm64",
+   "class": "equal-at-precision",
+   "html": "stylesheet-name",
+   "files_with_other_bytes": [
+    {
+     "file": "index_files/figure-html/fig-entropy-growth-output-1.png",
+     "pixels": 514524,
+     "pixels_that_differ": 0,
+     "largest_step": 0
+    }
+   ],
+   "widgets": {},
+   "problems": [],
+   "seconds": {
+    "render": 27.5,
+    "experiment": 1.7
+   }
+  },
+  {
+   "lesson": "ising-model-and-phase-transitions",
+   "slot": "T4",
+   "machine": "Darwin 24.6.0 arm64",
+   "class": "equal-at-precision",
+   "html": "stylesheet-name",
+   "files_with_other_bytes": [
+    {
+     "file": "index_files/figure-html/fig-binder-crossing-output-1.png",
+     "pixels": 514524,
+     "pixels_that_differ": 0,
+     "largest_step": 0
+    },
+    {
+     "file": "index_files/figure-html/fig-ising-magnetisation-output-1.png",
+     "pixels": 658526,
+     "pixels_that_differ": 0,
+     "largest_step": 0
+    }
+   ],
+   "widgets": {},
+   "problems": [],
+   "seconds": {
+    "render": 34.4,
+    "experiment": 8.3
+   }
+  },
+  {
+   "lesson": "molecular-dynamics",
+   "slot": "T5",
+   "machine": "Darwin 24.6.0 arm64",
+   "class": "differs",
+   "html": "other",
+   "files_with_other_bytes": [
+    {
+     "file": "index_files/figure-html/fig-energy-drift-output-1.png",
+     "pixels": 1131791,
+     "pixels_that_differ": 48719,
+     "largest_step": 255
+    },
+    {
+     "file": "index_files/figure-html/fig-equipartition-output-1.png",
+     "pixels": 514524,
+     "pixels_that_differ": 10729,
+     "largest_step": 255
+    },
+    {
+     "file": "index_files/figure-html/fig-potential-output-1.png",
+     "pixels": 952193,
+     "pixels_that_differ": 0,
+     "largest_step": 0
+    }
+   ],
+   "widgets": {},
+   "problems": [
+    "the text differs: 6.66e-04 | 7.23e-04",
+    "the text differs: 1.3e-05 | 1.7e-05",
+    "the text differs: 1.41e-04 | 1.66e-04",
+    "the text differs: 3.7e-05 | 1.2e-05",
+    "the text differs: 0.27 | 0.07",
+    "the text differs: 3.64e-05 | 3.75e-05",
+    "the text differs: 5.2e-07 | 9.8e-07",
+    "the text differs: 0.01 | 0.03",
+    "the text differs: 2.10, | 2.13,",
+    "the text differs: 0.27 | 0.07",
+    "the text differs: 1.432 | 1.444",
+    "the text differs: 0.079 | 0.070",
+    "the text differs: 1.399 | 1.417",
+    "the text differs: 0.081 | 0.094",
+    "the text differs: 1.545 | 1.520",
+    "the text differs: 0.091 | 0.072",
+    "the text differs: 1.410 | 1.420",
+    "the text differs: 0.091 | 0.098",
+    "the text differs: -0.062 | -0.039",
+    "the text differs: 0.050 | 0.036",
+    "the number energy-order = '2.10' is not on the page",
+    "the number drift-ratio = '0.27' is not on the page",
+    "the number species-distance = '1.2' is not on the page",
+    "the number axes-distance = '2.6' is not on the page",
+    "the cells of the table energy-check differ from the page's",
+    "the cells of the table equipartition differ from the page's",
+    "the cells of the table observables differ from the page's",
+    "the cells of the table larger-steps differ from the page's"
+   ],
+   "seconds": {
+    "render": 32.6,
+    "experiment": 6.8
+   }
+  },
+  {
+   "lesson": "heat-engines-and-thermodynamic-cycles",
+   "slot": "T9",
+   "machine": "Darwin 24.6.0 arm64",
+   "class": "equal-at-precision",
+   "html": "stylesheet-name",
+   "files_with_other_bytes": [
+    {
+     "file": "index_files/figure-html/fig-cycles-pv-output-1.png",
+     "pixels": 1036329,
+     "pixels_that_differ": 12,
+     "largest_step": 1
+    },
+    {
+     "file": "index_files/figure-html/fig-otto-against-carnot-output-1.png",
+     "pixels": 845405,
+     "pixels_that_differ": 0,
+     "largest_step": 0
+    }
+   ],
+   "widgets": {},
+   "problems": [],
+   "seconds": {
+    "render": 27.4,
+    "experiment": 1.6
+   }
+  },
+  {
+   "lesson": "heat-conduction-and-diffusion",
+   "slot": "T6",
+   "machine": "Darwin 24.6.0 arm64",
+   "class": "equal-at-precision",
+   "html": "stylesheet-name",
+   "files_with_other_bytes": [
+    {
+     "file": "index_files/figure-html/fig-heat-convergence-output-1.png",
+     "pixels": 845405,
+     "pixels_that_differ": 1,
+     "largest_step": 1
+    },
+    {
+     "file": "index_files/figure-html/fig-lumped-against-slab-output-1.png",
+     "pixels": 658526,
+     "pixels_that_differ": 0,
+     "largest_step": 0
+    },
+    {
+     "file": "index_files/figure-html/fig-plate-temperature-output-1.png",
+     "pixels": 775390,
+     "pixels_that_differ": 384,
+     "largest_step": 8
+    },
+    {
+     "file": "index_files/figure-html/fig-stability-limit-output-1.png",
+     "pixels": 658526,
+     "pixels_that_differ": 6,
+     "largest_step": 1
+    }
+   ],
+   "widgets": {},
+   "problems": [],
+   "seconds": {
+    "render": 30.3,
+    "experiment": 3.4
+   }
+  },
+  {
+   "lesson": "from-finite-differences-to-finite-elements",
+   "slot": "T10",
+   "machine": "Darwin 24.6.0 arm64",
+   "class": "equal-at-precision",
+   "html": "stylesheet-name",
+   "files_with_other_bytes": [
+    {
+     "file": "index_files/figure-html/fig-annulus-mesh-output-1.png",
+     "pixels": 1100240,
+     "pixels_that_differ": 289,
+     "largest_step": 255
+    },
+    {
+     "file": "index_files/figure-html/fig-fem-convergence-output-1.png",
+     "pixels": 845405,
+     "pixels_that_differ": 21,
+     "largest_step": 1
+    },
+    {
+     "file": "index_files/figure-html/fig-pipe-temperature-output-1.png",
+     "pixels": 862048,
+     "pixels_that_differ": 5292,
+     "largest_step": 179
+    }
+   ],
+   "widgets": {},
+   "problems": [],
+   "seconds": {
+    "render": 30.9,
+    "experiment": 3.7
+   }
+  },
+  {
+   "lesson": "thermal-engineering-of-an-ai-accelerator",
+   "slot": "T11",
+   "machine": "Darwin 24.6.0 arm64",
+   "class": "equal-at-precision",
+   "html": "stylesheet-name",
+   "files_with_other_bytes": [
+    {
+     "file": "index_files/figure-html/fig-package-layout-output-1.png",
+     "pixels": 621312,
+     "pixels_that_differ": 0,
+     "largest_step": 0
+    },
+    {
+     "file": "index_files/figure-html/fig-package-output-1.png",
+     "pixels": 892800,
+     "pixels_that_differ": 97,
+     "largest_step": 1
+    },
+    {
+     "file": "index_files/figure-html/fig-package-refinement-output-1.png",
+     "pixels": 1101049,
+     "pixels_that_differ": 11,
+     "largest_step": 1
+    },
+    {
+     "file": "index_files/figure-html/fig-package-sensitivity-output-1.png",
+     "pixels": 1127520,
+     "pixels_that_differ": 0,
+     "largest_step": 0
+    },
+    {
+     "file": "index_files/figure-html/fig-package-temperature-output-1.png",
+     "pixels": 849450,
+     "pixels_that_differ": 0,
+     "largest_step": 0
+    },
+    {
+     "file": "index_files/figure-html/fig-package-transient-output-1.png",
+     "pixels": 1101049,
+     "pixels_that_differ": 24936,
+     "largest_step": 255
+    }
+   ],
+   "widgets": {},
+   "problems": [],
+   "seconds": {
+    "render": 35.5,
+    "experiment": 7.5
+   }
+  },
+  {
+   "lesson": "soil-temperature-measurements",
+   "slot": "T7",
+   "machine": "Darwin 24.6.0 arm64",
+   "class": "equal-at-precision",
+   "html": "stylesheet-name",
+   "files_with_other_bytes": [
+    {
+     "file": "index_files/figure-html/fig-depth-profiles-output-1.png",
+     "pixels": 1414582,
+     "pixels_that_differ": 0,
+     "largest_step": 0
+    },
+    {
+     "file": "index_files/figure-html/fig-harmonic-fits-output-1.png",
+     "pixels": 1439795,
+     "pixels_that_differ": 4,
+     "largest_step": 1
+    },
+    {
+     "file": "index_files/figure-html/fig-soil-record-output-1.png",
+     "pixels": 778362,
+     "pixels_that_differ": 0,
+     "largest_step": 0
+    }
+   ],
+   "widgets": {},
+   "problems": [],
+   "seconds": {
+    "render": 31.0,
+    "experiment": 3.6
+   }
+  },
+  {
+   "lesson": "brownian-motion-tracking",
+   "slot": "T8",
+   "machine": "Darwin 24.6.0 arm64",
+   "class": "equal-at-precision",
+   "html": "stylesheet-name",
+   "files_with_other_bytes": [
+    {
+     "file": "index_files/figure-html/fig-frame-output-1.png",
+     "pixels": 700594,
+     "pixels_that_differ": 0,
+     "largest_step": 0
+    },
+    {
+     "file": "index_files/figure-html/fig-msd-output-1.png",
+     "pixels": 1261231,
+     "pixels_that_differ": 0,
+     "largest_step": 0
+    },
+    {
+     "file": "index_files/figure-html/fig-steps-output-1.png",
+     "pixels": 585716,
+     "pixels_that_differ": 0,
+     "largest_step": 0
+    },
+    {
+     "file": "index_files/figure-html/fig-tracks-output-1.png",
+     "pixels": 1172241,
+     "pixels_that_differ": 0,
+     "largest_step": 0
+    }
+   ],
+   "widgets": {},
+   "problems": [],
+   "seconds": {
+    "render": 32.4,
+    "experiment": 5.0
+   }
+  },
+  {
+   "lesson": "wave-equation",
+   "slot": "W1",
+   "machine": "Darwin 24.6.0 arm64",
+   "class": "equal-at-precision",
+   "html": "stylesheet-name",
+   "files_with_other_bytes": [
+    {
+     "file": "index_files/figure-html/fig-cfl-output-1.png",
+     "pixels": 695740,
+     "pixels_that_differ": 453,
+     "largest_step": 2
+    },
+    {
+     "file": "index_files/figure-html/fig-convergence-output-1.png",
+     "pixels": 658526,
+     "pixels_that_differ": 121,
+     "largest_step": 1
+    },
+    {
+     "file": "index_files/figure-html/fig-pulse-reflections-output-1.png",
+     "pixels": 514524,
+     "pixels_that_differ": 0,
+     "largest_step": 0
+    },
+    {
+     "file": "index_files/figure-html/fig-string-element-output-1.png",
+     "pixels": 504108,
+     "pixels_that_differ": 74,
+     "largest_step": 1
+    }
+   ],
+   "widgets": {},
+   "problems": [],
+   "seconds": {
+    "render": 29.0,
+    "experiment": 1.7
+   }
+  },
+  {
+   "lesson": "interference-and-resonance",
+   "slot": "W2",
+   "machine": "Darwin 24.6.0 arm64",
+   "class": "equal-at-precision",
+   "html": "stylesheet-name",
+   "files_with_other_bytes": [
+    {
+     "file": "index_files/figure-html/fig-interference-output-1.png",
+     "pixels": 509670,
+     "pixels_that_differ": 0,
+     "largest_step": 0
+    },
+    {
+     "file": "index_files/figure-html/fig-modes-spectrum-output-1.png",
+     "pixels": 514524,
+     "pixels_that_differ": 0,
+     "largest_step": 0
+    },
+    {
+     "file": "index_files/figure-html/fig-resonance-output-1.png",
+     "pixels": 527468,
+     "pixels_that_differ": 0,
+     "largest_step": 0
+    },
+    {
+     "file": "index_files/figure-html/fig-superposition-output-1.png",
+     "pixels": 514524,
+     "pixels_that_differ": 0,
+     "largest_step": 0
+    }
+   ],
+   "widgets": {},
+   "problems": [],
+   "seconds": {
+    "render": 30.0,
+    "experiment": 2.1
+   }
+  },
+  {
+   "lesson": "sound-and-the-doppler-effect",
+   "slot": "W9",
+   "machine": "Darwin 24.6.0 arm64",
+   "class": "equal-at-precision",
+   "html": "stylesheet-name",
+   "files_with_other_bytes": [
+    {
+     "file": "index_files/figure-html/fig-doppler-output-1.png",
+     "pixels": 695740,
+     "pixels_that_differ": 0,
+     "largest_step": 0
+    },
+    {
+     "file": "index_files/figure-html/fig-sweep-output-1.png",
+     "pixels": 514524,
+     "pixels_that_differ": 0,
+     "largest_step": 0
+    }
+   ],
+   "widgets": {},
+   "problems": [],
+   "seconds": {
+    "render": 37.7,
+    "experiment": 10.8
+   }
+  },
+  {
+   "lesson": "refraction-and-snells-law",
+   "slot": "W3",
+   "machine": "Darwin 24.6.0 arm64",
+   "class": "differs",
+   "html": "other",
+   "files_with_other_bytes": [
+    {
+     "file": "index_files/figure-html/fig-fresnel-output-1.png",
+     "pixels": 989407,
+     "pixels_that_differ": 0,
+     "largest_step": 0
+    },
+    {
+     "file": "index_files/figure-html/fig-interface-pulse-output-1.png",
+     "pixels": 543648,
+     "pixels_that_differ": 0,
+     "largest_step": 0
+    },
+    {
+     "file": "index_files/figure-html/fig-least-time-path-output-1.png",
+     "pixels": 654481,
+     "pixels_that_differ": 200,
+     "largest_step": 2
+    },
+    {
+     "file": "index_files/figure-html/fig-refraction-output-1.png",
+     "pixels": 910125,
+     "pixels_that_differ": 0,
+     "largest_step": 0
+    }
+   ],
+   "widgets": {},
+   "problems": [
+    "the text differs: 40.3991 | 40.3990",
+    "the cells of the table least-time differ from the page's"
+   ],
+   "seconds": {
+    "render": 29.3,
+    "experiment": 1.7
+   }
+  },
+  {
+   "lesson": "polarisation-and-maluss-law",
+   "slot": "W4",
+   "machine": "Darwin 24.6.0 arm64",
+   "class": "equal-at-precision",
+   "html": "stylesheet-name",
+   "files_with_other_bytes": [
+    {
+     "file": "index_files/figure-html/fig-malus-output-1.png",
+     "pixels": 989407,
+     "pixels_that_differ": 0,
+     "largest_step": 0
+    },
+    {
+     "file": "index_files/figure-html/fig-polariser-chain-output-1.png",
+     "pixels": 621312,
+     "pixels_that_differ": 0,
+     "largest_step": 0
+    },
+    {
+     "file": "index_files/figure-html/fig-wave-plate-output-1.png",
+     "pixels": 695740,
+     "pixels_that_differ": 0,
+     "largest_step": 0
+    }
+   ],
+   "widgets": {},
+   "problems": [],
+   "seconds": {
+    "render": 30.5,
+    "experiment": 2.0
+   }
+  },
+  {
+   "lesson": "diffraction-and-imaging",
+   "slot": "W5",
+   "machine": "Darwin 24.6.0 arm64",
+   "class": "equal-at-precision",
+   "html": "stylesheet-name",
+   "files_with_other_bytes": [
+    {
+     "file": "index_files/figure-html/fig-airy-rayleigh-output-1.png",
+     "pixels": 845405,
+     "pixels_that_differ": 16,
+     "largest_step": 1
+    },
+    {
+     "file": "index_files/figure-html/fig-doublet-output-1.png",
+     "pixels": 579244,
+     "pixels_that_differ": 0,
+     "largest_step": 0
+    },
+    {
+     "file": "index_files/figure-html/fig-fraunhofer-limit-output-1.png",
+     "pixels": 516951,
+     "pixels_that_differ": 0,
+     "largest_step": 0
+    },
+    {
+     "file": "index_files/figure-html/fig-slits-output-1.png",
+     "pixels": 1036329,
+     "pixels_that_differ": 0,
+     "largest_step": 0
+    }
+   ],
+   "widgets": {},
+   "problems": [],
+   "seconds": {
+    "render": 33.1,
+    "experiment": 4.1
+   }
+  },
+  {
+   "lesson": "inverse-optics",
+   "slot": "W6",
+   "machine": "Darwin 24.6.0 arm64",
+   "class": "equal-at-precision",
+   "html": "stylesheet-name",
+   "files_with_other_bytes": [
+    {
+     "file": "index_files/figure-html/fig-degeneracy-output-1.png",
+     "pixels": 546208,
+     "pixels_that_differ": 100,
+     "largest_step": 1
+    },
+    {
+     "file": "index_files/figure-html/fig-fit-output-1.png",
+     "pixels": 840551,
+     "pixels_that_differ": 0,
+     "largest_step": 0
+    },
+    {
+     "file": "index_files/figure-html/fig-pulls-output-1.png",
+     "pixels": 1006396,
+     "pixels_that_differ": 0,
+     "largest_step": 0
+    }
+   ],
+   "widgets": {},
+   "problems": [],
+   "seconds": {
+    "render": 36.4,
+    "experiment": 8.3
+   }
+  },
+  {
+   "lesson": "wave-flume-lab",
+   "slot": "W8",
+   "machine": "Darwin 24.6.0 arm64",
+   "class": "equal-at-precision",
+   "html": "stylesheet-name",
+   "files_with_other_bytes": [
+    {
+     "file": "index_files/figure-html/fig-arrival-output-1.png",
+     "pixels": 1020149,
+     "pixels_that_differ": 0,
+     "largest_step": 0
+    },
+    {
+     "file": "index_files/figure-html/fig-phase-output-1.png",
+     "pixels": 1418177,
+     "pixels_that_differ": 0,
+     "largest_step": 0
+    },
+    {
+     "file": "index_files/figure-html/fig-records-output-1.png",
+     "pixels": 939249,
+     "pixels_that_differ": 0,
+     "largest_step": 0
+    },
+    {
+     "file": "index_files/figure-html/fig-waveform-output-1.png",
+     "pixels": 1110757,
+     "pixels_that_differ": 0,
+     "largest_step": 0
+    }
+   ],
+   "widgets": {},
+   "problems": [],
+   "seconds": {
+    "render": 32.9,
+    "experiment": 4.1
+   }
+  },
+  {
+   "lesson": "lycopodium-diffraction-lab",
+   "slot": "W7",
+   "machine": "Darwin 24.6.0 arm64",
+   "class": "equal-at-precision",
+   "html": "stylesheet-name",
+   "files_with_other_bytes": [
+    {
+     "file": "index_files/figure-html/fig-diameters-output-1.png",
+     "pixels": 569536,
+     "pixels_that_differ": 0,
+     "largest_step": 0
+    },
+    {
+     "file": "index_files/figure-html/fig-halo-model-output-1.png",
+     "pixels": 638301,
+     "pixels_that_differ": 0,
+     "largest_step": 0
+    },
+    {
+     "file": "index_files/figure-html/fig-profiles-output-1.png",
+     "pixels": 669043,
+     "pixels_that_differ": 0,
+     "largest_step": 0
+    },
+    {
+     "file": "index_files/figure-html/fig-scaling-output-1.png",
+     "pixels": 1315434,
+     "pixels_that_differ": 0,
+     "largest_step": 0
+    }
+   ],
+   "widgets": {},
+   "problems": [],
+   "seconds": {
+    "render": 33.4,
+    "experiment": 5.2
+   }
+  }
+ ],
+ "detailed_records": [
+  {
+   "lesson": "agent-experiment",
+   "slot": "SA5",
+   "machine": "Darwin 24.6.0 arm64",
+   "class": "equal-at-precision",
+   "commands": [
+    "git clone https://github.com/taspinar/physics-by-construction.git",
+    "cd physics-by-construction",
+    "git checkout b62e25b81adc2b03f522090728f672749dcb1959",
+    "uv sync --locked --no-dev",
+    "uv run --locked --no-dev python -m pbc.mechanics.experiments.agent_experiment results"
+   ],
+   "files_with_other_bytes": [
+    {
+     "file": "fig-agent-evidence.png",
+     "pixels": 584098,
+     "pixels_that_differ": 0,
+     "largest_step": 0
+    },
+    {
+     "file": "fig-bounded-protocol.png",
+     "pixels": 328656,
+     "pixels_that_differ": 0,
+     "largest_step": 0
+    },
+    {
+     "file": "fig-replay-check.png",
+     "pixels": 633072,
+     "pixels_that_differ": 192,
+     "largest_step": 1
+    },
+    {
+     "file": "fig-tool-flow.png",
+     "pixels": 598455,
+     "pixels_that_differ": 0,
+     "largest_step": 0
+    },
+    {
+     "file": "fig-two-routes.png",
+     "pixels": 952193,
+     "pixels_that_differ": 0,
+     "largest_step": 0
+    }
+   ],
+   "widgets": {},
+   "problems": [],
+   "seconds": {
+    "all": 23.2
+   }
+  },
+  {
+   "lesson": "discovering-differential-equations",
+   "slot": "MD4",
+   "machine": "Darwin 24.6.0 arm64",
+   "class": "equal-at-precision",
+   "commands": [
+    "git clone https://github.com/taspinar/physics-by-construction.git",
+    "cd physics-by-construction",
+    "git checkout b62e25b81adc2b03f522090728f672749dcb1959",
+    "uv sync --locked --no-dev",
+    "uv run --locked --no-dev python -m pbc.mechanics.experiments.discovering_differential_equations results"
+   ],
+   "files_with_other_bytes": [
+    {
+     "file": "fig-held-out.png",
+     "pixels": 845405,
+     "pixels_that_differ": 0,
+     "largest_step": 0
+    },
+    {
+     "file": "fig-missing-state.png",
+     "pixels": 621312,
+     "pixels_that_differ": 0,
+     "largest_step": 0
+    },
+    {
+     "file": "fig-singular-values.png",
+     "pixels": 584098,
+     "pixels_that_differ": 0,
+     "largest_step": 0
+    }
+   ],
+   "widgets": {},
+   "problems": [],
+   "seconds": {
+    "all": 30.2
+   }
+  },
+  {
+   "lesson": "robustness-and-statistical-uncertainty",
+   "slot": "AE5",
+   "machine": "Darwin 24.6.0 arm64",
+   "class": "equal-at-precision",
+   "commands": [
+    "git clone https://github.com/taspinar/physics-by-construction.git",
+    "cd physics-by-construction",
+    "git checkout b62e25b81adc2b03f522090728f672749dcb1959",
+    "uv sync --locked --no-dev",
+    "uv run --locked --no-dev python -m pbc.mechanics.experiments.robustness_and_statistical_uncertainty results"
+   ],
+   "files_with_other_bytes": [
+    {
+     "file": "fig-success-intervals.png",
+     "pixels": 627784,
+     "pixels_that_differ": 0,
+     "largest_step": 0
+    },
+    {
+     "file": "fig-trial-spread.png",
+     "pixels": 658526,
+     "pixels_that_differ": 0,
+     "largest_step": 0
+    }
+   ],
+   "widgets": {},
+   "problems": [],
+   "seconds": {
+    "all": 29.9
+   }
+  },
+  {
+   "lesson": "three-body-problem",
+   "slot": "AST1",
+   "machine": "Darwin 24.6.0 arm64",
+   "class": "differs",
+   "commands": [
+    "git clone https://github.com/taspinar/physics-by-construction.git",
+    "cd physics-by-construction",
+    "git checkout b62e25b81adc2b03f522090728f672749dcb1959",
+    "uv sync --locked --no-dev",
+    "uv run --locked --no-dev python -m pbc.astrophysics.experiments.three_body_problem results"
+   ],
+   "files_with_other_bytes": [
+    {
+     "file": "fig-divergence.png",
+     "pixels": 621312,
+     "pixels_that_differ": 17680,
+     "largest_step": 255
+    },
+    {
+     "file": "fig-pythagorean.png",
+     "pixels": 1141413,
+     "pixels_that_differ": 8717,
+     "largest_step": 255
+    },
+    {
+     "file": "fig-stability.png",
+     "pixels": 845405,
+     "pixels_that_differ": 326,
+     "largest_step": 3
+    }
+   ],
+   "widgets": {},
+   "problems": [
+    "the number moved-final = '20' is not at its place on the page ('the reference by … units at the')",
+    "the cells of the table pythagorean differ from the page's",
+    "the cells of the table divergence differ from the page's"
+   ],
+   "seconds": {
+    "all": 29.3
+   }
+  },
+  {
+   "lesson": "rlc-circuit-measurements",
+   "slot": "EM8",
+   "machine": "Darwin 24.6.0 arm64",
+   "class": "equal-at-precision",
+   "commands": [
+    "git clone https://github.com/taspinar/physics-by-construction.git",
+    "cd physics-by-construction",
+    "git checkout b62e25b81adc2b03f522090728f672749dcb1959",
+    "uv sync --locked --no-dev",
+    "uv run --locked --no-dev python -m pbc.electromagnetism.experiments.rlc_circuit_measurements results"
+   ],
+   "files_with_other_bytes": [
+    {
+     "file": "fig-impedance-fit.png",
+     "pixels": 1234534,
+     "pixels_that_differ": 0,
+     "largest_step": 0
+    },
+    {
+     "file": "fig-resonance-detail.png",
+     "pixels": 1023385,
+     "pixels_that_differ": 0,
+     "largest_step": 0
+    }
+   ],
+   "widgets": {},
+   "problems": [],
+   "seconds": {
+    "all": 22.1
+   }
+  },
+  {
+   "lesson": "vortex-formation-and-flow-around-obstacles",
+   "slot": "FL3",
+   "machine": "Darwin 24.6.0 arm64",
+   "class": "equal-at-precision",
+   "commands": [
+    "git clone https://github.com/taspinar/physics-by-construction.git",
+    "cd physics-by-construction",
+    "git checkout b62e25b81adc2b03f522090728f672749dcb1959",
+    "uv sync --locked --no-dev",
+    "uv run --locked --no-dev python -m pbc.fluids.experiments.vortex_formation_and_flow_around_obstacles results"
+   ],
+   "files_with_other_bytes": [
+    {
+     "file": "fig-karman-street.png",
+     "pixels": 494852,
+     "pixels_that_differ": 0,
+     "largest_step": 0
+    },
+    {
+     "file": "fig-shear-layer.png",
+     "pixels": 1306365,
+     "pixels_that_differ": 39,
+     "largest_step": 1
+    },
+    {
+     "file": "fig-wake-signal.png",
+     "pixels": 529895,
+     "pixels_that_differ": 0,
+     "largest_step": 0
+    }
+   ],
+   "widgets": {},
+   "problems": [],
+   "seconds": {
+    "all": 24.2
+   }
+  },
+  {
+   "lesson": "cylinder-wake-piv-lab",
+   "slot": "FL7",
+   "machine": "Darwin 24.6.0 arm64",
+   "class": "equal-at-precision",
+   "commands": [
+    "git clone https://github.com/taspinar/physics-by-construction.git",
+    "cd physics-by-construction",
+    "git checkout b62e25b81adc2b03f522090728f672749dcb1959",
+    "uv sync --locked --no-dev",
+    "uv run --locked --no-dev python -m pbc.fluids.experiments.cylinder_wake_piv_lab results"
+   ],
+   "files_with_other_bytes": [
+    {
+     "file": "fig-shedding.png",
+     "pixels": 1060599,
+     "pixels_that_differ": 0,
+     "largest_step": 0
+    },
+    {
+     "file": "fig-strouhal.png",
+     "pixels": 1184376,
+     "pixels_that_differ": 0,
+     "largest_step": 0
+    },
+    {
+     "file": "fig-vorticity-stencils.png",
+     "pixels": 824371,
+     "pixels_that_differ": 0,
+     "largest_step": 0
+    },
+    {
+     "file": "fig-wake-keyframes.png",
+     "pixels": 1737732,
+     "pixels_that_differ": 6,
+     "largest_step": 77
+    }
+   ],
+   "widgets": {},
+   "problems": [],
+   "seconds": {
+    "all": 30.6
+   }
+  },
+  {
+   "lesson": "proving-what-the-simulation-showed",
+   "slot": "L1",
+   "machine": "Darwin 24.6.0 arm64",
+   "class": "equal-at-precision",
+   "commands": [
+    "git clone https://github.com/taspinar/physics-by-construction.git",
+    "cd physics-by-construction",
+    "git checkout b62e25b81adc2b03f522090728f672749dcb1959",
+    "uv sync --locked --no-dev",
+    "uv run --locked --no-dev python -m pbc.mechanics.experiments.proving_what_the_simulation_showed results",
+    "cd lean",
+    "lake exe cache get",
+    "lake build PhysicsByConstruction.Mechanics.Kinematics PhysicsByConstruction.Mechanics.EulerOscillator"
+   ],
+   "files_with_other_bytes": [
+    {
+     "file": "fig-proved-energy-growth.png",
+     "pixels": 658526,
+     "pixels_that_differ": 394,
+     "largest_step": 2
+    },
+    {
+     "file": "fig-theorem-pipeline.png",
+     "pixels": 437658,
+     "pixels_that_differ": 0,
+     "largest_step": 0
+    }
+   ],
+   "widgets": {},
+   "problems": [],
+   "seconds": {
+    "all": 114.4
+   }
+  },
+  {
+   "lesson": "electronic-band-structure",
+   "slot": "MAT2",
+   "machine": "Darwin 24.6.0 arm64",
+   "class": "differs",
+   "commands": [
+    "git clone https://github.com/taspinar/physics-by-construction.git",
+    "cd physics-by-construction",
+    "git checkout b62e25b81adc2b03f522090728f672749dcb1959",
+    "uv sync --locked --no-dev",
+    "uv run --locked --no-dev python -m pbc.materials.experiments.electronic_band_structure results"
+   ],
+   "files_with_other_bytes": [
+    {
+     "file": "fig-bands.png",
+     "pixels": 732954,
+     "pixels_that_differ": 0,
+     "largest_step": 0
+    },
+    {
+     "file": "fig-bloch.png",
+     "pixels": 546075,
+     "pixels_that_differ": 0,
+     "largest_step": 0
+    },
+    {
+     "file": "fig-counting.png",
+     "pixels": 514524,
+     "pixels_that_differ": 0,
+     "largest_step": 0
+    }
+   ],
+   "widgets": {},
+   "problems": [
+    "the cells of the table one-band differ from the page's"
+   ],
+   "seconds": {
+    "all": 13.3
+   }
+  },
+  {
+   "lesson": "numerical-integrators",
+   "slot": "M5",
+   "machine": "Darwin 24.6.0 arm64",
+   "class": "equal-at-precision",
+   "commands": [
+    "git clone https://github.com/taspinar/physics-by-construction.git",
+    "cd physics-by-construction",
+    "git checkout b62e25b81adc2b03f522090728f672749dcb1959",
+    "uv sync --locked --no-dev",
+    "uv run --locked --no-dev python -m pbc.mechanics.experiments.numerical_integrators results"
+   ],
+   "files_with_other_bytes": [
+    {
+     "file": "fig-integrator-explorer.png",
+     "pixels": 1185336,
+     "pixels_that_differ": 3,
+     "largest_step": 1
+    },
+    {
+     "file": "fig-integrators-convergence.png",
+     "pixels": 839160,
+     "pixels_that_differ": 1,
+     "largest_step": 1
+    },
+    {
+     "file": "fig-integrators-energy.png",
+     "pixels": 1278502,
+     "pixels_that_differ": 0,
+     "largest_step": 0
+    },
+    {
+     "file": "fig-integrators-phase-space.png",
+     "pixels": 1420639,
+     "pixels_that_differ": 0,
+     "largest_step": 0
+    },
+    {
+     "file": "fig-update-orderings.png",
+     "pixels": 581284,
+     "pixels_that_differ": 98,
+     "largest_step": 1
+    }
+   ],
+   "widgets": {},
+   "problems": [],
+   "seconds": {
+    "all": 20.0
+   }
+  },
+  {
+   "lesson": "automated-analysis-pipelines",
+   "slot": "RR4",
+   "machine": "Darwin 24.6.0 arm64",
+   "class": "equal-at-precision",
+   "commands": [
+    "git clone https://github.com/taspinar/physics-by-construction.git",
+    "cd physics-by-construction",
+    "git checkout b62e25b81adc2b03f522090728f672749dcb1959",
+    "uv sync --locked --no-dev",
+    "uv run --locked --no-dev python -m pbc.mechanics.experiments.automated_analysis_pipelines results"
+   ],
+   "files_with_other_bytes": [
+    {
+     "file": "fig-branch-shifts.png",
+     "pixels": 706257,
+     "pixels_that_differ": 0,
+     "largest_step": 0
+    },
+    {
+     "file": "fig-flume-record.png",
+     "pixels": 967564,
+     "pixels_that_differ": 0,
+     "largest_step": 0
+    },
+    {
+     "file": "fig-range-sweep.png",
+     "pixels": 621312,
+     "pixels_that_differ": 0,
+     "largest_step": 0
+    },
+    {
+     "file": "fig-window-sweep.png",
+     "pixels": 557401,
+     "pixels_that_differ": 0,
+     "largest_step": 0
+    }
+   ],
+   "widgets": {},
+   "problems": [],
+   "seconds": {
+    "all": 20.0
+   }
+  },
+  {
+   "lesson": "schrodinger-equation",
+   "slot": "Q1",
+   "machine": "Darwin 24.6.0 arm64",
+   "class": "equal-at-precision",
+   "commands": [
+    "git clone https://github.com/taspinar/physics-by-construction.git",
+    "cd physics-by-construction",
+    "git checkout b62e25b81adc2b03f522090728f672749dcb1959",
+    "uv sync --locked --no-dev",
+    "uv run --locked --no-dev python -m pbc.quantum.experiments.schrodinger_equation results"
+   ],
+   "files_with_other_bytes": [
+    {
+     "file": "fig-convergence.png",
+     "pixels": 514524,
+     "pixels_that_differ": 3,
+     "largest_step": 1
+    },
+    {
+     "file": "fig-dispersion.png",
+     "pixels": 658526,
+     "pixels_that_differ": 0,
+     "largest_step": 0
+    },
+    {
+     "file": "fig-packet.png",
+     "pixels": 514524,
+     "pixels_that_differ": 0,
+     "largest_step": 0
+    }
+   ],
+   "widgets": {},
+   "problems": [],
+   "seconds": {
+    "all": 17.0
+   }
+  },
+  {
+   "lesson": "brownian-motion-tracking",
+   "slot": "T8",
+   "machine": "Darwin 24.6.0 arm64",
+   "class": "equal-at-precision",
+   "commands": [
+    "git clone https://github.com/taspinar/physics-by-construction.git",
+    "cd physics-by-construction",
+    "git checkout b62e25b81adc2b03f522090728f672749dcb1959",
+    "uv sync --locked --no-dev",
+    "uv run --locked --no-dev python -m pbc.thermodynamics.experiments.brownian_motion_tracking results"
+   ],
+   "files_with_other_bytes": [
+    {
+     "file": "fig-frame.png",
+     "pixels": 700594,
+     "pixels_that_differ": 0,
+     "largest_step": 0
+    },
+    {
+     "file": "fig-msd.png",
+     "pixels": 1261231,
+     "pixels_that_differ": 0,
+     "largest_step": 0
+    },
+    {
+     "file": "fig-steps.png",
+     "pixels": 585716,
+     "pixels_that_differ": 0,
+     "largest_step": 0
+    },
+    {
+     "file": "fig-tracks.png",
+     "pixels": 1172241,
+     "pixels_that_differ": 0,
+     "largest_step": 0
+    }
+   ],
+   "widgets": {},
+   "problems": [],
+   "seconds": {
+    "all": 27.4
+   }
+  },
+  {
+   "lesson": "diffraction-and-imaging",
+   "slot": "W5",
+   "machine": "Darwin 24.6.0 arm64",
+   "class": "equal-at-precision",
+   "commands": [
+    "git clone https://github.com/taspinar/physics-by-construction.git",
+    "cd physics-by-construction",
+    "git checkout b62e25b81adc2b03f522090728f672749dcb1959",
+    "uv sync --locked --no-dev",
+    "uv run --locked --no-dev python -m pbc.waves.experiments.diffraction_and_imaging results"
+   ],
+   "files_with_other_bytes": [
+    {
+     "file": "fig-airy-rayleigh.png",
+     "pixels": 845405,
+     "pixels_that_differ": 16,
+     "largest_step": 1
+    },
+    {
+     "file": "fig-doublet.png",
+     "pixels": 579244,
+     "pixels_that_differ": 0,
+     "largest_step": 0
+    },
+    {
+     "file": "fig-fraunhofer-limit.png",
+     "pixels": 516951,
+     "pixels_that_differ": 0,
+     "largest_step": 0
+    },
+    {
+     "file": "fig-slits.png",
+     "pixels": 1036329,
+     "pixels_that_differ": 0,
+     "largest_step": 0
+    }
+   ],
+   "widgets": {},
+   "problems": [],
+   "seconds": {
+    "all": 29.0
+   }
+  }
+ ]
+}
