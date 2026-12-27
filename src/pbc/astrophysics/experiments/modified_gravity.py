@@ -342,12 +342,9 @@ def run() -> Experiment:
     fine = np.geomspace(scales[0], scales[-1], 400)
     per_alpha = [first_order_precession(yukawa_term(GM, s), GM, A, E) for s in fine]
     experiment.number("yukawa-peak", fine[int(np.argmax(per_alpha))], ".2f")
-    peak = int(np.argmax(yukawa_predicted))
     experiment.number("yukawa-gap", max(abs(row[3]) for row in rows), ".1e")
     experiment.number("yukawa-gap-large", max(abs(row[4]) for row in rows), ".1e")
-    experiment.number(
-        "yukawa-fall", yukawa_predicted[peak] / yukawa_predicted[-1], ".0f"
-    )
+    experiment.number("yukawa-fall", max(per_alpha) / yukawa_predicted[-1], ".0f")
 
     measured_circle, formula, first = near_circular()
     experiment.number("circle-measured", measured_circle, ".4f")

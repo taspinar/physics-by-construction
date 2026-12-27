@@ -374,8 +374,8 @@ and its coefficients are fitted together with the planet.
   which smooths the ingress, and has noise that makes $T_{23}$ and $b$
   hard to pin down for a small planet; the measured-data lab of this course
   meets both.
-- **Other dips.** A star eclipsed by a companion star behind it, blended
-  with the target, can make a dip that looks like a transit; a simulation of
+- **Other dips.** A pair of stars that eclipse each other behind the
+  target, blended with it, can make a dip that looks like a transit; a simulation of
   one planet does not decide what a measured dip is.
 
 ::: {.exercise .self-check}

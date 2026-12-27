@@ -335,7 +335,7 @@ result.table("pythagorean")
 #| label: fig-pythagorean
 #| echo: false
 #| fig-cap: "The Pythagorean problem: a sequence of close passes between changing pairs, and at the end the lightest body leaving while the other two stay bound to each other."
-#| fig-alt: "Two panels of paths in the plane, one line style per body. Left, the early stretch: the three bodies start at the corners of a right triangle, marked by filled symbols, fall together, and trace tangled loops near the centre. Right, the late stretch, on a larger scale: one body moves away along a nearly straight line to the upper right while the other two, wound around each other, move in the opposite direction to the lower left; open symbols mark the end."
+#| fig-alt: "Two stacked panels of paths in the plane, one line style per body. Top, the early stretch: the three bodies start at the corners of a right triangle, marked by filled symbols, fall together, and trace tangled loops near the centre. Bottom, the late stretch, on a larger scale: one body moves away along a nearly straight line to the upper right while the other two, wound around each other, move in the opposite direction to the lower left; open symbols mark the end."
 #| fig-status: simulated
 result.show("fig-pythagorean")
 ```
@@ -498,7 +498,7 @@ excerpt(experiment.critical_mass_ratio)
 
 The critical ratio is `{python} result["critical-mu"]`. Jupiter's mass is
 about a thousandth of the Sun's, far below it; a planet with more than about
-a twenty-sixth of its star's mass could not keep bodies at its corners.
+a twenty-fifth of its star's mass could not keep bodies at its corners.
 :::
 :::
 

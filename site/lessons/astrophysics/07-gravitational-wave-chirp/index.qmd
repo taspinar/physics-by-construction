@@ -327,7 +327,7 @@ a turn, $\tfrac{57}{32}\varepsilon^2$ in amplitude and
 $\tfrac54\varepsilon$ in phase.]{.claim type="numerically-verified"
 scope="two bodies of 30 solar masses, circular orbit, quadrupole order, from 20 Hz to the innermost stable orbit"
 evidence="chirp-run chirp-check fig-waveform fig-corrections"}
-The amplitude gap divided by $\varepsilon^2$ stays within
+The amplitude gap divided by $\varepsilon^2$ stays within a relative
 `{python} result["coefficient-spread"]` of
 $\tfrac{57}{32} =$ `{python} result["coefficient"]` all the way. The
 slowness grows from `{python} result["eps-start"]` at the start to
@@ -337,8 +337,8 @@ off by `{python} result["amplitude-gap-end"]`.
 The phase is checked in its two steps. Twice the orbital phase differs from
 the closed-form phase by `{python} result["orbit-gap"]` radians: the orbit
 turns as the closed form says. The phase of the wave is ahead of twice the
-orbital phase, with a lead divided by $\varepsilon$ that stays within
-`{python} result["lead-spread"]` of $+\tfrac54$; at the innermost orbit the
+orbital phase, with a lead divided by $\varepsilon$ that stays within a
+relative `{python} result["lead-spread"]` of $+\tfrac54$; at the innermost orbit the
 lead is `{python} result["lead-end"]` radians. The phase gap against the
 closed form, counted from the start like the closed form, leaves out the
 small lead the wave already had at the start, so at the innermost orbit it is
@@ -549,12 +549,14 @@ $v/c$, which bring in the mass ratio.
 ::: {.exercise}
 **How large a strain?** Two neutron stars of 1.4 solar masses each, at a
 distance of 40 Mpc, are seen face on when their wave has the frequency
-100 Hz. What is the strain amplitude, and by how much does it change the
-length of a detector arm of 4 km?
+100 Hz. What is the strain amplitude, and what difference in length does it
+make at most between the two arms, each 4 km long, of a detector?
 
 ::: {.hint}
 `strain_amplitude` takes the chirp mass in solar masses and the distance in
-metres; a strain is a relative change of length.
+metres; the strain is the difference in length of the two arms, divided by
+the length of an arm, when they lie along the directions $\mathbf p$ and
+$\mathbf q$ of the polarisation.
 :::
 
 ::: {.solution}
@@ -563,8 +565,9 @@ metres; a strain is a relative change of length.
 excerpt(experiment.neutron_star_amplitude)
 ```
 
-The amplitude is `{python} result["ns-strain"]`, and the arm changes by
-`{python} result["ns-change"]` m, a small fraction of the size of a proton.
+The amplitude is `{python} result["ns-strain"]`, and the arms differ by at
+most `{python} result["ns-change"]` m, a small fraction of the size of a
+proton: one grows by half of that while the other shrinks by half.
 :::
 :::
 

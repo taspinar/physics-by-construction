@@ -74,9 +74,10 @@ brightening tell the mass of the star in front?
 
 ### The deflection
 
-In the Kepler lesson an orbit under the inverse square obeys a linear
-equation for $u = 1/r$ as a function of the angle. For a ray of light in the
-Schwarzschild geometry the corresponding equation has one extra term,
+The orbit of the Kepler lesson, $r = (h^2/GM)/(1 + e\cos\theta)$, satisfies a
+linear equation for $u = 1/r$ as a function of the angle,
+$u'' + u = GM/h^2$. For a ray of light in the Schwarzschild geometry the
+constant on the right is absent and a term in $u^2$ takes its place,
 
 $$
 \frac{\mathrm d^2u}{\mathrm d\varphi^2} + u = 3m u^2 .
