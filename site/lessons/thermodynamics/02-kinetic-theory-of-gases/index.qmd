@@ -83,7 +83,7 @@ tolerance of the random-walks lesson. No real gas is measured here.
    standard error is taken from the spread between runs with different seeds,
    never from the number of discs or snapshots.
 6. **Randomness is seeded.** A run is a function of its seed, so the page is the
-   same at every build.
+   same at every build on one machine.
 
 ## Explanation
 
@@ -215,7 +215,10 @@ the predicted fraction within four standard errors.]{.claim
 type="numerically-verified" scope="a dilute gas of hard discs in two dimensions,
 six seeds, five quantiles, four standard errors" evidence="quantile-check"}
 The largest difference is `{python} result["largest-distance"]` standard errors, over
-five points of the curve, from the tenth to the ninetieth percentile.
+five points of the curve, from the tenth to the ninetieth percentile. The
+collisions amplify rounding, so another machine draws, in effect, another sample
+of the same gas and prints other numbers on this page, while the checks, whose
+tolerance allows for the spread between samples, still hold.
 
 ### A wrong temperature is seen
 

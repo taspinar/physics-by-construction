@@ -571,7 +571,7 @@ still recover the law.
 ::: {.solution}
 ```{python}
 #| echo: false
-excerpt(experiment.the_agents_budget, lines=(4, 5), digest="574ecc28d32e")
+excerpt(experiment.the_agents_budget, lines=(5, 6), digest="574ecc28d32e")
 ```
 
 ```{python}
@@ -579,11 +579,40 @@ excerpt(experiment.the_agents_budget, lines=(4, 5), digest="574ecc28d32e")
 result.table("small-budget")
 ```
 
-With the agents' number of probes the grid fails and the random settings
-recover the law here. The grid's fit is consistent with the noise and still
-wrong: with so few distinct times, another frequency, an alias whose cosine
-passes through the same few readings, fits them as well as the right one. The
-chi-square cannot tell the two apart; the held-out settings can. A few
+The random settings still recover the law. For the grid the readings
+give no answer: several frequencies fit them equally well, each as closely as
+the noise allows. Keep all of them instead of one:
+
+```{python}
+#| echo: false
+excerpt(experiment.equal_fits)
+```
+
+```{python}
+#| echo: false
+result.table("equal-fits")
+```
+
+The chi-squares agree and the held-out errors do not. The cause is where the
+grid reads: at three distinct times only, $0$, $T$ and $2T$ with
+$T =$ `{python} result["grid-step"]` s. Let $\Omega = 2\pi/T$, here
+`{python} result["alias-step"]` rad/s. At each of these times $\Omega t$ is a
+whole number of turns, and the cosine is even, so there
+
+$$
+\cos\big((\Omega \pm \omega)\,t\big) = \cos(\omega t).
+$$
+
+The other two frequencies of the table are these **aliases** of the lowest one:
+at every time the grid reads, and for every amplitude, they put the mass in the
+same place. No chi-square can choose between them, and a program that keeps one
+best fit keeps the one that rounding favours, which may differ from one computer
+to the next. The held-out settings, at other times, accept only one of the
+three. They are a few settings too: of the still higher aliases in the allowed
+range, some pass them as well.
+
+More probes at the same three times would not help; probes at other times do. The
+random settings share no such step, and one frequency fits them best. A few
 well-chosen probes, as the agents' fits show, do better than a few regular ones
 placed without regard to the phase.
 :::
