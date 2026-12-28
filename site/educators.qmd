@@ -48,7 +48,7 @@ print(f"> {citation_text()}")
 ```
 
 The text is built from `CITATION.cff`, which GitHub reads to offer "Cite this
-repository". The project has no DOI.
+repository". Each numbered release has a DOI of its own.
 
 ## Suggest an improvement
 

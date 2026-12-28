@@ -2940,8 +2940,9 @@ in `src/pbc/authoring/identity.py`. Rules for every page:
   4.0 for content), the repository address, and `website.site-url` do not
   change with the wording.
 - Nothing requires an account, contact with JIDAI, tracking, or a corporate
-  link, and no surface advertises. `CITATION.cff` has no DOI until a release
-  policy exists.
+  link, and no surface advertises. `CITATION.cff` names the version and the
+  DOI of the numbered release it belongs to; the DOI is reserved on Zenodo
+  before the release, and the About page and the release note name the same one.
 
 ## Instructor packs
 

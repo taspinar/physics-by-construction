@@ -100,9 +100,11 @@ the steps.
 The repository has a `CITATION.cff` file in the
 [Citation File Format](https://citation-file-format.github.io/). GitHub reads
 it and offers "Cite this repository". It names the authors, the project
-address, the repository, and the licences. It has no DOI: none exists until
-the project has a release policy. A suitable citation is "Physics by
-Construction", with a link to the page you used.
+address, the repository, the licences, and the version. Each numbered release
+is archived on Zenodo with a DOI of its own; that of version 1.0.0 is
+[10.5281/zenodo.25709326](https://doi.org/10.5281/zenodo.25709326). A suitable
+citation is "Physics by Construction, version 1.0.0", with that DOI and a link
+to the page you used.
 
 ## Licences
 

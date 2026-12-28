@@ -25,7 +25,7 @@ Skills: none (no lesson's teaching is changed)
 | 2 | The checklist `docs/reviews/f112/screen-reader-checklist.md`, for both features | agent | drafted |
 | 3 | The release note `docs/releases/1.0.md` | agent | drafted, with `TO FILL` |
 | 4 | The DOI policy | owner | decided 2026-12-28 ([comment](https://github.com/taspinar/physics-by-construction/issues/816#issuecomment-8123720849)): one Zenodo record per numbered release, made by hand, its DOI reserved first |
-| 5 | `CITATION.cff` and what follows from it (below) | agent, after 4 | not started |
+| 5 | `CITATION.cff` and what follows from it (below) | agent, after 4 | done 2026-12-28 with 10.5281/zenodo.25709326. `date-released` is left out: the day of the tag is not known in the commit it tags |
 | 6 | #806 and the planning notes (below) | owner approves with `finish-planning.sh --amend` | done 2026-12-28, by route A |
 | 7 | The scripted accessibility audit (below) | agent | run on 2026-12-28 on the 150 pages of 8d9aa0d3 ([record](../../docs/reviews/f180/accessibility.md)): four failures, corrected the same day; run again on the 150 pages of the site CI built for 50667dd9: none left. Pages that change after it are audited apart |
 | 8 | The screen-reader pass | a person | not started |

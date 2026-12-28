@@ -76,6 +76,7 @@ def test_the_pack_citation_equals_citation_cff(lesson):
     assert quoted == [citation_text()]
     assert cff["title"] in quoted[0] and cff["url"] in quoted[0]
     assert cff["authors"][0]["family-names"] in quoted[0]
+    assert cff["version"] in quoted[0] and cff["doi"] in quoted[0]
 
 
 def test_the_citation_text_follows_a_changed_citation_file(tmp_path: Path):
