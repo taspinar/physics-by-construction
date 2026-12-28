@@ -1,8 +1,8 @@
 # The scripted accessibility audit of PBC 1.0 (F180, Issue #816)
 
 Run on 2026-12-28 with `tools/audit/accessibility.py`. It does not replace the
-[screen-reader pass](../f112/screen-reader-checklist.md) by a person, which is
-still to be done, so criterion 7 of `docs/release-readiness.md` stays open.
+[screen-reader pass](../f112/screen-reader-checklist.md) by a person, which
+covers the home page and one lesson.
 
 **Result: four failures of WCAG 2.1 A or AA, all corrected on the same day.** Two
 come from the shared style and settings, the other two are on one page and on
@@ -171,4 +171,6 @@ axe could not decide the contrast of these. No other rule was left open.
 - The ring was photographed once per kind of control and page, and for every
   box as tall as the screen. A ring cut off on one other control could be missed.
 - Overlaps inside formulas and pictures, and search results.
-- Pages that change after 50667dd9. Run the tool again on those pages.
+- Pages that change after 50667dd9, but for `about.html` and `educators.html`:
+  both name the DOI since then, were rendered on macOS into a copy of the site,
+  and passed every check again.

@@ -28,7 +28,7 @@ Skills: none (no lesson's teaching is changed)
 | 5 | `CITATION.cff` and what follows from it (below) | agent, after 4 | done 2026-12-28 with 10.5281/zenodo.25709326. `date-released` is left out: the day of the tag is not known in the commit it tags |
 | 6 | #806 and the planning notes (below) | owner approves with `finish-planning.sh --amend` | done 2026-12-28, by route A |
 | 7 | The scripted accessibility audit (below) | agent | run on 2026-12-28 on the 150 pages of 8d9aa0d3 ([record](../../docs/reviews/f180/accessibility.md)): four failures, corrected the same day; run again on the 150 pages of the site CI built for 50667dd9: none left. Pages that change after it are audited apart |
-| 8 | The screen-reader pass | a person | not started |
+| 8 | The screen-reader pass | a person | done 2026-12-28 by the owner, on the home page and one lesson |
 | 9 | The full verification, the review, the approval of the exact commit | supervisor, owner | not started |
 | 10 | Merge, the CI run of the release commit, the tag, the GitHub release | owner | not started |
 

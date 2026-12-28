@@ -7,7 +7,7 @@ and changes no decision about the curriculum.
 | File | What it holds | Made by |
 |---|---|---|
 | [completion.json](completion.json) | The audited commit, the class of every core slot with its lesson or evidence, the four indicators, and the sixteen labs with their datasets | `uv run python -m pbc.authoring.completion --write`; `tests/unit/test_curriculum_completion.py` fails when it differs from the sources |
-| [screen-reader-checklist.md](screen-reader-checklist.md) | The manual pass for F112 and F180, to be carried out by a person | By hand |
+| [screen-reader-checklist.md](screen-reader-checklist.md) | The manual pass for F112 and F180: the home page and one lesson, heard by the owner | By hand |
 
 ## How a slot gets its class
 
