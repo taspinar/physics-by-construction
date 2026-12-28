@@ -311,7 +311,9 @@ counts as not complete whatever the record says.
   requirements, a change request, or the roadmap without a current planning
   approval is refused by `scripts/finish-feature.sh` and fails the check
   `planning-drift` (`scripts/check-guardrails.sh --planning`, group `code`)
-  locally and in CI.
+  locally and in CI. So is a branch that changes the approval and afterwards
+  the architecture or an ADR: the squash merge would make the approval stale
+  (Issue #723).
 
 ## The owner's approval and the merge
 
@@ -402,7 +404,9 @@ Listed, not resolved:
    2026-12-23 replaces that: only the owner initiates and authorises a merge
    (decision B2, Issue #676; requirements decision 45 (d)), and
    `scripts/merge-feature.sh` never merges such a pull request without the
-   identity's approval.
+   identity's approval. The messages of `scripts/merge-feature.sh`,
+   `scripts/finish-feature.sh`, and `scripts/run-feature.sh` state the
+   addendum's rule (Issue #779).
 5. ADR 020 decision 4 triages minor and suggestion findings mechanically per
    finding; `scripts/triage-review.sh` does so only when all findings are
    minor or suggestion.

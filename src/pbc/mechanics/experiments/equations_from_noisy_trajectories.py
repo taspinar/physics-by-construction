@@ -260,7 +260,11 @@ def windows(experiment: Experiment) -> None:
     for window in WINDOWS:
         d = differentiators(window)["Savitzky-Golay"]
         rows.append(
-            (window, window * DT, *(sum(trials(d, noise)) for noise in WINDOW_NOISE))
+            (
+                window,
+                (window - 1) * DT,
+                *(sum(trials(d, noise)) for noise in WINDOW_NOISE),
+            )
         )
     experiment.table(
         "windows",

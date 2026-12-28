@@ -472,6 +472,8 @@ printf '%s\n' 'eval "$default"; mkdir -p docs/decisions; printf "# ADR 002: Othe
 run_feature "$repo" 2 thing
 expect_published "$repo"
 grep -Fq "MERGE APPROVAL REQUIRED" "$repo.out" || fail "the run did not say that the owner must approve the merge"
+grep -Fq "./scripts/merge-feature.sh 2 is a tool the owner" "$repo.out" || fail "the run did not name merge-feature.sh as a tool the owner starts"
+if grep -Eq "agent or a queue" "$repo.out"; then fail "the run still presupposes an agent or a queue that merges"; fi
 git -C "$repo-2-thing" log -1 --format=%B | grep -F "docs/decisions/002-other.md: an ADR is added, changed, or removed" >/dev/null ||
   fail "the commit does not record why the owner's approval is needed"
 

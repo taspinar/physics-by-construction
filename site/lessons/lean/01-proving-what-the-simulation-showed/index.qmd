@@ -141,17 +141,20 @@ theorem name (variables : ℝ) (hypothesis : statement) : conclusion := by
 
 Everything before the colon is given; the conclusion follows from it. The
 proof after `by` is a sequence of tactics, each one an instruction to the
-compiler about how to build the term. Three are enough for this lesson:
-`subst` replaces a variable by an expression that a hypothesis equates it
+compiler about how to build the term. Three do
+most of the algebra in this lesson: `subst` replaces a variable by an expression that a hypothesis equates it
 with, `ring` proves an equation that holds in every commutative ring by
 normalising both sides, and `field_simp` clears the denominators of an
-equation before `ring` runs. The hypotheses are named `h` followed by the
+equation before `ring` runs. The proofs about the oscillator also use `rw`
+and `unfold`, which rewrite with an equation or a definition; `linarith`,
+`nlinarith`, and `positivity`, which settle linear steps and inequalities; and
+`induction`, with `simp` for the case of no steps. The hypotheses are named `h` followed by the
 letter of what they constrain, so `hx` is the hypothesis about `x`.
 
 ::: {.go-deeper ref="tpil-tactics"}
 What a tactic is, in the book that most Lean learners start from: a command
-that tells Lean how to construct the proof term. The lesson uses three tactics
-and does not need the chapter.
+that tells Lean how to construct the proof term. The lesson says what each of its
+tactics does and does not need the chapter.
 :::
 
 ### Constant acceleration
@@ -171,9 +174,9 @@ $$
 :::
 
 Eliminating $t$ gives the relation between speed and
-distance that needs no clock. Square the velocity,
+displacement that needs no clock. Square the velocity,
 $v^2 = v_0^2 + 2 v_0 a t + a^2 t^2$, and compare it with twice the acceleration
-times the distance, $2a(x - x_0) = 2 v_0 a t + a^2 t^2$. The two differ by
+times the displacement, $2a(x - x_0) = 2 v_0 a t + a^2 t^2$. The two differ by
 $v_0^2$ and nothing else, so
 
 $$
@@ -188,7 +191,7 @@ every time.]{.claim type="formal-theorem" scope="motion on a line with the
 position and velocity formulas as hypotheses, real arithmetic, any start,
 acceleration, and time" evidence="velocity_sq_of_constant_acceleration"}
 
-[In the same motion the distance covered is the mean of the initial and the
+[In the same motion the displacement is the mean of the initial and the
 final velocity times the time.]{.claim type="formal-theorem" scope="the same
 hypotheses" evidence="displacement_of_mean_velocity"}
 

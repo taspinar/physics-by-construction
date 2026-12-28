@@ -31,7 +31,9 @@ usage() {
   echo "approval. Such a change is allowed only when the recorded planning approval"
   echo "is current for it, as after ./scripts/finish-planning.sh or its --amend;"
   echo "otherwise it exits 1, so the approval never becomes stale unnoticed (Issue"
-  echo "#512). CI runs it as the check planning-drift."
+  echo "#512). An ADR or the architecture changed after the approval on the same"
+  echo "branch also exits 1: the squash merge would make the approval stale (Issue"
+  echo "#723). CI runs it as the check planning-drift."
   exit 2
 }
 
@@ -58,6 +60,7 @@ if [[ "${1:-}" == "--planning" ]]; then
   [[ "${2:-}" != --* ]] || usage
   lines="$(feature_base "$root" "${2:-main}")" ||
     fail "could not determine the base of this worktree: ${2:-main}. The planning documents cannot be compared."
+  from_ref="$(printf '%s\n' "$lines" | sed -n 1p)"
   from="$(printf '%s\n' "$lines" | sed -n 2p)"
   if [[ ! -f "$root/$PLANNING_APPROVAL_FILE" ]] &&
     ! git -C "$root" cat-file -e "$from:$PLANNING_APPROVAL_FILE" 2>/dev/null; then
@@ -71,7 +74,7 @@ if [[ "${1:-}" == "--planning" ]]; then
   fi
   scratch="$(mktemp -d "${TMPDIR:-/tmp}/check-guardrails-planning.XXXXXX")"
   status=0
-  reason="$(planning_approval_status "$root" "$scratch")" || status=$?
+  reason="$(planning_branch_approval_status "$root" "$scratch" "$from" "$from_ref")" || status=$?
   rm -rf "$scratch"
   echo "planning: this branch changes documents that only the planning may change:"
   printf '%s\n' "$changes" | sed 's/^/  /'

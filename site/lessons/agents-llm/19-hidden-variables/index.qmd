@@ -403,8 +403,8 @@ of the drag, not a hidden force. The record has one reading per sphere,
 so it cannot show a missing state; that needs readings that the state calls
 the same, as in the lesson on differential equations.
 
-A diagnosis is not yet an extension. Several laws reduce to Stokes' law at
-small speeds and bend the way the record bends. Choosing between them is the
+A diagnosis is not yet an extension. Several laws contain Stokes' law as a
+special case and bend the way the record bends. Choosing between them is the
 last exercise of this lesson. The lesson on a modified force law ("Unlearning
 a familiar law: a modified force") treats the same question at depth, with a
 language model as the experimenter; the exercise below needs nothing from it.
@@ -501,30 +501,31 @@ for the lightest body, and drag's the more at the longest time.
 :::
 
 ::: {.exercise}
-The hidden-force hypothesis fitted to the record is not determined, yet its
-best fit has a held-out error. What does that number mean?
+The hidden-force hypothesis fitted to the record is not determined, and the
+table gives no held-out error for it. One could still be computed for its best
+fit. What would that number mean?
 
 ::: {.solution}
 The fit chose one point on the line of pairs $(g, F)$ the record cannot tell
 apart: wherever the optimiser stopped. Its held-out error belongs to that
 point, not to the hypothesis; another point on the line would score
 differently. A score of an undetermined fit is no evidence for or against
-the hypothesis, which is why the table reports whether the parameters are
-determined.
+the hypothesis, which is why the table says that the parameters are not
+determined and leaves the error out.
 :::
 :::
 
 ::: {.exercise}
 **Extending a known law.** Take the record of the viscometer above, where
 Stokes' law fails. Compare two extensions of the drag, each with two
-parameters and each reducing to Stokes' law at small speeds: a quadratic
+parameters and each containing Stokes' law as a special case: a quadratic
 correction, $F = b\,v + c\,v^2$, and a power law, $F = b\,v^n$. Fit both to
 the record. Then choose, among the spheres the lab owns, with effective
 weights from `{python} result["reach-lightest"]` mN to
 `{python} result["reach-heaviest"]` mN, the one where the two fitted
-extensions predict terminal speeds furthest apart in units of the noise,
-take three readings of it, and judge both again. Which extension survives, and what does the data
-still leave open?
+extensions predict terminal speeds furthest apart in units of the noise, take
+three readings of it, and judge both again. Which extension survives, and what
+does the data still leave open?
 
 ::: {.hint}
 Before choosing the sphere, write the terminal speed of each extension for

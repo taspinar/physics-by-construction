@@ -353,7 +353,7 @@ scope="flat toy model, matter 0.3 and Lambda 0.7, z from 0.003 to 0.3"
 evidence="hubble-law-run hubble-law"}
 The fitted orders are `{python} result["first-order"]` and
 `{python} result["second-order"]`. The toy model has
-$q_0 =$ `{python} result["toy-q0"]`: it accelerates, so its sources are
+$q_0 =$ `{python} result["toy-q0"]`, which is below one, so its sources are
 farther than the Hubble law says, and the second-order term is the first
 place where the contents of the universe show in a distance measurement.
 

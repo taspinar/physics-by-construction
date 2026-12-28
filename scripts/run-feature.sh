@@ -776,8 +776,9 @@ if grep -Fqx -- "- required from the project owner, for exactly this commit" <<<
   echo "approve; the reasons are in its description. The approval is the owner's"
   echo "identity's approving review of exactly its head (ADR 020 decision 3); no"
   echo "file, flag, comment, or statement of an agent is one. Until that identity"
-  echo "exists, read it and merge it yourself. An agent or a queue that merges uses"
-  echo "./scripts/merge-feature.sh $issue, which merges only on GitHub's decision."
+  echo "exists, read it and merge it yourself, on GitHub. Only the owner initiates"
+  echo "and authorises a merge; ./scripts/merge-feature.sh $issue is a tool the owner"
+  echo "starts, and it merges only on GitHub's decision."
   echo
 fi
 echo "Read it, also the triage decisions that were approved without you, follow its"

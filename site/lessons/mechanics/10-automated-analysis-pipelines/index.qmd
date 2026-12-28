@@ -325,8 +325,8 @@ The five repetitions give a mean RMS elevation of
 `{python} result["mean-rms-sigma"]` mm. The period is the same in all five to the two decimals shown. That
 is not a precise measurement of the period: a window of `{python} result["window-length"]` s can tell
 two periods apart only if they differ by about `{python} result["resolution"]` s, because that is
-what the spectrum of such a window resolves. The period is reported to the
-resolution of the window, and the five agree because they are below it.
+what the spectrum of such a window resolves. The two decimals are finer than that
+resolution; the five agree because their records are nearly the same.
 
 The data card gives another uncertainty, [0.32 to 0.56 mm]{.given}. It is a
 different quantity: the expanded uncertainty, at [95 %]{.given} confidence,

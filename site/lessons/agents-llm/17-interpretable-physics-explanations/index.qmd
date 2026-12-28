@@ -308,7 +308,7 @@ source_link(experiment.report, text="Source of the statements")
 evidence status is completed, or is marked proposed.]{.claim
 type="numerically-verified" scope="this report and the ledger of this lesson"
 evidence="report-statements report-traces"} The predictions, the
-explanations, and the widest interval rest on the recording, whose data is
+explanations, and the interval rest on the recording, whose data is
 the file `replay.json`; the curve fit and dimensional analysis rest on
 nothing recorded, because the build computes them from the given values and
 the picture. The interval is observed, and its status says only that the
@@ -350,8 +350,9 @@ below).
   missing record, not an overreaching sentence.
 
 ::: {.exercise .self-check}
-A model predicts the velocity after four seconds correctly and explains it
-with "v = g t". What do the tests say?
+A model predicts the velocity after four seconds correctly, in metres per
+second and with a narrow interval around it, and explains it with "v = g t".
+What do the tests say?
 
 ::: {.choices}
 ::: {.choice}

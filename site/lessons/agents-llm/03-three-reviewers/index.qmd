@@ -373,7 +373,7 @@ source_link(experiment.draw_investigation_roles, figure=True)
 #| label: fig-investigation-roles
 #| echo: false
 #| fig-status: conceptual
-#| fig-cap: "The roles of the investigation and what each hands to the next. The handover's words become a claim, the claim becomes pieces of code, the reviewers' tool calls are recomputed by the build, and only the failed checks reach the human, who accepts or sends a piece back."
+#| fig-cap: "The roles of the investigation and what each hands to the next. The handover's words become a claim, the claim becomes pieces of code, the reviewers' tool calls are recomputed by the build, and the failed checks go to the human, who accepts or sends a piece back."
 #| fig-alt: "A sketch of five boxes in one column. From the top, the handover leads to an extraction box, then an implementation box, then a review box marked three authored examples. An arrow labelled tool calls goes down from the review to a build box that recomputes the checks. From the build, an arrow labelled failed checks goes down to a human box. From the human, a solid arrow labelled accept goes down to the decision, and a dashed arrow labelled send back goes up the right side to the implementation box."
 result.show("fig-investigation-roles")
 ```

@@ -598,12 +598,11 @@ did not are the partial and none runs on the spring. A fit to each run's own
 readings is within the tolerance for all nine runs, so those two failures lie
 in the claims, not in the readings. The build says which comparisons the
 protocols allow; the picture task shows which kinds of question need the
-picture, and the drawn world shows one recovery that rounding could not
-produce. What it
-cannot do is rank the conditions or the systems: one run per cell, as the
-exercise below computes, cannot tell a difference of one recovery in three
-from chance, and the spread of the baselines shows how far one run can fall
-from another of the same kind.
+picture, and the drawn world shows one recovery without round hidden values to
+land on. What it cannot do is rank the conditions or the systems: one run per
+cell, as the exercise below computes, cannot tell a difference of one recovery
+in three from chance, and the spread of the baselines shows how far one run
+can fall from another of the same kind.
 
 ### Run the agents yourself
 
@@ -731,10 +730,11 @@ excerpt(experiment.chance)
 result.table("ev2-chance")
 ```
 
-A difference of one recovery in three runs is what chance gives most of the
-time: the test cannot tell it from no effect. To detect even a large effect
-the benchmark needs many runs per cell, which is why a full benchmark runs
-outside the build.
+The probability is one. Given five recoveries in six runs, the one failure
+falls under one condition or the other, so every split differs by one
+recovery: the test cannot tell this one from no effect. To detect even a large
+effect the benchmark needs many runs per cell, which is why a full benchmark
+runs outside the build.
 :::
 :::
 

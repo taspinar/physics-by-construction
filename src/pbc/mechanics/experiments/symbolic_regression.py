@@ -189,8 +189,8 @@ def held_out(experiment: Experiment, form: PowerLaw) -> list[float]:
             ("predicted period", "s", ".4f"),
             ("error", "%", ".2f"),
         ],
-        caption="The chosen form on held-out pendulums of mass 1 kg: two outside"
-        " the probed lengths and gravities at small amplitude, three at"
+        caption="The chosen form on held-out pendulums of mass 1 kg: two longer"
+        " than the probed lengths at small amplitude, three at"
         " amplitudes beyond the probed ones. Periods to four decimals.",
     )
     return errors

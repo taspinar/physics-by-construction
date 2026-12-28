@@ -143,6 +143,22 @@ planning_approval_status() {
   return 1
 }
 
+# planning_branch_approval_status <root> <scratch-dir> <base-commit> <base-ref>
+# As planning_approval_status, for a branch before its merge. When the branch
+# changes the approval since <base-commit>, the recorded fingerprint must be
+# that of the documents as they are now: a later change to the architecture or
+# an ADR on the same branch is not accepted. The branch still holds the commit
+# that recorded the approval, but a squash merge makes one commit of all of
+# them, whose documents match no recorded fingerprint, and the approval would
+# be stale from the merge on (Issue #723).
+planning_branch_approval_status() {
+  planning_approval_status "$1" "$2" || return
+  [[ -n "$PLANNING_APPROVAL_UPDATED_SINCE" ]] || return 0
+  ! git -C "$1" diff --quiet "$3" -- "$PLANNING_APPROVAL_FILE" 2>/dev/null || return 0
+  echo "this branch changes the approval, and the architecture or an ADR changed after it; a squash merge would make the approval stale. Refresh an amendment: git checkout $4 -- $PLANNING_APPROVAL_FILE, then ./scripts/finish-planning.sh --amend \"<reason>\" again. After a planning cycle, finish the planning again."
+  return 1
+}
+
 # Notes of owner decisions (Issue #512). A decision the owner already took,
 # for example in a comment on an Issue, may be recorded in the requirements
 # or the roadmap without a change cycle, as a dated note that cites the

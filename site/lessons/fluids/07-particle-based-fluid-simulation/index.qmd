@@ -268,7 +268,8 @@ result.table("gradient-run")
 
 [On a lattice the particle estimate of the gradient converges at second
 order, like the central difference of a grid; on disordered particles the
-plain sum diverges as the spacing shrinks, and the difference form stalls.]{.claim
+plain sum diverges as the spacing shrinks, and the error of the difference
+form falls only slowly.]{.claim
 type="numerically-verified"
 scope="the function and square of the example, kernel width twice the spacing, disorder of a fifth of a spacing, three spacings"
 evidence="gradient-run fig-particle-gradient"}
@@ -281,8 +282,8 @@ neighbours does not reduce.
 ```{python}
 #| label: fig-particle-gradient
 #| echo: false
-#| fig-cap: "On a lattice, particles converge at the order of a grid, with a larger error at the same spacing; on disordered particles they do not converge at all. The plain sum gets worse as the spacing shrinks, and the difference form stalls."
-#| fig-alt: "Log-log plot of the largest gradient error against the spacing. The grid's central difference and the particles on a lattice fall in parallel, the lattice line well above the grid's, both parallel to a thin reference line of slope two. The plain sum on disordered particles rises as the spacing shrinks, and the difference form on disordered particles stays nearly flat, far above the lattice."
+#| fig-cap: "On a lattice, particles converge at the order of a grid, with a larger error at the same spacing; on disordered particles they do not converge at second order. The plain sum gets worse as the spacing shrinks, and the error of the difference form falls only slowly."
+#| fig-alt: "Log-log plot of the largest gradient error against the spacing. The grid's central difference and the particles on a lattice fall in parallel, the lattice line well above the grid's, both parallel to a thin reference line of slope two. The plain sum on disordered particles rises as the spacing shrinks, and the difference form on disordered particles falls only slightly, far above the lattice."
 #| fig-status: simulated
 result.show("fig-particle-gradient")
 ```
@@ -419,8 +420,9 @@ the momentum.
 
 ::: {.feedback}
 Any force written pair by pair, equal and opposite, conserves the momentum,
-however wrong its size. The derivative example shows errors of order one in
-estimates that still conserve.
+however wrong its size. The derivative example shows how large the error of
+a particle sum can be; writing the forces pair by pair does not remove such an
+error.
 :::
 :::
 

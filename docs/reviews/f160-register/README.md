@@ -153,3 +153,9 @@ The rows of C5 are `closed` with their pull request (#801). No row is
 
 **With F112** (#151). RESEARCH-P1-G8 is `closed` with its pull request (#803),
 which is merged. Every row of the register is `closed`.
+
+**Extra read of 2026-12-27** (Issue #814). The 72 lessons of the batches B08
+to B11 and of #760 were read once more, because their first reviews were
+thin. The findings and their dispositions are in
+[part a](extra-read-2026-12-27-a.md) (the agent lessons) and
+[part b](extra-read-2026-12-27-b.md) (the other lessons), not in the CSV.

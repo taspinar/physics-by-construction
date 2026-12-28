@@ -21,7 +21,7 @@ namespace PhysicsByConstruction.Mechanics
 /-- **Torricelli's identity.** A particle with constant acceleration `a`,
 starting at `x₀` with velocity `v₀`, has at every time `t` the position `x`
 and the velocity `v` of the two hypotheses `hx` and `hv`. Then
-`v² = v₀² + 2 a (x - x₀)`: the speed is fixed by the distance covered,
+`v² = v₀² + 2 a (x - x₀)`: the speed is fixed by the displacement,
 whatever the time it took. -/
 theorem velocity_sq_of_constant_acceleration
     (x₀ v₀ a t x v : ℝ)
@@ -33,7 +33,7 @@ theorem velocity_sq_of_constant_acceleration
 -- ANCHOR_END: velocity_sq_of_constant_acceleration
 
 -- ANCHOR: displacement_of_mean_velocity
-/-- The distance covered with constant acceleration equals the mean of the
+/-- The displacement with constant acceleration equals the mean of the
 initial and the final velocity times the time. -/
 theorem displacement_of_mean_velocity
     (x₀ v₀ a t x v : ℝ)

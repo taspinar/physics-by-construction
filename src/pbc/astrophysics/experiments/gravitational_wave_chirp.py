@@ -435,7 +435,8 @@ def band(experiment: Experiment):
 
 def neutron_star_amplitude():
     """Exercise 1: the amplitude of two 1.4 solar-mass neutron stars at
-    40 Mpc, face on, at 100 Hz, and the change of length of a 4 km arm."""
+    40 Mpc, face on, at 100 Hz, and the largest difference in length it
+    makes between the two 4 km arms of a detector."""
     h0 = float(strain_amplitude(100.0, chirp_mass(1.4, 1.4), 40 * MPC))
     return h0, h0 * 4e3
 

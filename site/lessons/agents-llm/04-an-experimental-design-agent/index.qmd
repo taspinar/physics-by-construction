@@ -90,8 +90,11 @@ the design**.
 
 The score uses no reading. It says what a design could achieve when the noise
 does not get in the way, and nothing the agent writes can change it. A score
-below the threshold of [25]{.given} means the measurements cannot tell the models apart
-at this noise level, however they come out.
+below the threshold of [25]{.given} means that in at least one of the two cases
+readings without noise would not tell the models apart, so the design cannot be
+relied on whichever model is true. In the other case it may still separate
+them. The score is not a probability, and a low one does not rule out a clear
+outcome.
 
 After the readings, the judge fits both models to the recomputed values with
 the fitting helper of the inverse-physics lesson, which returns the chi-square,
@@ -118,14 +121,16 @@ parameter inside a model, not of the physics.
 result.display("allowlist")
 ```
 
-The agent **may** call `{python} result["tool"]` with the arguments above, take at most
-`{python} result["budget"]` readings, make at most `{python} result["max-steps"]` model messages,
-and write text. It **may not** call any other tool, send an argument outside
-its bounds, or reach the instrument in any other way, the same harness as in
-the first agent lesson, *An agent runs an experiment*. Two rigs are put to it. The **full** rig starts the block at up
-to [20 m/s]{.given}. The **slow** rig has a launcher that cannot go beyond [2 m/s]{.given}, so its
-allowlist has a lower bound on the argument. The bound is the rig: the agent
-cannot choose a measurement that the rig cannot make.
+The agent **may** call `{python} result["tool"]` with the arguments above,
+take at most `{python} result["budget"]` readings, make at most
+`{python} result["max-steps"]` model messages, and write text. It **may not**
+call any other tool, send an argument outside its bounds, or reach the
+instrument in any other way, the same harness as in the first agent lesson,
+*An agent runs an experiment*. Two rigs are put to it. The **full** rig starts
+the block at up to [20 m/s]{.given}. The **slow** rig has a launcher that
+cannot go beyond [2 m/s]{.given}, so its allowlist has a smaller maximum for
+the start speed. The bound is the rig: the agent cannot choose a measurement
+that the rig cannot make.
 
 ## Code
 
@@ -204,11 +209,11 @@ The assessment does not come from the last message:
 result.display("full-assessment")
 ```
 
-The score of the design is far above the threshold, so the outcome did not
-depend on how the noise fell. The favoured parameter, with its standard error
-from the fit, is a statement about quadratic drag as a model of the readings.
-It does not show that a real block follows it, and the build did not measure
-one.
+The score of the design is so far above the threshold that no plausible
+scatter of the noise could bring the difference between the models below it.
+The favoured parameter, with its standard error from the fit, is a statement
+about quadratic drag as a model of the readings. It does not show that a real
+block follows it, and the build did not measure one.
 
 ### A rig that cannot
 
@@ -226,7 +231,7 @@ The agent's last message says the same thing in its own words, but the verdict
 would not change if it said the opposite. Quadratic drag fits and linear drag
 does not, in the sense of the chi-square, and the build still does not report a
 result: the difference is below the threshold set before the run, and the score
-of the design says that no eight readings of this rig reach it.
+of the design, the difference without noise, is below it too.
 
 ### The assessment ignores what the agent says
 
@@ -433,7 +438,7 @@ far from the threshold the readings left the decision.
 The opening asked where to look. The readings answer: where the two models
 disagree, at several start speeds and a long time, and a design can be scored
 for that before any reading exists. A rig that cannot reach those places
-cannot settle the question however its readings fall, and the build then
+is unlikely to settle the question, and when it does not, the build
 reports no result rather than the better fit. Whoever chooses the readings, a
 fixed grid, a classical rule, or a model, is judged the same way, and telling
 two strategies apart by their rate of success needs many more runs than
@@ -475,9 +480,10 @@ far below the threshold. What should be done?
 Take the readings: only the data can say whether they separate the models.
 
 ::: {.feedback}
-The score already gives what the readings could achieve without any noise. If
-the models stay together at those points, a clear outcome would be an accident
-of the noise.
+The score already says that, for at least one of the two models as the true one,
+even readings without noise would not separate them. The readings might still
+give a clear outcome, but the design does not ensure it whichever model is
+true, and it can be improved before the budget is spent.
 :::
 :::
 
@@ -504,7 +510,8 @@ changes the word for the outcome, not what the readings can tell apart.
 ::: {.solution}
 Change the design. The score fits each model to the noise-free predictions of
 the other at the planned points and measures what is left over. A small score
-says that the two laws give nearly the same speeds there. If the rig cannot
+says that at least one of the two laws can be fitted to give nearly the speeds
+of the other there. If the rig cannot
 reach a better place, as with the slow rig, the honest outcome of the budget is
 an inconclusive one.
 :::

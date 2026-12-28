@@ -104,7 +104,7 @@ base_branch="$(jq -r '.baseRefName' <<<"$pr")"
 [[ "$(jq -r '.state' <<<"$pr")" == "OPEN" ]] || fail "the pull request $url is not open."
 [[ "$(jq -r '.isDraft' <<<"$pr")" != "true" ]] || refuse "the pull request $url is a draft: the work is not ready for a merge"
 [[ "$head" == "$(git -C "$root" rev-parse HEAD)" ]] ||
-  refuse "the head of $url is $head, and this worktree is at $(git -C "$root" rev-parse HEAD); publish the commit that was finished, or merge on GitHub"
+  refuse "the head of $url is $head, and this worktree is at $(git -C "$root" rev-parse HEAD); publish the commit that was finished, or the owner merges on GitHub"
 
 # What the merge needs. The commit message of finish-feature.sh can only
 # raise it; the paths of the diff are read here.
@@ -210,7 +210,7 @@ if [[ "${#needs_owner[@]}" -gt 0 ]]; then
     sed 's/#.*$//' | tr -s '[:space:]' '\n' | sed -n 's/^@\([A-Za-z0-9-]*\)$/\1/p' | sort -fu)"
   [[ -n "$merge_base" ]] ||
     refuse "the base of the pull request cannot be determined here, so neither the owner's identity nor the code owners of $base_branch can be read" "the owner merges $url"
-  until_then="until it exists, the owner merges $url, or says in the conversation that the agent may merge it, naming the head $head; no script takes that word as approval"
+  until_then="until it exists, the owner merges $url on GitHub, at the head $head; only the owner initiates and authorises a merge, and no word in a conversation lets an agent merge"
   if [[ -z "$identity" ]]; then
     refuse "the owner's identity does not exist yet: $GUARDRAILS_CONFIG of $base_branch has no line 'owner-identity: <login>' (ADR 020 decision 3)" "$until_then"
   fi

@@ -204,7 +204,7 @@ in `scripts/verify-workflow.conf`. They run in this order:
 | `lint`, `format` | Ruff on the Python sources. |
 | `unit-tests` | pytest on `tests/unit`: the behaviour of `src/pbc`. |
 | `starters` | `python -m pbc.products.starters`: the tests of every starter under `products/*/starter/` against the current tree, and at its pin, the commit taken from the repository's own history without a fetch (the CI job of the group `code` checks out the full history); a `pending` pin is skipped and the skip named (ADR 022 decision 5; `docs/products.md`). |
-| `planning-drift` | `scripts/check-guardrails.sh --planning`: a branch that changes the description, the requirements, a change request, the roadmap, or the planning approval against where it left `main` fails unless the recorded planning approval is current for that change, after a planning cycle or `finish-planning.sh --amend` (dated notes of owner decisions; Issue #512). In the group `code`, whose CI job has the full history. |
+| `planning-drift` | `scripts/check-guardrails.sh --planning`: a branch that changes the description, the requirements, a change request, the roadmap, or the planning approval against where it left `main` fails unless the recorded planning approval is current for that change, after a planning cycle or `finish-planning.sh --amend` (dated notes of owner decisions; Issue #512). An approval the branch itself changes must match the documents exactly, so an ADR changed after an amendment on the same branch fails too (Issue #723). In the group `code`, whose CI job has the full history. |
 | `skills-config` | `python -m pbc.skills`: every agent skill under `.agents/skills/` has its `SKILL.md` and a provenance record with the required fields whose digest matches its files, the README of the directory lists exactly those skills, and every skill a feature plan names on a `Skills:` line exists at the revision it gives (ADR 019). The one check that reads the directory, as data. |
 | `lean-build` | `scripts/check-lean.sh`: takes Mathlib from its build cache and never compiles it from source, builds every module under `lean/PhysicsByConstruction/`, then audits every declaration. A declared `axiom`, a `sorry`, or any axiom besides Lean's three standard ones fails the check. A passed check writes `lean/.lake/pbc-build-record.json` (the versions and a checksum of every module), which the pages of the `lean` strand read; a failed check removes it. |
 | `check-tests-quarto`, `check-tests-browser`, `check-tests-other` | Three checks that together are pytest on `tests/integration`: every check fails on an input that violates it, a lesson made from the template passes, and the CI workflow keeps its permission boundaries. The first names the files that build fixture sites with Quarto, the second the files that need the browser, and the third runs every other file, so a new file runs without a change; CI runs them in three jobs that prepare only what each part needs (`docs/verification-audit.md`, "Division into independent parts"). `tests/integration/test_site_check_division.py` proves by collection that every test runs exactly once. |
@@ -981,8 +981,15 @@ approval records them. It runs on a `planning/<name>` branch and on a
 `feature/<issue>-<name>` branch, so a feature that brings a planning document
 in line with your decision carries the amendment in its own pull request and
 the approval stays current: `finish-feature.sh` then commits it, and the
-check `planning-drift` passes. A later change to a planning document makes
-the amendment stale; run `--amend` again.
+check `planning-drift` passes. A later change to a planning document on the
+same branch, also to the architecture or an ADR, outdates the amendment: the
+squash merge would make the approval stale, so both refuse the branch (Issue
+#723). Restore the approval and amend again, which covers all changes:
+
+```bash
+git checkout origin/main -- docs/PLANNING_APPROVAL.md
+./scripts/finish-planning.sh --amend "<reason>"
+```
 
 Your approval is the only check here, so the route is narrow. The script
 refuses, and points to the change cycle, when:
@@ -1940,9 +1947,9 @@ including features started before it (ADR 020, Status: the one stated
 exception to the rule that a feature in progress finishes under the
 contracts it started with). Such a feature is reported as protected when it
 touches a path the list added, such as `docs/architecture.md`,
-`scripts/build-site.sh`, or `.agents/skills/`; it is published without an
-agent merge and needs your approval of its diff, and nothing else changes
-for it. No feature is grandfathered by reading the list at its merge base.
+`scripts/build-site.sh`, or `.agents/skills/`; it is published and
+needs your approval of its diff, and nothing else changes for it. No feature
+is grandfathered by reading the list at its merge base.
 
 The rules are always read from the base branch as it is now, never from the
 feature itself, so a feature cannot relax the rules it is checked by; a

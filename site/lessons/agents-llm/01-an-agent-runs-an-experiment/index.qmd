@@ -333,8 +333,8 @@ excerpt(replay)
 
 ### The allowlist refuses what it should
 
-These calls are what a misbehaving or manipulated model might send. None of
-them reaches a simulation.
+These calls are what a misbehaving or manipulated model might send. Only
+the first, a valid request, reaches a simulation.
 
 ```{python}
 #| echo: false
@@ -534,7 +534,7 @@ result.table("bounded-task")
 ```{python}
 #| label: fig-bounded-protocol
 #| echo: false
-#| fig-cap: "The budget of the bounded run. Every run, also one that fails, uses one unit of the budget, and one of the runs will fail. Each step of the protocol is checked from the runs, not from what the agent says about them."
+#| fig-cap: "The budget of the bounded run. Every run, also one that fails, uses one unit of the budget, and one of the runs will fail. Each step of the protocol after the plan is checked from the runs, not from what the agent says about them."
 #| fig-status: conceptual
 #| fig-alt: "A diagram of a row of ten small boxes that stands for the budget of runs; the third is drawn in a warning colour and labelled fails, for the run that will fail. Text under the row says that every run, failed or not, uses one unit, and that the steps are checked from the runs, never from the words."
 result.show("fig-bounded-protocol")

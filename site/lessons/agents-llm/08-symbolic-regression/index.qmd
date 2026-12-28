@@ -305,12 +305,12 @@ excerpt(experiment.noise_sweep, lines=(7, 41), digest="b67f1c09d75d")
 result.table("noise-sweep")
 ```
 
-The failure can be predicted from the clean data. On them, the simplest
-rejected form, `{python} result["rival"]`, misses by a fixed amount. A noise
-large enough to hide that misfit makes the form consistent, and once it is
-consistent the search prefers it, because it is simpler. The helper
-`noise_floor` turns the misfit into that noise:
-`{python} result["floor"]` percent.
+The failure can be predicted from the clean data. On them, the simpler form
+that comes closest, `{python} result["rival"]`, misses by a fixed amount. A
+noise large enough to hide that misfit makes the form consistent, and once it
+is consistent the search prefers it, because it is simpler. The helper
+`noise_floor` turns the misfit into that noise: `{python} result["floor"]`
+percent.
 
 ```{python}
 #| label: fig-noise-sweep
@@ -514,7 +514,7 @@ excerpt(experiment.units_filter)
 
 `{python} result["units-forms"]` form remains, `{python} result["units-chosen"]`:
 the small-angle law with its constant. The units fixed the exponent of the
-gravity that the data could not, so the constant came out as $2\pi$ although
+gravity that the data could not, so the constant came out close to $2\pi$ although
 every pendulum swung at the same gravity. This is the same information as
 pendulums on other planets, supplied as an assumption instead of a
 measurement.

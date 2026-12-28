@@ -620,7 +620,7 @@ source_link(experiment.reynolds_run)
 result.table("reynolds-run")
 ```
 
-The numbers span ten orders of magnitude. Honey is pure viscous flow, far
+The numbers span nine orders of magnitude. Honey is pure viscous flow, far
 below one, and the grid resolves it trivially. Blood in the aorta sits in the
 thousands, near the transition to turbulence in a pipe. The hint's estimate
 gives its layer as the width divided by the square root of the Reynolds

@@ -318,7 +318,7 @@ are the annotations. For the replication's claim the search works: its
 recall at the cut-off is `{python} result["recall-replication"]`, and its
 first passage, `{python} result["top-replication"]`, is the supporting
 passage of the specification lesson's exercise, which shares the
-claim's words: "bracket", "best angle", "below", and the speed. For the
+claim's words: "best", "angle", "below", and the speed. For the
 scaling guess it fails: its recall is `{python} result["recall-no-change"]`, and its
 first passage is `{python} result["top-no-change"]`, about a ball thrown
 straight up, which shares "ball", "down", and little else. The claim says

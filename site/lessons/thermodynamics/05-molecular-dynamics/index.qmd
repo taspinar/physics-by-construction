@@ -326,7 +326,10 @@ the same mean of $m v_x^2$ as the light ones, at half their speed: the mass does
 not decide the share of the energy, the number of degrees of freedom does. The
 temperature they share is not the start of either; it is set by the total
 energy, part of which the potential energy released as the particles left the
-starting lattice and settled into each other's wells.
+starting lattice and settled into each other's wells. The encounters of the
+particles amplify rounding, so another machine draws, in effect, another sample
+of the same fluid and prints other numbers for its motion on this page, while
+the checks, whose tolerance allows for the spread between samples, still hold.
 
 ### Thermodynamic observables
 
