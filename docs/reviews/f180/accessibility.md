@@ -1,13 +1,14 @@
 # The scripted accessibility audit of PBC 1.0 (F180, Issue #816)
 
-Run on 2026-12-28 with `tools/audit/accessibility.py`. The audit corrects
-nothing. It does not replace the
+Run on 2026-12-28 with `tools/audit/accessibility.py`. It does not replace the
 [screen-reader pass](../f112/screen-reader-checklist.md) by a person, which is
 still to be done, so criterion 7 of `docs/release-readiness.md` stays open.
 
-**Result: three failures of WCAG 2.1 A or AA.** One comes from a style rule and
-is on 115 pages. The other two are on one page and on two pages. axe-core finds
-no violation on any page, also with every disclosure open.
+**Result: four failures of WCAG 2.1 A or AA, all corrected on the same day.** Two
+come from the shared style and settings, the other two are on one page and on
+two pages. axe-core finds no violation on any page, also with every disclosure
+open. "Failures" and `accessibility.json` describe the site before the
+corrections; "Corrections" says what was done and how it was checked.
 
 | | |
 |---|---|
@@ -69,17 +70,54 @@ Each was confirmed on a screenshot and in the source.
 - **Smallest correction:** make each a displayed equation, which scrolls in its
   own box, or split the first into two formulas.
 
+### 4. The search field is called "Submit" (2.4.6, AA)
+
+- **Where:** the header of every page, at 1280 px. The first run did not flag it:
+  it was found when a newer axe (4.14.1) listed the label for review.
+- **What:** Quarto names the field by the text of its button. A screen reader
+  says "Submit" for a field to search in.
+
+## Corrections
+
+Checked with the same tool after the merge of #815, with axe-core 4.14.1,
+Chromium 161.0.8219.4, and Playwright 1.66.1, on a copy of the audited site with
+the new `site.css` and with the eight changed pages rendered again.
+
+| | Correction | Test that fails without it |
+|---|---|---|
+| 1 | `site/assets/site.css`: a table, a code block, a selection, and a `pre` that scroll have their ring inside the edge, at the same width and colour (`outline-offset: calc(-1 * var(--pbc-focus-width))`) | `test_a_box_taller_than_the_screen_shows_its_focus` |
+| 2 | `src/pbc/authoring/atlas.py`: the hidden heading has the class `no-anchor` | `test_the_hidden_list_of_the_atlas_holds_no_tab_stop`, and `test_the_hidden_text_of_the_atlas_takes_no_focus` on the built site |
+| 3 | The two formulas stand on a line of their own, which scrolls in its box; the solutions say the same | none: the tool finds it when it is run |
+| 4 | `site/_quarto.yml`: the text of the search button is "Search" | `test_the_search_field_is_named_for_what_it_does` on the built site |
+
+On all 150 pages, with everything open, the walks by keyboard at both widths,
+the text spacing at 320 px, and the zoom to 200 % were run again: no finding.
+So every ring of failure 1 shows, and the breaking of long words does no harm.
+
+The ten pages named in this record (the eight changed ones and two that only the
+style changes) passed every check of the tool at both widths, with everything
+open: nothing is left but what axe leaves to a person. A tall code block and a
+tall table with the focus were looked at on screenshots at both widths: the ring
+shows at the left, right, and top edge.
+
 ## Observations, not failures
 
-| What | Pages | Remark |
-|---|---|---|
-| With the text spacing of 1.4.12 at 320 px the page scrolls sideways by up to 40 px | 4: the two above, `agents-llm/24-failure-analysis-and-reviewer-evaluation`, `lean/06-a-proof-an-agent-proposed` | No text is lost: it can be scrolled to. The causes on the last two are a table without its scroll box and long names that are not marked as code. |
-| Every anchor link is called "Anchor", and it is part of the heading's name | all with headings | A screen reader may say "Limits Anchor". A question for the listener. |
-| Two regions have the same name, "Optional extensions" | the atlas, when several method paths are open | A browser shows one path at a time, so a reader does not meet both. |
-| Tables without a caption | 4: About, Reproduce, `agents-llm/02-a-counterexample-hunter`, `agents-llm/24-failure-analysis-and-reviewer-evaluation` | Six tables. Each has header cells. WCAG does not ask for a caption. |
-| A figure without a caption | 12 course and method pages | The illustration at the top. It has a text alternative. |
-| A heading of level 4 after one of level 2 | the rendering check | A sample page. No level is skipped elsewhere. |
-| Text under the shade at the edge of a box that scrolls | tables and code | The shade is 12 px wide and lowers the contrast there to about 3 to 1 for some colours of the code. The text is readable once scrolled. Calculated, not measured. |
+Corrected:
+
+| What | Correction |
+|---|---|
+| With the text spacing of 1.4.12 at 320 px four pages scrolled sideways by up to 40 px | The two formulas above; the table of `agents-llm/24-failure-analysis-and-reviewer-evaluation` got the box that scrolls; a word longer than the line now breaks in every paragraph (`site.css`; test `test_a_long_name_in_a_sentence_does_not_widen_the_page`) |
+| Two regions of the atlas were both named "Optional extensions" | Each names its path, for a screen reader only; the visible heading is the same |
+| Six tables on four pages had no caption | Each has one |
+| The rendering check went from a heading of level 2 to one of level 4 | The sample card has a heading of level 3 |
+
+Left, with the reason:
+
+| What | Why no action |
+|---|---|
+| Every anchor link is called "Anchor", as a part of its heading's name | Quarto writes the name in its own template and has no setting for it. A script of our own on every page would only replace one spoken word by a longer one. The listener judges whether it disturbs. |
+| The illustration at the top of 12 course and method pages has no caption | It has a text alternative and shows no data. A caption would repeat the title beside it. |
+| Text under the shade at the edge of a box that scrolls has a contrast of about 3 to 1 for some colours of the code (calculated) | For 4.5 to 1 the shade would have to go from 24 % to about 6 %, and nobody would see it: the sign that more follows would be lost. The shade is 12 px wide, and the text is clear once scrolled. |
 
 ## What axe leaves to a person
 
@@ -92,6 +130,7 @@ axe could not decide the contrast of these. No other rule was left open.
 | Parts of a formula, "too short" | All 7631 formulas have the colour of the text around them, which axe judges. |
 | The picture behind the text of the home page | Measured on the pixels at 320, 768, 1280, and 1920 px: 4.88 to 1 or better. |
 | Labels in the diagram of `verify.html` and in the widget of the integrators | Dark text on white or on the paper, read from the style and, for the diagram, on a screenshot. |
+| The label of the search field has an `aria-label` (axe 4.14.1 only) | Browsers use it as the name of the field; that name was wrong, see failure 4. |
 | A single digit in code, and the sign for the real numbers in the Lean lessons | They have the colours of the code around them. |
 
 ## What passed
@@ -101,7 +140,7 @@ axe could not decide the contrast of these. No other rule was left open.
   covered, except the one of failure 2, nothing works by mouse alone. The style of every stop
   promises a ring of at least 2 px and 3 to 1.
 - **Structure:** one heading of level 1 on every page, header cells in all 860
-  tables, landmarks with a name of their own but for the two regions above, no title used twice.
+  tables, landmarks with a name of their own but for the two regions of the atlas, no title used twice.
 - **Text:** nothing newly cut or overlapping at 200 % zoom, or with text alone at 200 %.
 - **Equations:** each of the 7631 formulas has MathML and TeX. The twelve
   longest are in the record, as candidates for the listener.
@@ -118,4 +157,4 @@ axe could not decide the contrast of these. No other rule was left open.
   box as tall as the screen. A ring cut off on one other control could be missed.
 - Overlaps inside formulas and pictures, and search results.
 - The pages as they are after a later merge. Run the audit again on the site of
-  the release candidate once the corrections are in.
+  the release candidate: the corrected site was not built as a whole.
