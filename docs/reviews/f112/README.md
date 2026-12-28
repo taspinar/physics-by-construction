@@ -118,7 +118,11 @@ lessons of 40ce78d3 on macOS (arm64) with the site of CI run 52190849240
 | Failed | 0 | 0 |
 
 **So the criterion "the sampled reproductions byte-identical at displayed
-precision" holds for twelve of the fourteen, not for all.** The fourteen with a difference, by kind
+precision" holds for twelve of the fourteen, not for all.**
+The owner accepted the two explained differences, AST1 and MAT2, as sufficient
+on 2026-12-28 (<https://github.com/taspinar/physics-by-construction/issues/151#issuecomment-8139044857>).
+
+The fourteen of all 127 with a difference, by kind
 (Mac first, the published site second):
 
 | Kind | Lessons | What differs |

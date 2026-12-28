@@ -7,9 +7,10 @@ page has to be heard twice.
 
 ## Before you start
 
-- Wait until the last pull request that changes pages before 1.0 is on the site.
-- Use the published site, <https://taspinar.github.io/physics-by-construction/>,
-  and write down the commit that a lesson names under "Setup and commands".
+- Use a copy of the site that has the last changes of pages before 1.0: the
+  site CI built for pull request #807, served on your own machine, or, after
+  its merge, <https://taspinar.github.io/physics-by-construction/>.
+- Write down the commit of that site.
 - VoiceOver with Safari on macOS: Command-F5 turns it on. VO is
   Control-Option. VO-A reads on from here, VO-U opens the rotor (headings,
   links, landmarks, tables), VO with the arrow keys moves, VO-Space activates.
