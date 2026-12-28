@@ -13,7 +13,9 @@ Every core slot of the reference curriculum is in exactly one of four classes:
   started, or not finished is outstanding, never deferred.
 
 The reference is the roadmap's two slot mappings, so that a slot that
-disappears from the curriculum file without a decision is still counted. No
+disappears from the curriculum file without a decision is still counted. They
+also say which slots are the designated labs, so that a lab that disappears is
+still reported, as outstanding or as removed. No
 list of classes is kept by hand. The audit reports four indicators apart
 (Issue #151): the reconciliation, the coverage by published lessons, the
 outcomes of the labs, and whether the curriculum is fully published. A gated
@@ -41,6 +43,7 @@ from collections import Counter
 from collections.abc import Mapping, Sequence
 from dataclasses import asdict, dataclass
 from pathlib import Path
+from typing import NamedTuple
 
 from pbc.authoring.evidence import read_claims
 from pbc.authoring.path import Curriculum, Lesson, Slot, read_lessons
@@ -71,6 +74,7 @@ CLASSES = (FILLED, GATED, REMOVED, OUTSTANDING)
 LAB = "measured-data lab"
 # The outcome of a gate that did not decide go, in the words of the report.
 GATE_OUTCOMES = {"defer": "deferred", "reject": "rejected"}
+LAB_OUTCOMES = ("published", "deferred", "rejected", REMOVED, OUTSTANDING)
 # The states of a finding that leave nothing to do before the release.
 SETTLED = {"closed", "deferred"}
 
@@ -108,6 +112,15 @@ class Gate:
     dossier: str
 
 
+class Reference(NamedTuple):
+    """One core slot as the roadmap's slot mappings have it."""
+
+    title: str
+    status: str
+    course: str = ""  # of a Part A slot
+    lab: bool = False  # a designated measured-data lab
+
+
 @dataclass(frozen=True)
 class SlotRecord:
     """One core slot with its class and what shows it."""
@@ -125,9 +138,10 @@ class SlotRecord:
 # --- The sources ---------------------------------------------------------------
 
 
-def reference_slots(roadmap: str) -> dict[str, tuple[str, str]]:
-    """The core slots of the roadmap's slot mappings: label to (title, status)."""
-    found: dict[str, tuple[str, str]] = {}
+def reference_slots(roadmap: str) -> dict[str, Reference]:
+    """The core slots of the roadmap's slot mappings, by label. Only the
+    table of Part A has the columns course and kind."""
+    found: dict[str, Reference] = {}
     lines = roadmap.splitlines()
     for mapping, heading, column in _TABLES:
         inside = table = False
@@ -144,7 +158,13 @@ def reference_slots(roadmap: str) -> dict[str, tuple[str, str]]:
                 label = cells[column]
                 if label in found:
                     raise ValueError(f"{ROADMAP}: the slot {label} has two rows")
-                found[label] = (cells[column + 1], cells[-1])
+                part_a = column == 1
+                found[label] = Reference(
+                    title=cells[column + 1],
+                    status=cells[-1],
+                    course=cells[0] if part_a else "",
+                    lab=part_a and cells[3].split(",")[0] == "lab",
+                )
                 rows += 1
         if not rows:
             raise ValueError(f"{ROADMAP}: no slots under {mapping!r}, {heading!r}")
@@ -185,7 +205,7 @@ def classify(
     curriculum: Curriculum,
     lessons: Sequence[Lesson],
     gates: Mapping[str, Gate],
-    reference: Mapping[str, tuple[str, str]],
+    reference: Mapping[str, Reference],
     decisions: Mapping[int, str],
 ) -> tuple[SlotRecord, ...]:
     """The class of every core slot: those of the curriculum in its order,
@@ -196,18 +216,23 @@ def classify(
     for slot in curriculum.core:
         if slot.label not in reference:
             raise ValueError(f"the core slot {slot.label} is not in {ROADMAP}")
-        if _REMOVED.search(reference[slot.label][1]):
+        if (slot.kind == LAB) != reference[slot.label].lab:
+            raise ValueError(
+                f"{ROADMAP} and the curriculum differ on whether {slot.label} is a lab"
+            )
+        if _REMOVED.search(reference[slot.label].status):
             raise ValueError(
                 f"{ROADMAP} says that {slot.label} was removed; the curriculum has it"
             )
         records.append(_of_the_curriculum(slot, by_slot, gates))
     present = {slot.label for slot in curriculum.core}
-    for label, (title, status) in reference.items():
+    for label, row in reference.items():
         if label in present:
             continue
-        removed = _REMOVED.search(status)
+        fields = (label, row.title, LAB if row.lab else "", row.course)
+        removed = _REMOVED.search(row.status)
         if removed is None:
-            records.append(SlotRecord(label, title, "", "", OUTSTANDING))
+            records.append(SlotRecord(*fields, OUTSTANDING))
             continue
         number = int(removed.group(1))
         if not re.search(rf"\b{label}\b", decisions.get(number, "")):
@@ -216,14 +241,7 @@ def classify(
                 " which does not name it"
             )
         records.append(
-            SlotRecord(
-                label,
-                title,
-                "",
-                "",
-                REMOVED,
-                evidence=f"{REQUIREMENTS}, decision {number}",
-            )
+            SlotRecord(*fields, REMOVED, evidence=f"{REQUIREMENTS}, decision {number}")
         )
     return tuple(records)
 
@@ -291,10 +309,7 @@ def indicators(
         "published_coverage": _count(covered, required),
         "labs": {
             "designated": sum(outcomes.values()),
-            **{
-                name: outcomes[name]
-                for name in ("published", "deferred", "rejected", "outstanding")
-            },
+            **{name: outcomes[name] for name in LAB_OUTCOMES},
         },
         "fully_published": covered == required,
     }
@@ -305,7 +320,7 @@ def _lab_outcome(record: SlotRecord, gates: Mapping[str, Gate]) -> str:
         return "published"
     if record.slot_class == GATED:
         return GATE_OUTCOMES[gates[record.label].decision]
-    return "outstanding"
+    return record.slot_class  # removed or outstanding
 
 
 def declaration(found: Mapping) -> str:
@@ -490,9 +505,9 @@ def region_body(found: Mapping) -> str:
             *(f"| Class: {name} | {classes[name]} |" for name in CLASSES),
             "| 2. Required core slots with a published lesson and no open finding"
             f" | {of(coverage)} |",
-            f"| 3. Designated labs: published, deferred, rejected, outstanding |"
-            f" {labs['published']}, {labs['deferred']}, {labs['rejected']},"
-            f" {labs['outstanding']} (of {labs['designated']}) |",
+            f"| 3. Designated labs: {', '.join(LAB_OUTCOMES)} |"
+            f" {', '.join(str(labs[name]) for name in LAB_OUTCOMES)}"
+            f" (of {labs['designated']}) |",
             "| 4. Fully published curriculum |"
             f" {'yes' if numbers['fully_published'] else 'no'} |",
             "| Outside the core: extension slots with a lesson |"

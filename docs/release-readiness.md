@@ -868,7 +868,7 @@ Audited commit: `40ce78d3f437f8efebdb10984c0ce55b17eac871`; the sources are chan
 | Class: removed | 0 |
 | Class: outstanding | 0 |
 | 2. Required core slots with a published lesson and no open finding | 116 of 116 |
-| 3. Designated labs: published, deferred, rejected, outstanding | 16, 0, 0, 0 (of 16) |
+| 3. Designated labs: published, deferred, rejected, removed, outstanding | 16, 0, 0, 0, 0 (of 16) |
 | 4. Fully published curriculum | yes |
 | Outside the core: extension slots with a lesson | 6 of 8 |
 | Outside the core: lessons without a slot | 5 |

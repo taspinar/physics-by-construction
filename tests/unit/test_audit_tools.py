@@ -76,14 +76,37 @@ def test_another_number_and_another_widget_are_differences(tmp_path):
     [
         ({"a": [1, 2.0]}, {"a": [1, 2.0]}, 0.0),
         ({"a": 2.0}, {"a": 1.0}, 0.5),
-        ({"a": 1.0}, {"b": 1.0}, math.inf),
-        ([1.0], [1.0, 2.0], math.inf),
-        (["yes"], ["no"], math.inf),
-        ([True], [0], math.inf),
+        ({"a": 1.0}, {"b": 1.0}, reproduction.NOT_A_NUMBER),
+        ([1.0], [1.0, 2.0], reproduction.NOT_A_NUMBER),
+        (["yes"], ["no"], reproduction.NOT_A_NUMBER),
+        ([True], [0], reproduction.NOT_A_NUMBER),
     ],
 )
 def test_the_relative_difference_of_two_widgets(ours, theirs, expected):
     assert reproduction.relative_difference(ours, theirs) == expected
+
+
+def test_a_difference_that_is_no_number_is_recorded_as_standard_json(tmp_path):
+    ours, page = results(tmp_path / "ours", tmp_path / "page")
+    (ours / "w.json").write_text(json.dumps({"x": [1.0, "two"]}))
+    widgets, problems = reproduction.compare_results(
+        ours, page / "index.html", page / "index.qmd"
+    )
+    assert len(problems) == 1 and "widget w" in problems[0]
+    text = reproduction.serialised({"widgets": widgets})
+    assert json.loads(text, parse_constant=pytest.fail) == {
+        "widgets": {"w": reproduction.NOT_A_NUMBER}
+    }
+    with pytest.raises(ValueError):
+        reproduction.serialised({"widgets": {"w": math.inf}})
+
+
+@pytest.mark.parametrize("audit", ["f112", "f180"])
+def test_the_records_of_the_audits_are_standard_json(audit):
+    files = sorted((REPO_ROOT / "docs" / "reviews" / audit).glob("*.json"))
+    assert files
+    for file in files:
+        json.loads(file.read_text(encoding="utf-8"), parse_constant=pytest.fail)
 
 
 def test_a_lesson_is_in_one_class():

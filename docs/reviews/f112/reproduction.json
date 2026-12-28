@@ -1634,7 +1634,7 @@
     }
    ],
    "widgets": {
-    "needle-clips": Infinity
+    "needle-clips": "something other than a finite number differs"
    },
    "problems": [
     "the data of the widget needle-clips is not the page's within 1e-09"

@@ -68,6 +68,9 @@ CLASSES = (IDENTICAL, EQUAL, DIFFERS, FAILED)
 # the page does not show with all its digits. Set before the first run: far
 # above the round-off of a double (1e-16), far below any displayed digit.
 WIDGET_TOLERANCE = 1e-9
+# In place of a relative difference: a text, a truth value, or the shape of the
+# data differs, or a number is not finite.
+NOT_A_NUMBER = "something other than a finite number differs"
 # The lessons reproduced in detail, by slot, each with what it adds: one per
 # course, one per method path, one Lean lesson, and one more measured-data lab.
 DETAILED = {
@@ -169,9 +172,10 @@ def _leaves(ours: object, theirs: object) -> Iterator[tuple[object, object]]:
         yield ours, theirs
 
 
-def relative_difference(ours: object, theirs: object) -> float:
-    """The largest relative difference of two widgets' numbers; infinite when
-    anything but a number differs."""
+def relative_difference(ours: object, theirs: object) -> float | str:
+    """The largest relative difference of two widgets' numbers, or
+    :data:`NOT_A_NUMBER` when anything but a finite number differs: JSON has
+    no infinity."""
     largest = 0.0
     for a, b in _leaves(ours, theirs):
         if a == b:
@@ -180,7 +184,7 @@ def relative_difference(ours: object, theirs: object) -> float:
             isinstance(x, int | float) and not isinstance(x, bool) for x in (a, b)
         )
         if not numbers or not (math.isfinite(a) and math.isfinite(b)):
-            return math.inf
+            return NOT_A_NUMBER
         largest = max(largest, abs(a - b) / max(abs(a), abs(b)))
     return largest
 
@@ -222,7 +226,7 @@ def compare_results(results: Path, page: Path, source: Path) -> tuple[dict, list
                 page.read_text(encoding="utf-8"), page.parent, name
             )
             widgets[name] = relative_difference(data, shown)
-            if widgets[name] > WIDGET_TOLERANCE:
+            if widgets[name] == NOT_A_NUMBER or widgets[name] > WIDGET_TOLERANCE:
                 problems.append(f"{problem} within {WIDGET_TOLERANCE:g}")
         elif not _OTHER_BYTES.fullmatch(problem):
             problems.append(problem)
@@ -461,6 +465,11 @@ def collect(records: list[dict], lessons: list[Lesson], detail: list[dict]) -> d
     }
 
 
+def serialised(found: dict) -> str:
+    """The record as standard JSON, which has no NaN and no infinity."""
+    return json.dumps(found, indent=1, ensure_ascii=False, allow_nan=False) + "\n"
+
+
 def _records(directory: Path, lessons: list[Lesson]) -> list[dict]:
     files = [directory / f"{lesson.id}.json" for lesson in lessons]
     return [json.loads(f.read_text(encoding="utf-8")) for f in files if f.is_file()]
@@ -498,8 +507,7 @@ def main() -> int:
                 _records(folders[0], lessons), lessons, _records(folders[1], lessons)
             ),
         }
-        text = json.dumps(found, indent=1, ensure_ascii=False) + "\n"
-        options.collect.write_text(text, encoding="utf-8")
+        options.collect.write_text(serialised(found), encoding="utf-8")
         shown = {k: v for k, v in found.items() if not k.endswith("records")}
         print(json.dumps(shown, indent=1))
         return 0
@@ -526,7 +534,7 @@ def main() -> int:
             "machine": f"{platform.system()} {platform.release()} {platform.machine()}",
             **found,
         }
-        file.write_text(json.dumps(record, indent=1, ensure_ascii=False) + "\n")
+        file.write_text(serialised(record), encoding="utf-8")
         bad += record["class"] in (DIFFERS, FAILED)
         print(f"{number}/{len(todo)} {lesson.id}: {record['class']}", flush=True)
     return 1 if bad else 0

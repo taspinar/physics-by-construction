@@ -46,6 +46,11 @@ def without_slot(label: str) -> Curriculum:
     return replace(CURRICULUM, slots=slots)
 
 
+def removed(label: str) -> completion.Reference:
+    """The row of ``label`` once requirements decision 99 removed the slot."""
+    return REFERENCE[label]._replace(status="Removed by requirements decision 99")
+
+
 def class_of(records, label: str) -> str:
     (record,) = [record for record in records if record.label == label]
     return record.slot_class
@@ -122,7 +127,7 @@ def test_a_slot_that_left_the_curriculum_file_is_outstanding_without_a_decision(
 
 def test_a_slot_is_removed_only_by_a_decision_that_names_it(lessons):
     left = without(lessons, "M1")
-    said = {**REFERENCE, "M1": ("Kinematics", "Removed by requirements decision 99")}
+    said = {**REFERENCE, "M1": removed("M1")}
     named = {**DECISIONS, 99: "**A decision.** The slot M1 is removed."}
     records = classify(without_slot("M1"), left, {}, said, named)
     assert class_of(records, "M1") == REMOVED
@@ -131,6 +136,35 @@ def test_a_slot_is_removed_only_by_a_decision_that_names_it(lessons):
             classify(without_slot("M1"), left, {}, said, decisions)
     with pytest.raises(ValueError, match="the curriculum has it"):
         classify(CURRICULUM, lessons, {}, said, named)
+
+
+def test_a_designated_lab_that_left_the_curriculum_is_still_reported(lessons):
+    """It keeps its place among the sixteen, with an explicit outcome."""
+    left = without(lessons, "EM7")
+    said = {**REFERENCE, "EM7": removed("EM7")}
+    named = {**DECISIONS, 99: "**A decision.** The slot EM7 is removed."}
+    for reference, decisions, outcome in (
+        (REFERENCE, DECISIONS, OUTSTANDING),
+        (said, named, REMOVED),
+    ):
+        records = classify(without_slot("EM7"), left, {}, reference, decisions)
+        labs = indicators(records, set(), {})["labs"]
+        assert labs["designated"] == 16
+        assert labs["published"] == 15 and labs[outcome] == 1
+        cards = completion.load_cards(REPO_ROOT / completion.REGISTRY)
+        rows = completion.lab_records(REPO_ROOT, records, {}, cards)
+        assert len(rows) == 16
+        (row,) = [row for row in rows if row["slot"] == "EM7"]
+        assert row == {"slot": "EM7", "outcome": outcome, "lesson": "", "datasets": []}
+
+
+def test_a_lab_that_the_curriculum_calls_a_lesson_fails(lessons):
+    slots = tuple(
+        replace(slot, kind="lesson") if slot.label == "EM7" else slot
+        for slot in CURRICULUM.slots
+    )
+    with pytest.raises(ValueError, match="whether EM7 is a lab"):
+        classify(replace(CURRICULUM, slots=slots), lessons, {}, REFERENCE, DECISIONS)
 
 
 def test_a_core_slot_that_the_roadmap_does_not_map_fails(lessons):

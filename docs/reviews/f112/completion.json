@@ -23,6 +23,7 @@
       "published": 16,
       "deferred": 0,
       "rejected": 0,
+      "removed": 0,
       "outstanding": 0
     },
     "fully_published": true
