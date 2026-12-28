@@ -18,7 +18,7 @@ from pathlib import Path
 
 import pytest
 from axe_playwright_python.sync_playwright import Axe
-from playwright.sync_api import Browser, BrowserContext, Page
+from playwright.sync_api import Browser, BrowserContext, Page, expect
 from support import site_checks
 from support.paths import SITE_SOURCE
 from support.site_checks import _FORBIDDEN_IN_WIDGETS, PHONE, WCAG_TAGS, describe
@@ -535,6 +535,17 @@ def test_the_textual_equivalent_names_every_sequence_and_lesson_with_its_state(
     assert "visually-hidden" in hidden.get_attribute("class")
     size = hidden.bounding_box()
     assert size["width"] <= 1 and size["height"] <= 1
+
+
+def test_the_hidden_text_of_the_atlas_takes_no_focus(
+    with_scripts: BrowserContext, server: SiteServer
+):
+    """Quarto's script adds an anchor link to a heading; in this one a reader
+    would not see it take the focus (WCAG 2.4.7; Issue #816)."""
+    page = open_page(with_scripts, server)
+    expect(page.locator("main .anchorjs-link").first).to_be_attached()
+    hidden = page.locator("section:has(> ol.atlas-text)")
+    assert hidden.locator("a, button, [tabindex]").count() == 0
 
 
 def test_published_and_planned_rows_differ_in_words_and_form(

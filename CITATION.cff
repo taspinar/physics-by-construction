@@ -4,6 +4,8 @@ message: >-
   licence (LICENSE); lesson text and figures are under CC BY 4.0
   (LICENSE-CONTENT).
 title: "Physics by Construction"
+version: "1.0.0"
+doi: "10.5281/zenodo.25709326"
 type: software
 abstract: "Physics by Construction is a free, open-source educational initiative by JIDAI, created by Ahmet Taspinar."
 authors:

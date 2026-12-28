@@ -5,7 +5,7 @@ Approved at: 2026-12-12T17:44:53Z
 Planning branch: planning/current-state-and-history
 Change request: docs/changes/current-state-and-history.md
 Final review: round 4, PASS WITH MINOR FINDINGS, by claude (opus)
-Planning fingerprint: 7d79bffd73734bee153f1bf345b7ec77ed95624b
+Planning fingerprint: 9c53ac8238aae213bd50e485c57f95774298f094
 
 Recorded by `scripts/finish-planning.sh`. The approval covers these planning
 documents. A change to the description, the requirements, a change request, or the
@@ -203,3 +203,13 @@ notes of decisions the owner had already taken.
   - 6ee80d26 F160 deferred rows, batch C0: number formats, data figures on a phone, figure conventions (#783) (#788)
 - 2026-12-25T02:12:57Z, feature/786-one-skip-link-folded-outcomes: Decision 44: the learning outcomes in the header may be closed at every width, and the architecture describes that form (owner, 2026-12-25, Issue 786; the owner confirmed the note and the two architecture passages by phone in the session, and Claude entered the answer on the owner's instruction) (changed: docs/PROJECT_REQUIREMENTS.md, docs/architecture.md). Approved by the project owner with `finish-planning.sh --amend`, without an independent planning review.
   - Note: docs/PROJECT_REQUIREMENTS.md:2611: *Note of the owner's decision of 2026-12-25 (https://github.com/taspinar/physics-by-construction/issues/786#issuecomment-8051012810).* The key
+- 2026-12-28T04:25:39Z: before the amendment below, merged work had updated the architecture or the ADRs since the approval, each change under its own review:
+  - 246ce35d A figure status 'computed' for results computed from records (#802) (#803)
+  - 3bde806f The scripts say that only the owner initiates and authorises a merge (#779) (#810)
+- 2026-12-28T04:25:39Z, feature/151-curriculum-completion-audit: The 90 minutes of the CI job code (#806), the DOI policy (#816), and the state of F112 (#151) (changed: docs/PROJECT_REQUIREMENTS.md, docs/architecture.md, docs/decisions/012-parallel-verification-jobs-behind-one-required-check.md, docs/roadmap.md). Approved by the project owner with `finish-planning.sh --amend`, without an independent planning review.
+  - Note: docs/PROJECT_REQUIREMENTS.md:54: *Note of the owner's decision of 2026-12-26 (https://github.com/taspinar/physics-by-construction/issues/804#issuecomment-8123667876).*
+  - Note: docs/PROJECT_REQUIREMENTS.md:1190: *Note of the owner's decision of 2026-12-26 (https://github.com/taspinar/physics-by-construction/issues/804#issuecomment-8123667876).*
+  - Note: docs/PROJECT_REQUIREMENTS.md:1608: *Note of the owner's decision of 2026-12-26 (https://github.com/taspinar/physics-by-construction/issues/804#issuecomment-8123667876).*
+  - Note: docs/PROJECT_REQUIREMENTS.md:2869: *Note of the owner's decision of 2026-12-28 (https://github.com/taspinar/physics-by-construction/issues/816#issuecomment-8123720849).*
+  - Note: docs/roadmap.md:46: *Note of the owner's decision of 2026-12-26 (https://github.com/taspinar/physics-by-construction/issues/804#issuecomment-8123667876).*
+  - Note: docs/roadmap.md:108: *Note of the owner's decision of 2026-12-27 (https://github.com/taspinar/physics-by-construction/issues/151#issuecomment-8102173686).*

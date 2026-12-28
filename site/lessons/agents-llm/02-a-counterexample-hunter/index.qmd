@@ -515,6 +515,8 @@ are the cases to read beside these.
 | Conservation | The energy test of the steppers and the energy balance of the driven oscillator; explicit Euler posing as symplectic fails the first |
 | Symmetry | No test of its own. A symmetry works the other way there: the oscillator's force does not depend on the time, so Verlet with a stopped clock passes every physical test, and only the interface test `clock` finds it |
 
+: Each kind of constraint, and its test in the lesson on scientific code.
+
 The frequency in hertz is the same mistake in both lessons, and the same
 kind of constraint finds it: here the conservation of the energy, there the
 energy balance, together with the convergence to the exact motion, which was

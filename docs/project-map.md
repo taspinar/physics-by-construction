@@ -44,6 +44,10 @@ in `docs/workflow.md`.
 | `docs/roadmap-history/` | The history of the roadmap: verbatim copies of `docs/roadmap.md` at one commit, kept as they were written and frozen by `tests/unit/test_roadmap_history.py`; [its README](roadmap-history/README.md) lists the files and the commands that made them |
 | `docs/products-history/` | The history of the products document: verbatim copies of `docs/products.md` at one commit (the decision records of F138, F140, and F139 and the dated record of every part of the four products), kept as they were written and frozen by `tests/unit/test_products_history.py`; [its README](products-history/README.md) lists the files and the command that made them |
 | `docs/reviews/f160/` | The records of the read-only F160 assessment of 2026-12-09 and the findings register of that day, kept as they were written and frozen by `tests/unit/test_f160_records.py` ([README](reviews/f160/README.md)) |
+| `docs/reviews/f160-register/` | The working register of the F160 findings and the records of its batches ([README](reviews/f160-register/README.md)) |
+| `docs/reviews/f112/` | The evidence of the curriculum completion audit: the generated class of every slot, the additions, the levels, the navigation, the reproduction on another machine, and the screen-reader checklist ([README](reviews/f112/README.md)) |
+| `docs/reviews/f180/` | The scripted accessibility audit of PBC 1.0: the [failures and observations](reviews/f180/accessibility.md), and the summary per page |
+| `tools/audit/` | The audits' commands, run by hand and never by CI: `walk_site.py` follows Next and Previous through a built site, and `reproduce_lessons.py` compares lessons reproduced on this machine with the site CI built, and `accessibility.py` looks on every page of a built site for what the site checks do not cover (F180) |
 | `lean/` | The Lean project: `lean-toolchain`, `lakefile.toml`, and `lake-manifest.json` pin Lean and Mathlib; proofs live in `PhysicsByConstruction/`; exercise stubs with `sorry` live in `Exercises/`, outside the library (ADR 011); `AxiomAudit.lean` is the audit run by `scripts/check-lean.sh` |
 | `pyproject.toml`, `uv.lock`, `.python-version` | The Python toolchain pins, including Quarto and the browser for the site checks |
 | `LICENSE`, `LICENSE-CONTENT` | MIT for code, CC BY 4.0 for lesson text and figures |
@@ -138,7 +142,8 @@ the website describes the current template.
 | `docs/example.md` | A complete run with a sample project | Template |
 | `docs/evaluation.md` | Review criteria, finding severities, and the testing principle | Template |
 | `docs/deployment.md`, `docs/operations.md` | Deployment and operations of the project | You |
-| `docs/release-readiness.md` | The record of the MVP release checks that CI cannot make | You |
+| `docs/release-readiness.md` | The record of the release checks that CI cannot make: the MVP, the curriculum audit, and PBC 1.0 | You |
+| `docs/releases/` | The release notes, one file per version | You |
 | `docs/coding-agent-workflow.md` | The coding-agent workflow (F141, ADR 010): the specification format of a coding task, the sandbox profile, the budget, the review rubric, what the site verifies, the example task of SA2, and the boundary test of I24; reused by F22 and by the products' guided route; its section 11 holds the profile for Lean, the review rubric for a formal statement, and the security review of F22 | The implementer of F141; you |
 | `docs/products.md` | The current state of the Part B products: the decisions in force from their records (questions 17 to 19 and 21, F140's go, F139's narrower go), the instrument contract, the first protocol of the Autonomous Physics Lab, the starters and their pins, and one section per product; the records themselves are in `docs/products-history/` | You |
 | `docs/verification-audit.md` | The audit of what verification executes and compares, the check identity, `integration`, and local build obligations, with the proposal for the full-run timeout | You |

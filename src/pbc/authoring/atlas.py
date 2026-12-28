@@ -977,8 +977,10 @@ class AtlasSection:
             counts += f", {sequence.extension_planned} planned"
         rows = "".join(self._row(row) for row in sequence.extensions)
         heading = f"{sequence.anchor}-extensions"
+        # Named with its path: several paths have such a section.
+        name = escape(f"Optional extensions of {sequence.title}", quote=True)
         return (
-            f'<section class="atlas-extensions" aria-labelledby="{heading}">'
+            f'<section class="atlas-extensions" aria-label="{name}">'
             f'<h3 class="atlas-extensions-title" id="{heading}">Optional'
             " extensions</h3>"
             '<p class="atlas-extensions-note">Depth beside the path, not part'
@@ -1067,7 +1069,8 @@ class AtlasSection:
         items = "".join(f"<li>{escape(text)}</li>" for text in self.sentences())
         return (
             '<section class="visually-hidden" aria-labelledby="atlas-text-title">'
-            '<h2 id="atlas-text-title">The atlas in words</h2>'
+            # Without Quarto's anchor link, a tab stop that nobody could see.
+            '<h2 id="atlas-text-title" class="no-anchor">The atlas in words</h2>'
             f'<ol class="atlas-text">{items}</ol></section>'
         )
 

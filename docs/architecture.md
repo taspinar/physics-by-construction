@@ -289,7 +289,7 @@ scripts/*.sh, .agents/   Existing agentic development workflow; .agents/skills/ 
                          skill (scientific atelier, F122, ADR 019)
 .github/workflows/ci.yml Existing CI workflow; extended with setup, caching, deploy, and (F58) parallel verify jobs
 .github/actions/prepare  The preparation of a runner, shared by the jobs of the workflow (F58)
-CITATION.cff             Citation metadata: actual authors, project URL, no DOI (next phase, F57)
+CITATION.cff             Citation metadata: actual authors, project URL, and the version and DOI of the release (F57, F180)
 docs/                    Requirements, architecture, roadmap, ADRs, authoring guide,
                          scientific validation contract (validation-contract.md, F46),
                          coding-agent workflow (coding-agent-workflow.md: specification, sandbox
@@ -2562,7 +2562,7 @@ Choices the requirements left to planning, and where they are settled:
 | Committed-sample size cap | 2 MB per file, 8 MB per dataset, 32 MB in all | This document; ADR 007 |
 | Page payload budget for heavy visuals | 3 MB initial (raised from 1.5 MB by the project owner on 2026-10-10: the heaviest lesson opened on its own loads 2.4 MB, of which about 1.3 MB are the shared style sheets, scripts, and the math font), 3 MB on demand, 5 MB in all; the Learning path page with its previews 4 MB (Issue #264, 3 MB before that; 4.5 MB for a time by Issue #318, until the lossless WebP previews of Issue #319) | This document |
 | Link checking | A non-blocking maintenance check run on demand, outside `verify.conf` | ADR 009 |
-| Citation metadata | `CITATION.cff` with the actual authors and the project URL, no DOI until a release policy exists | F57 |
+| Citation metadata | `CITATION.cff` with the actual authors and the project URL; every numbered release has its own Zenodo record, with its DOI reserved first and written in the file (requirements question 7) | F57, F180 |
 | Courses, methods, and the existing strands | Course and method facets in front matter; strand identifiers and URLs unchanged | ADR 008 |
 | Eight courses, their identifiers, and where their lessons live (decisions 23 and 24) | Eight fixed course identifiers; every course a strand with the same identifier, created by its first lesson feature; the reference curriculum as declared data that lessons fill by `slot`; F15 reconciled as dropped | ADR 013; F62 |
 | The four method paths (decision 25) | A facet derived from the slot: a view over the canonical pages, no course, strand, or page of its own | ADR 013; F62, F64 |
@@ -2594,7 +2594,7 @@ says so, with its date; the decisions of 2026-11-15 are Issue #543):
 |---|---|---|
 | 5. JIDAI B.V. as a named copyright holder | Out of scope; only with a legal review recorded as its own decision | None: I19 holds. |
 | 6. Second course topic | Settled by the change cycle `final-curriculum`: the eight courses and their slots are named by the human (requirements decisions 23 and 24, ADR 013); the human still approves each course's concrete lesson list in its Issues | The eight course strands and the curriculum file (F62). |
-| 7. Release citation and DOI | When a release policy exists | `CITATION.cff` gains a DOI then (F57 leaves the field out). |
+| 7. Release citation and DOI | Answered by the owner on 2026-12-28 (Issue #816): one Zenodo record per numbered release, made by hand, its DOI reserved first | `CITATION.cff` carries the version and the DOI of the release (F180). |
 | 8. Lean build under selective verification | By the human, with or after F61; the decision record of decision 35 (ADR 017) is the next such record | None until then: ADR 014 decision 8 keeps the Lean build in full on every pull request. |
 | 9. Incremental `main` | By the owner on ADR 017, after the evidence of F118 and F120; unresolved and not approved by the owner's decision of 2026-11-15 on question 23 (Issue #543) | None until then: every push to `main` executes every lesson (I26). If accepted, F121 changes the run on `main`, the base format, and the site's provenance record. |
 | 10. Timeout of an exceptional full run | Answered by the owner on 2026-11-15 (Issue #543, with question 23): 150 minutes for the one `build` job of a full run, up to the 127 lessons of the complete curriculum, on the measured runs of `docs/release-readiness.md`, "Capacity at 109 lessons: the timeout raised to 150 minutes" | The interim full-run gate of the roadmap; the one `build` job's `timeout-minutes: 150` in `.github/workflows/ci.yml`. |

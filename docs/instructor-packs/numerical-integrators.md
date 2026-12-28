@@ -29,7 +29,7 @@ After the lesson a student can:
 
 Cite the project as:
 
-> Taspinar, A. "Physics by Construction". https://taspinar.github.io/physics-by-construction/
+> Taspinar, A. "Physics by Construction", version 1.0.0. https://doi.org/10.5281/zenodo.25709326 (https://taspinar.github.io/physics-by-construction/)
 <!-- pack:end -->
 
 ## Approximate time

@@ -151,6 +151,9 @@ holds the decision on every figure of the method paths that was `simulated`.
 The rows of C5 are `closed` with their pull request (#801). No row is
 `deferred` any more.
 
+**With F112** (#151). RESEARCH-P1-G8 is `closed` with its pull request (#803),
+which is merged. Every row of the register is `closed`.
+
 **Extra read of 2026-12-27** (Issue #814). The 72 lessons of the batches B08
 to B11 and of #760 were read once more, because their first reviews were
 thin. The findings and their dispositions are in

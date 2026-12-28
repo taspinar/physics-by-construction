@@ -145,6 +145,19 @@ def test_the_python_only_path_names_no_lean_browser_jq_workflow_or_key():
                 assert word not in text, (word, block.commands)
 
 
+def test_no_page_shows_an_escaped_pipe_in_code():
+    """Pandoc keeps the backslash of ``\\|`` inside the code of a table cell, so
+    a reader would copy a command that fails. Such a cell writes its code as
+    ``<code>... &#124; ...</code>``."""
+    found = [
+        f"{path.relative_to(REPO_ROOT)}: {line.strip()}"
+        for path in sorted((REPO_ROOT / "site").rglob("*.qmd"))
+        for line in path.read_text(encoding="utf-8").splitlines()
+        if line.lstrip().startswith("|") and re.search(r"`[^`|]*\\\|[^`]*`", line)
+    ]
+    assert not found
+
+
 def test_optional_commands_name_what_they_need():
     live = [b for b in blocks() if b.section == "Optional: a live run"]
     agent = [b for b in blocks() if b.section == "Optional: drive a coding agent"]

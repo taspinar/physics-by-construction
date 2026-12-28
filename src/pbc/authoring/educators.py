@@ -46,7 +46,12 @@ def citation_text(cff: Path | None = None) -> str:
     authors = ", ".join(
         f"{a['family-names']}, {a['given-names'][0]}." for a in data["authors"]
     )
-    return f'{authors} "{data["title"]}". {data["url"]}'
+    # A numbered release names its version and its own DOI (requirements question 7).
+    version = f", version {data['version']}" if "version" in data else ""
+    address = data["url"]
+    if "doi" in data:
+        address = f"https://doi.org/{data['doi']} ({address})"
+    return f'{authors} "{data["title"]}"{version}. {address}'
 
 
 def pack_path(lesson: Lesson, root: Path = REPOSITORY_ROOT) -> Path:

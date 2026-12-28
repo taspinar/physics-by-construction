@@ -42,6 +42,11 @@ Each gate is stated once here; the numbers are kept current in
   directories (the counts below).
 - **CI timeouts**: the `build` job 150 minutes (question 23); the `code`
   job 60 minutes (Issue #695, 2026-12-07); the other check jobs 45 minutes.
+
+  *Note of the owner's decision of 2026-12-26 (https://github.com/taspinar/physics-by-construction/issues/804#issuecomment-8123667876).*
+  The limit of the CI job `code` is 90 minutes since 2026-12-26 (Issue #804),
+  no longer 60.
+
 - **Full verification on `main`**: every push to `main` executes and checks
   every lesson; incremental `main` (ADR 017, F121) is not approved
   (question 9), same-machine shards (F113) are paused, and the reuse of a
@@ -99,6 +104,12 @@ met. Its state on 2026-12-12:
 | 7 | The accessibility audit is completed | F180 | Not started |
 | 8 | A tag, a release note, and a DOI policy exist (requirements question 7) | F180 | Not started |
 | — | All four scientific products are usable | F145 (#614), F148 (#642), F151 (#667), F155 (#619) | Delivered; follow-ups #633, #644, #647, #672, #673 open |
+
+*Note of the owner's decision of 2026-12-27 (https://github.com/taspinar/physics-by-construction/issues/151#issuecomment-8102173686).*
+F112 has started. Its classification of 40ce78d3 finds 116 of 116 core slots
+filled, none gated, removed, or outstanding, and all sixteen labs published.
+The table above is the state of 2026-12-12; the current state of every
+criterion is in `docs/release-readiness.md`, "PBC 1.0 (F180)".
 
 Blocking nothing: the loudspeaker measurement (#691), a bonus; a negative or
 inconclusive scientific outcome that is reported correctly.

@@ -1,0 +1,88 @@
+{
+  "commit": "40ce78d3f437f8efebdb10984c0ce55b17eac871",
+  "lessons": 127,
+  "visited": 127,
+  "sequences": [
+    {
+      "id": "mechanics",
+      "kind": "course",
+      "lessons": 17,
+      "unbroken": true
+    },
+    {
+      "id": "thermodynamics",
+      "kind": "course",
+      "lessons": 12,
+      "unbroken": true
+    },
+    {
+      "id": "waves",
+      "kind": "course",
+      "lessons": 9,
+      "unbroken": true
+    },
+    {
+      "id": "electromagnetism",
+      "kind": "course",
+      "lessons": 9,
+      "unbroken": true
+    },
+    {
+      "id": "fluids",
+      "kind": "course",
+      "lessons": 10,
+      "unbroken": true
+    },
+    {
+      "id": "quantum",
+      "kind": "course",
+      "lessons": 8,
+      "unbroken": true
+    },
+    {
+      "id": "astrophysics",
+      "kind": "course",
+      "lessons": 10,
+      "unbroken": true
+    },
+    {
+      "id": "materials",
+      "kind": "course",
+      "lessons": 6,
+      "unbroken": true
+    },
+    {
+      "id": "reasoning",
+      "kind": "method path",
+      "lessons": 10,
+      "unbroken": true
+    },
+    {
+      "id": "law-discovery",
+      "kind": "method path",
+      "lessons": 15,
+      "unbroken": true
+    },
+    {
+      "id": "autonomous-research",
+      "kind": "method path",
+      "lessons": 8,
+      "unbroken": true
+    },
+    {
+      "id": "benchmarking",
+      "kind": "method path",
+      "lessons": 7,
+      "unbroken": true
+    },
+    {
+      "id": "lean",
+      "kind": "lean",
+      "lessons": 6,
+      "unbroken": true
+    }
+  ],
+  "addresses_ever_published": 150,
+  "addresses_gone": [],
+  "problems": []
+}

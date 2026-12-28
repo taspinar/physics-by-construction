@@ -56,13 +56,16 @@ def test_the_footer_token_is_the_only_footer_attribution_in_the_site_source():
         assert identity.footer_line() not in source.read_text(encoding="utf-8")
 
 
-def test_citation_validates_against_the_cff_schema_and_has_no_doi():
+def test_citation_validates_against_the_cff_schema_and_names_its_release():
     citation = _citation()
     schema = json.loads(SCHEMA.read_text(encoding="utf-8"))
     jsonschema.Draft7Validator(schema).validate(citation)
-    assert "doi" not in citation
-    assert all("doi" not in entry for entry in citation.get("identifiers", []))
-    assert "version" not in citation  # the release tag decides it, once it exists
+    # Every numbered release has its own Zenodo record, whose DOI is reserved
+    # before the release (requirements question 7, owner, 2026-12-28).
+    assert re.fullmatch(r"\d+\.\d+\.\d+", citation["version"])
+    assert re.fullmatch(r"10\.5281/zenodo\.\d+", citation["doi"])
+    note = "docs/releases/" + citation["version"].removesuffix(".0") + ".md"
+    assert citation["doi"] in (REPO_ROOT / note).read_text(encoding="utf-8")
     assert citation["authors"] == [{"family-names": "Taspinar", "given-names": "Ahmet"}]
     assert citation["license"] == "MIT"
     assert "CC BY 4.0" in citation["message"]
