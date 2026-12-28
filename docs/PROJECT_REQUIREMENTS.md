@@ -50,6 +50,11 @@ sections below remain the full statement, including their history
 - **CI timeouts**: `build` 150 minutes (question 23, 2026-11-15); `code`
   60 minutes (Issue #695, 2026-12-07); the other check jobs 45 minutes
   (`docs/process.md`, "Budgets").
+
+  *Note of the owner's decision of 2026-12-26 (https://github.com/taspinar/physics-by-construction/issues/804#issuecomment-8123667876).*
+  The limit of the CI job `code` is 90 minutes since 2026-12-26 (Issue #804),
+  no longer 60.
+
 - **Verification tiers**: targeted, base, and full, run last (ADR 017
   decision 7; `docs/development.md`, "Verification").
 - **Risk levels and evidence**: Levels 1 to 3 and the gate of each
@@ -1181,6 +1186,11 @@ Later phases (in scope for the project, out of scope for the MVP):
   (question 23, 2026-11-15) and the `code` timeout of 60 minutes
   (2026-12-07, Issue #695); the other check jobs keep 45 minutes
   (`docs/process.md`, "Budgets").
+
+  *Note of the owner's decision of 2026-12-26 (https://github.com/taspinar/physics-by-construction/issues/804#issuecomment-8123667876).*
+  The limit of the CI job `code` is 90 minutes since 2026-12-26 (Issue #804),
+  no longer 60.
+
 - Verification simplification under review (decision 35): the rule that
   every push to `main` executes and checks every lesson stands until the
   decision record of decision 35 is accepted. That record may let a push
@@ -1594,6 +1604,11 @@ Decided during the change cycle `final-curriculum` (2026-10-12), from
     reads up to the limit of 127 lessons, with the `build` timeout of
     150 minutes (question 23, 2026-11-15) and the `code` timeout of
     60 minutes (2026-12-07, Issue #695).
+
+    *Note of the owner's decision of 2026-12-26 (https://github.com/taspinar/physics-by-construction/issues/804#issuecomment-8123667876).*
+    The limit of the CI job `code` is 90 minutes since 2026-12-26 (Issue
+    #804), no longer 60.
+
 31. **Delivery and quality.** The planner produces a dependency-ordered
     backlog with Issues created just in time, each independently
     demonstrable; no rule that a slot is a feature, shared environments,
@@ -2850,6 +2865,12 @@ decided, 14 and 24 are parked, and 17 and 18 were decided on #508 on
 7. **Release citation and DOI.** Whether releases get a Zenodo DOI depends
    on a release policy that does not exist yet; `CITATION.cff` carries no DOI
    until then.
+
+   *Note of the owner's decision of 2026-12-28 (https://github.com/taspinar/physics-by-construction/issues/816#issuecomment-8123720849).*
+   Answered: every numbered release gets its own Zenodo record, made by hand
+   by the owner. Its DOI is reserved before the release, so that
+   `CITATION.cff` of the tagged commit holds its own DOI.
+
 8. **Lean build under selective verification.** The change request's
    verification rule names the lessons, their inputs, and the Lean toolchain
    and manifest as inputs, but not the Lean build itself. Until the decision

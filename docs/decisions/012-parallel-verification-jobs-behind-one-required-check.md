@@ -13,7 +13,7 @@ that document for every budget, timeout, and capacity boundary since
 2026-12-23 (Issue #676). In force from this record: decision 1 as ADR 017
 decision 7 and ADR 020 decision 5 amended it, decisions 2, 4, 5, 6, and 7,
 and decision 9 for every job but `build` (ADR 014's status) and `code` (the
-owner's decision of 2026-12-07, Issue #695).
+owner's decision of 2026-12-26, Issue #804).
 Superseded in part: decision 3's table (the `integration` job is three jobs
 since F119, `e2e` is a matrix of three parts, and a `base` job publishes the
 base of ADR 014 decision 2); decision 8's budget by ADR 015 and ADR 020

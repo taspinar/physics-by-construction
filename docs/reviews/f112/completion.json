@@ -1,6 +1,6 @@
 {
-  "audited_commit": "b62e25b81adc2b03f522090728f672749dcb1959",
-  "sources": "those of that commit",
+  "audited_commit": "40ce78d3f437f8efebdb10984c0ce55b17eac871",
+  "sources": "changed since that commit",
   "declaration": "The reference curriculum is complete and fully published: every core slot has a published lesson.",
   "indicators": {
     "reconciliation": {

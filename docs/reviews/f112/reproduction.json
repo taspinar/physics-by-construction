@@ -1,17 +1,17 @@
 {
- "commit": "b62e25b81adc2b03f522090728f672749dcb1959",
- "ci_run": "52000805604",
+ "commit": "40ce78d3f437f8efebdb10984c0ce55b17eac871",
+ "ci_run": "52190849240",
  "every_lesson": {
   "lessons": 127,
   "classes": {
    "identical": 0,
-   "equal-at-precision": 112,
-   "differs": 15,
+   "equal-at-precision": 113,
+   "differs": 14,
    "failed": 0
   },
   "html": {
-   "other": 13,
-   "stylesheet-name": 114
+   "other": 12,
+   "stylesheet-name": 115
   },
   "files_with_other_bytes": 349,
   "pictures_with_other_pixels": 77,
@@ -90,8 +90,8 @@
     "the cells of the table another-start differ from the page's"
    ],
    "seconds": {
-    "render": 58.8,
-    "experiment": 38.9
+    "render": 45.7,
+    "experiment": 18.4
    }
   },
   {
@@ -135,8 +135,8 @@
    "widgets": {},
    "problems": [],
    "seconds": {
-    "render": 19.3,
-    "experiment": 3.9
+    "render": 31.7,
+    "experiment": 4.0
    }
   },
   {
@@ -162,7 +162,7 @@
    "widgets": {},
    "problems": [],
    "seconds": {
-    "render": 19.3,
+    "render": 30.8,
     "experiment": 4.3
    }
   },
@@ -189,7 +189,7 @@
    "widgets": {},
    "problems": [],
    "seconds": {
-    "render": 18.2,
+    "render": 29.6,
     "experiment": 3.5
    }
   },
@@ -216,8 +216,8 @@
    "widgets": {},
    "problems": [],
    "seconds": {
-    "render": 18.4,
-    "experiment": 3.5
+    "render": 29.7,
+    "experiment": 3.6
    }
   },
   {
@@ -237,7 +237,7 @@
    "widgets": {},
    "problems": [],
    "seconds": {
-    "render": 16.1,
+    "render": 27.5,
     "experiment": 2.1
    }
   },
@@ -245,8 +245,8 @@
    "lesson": "prior-knowledge-in-discovery",
    "slot": "MD1",
    "machine": "Darwin 24.6.0 arm64",
-   "class": "differs",
-   "html": "other",
+   "class": "equal-at-precision",
+   "html": "stylesheet-name",
    "files_with_other_bytes": [
     {
      "file": "index_files/figure-html/fig-condition-errors-output-1.png",
@@ -268,13 +268,9 @@
     }
    ],
    "widgets": {},
-   "problems": [
-    "the text differs: 0.773 | 0.00419",
-    "the text differs: no | yes",
-    "the cells of the table small-budget differ from the page's"
-   ],
+   "problems": [],
    "seconds": {
-    "render": 17.7,
+    "render": 28.9,
     "experiment": 2.3
    }
   },
@@ -295,7 +291,7 @@
    "widgets": {},
    "problems": [],
    "seconds": {
-    "render": 16.3,
+    "render": 27.3,
     "experiment": 1.9
    }
   },
@@ -328,8 +324,8 @@
    "widgets": {},
    "problems": [],
    "seconds": {
-    "render": 24.8,
-    "experiment": 9.0
+    "render": 36.1,
+    "experiment": 9.3
    }
   },
   {
@@ -361,8 +357,8 @@
    "widgets": {},
    "problems": [],
    "seconds": {
-    "render": 20.2,
-    "experiment": 4.9
+    "render": 30.0,
+    "experiment": 4.2
    }
   },
   {
@@ -388,7 +384,7 @@
    "widgets": {},
    "problems": [],
    "seconds": {
-    "render": 19.4,
+    "render": 30.1,
     "experiment": 4.9
    }
   },
@@ -420,7 +416,7 @@
     "the display run shows what the page lacks: ['7.1181e-16', '8.47239e-16', '9.94522e-16']"
    ],
    "seconds": {
-    "render": 19.5,
+    "render": 30.1,
     "experiment": 4.2
    }
   },
@@ -459,7 +455,7 @@
    "widgets": {},
    "problems": [],
    "seconds": {
-    "render": 19.8,
+    "render": 30.2,
     "experiment": 3.5
    }
   },
@@ -486,7 +482,7 @@
    "widgets": {},
    "problems": [],
    "seconds": {
-    "render": 18.3,
+    "render": 28.6,
     "experiment": 3.0
    }
   },
@@ -507,7 +503,7 @@
    "widgets": {},
    "problems": [],
    "seconds": {
-    "render": 19.5,
+    "render": 29.8,
     "experiment": 4.5
    }
   },
@@ -528,7 +524,7 @@
    "widgets": {},
    "problems": [],
    "seconds": {
-    "render": 17.4,
+    "render": 27.5,
     "experiment": 2.5
    }
   },
@@ -573,8 +569,8 @@
    "widgets": {},
    "problems": [],
    "seconds": {
-    "render": 19.0,
-    "experiment": 3.9
+    "render": 29.0,
+    "experiment": 3.8
    }
   },
   {
@@ -600,7 +596,7 @@
    "widgets": {},
    "problems": [],
    "seconds": {
-    "render": 17.1,
+    "render": 27.2,
     "experiment": 2.0
    }
   },
@@ -627,7 +623,7 @@
    "widgets": {},
    "problems": [],
    "seconds": {
-    "render": 20.3,
+    "render": 30.3,
     "experiment": 4.1
    }
   },
@@ -654,8 +650,8 @@
    "widgets": {},
    "problems": [],
    "seconds": {
-    "render": 18.5,
-    "experiment": 2.4
+    "render": 28.5,
+    "experiment": 2.5
    }
   },
   {
@@ -681,7 +677,7 @@
    "widgets": {},
    "problems": [],
    "seconds": {
-    "render": 23.6,
+    "render": 33.2,
     "experiment": 7.5
    }
   },
@@ -708,7 +704,7 @@
    "widgets": {},
    "problems": [],
    "seconds": {
-    "render": 17.7,
+    "render": 27.4,
     "experiment": 2.6
    }
   },
@@ -729,7 +725,7 @@
    "widgets": {},
    "problems": [],
    "seconds": {
-    "render": 17.2,
+    "render": 26.9,
     "experiment": 2.2
    }
   },
@@ -756,7 +752,7 @@
    "widgets": {},
    "problems": [],
    "seconds": {
-    "render": 21.0,
+    "render": 30.7,
     "experiment": 5.8
    }
   },
@@ -780,7 +776,7 @@
     "the number code-regression = 'step 2, tool check_convergence_order: measured was 1.035580786531417 when recorded and is 1.1339372830807528 now' is not on the page"
    ],
    "seconds": {
-    "render": 19.3,
+    "render": 28.8,
     "experiment": 3.7
    }
   },
@@ -825,7 +821,7 @@
    "widgets": {},
    "problems": [],
    "seconds": {
-    "render": 30.0,
+    "render": 39.4,
     "experiment": 13.3
    }
   },
@@ -852,7 +848,7 @@
    "widgets": {},
    "problems": [],
    "seconds": {
-    "render": 26.2,
+    "render": 35.5,
     "experiment": 9.6
    }
   },
@@ -884,7 +880,7 @@
     "the cells of the table recorded-fits differ from the page's"
    ],
    "seconds": {
-    "render": 23.4,
+    "render": 32.6,
     "experiment": 7.0
    }
   },
@@ -905,8 +901,8 @@
    "widgets": {},
    "problems": [],
    "seconds": {
-    "render": 32.8,
-    "experiment": 14.4
+    "render": 42.0,
+    "experiment": 14.5
    }
   },
   {
@@ -953,7 +949,7 @@
     "the cells of the table divergence differ from the page's"
    ],
    "seconds": {
-    "render": 24.8,
+    "render": 33.9,
     "experiment": 8.1
    }
   },
@@ -986,7 +982,7 @@
    "widgets": {},
    "problems": [],
    "seconds": {
-    "render": 20.5,
+    "render": 29.5,
     "experiment": 3.8
    }
   },
@@ -1019,7 +1015,7 @@
    "widgets": {},
    "problems": [],
    "seconds": {
-    "render": 19.8,
+    "render": 28.8,
     "experiment": 2.9
    }
   },
@@ -1052,7 +1048,7 @@
    "widgets": {},
    "problems": [],
    "seconds": {
-    "render": 18.8,
+    "render": 27.6,
     "experiment": 1.6
    }
   },
@@ -1085,7 +1081,7 @@
    "widgets": {},
    "problems": [],
    "seconds": {
-    "render": 20.0,
+    "render": 28.7,
     "experiment": 2.9
    }
   },
@@ -1118,7 +1114,7 @@
    "widgets": {},
    "problems": [],
    "seconds": {
-    "render": 19.9,
+    "render": 28.5,
     "experiment": 2.7
    }
   },
@@ -1151,7 +1147,7 @@
    "widgets": {},
    "problems": [],
    "seconds": {
-    "render": 19.9,
+    "render": 28.6,
     "experiment": 2.4
    }
   },
@@ -1184,8 +1180,8 @@
    "widgets": {},
    "problems": [],
    "seconds": {
-    "render": 21.2,
-    "experiment": 4.1
+    "render": 29.7,
+    "experiment": 4.0
    }
   },
   {
@@ -1223,8 +1219,8 @@
    "widgets": {},
    "problems": [],
    "seconds": {
-    "render": 28.0,
-    "experiment": 10.5
+    "render": 36.2,
+    "experiment": 10.4
    }
   },
   {
@@ -1256,7 +1252,7 @@
    "widgets": {},
    "problems": [],
    "seconds": {
-    "render": 25.0,
+    "render": 33.4,
     "experiment": 7.3
    }
   },
@@ -1277,7 +1273,7 @@
    "widgets": {},
    "problems": [],
    "seconds": {
-    "render": 18.9,
+    "render": 27.2,
     "experiment": 1.9
    }
   },
@@ -1304,7 +1300,7 @@
    "widgets": {},
    "problems": [],
    "seconds": {
-    "render": 18.7,
+    "render": 27.1,
     "experiment": 1.8
    }
   },
@@ -1337,7 +1333,7 @@
    "widgets": {},
    "problems": [],
    "seconds": {
-    "render": 19.2,
+    "render": 27.4,
     "experiment": 1.9
    }
   },
@@ -1382,7 +1378,7 @@
    "widgets": {},
    "problems": [],
    "seconds": {
-    "render": 20.3,
+    "render": 28.3,
     "experiment": 2.0
    }
   },
@@ -1415,7 +1411,7 @@
    "widgets": {},
    "problems": [],
    "seconds": {
-    "render": 25.7,
+    "render": 33.7,
     "experiment": 8.3
    }
   },
@@ -1454,8 +1450,8 @@
    "widgets": {},
    "problems": [],
    "seconds": {
-    "render": 24.3,
-    "experiment": 5.7
+    "render": 31.7,
+    "experiment": 5.8
    }
   },
   {
@@ -1505,7 +1501,7 @@
    "widgets": {},
    "problems": [],
    "seconds": {
-    "render": 24.5,
+    "render": 32.0,
     "experiment": 4.4
    }
   },
@@ -1532,7 +1528,7 @@
    "widgets": {},
    "problems": [],
    "seconds": {
-    "render": 20.5,
+    "render": 27.9,
     "experiment": 2.6
    }
   },
@@ -1565,7 +1561,7 @@
    "widgets": {},
    "problems": [],
    "seconds": {
-    "render": 21.9,
+    "render": 29.2,
     "experiment": 2.7
    }
   },
@@ -1592,7 +1588,7 @@
    "widgets": {},
    "problems": [],
    "seconds": {
-    "render": 22.1,
+    "render": 29.3,
     "experiment": 4.0
    }
   },
@@ -1644,8 +1640,8 @@
     "the data of the widget needle-clips is not the page's within 1e-09"
    ],
    "seconds": {
-    "render": 34.7,
-    "experiment": 15.8
+    "render": 41.8,
+    "experiment": 16.0
    }
   },
   {
@@ -1677,7 +1673,7 @@
    "widgets": {},
    "problems": [],
    "seconds": {
-    "render": 27.7,
+    "render": 35.0,
     "experiment": 9.6
    }
   },
@@ -1704,7 +1700,7 @@
    "widgets": {},
    "problems": [],
    "seconds": {
-    "render": 20.2,
+    "render": 28.1,
     "experiment": 1.8
    }
   },
@@ -1725,7 +1721,7 @@
    "widgets": {},
    "problems": [],
    "seconds": {
-    "render": 20.0,
+    "render": 27.2,
     "experiment": 2.1
    }
   },
@@ -1746,7 +1742,7 @@
    "widgets": {},
    "problems": [],
    "seconds": {
-    "render": 20.7,
+    "render": 27.8,
     "experiment": 2.5
    }
   },
@@ -1773,7 +1769,7 @@
    "widgets": {},
    "problems": [],
    "seconds": {
-    "render": 21.3,
+    "render": 28.0,
     "experiment": 2.7
    }
   },
@@ -1812,7 +1808,7 @@
    "widgets": {},
    "problems": [],
    "seconds": {
-    "render": 22.1,
+    "render": 28.7,
     "experiment": 3.1
    }
   },
@@ -1845,8 +1841,8 @@
    "widgets": {},
    "problems": [],
    "seconds": {
-    "render": 30.1,
-    "experiment": 11.1
+    "render": 36.5,
+    "experiment": 11.2
    }
   },
   {
@@ -1878,8 +1874,8 @@
    "widgets": {},
    "problems": [],
    "seconds": {
-    "render": 25.0,
-    "experiment": 6.2
+    "render": 31.5,
+    "experiment": 6.1
    }
   },
   {
@@ -1911,8 +1907,8 @@
    "widgets": {},
    "problems": [],
    "seconds": {
-    "render": 23.6,
-    "experiment": 3.7
+    "render": 29.6,
+    "experiment": 3.4
    }
   },
   {
@@ -1950,7 +1946,7 @@
    "widgets": {},
    "problems": [],
    "seconds": {
-    "render": 23.8,
+    "render": 30.0,
     "experiment": 3.9
    }
   },
@@ -1983,7 +1979,7 @@
    "widgets": {},
    "problems": [],
    "seconds": {
-    "render": 39.6,
+    "render": 45.6,
     "experiment": 19.9
    }
   },
@@ -2010,9 +2006,9 @@
    "widgets": {},
    "problems": [],
    "seconds": {
-    "render": 22.2,
+    "render": 27.3,
     "experiment": 1.5,
-    "lean": 8.4
+    "lean": 8.9
    }
   },
   {
@@ -2036,9 +2032,9 @@
     "the cells of the table random-collisions differ from the page's"
    ],
    "seconds": {
-    "render": 21.2,
+    "render": 26.4,
     "experiment": 1.5,
-    "lean": 8.0
+    "lean": 7.5
    }
   },
   {
@@ -2058,9 +2054,9 @@
    "widgets": {},
    "problems": [],
    "seconds": {
-    "render": 21.2,
+    "render": 26.3,
     "experiment": 1.2,
-    "lean": 8.1
+    "lean": 7.6
    }
   },
   {
@@ -2080,9 +2076,9 @@
    "widgets": {},
    "problems": [],
    "seconds": {
-    "render": 21.1,
+    "render": 26.2,
     "experiment": 1.4,
-    "lean": 8.2
+    "lean": 7.4
    }
   },
   {
@@ -2102,9 +2098,9 @@
    "widgets": {},
    "problems": [],
    "seconds": {
-    "render": 22.0,
+    "render": 27.4,
     "experiment": 2.1,
-    "lean": 8.3
+    "lean": 7.5
    }
   },
   {
@@ -2124,9 +2120,9 @@
    "widgets": {},
    "problems": [],
    "seconds": {
-    "render": 22.6,
+    "render": 27.8,
     "experiment": 2.1,
-    "lean": 7.9
+    "lean": 7.2
    }
   },
   {
@@ -2158,7 +2154,7 @@
    "widgets": {},
    "problems": [],
    "seconds": {
-    "render": 24.3,
+    "render": 29.3,
     "experiment": 3.5
    }
   },
@@ -2194,7 +2190,7 @@
     "the cells of the table one-band differ from the page's"
    ],
    "seconds": {
-    "render": 22.9,
+    "render": 27.7,
     "experiment": 1.7
    }
   },
@@ -2221,8 +2217,8 @@
    "widgets": {},
    "problems": [],
    "seconds": {
-    "render": 23.5,
-    "experiment": 2.3
+    "render": 27.9,
+    "experiment": 2.1
    }
   },
   {
@@ -2254,8 +2250,8 @@
    "widgets": {},
    "problems": [],
    "seconds": {
-    "render": 27.8,
-    "experiment": 6.7
+    "render": 32.5,
+    "experiment": 6.6
    }
   },
   {
@@ -2287,7 +2283,7 @@
    "widgets": {},
    "problems": [],
    "seconds": {
-    "render": 24.0,
+    "render": 28.8,
     "experiment": 2.6
    }
   },
@@ -2326,7 +2322,7 @@
    "widgets": {},
    "problems": [],
    "seconds": {
-    "render": 29.9,
+    "render": 34.8,
     "experiment": 8.3
    }
   },
@@ -2359,7 +2355,7 @@
    "widgets": {},
    "problems": [],
    "seconds": {
-    "render": 22.7,
+    "render": 27.5,
     "experiment": 1.7
    }
   },
@@ -2392,7 +2388,7 @@
    "widgets": {},
    "problems": [],
    "seconds": {
-    "render": 22.8,
+    "render": 27.6,
     "experiment": 1.6
    }
   },
@@ -2431,7 +2427,7 @@
    "widgets": {},
    "problems": [],
    "seconds": {
-    "render": 25.2,
+    "render": 29.9,
     "experiment": 3.7
    }
   },
@@ -2470,7 +2466,7 @@
    "widgets": {},
    "problems": [],
    "seconds": {
-    "render": 25.3,
+    "render": 29.9,
     "experiment": 4.0
    }
   },
@@ -2515,7 +2511,7 @@
    "widgets": {},
    "problems": [],
    "seconds": {
-    "render": 26.8,
+    "render": 31.4,
     "experiment": 4.1
    }
   },
@@ -2554,7 +2550,7 @@
    "widgets": {},
    "problems": [],
    "seconds": {
-    "render": 27.1,
+    "render": 31.4,
     "experiment": 4.5
    }
   },
@@ -2593,7 +2589,7 @@
    "widgets": {},
    "problems": [],
    "seconds": {
-    "render": 25.6,
+    "render": 29.8,
     "experiment": 2.6
    }
   },
@@ -2632,7 +2628,7 @@
    "widgets": {},
    "problems": [],
    "seconds": {
-    "render": 30.5,
+    "render": 34.4,
     "experiment": 7.2
    }
   },
@@ -2665,8 +2661,8 @@
    "widgets": {},
    "problems": [],
    "seconds": {
-    "render": 28.3,
-    "experiment": 4.8
+    "render": 32.2,
+    "experiment": 4.9
    }
   },
   {
@@ -2704,7 +2700,7 @@
    "widgets": {},
    "problems": [],
    "seconds": {
-    "render": 30.2,
+    "render": 34.1,
     "experiment": 7.1
    }
   },
@@ -2750,7 +2746,7 @@
     "the data of the widget chirp-masses is not the page's within 1e-09"
    ],
    "seconds": {
-    "render": 33.2,
+    "render": 36.6,
     "experiment": 9.7
    }
   },
@@ -2783,8 +2779,8 @@
    "widgets": {},
    "problems": [],
    "seconds": {
-    "render": 34.8,
-    "experiment": 11.7
+    "render": 38.2,
+    "experiment": 12.1
    }
   },
   {
@@ -2840,7 +2836,7 @@
     "the cells of the table energy-scan differ from the page's"
    ],
    "seconds": {
-    "render": 27.9,
+    "render": 31.3,
     "experiment": 5.5
    }
   },
@@ -2867,8 +2863,8 @@
     "the cells of the table difference-steps differ from the page's"
    ],
    "seconds": {
-    "render": 26.5,
-    "experiment": 3.3
+    "render": 29.3,
+    "experiment": 3.2
    }
   },
   {
@@ -2894,7 +2890,7 @@
    "widgets": {},
    "problems": [],
    "seconds": {
-    "render": 25.5,
+    "render": 28.1,
     "experiment": 2.4
    }
   },
@@ -2921,8 +2917,8 @@
    "widgets": {},
    "problems": [],
    "seconds": {
-    "render": 27.7,
-    "experiment": 4.8
+    "render": 30.3,
+    "experiment": 4.7
    }
   },
   {
@@ -2954,8 +2950,8 @@
    "widgets": {},
    "problems": [],
    "seconds": {
-    "render": 29.2,
-    "experiment": 5.2
+    "render": 30.8,
+    "experiment": 5.1
    }
   },
   {
@@ -2987,8 +2983,8 @@
    "widgets": {},
    "problems": [],
    "seconds": {
-    "render": 28.3,
-    "experiment": 3.5
+    "render": 29.0,
+    "experiment": 3.4
    }
   },
   {
@@ -3020,8 +3016,8 @@
    "widgets": {},
    "problems": [],
    "seconds": {
-    "render": 33.6,
-    "experiment": 8.5
+    "render": 34.1,
+    "experiment": 8.1
    }
   },
   {
@@ -3059,8 +3055,8 @@
    "widgets": {},
    "problems": [],
    "seconds": {
-    "render": 28.9,
-    "experiment": 3.8
+    "render": 29.4,
+    "experiment": 3.3
    }
   },
   {
@@ -3086,8 +3082,8 @@
    "widgets": {},
    "problems": [],
    "seconds": {
-    "render": 33.3,
-    "experiment": 8.3
+    "render": 33.4,
+    "experiment": 7.9
    }
   },
   {
@@ -3113,8 +3109,8 @@
    "widgets": {},
    "problems": [],
    "seconds": {
-    "render": 26.2,
-    "experiment": 1.8
+    "render": 26.6,
+    "experiment": 1.6
    }
   },
   {
@@ -3141,7 +3137,7 @@
    "problems": [],
    "seconds": {
     "render": 29.6,
-    "experiment": 4.6
+    "experiment": 4.2
    }
   },
   {
@@ -3167,7 +3163,7 @@
    "widgets": {},
    "problems": [],
    "seconds": {
-    "render": 25.9,
+    "render": 26.9,
     "experiment": 1.4
    }
   },
@@ -3194,8 +3190,8 @@
    "widgets": {},
    "problems": [],
    "seconds": {
-    "render": 28.8,
-    "experiment": 3.9
+    "render": 29.0,
+    "experiment": 3.8
    }
   },
   {
@@ -3221,8 +3217,8 @@
    "widgets": {},
    "problems": [],
    "seconds": {
-    "render": 33.5,
-    "experiment": 9.1
+    "render": 33.7,
+    "experiment": 8.7
    }
   },
   {
@@ -3254,8 +3250,8 @@
    "widgets": {},
    "problems": [],
    "seconds": {
-    "render": 28.1,
-    "experiment": 2.8
+    "render": 28.2,
+    "experiment": 2.6
    }
   },
   {
@@ -3287,8 +3283,8 @@
    "widgets": {},
    "problems": [],
    "seconds": {
-    "render": 29.4,
-    "experiment": 4.0
+    "render": 29.5,
+    "experiment": 3.8
    }
   },
   {
@@ -3314,8 +3310,8 @@
    "widgets": {},
    "problems": [],
    "seconds": {
-    "render": 27.1,
-    "experiment": 2.0
+    "render": 27.2,
+    "experiment": 1.9
    }
   },
   {
@@ -3341,7 +3337,7 @@
    "widgets": {},
    "problems": [],
    "seconds": {
-    "render": 28.7,
+    "render": 28.9,
     "experiment": 3.4
    }
   },
@@ -3368,8 +3364,8 @@
    "widgets": {},
    "problems": [],
    "seconds": {
-    "render": 27.9,
-    "experiment": 2.3
+    "render": 27.6,
+    "experiment": 2.1
    }
   },
   {
@@ -3402,7 +3398,7 @@
    "problems": [],
    "seconds": {
     "render": 27.6,
-    "experiment": 2.0
+    "experiment": 1.9
    }
   },
   {
@@ -3434,8 +3430,8 @@
    "widgets": {},
    "problems": [],
    "seconds": {
-    "render": 29.1,
-    "experiment": 2.6
+    "render": 28.6,
+    "experiment": 2.5
    }
   },
   {
@@ -3479,8 +3475,8 @@
    "widgets": {},
    "problems": [],
    "seconds": {
-    "render": 30.5,
-    "experiment": 3.5
+    "render": 29.4,
+    "experiment": 3.3
    }
   },
   {
@@ -3500,8 +3496,8 @@
    "widgets": {},
    "problems": [],
    "seconds": {
-    "render": 26.7,
-    "experiment": 1.5
+    "render": 26.4,
+    "experiment": 1.4
    }
   },
   {
@@ -3551,8 +3547,8 @@
     "the cells of the table hot-gas differ from the page's"
    ],
    "seconds": {
-    "render": 31.4,
-    "experiment": 6.5
+    "render": 31.1,
+    "experiment": 6.0
    }
   },
   {
@@ -3572,7 +3568,7 @@
    "widgets": {},
    "problems": [],
    "seconds": {
-    "render": 27.5,
+    "render": 27.1,
     "experiment": 1.7
    }
   },
@@ -3599,8 +3595,8 @@
    "widgets": {},
    "problems": [],
    "seconds": {
-    "render": 34.4,
-    "experiment": 8.3
+    "render": 33.7,
+    "experiment": 7.9
    }
   },
   {
@@ -3661,8 +3657,8 @@
     "the cells of the table larger-steps differ from the page's"
    ],
    "seconds": {
-    "render": 32.6,
-    "experiment": 6.8
+    "render": 31.9,
+    "experiment": 6.6
    }
   },
   {
@@ -3688,8 +3684,8 @@
    "widgets": {},
    "problems": [],
    "seconds": {
-    "render": 27.4,
-    "experiment": 1.6
+    "render": 26.7,
+    "experiment": 1.5
    }
   },
   {
@@ -3727,8 +3723,8 @@
    "widgets": {},
    "problems": [],
    "seconds": {
-    "render": 30.3,
-    "experiment": 3.4
+    "render": 29.2,
+    "experiment": 3.2
    }
   },
   {
@@ -3760,8 +3756,8 @@
    "widgets": {},
    "problems": [],
    "seconds": {
-    "render": 30.9,
-    "experiment": 3.7
+    "render": 29.1,
+    "experiment": 3.2
    }
   },
   {
@@ -3811,8 +3807,8 @@
    "widgets": {},
    "problems": [],
    "seconds": {
-    "render": 35.5,
-    "experiment": 7.5
+    "render": 34.0,
+    "experiment": 7.1
    }
   },
   {
@@ -3844,8 +3840,8 @@
    "widgets": {},
    "problems": [],
    "seconds": {
-    "render": 31.0,
-    "experiment": 3.6
+    "render": 29.6,
+    "experiment": 3.4
    }
   },
   {
@@ -3883,8 +3879,8 @@
    "widgets": {},
    "problems": [],
    "seconds": {
-    "render": 32.4,
-    "experiment": 5.0
+    "render": 31.4,
+    "experiment": 4.6
    }
   },
   {
@@ -3922,7 +3918,7 @@
    "widgets": {},
    "problems": [],
    "seconds": {
-    "render": 29.0,
+    "render": 28.2,
     "experiment": 1.7
    }
   },
@@ -3961,8 +3957,8 @@
    "widgets": {},
    "problems": [],
    "seconds": {
-    "render": 30.0,
-    "experiment": 2.1
+    "render": 29.1,
+    "experiment": 2.0
    }
   },
   {
@@ -3988,8 +3984,8 @@
    "widgets": {},
    "problems": [],
    "seconds": {
-    "render": 37.7,
-    "experiment": 10.8
+    "render": 37.0,
+    "experiment": 10.7
    }
   },
   {
@@ -4030,7 +4026,7 @@
     "the cells of the table least-time differ from the page's"
    ],
    "seconds": {
-    "render": 29.3,
+    "render": 28.5,
     "experiment": 1.7
    }
   },
@@ -4063,8 +4059,8 @@
    "widgets": {},
    "problems": [],
    "seconds": {
-    "render": 30.5,
-    "experiment": 2.0
+    "render": 28.8,
+    "experiment": 1.9
    }
   },
   {
@@ -4102,8 +4098,8 @@
    "widgets": {},
    "problems": [],
    "seconds": {
-    "render": 33.1,
-    "experiment": 4.1
+    "render": 30.4,
+    "experiment": 3.9
    }
   },
   {
@@ -4135,8 +4131,8 @@
    "widgets": {},
    "problems": [],
    "seconds": {
-    "render": 36.4,
-    "experiment": 8.3
+    "render": 33.4,
+    "experiment": 7.7
    }
   },
   {
@@ -4174,8 +4170,8 @@
    "widgets": {},
    "problems": [],
    "seconds": {
-    "render": 32.9,
-    "experiment": 4.1
+    "render": 30.1,
+    "experiment": 3.8
    }
   },
   {
@@ -4213,8 +4209,8 @@
    "widgets": {},
    "problems": [],
    "seconds": {
-    "render": 33.4,
-    "experiment": 5.2
+    "render": 30.4,
+    "experiment": 4.8
    }
   }
  ],
@@ -4227,7 +4223,7 @@
    "commands": [
     "git clone https://github.com/taspinar/physics-by-construction.git",
     "cd physics-by-construction",
-    "git checkout b62e25b81adc2b03f522090728f672749dcb1959",
+    "git checkout 40ce78d3f437f8efebdb10984c0ce55b17eac871",
     "uv sync --locked --no-dev",
     "uv run --locked --no-dev python -m pbc.mechanics.experiments.agent_experiment results"
    ],
@@ -4266,7 +4262,7 @@
    "widgets": {},
    "problems": [],
    "seconds": {
-    "all": 23.2
+    "all": 22.2
    }
   },
   {
@@ -4277,7 +4273,7 @@
    "commands": [
     "git clone https://github.com/taspinar/physics-by-construction.git",
     "cd physics-by-construction",
-    "git checkout b62e25b81adc2b03f522090728f672749dcb1959",
+    "git checkout 40ce78d3f437f8efebdb10984c0ce55b17eac871",
     "uv sync --locked --no-dev",
     "uv run --locked --no-dev python -m pbc.mechanics.experiments.discovering_differential_equations results"
    ],
@@ -4304,7 +4300,7 @@
    "widgets": {},
    "problems": [],
    "seconds": {
-    "all": 30.2
+    "all": 27.3
    }
   },
   {
@@ -4315,7 +4311,7 @@
    "commands": [
     "git clone https://github.com/taspinar/physics-by-construction.git",
     "cd physics-by-construction",
-    "git checkout b62e25b81adc2b03f522090728f672749dcb1959",
+    "git checkout 40ce78d3f437f8efebdb10984c0ce55b17eac871",
     "uv sync --locked --no-dev",
     "uv run --locked --no-dev python -m pbc.mechanics.experiments.robustness_and_statistical_uncertainty results"
    ],
@@ -4336,7 +4332,7 @@
    "widgets": {},
    "problems": [],
    "seconds": {
-    "all": 29.9
+    "all": 28.1
    }
   },
   {
@@ -4347,7 +4343,7 @@
    "commands": [
     "git clone https://github.com/taspinar/physics-by-construction.git",
     "cd physics-by-construction",
-    "git checkout b62e25b81adc2b03f522090728f672749dcb1959",
+    "git checkout 40ce78d3f437f8efebdb10984c0ce55b17eac871",
     "uv sync --locked --no-dev",
     "uv run --locked --no-dev python -m pbc.astrophysics.experiments.three_body_problem results"
    ],
@@ -4378,7 +4374,7 @@
     "the cells of the table divergence differ from the page's"
    ],
    "seconds": {
-    "all": 29.3
+    "all": 27.0
    }
   },
   {
@@ -4389,7 +4385,7 @@
    "commands": [
     "git clone https://github.com/taspinar/physics-by-construction.git",
     "cd physics-by-construction",
-    "git checkout b62e25b81adc2b03f522090728f672749dcb1959",
+    "git checkout 40ce78d3f437f8efebdb10984c0ce55b17eac871",
     "uv sync --locked --no-dev",
     "uv run --locked --no-dev python -m pbc.electromagnetism.experiments.rlc_circuit_measurements results"
    ],
@@ -4410,7 +4406,7 @@
    "widgets": {},
    "problems": [],
    "seconds": {
-    "all": 22.1
+    "all": 20.6
    }
   },
   {
@@ -4421,7 +4417,7 @@
    "commands": [
     "git clone https://github.com/taspinar/physics-by-construction.git",
     "cd physics-by-construction",
-    "git checkout b62e25b81adc2b03f522090728f672749dcb1959",
+    "git checkout 40ce78d3f437f8efebdb10984c0ce55b17eac871",
     "uv sync --locked --no-dev",
     "uv run --locked --no-dev python -m pbc.fluids.experiments.vortex_formation_and_flow_around_obstacles results"
    ],
@@ -4448,7 +4444,7 @@
    "widgets": {},
    "problems": [],
    "seconds": {
-    "all": 24.2
+    "all": 21.9
    }
   },
   {
@@ -4459,7 +4455,7 @@
    "commands": [
     "git clone https://github.com/taspinar/physics-by-construction.git",
     "cd physics-by-construction",
-    "git checkout b62e25b81adc2b03f522090728f672749dcb1959",
+    "git checkout 40ce78d3f437f8efebdb10984c0ce55b17eac871",
     "uv sync --locked --no-dev",
     "uv run --locked --no-dev python -m pbc.fluids.experiments.cylinder_wake_piv_lab results"
    ],
@@ -4492,7 +4488,7 @@
    "widgets": {},
    "problems": [],
    "seconds": {
-    "all": 30.6
+    "all": 26.2
    }
   },
   {
@@ -4503,7 +4499,7 @@
    "commands": [
     "git clone https://github.com/taspinar/physics-by-construction.git",
     "cd physics-by-construction",
-    "git checkout b62e25b81adc2b03f522090728f672749dcb1959",
+    "git checkout 40ce78d3f437f8efebdb10984c0ce55b17eac871",
     "uv sync --locked --no-dev",
     "uv run --locked --no-dev python -m pbc.mechanics.experiments.proving_what_the_simulation_showed results",
     "cd lean",
@@ -4527,7 +4523,7 @@
    "widgets": {},
    "problems": [],
    "seconds": {
-    "all": 114.4
+    "all": 109.5
    }
   },
   {
@@ -4538,7 +4534,7 @@
    "commands": [
     "git clone https://github.com/taspinar/physics-by-construction.git",
     "cd physics-by-construction",
-    "git checkout b62e25b81adc2b03f522090728f672749dcb1959",
+    "git checkout 40ce78d3f437f8efebdb10984c0ce55b17eac871",
     "uv sync --locked --no-dev",
     "uv run --locked --no-dev python -m pbc.materials.experiments.electronic_band_structure results"
    ],
@@ -4567,7 +4563,7 @@
     "the cells of the table one-band differ from the page's"
    ],
    "seconds": {
-    "all": 13.3
+    "all": 14.6
    }
   },
   {
@@ -4578,7 +4574,7 @@
    "commands": [
     "git clone https://github.com/taspinar/physics-by-construction.git",
     "cd physics-by-construction",
-    "git checkout b62e25b81adc2b03f522090728f672749dcb1959",
+    "git checkout 40ce78d3f437f8efebdb10984c0ce55b17eac871",
     "uv sync --locked --no-dev",
     "uv run --locked --no-dev python -m pbc.mechanics.experiments.numerical_integrators results"
    ],
@@ -4617,7 +4613,7 @@
    "widgets": {},
    "problems": [],
    "seconds": {
-    "all": 20.0
+    "all": 16.9
    }
   },
   {
@@ -4628,7 +4624,7 @@
    "commands": [
     "git clone https://github.com/taspinar/physics-by-construction.git",
     "cd physics-by-construction",
-    "git checkout b62e25b81adc2b03f522090728f672749dcb1959",
+    "git checkout 40ce78d3f437f8efebdb10984c0ce55b17eac871",
     "uv sync --locked --no-dev",
     "uv run --locked --no-dev python -m pbc.mechanics.experiments.automated_analysis_pipelines results"
    ],
@@ -4661,7 +4657,7 @@
    "widgets": {},
    "problems": [],
    "seconds": {
-    "all": 20.0
+    "all": 19.3
    }
   },
   {
@@ -4672,7 +4668,7 @@
    "commands": [
     "git clone https://github.com/taspinar/physics-by-construction.git",
     "cd physics-by-construction",
-    "git checkout b62e25b81adc2b03f522090728f672749dcb1959",
+    "git checkout 40ce78d3f437f8efebdb10984c0ce55b17eac871",
     "uv sync --locked --no-dev",
     "uv run --locked --no-dev python -m pbc.quantum.experiments.schrodinger_equation results"
    ],
@@ -4699,7 +4695,7 @@
    "widgets": {},
    "problems": [],
    "seconds": {
-    "all": 17.0
+    "all": 17.2
    }
   },
   {
@@ -4710,7 +4706,7 @@
    "commands": [
     "git clone https://github.com/taspinar/physics-by-construction.git",
     "cd physics-by-construction",
-    "git checkout b62e25b81adc2b03f522090728f672749dcb1959",
+    "git checkout 40ce78d3f437f8efebdb10984c0ce55b17eac871",
     "uv sync --locked --no-dev",
     "uv run --locked --no-dev python -m pbc.thermodynamics.experiments.brownian_motion_tracking results"
    ],
@@ -4743,7 +4739,7 @@
    "widgets": {},
    "problems": [],
    "seconds": {
-    "all": 27.4
+    "all": 25.8
    }
   },
   {
@@ -4754,7 +4750,7 @@
    "commands": [
     "git clone https://github.com/taspinar/physics-by-construction.git",
     "cd physics-by-construction",
-    "git checkout b62e25b81adc2b03f522090728f672749dcb1959",
+    "git checkout 40ce78d3f437f8efebdb10984c0ce55b17eac871",
     "uv sync --locked --no-dev",
     "uv run --locked --no-dev python -m pbc.waves.experiments.diffraction_and_imaging results"
    ],
@@ -4787,7 +4783,7 @@
    "widgets": {},
    "problems": [],
    "seconds": {
-    "all": 29.0
+    "all": 18.5
    }
   }
  ]

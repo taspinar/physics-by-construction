@@ -106,29 +106,32 @@ answered, with one exception, finding 1.
 `tools/audit/reproduce_lessons.py` clones the audited commit from GitHub,
 sets up its own environments and Lean packages, and compares each lesson with
 the site CI built for that commit on Linux. Its docstring defines the four
-classes. They are never added together. The run of 2026-12-27 compared all 127
-lessons of b62e25b8 on macOS (arm64) with the site of CI run 52000805604
+classes. They are never added together. The run of 2026-12-28 compared all 127
+lessons of 40ce78d3 on macOS (arm64) with the site of CI run 52190849240
 (Linux, x86-64). The record is [reproduction.json](reproduction.json).
 
 | Class | All 127 | The fourteen in detail |
 |---|---|---|
 | Identical, byte for byte | 0 | 0 |
-| Every number equal at the precision shown, other bytes | 112 | 12 |
-| A difference beyond that | 15 | 2 (AST1, MAT2) |
+| Every number equal at the precision shown, other bytes | 113 | 12 |
+| A difference beyond that | 14 | 2 (AST1, MAT2) |
 | Failed | 0 | 0 |
 
 **So the criterion "the sampled reproductions byte-identical at displayed
-precision" holds for twelve of the fourteen, not for all.** The fifteen, by kind
+precision" holds for twelve of the fourteen, not for all.** The fourteen with a difference, by kind
 (Mac first, the published site second):
 
 | Kind | Lessons | What differs |
 |---|---|---|
 | Compression only | SA4 | The frames of the clip viewer are other PNG files with the same pixels. The tool compares the files, so it counts them as a difference. |
 | Rounding, or a quantity of the size of round-off | MD7, MAT2, AE6, M10, M16, W3, MD10, and the Lean lesson `collision-momentum-proved` | Residuals near 1e-16; the last digit shown (MAT2 0.999 and 1.000, W3 40.3991 and 40.3990); the sixteenth digit of a number printed in full (AE6); the error of a second difference at a step that is too small (M10); the fifth decimal of a widget's curve (M16); two chi-squares of a refit (MD10: 274,936 and 274,944; 1,978 and 1,971). No statement of a page depends on them. |
-| A chaotic motion | M9, AST1, T0, T2, T5 | Rounding grows until the run is another sample of the same system: the exponent of M9 after 50 s is 1.36 and 1.16, the moment ratio of T0 1.987 and 1.976. The prose beside these numbers was read on the published pages: every check passes on both machines and every statement holds. M9, AST1, and T0 tell the reader that rounding changes the run; T2 and T5 do not say that another machine prints other numbers. |
-| **Another outcome** | **MD1** | Finding 3: the published table contradicts the text below it. |
+| A chaotic motion | M9, AST1, T0, T2, T5 | Rounding grows until the run is another sample of the same system: the exponent of M9 after 50 s is 1.36 and 1.16, the moment ratio of T0 1.987 and 1.976. The prose beside these numbers was read on the published pages: every check passes on both machines and every statement holds. All five tell the reader that rounding changes the run. |
 
-The fourteen, with the reason for each, are `DETAILED` in that file: M5, T8,
+A first run, on 2026-12-27 for b62e25b8 (CI run 52000805604), found the same
+fourteen with the same differences and a fifteenth, MD1, whose outcome changed
+(finding 3). After its correction MD1 has every number equal.
+
+The fourteen read in detail, with the reason for each, are `DETAILED` in that file: M5, T8,
 W5, EM8, FL3, Q1, AST1, and MAT2 for the courses; SA5, MD4, RR4, and AE5 for
 the method paths; L1 for Lean; FL7 as one more lab. T8, EM8, and FL7 are labs.
 
@@ -168,7 +171,9 @@ shorter or longer, and no number of the page depends on it.
 ## Findings
 
 A finding that needs a correction gets an Issue of its own. Findings 3 and
-4 have [#809](https://github.com/taspinar/physics-by-construction/issues/809).
+4 had [#809](https://github.com/taspinar/physics-by-construction/issues/809);
+pull request #811 corrected both before the audited commit. They are described
+as they were found.
 
 1. **The DOI of the GW150914 data ends in a certificate error** (M16).
    `doi.org/10.7935/82H3-HH23` sends the reader to `www.gw-openscience.org`,
@@ -176,7 +181,7 @@ A finding that needs a correction gets an Issue of its own. Findings 3 and
    The source address on the card, `gwosc.org/events/GW150914/`, works.
    Proposed: nothing on the page; look again before the release.
 2. **AI8 and R5 have no lesson**, by decisions 42 and 45. No Issue is needed.
-3. **MD1, exercise 1: the published table contradicts its text.** The solution
+3. **Corrected. MD1, exercise 1: the published table contradicted its text.** The solution
    says that with eight probes "the grid fails". The table on the published site
    says that the grid recovers the law (held-out error 0.00419, "yes"); on macOS
    it fails (0.773, "no"), as the text says. The cause: the grid of eight probes
@@ -187,5 +192,5 @@ A finding that needs a correction gets an Issue of its own. Findings 3 and
    that the chi-square cannot tell from the truth, is right. Issue #809 lets the
    solution show both frequencies with their equal chi-square, so that text and
    table agree on every machine.
-4. **T2 and T5 do not say that another machine draws another sample.** Issue
-   #809 adds one sentence to each, as T0 has.
+4. **Corrected. T2 and T5 did not say that another machine draws another
+   sample.** Each now has one sentence that does, as T0 has.
