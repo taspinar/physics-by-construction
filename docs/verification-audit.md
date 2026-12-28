@@ -255,7 +255,7 @@ what they need, balanced by the mean of the three runs (772 s in all):
 | Part | Files | Needs | Mean of the three runs |
 |---|---|---|---|
 | 1 | `test_store.py`, `test_context.py`, `test_home_build.py`, `test_site_build.py` | the Quarto of the locked environment | 306 s |
-| 2 | `test_site_checks.py`, `test_lesson_template.py`, `test_setup_page.py`, `test_browser_check.py`, `test_site_check_division.py` | the browser | about 265 s (setup page and browser check under 5 s) |
+| 2 | `test_site_checks.py`, `test_lesson_template.py`, `test_setup_page.py`, `test_browser_check.py`, `test_accessibility_audit.py`, `test_site_check_division.py` | the browser | about 265 s (setup page and browser check under 5 s) |
 | 3 | every other file: `test_lean_check.py`, `test_lean_lessons.py`, `test_lesson_checks.py`, `test_lesson_digest.py` and the 13 small files, with this audit's test | the Lean packages (restored only here) | about 205 s |
 
 What it would shorten: the longest job of a one-lesson pull request falls
