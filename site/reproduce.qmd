@@ -42,7 +42,7 @@ rights.
 | Tool | Purpose | macOS | Linux |
 |---|---|---|---|
 | Git | Source control | Xcode command line tools, or `brew install git` | System package manager |
-| [uv](https://docs.astral.sh/uv/getting-started/installation/) | The pinned Python and the Python packages | `brew install uv` | `curl -LsSf https://astral.sh/uv/install.sh \| sh` |
+| [uv](https://docs.astral.sh/uv/getting-started/installation/) | The pinned Python and the Python packages | `brew install uv` | <code>curl -LsSf https://astral.sh/uv/install.sh &#124; sh</code> |
 
 : Tools to install
 
@@ -134,7 +134,7 @@ space for the Mathlib build cache.
 
 | Tool | Purpose | macOS | Linux |
 |---|---|---|---|
-| [elan](https://lean-lang.org/install/manual/) | The pinned Lean toolchain | `brew install elan-init` | `curl -sSf https://elan.lean-lang.org/elan-init.sh \| sh` |
+| [elan](https://lean-lang.org/install/manual/) | The pinned Lean toolchain | `brew install elan-init` | <code>curl -sSf https://elan.lean-lang.org/elan-init.sh &#124; sh</code> |
 
 : The Lean toolchain
 
