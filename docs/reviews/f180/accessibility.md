@@ -10,6 +10,9 @@ two pages. axe-core finds no violation on any page, also with every disclosure
 open. "Failures" and `accessibility.json` describe the site before the
 corrections; "Corrections" says what was done and how it was checked.
 
+**The whole audit was then run again on the corrected site, as CI built it: no
+failure is left on any of the 150 pages.** See "The corrected site".
+
 | | |
 |---|---|
 | Audited site | 8d9aa0d32fa8ff782402ce48c0905a0f639ff708 (pull request #815), all 150 pages |
@@ -100,6 +103,18 @@ open: nothing is left but what axe leaves to a person. A tall code block and a
 tall table with the focus were looked at on screenshots at both widths: the ring
 shows at the left, right, and top edge.
 
+## The corrected site
+
+Every check was run again on 2026-12-28 on all 150 pages of the site that CI run
+52199374740 built for pull request #807: its head 50667dd9 merged with `main`
+40ce78d3, named cccefc7f on the pages. The versions are those of "Corrections".
+The record is [accessibility-corrected.json](accessibility-corrected.json).
+
+Of the ten kinds of finding in the first record one is left, the caption of the
+illustration on 12 course and method pages, which stays for the reason below.
+axe-core finds no violation. What it leaves to a person is of the kinds judged
+below.
+
 ## Observations, not failures
 
 Corrected:
@@ -156,5 +171,4 @@ axe could not decide the contrast of these. No other rule was left open.
 - The ring was photographed once per kind of control and page, and for every
   box as tall as the screen. A ring cut off on one other control could be missed.
 - Overlaps inside formulas and pictures, and search results.
-- The pages as they are after a later merge. Run the audit again on the site of
-  the release candidate: the corrected site was not built as a whole.
+- Pages that change after 50667dd9. Run the tool again on those pages.
