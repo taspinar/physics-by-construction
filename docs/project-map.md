@@ -46,7 +46,8 @@ in `docs/workflow.md`.
 | `docs/reviews/f160/` | The records of the read-only F160 assessment of 2026-12-09 and the findings register of that day, kept as they were written and frozen by `tests/unit/test_f160_records.py` ([README](reviews/f160/README.md)) |
 | `docs/reviews/f160-register/` | The working register of the F160 findings and the records of its batches ([README](reviews/f160-register/README.md)) |
 | `docs/reviews/f112/` | The evidence of the curriculum completion audit: the generated class of every slot, the additions, the levels, the navigation, the reproduction on another machine, and the screen-reader checklist ([README](reviews/f112/README.md)) |
-| `tools/audit/` | The audit's two commands, run by hand and never by CI: `walk_site.py` follows Next and Previous through a built site, and `reproduce_lessons.py` compares lessons reproduced on this machine with the site CI built |
+| `docs/reviews/f180/` | The scripted accessibility audit of PBC 1.0: the [failures and observations](reviews/f180/accessibility.md), and the summary per page |
+| `tools/audit/` | The audits' commands, run by hand and never by CI: `walk_site.py` follows Next and Previous through a built site, and `reproduce_lessons.py` compares lessons reproduced on this machine with the site CI built, and `accessibility.py` looks on every page of a built site for what the site checks do not cover (F180) |
 | `lean/` | The Lean project: `lean-toolchain`, `lakefile.toml`, and `lake-manifest.json` pin Lean and Mathlib; proofs live in `PhysicsByConstruction/`; exercise stubs with `sorry` live in `Exercises/`, outside the library (ADR 011); `AxiomAudit.lean` is the audit run by `scripts/check-lean.sh` |
 | `pyproject.toml`, `uv.lock`, `.python-version` | The Python toolchain pins, including Quarto and the browser for the site checks |
 | `LICENSE`, `LICENSE-CONTENT` | MIT for code, CC BY 4.0 for lesson text and figures |

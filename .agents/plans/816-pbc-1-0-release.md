@@ -27,7 +27,7 @@ Skills: none (no lesson's teaching is changed)
 | 4 | The DOI policy | owner | decided 2026-12-28 ([comment](https://github.com/taspinar/physics-by-construction/issues/816#issuecomment-8123720849)): one Zenodo record per numbered release, made by hand, its DOI reserved first |
 | 5 | `CITATION.cff` and what follows from it (below) | agent, after 4 | not started |
 | 6 | #806 and the planning notes (below) | owner approves with `finish-planning.sh --amend` | text drafted |
-| 7 | The scripted accessibility audit (below) | agent | proposed, not run |
+| 7 | The scripted accessibility audit (below) | agent | run on 2026-12-28 on the 150 pages of 8d9aa0d3 ([record](../../docs/reviews/f180/accessibility.md)): three failures, not yet corrected; to be run again after the corrections |
 | 8 | The screen-reader pass | a person | not started |
 | 9 | The full verification, the review, the approval of the exact commit | supervisor, owner | not started |
 | 10 | Merge, the CI run of the release commit, the tag, the GitHub release | owner | not started |
@@ -63,7 +63,7 @@ the completion record is `post_merge`. The pull request does not close #816.
 The two pages are two sentences, but they are site pages, and the F180 block
 says that no page is produced. The owner should know this when choosing.
 
-## The scripted accessibility audit (proposal)
+## The scripted accessibility audit
 
 CI already checks every page of the site on every run on `main`. On a pull
 request it checks the pages that changed and takes the others from the base.
@@ -79,7 +79,7 @@ request it checks the pages that changed and takes the others from the base.
 | An alternative text and dimensions on every image | `check_images` |
 | No movement when the reader asks for reduced motion | the tests of the atlas, the widgets, the comparator, and the clip viewer |
 
-Not covered by them, and possible by script. One hand-run tool,
+Not covered by them, and done by script. One hand-run tool,
 `tools/audit/accessibility.py`, on the site CI built for the audited commit,
 never a new gate:
 
