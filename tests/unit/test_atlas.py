@@ -598,7 +598,9 @@ def test_a_paths_extensions_follow_its_core_under_their_own_heading(page: str):
             f'<h3 class="atlas-extensions-title" id="{sequence.anchor}-extensions">'
             "Optional extensions</h3>" in text
         )
-        assert f'aria-labelledby="{sequence.anchor}-extensions"' in text
+        # The region names its path, so no two regions share a name.
+        title = escape(sequence.title, quote=True)
+        assert f'aria-label="Optional extensions of {title}"' in text
         labels = re.findall(r'<span class="atlas-label">([A-Z]+[0-9]+)</span>', text)
         assert labels == [row.label for row in sequence.extensions]
         assert "atlas-mark-extension" not in text
@@ -858,3 +860,12 @@ def test_an_unhashable_connection_endpoint_is_a_problem(wrong):
     found = broken(lambda d: d["connections"][0].update(concepts=wrong))
 
     assert any("'concepts' must name two concepts" in problem for problem in found)
+
+
+def test_the_hidden_list_of_the_atlas_holds_no_tab_stop(page: str):
+    """Quarto gives a heading an anchor link unless it has this class, and in
+    text that only a screen reader reads, that link would take the focus
+    where nobody sees it (WCAG 2.4.7; Issue #816)."""
+    text = re.search(r'<section class="visually-hidden".*?</section>', page).group(0)
+    assert '<h2 id="atlas-text-title" class="no-anchor">' in text
+    assert "<a " not in text and "tabindex" not in text

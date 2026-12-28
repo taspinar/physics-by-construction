@@ -77,10 +77,16 @@ own, applied to the same recomputed checks.
 
 Every decision on a case of known truth is one of four outcomes:
 
+::: {.table-scroll tabindex="0" role="region" aria-label="The four outcomes of a decision"}
+
 | piece | accepted | rejected |
 |---|---|---|
 | **correct piece** | correct acceptance | false alarm |
 | **faulty piece** | missed error | correct rejection |
+
+: The four outcomes of a decision
+
+:::
 
 Missed errors are counted over the faulty pieces and false alarms over the
 correct ones, and never added: a reviewer that rejects everything misses

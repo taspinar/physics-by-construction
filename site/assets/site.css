@@ -895,6 +895,12 @@ pre code {
   font-size: var(--pbc-text-code);
 }
 
+/* A word longer than the line, such as the name of a function, breaks rather
+   than widening the page, also with the text spacing of WCAG 1.4.12. */
+main p {
+  overflow-wrap: break-word;
+}
+
 /* Inline code wraps: at the body size of the serif a module path such as
    pbc.mechanics.oscillator is wider than a 320 px screen, and the theme keeps
    inline code on one line. */
@@ -1385,6 +1391,17 @@ main button:focus-visible,
 .skip-link:focus-visible {
   outline: var(--pbc-focus-width) solid var(--pbc-focus);
   outline-offset: 2px;
+}
+
+/* A box that scrolls has its ring inside its edges. The output cell around it
+   cuts off what lies outside, and the top and bottom of a box taller than the
+   screen are off the screen, so a ring outside could be wholly unseen
+   (WCAG 2.4.7; Issue #816). */
+main .table-scroll:focus-visible,
+main .excerpt-selection:focus-visible,
+main div.sourceCode:focus-visible,
+main pre[tabindex="0"]:focus-visible {
+  outline-offset: calc(-1 * var(--pbc-focus-width));
 }
 
 /* Skip link: the first stop of the keyboard, off the screen until focused.

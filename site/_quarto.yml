@@ -102,6 +102,11 @@ website:
       - text: Source
         href: https://github.com/taspinar/physics-by-construction
 
+# The name of the search field for a screen reader, and the hint of its
+# button. Quarto's own text is "Submit", which says nothing of a search.
+language:
+  search-submit-button-title: "Search"
+
 format:
   html:
     lang: en

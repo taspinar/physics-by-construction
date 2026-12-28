@@ -587,7 +587,13 @@ Add the two sines with the sum-to-product identity of the lesson.
 excerpt(experiment.beats)
 ```
 
-The sum equals $2\cos(\pi(f_1 - f_2)t)\,\sin(\pi(f_1 + f_2)t)$: a tone at
+The sum equals
+
+$$
+2\cos(\pi(f_1 - f_2)t)\,\sin(\pi(f_1 + f_2)t),
+$$
+
+a tone at
 the mean frequency under an envelope that vanishes `{python} result["beat-rate"]`
 times per second, the difference of the frequencies. The largest value of the
 sum over one second is `{python} result["beat-largest"]`, near the

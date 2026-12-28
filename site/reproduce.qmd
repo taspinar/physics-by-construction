@@ -44,6 +44,8 @@ rights.
 | Git | Source control | Xcode command line tools, or `brew install git` | System package manager |
 | [uv](https://docs.astral.sh/uv/getting-started/installation/) | The pinned Python and the Python packages | `brew install uv` | `curl -LsSf https://astral.sh/uv/install.sh \| sh` |
 
+: Tools to install
+
 :::
 
 Then fetch the repository and its locked Python packages:
@@ -134,6 +136,8 @@ space for the Mathlib build cache.
 |---|---|---|---|
 | [elan](https://lean-lang.org/install/manual/) | The pinned Lean toolchain | `brew install elan-init` | `curl -sSf https://elan.lean-lang.org/elan-init.sh \| sh` |
 
+: The Lean toolchain
+
 :::
 
 Put `~/.elan/bin` on your `PATH`; the elan installer offers to do it. Then,
@@ -215,6 +219,8 @@ uv sync --locked --no-dev
 | `lake exe cache get` cannot reach its host | The Lean release host or the cache host is unreachable from your network | Retry later or from another network |
 | `lake` stops at a prompt for GitHub credentials while cloning Mathlib | GitHub refused an anonymous clone | Retry; if it persists, set a GitHub credential helper or run `gh auth login` |
 | `lake build` starts to compile Mathlib | The build cache was not fetched or is incomplete | Stop it and run `lake exe cache get` again |
+
+: What can go wrong and how to fix it
 
 :::
 

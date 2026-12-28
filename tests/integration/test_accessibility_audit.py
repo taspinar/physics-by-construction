@@ -1,16 +1,15 @@
 """The hand-run accessibility audit finds each defect it looks for (Issue #816).
 
 Every test plants one defect in a page that is clean, so that a check which
-has stopped seeing its defect fails here, and not silently in an audit. The tool
-is no gate and neither is this file: where no browser is installed, as in the
-CI job of the tests that need none, it skips and says so.
+has stopped seeing its defect fails here, and not silently in an audit.
+The last tests hold the corrections of site.css that the audit led to.
 """
 
 import importlib.util
+import re
 
 import pytest
-from playwright.sync_api import Error
-from support.paths import REPO_ROOT
+from support.paths import REPO_ROOT, SITE_SOURCE
 from support.site_server import SiteServer
 
 PATH = REPO_ROOT / "tools" / "audit" / "accessibility.py"
@@ -58,18 +57,8 @@ def served(tmp_path_factory):
         yield directory, server
 
 
-@pytest.fixture(scope="module")
-def chromium(request):
-    try:
-        return request.getfixturevalue("browser")
-    except Error as error:
-        if "Executable doesn't exist" not in str(error):
-            raise
-        pytest.skip("no browser is installed: 'playwright install chromium'")
-
-
 @pytest.fixture
-def run(chromium, served):
+def run(browser, served):
     """Run one check on ``CLEAN`` with the replacements made in it."""
 
     def result(check, *replacements, viewport=audit.DESKTOP, disclosures=True):
@@ -79,7 +68,7 @@ def run(chromium, served):
             html = html.replace(old, new, 1)
         directory, server = served
         (directory / "page.html").write_text(html, encoding="utf-8")
-        with audit.opened(chromium, server, "page.html", viewport, disclosures) as (
+        with audit.opened(browser, server, "page.html", viewport, disclosures) as (
             page,
             found,
         ):
@@ -332,3 +321,59 @@ def test_the_summary_counts_a_defect_once_per_page_and_keeps_formulas_apart():
     assert summary["checks"]["mouse-only"]["pages"] == 2
     [entry] = summary["axe_needs_review"]
     assert (entry["in_formulas"], entry["elsewhere"]) == (2, 2)
+
+
+# Without the fonts, whose files the small page does not have.
+STYLESHEET = re.sub(
+    r"@font-face \{.*?\}",
+    "",
+    (SITE_SOURCE / "assets" / "site.css").read_text(encoding="utf-8"),
+    flags=re.DOTALL,
+)
+RING_INSIDE = "outline-offset: calc(-1 * var(--pbc-focus-width));"
+WORDS_BREAK = "main p {\n  overflow-wrap: break-word;"
+
+
+def styled(stylesheet: str) -> tuple[str, str]:
+    """The site's own style sheet in the page, and what the theme adds to it."""
+    theme = ".cell-output-display { overflow: auto }"
+    return "</style></head>", f"{theme}{stylesheet}</style></head>"
+
+
+@pytest.mark.parametrize(
+    "box",
+    [
+        '<div class="table-scroll" tabindex="0">{}</div>',
+        '<div class="sourceCode" tabindex="0">{}</div>',
+        '<div class="excerpt-selection" tabindex="0">{}</div>',
+        '<pre tabindex="0">{}</pre>',
+    ],
+    ids=["table", "code", "selection", "pre"],
+)
+@pytest.mark.parametrize("viewport", [audit.DESKTOP, audit.PHONE], ids=["1280", "320"])
+def test_a_box_taller_than_the_screen_shows_its_focus(run, box, viewport):
+    tall = box.format('<div style="height:1500px">Words</div>')
+    plant = add(f'<div class="cell-output-display">{tall}</div>')
+    found, _, details = run(
+        audit.check_keyboard, styled(STYLESHEET), plant, viewport=viewport
+    )
+    assert not found & {"focus-no-change", "focus-ring"}, details
+    # Without the correction the same page fails, so the test can see it.
+    assert STYLESHEET.count(RING_INSIDE) == 1
+    before = STYLESHEET.replace(RING_INSIDE, "")
+    found = run(audit.check_keyboard, styled(before), plant, viewport=viewport)[0]
+    assert "focus-no-change" in found
+
+
+def test_a_long_name_in_a_sentence_does_not_widen_the_page(run):
+    plant = add("<p>Call energy_change_unit_direction_of_the_force here.</p>")
+    found, _, details = run(
+        audit.check_text_spacing, styled(STYLESHEET), plant, viewport=audit.PHONE
+    )
+    assert not found, details
+    assert STYLESHEET.count(WORDS_BREAK) == 1
+    before = STYLESHEET.replace(WORDS_BREAK, "main p {")
+    found = run(audit.check_text_spacing, styled(before), plant, viewport=audit.PHONE)[
+        0
+    ]
+    assert "spacing-wide" in found

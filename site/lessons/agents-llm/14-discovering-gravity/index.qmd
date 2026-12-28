@@ -437,7 +437,13 @@ $x = v_0^2 r_0/GM$. What happens as $x$ approaches two?
 Write $T = 2\pi\, a^{3/2} (GM)^{-1/2}$ with $a = r_0/(2-x)$. Then
 $\ln T = \tfrac{3}{2}\ln a - \tfrac{1}{2}\ln GM + \text{const}$ and
 $\ln a = -\ln(2-x) + \text{const}$. Since $x \propto 1/GM$,
-$d x/x = -\epsilon$, so $d\ln a = d x/(2-x) = -\epsilon\, x/(2-x)$, and
+$d x/x = -\epsilon$, so
+
+$$
+d\ln a = d x/(2-x) = -\epsilon\, x/(2-x),
+$$
+
+and
 $d\ln T = -\tfrac{3}{2}\tfrac{x}{2-x}\,\epsilon - \tfrac{1}{2}\epsilon$. As
 $x \to 2$ the orbit approaches escape, its semi-major axis diverges, and the
 period becomes arbitrarily sensitive to the strength: a transfer test on

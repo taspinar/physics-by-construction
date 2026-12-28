@@ -111,6 +111,8 @@ Construction", with a link to the page you used.
 | Code, including lesson code, tests, and Lean proofs | [MIT](https://github.com/taspinar/physics-by-construction/blob/main/LICENSE) |
 | Lesson text and figures | [Creative Commons Attribution 4.0 International (CC BY 4.0)](https://github.com/taspinar/physics-by-construction/blob/main/LICENSE-CONTENT) |
 
+: The licence of each kind of material.
+
 You may reuse lesson text and figures, including commercially, when you give
 appropriate credit, link to the licence, and indicate changes. A suitable
 credit is "Physics by Construction, CC BY 4.0", with a link to the page you

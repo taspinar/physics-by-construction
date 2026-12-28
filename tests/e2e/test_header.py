@@ -335,3 +335,15 @@ def test_at_200_percent_text_the_bar_is_still_one_line_on_a_phone(
             page.evaluate("document.documentElement.scrollWidth") <= viewport["width"]
         )
     context.close()
+
+
+def test_the_search_field_is_named_for_what_it_does(
+    browser: Browser, server: SiteServer
+):
+    """Quarto names the field by the text of its button, "Submit", unless
+    _quarto.yml gives another (WCAG 2.4.6; Issue #816)."""
+    context = browser.new_context(viewport=DESKTOP)
+    page = open_page(context, server, "about.html")
+    field = page.locator("#quarto-search").get_by_role("searchbox")
+    expect(field).to_have_accessible_name("Search")
+    context.close()
