@@ -21,16 +21,16 @@ Skills: none (no lesson's teaching is changed)
 
 | # | Step | Who | State |
 |---|---|---|---|
-| 1 | "PBC 1.0 (F180)" in `docs/release-readiness.md`: the criteria and products with their evidence | agent | drafted |
-| 2 | The checklist `docs/reviews/f112/screen-reader-checklist.md`, for both features | agent | drafted |
-| 3 | The release note `docs/releases/1.0.md` | agent | drafted, with `TO FILL` |
+| 1 | "PBC 1.0 (F180)" in `docs/release-readiness.md`: the criteria and products with their evidence | agent | done; closed on 2026-12-30, after the release |
+| 2 | The checklist `docs/reviews/f112/screen-reader-checklist.md`, for both features | agent | done |
+| 3 | The release note `docs/releases/1.0.md` | agent | done; published with the tag |
 | 4 | The DOI policy | owner | decided 2026-12-28 ([comment](https://github.com/taspinar/physics-by-construction/issues/816#issuecomment-8123720849)): one Zenodo record per numbered release, made by hand, its DOI reserved first |
 | 5 | `CITATION.cff` and what follows from it (below) | agent, after 4 | done 2026-12-28 with 10.5281/zenodo.25709326. `date-released` is left out: the day of the tag is not known in the commit it tags |
 | 6 | #806 and the planning notes (below) | owner approves with `finish-planning.sh --amend` | done 2026-12-28, by route A |
 | 7 | The scripted accessibility audit (below) | agent | run on 2026-12-28 on the 150 pages of 8d9aa0d3 ([record](../../docs/reviews/f180/accessibility.md)): four failures, corrected the same day; run again on the 150 pages of the site CI built for 50667dd9: none left. Pages that change after it are audited apart |
 | 8 | The screen-reader pass | a person | done 2026-12-28 by the owner, on the home page and one lesson |
-| 9 | The full verification, the review, the approval of the exact commit | supervisor, owner | not started |
-| 10 | Merge, the CI run of the release commit, the tag, the GitHub release | owner | not started |
+| 9 | The full verification, the review, the approval of the exact commit | supervisor, owner | done on c798353d: the full verification passed, review 02 has no findings, the owner approved on 2026-12-29 |
+| 10 | Merge, the CI run of the release commit, the tag, the GitHub release | owner | done: merged as cfe62c91, run 52393426823 passed at its first attempt, `v1.0.0` and 10.5281/zenodo.25709326 are published |
 
 ## Order
 
