@@ -4,8 +4,11 @@ Record of the checks of the first release that CI cannot make, and of the
 evidence behind each acceptance criterion of Issue #29. Items marked "human"
 need a person; none is recorded as done until that person has done it.
 
-**Status: release candidate.** The site is not declared released, and Issue
-#29 stays open, until every human item below is recorded and the release tag
+**The current release is 1.0; see "PBC 1.0 (F180)" below.** The sections up to
+there are the records of their own dates.
+
+**Status on 2026-10-08: release candidate.** The site is not declared
+released, and Issue #29 stays open, until every human item below is recorded and the release tag
 exists. The decisions this document asked for were taken on 2026-10-08 and
 are recorded in their sections: the release includes the agent-based
 modelling lesson (eleven lessons, four strands); no custom domain; the two
@@ -904,20 +907,20 @@ fifteenth, MD1, whose published table contradicted its text; it was corrected
 ## PBC 1.0 (F180)
 
 The record of requirements decision 45 (b), for Issue #816. Read on 2026-12-28
-from GitHub, Zenodo, and the repository. **PBC 1.0 is not released: a row that
-says `pending` names what is missing.** The plan is
-`.agents/plans/816-pbc-1-0-release.md`.
+from GitHub, Zenodo, and the repository; the rows 1, 4, 5, and 8 on 2026-12-30,
+after the release. **PBC 1.0 is released, and every criterion is met.** The plan
+is `.agents/plans/816-pbc-1-0-release.md`.
 
-| # | Criterion | State | Evidence, and what is missing |
+| # | Criterion | State | Evidence |
 |---|---|---|---|
-| 1 | F112 has run and declares the curriculum complete | pending | 116 of 116 core slots have a published lesson ("Curriculum completion audit (F112)" above; pull request #807, open). The owner [accepted the explained differences](https://github.com/taspinar/physics-by-construction/issues/151#issuecomment-8139044857) between machines on 2026-12-28. The screen-reader pass is recorded. Missing: the approval of the exact commit and the merge. The defect in MD1 is corrected on `main` (#809, pull request #811). |
+| 1 | F112 has run and declares the curriculum complete | met | 116 of 116 core slots have a published lesson ("Curriculum completion audit (F112)" above; pull request #807, merged on 2026-12-28 UTC; Issue #151 is closed). The owner [accepted the explained differences](https://github.com/taspinar/physics-by-construction/issues/151#issuecomment-8139044857) between machines on 2026-12-28. The screen-reader pass is recorded. The defect in MD1 is corrected on `main` (#809, pull request #811). |
 | 2 | F160 is closed: every lesson assessed, every accepted finding corrected, a fitting introduction in every lesson | met | Issue #725, closed on 2026-12-24 with [the evidence of each part](https://github.com/taspinar/physics-by-construction/issues/725#issuecomment-8021490168). The rows deferred there are closed with #784, #788, #796, #798 to #801, and #803, and all 1295 rows of the register are `closed`. The owner [accepted the thirteen groups](https://github.com/taspinar/physics-by-construction/issues/725#issuecomment-7970193401) on 2026-12-23. An extra read of 72 lessons made after that acceptance gave 114 findings, 23 of them major; pull request #815, merged on 2026-12-28, corrects them. |
 | 3 | F127 part 2 has the owner's visual acceptance, the mobile presentation included | met | Desktop and tablet: pull request #718, [accepted on 2026-12-12](https://github.com/taspinar/physics-by-construction/issues/675#issuecomment-7640451182). Mobile: pull request #777, [accepted on 2026-12-24](https://github.com/taspinar/physics-by-construction/issues/720#issuecomment-8015203623). |
-| 4 | The documentation shows one current state | pending | Issue #676, closed on 2026-12-24 (pull requests #685, #716, #724, #726, #731, and #780). Missing: the merge of this branch, which carries #806 (90 minutes for the CI job `code`) and the dated notes in the requirements and the roadmap. |
-| 5 | CI on `main` is green without a rerun | pending | Missing: the run of the release commit, which can only be recorded after the merge, in the GitHub release and on #816. For comparison: run 52190849240 on 40ce78d3 passed at its first attempt. The last failed run is 51847212131 of 2026-12-25, in the check `risk-level`; #813 explains its message, and pull request #815 repaired it. |
+| 4 | The documentation shows one current state | met | Issue #676, closed on 2026-12-24 (pull requests #685, #716, #724, #726, #731, and #780). Pull request #807 added #806 (90 minutes for the CI job `code`) and the dated notes in the requirements and the roadmap. |
+| 5 | CI on `main` is green without a rerun | met | [Run 52393426823](https://github.com/taspinar/physics-by-construction/actions/runs/52393426823) of the release commit cfe62c91 passed at its first attempt, the deployment included. The last failed run is 51847212131 of 2026-12-25, in the check `risk-level`; #813 explains its message, and pull request #815 repaired it. |
 | 6 | The measured datasets are published with a DOI | met | Four of the project's five datasets have a published Zenodo record, each opened on 2026-12-27: [24578221](https://doi.org/10.5281/zenodo.24578221) (#614), [24622131](https://doi.org/10.5281/zenodo.24622131) (#619), [25084716](https://doi.org/10.5281/zenodo.25084716) (#633), and [25084912](https://doi.org/10.5281/zenodo.25084912) (#644, #699). These include everything the roadmap names for this criterion. The fifth, the pilot `ad3-rlc-pilot` (#508), is complete in the repository and needs no DOI, by [the owner's decision of 2026-12-28](https://github.com/taspinar/physics-by-construction/issues/816#issuecomment-8123720849). |
 | 7 | The accessibility audit is completed | met | The automated checks pass on every run. The owner made the [screen-reader pass](reviews/f112/screen-reader-checklist.md) on the home page and one lesson ([record](https://github.com/taspinar/physics-by-construction/issues/816#issuecomment-8143222099)); the other pages were not heard. The [scripted audit](reviews/f180/accessibility.md) of 2026-12-28 found four failures. They are corrected, and the same audit of all 150 pages of the corrected site finds none. |
-| 8 | A tag, a release note, and a DOI policy exist | pending | The note is a [draft](releases/1.0.md). The DOI policy is decided: every numbered release gets its own Zenodo record, with the DOI reserved first ([the owner's decision of 2026-12-28](https://github.com/taspinar/physics-by-construction/issues/816#issuecomment-8123720849)). The owner reserved 10.5281/zenodo.25709326 for version 1.0.0; `CITATION.cff` and the pages that cite it name it. Missing: the publication of that record, the tag, and the GitHub release, which the owner makes. Neither exists for any version. |
+| 8 | A tag, a release note, and a DOI policy exist | met | The tag `v1.0.0` is on cfe62c91, and the [note](releases/1.0.md) is [published](https://github.com/taspinar/physics-by-construction/releases/tag/v1.0.0). The DOI policy is decided: every numbered release gets its own Zenodo record, with the DOI reserved first ([the owner's decision of 2026-12-28](https://github.com/taspinar/physics-by-construction/issues/816#issuecomment-8123720849)). That of version 1.0.0 is [10.5281/zenodo.25709326](https://doi.org/10.5281/zenodo.25709326), published; its ZIP has the checksum of GitHub's source archive of the tag. `CITATION.cff` and the pages that cite it name it. |
 
 | Product | State | Evidence |
 |---|---|---|
@@ -941,7 +944,7 @@ Nobody repeated the products' workflows by hand for this record.
 | Style differences between the lessons | No Issue was found. F160 has since assessed every lesson for its language; the eight differences listed above were not checked again one by one. |
 | CI time over the budget | done: #130 split the job |
 | Cold start: does an agent's run count as a reviewer's? | done: the owner accepted the agent's run on macOS as sufficient on 2026-12-28. The try on a bare Ubuntu system was never completed. |
-| The tag `mvp-v1.0.0` and its release | never made. The 1.0 tag takes its place if the owner agrees. |
+| The tag `mvp-v1.0.0` and its release | never made. The tag `v1.0.0` and its release take their place. |
 
 ## Release (human)
 
